@@ -1,0 +1,44 @@
+\section{Certified searches at weights three and four}
+For \(7\le n\le256\), the search takes one representative per orbit of cyclic rotations of a binary word of length \(n\) with three ones. Rotations are output Frobenius powers. Only three rotations can be least, since the least must have low bit one. The two retained representatives in each odd dimension are the Kasami exponent with index two, \(13\), and the Welch exponent \(3+2^{(n-1)/2}\). Their APN property follows from the classical family theorems in Table I of~\cite{two}.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+First applicable test & Rotation orbits\\
+\midrule
+Restriction to \(\mathbb F_4\) &349,500\\
+Norm to the subfield of index three &83\\
+Theorem~\ref{cubic} for two patterns in degree seven over a subfield &68\\
+Known APN cases &250\\
+Explicit collisions &571,321\\
+\midrule
+Total &921,222\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For the degree-seven row the offsets are \(h,3h\) or \(2h,3h\) with \(n=7h,\ h\ge3\). Other instances of Theorem~\ref{cubic} may also have direct witnesses.
+
+\textbf{How to verify the search.} For \(d=1+2^i+2^j\) the derivative is quadratic over \(\mathbb F_2\). For any fixed \(a\notin\{0,1\}\), the equation \(D_d(x+a)=D_d(x)\) is affine linear in \(x\). Searching directions and solving these systems yields explicit pairs \((a,x)\). No bound on the number of directions required is assumed. An independent Python checker enumerates the rotation representatives, tests each field modulus for irreducibility and evaluates the original power equation on each witness. Thus neither the linear solver nor a probabilistic estimate is needed to trust the negatives. Run \texttt{python3 verify.py} in the cubic certificate directory.
+
+\subsection*{A second search at binary weight four}
+We also enumerated all weight-four exponents, again modulo rotation, for \(35\le n\le44\) and \(n=46,48\). The only survivors were the Kasami exponent \(57=2^6-2^3+1\) in dimensions coprime to three. Its APN property in these dimensions is the classical Kasami theorem. For each other orbit we recorded two inputs \(x,y\) with \(x+y\notin\{0,1\}\) and \(D_d(x)=D_d(y)\) over the full field or a specified subfield.
+
+\begin{center}
+\begin{tabular}{rrr@{\hspace{1.5cm}}rrr}
+\toprule
+\(n\)& Collisions & APN & \(n\)& Collisions & APN\\
+\midrule
+35 &1495&1 &41&2469&1\\
+36 &1641&0 &42&2670&0\\
+37 &1784&1 &43&2869&1\\
+38 &1946&1 &44&3090&1\\
+39 &2109&0 &46&3552&1\\
+40 &2289&1 &48&4060&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+The independent verifier in the quartic directory enumerates the orbits, checks the field polynomials and reevaluates the four powers for each of the 29,974 negative certificates. There are eight positive orbits. No inference about dimensions skipped by this calculation is needed.
+
+\subsection*{Two larger prime dimensions}
+In dimensions \(257\) and \(509\) we tested only cyclic arithmetic progressions of three bit positions. Both primes are \(1\bmod4\), so the preceding congruence obstruction does not settle them. For each step \(a\) with \(1\le a\le(n-1)/2\), the file \texttt{progressions.csv} gives \(n,a,k\) exhibiting an odd parity in the integer coefficient test for progressions. The steps \(a\) and \(n-a\) give the same triple up to rotation, so the 382 entries independently exclude every progression in these two dimensions. These are coefficient certificates, separate from the direct derivative collisions counted above.

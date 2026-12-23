@@ -1,0 +1,97 @@
+\section{APN lifts of the cube}\label{classifying-apn-lifts-of-the-cube-through-a-quadratic-extension}
+
+\textbf{Claim.} Let \(q=2^m\), \(m\ge2\). Suppose \(x^d\) is APN on \(\mathbb F_{q^2}\) and \(d\equiv 3\cdot 2^i\pmod{q-1}\) for some \(i\). Up to multiplication by powers of two modulo \(q^2-1\), the possible exponents are
+
+\begin{itemize}
+\tightlist
+\item
+  \(3\) for all \(m\),
+\item
+  \(q+2\) and \(5-2q\) when \(m\) is even.
+\end{itemize}
+
+These give Gold and Kasami maps. In fact \(q+2=2(2^{m-1}+1)\) and \(5-2q\equiv4(2^{2(m-1)}-2^{m-1}+1)\), and \(\gcd(m-1,2m)=1\) for even \(m\). The known APN theorems for Gold and Kasami give sufficiency. We give a self-contained necessity proof. 
+
+\subsection*{A trace test}\label{a-trace-test}
+
+Postcomposing with a Frobenius power, assume \(d\equiv3\pmod{q-1}\). Write \(d=3-r(q-1)\) modulo \(q^2-1\), so \(r\) is defined modulo \(N=q+1\). Replacing \(d\) by \(qd\) sends \(r\) to \(-3-r\), so representatives are \(-1\le r\le q/2-1\). At the upper endpoint \(d\equiv0\pmod{N}\). Every \(x\) with \(x^q=x+1\) then has \(D_d(x)=(x+1)^d+x^d=0\), since \((x+1)/x\in\mu_N\). This gives \(q>2\) solutions. Exclude that endpoint.
+
+Write \(T\) for the absolute trace from \(\mathbb F_q\) to \(\mathbb F_2\). On \(\mathbb F_q\) the derivative \(D_d(x)=D_3(x)=1+x+x^2\) takes every value of \(1+\ker T\) twice. For \(x^q=x+1\), both derivatives lie in \(\mathbb F_q\). APN forces \(D_d(x)\notin1+\ker T\), while \(T(x+x^2)=x+x^q=1\) so \(D_3(x)\notin1+\ker T\) as well. Thus \(T(D_d(x)+D_3(x))=0\).
+
+Setting \(z=(x+1)/x\) parametrizes these \(x\) bijectively by \(\mu_N\setminus\{1\}\), with \(x=1/(1+z)\). We obtain
+
+\[
+  T(F_r(z))=0,\qquad
+  F_r(z)=\frac{z^{-r}+z^{r+3}+1+z^3}{(1+z)^3}.
+\]
+
+For \(r=-1\), \(F_r=1\) so \(m\) must be even. For \(r=0\), \(F_r=0\). For \(1\le r\le q/2-2\), \(F_r\) is a symmetric Laurent polynomial supported on \([-r,r]\), since after multiplication by \(z^r\) its numerator is \((1+z^r)(1+z^{r+3})\) and one exponent is even. Its coefficients satisfy
+
+\[
+ c_0=[r\bmod 4\in\{2,3\}],\qquad
+ c_{\pm j}=[j\le r][(r-j)\bmod4\in\{0,1\}]\quad (1\le j\le q/2).
+\]
+
+Indeed \((1+z)^{-3}=(1+z)/(1+z^4)\) gives the negative and constant coefficients on expansion at zero.
+
+Reduce the trace polynomial \(\sum_{i=0}^{m-1}F_r(z)^{2^i}\) modulo \(z^N-1\) to degree at most \(N-1\). Its zeros include the \(N-1\) nonidentity roots of unity, so it is either zero or \(1+z+\cdots+z^{N-1}\). \textbf{We must allow the second case}, since \(z=1\) was excluded. Let \(\|u\|_N\) denote the distance to the nearest multiple of \(N\). Since \(2^m\equiv-1\pmod N\) and the coefficients are symmetric, the coefficient at each \(1\le k\le q/2\) is, modulo two,
+
+\[
+  E_k=\sum_{i=0}^{m-1}c_{\|2^i k\|_N}\equiv m c_0\pmod2. \tag{1}
+\]
+
+In this formula \(E_k\) counts the terms with coefficient one, including repetitions. For \(2\le m\le5\), direct substitution into (1) gives the following survivors, with \(-1,0\) included where applicable.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\(m\) & \(r\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2 & \(-1,0\) \\
+3 & \(0\) \\
+4 & \(-1,0,2,6\) \\
+5 & \(0\) \\
+\end{longtable}
+
+The file \texttt{check\_cubic.py} reproduces this calculation.
+
+\subsection*{Six coefficients suffice for all larger dimensions}\label{six-coefficients-suffice-for-all-larger-dimensions}
+
+Assume \(m\ge6\), \(1\le r\le q/2-2\). For odd \(k\) in the table, terms with \(2^ik\le q/2\) are counted by checking that \(2^ik\le r\) and that its residue modulo four belongs to \(\{r,r-1\}\) modulo four. The table gives the remaining distances \(\|2^ik\|_N\) with allowed residue, \textbf{before} the comparison with \(r\). Each entry \(a\) contributes \([r\ge a]\). A dash is an empty list and a blank is unused. The entries can be checked by taking \(i=m-j\) for \(j\ge1\) with \(2^{j-1}<k\), then reducing \(kq/2^j\) up to sign modulo \(q+1\).
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule\noalign{}
+\(k\) & \(r\equiv0\) & \(r\equiv1\) & \(r\equiv2\) & \(r\equiv3\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & -- & -- & -- & -- \\
+3 & \(q/2-1\) & \(q/4+1\) & \(q/4+1\) & \(q/2-1\) \\
+5 & \(q/4-1\) & \(3q/8+1\) & & \(q/4-1,q/2-2\) \\
+7 & -- & & \(q/8+1,q/4+2,q/2-3\) & \\
+9 & & \(7q/16+1,q/2-4\) & & \\
+15 & \(q/4+4\) & & & \\
+\end{longtable}
+
+Set \(t=\lfloor\log_2 r\rfloor\), \(B=2^t\), \(L_k=\lfloor\log_2(r/k)\rfloor\). For residues zero and one, the ordinary terms with \(i\ge2\) contribute \(\max(0,L_k-1)\), the term \(i=1\) contributes zero, and \(i=0\) contributes \([k\le r][k\equiv r\text{ or }r-1\pmod4]\).
+
+\textbf{Residue zero.} Here all \(E_k\) must be even. The count \(E_1=t-1\) forces odd \(t\ge3\). Then \(E_3=L_3\) forces \(L_3=t-1\) and \(r\ge3B/2\). If \(t=3\), \(E_7=1\), impossible. Thus \(t\ge5\) and \(E_7=L_7\) forces \(L_7=t-3\), giving \(r<7B/4\). Now \(L_5=t-2\) is odd, so \(E_5=L_5-1+[r\ge q/4-1]\) forces \(r<q/4-1\). Consequently \(E_{15}=L_{15}=t-4\) is odd, a contradiction.
+
+\textbf{Residue one.} Again all \(E_k\) must be even. Since \(E_1=1+\max(0,t-1)\), \(t\) is even and at least two. If \(t=2\), then \(r=5\) and \(E_5=1\). Thus \(t\ge4\). If \(r\ge3q/8\), then \(t=m-2\), \(L_3=t-1\), and \(E_3=L_3-1+1\) is odd. Hence \(r<3q/8\), so \(E_5=L_5\) forces \(L_5=t-2\) and \(r\ge5B/4\). This yields \(E_9=L_9=t-3\), again odd.
+
+\textbf{Residue two.} Now \(E_1=2\), so \(m\) is even. Since \(E_3=[r\ge6]+[r\ge q/4+1]\), we have \(r=2\) or \(r\ge q/4+2\). In the second case \(E_7=3+[r\ge q/2-3]\), counting \(14,q/8+1,q/4+2\) and possibly \(q/2-3\). Thus \(r=q/2-2\).
+
+\textbf{Residue three.} Here \(E_1=1\), so all \(E_k\) must be odd. But \(E_3=1+[r\ge6]\) forces \(r=3\), where \(E_5=0\).
+
+\subsection*{Removing the last spurious candidate}\label{removing-the-last-spurious-candidate}
+
+The possibilities \(r=-1,0,2\) yield the three claimed exponents. For \(r=q/2-2\), multiplying the exponent by two gives \(q+5\) modulo \(q^2-1\). This case only remains for even \(m\ge4\). Write \(s=x^q+x\). Then
+
+\[
+ D_{q+5}(x)=x^4+x^2+1+s(x^4+x+1).
+\]
+
+Choose \(u\in\mathbb F_q\) with \(u^4\ne u\), and take \(x\) of relative trace \(s=(u^4+u^2)/(u^4+u)\). Such an \(x\) exists because \(x\mapsto x^q+x\) is onto \(\mathbb F_q\). Replacing \(x\) by \(x+u\) leaves \(s\) fixed and the displayed derivative unchanged. Since \(u\notin\{0,1\}\), this gives four distinct solutions, contradicting APN. This finishes the necessity proof.

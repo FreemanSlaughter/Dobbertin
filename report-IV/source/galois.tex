@@ -1,0 +1,27 @@
+\begin{lemma}[Monodromy for the ordered factors]\label{lem:pathgroup}
+Let $\ell\ge1$, $r\ne0$, and let $u_1,\dots,u_\ell,v$ be independent variables over $k=\overline{\mathbb F}_2$. Put $u=u_\ell$. Use either of the following two polynomials.
+\begin{itemize}
+\item For $r>0$, take $\phi_a(X)=X^2+aX$,
+$w=(\phi_{u_{\ell-1}}\circ\cdots\circ\phi_{u_1})(X)$ and
+$F=w^2+u w+v X^{2^r}$.
+\item For $r=-s<0$, take $\phi_a(X)=X+aX^2$,
+$w=(\phi_{u_{\ell-1}}\circ\cdots\circ\phi_{u_1})(X^{2^s})$ and
+$F=w+u w^2+v X$.
+\end{itemize}
+Here an empty composition is the identity. Write $h=\max(\ell,r)$ in the first case and $h=\ell+s$ in the second. The root space $V$ of $F$ has dimension $h$ over $\mathbb F_2$, and the geometric Galois group over $k(u_1,\dots,u_\ell,v)$ is $\mathrm{GL}(V)$. In particular, for $h\ge b\ge 1$ the family of ordered linearly independent $b$-tuples of roots is geometrically irreducible over the open parameter set on which the degree and separability are preserved.
+\end{lemma}
+
+\begin{proof}
+The polynomial is additive, separable and of degree $2^h$. Over $K=k(u_1,\dots,u_{\ell-1},v)$, the polynomial $F/X$ is linear in $u$ with coprime coefficients in $K[X]$. Indeed at a nonzero zero of $w$ the term involving $v$ is nonzero, while the two coefficients cannot both vanish at zero by separability. Hence $F/X$ is irreducible over $K(u)$, and the group $G$ acts transitively on $V\setminus\{0\}$. Work locally over $\overline K((u))$, with valuation normalized by $\operatorname{ord}(u)=1$. The local Galois group acts through a subgroup of $G$.
+
+For $r>0$ reduction gives $P^2$, where
+$P=w+\sqrt{v}\,X^{2^{r-1}}$ is separable of degree $2^{h-1}$. This holds even when the two degrees agree, or $r=1$, by independence of $v$. All roots are integral, and by Hensel factorization each root of $P$ has exactly two lifts. The kernel of reduction on $V$ is a line $\langle d\rangle$. The local group therefore consists of maps $x\mapsto x+f(\bar x)d$ for a subspace of linear forms $f$ on $V/\langle d\rangle$. For any nonzero root $y$ of $P$ one has $w(y)\ne0$. A lift $y+z$ satisfies
+\[
+ P(z)^2=u\big(w(y)+w(z)\big),\qquad \operatorname{ord}(z)>0.
+\]
+Thus $\operatorname{ord}(z)=1/2$ by separability of $P$. Neither lift is rational over $\overline K((u))$, so some local automorphism exchanges them. The common annihilator of the forms is consequently zero, and every form occurs. By transitivity on $d\ne0$, $G$ contains every transvection, hence is $\mathrm{GL}(V)$.
+
+For $r=-s<0$, reduction gives the separable polynomial $w+v X$ of degree $D=2^{h-1}$. Its $D$ roots each lift uniquely to $\overline K[[u]]$ and form a hyperplane $W$ of $V$ fixed pointwise by the local group. Every remaining root has negative valuation. Comparing the terms $w$ and $u w^2$ gives valuation $-1/D$ for such a root. Its extension degree over $\overline K((u))$ is therefore at least $D$, so the local group acts transitively on the $D$ roots outside $W$. Thus it contains every map fixing $W$ pointwise, since these maps are precisely translations by arbitrary elements of $W$ on the other coset. The intersection of the $G$-conjugates of $W$ is zero by transitivity on nonzero vectors. Their defining forms therefore span $V^*$. Choosing a basis among those forms exhibits every elementary transvection in the dual basis of $V$, again giving $G=\mathrm{GL}(V)$.
+
+Finally, independent ordered tuples form a finite \'etale cover on this open set, since a nonzero binary combination of the chosen roots being zero is an open and closed condition within the cover of all tuples. The transitive Galois action on independent tuples gives geometric irreducibility.
+\end{proof}

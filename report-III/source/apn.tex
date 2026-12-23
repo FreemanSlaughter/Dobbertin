@@ -1,0 +1,78 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Rank defects and Dobbertin's conjecture}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research note / III}
+\fancyfoot[L]{\small\color{ink}Rank defects and Dobbertin's conjecture}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} Rank defects and Dobbertin's conjecture\par}
+\vspace{3pt}
+{\large\color{teal} Third report on binary APN powers\par}
+\vspace{10pt}
+\textbf{Status.} This report gives partial proofs and exact computational results. It does not settle Dobbertin's conjecture or exhibit a new APN family. It is a research draft, without external peer review or a claim of priority.
+
+\subsection*{The problem}
+Dobbertin's conjecture asks whether all APN power functions on binary fields come from the Gold, Kasami, Welch, Niho, inverse and Dobbertin families~\cite{two}. We identify exponents under multiplication by powers of two modulo \(2^n-1\) and under modular inversion when defined. For reference the standard representatives are
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{lll}
+\toprule
+Family & Exponent & Condition\\
+\midrule
+Gold & \(2^i+1\) & \(\gcd(i,n)=1\)\\
+Kasami & \(2^{2i}-2^i+1\) & \(\gcd(i,n)=1\)\\
+Welch & \(2^t+3\) & \(n=2t+1\)\\
+Niho & \(2^t+2^{t/2}-1\) & \(n=2t+1,\ t\) even\\
+ & \(2^t+2^{(3t+1)/2}-1\) & \(n=2t+1,\ t\) odd\\
+Inverse & \(-1\) & \(n\) odd\\
+Dobbertin & \(2^{4i}+2^{3i}+2^{2i}+2^i-1\) & \(n=5i\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+We give the value zero at input zero even when a negative exponent represents the map off zero.
+
+\subsection*{How far the rank method goes}
+The binary matrix \(H_d\) in Section~\ref{universal} has order \(2^{n-1}\). Full rank is equivalent to APN. We seek a lower bound on the \emph{defect}, the difference between the order and the rank.
+\begin{itemize}
+\item Theorem~\ref{compression} replaces the matrix in prime dimension by a matrix on Frobenius orbits. This works without any proper nontrivial subfield.
+\item Theorem~\ref{fractions} gives a lower bound on the defect for positive and negative fractional representations of the exponent. The proof uses a curve on a Fermat surface. Corollary~\ref{scoretest} gives an explicit size condition that every odd-dimensional counterexample must satisfy.
+\item Theorem~\ref{midrank} gives the exact defect for four lengths of a single run of ones. In each case it is \(2^n/12+O(2^{n/2})\) in odd dimension.
+\item Sections~\ref{census} and~\ref{sec:oddsparse} give exact rank distributions and targeted searches. Among the six complete prime-dimensional unit scans, all the largest nonstandard ranks come from single runs. Theorem~\ref{runsieve} settles this class for every prime dimension from 7 to 509.
+\end{itemize}
+\textbf{What is missing.} The rank calculation remains exponential for general inputs. The geometric bound deteriorates for large numerator and denominator, and the observed extremality of single runs has no proof here.
+\clearpage
+\input{rank}
+\input{geometry}
+\input{middle}
+\input{census}
+\input{oddsearch}
+\input{dense}
+
+\section*{What the searches suggest}
+The computation points to two distinct questions. First, can one bound the rank of every nonstandard unit class by the maximum among nonstandard single runs in prime dimension? Second, can one rule out full rank for every such run? Even if the first question had a positive answer, the four exact formulas and finite run search settle only part of the second. Neither statement is used as a hypothesis in the proofs.
+
+In the opposite direction, a counterexample in an odd prime dimension would have to evade the signed-fraction bound, keep all input-pair orbits separate under the derivative, and send no nonconstant orbit to the singleton. The dense search checked exponents chosen to make the first condition weak. No argument here implies that those candidates exhaust the possibilities.
+\begin{thebibliography}{9}
+\bibitem{two} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski, \href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental Problems on APN Power Functions}, \emph{IEEE Transactions on Information Theory} (2022), especially Table I and the discussion of fractions.
+\bibitem{HM} F. Hernando and G. McGuire, Proof of a conjecture on the sequence of exceptional numbers, classifying cyclic codes and APN functions, \emph{Journal of Algebra} 343 (2011).
+\bibitem{BC} C. Blondeau, A. Canteaut, P. Charpin and G. Kyureghyan, Structures of the differential spectra of APN-like power functions, \emph{IEEE Transactions on Information Theory} 60 (2014). Related work on differential spectra of the exponents \(2^t-1\).
+\bibitem{Hart} R. Hartshorne, \emph{Algebraic Geometry}, Springer (1977), Chapter V. Intersection numbers, adjunction, blowups and the Hodge index theorem.
+\bibitem{St} H. Stichtenoth, \emph{Algebraic Function Fields and Codes}, 2nd ed., Springer (2009). The Hasse--Weil bound.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,10 @@
+\subsection*{Completing the interval at dimension 58}
+The dimension-58 computation uses the same conjugate-pair test with \(m=29\), and adds an independently checked certificate for the smaller field. In degree 29 we may again discard nonunits and quotient by both inversion and cyclic shifts. In binary polynomial coordinates modulo \(T^{29}+T^2+1\), take the first \(40{,}000\) nonzero even inputs that are minimal under squaring and translation by one. Each of the \(9{,}203{,}878\) nonstandard exponent classes in this quotient has a stored pair of distinct input indices. The verifier independently enumerates the exponents by binary necklaces, evaluates the two derivatives by direct powers and checks conjugacy under squaring. This certifies the classification of the subfield without requiring the search algorithm to find every collision. Restoring the inverse orbits gives \(59\) standard classes up to rotation.
+
+For the quadratic extension we immediately discard \(t=0\), which makes the derivative zero on all \(x\) with \(x^q=x+1\). For each \(e\) we test all \(89{,}478{,}485\) positive multiples of three through \(q/2\), again with odd \(1\le j\le255\). Since \(3\mid t\), it suffices to tabulate \(C_{3k}\), computed by the same recurrence with \(C_3\) in place of \(C_1\).
+
+For an exact, smaller table of the subfield derivative values, choose a binary linear functional \(h\) on \(\mathbb F_q\) such that the coordinate map
+\[
+ z\longmapsto \big(h(z^{2^i})\big)_{i=0}^{28}
+\]
+has full rank. The program verifies this rank. Squaring rotates the coordinate word. Since the image of \(D_e\) is closed under squaring, one input per orbit under squaring and translation by one suffices. From each output word store every rotation whose three lowest bits have integer value one, omitting those three fixed bits. This gives an exact \(2^{26}\)-bit membership table for words of that form. A query admitting such a rotation is excluded upon a hit. A query admitting none gives no exclusion. After these tests, \(27\) standard classes and three more classes remain, the latter with direct four-input collisions in the certificate file.

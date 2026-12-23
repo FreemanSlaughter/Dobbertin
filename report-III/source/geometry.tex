@@ -1,0 +1,146 @@
+\section{A uniform rank bound from signed fractions}\label{geometry}
+The idea is to replace the degree of the power by two smaller degrees. The coefficients of the rank bound depend only on these two degrees. In this section \(L\) denotes an odd factor of an integer, with the matrix order written as \(Q/2\).
+
+\begin{theorem}\label{fractions}
+Let \(Q=2^n,\ M=Q-1\), and suppose a representative \(e\) obtained from \(d\) by Frobenius shifts and, when possible, inversion satisfies
+\[
+ be\equiv c \pmod M,\qquad c=\pm a,\qquad
+ a>b\ge1,\quad a,b\text{ odd},\quad \gcd(a,b)=1 .
+\]
+For \(c>0,\ b=1\), exclude the two integer forms \(a=2^j+1\) and \(a=2^{2j}-2^j+1\). Set \(\pi=2^{\nu_2(|c-b|)}\) and \(L=|c-b|/\pi\). Define
+\[
+\begin{array}{c|ccc}
+ &D&G&U\\ \hline
+ c=a &ab-3&2+D^2/b+(b-4)D&(ab+1)/2\\
+ c=-a&3ab-3&2+D^2/(3b)+(b-2)D&ab+1
+\end{array}
+\]
+and \(N=Q+1-G\sqrt Q-10D\). If \(N>0\), then \(H_d\) is singular. More precisely,
+\[
+ \Delta_d=\frac Q2-\operatorname{rank}H_d
+ \ \ge\ \frac{1}{4U}
+ \max\left\{\frac{N}{\pi+1},\ N-(\pi+1)L^2\right\}.
+\]
+\end{theorem}
+
+Thus every fixed reduced signed fraction covered here gives a rank defect of order \(Q\) for sufficiently large fields where the denominator is invertible. The excluded positive forms account for Gold and Kasami, and the omitted equal sizes give either a linear map or inversion. The positive integer part is closely related to the exceptional exponent theorem of Hernando and McGuire~\cite{HM}. We give the argument also for this case to make the quantitative bound self-contained apart from standard algebraic geometry.
+
+\subsection*{The surface and the three lines}
+Work first over an algebraic closure of \(\mathbb F_2\). In projective three-space take the smooth surface
+\[
+ S:\quad \sum_{i=1}^4 X_i^b=0
+\]
+and cut it by a second equation. For \(c=a\) this is \(\sum X_i^a=0\). For \(c=-a\) it is \(\sum_i\prod_{j\ne i}X_j^a=0\). On the open set where all coordinates are nonzero it is \(\sum X_i^c=0\) in both cases.
+
+These equations contain three lines, one per partition into equal pairs, for example \(X_1=X_2,\ X_3=X_4\). They have no curve contained in a coordinate plane. For the negative sign, a zero forces a second zero, leaving only finitely many possibilities. For the positive sign, on any coordinate plane the first equation is a smooth irreducible plane curve. Its restriction of the second equation is nonzero, as one sees at \((0,0,\zeta,1)\) with \(\zeta^b=1,\ \zeta\ne1\) if \(b>1\). For \(b=1\), the polynomial \(1+t^a+(1+t)^a\) is nonzero since \(a>1\) is odd. This also verifies that the intersections have the expected dimension.
+
+In the open set, dependence of the two gradients requires all \(X_i^{c-b}\) to be equal, so there are only finitely many singular points. The full intersection is therefore reduced, and each line occurs once. Subtract the three lines to get the residual divisor \(R\), of degree \(D\). Writing \(H\) for a hyperplane section, its class is \(kH-\sum_{i=1}^3 E_i\) for the three lines \(E_i\), where \(k=a\) or \(3a\) according to the sign. Adjunction gives \(E_i^2=2-b\). Any two of the lines meet transversely at the all-ones point. Thus
+\[
+ R^2=bk^2-6k+12-3b. \tag{1}
+\]
+We will produce at least one geometrically irreducible component of \(R\) defined over \(\mathbb F_2\).
+
+\subsection*{An intersection criterion}
+On a smooth projective surface, blowing up a point of multiplicity \(r\) on a divisor decreases its strict transform's self-intersection by \(r^2\). Blow up the singular points of \(R\) and the singular points of its successive strict transforms until all components are smooth and disjoint. We can do so equivariantly over \(\mathbb F_2\) by treating conjugate points together. If the sum of the squared multiplicities is less than \(R^2\), the final divisor has positive square. Its components are disjoint, so at least one has positive square. Two such disjoint components would contradict the Hodge index theorem. The unique positive-square component is preserved by Frobenius, and hence descends to \(\mathbb F_2\), as does its image. We use the standard surface results in~\cite{Hart}. The following estimates supply the necessary blowups.
+
+\input{local}
+
+\subsection*{The boundary for negative fractions}
+When \(c=-a\), there are six choices of a pair of zero coordinates and \(b\) choices for the ratio of the other two. Near \((0,0,\zeta,1)\) on \(S\), use coordinates \(X_1,X_2\), eliminating \(X_3\) since its partial derivative is nonzero. The lowest form of the second equation is \(\zeta^a(X_1^a+X_2^a)\). The tangents are distinct, and none is a coordinate axis. For \(\zeta=1\) exactly one line was removed. Thus the boundary costs at most
+\[
+ 6\big((a-1)^2+(b-1)a^2\big).
+\]
+After this subtraction (1) leaves \(3a^2b-6a+6-3b\). For \(b\ge3\) this exceeds the torus estimate
+\[
+ L^2(\pi+1)^2\le \tfrac94(a+b)^2 .
+\]
+Indeed \(3a^2b-6a+6-3b-\tfrac94(a+b)^2\) is increasing in \(b\) on \(3\le b\le a\) for \(a\ge5\), and is positive at \(b=3,\ a\ge5\).
+
+For \(b=1\) the amount remaining is \(3(a-1)^2=3(\pi L-2)^2\). For \(L=1\) the refined torus cost is at most \((\pi-2)^2\), which suffices. For \(\pi\ge4,\ L\ge3\) the remaining amount exceeds \(L^2(\pi+1)^2\), as is seen by dividing by \(\pi^2L^2\). Finally, for \(\pi=2,\ L\ge3\) use the refined cost \(9(L-1)(L-2)<12(L-1)^2\). This proves the component assertion for all negative fractions in the theorem.
+
+\subsection*{The boundary for positive fractions with \(b\ge3\)}
+Here \(a>b\). Two zero coordinates force the other two equal by coprimality. There are six such points. Near \((0,0,1,1)\), solving the first equation gives \(X_3=1+X_1^b+X_2^b+\cdots\). Thus the second equation has distinct lowest factors from \(X_1^b+X_2^b\). Removing the pair line leaves multiplicity \(b-1\), costing at most \(6(b-1)^2\) overall.
+
+At a singular point with just \(X_1=0\), normalize \(X_4=1\). The other two nonzero coordinates are in \(\mu_L\), and their \(b\)-th powers \(\beta_2,\beta_3\) sum to one. Thus there are at most \(4(L-1)\) singular points with exactly one zero, including the other placements of the zero. In the local coordinates from the torus calculation take \(x=X_1,\ w_2=t,\ w_3=(x^b+\beta_2t)/\beta_3\). The second equation becomes
+\[
+ x^b A(x,t)+t^e B(t)=0,\qquad A(0,0)B(0)\ne0,\qquad e\in\{\pi,\pi+1\}.
+\]
+In fact \(A(0,0)=1\) by the linear term in \(w_3\) and \(a>b\). At \(x=0\), putting \(r=\beta_2/\beta_3\), the coefficients of \(t^\pi,t^{\pi+1}\) are \(\beta_2(1+r^{\pi-1})\) and \(\beta_2(1+r^\pi)\). They cannot both vanish because \(r\ne1\). Divide by \(B\) and replace \(x\) by \(x(A/B)^{1/b}\), possible in formal coordinates as \(b\) is odd. The resulting equation is \(x^b+t^e=0\). Resolving it costs at most \(be\). Indeed for unequal exponents \(u<v\) a blowup costs \(u^2\) and replaces the exponents by \(u,v-u\), decreasing their product by exactly \(u^2\). Equal exponents at the end are their odd gcd, giving distinct tangents.
+
+Consequently the remaining self-intersection is at least
+\[
+ ba^2-6a+12-3b-6(b-1)^2-4b(\pi+1)(L-1)-(\pi+1)^2L^2.
+\]
+Put \(r=a-b=\pi L\). Using \((\pi+1)L\le3r/2\) and \(\pi+1\ge3\) gives the lower bound
+\[
+ (b-9/4)r^2+(2b^2-6b-6)r+b(b-3)^2+6b+6 .
+\]
+For \(b=3\) this is \(3r^2/4-6r+24>0\), and for \(b\ge5\) all coefficients are positive. This proves the component assertion for the positive nonintegral case.
+
+\subsection*{The positive integer case}
+Here \(b=1,\ a=1+\pi L\). The cases \(L=1,\pi-1\) are exactly the two excluded forms, so take \(L\ge3,\ L\ne\pi-1\). The plane curve \(R\) has degree \(D=\pi L-2\). All singular points are in the torus, since equality of all four partial derivatives \(X_i^{a-1}\) is impossible with both a zero and a nonzero coordinate.
+
+Put \(g=\gcd(L,\pi-1)\). In the local calculation \(F_\pi=0\) identically on the plane exactly when all \(\beta_i\) lie in \(\mu_g\). Indeed the coefficient vectors \((\beta_i^{1/\pi})_{i=1}^3\) and \((\beta_i)_{i=1}^3\) must be proportional. Their sums are both one. The resulting points have distinct tangent lines. The all-ones point has residual multiplicity \(\pi-2\). The \(3(g-1)\) other paired points have residual multiplicity \(\pi\). There are at most \((g-1)(g-3)\) points with four different coordinates when \(g>1\), and none for \(g=1\). Indeed for each \(\beta_1\ne1\), there are at most \(g-2\) choices for \(\beta_2\ne1,\beta_1\), and the admissible choices are paired by interchanging \(\beta_2,\beta_3\), lowering this odd bound by one. Thus the sum of squared residual multiplicities at these points is at most
+\[
+ O=(\pi-2)^2+3(g-1)\pi^2+(g-1)(g-3)(\pi+1)^2.
+\]
+If \(g=L\), all the singularities are accounted for, and \(L\le(\pi-1)/3\) since the Kasami case was excluded. Then
+\[
+ D^2-O=(L-1)\big(\pi^2-2\pi(L-1)-L+3\big)>0 .
+\]
+The intersection criterion applies.
+
+Suppose \(g<L\). At a remaining point the full curve has one tangent. The local calculation shows either just one branch or exactly two branches meeting transversely after one blowup. In the latter case their original multiplicities are \(1,\pi-1\). At least one strict branch is transverse to the exceptional line, and the original multiplicities sum to \(\pi\). Their intersection multiplicity is consequently \(1\cdot(\pi-1)+1=\pi\) by the blowup formula. At a paired point one of the branches was the deleted line, leaving at most one. Hence a meeting of different residual components of this type requires four distinct coordinates, at at most \((L-1)(L-3)\) points by the same involution.
+
+Assume for contradiction no geometric component is defined over \(\mathbb F_2\). Each degree \(d_i\) occurs in a Frobenius orbit of length at least two, so \(d_i\le D/2\). By B\'ezout the sum of intersections between \emph{ordered} pairs of different components is
+\[
+ D^2-\sum_i d_i^2\ \ge\ D^2/2.
+\]
+At an ordinary point of multiplicity \(r\), this ordered count is at most \(r(r-1)\). The other points give at most \(2\pi\) each by the preceding paragraph. Thus
+\[
+ D^2/2\ \le\ O+2\pi(L-1)(L-3). \tag{2}
+\]
+If \(\pi\ge8\), then \(g\le L/3\) and \(O\le g^2(\pi+1)^2\). After division by \(\pi^2L^2\) the right side of (2) is at most \(9/64+1/4\), whereas the left side is at least \((11/12)^2/2\). If \(\pi=4\), the possible \(g=1,3\) give \(O=4\) or \(O=100\), respectively, and the second requires \(L\ge9\). Subtraction of the right side from the left gives \(24L-22-O>0\).
+
+Finally let \(\pi=2\), so \(g=1\) and \(O=0\). No meeting at four distinct coordinates is possible. Indeed it would require a nonzero tangent vector \(w\) with \(\sum_i\beta_i w_i^j=0\) for \(j=0,1,2,3\), by the criterion for the second blowup. If the entries \(w_i\) are distinct the Vandermonde matrix is invertible. If some coincide, group the equal entries and use the smaller Vandermonde matrix. Every group must then have total coefficient zero. Singletons are impossible, two pairs would force equal \(\beta_i\)'s, and one group forces \(w=0\) since \(w_4=0\). This proves the assertion also for \(\pi=2\).
+
+\subsection*{From a component to a rank deficit}
+Let \(C\) be a geometrically irreducible component over \(\mathbb F_2\) as above, of degree \(\delta\le D\). Write \(g_C\) for the genus of its normalization. The Hodge index inequality on \(S\) gives \(C^2\le\delta^2/b\). Adjunction and passage to the normalization give
+\[
+ 2g_C\le 2+\delta^2/b+(b-4)\delta .
+\]
+For the negative sign improve the bound by subtracting \(\sum_P r_P(r_P-1)\) at the \(6b\) boundary points, with \(r_P\) the multiplicity of \(C\). Indeed blowing up such points decreases twice the arithmetic genus by this amount. The four coordinate planes cut \(C\) with total degree \(4\delta\). Each branch at a boundary point meets both incident coordinate planes transversely by the lowest form computed above. Thus \(\sum r_P=2\delta\), so the improvement is at least \(2\delta^2/(3b)-2\delta\) by Cauchy--Schwarz. In either case \(2g_C\le G\) as defined in the theorem, by convexity on \(0\le\delta\le D\) and comparison at the endpoints.
+
+The curve is not contained in a coordinate plane or in any of the six planes \(X_i=X_j\). In the latter case the other two coordinates would agree by coprimality on the open set, giving one of the removed lines. The normalization has at most \(10D\) geometric points above these ten sections, by pulling back the linear forms. Hasse--Weil~\cite{St} gives at least \(N\) rational points left. Each image point has at most \(\pi+1\) branches, and at most \(L^2\) image points can be singular in the torus. Hence there are at least
+\[
+ \max\{N/(\pi+1),\,N-(\pi+1)L^2\}
+\]
+distinct ordered projective tuples with all coordinates nonzero and different.
+
+The congruence and coprimality imply \(\gcd(b,M)=1\). Taking the \(b\)-th powers of the parameters gives four distinct inputs with sum zero and output sum zero. Scale so the first two inputs sum to one. This is injective on the ordered projective tuples, since \(b\)-th powering is bijective. For the exponent \(e\) let \(r_z\) count pairs of difference one giving derivative \(z\). Including tuples with a zero coordinate there are exactly \(4\sum_z r_z(r_z-1)\) ordered collisions after normalization. This bounds the torus count from above.
+
+For a fixed \(z\), pairs not containing zero come from parameters satisfying \(X^b+Y^b=1\) together with \(X^a+Y^a=z\) in the positive case, or \(X^a+Y^a=zX^aY^a\) in the negative case. The first curve is geometrically irreducible and cannot be contained in the second. For the negative sign test \((0,1)\). For the positive sign, at \((0,1)\) the expansion \(X^a+Y^a=1+X^b+\cdots\) is nonconstant. B\'ezout gives at most \(ab\) or \(2ab\) ordered pairs, respectively. Allowing the single pair containing zero gives \(r_z\le U\). Hence
+\[
+ \sum_z r_z(r_z-1)\le U\sum_z\big(r_z-(r_z\bmod2)\big)=U\Delta_e.
+\]
+Since \(\Delta_d=\Delta_e\), this proves Theorem~\ref{fractions}.\hfill\(\square\)
+
+\begin{corollary}\label{scoretest}
+In odd dimension \(n\ge3\), a nonstandard APN exponent would have to satisfy
+\[
+ \min_{a,b,u}\big(|ab|\max(|a|,b)\big)\ \ge\ \frac{2^{n/2}-4}{6},
+ \qquad a\equiv 2^u d b\pmod{2^n-1},
+\]
+where \(a\) is signed odd, \(b>0\) odd, \(\gcd(a,b)=1\), and \(0\le u<n\).
+\end{corollary}
+\begin{proof}
+The exponent must be a unit. Both \(a,b\) are then units modulo \(2^n-1\) and inversion permits interchanging their absolute sizes. Equal sizes reduce to a linear map or inversion. If the larger is a positive integer Gold or Kasami form with denominator one, the APN assumption forces its index coprime to \(n\). Otherwise restriction to the subfield of dimension the common divisor gives an additive map. Thus these exceptions cannot give a nonstandard APN power.
+
+With \(a>b\) now denoting the positive sizes in the theorem, put \(S=a^2 b\). The estimates \(G\le 2+6S\) and \(10D\le30ab\le10S\) follow directly. If \(\sqrt Q>6S+4\), then \(\sqrt Q(\sqrt Q-G)>2\sqrt Q>10S\), giving \(N>0\).
+\end{proof}
+
+\textbf{Example in prime dimension.} For \(n=37\), take \(e=91{,}625{,}968{,}979\), so \(3e\equiv-5\bmod(2^{37}-1)\). Theorem~\ref{fractions} has \(D=42,\ G=240,\ U=16,\ \pi=8,\ L=1\). Rounding the second bound up to the next even integer gives a rank defect of at least \(2{,}146{,}093{,}414\), without computing the entries of \(H_e\).
+
+The size condition still leaves many exponents untreated. For example, among unit residues the number with score below \(B\) is at most \(4n\sum_{j\ge1}\min(j,B/j^2)=O(nB^{2/3})\), by sorting the two sizes and summing over the larger one. At \(B\) of order \(2^{n/2}\) this bound grows like \(n2^{n/3}\), much smaller than the full number of residues. The last search in this report deliberately tests exponents well beyond this sufficient bound for exclusion.
+
+For a numerical check, \texttt{fraction\_bound.py} enumerates reduced fractions satisfying \(a^2 b\le 9(\lfloor\sqrt Q\rfloor+1)\) with positive sizes \(a>b\), using both signs and restricting to units. It keeps only positive bounds from Theorem~\ref{fractions} and counts classes up to rotation and inversion. In dimensions \(23,37,47,53\) this gives \(71,\ 1{,}944,\ 20{,}063,\ 80{,}941\) distinct exclusions, respectively. In every dimension of the complete rank census below, each computed lower bound was checked against the measured defect.

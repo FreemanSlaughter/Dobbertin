@@ -1,0 +1,78 @@
+\section{A cubic family with large rank}\label{sec:offset}
+One of the largest ranks among the tested powers outside run classes occurs at the cubic exponent obtained by increasing the Welch shift by one. Its limiting rank can be calculated.
+
+\begin{theorem}\label{thm:offset}
+Let \(n=2m+1\), \(q=2^n\), \(\tau=2^{m+1}\), and \(d=\tau+3\). As \(n\) tends to infinity through odd integers,
+\[
+ \operatorname{rank}H_d=\frac{77}{240}q+O(q^{3/4}).
+\]
+In particular this rank lies strictly below that of the run of length three for all sufficiently large odd \(n\).
+\end{theorem}
+\begin{proof}
+On \(\mathbb F_q\), raising to \(\tau\) twice is squaring. Thus \(u=x^\tau+x\) parametrizes the trace-zero elements once per pair \(\{x,x+1\}\), and \(x^2+x=u^\tau+u\). The derivative is
+\[
+ x^d+(x+1)^d=1+(x^\tau+x)(x^2+x+1)=1+f(u),\qquad
+ f(u)=u^{\tau+1}+u^2+u .
+\]
+Write \(r_s\) for the number of trace-zero roots of \(f(u)=s\). For \(s\ne0\), each root gives \(U=u^\tau\), \(S=s^\tau\) satisfying
+\[
+ U=u+1+s/u,\qquad u^2=U+1+S/U .
+\]
+Eliminating \(U\) gives
+\[
+ P(X)=X^5+(s+1)X^3+SX^2+sX+s^2.
+\]
+For \(s=0\) the only solution is zero since \(u^\tau+u=1\) is impossible by trace. Thus all \(r_s\le5\).
+
+\smallskip
+\noindent\textbf{The two-parameter family.}
+Temporarily let \(s,S\) be independent indeterminates. Work above the open set \(sS(S+s)(S+s^2)\ne0\). The quintic is separable there, since \(P'(X)=(X^2+1)(X^2+s)\) and substitution of \(X=1\), \(X^2=s\) gives \(S+s^2\), \(s(S+s)\), respectively. Each root \(u\) is nonzero and gives a nonzero \(U=u+1+s/u\) satisfying \(u^2=U+1+S/U\), by reversing the elimination. Thus the five roots give five distinct \(U\)'s, the roots of the same quintic with parameters \((S,s^2)\).
+
+The geometric Galois group is \(S_5\). Indeed the expression for \(S\) in terms of \(X\) over \(\overline{\mathbb F}_2(s)\) is a rational function of degree five, so the group is transitive. Embed the base in \(k((t))\) with \(k=\overline{\mathbb F_2(s)}\) and \(S=t^{-3}\). Substitute \(X=t^{-1}Y\) and multiply by \(t^5\). Modulo \(t\) the polynomial is \(Y^5+Y^2\). Its three simple nonzero roots lift and give three roots \(X\) of valuation \(-1\). The other two have valuation \(3/2\) by the Newton polygon. They generate a ramified separable quadratic extension, whose involution exchanges them and fixes the other three roots. This gives a transposition in the geometric group. A transitive group of prime degree containing a transposition is the full symmetric group, since the graph of the conjugate transpositions has components of equal size and hence is connected.
+
+Let \(K\) be the geometric splitting field with roots \(u_i\) and corresponding \(U_i\), for \(1\le i\le5\). For \(1\le j\le4\), the \(2j\) classes
+\[
+ u_1,\ldots,u_j,U_1,\ldots,U_j\quad\text{in }K/\{z^2+z:z\in K\}
+\]
+are linearly independent over \(\mathbb F_2\). Indeed, in the above local extension normalize the valuation so the three large roots have valuation \(-2\) and the other two have valuation \(3\). For those two the \(U_i\) have valuation \(-3\), while the other three \(U_i\) have valuation \(-2\). By the Galois group we may choose any pair for the two small roots. In a putative relation, extend coefficients by zero to all five indices. If two coefficients of the \(U_i\)'s differ, the sum has a pole of order three for the corresponding valuation, impossible for \(z^2+z\). Thus all these coefficients vanish. Finally the substitution
+\[
+ (s,S,u_i,U_i)\longmapsto(S,s^2,U_i,u_i^2)
+\]
+defines an embedding of the splitting field into itself. Indeed it takes a splitting field to a splitting field over the image of the base, and the full symmetric group permits the indicated ordering. Applying it to the remaining relation proves that the coefficients of the \(u_i\)'s vanish too.
+
+For \(1\le j\le4\), take the surface \(X_j\) of ordered lists of \(j\) distinct roots of \(P\) over the indicated open set and adjoin coordinates
+\[
+ A_i^2+A_i=u_i,\qquad B_i^2+B_i=U_i\qquad(1\le i\le j).
+\]
+This is a smooth geometrically irreducible surface over \(\mathbb F_2\). Indeed the cover of ordered roots is finite \'etale and geometrically connected by the symmetric group action. The further Artin--Schreier cover is geometrically connected by the independence just proved, which holds even after extending to the full splitting field.
+
+\smallskip
+\noindent\textbf{Counting points.}
+On \(X_j\) the substitution above together with \((A_i,B_i)\mapsto(B_i,A_i^2)\) defines a morphism \(J\). The base open set is preserved, and \(J^2\) is coordinatewise squaring. By Lemma~\ref{lem:twistedtrace} with \(\ell=2,\ u=m,\ \Psi_0=J\), the count of fixed geometric points of \(J^n\) is \(q+O(q^{3/4})\). All these surfaces and maps are independent of \(n\).
+
+Each such point is rational over \(\mathbb F_q\) since \(J^{2n}\) is coordinatewise \(q\)-th powering. The fixed condition is then equivalent to \(J\) acting by coordinatewise \(\tau\)-th powering, since \(J^n=J\circ\mathrm{Fr}_m\). Thus \(S=s^\tau\), \(U_i=u_i^\tau\), \(B_i=A_i^\tau\). Conversely every ordered list of distinct trace-zero solutions of \(f(u)=s\) gives exactly \(2^j\) fixed points by choosing the \(A_i\)'s. The excluded base values are precisely \(s=0,1\), as \(\gcd(m,n)=\gcd(m+1,n)=1\). They contribute only \(O(1)\) to all counts. Consequently
+\[
+ C_j:=\sum_s\binom{r_s}{j}=\frac{q}{2^j j!}+O(q^{3/4}),\qquad 1\le j\le4 .
+\]
+For an allowed \(s\), four distinct solutions force a fifth. The fifth root is the sum of the other four, hence rational and of trace zero. The lists of five roots \(u_i^\tau\) and \(U_i\) of the transformed polynomial agree as sets. Agreement at four indices forces agreement at the last. Thus \(C_5=C_4/5+O(1)\). The parity identity gives
+\[
+ \operatorname{rank}H_d=\sum_{j=1}^5(-2)^{j-1}C_j
+ =q\left(\frac12-\frac14+\frac1{12}-\frac1{48}+\frac1{120}\right)+O(q^{3/4}).
+\]
+The rank of the run of length three is \(5q/12+O(\sqrt q)\), which proves the comparison.
+\end{proof}
+
+\paragraph{An effective comparison.}
+For \(j=2,3\) the surface can be given in \(3+3j\) affine variables \(s,S,u_i,A_i,B_i,w\) by \(3j+1\) equations of degree at most nine. Use \(P(u_i)=0\), \(A_i^2+A_i=u_i\), \(u_i(B_i^2+B_i)=u_i^2+u_i+s\), and
+\[
+ w\,sS(S+s)(S+s^2)\prod_{i<k}(u_i+u_k)=1.
+\]
+Thus Lemmas~\ref{lem:affinebetti} and~\ref{lem:twistedtrace} give
+\[
+ |2^j j!C_j-q|\le 48\cdot14^{23}q^{3/4}+2^{j+1}j!\binom5j,
+\]
+where the last term allows both exceptional fibers. Since \(C_1=q/2\) and \(r\bmod2\le r-2\binom r2+4\binom r3\) for all \(r\ge0\), this yields
+\[
+ \operatorname{rank}H_d\le q/3+16\cdot14^{23}q^{3/4}+120 .
+\]
+This is below the length-three lower bound \(5q/12-\sqrt q/2-1/12\) for odd \(n\ge385\).

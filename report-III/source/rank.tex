@@ -1,0 +1,63 @@
+\section{From the full matrix to a prime-dimensional test}\label{universal}
+
+Let \(K=\mathbb F_{2^n}\). For \(d>0\), write \(D_d(x)=x^d+(x+1)^d\) and let \(r_b\) count the unordered pairs \(\{x,x+1\}\) with value \(b\). By scaling, the power is almost perfect nonlinear (APN) exactly when every \(r_b\le1\). We recall the binary criterion from the second report to fix notation.
+
+Put \(n\ge2,\ q=2^n,\ M=q-1,\ L=q/2\). For \(d>0\) define \(\rho(0)=0\) and, for \(a>0\), let \(\rho(a)\) be the representative of \(da\bmod M\) in \(\{1,\ldots,M\}\). For \(0<k<M\), compute one bit \(p_k\) as follows.
+\begin{enumerate}\tightlist
+\item Split the set bits of \(k\) into two disjoint parts \(u,v\), counting unordered splits once and allowing an empty part. Identify the parts with the corresponding integers.
+\item Count the splits for which the bitwise union of \(\rho(u)\) and \(\rho(v)\) equals \(M\), excluding \(\rho(u)=\rho(v)=M\). Take the parity of this count.
+\end{enumerate}
+Set \(p_0=0\).
+
+\begin{theorem}
+The binary Hankel matrix \(H=(p_{i+j})_{0\le i,j<L}\) has rank equal to the number of derivative values attained on an odd number of unordered input pairs. In particular \(x^d\) is APN if and only if \(\det H=1\).
+\end{theorem}
+\begin{proof}
+List the derivative values \(b_1,\ldots,b_L\) once per pair \(\{x,x+1\}\), with repetitions. In characteristic two,
+\[
+ \sum_{s=1}^L b_s^k=\sum_{x\in\mathbb F_q}x\big(x^d+(x+1)^d\big)^k.
+\]
+Use the constant polynomial one for exponent zero. For \(k=0\) the sum is zero. For positive \(k\) the binomial expansion gives ordered splits by the binary digits of \(k\). Interchange \(x\) and \(x+1\) in one of the two terms for each unordered split. The two weights then sum to one. Its contribution is
+\[
+ \sum_x x^{\rho(u)}(x+1)^{\rho(v)} .
+\]
+Writing \(a=\rho(u), b=\rho(v)\), geometric summation selects the term \(x^M\) exactly when \(M-a\) is a bit subset of \(b\), equivalently the stated union condition. A second term \(x^{2M}\) occurs only for \(a=b=M\), cancelling the first. The constant term sums to zero. Thus the moment is \(p_k\).
+
+Delete pairs of equal values from the list until all remaining entries are distinct. Let \(V\) have rows \((1,b,\ldots,b^{L-1})\) for the remaining entries. Then \(H=V^{\mathsf T}V\). By the Vandermonde determinant \(V\) has full row rank, hence \(V^{\mathsf T}\) is injective. Thus the rank is the remaining list length, and the rank is unchanged on passing from \(\mathbb F_q\) to \(\mathbb F_2\). It equals \(L\) precisely when the original list had no repetitions.
+\end{proof}
+
+Write \(H_d=H\) and
+\[
+ \Delta_d=L-\operatorname{rank}H_d=2\sum_b\lfloor r_b/2\rfloor .
+\]
+A collision is thus a certificate of singularity. Rotation of \(d\) modulo \(M\) applies Frobenius to the output, preserving the multiplicity distribution. For a unit \(d\), replacing it by its modular inverse \(e\) also preserves the distribution. A pair with \(b=x^d+(x+1)^d\ne0\) gives the pair \(\{x^d/b,(x+1)^d/b\}\) for the inverse with value \(b^{-e}\), and this operation is reversible. In odd dimension only units can be APN, since \(D_d(x)=0\) has \(\gcd(d,M)-1\) solutions and \(3\nmid M\).
+
+\subsection*{Compression by Frobenius}
+Now let \(n\) be an odd prime, \(d\) a unit, and \(s=(L-1)/n\). Let \(I\) contain one representative of each doubling orbit modulo \(M\), including zero. There are \(2s+1\) such indices. Form the binary matrix
+\[
+ B_{ij}=\sum_{h=0}^{n-1}p_{(i+2^h j)\bmod M},\quad i,j\in I,
+\]
+where the whole subscript is reduced modulo \(M\).
+
+\begin{theorem}\label{compression}
+Writing \(R=\operatorname{rank}B\), one has
+\[
+ \operatorname{rank}H_d=n R-(n-1)(r_1\bmod2),\qquad
+ x^d\ \text{APN}\quad\Longleftrightarrow\quad R=s+1.
+\]
+In fact \(r_1\bmod 2\) is the parity of the sum of the \(p_i\) over \(i\in I\).
+\end{theorem}
+\begin{proof}
+The derivative values are nonzero. Let \(z\) range over the Frobenius orbits on \(K^*\), using one element per orbit. Form the square evaluation matrix \(V\) with entries \(V_{iz}=\operatorname{Tr}(z^i)\). Its rows are a basis. Indeed as polynomials on \(K^*\), the trace sums have disjoint nonempty exponent supports modulo \(M\), with the constant row one since \(n\) is odd. A linear combination that vanishes at the representatives vanishes on every orbit, so its degree-\(<M\) representative is zero.
+
+Every output orbit has odd size and constant multiplicity, so the Gram matrix \(V\operatorname{diag}(r_z\bmod2)V^{\mathsf T}\) equals the sum of trace products over the original list. Expanding the two traces and using \(p_{2k}=p_k\) modulo \(M\) gives exactly \(B\). Consequently \(R\) is the number of odd-multiplicity orbits. Only the orbit of one has length one, yielding the first formula. Also \(\sum_{k\bmod M}p_k=r_1\bmod2\) by geometric summation, and grouping into odd orbits gives the last assertion.
+
+There are exactly \(s+1\) input-pair orbits. The pair \(\{0,1\}\) is fixed. A different pair could be fixed only if \(x^2=x+1\), impossible in odd dimension. If APN holds, the orbit map is injective and preserves orbit lengths, so \(R=s+1\). Conversely \(R=s+1\) gives \(\operatorname{rank}H_d\ge ns+1=L\).
+\end{proof}
+
+For computation one need only take one input pair per orbit, starting with a single copy of one. Toggle the bit of its derivative's orbit. The number of set bits at the end equals \(R\), even when several input orbits map to the singleton. The argument uses the odd size of every input orbit.
+
+\subsection*{A quantitative gap}
+For primes \(n>3\), any nonzero defect is at least \(2n\). Indeed the nontrivial solutions of \(D_d(x)=1\) group in sets of six by the operations \(x\mapsto x+1,\ x\mapsto1/x\), since the three nonzero elements \(1,x,x+1\) can be scaled by any of the three, and the other two ordered either way. No orbit is shorter in the absence of a primitive cube root. Frobenius acts freely on these six-element sets. Otherwise its permutation of a fixed set would have order dividing both \(n\) and six, since it commutes with this regular action of the group of order six. This would fix every element, impossible. Thus \(r_1=1+3nh\) for some \(h\ge0\). If \(h>0\) the singleton alone contributes at least \(3n+1\) to the defect when \(h\) is odd, and at least \(6n\) when \(h\) is even. Otherwise any collision contributes on an entire orbit of length \(n\).
+
+This compression leaves a matrix of order \((2^n-2)/n+1\). The unresolved step for arbitrary primes is to bound its rank strictly below \(s+1\) from the exponent alone outside the six standard families.

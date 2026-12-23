@@ -1,0 +1,50 @@
+\section{Additional searches for unusually large ranks}\label{sec:search}
+
+\paragraph{Nonunits.}
+Write \(M=2^n-1\), \(g=\gcd(d,M)\), \(k=M/g\). There is a general upper bound
+\[
+ \operatorname{rank}H_d\le 2+\binom{k}{2}.
+\]
+Indeed besides the pair containing zero and the possible derivative value zero, all derivative values are sums of two distinct elements of the multiplicative image of size \(k\). This is useful when \(g\) is large. It need not help for small nontrivial \(g\).
+
+Among primes \(7\le n\le23\), the only composite \(M\)'s occur for \(n=11,23\). We computed all nonunit ranks there by two independent methods. Taking one representative per rotation gives the following counts, including \(d=M\), whose rank is two.
+\begin{center}
+\begin{tabular}{rrrr}
+\(n\)&Classes&Maximum rank&Least attaining exponent\\
+\hline
+11&11&684&759\\
+23&7,763&2,682,630&440,625
+\end{tabular}
+\end{center}
+For the other primes in this range \(d=M\) is the only nonunit class. Thus including nonunits leaves the previous full unit census maxima unchanged.
+
+\paragraph{Selected units at \(n=29\).}
+We computed exact ranks for the union of the following classes of units, identifying rotations and modular inverses. The signed triples are \(\pm1\pm2^i\pm2^j\) with \(1\le i<j<n\). The ratios are
+\(\pm(2^i\pm1)/(2^j\pm1)\) with \(1\le i,j<n\), all signs independent. The counts overlap.
+\begin{center}
+\begin{tabular}{lrr}
+Class&Tested&Standard\\
+\hline
+Runs of lengths 1 through 28&28&3\\
+Weight three&126&2\\
+Weight four&812&1\\
+Signed triples&846&30\\
+Binomial ratios&650&28\\
+Union&2,144&30
+\end{tabular}
+\end{center}
+Full rank occurs exactly for the 30 standard classes. The largest nonstandard run rank is \(226{,}881{,}240\), agreeing with the third report. Among the \(2{,}089\) remaining nonstandard classes outside the run classes, the largest rank is \(172{,}255{,}100\) at \(d=32{,}771=2^{15}+3\). The second is \(172{,}229{,}812\) at \(d=53{,}687{,}091\), equivalent to \(-5\). Both limiting coefficients are \(77/240\) by Theorems~\ref{thm:offset} and~\ref{thm:fixedsigned}. This sample does not bound the other units or nonunits at \(n=29\).
+
+\paragraph{Exact parity calculation.}
+The program \texttt{scan.cpp} uses the polynomial-basis fields with tails \(X^2+1\) for \(n=11,29\) and \(X^5+1\) for \(n=23\), verifying irreducibility and the order of a multiplicative generator \(\alpha\). Write \(x/(x+1)=\alpha^a\) for the nontrivial input pairs. Interchanging the pair negates \(a\) modulo \(M\), complementing its bits. Squaring rotates those bits. Thus one may use the nonconstant binary necklaces of weight less than \(n/2\). Each gives one orbit of \(n\) pairs. The two input logarithms are
+\[
+ -\log_\alpha(1+\alpha^a),\qquad a-\log_\alpha(1+\alpha^a).
+\]
+Multiply these by \(d\), exponentiate and add. In a verified invertible linear coordinate system \(z\mapsto (h(z^{2^i}))_i\), the output orbit is represented by a canonical rotation. Toggle a bit per output orbit, including the pair \(\{0,1\}\) separately. Count each surviving nonconstant orbit with weight \(n\) and each of zero and one with weight one, since \(n\) is odd.
+
+\paragraph{Independent check of nonunits.}
+The program \texttt{quotient.cpp} instead writes \(d=gh\) with \(\gcd(h,k)=1\) and uses the ratio \((x+1)/x\). For each nonzero \(s\bmod k\) precompute the multiset
+\[
+ A_s=\{-\log_\alpha(1+\alpha^{s+jk})\bmod k:0\le j<g\}.
+\]
+Put \(t=hs\bmod k\) and write \(\log_\alpha(1+\alpha^{gt})=r+gb\), \(0\le r<g\). For each \(a\in A_s\), the derivative logarithm is \(r+g(b+ha)\). The output can therefore be indexed by \(r\) and \(a+h^{-1}b\bmod k\). Restrict to \(1\le t\le k/2\), since reversing the pair negates \(t\). For \(r\ne0\) take just the least doubling representative of \(r\bmod g\). All such orbits have length \(n\), so no further identification is needed in each retained block. For \(r=0\) take one \(t\) per orbit under sign and doubling, and identify the second output index under doubling. The case \(s=0\) contributes exactly \((g-1)/2\) pairs to derivative zero. The pair containing zero again contributes to derivative one. This computes the same ranks using a different partition of both input and output.

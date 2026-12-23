@@ -1,0 +1,28 @@
+\subsection*{Dense candidates far from small signed fractions}
+For each of four odd primes \(n\), put \(M=2^n-1\). To test exponents for which the small-fraction approach has limited reach, we used the score
+\[
+ S(d)=\min |ab|\max(|a|,b),\qquad a\equiv 2^u d b\pmod M,
+\]
+over coprime odd integers \(a,b\) with \(b>0\) and \(0\le u<n\). For unit \(d\), such \(a,b\) are both coprime to \(M\), so the score is invariant under rotation and inversion. We sampled 30,000 units per prime by rejection from uniform pseudorandom binary words. We kept one representative per rotation and inversion orbit and required both the exponent and its inverse to have at least \(\lfloor n/3\rfloor\) zeros and at least that many ones. In each dimension we tested the 100 highest scoring retained orbits, none standard. All 400 have verified derivative collisions.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(n\)& Retained orbits & Range of \(S(d)/M^{3/2}\) tested & Most pairs tried \\
+\midrule
+37 & 28,817 & 0.021972 to 0.040229 & 229,480 \\
+41 & 29,327 & 0.019508 to 0.046564 & 739,984 \\
+43 & 29,220 & 0.019054 to 0.037210 & 1,346,189 \\
+47 & 29,534 & 0.017236 to 0.037976 & 5,191,022 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For each \(e=2^u d\bmod M\) the search uses convergents \(k/b\) of \(e/M\), testing \(a=eb-kM\). The scores of the selected candidates are exact. In fact the largest computed score in each sample satisfies \(S^{2/3}<M/2\). Any improvement would have \(|ab|\le S^{2/3}\), whence
+\[
+ \left|\frac{e}{M}-\frac{k}{b}\right|
+ =\frac{|ab|}{Mb^2}<\frac1{2b^2}.
+\]
+Coprimality gives \(\gcd(k,b)=1\), so Legendre's continued fraction theorem already includes that convergent.
+
+The files in \texttt{dense/} include the reproducible sampler and a search using a hash invariant under Frobenius to locate conjugate derivative values. The independent script \texttt{verify.py} checks the scores and verifies irreducibility, distinct input pairs and equality of their derivatives directly. This is a targeted sample of dense exponents and gives no completeness claim in these dimensions.

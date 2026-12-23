@@ -1,0 +1,54 @@
+\section{A binary obstruction for arbitrary inverse restrictions}\label{generalinverse}
+
+The next theorem uses no hypothesis on the family of the smaller-field exponent. A cyclic word has isolated ones if no two ones are adjacent, including across the last and first positions.
+
+\begin{theorem}\label{isolatedbits}
+Let \(m\ge5\) be odd and \(q=2^m\). If \(x^d\) is APN over \(\mathbb F_{q^2}\), its residue modulo \(q-1\) is a unit, and the least positive representative of
+\[
+ w=d^{-1}\pmod{q-1}
+\]
+has two cyclically adjacent ones in its \(m\)-bit expansion. This necessary condition applies for every such \(m\) with \(2m\) dividing the ambient dimension.
+\end{theorem}
+
+\subsection*{A partition into triples}
+The restriction to \(\mathbb F_q\) is APN. It is a permutation because \(3\nmid q-1\) and \(D_d(x)=0\) has \(\gcd(d,q-1)-1\) solutions there. Let \(I\) be the image of \(D_w\) in \(\mathbb F_q\); it has \(q/2\) nonzero elements. Indeed the inverse of an APN permutation is APN, and \(b\mapsto b^{-w}\) takes the image of \(D_d\) on the subfield onto \(I\). If \(u=x^d,v=(x+1)^d,b=u+v\), then \(D_w(u/b)=b^{-w}\).
+
+On the other \(q\) inputs with \(x^q=x+1\), the derivative \(D_d\) belongs to \(\mathbb F_q\), so must hit each value outside its subfield image exactly twice. Put \(z=(x+1)/x\in\mu_{q+1}\setminus\{1\}\), where \(\mu_j\) is the group of \(j\)-th roots of unity. Zero occurs just when \(z^d=1\), so \(\gcd(d,q+1)=3\). Write
+\[
+ N=(q+1)/3,\quad C(z)=z+z^{-1},\quad J=\mathbb F_q^*\setminus I.
+\]
+Since \(D_d(x)^2=C(z^d)/C(z)^d\) and \(I\) is stable under squaring, the values
+\[
+ D_d(x)^{-2w}=\frac{C(z)}{C(z^d)^w}
+\]
+run through \(J\) once when we omit zeros and identify \(z,z^{-1}\).
+
+For each \(t=z^d\in\mu_N\setminus\{1\}\), taken up to inversion, group the three values obtained from \(z,\omega z,\omega^2z\) with \(\omega\) a primitive cube root. Their numerators are the three roots of \(X^3+X+C(z^3)\). Thus each triple has sum zero and second elementary symmetric function \(C(t)^{-2w}\). In particular, writing \(e_2\) for the second elementary symmetric function, we have
+\[
+ e_2(J)=\left(\sum_{t\in(\mu_N\setminus\{1\})/{\sim}} C(t)^{-w}\right)^2, \tag{T}
+\]
+where \(t\sim t^{-1}\) identifies inversion orbits.
+
+\subsection*{The left side for small weight}
+Suppose the ones in \(w\) are isolated, so that \(\mathrm{wt}(w)\le(m-1)/2\). Choose a binary linear complement to \(\mathbb F_2\) in \(\mathbb F_q\). Evaluation of \(D_w\) on this \((m-1)\)-dimensional space lists \(I\) without repetitions. It is a polynomial in the binary coordinates of degree at most \(\mathrm{wt}(w)-1\), since the highest term cancels in forming the derivative. Put \(k=m-1\). The degree is strictly less than \(k/2\).
+
+For a polynomial of this degree on the binary \(k\)-cube, the sum and the second elementary symmetric function of its value list vanish. For the sum, every monomial occurs an even number of times. For the second function, two distinct monomials give the product of their sums minus the sum of their product, all zero since the product degree is less than \(k\). Each repeated monomial of degree \(j\) gives a multiple of \(\binom{2^{k-j}}2\), even since \(k-j\ge2\). Hence \(e_2(I)=0\) and \(\sum I=0\). From \(\prod_{x\in\mathbb F_q^*}(X+x)=X^{q-1}+1\) it follows that \(e_2(J)=0\).
+
+\subsection*{The right side for isolated ones}
+The values \(y=1/C(t)\) for nonidentity \(t\in\mu_{q+1}\) up to inversion are precisely the elements with absolute trace \(T(y)=1\). This follows from the quadratic \(t^2+t/y+1=0\), which is irreducible over \(\mathbb F_q\) exactly when \(T(y^2)=1\). Let \(P_N\) be the Dickson polynomial characterized by \(P_N(C(t))=C(t^N)\). On these \(y\), \(P_N(1/y)\) is zero for \(t\in\mu_N\) and one otherwise, since \(t^N\in\mu_3\). Therefore the inner sum in (T) is
+\[
+ \sum_{y\in\mathbb F_q^*} T(y)y^w(1+P_N(1/y)).
+\]
+Its value is unchanged by cyclically rotating \(w\) because the arguments \(y\) of the original sum are permuted by squaring. Rotate to make \(w=2x\) even. Write \(m=2r+1\) and \(E=(q-2)/6=1+4+\cdots+4^{r-1}\). Choose the rotation so \(w\) has both top and bottom bits zero, since an odd cyclic word with isolated ones has two adjacent zeros. Then \(x\) has at most \(2r-1\) bits, so \(x\le E\) by taking the largest alternating word.
+
+Now \(1\le w+2^i\le 2E+q/2<q-1\) for \(0\le i<m\), and \(P_N\) has only odd powers of degree at most \(N<q-1\). Finite geometric summation therefore keeps only the coefficient of degree \(2x+1\) in \(P_N\), coming from \(i=0\). This coefficient is
+\[
+ \binom{E+x}{2x}\pmod 2.
+\]
+Indeed the recurrence \(P_0=0,\ P_1=X,\ P_{j+2}=XP_{j+1}+P_j\) over \(\mathbb F_2\) gives
+\(P_N=\sum_{j=0}^E\binom{N-1-j}{j} X^{N-2j}\)
+by Pascal's identity. Take \(j=E-x\).
+
+To see that the binomial is odd, it suffices that \(2x\) and \(E-x\) have disjoint binary supports. Induct on \(r\), the case \(r=1\) being immediate. Write \(E=4E'+1\) and \(x=4y+b\), with \(b=0,1,2\) since adjacent ones are forbidden. For \(b=0,1\) the two low bits are disjoint and the higher ones reduce to \(2y,E'-y\). For \(b=2\), \(y\) is even, so \(E'-y\) is odd. The two low bits are again disjoint and the higher bits reduce to \(2y+1,E'-y-1\). These are disjoint by the same induction, since the extra one in \(2y+1\) meets the cleared low bit of \(E'-y-1\). This proves the inner sum in (T) equals one, contradicting \(e_2(J)=0\). Restriction to dimension \(2m\) gives the last assertion of Theorem~\ref{isolatedbits}.\hfill\(\square\)
+
+In particular, the inverse of a Gold exponent with reduced index at least two cannot be the restriction, up to Frobenius. The two set bits are nonadjacent. The inverse cube requires a different argument.

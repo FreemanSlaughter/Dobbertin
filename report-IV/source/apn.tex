@@ -1,0 +1,66 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Single runs and extremal ranks}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research note / IV}
+\fancyfoot[L]{\small\color{ink}Single runs and extremal ranks}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+{\huge\bfseries\color{ink} Single runs and extremal ranks\par}
+\vspace{3pt}
+{\large\color{teal} Fourth report on Dobbertin's APN power conjecture\par}
+\vspace{10pt}
+\textbf{Main results.} As $n$ grows through odd primes, we classify the APN status of $2^t-1$ for all but $O(n^{89/90})$ lengths $t$. We also give a rank bound for every exponent $d\equiv3\bmod4$ outside the runs once the field is large enough relative to $d$. A separate computer-assisted argument establishes the standard-family classification for every exponent supported on eleven consecutive cyclic bit positions, in every odd prime dimension.
+
+\subsection*{Two questions}
+For $q=2^n$, put $K=\F_q$. Count the unordered pairs $\{x,x+1\}$ in $K$ with $x^d+(x+1)^d=b$ by $r_b$. Let $W(d)$ be the number of $b$ for which $r_b$ is odd.
+This is the rank of the moment matrix in the preceding report, as recalled below. By scaling, $x^d$ is almost perfect nonlinear (APN) if and only if $W(d)=q/2$.
+
+Identify exponents under multiplication by two modulo $q-1$ and under inversion when defined. The six standard families are Gold, Kasami, Welch, Niho, inverse and Dobbertin~\cite{two}. The following statements together would settle Dobbertin's conjecture in prime dimensions $n\ge7$.
+\begin{enumerate}
+\item The largest $W(d)$ outside the standard families is attained by a single cyclic run of ones, represented by $d=2^t-1$.
+\item The only APN runs are $t=2,(n+1)/2,n-1$.
+\end{enumerate}
+The first statement is the extremal rank conjecture suggested by the earlier computations. The second is the single-run problem.
+
+\subsection*{What this report establishes}
+\input{front}
+\textbf{Status.} Both general statements remain open. No counterexample was found. This research draft makes no claim of priority and has not been independently peer reviewed.
+\clearpage
+\input{setup}
+\input{galois}
+\input{trace}
+\input{density}
+\input{barrier}
+\input{fixed}
+\input{sidon}
+\clearpage
+\input{bounded}
+\input{offset}
+\input{negative}
+\input{search}
+\input{data}
+\clearpage
+\input{refs}
+\end{document}

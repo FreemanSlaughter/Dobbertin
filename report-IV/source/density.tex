@@ -1,0 +1,115 @@
+\section{A classification for a density-one set of lengths}
+\label{sec:density}
+Let $1\le\ell<n$, $\ell t=kn+r$, $0<s=|r|$, $\gcd(\ell,k)=1$, $\ell s<n$, and define
+\[
+ w=\max(0,\ell,r)-\min(0,\ell,r).
+\]
+We have $\gcd(\ell,r)=1$ since $n$ is prime. The case $r=\ell$ would imply $t=1$ modulo $n$, which is excluded.
+
+\begin{theorem}\label{thm:tuple}
+For $i\ge w$ one has $T_i=0$. For $2\le i<w$,
+\[
+ \left|\frac{T_i}{q}-1\right|
+ \le 2^{C(i+1,\ell,s)-n/(2\ell)}.
+\]
+In particular, a relation of width at least three with $n>2\ell(21\ell+12s+19)$ rules out APN.
+\end{theorem}
+\begin{proof}
+We supply the geometric irreducibility and dimension used in the signed shift argument. Set $h=i+1$. For $r>0$ start with a vector representing $P_0$, and rescale the next point at each step so that it equals $X^2+u_jX$ on the preceding vector, coordinatewise. Both coefficients of each edge are nonzero, so this choice exists and is unique. For the final edge the resulting vector must equal $v$ times the $2^r$ power of the starting vector. Thus its starting coordinates are independent roots of the first polynomial of Lemma~\ref{lem:pathgroup}.
+
+For $r<0$ start with a vector for $P_{\ell-1}$. Apply $\mathrm{Fr}_s$ to it, then take the final edge first and proceed through the other edges in order. This time normalize each step to $X+u_jX^2$. After $\ell$ steps the result equals $v$ times the original vector. This gives exactly the second polynomial of the lemma.
+
+In either description all $u_j$ and $v$ are nonzero. The degree stays $2^w$ everywhere on this torus because $r\ne\ell$, and the linear coefficient does not vanish. Conversely, starting from independent roots, independence persists at every step. A binary relation would propagate to the final vector and contradict independence at the start. The maps consequently give valid edges with both coefficients nonzero. These constructions are inverse algebraic maps between the parameter space with an ordered independent $h$-tuple of roots and $U\times\mathbb G_m$. The extra coordinate records the first component of the starting vector. The coefficients are recovered regularly by solving in the first two coordinates, whose two-by-two Moore determinant is nonzero. This also covers $\ell=1$.
+
+For $h>w$ the space is empty. Otherwise Lemma~\ref{lem:pathgroup} gives geometric irreducibility, and the finite \'etale projection to the $(\ell+1)$-dimensional parameter torus shows that $\dim U=\ell$. The fixed points from the signed shift argument count $T_i$ exactly, with $v$ in $L_v$ equal to $1+a$ in the normalized edge notation. This proves the estimate. Substituting $h=3$ into (B) proves the last assertion.
+\end{proof}
+
+\subsection*{Rank from the counts}
+Write $D_i=\prod_{a=1}^i(2^a-1)$ and
+\[
+ c_j=\sum_{i=1}^j\frac{(-1)^{i+1}}{2^iD_i},\qquad
+ S_j=\sum_{i=1}^j\frac{(-1)^{i+1}T_i}{q\,2^iD_i}.
+\]
+Since $|\GL_i(2)|=2^{\binom i2}D_i$, binary subspace inclusion-exclusion gives
+\[
+ R_t-1/q=S_{w-1},\qquad
+ S_{2a}\le R_t-1/q\le S_{2a-1}\quad(a\ge1).
+\]
+Indeed for $k>0$ the partial sum of $(-1)^{i+1}2^{\binom i2}\binom{k}{i}_2$ for $1\le i\le j$ equals $1+(-1)^{j+1}2^{\binom{j+1}2}\binom{k-1}{j}_2$, by the Gaussian binomial recurrence. For $k=0$ the sum is zero.
+
+For any fixed primitive relation $(\ell,r)$ of width $w\ge2$, as $n$ runs through large primes with $t\equiv r/\ell\bmod n$, we obtain
+\[
+ R_t=c_{w-1}+O_{\ell,r}(2^{-n/(2\ell)}).
+\]
+The same main term therefore holds for the reciprocal length as well, since exchanging the two integers and, if necessary, changing both signs preserves the width. This does not prove exact equality at finite $n$.
+
+\subsection*{Counting the exceptions}
+For $A\ge2$ an integer, call a length covered at $A$ if a reduced fraction $k/\ell$ gives
+\[
+ 1\le\ell\le B=\sqrt n/64,\qquad 0<|\ell t-kn|\le n/(A\ell).
+ \tag{C}
+\]
+The fraction may equal zero or one.
+\begin{lemma}\label{lem:cyl}
+For fixed $A$ the number of uncovered $t$ in $2\le t<n$ is $O_A(n^{1-\delta})$ whenever $0<\delta<1$ and
+\[
+ A^\delta\left(1-\frac1{A+1}\right)^{1-\delta}\le1 .
+\]
+\end{lemma}
+\begin{proof}
+Take $n$ large enough that $B\ge1$. Use the simple continued fraction of $t/n$ ending in a digit greater than one. Stop at the first convergent whose denominator exceeds $B$. Such a step exists since the last denominator is $n$. All digits up to and including this step must be at most $A$ for an uncovered length. Otherwise the previous convergent $k/\ell$, starting with $0/1$, satisfies (C) by the error bound $|t/n-k/\ell|\le 1/(a_{\rm next}\ell^2)$.
+
+Consider the subintervals of $(0,1)$ given by such prefixes, allowing all continuations. For successive denominators $b',b$ the interval length is $1/(b(b+b'))$, by the determinant-one formula for consecutive convergents. With $x=b'/b\in[0,1]$, the relative lengths of the children with next digit $a$ are
+\[
+ p_a=\frac{1+x}{(a+x)(a+1+x)}.
+\]
+Their sum over $1\le a\le A$ is at most $1-1/(A+1)$ by telescoping. Concavity gives $\sum_{a\le A}p_a^{1-\delta}\le1$ by hypothesis. Iterating until stopping, the sum of interval lengths to the power $1-\delta$ is at most one. This is a finite tree since denominators grow at least as fast as Fibonacci numbers.
+
+Each terminal denominator is between $B$ and $(A+1)B$, so each interval has length $L$ between $1/(2(A+1)^2 B^2)$ and $1/B^2$. Endpoints may be included in the upper bound. It contains at most $nL+1=O_A(nL)$ possible grid points $t/n$. Summing and using $L^\delta\le B^{-2\delta}$ proves the claim.
+\end{proof}
+
+\begin{theorem}\label{thm:density}
+Let $n$ tend to infinity through prime values, and let $2\le t<n$.
+\begin{enumerate}
+\item Apart from $O(n^{89/90})$ lengths, the only APN runs have $t\equiv 2,1/2,-1\bmod n$.
+\item Outside a set of $O(n^{299/300})$ lengths and the three APN cases, one has $R_4-R_t>1/10000$, except possibly at
+\[
+ t\equiv 4,\ -3,\ 4/3,\ -1/3,\ 1/4,\ 3/4\pmod n.
+\]
+All six displayed lengths have $R_t=71/168+o(1)$.
+\item For each $\eta>0$, all but $O_\eta(n^{1-\delta_\eta})$ lengths, for some $\delta_\eta>0$, satisfy
+\[
+ |R_t-c_\infty|<\eta,\qquad
+ c_\infty=\sum_{i\ge1}\frac{(-1)^{i+1}}{2^iD_i}
+ =0.42242380982679\ldots .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+For (1) take $A=25$ in (C). Then
+\[
+ \frac{\ell}{n} C(3,\ell,s)
+ \le \frac{21}{4096}+\frac{12}{25}+\frac{19}{64\sqrt n}<\frac12
+\]
+for all sufficiently large $n$. Theorem~\ref{thm:tuple} rules out every width at least three. The primitive relations of width two come from $(\ell,r)=(1,2),(2,1),(1,-1)$, exactly the positive cases. Width one is impossible here. The pair $(A,\delta)=(25,1/90)$ satisfies Lemma~\ref{lem:cyl}.
+
+For (2) use $(A,\delta)=(64,1/300)$, also admissible. Now
+\[
+ \frac{\ell}{n} C(6,\ell,s)
+ \le\frac{39}{4096}+\frac{30}{64}+\frac{37}{64\sqrt n}.
+\]
+The right side stays strictly below $1/2$ for large $n$, so $T_i/q=1+o(1)$ uniformly for $i\le\min(w-1,5)$. If $w=3,4,5$ we get $R_t=c_{w-1}+o(1)$. If $w\ge6$ we get $R_t\le c_5+o(1)$ from $S_5$. Since
+\[
+ c_2=5/12,\quad c_3=71/168,\quad c_4=2129/5040,\quad
+ c_3-c_5=61/312480>1/10000 ,
+\]
+only width four escapes the strict comparison for nonstandard covered lengths. Listing coprime $(\ell,r)$ of width four gives the six residues displayed. Their fixed relations all give the stated limit, including $R_4$ itself.
+
+For (3) choose a fixed even $j$ such that the alternating sums $c_j,c_{j+1}$ are both within $\eta/2$ of $c_\infty$. There are only $O_j(1)$ lengths of width at most $j+1$ for some relation. In (C) replace $64$ in $B$ by a larger fixed constant $b$ as needed, and take $A$ sufficiently large that
+\[
+ 3(2j+5)/b^2+6(j+1)/A<1/2.
+\]
+Lemma~\ref{lem:cyl} holds unchanged except for a constant depending on $b$. Some positive $\delta_\eta$ satisfies its hypothesis. For covered lengths of width at least $j+2$ the bounds on $T_i$ through $i=j+1$ now have uniform relative error $o(1)$. The two partial sums $S_j,S_{j+1}$ prove the assertion.
+\end{proof}
+
+The unresolved lengths include those with no sufficiently close approximation at any of the usable denominators. The width bound alone gives a maximum possible kernel dimension. Existence of an independent triple requires a lower bound on the count, and (B) can be too large when $\ell$ and $s$ both have order $\sqrt n$.

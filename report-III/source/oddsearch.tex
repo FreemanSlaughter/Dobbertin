@@ -1,0 +1,30 @@
+\section{Further searches in odd dimension}\label{sec:oddsparse}
+
+We continue the search in four classes, including prime dimensions where proper subfields offer little help. Representatives in each dimension are taken up to multiplication of the exponent by powers of two modulo \(2^n-1\).
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Class & Dimensions & Orbits & Standard & Excluded\\
+\midrule
+Weight four & \(45,47\) & \(7{,}106\) & \(1\) & \(7{,}105\)\\
+Weight five & \(35,37,39,41,45\) & \(81{,}249\) & \(5\) & \(81{,}244\)\\
+\(2^a+2^b-1\) & odd \(35\le n\le47\) & \(5{,}383\) & \(257\) & \(5{,}126\)\\
+\((2^a+1)(2^b+1)\) & \(53\) & \(325\) & \(0\) & \(325\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The weight-four survivor is \(57\) in dimension 47. Every weight-five survivor is \(241\). These are Kasami powers with parameters 3 and 4 respectively. For the signed class we use \(1\le a<b<n\), identifying any coincidences after rotation. This covers a run of \(a\) ones and one additional bit, including wraparound. The standard cases are identified from the six families, including their inverses when defined.
+
+For the last row, the range \(1\le a<b\le26\) represents the products of two distinct Gold exponents up to rotation of each factor. Replacing \(a\) by \(53-a\) multiplies the product by a power of two. The resulting supports are \(\{0,a,b,a+b\}\). The verifier independently enumerates all pairs \(1\le a<b<53\) with \(a+b\ne53\) and checks the distinct rotation orbits. In particular none of these products is APN.
+
+\subsection*{How the witnesses are found}
+For the signed class, direct expansion gives for \(x\ne0,1\)
+\[
+ D_{2^a+2^b-1}(x)
+ =1+\frac{(x+x^{2^a})(x+x^{2^b})}{x^2+x}.
+\]
+The reciprocals can therefore be computed once per input batch and reused across all choices of \(a,b\). In every class, \(D_d(x^{2^r})=D_d(x)^{2^r}\). Thus a collision up to conjugacy can be converted to an ordinary collision by squaring one input repeatedly. The search can use a finite hash table and overwrite old entries, since every recorded pair is checked directly.
+
+For each exclusion the certificate specifies a divisor \(m\mid n\), a binary polynomial field of degree \(m\) and two inputs \(x,y\) with \(x+y\notin\{0,1\}\). A separate Python program checks the field, evaluates all four original powers and confirms \(D_d(x)=D_d(y)\). A subfield collision suffices by restriction. The \(93{,}800\) certificates cover \(93{,}550\) distinct pairs of dimensions and rotation orbits. The signed class overlaps the fixed-weight rows in 250 exclusions.

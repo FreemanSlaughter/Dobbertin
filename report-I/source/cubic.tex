@@ -1,0 +1,77 @@
+\section{Cubic exponents with a common divisor of the bit positions}
+
+\begin{theorem}\label{cubic}
+Let \(0<i<j<n\) and \(h=\gcd(n,i,j)\). If \(h\ge2\), then \(x^{1+2^i+2^j}\) is not APN on \(\mathbb F_{2^n}\).
+\end{theorem}
+
+Write \(q=2^h\), \(m=n/h\), \(a=i/h\), \(b=j/h\), so \(\gcd(m,a,b)=1\).
+Let \(K=\mathbb F_{q^m}\), \(k=\mathbb F_q\), \(f(x)=x^{1+q^a+q^b}\) and \(D(x)=f(x+1)+f(x)\). We first treat odd \(m\ge5\).
+
+\subsection*{Counting quadratic components}
+For \(c\in k\) expansion gives \(D(x+c)=D(x)+c+c^2\). Write \(C=\{c+c^2:c\in k\}\) and \(V=K/k\) as an additive quotient. If \(f\) were APN, then \(D\) would induce an injection \(V\to K/C\). Indeed, \(D(x)+D(y)=c+c^2\) gives \(D(x+c)=D(y)\) and thus \(x+c+y\in\{0,1\}\).
+
+Put \(N=q^{m-1}\), so \(|V|=N\) and \(|K/C|=2N\). Denote relative trace by \(T:K\to k\) and absolute trace on \(k\) by \(t\). The characters of \(K/C\) have the form \(z\mapsto(-1)^{tT(\alpha z)}\) with \(T(\alpha)\in\{0,1\}\), since \(C=\ker t\) in \(k\). Define
+\[
+ W_\alpha=\sum_{x\in V}(-1)^{tT(\alpha D(x))}.
+\]
+Orthogonality and injectivity give \(\sum_\alpha W_\alpha^2=2N^2\). The trivial character contributes \(N^2\) alone. The Boolean quadratic component \(x\mapsto tT(\alpha D(x))\) has polar equal to \(t\) applied to the alternating \(k\)-bilinear form on \(V\)
+\[
+ A_\alpha(x,y)=T\big(\alpha[(x+x^{q^a})(y+y^{q^b})+(x+x^{q^b})(y+y^{q^a})]\big).
+\]
+If \(A_\alpha\) is nonsingular, so is its absolute trace as an \(\mathbb F_2\)-form, by scaling \(y\) in \(k\). Then \(W_\alpha^2=N\) by expanding the square with the substitution \((x,y)=(x,x+u)\) and using orthogonality for each \(u\ne0\). Thus at least \(N\) characters including the trivial one must have singular polar.
+
+\subsection*{A nonzero Pfaffian}
+Choose a \(k\)-basis of \(V\) and extend scalars to an algebraic closure. Write \(x_s=x^{q^s}\) on \(K\) and extend these linear forms to the scalar extension. They form independent coordinates by linear independence of distinct field embeddings. Differences \(x_s+x_j\) descend to \(V\) since \(k\) corresponds after scalar extension to the diagonal. Indices are modulo \(m\). Thus
+\[
+ A_\alpha=\sum_{s=0}^{m-1}\alpha^{q^s}(x_s+x_{s+a})\wedge(x_s+x_{s+b}),
+\]
+where \(u\wedge v\) denotes the alternating form \(u(x)v(y)+u(y)v(x)\). Let \(P(Z_0,\ldots,Z_{m-1})\) be the Pfaffian of this matrix with \(\alpha^{q^s}\) replaced by indeterminates \(Z_s\). Its square is the determinant. It is homogeneous of degree \((m-1)/2\), and has degree at most one in each \(Z_s\). Indeed, its square has degree at most two in each variable by the rank-two summands and determinant multilinearity.
+
+We claim \(P\ne0\). If \(a,b,a-b\) are all coprime to \(m\), set all \(Z_s=1\). On the full coordinate space, before quotienting by the diagonal, the resulting matrix is circulant with symbol
+\[
+ z^a+z^{-a}+z^b+z^{-b}+z^{a-b}+z^{b-a}
+ =(1+z^a)(1+z^b)(z^{-a}+z^{-b}).
+\]
+The only \(m\)-th root of unity at which it vanishes is \(1\). Since \(m\) is odd these roots are simple, and the radical is exactly the diagonal.
+
+Otherwise consider triples \(E_s=\{s,s+a,s+b\}\). By reordering the three offsets and translating them together we may assume \(g=\gcd(a,m)>1\). This merely relabels triples and preserves each wedge form. Partition the vertices into \(g\) blocks
+\[
+ C_j=jb+\langle a\rangle\quad(0\le j<g)
+\]
+of size \(M=m/g\), possible since \(\gcd(b,g)=1\). Each triple indexed by \(s\in C_j\) joins two consecutive vertices of the cycle of step \(a\) on \(C_j\) to the vertex \(s+b\) of \(C_{j+1}\), with block indices modulo \(g\).
+
+For \(j=0,2,\ldots,g-3\) in order, select \(M-1\) consecutive cycle edges forming a path in \(C_j\), and take their triples. They cover all but one vertex of \(C_{j+1}\). Take one more triple indexed in \(C_{j+1}\) whose pair joins the missing vertex to an already covered vertex. This reaches one vertex of \(C_{j+2}\). All selected triples so far form a connected union. Finally in \(C_{g-1}\) the remaining \(M-1\) vertices form a path after deleting the one covered vertex. Pair them consecutively and take the corresponding triples, each meeting \(C_0\). We have a connected spanning family of \((g-1)M/2+(M-1)/2=(m-1)/2\) triples.
+Set \(Z_s=1\) for these triples and zero otherwise. Their \(m-1\) difference forms form a basis on the quotient, since their common kernel before quotienting is the diagonal by connectivity. In this basis the alternating form is a direct sum of nonsingular two-dimensional forms. This proves the claim in both cases.
+
+\subsection*{Bounding the singular components}
+For either \(c=0,1\), substitute \(Z_{m-1}=c+\sum_{s<m-1}Z_s\) in \(P\). The result is nonzero. Otherwise \(P\) is divisible by \(c+\sum_s Z_s\) and the separate degree bound forces the quotient to have degree zero in every variable, contrary to \(\deg P\ge2\). The substituted polynomial has degree at most two in each variable. Substituting \(Z_s=X^{q^s}\) for \(0\le s<m-1\) preserves nonvanishing since base-\(q\) expansions with digits \(0,1,2\) are unique. The degree is at most
+\[
+ 2\sum_{s=0}^{m-2} q^s = 2(N-1)/(q-1).
+\]
+Every singular \(A_\alpha\) with \(T(\alpha)=c\) gives a root. Write \(s_c\) for the number of singular components with trace \(c\). All nonzero trace values have the same count by scaling \(\alpha\) by \(k^*\). On the full field the nonzero polynomial \(P(X,X^q,\ldots,X^{q^{m-1}})\) has degree at most \((qN-1)/(q-1)\), again by uniqueness of base-\(q\) expansions. Thus
+\[
+ s_0\le\frac{2(N-1)}{q-1},\qquad
+ s_0+(q-1)s_1\le\frac{qN-1}{q-1}.
+\]
+Combining gives
+\[
+ s_0+s_1\le\frac{2(q-2)(N-1)+qN-1}{(q-1)^2}
+ <\frac{(3q-4)N}{(q-1)^2}<N\qquad(q\ge4),
+\]
+contradicting the required count.
+
+\subsection*{Reduction to odd degree}
+Suppose two of the three positions coincide modulo a divisor \(g>1\) of \(m\) with \(g=\gcd(a,m)\) after reordering and translating positions, which amounts to a Frobenius power on outputs. If \(m/g\) is even, take \(u\in\mathbb F_{q^g}\setminus k\). We have \(u^{q^b}\ne u\) since \(\gcd(g,b)=1\), and
+\[
+ D(x+u)+D(x)=(u+u^{q^b})(x+x^{q^a})+u^2+u^{q^b}.
+\]
+The image of \(x\mapsto x+x^{q^a}\) is the kernel of the trace to \(\mathbb F_{q^g}\), by inclusion and dimension. It contains \(\mathbb F_{q^g}\) because \(m/g\) is even. Hence the displayed expression vanishes for some \(x\), contradicting APN.
+
+If \(m\) is a power of two, two positions have even difference, giving just such a \(g\). Otherwise let \(r\ge3\) be its odd part. A repeated position modulo \(r\) gives \(g\) divisible by \(r\) with \(m/g\) an even power of two, again impossible. If the positions are distinct modulo \(r\), restrict to \(\mathbb F_{q^r}\). The reduced offsets still have common gcd one with \(r\). For \(r=3\) the restriction is the norm to \(k\), which cannot be APN since its derivative takes at most \(q\) values. For \(r\ge5\) the odd-degree argument applies. This completes the proof of Theorem~\ref{cubic}.\hfill\(\square\)
+
+\begin{corollary}
+No monomial of binary weight three is APN in even dimension.
+\end{corollary}
+\begin{proof}
+Rotate its three bit positions by a Frobenius power to obtain the exponent \(d=1+2^i+2^j\). In even dimension the field contains \(\mathbb F_4\). If \(3\nmid d\), restriction to this subfield is the identity or squaring and thus fails APN. But \(3\mid d\) requires \(i,j\) both even, so Theorem~\ref{cubic} applies.
+\end{proof}

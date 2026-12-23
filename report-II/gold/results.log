@@ -1,0 +1,26 @@
+l=2 m=5 survivors -1 2
+checked l=2
+l=3 m=7 survivors 0 18
+checked l=3
+l=4 m=9 survivors -1 74
+checked l=4
+l=5 m=11 survivors 0 330
+checked l=5
+l=6 m=13 survivors -1 1322
+checked l=6
+l=7 m=15 survivors 0 5418
+checked l=7
+l=8 m=17 survivors -1 21674
+checked l=8
+l=9 m=19 survivors 0 87210
+checked l=9
+l=10 m=21 survivors -1 348842
+checked l=10
+l=11 m=23 survivors 0 1397418
+checked l=11
+l=12 m=25 survivors -1 5589674
+checked l=12
+l=13 m=27 survivors 0 22366890
+checked l=13
+l=14 m=29 survivors -1 89467562
+checked l=14

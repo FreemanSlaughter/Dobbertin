@@ -1,0 +1,30 @@
+\section{From a run to ordered root tuples}
+
+For any positive $d$ let $H_d$ be the $q/2$ by $q/2$ matrix with entries $\sum_b r_b b^{i+j}$, starting at index zero, where the zeroth power is one. Squaring permutes the list of derivative values, so the entries are binary. Deleting equal values in pairs gives $H_d=V^{\mathsf T}V$, with one row $(1,b,\ldots,b^{q/2-1})$ per remaining value. The Vandermonde matrix $V$ has full row rank, so $V^{\mathsf T}$ is injective and the rank is $W(d)$. Squaring the output preserves this number. For a permutation power, its inverse with exponent $e$ sends the input pairs $\{x^d/b,(x+1)^d/b\}$ to differences $b^{-e}$ whenever the original derivative is $b$. This operation is reversible and $b$ cannot be zero, so inversion preserves the rank as well.
+
+Use $2\le t<n$ and $n\ge7$ prime. For the run $d=2^t-1$, away from $x=0,1$ the derivative is
+\[
+ \frac{x^{2^t}+x}{x^2+x}.
+\]
+Thus with $L_v(X)=X^{2^t}+vX^2+(1+v)X$ and
+$k_v=\dim_{\F_2}\ker(L_v|_K)-1$, we have
+\[
+ r_v=2^{k_v}-1+[v=1],\qquad k_0=k_1=0.
+\]
+Indeed the roots include $0,1$ and the two special kernels are just $\F_2$, by primality of $n$. Put $R_t=W(2^t-1)/q$. Then
+\[
+ qR_t=1+\#\{v:k_v>0\}.
+\]
+An ordered list $1,x_1,\ldots,x_i$ of independent kernel elements is equivalent to choosing $i$ independent elements in the quotient by $\F_2$ and then taking lifts. Write $T_i$ for the count summed over all $v$. In terms of the number $\binom{k}{i}_2$ of $i$-spaces in a binary $k$-space,
+\[
+ T_i=2^i|\GL_i(2)|\sum_v\binom{k_v}{i}_2,\qquad T_1=q-2.
+\]
+In particular, $T_2>0$ proves a derivative collision. Our goal is to show $T_i$ is close to $q$ for several small $i$, even when $t$ grows. This will give a quantitative upper bound on $R_t$.
+
+\subsection*{Three positive cases and a reflection}
+Length two is the Gold cube. The length $(n+1)/2$ is inverse Gold since $(2^{(n+1)/2}-1)(2^{(n+1)/2}+1)\equiv1\bmod(q-1)$. Length $n-1$ is a rotation of inversion, APN in odd dimension. Length one is linear and the full run is constant on $K^*$. The same positive cases exhaust dimensions three and five by inspection, allowing coincidences.
+
+We will use $R_t=R_{n+1-t}$. The trace adjoint of $aX^{2^t}+bX^2+cX$ followed by squaring is $a^{2^{n+1-t}}X^{2^{n+1-t}}+bX+c^2X^2$. This bijects coefficient triples with $abc\ne0$ and preserves kernel dimension. Marking a nonzero root multiplies each count by $2^{\dim\ker}-1$. Substituting that root times $X$ and dividing by the new leading coefficient gives $L_v$ with $v\ne0,1$, with exactly $(q-1)^2$ antecedents given by the marked root and $a$. This proves the reflection, since the special kernels have dimension one on either side.
+
+\section{Counting with a short integer relation}
+A congruence $\ell t\equiv r\bmod n$ lets us replace the large Frobenius power by a path with $\ell$ steps and one twist by $|r|$ squarings. The proof uses three ingredients. We show that the space of paths is geometrically irreducible, express the desired count as a fixed point count, and bound the cohomology uniformly. The letter $h$ in the next lemma is local to that lemma. We later call this integer the width $w$ of a relation.

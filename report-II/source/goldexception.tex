@@ -1,0 +1,52 @@
+\subsection*{A power sum eliminates the exceptional parameter in every dimension}
+
+Let \(\ell\ge2\), \(m=2\ell+1\), \(h=2^\ell\), \(q=2h^2\), \(N=q+1\), and suppose
+\[
+ r=R_\ell=\frac{q+(-1)^{\ell+1}h-1-3(h+1)}6,\qquad
+ d=h+1-r(q-1).
+\]
+We prove that \(x^d\) is never APN, with no upper bound on \(\ell\).
+
+Since \(m\) is odd, APN forces \(D_d(x)\) for \(x^q=x+1\) to take every value in \(\ker T\) exactly twice. Indeed there are \(q\) such inputs, all derivative values are in \(\mathbb F_q\), and the other trace class is already exhausted on \(\mathbb F_q\). Using \(z=(x+1)/x\) and summing over the pair \(x,x+1\) with weights \(x,x+1\), we would obtain
+\[
+ \sum_{z\in\mu_N\setminus\{1\}} \frac1{1+z}
+ \left(\frac{z^{-r}+z^{r+h+1}}{(1+z)^{h+1}}\right)^{h+1}
+ =\sum_{b\in\ker T} b^{h+1}=0.
+\]
+The final sum vanishes because \(b\mapsto b^{h+1}\) has binary degree at most two on a space of dimension \(m-1\ge4\).
+
+Write \(L=(h+1)^2+1=h^2+2h+2\) and \(B=2r+h+1\). On the unit circle away from one, \((1+z)^{-L}=z(1+z)^{q-1-L}\). The exponent on the right is positive, so the summand extends by zero to \(z=1\). The numerator expands as
+\[
+ z^{-(h+1)r}\sum_{j\in\{0,1,h,h+1\}}z^{jB}.
+\]
+Summing over \(\mu_N\) picks out the exponents divisible by \(N\). For each of the four terms put
+\[
+ u_j=((h+1)r-jB-1)\bmod N\qquad(0\le u_j<N).
+\]
+Its contribution is one precisely when \(u_j<q\) and the binary digits of \(u_j\) avoid the three set bits of \(L\), since \(q-1-L\) is the bitwise complement of \(L\) on \(m\) bits.
+
+Direct reduction using \(N=2h^2+1\), with \(h\equiv2\) or \(4\pmod6\) according to the parity of \(\ell\), gives
+\[
+\begin{array}{c|cc}
+ &\ell\ \mathrm{odd}&\ell\ \mathrm{even}\\ \hline
+u_0 &(4h^2-7h-8)/6& h^2-3h/2-1\\
+u_1 &2h^2-3h/2&(2h^2-7h-4)/6\\
+u_h &h^2-h/2-1&(4h^2-5h-8)/6\\
+u_{h+1}& (2h^2-5h-4)/6& 2h^2-h/2
+\end{array}
+\]
+For \(\ell\ge3\), reduction modulo four excludes the last two entries of the odd column and the first two of the even column, since their residues are three and two. The entry exceeding \(h^2\) in each column is also excluded. The remaining entry is below \(h^2\), is divisible by four, and has its \(2h\) bit zero. Indeed dividing by \(2h\) and taking the floor gives \((h-2)/3\) in the odd column and \((h-4)/3\) in the even column, both even. Thus the sum is one. For \(\ell=2\), the entries are \(9,0,6,30\) with \(L=26\), and again just one passes. This contradicts the required zero sum.
+
+\begin{corollary}[All Gold restrictions]\label{allgold}
+Let \(m\ge2,\ q=2^m,\ 1\le\ell\le m/2\). Suppose \(d\equiv 2^u(2^\ell+1)\pmod{q-1}\) for some \(u\). Then \(x^d\) is APN over \(\mathbb F_{q^2}\) exactly when \(\gcd(\ell,m)=1\) and, up to output Frobenius modulo \(q^2-1\), \(d\) belongs to the following list.
+\[
+\begin{array}{ll}
+ 2^\ell+1 &\ell\ \text{odd},\\
+ q+2^\ell &m-\ell\ \text{odd},\\
+ 5-2q &\ell=1,\ m\ \text{even}.
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+The cube and the bounded-index arguments cover \(\ell\le14\). For larger indices Theorem~\ref{thm:gold-all} and the power sum just proved leave only Gold exponents. A Gold index reduces to \(\pm\ell\bmod m\) by the two bit positions of the restriction. Identifying opposite indices modulo \(2m\) leaves \(\ell,m-\ell\). The second corresponds to \(q+2^\ell=2^\ell(1+2^{m-\ell})\). Each Gold index must be coprime to \(2m\), and this suffices. The last entry is the Kasami lift identified in the cube case.
+\end{proof}

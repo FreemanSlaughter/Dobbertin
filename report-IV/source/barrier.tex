@@ -1,0 +1,74 @@
+\subsection*{A limitation of estimates using the total Betti number}\label{sec:bettilower}
+
+The use of the full sum of Betti numbers in Lemma~\ref{lem:twistedtrace} imposes a genuine restriction. We exhibit a length in every sufficiently large prime dimension for which the estimate cannot force a collision, even if the total Betti number were known exactly. The argument does not exclude the use of finer information on individual degrees or on traces.
+
+\begin{lemma}\label{lem:hyperbolic}
+Let \(C=\mathbb A^1\setminus\{0,1\}\) over an algebraically closed field of characteristic two. For a finite \'etale cover \(Z\to C^m\) of degree \(R\),
+\[
+ B_c(Z)\ \ge\ (-1)^m\chi_c(Z)\ \ge\ R.
+\]
+\end{lemma}
+
+\begin{proof}
+We give the argument since multiplicativity of Euler characteristics for arbitrary finite \'etale covers is unavailable in positive characteristic. Fix an odd coefficient prime \(p\). More generally, for a middle-perverse sheaf \(P\) on \(C^m\) with generic rank \(R\) in ordinary cohomological degree \(-m\), we prove \(\chi_c(P)\ge R\). We may work over finite extensions of \(\mathbb Q_p\) and take sheaves admitting integral constructible models in the derived category. The initial sheaf will be the direct image of the constant sheaf under the finite \'etale map, shifted by \(m\), and the operations below preserve such models.
+
+The assertion is immediate for \(m=0\). Project \(f:C^m\to C^{m-1}\) by forgetting the last coordinate. We may twist \(P\) on that coordinate by a rank-one Kummer sheaf \(\mathcal L\) of finite \(p\)-power order, without changing \(\chi_c(P)\). Indeed its integral reduction modulo the maximal ideal is trivial. The Euler characteristic of a perfect complex over the coefficient valuation ring agrees on the fraction field and on the derived residue-field reduction. Apply this to compactly supported cohomology, which commutes with coefficient reduction.
+
+For a suitable such twist, \(P'=Rf_!(P\otimes\mathcal L)\) is perverse. The lower perverse bound follows from Artin vanishing for affine morphisms~\cite{BBD} (the compactly supported half of the affine direct image theorem for perverse sheaves). For the upper bound, consider each ordinary cohomology sheaf \(A=\mathcal H^i(P)\), whose support has dimension at most \(-i\). The support of \(R^j f_!(A\otimes\mathcal L)\) has dimension at most \(-i-j\) for \(j=0,1\) since for \(j=1\) a fiber of positive support dimension is necessary. For \(j=2\) it suffices to force vanishing at the geometric generic points of the finitely many components of dimension \(-i-1\) of the closure of the locus with positive-dimensional support in the fiber. At each such point only the restriction to a dense smooth open of the fiber matters for second compactly supported cohomology. On that open the sheaf is lisse, and duality shows that only finitely many Kummer twists can give nonzero second cohomology. Indeed their characters must occur among finitely many rank-one constituents, and different Kummer characters remain distinct on a dense open. Choose one twist avoiding all these finite lists over the finitely many \(i\). Constructibility now gives the required dimension bound for \(j=2\), and higher images vanish. The ordinary direct image spectral sequence yields the perverse upper bound.
+
+The generic rank of \(P'\) is at least \(R\). To see this, put \(A=\mathcal H^{-m}(P)\). At every geometric point the stalk of \(A\) has rank at most \(R\). Indeed \(A\) injects into the ordinary direct image of its restriction to a dense open $V$ where it is lisse and $P|_V=A|_V[m]$. This follows from the localization triangle since the complex with supports in the complement is perverse in degrees at least zero on a space of dimension at most \(m-1\). Stalks of this ordinary direct image have dimension at most \(R\) since the ambient space is smooth and the dense open in a strict local neighborhood is connected.
+
+On the geometric generic fiber of \(f\), the Grothendieck--Ogg--Shafarevich formula therefore gives
+\[
+ \chi_c(C,A\otimes\mathcal L)\le R\chi_c(C)=-R.
+\]
+In fact the Swan corrections are nonpositive in this formula, and so is every correction from a stalk of rank below \(R\). Hence the generic rank of \(R^1 f_!(A\otimes\mathcal L)\) is at least \(R\). This term survives the direct image spectral sequence in total degree \(1-m\), since its first index is one and only indices zero, one and two can occur. Induction gives \(\chi_c(P)=\chi_c(P')\ge R\). Applying this to the shifted finite direct image proves the lemma.
+\end{proof}
+
+\begin{theorem}\label{thm:bettilower}
+Use the signed cyclic shift notation, assume \(r\ne\ell\), and put
+\[
+ D=\max\{0,\ell,r\}-\min\{0,\ell,r\}.
+\]
+If \(3\le h\le D\), then
+\[
+ B_c(U)\ge\prod_{i=1}^{h-1}(2^D-2^i).
+\]
+In particular, for every prime \(n\ge11\) set
+\[
+ \alpha=(\sqrt5-1)/2,\qquad t=\lceil\alpha n\rceil.
+\]
+For this length and for its reflection \(n+1-t\), every admissible signed approximation \(\ell t=kn+r\) and every \(3\le h\le D\) satisfy
+\[
+ B_c(U)-1>2^{n/(2\ell)}.
+\]
+\end{theorem}
+
+\begin{proof}
+Normalize the first coordinate to one as before and set \(F_i(X)=a_iX+(1+a_i)X^2\). Projecting to the parameters \((a_i)\) gives a map \(U\to C^\ell\). Each additional coordinate of \(P_0\) must be a root of
+\[
+ G(X)=
+ \begin{cases}
+ F_{\ell-1}\circ\cdots\circ F_0(X)+X^{2^r},&r>0,\\
+ F_{\ell-1}\big((F_{\ell-2}\circ\cdots\circ F_0(X))^{2^{-r}}\big)+X,&r<0.
+ \end{cases}
+\]
+The empty composition is the identity. The remaining coordinates of the tuple are obtained by propagation. The polynomial \(G\) has degree \(2^D\) with invertible leading coefficient because \(r\ne\ell\). Its linear coefficient is invertible, equal to \(\prod_i a_i\) for \(r>0\) and to one for \(r<0\). Thus its roots form a finite \'etale binary vector space of dimension \(D\), containing the section one. Binary independence need be checked only at \(P_0\) since dependence propagates forward. The ordered choices of \(h-1\) roots independent together with one form an open and closed part of the corresponding fiber product of finite \'etale covers. Its degree is exactly the displayed product. Lemma~\ref{lem:hyperbolic} proves the lower bound. For \(h>D\) there are no independent choices.
+
+For the indicated length, \(t=\alpha n+\delta\) with \(0<\delta<1\). For any integers \(\ell\ge1,k\) one has
+\[
+ \ell|\ell\alpha-k|\ge c,\qquad c=(3-\sqrt5)/2>3/8.
+\]
+Indeed it suffices to take the nearest integer \(k\), so \(0\le k\le\ell\). For the other root \(\alpha'=(-1-\sqrt5)/2\), the product \((\ell\alpha-k)(\ell\alpha'-k)\) is a nonzero integer, and \(|\ell\alpha'-k|\le\ell/c\). Since \(\ell\delta\in[0,\ell]\), we have
+\[
+ D\ge |r-\ell\delta|=n|\ell\alpha-k|,\qquad \ell D\ge cn.
+\]
+Reflection replaces \(r\) by \(\ell-r\) after changing the integer \(k\) and preserves \(D\). Also \(D\ge\ell\), so \(D^2\ge cn>4\). The exceptional equality \(r=\ell\) would imply \(n\mid\ell\), as these lengths are different from one modulo \(n\). For a shift with \(u>0\), \(\ell u+js=n\) would then force \(\ell=n,\ j=0\), inconsistent with \(\gcd(j,\ell)=1\).
+
+Finally, for \(D\ge3\),
+\[
+ B_c(U)-1\ge (2^D-2)(2^D-4)-1
+ \ge 2^{2D-2}\ge 2^{4D/3}>2^{n/(2\ell)}.
+\]
+Thus replacing the upper bound for the total Betti number by its exact value could not make the lower estimate for the fixed point count positive on these lengths.
+\end{proof}

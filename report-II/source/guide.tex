@@ -1,0 +1,31 @@
+{\LARGE\bfseries\color{ink} Reading guide\par}
+\pdfbookmark[1]{Reading guide}{guide}
+\subsection*{The six standard families}
+Use the following representatives with positive integer indices. All formulas are modulo \(2^n-1\), with the value zero at input zero. We use the classical sufficiency results summarized in Table~I of~\cite{two}.
+\begin{center}
+\renewcommand{\arraystretch}{1.38}
+\begin{tabular}{lll}
+\toprule
+Family & Exponent & Dimension or index condition\\
+\midrule
+Gold & \(2^i+1\) & \(\gcd(i,n)=1\)\\
+Kasami & \(2^{2i}-2^i+1\) & \(\gcd(i,n)=1\)\\
+Welch & \(2^t+3\) & \(n=2t+1\)\\
+Niho & \(2^t+2^{t/2}-1\) & \(n=2t+1,\ t\) even\\
+ & \(2^t+2^{(3t+1)/2}-1\) & \(n=2t+1,\ t\) odd\\
+Inverse & \(-1\) & \(n\) odd\\
+Dobbertin & \(2^{4i}+2^{3i}+2^{2i}+2^i-1\) & \(n=5i\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Some rows describe the same orbit in small dimensions. The inverse family is the field map \(x\mapsto 1/x\) extended by zero. Taking the inverse of an arbitrary permutation exponent instead means replacing \(d\) by \(d^{-1}\bmod(2^n-1)\). Both operations occur below.
+
+\subsection*{Where the restrictions enter}
+\textbf{Exponents with a prescribed form.} Sections 1--3 use algebraic curves to produce four distinct points. Sections 4--8 exploit sparseness in binary or signed binary expansions. For the two arguments that isolate a coefficient, the key combinatorial step is Lemma~\ref{signed}. The finite dimensions use direct witnesses in the \texttt{cubic} and \texttt{ratio} directories.
+
+\textbf{Exponents above a smaller field.} A lift of a specified power on \(\mathbb F_q\) is a power on \(\mathbb F_{q^2}\) whose exponent has that residue modulo \(q-1\). Start at Corollary~\ref{allgold} on page~\pageref{allgold} for the classification when the residue is Gold. Sections 9--11 prove it in three index ranges. Theorem~\ref{isolatedbits} restricts inverse residues, and Theorems~\ref{invcube} and~\ref{invcase} settle the inverse cube and inverse function. Theorem~\ref{addquot} is independent of the Gold lifting proof.
+
+\textbf{All exponents in a fixed dimension.} Section~\ref{sec:allweights} starts on page~\pageref{sec:allweights}. It uses two kinds of computation. The smaller fields supply a complete list of possible restrictions. A table of conjugate derivative values then eliminates lifts in bulk. The verification archive separates dimension 58 because of the larger computation in degree 29.
+
+\textbf{Where the approach breaks down.} Section~\ref{universal} on page~\pageref{universal} gives the full rank criterion and a shorter moment criterion for the two distinguished cosets in quadratic extensions. The last example passes all those shorter tests but has explicit collisions elsewhere. No subfield restriction is required for the full rank criterion.
+\clearpage

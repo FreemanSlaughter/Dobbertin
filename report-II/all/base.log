@@ -1,0 +1,9 @@
+n=11 checked=187 hits=23
+n=12 checked=351 hits=3
+n=13 checked=631 hits=27
+n=14 checked=1181 hits=5
+n=15 checked=2191 hits=21
+base n=23 alpha=2 tail=33 choices=65536 known=47
+checks=178458 trials=135000333 max_trials=2927 unresolved=0
+base n=25 alpha=2 tail=9 choices=65536 known=45
+checks=647981 trials=942753154 max_trials=5832 unresolved=0

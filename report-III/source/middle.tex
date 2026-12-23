@@ -1,0 +1,157 @@
+\section{Exact ranks for four lengths of a single run}\label{midruns}
+
+Let \(n=2m+1\ge5\), \(q=2^n\), \(K=\mathbb F_q\), \(L=q/2\), and let \(T\) denote the absolute trace. Write \(H_d\) for the binary moment matrix of Section~\ref{universal}. For \(A_m(X)=\sum_{j=0}^{m-1}X^{2^j}\), define
+\[
+ \mathcal B=\{B\in K^*: T(B)=1,\quad T(1/B)=0,\quad T(A_m(B)/B)=1\}.
+\]
+
+Write \(\chi(z)=(-1)^{T(z)}\) and
+\[
+ \kappa_n=\sum_{z\in K^*}\chi(z+1/z),\qquad
+ E_n=\frac{q+1-3\kappa_n}{12}.
+\]
+
+\begin{theorem}\label{midrank}
+For \(d=2^j-1\), the rank defect is
+\[
+ L-\operatorname{rank}H_d=
+ \begin{cases}
+ E_n+2[3\mid n] & j=m\text{ or }n-2,\\
+ E_n & j=m+2\text{ or }3.
+ \end{cases}
+\]
+All four matrices are singular for odd \(n\ge7\), including prime dimensions. Their rank defects are \(q/12+O(\sqrt q)\).
+\end{theorem}
+
+For related work on the differential spectra of these powers see~\cite{BC}. The lengths \(m,m+2\) lie immediately beside the inverse Gold run of length \(m+1\). In dimension five the distinct exponents are \(3,7,15\), respectively the cube, the inverse of the Gold power \(9\) modulo \(31\), and a Frobenius shift of inversion. All are APN. The proof will identify \(8|\mathcal B|=q+1-3\kappa_n\) and then explain the equality with the short run.
+
+\subsection*{Relating pair multiplicities to the rank}
+Put \(s=2^m,\ \tau=2^{m+1}\). As field automorphisms, the corresponding powers are inverses and raising to \(\tau\) twice is squaring. Write \(r_b\) for the number of unordered pairs with derivative value \(b\) for \(d_-=2^m-1\). Away from \(0,1\), the derivative equation is
+\[
+ x^s=b x^2+(1+b)x.
+\]
+This additive equation always has \(0,1\) as roots. If the dimension of its kernel is \(k\), then \(r_b=2^{k-1}-1+[b=1]\). Applying the \(2s\)-power to the equation and substituting for \(x^s\) gives
+\[
+ x=b^{2s}(b^4 x^8+(1+b)^4x^4)+(1+b)^{2s}(b^2x^4+(1+b)^2 x^2).
+\]
+Thus \(k\le3\). At \(b=0,1\) the respective dimensions are \(1,\gcd(m-1,n)=\gcd(3,n)\). In particular \(r_0=0,\ r_1=1+3[3\mid n]\). Since \(r_b\in\{0,1,3,4\}\), the rank formula gives
+\[
+ L-\operatorname{rank} H_{d_-}
+ =\sum_b (r_b-(r_b\bmod2))
+ =\frac23\sum_b\binom{r_b}{2}. \tag{M1}
+\]
+
+Let \(F(x)=x^{2d_-}\), which merely squares the derivative values. Consider unordered sets of four distinct inputs with sum zero whose images under \(F\) sum to zero. There are \((q-1)\sum_b\binom{r_b}2/3\) such sets. Indeed a nonzero input difference and two different pairs with this difference and the same output difference determine such a set. Scaling reduces each difference to one and every set has three partitions. Sets containing zero account for \((q-1)(r_1-1)/3=(q-1)[3\mid n]\), by fixing the pair containing zero.
+
+\subsection*{Normalizing the four nonzero inputs}
+Since \(\gcd(s+1,q-1)=1\) and \(2d_-(s+1)\equiv-1\pmod{q-1}\), the nonzero part of the graph of \(F\) is parametrized bijectively by
+\[
+ x\longmapsto (x^{s+1},1/x),\qquad x\in K^* .
+\]
+Four parameters for any set being counted have nonzero sum. Otherwise their first coordinates would contradict the Gold APN property of \(x^{s+1}\), since \(\gcd(m,n)=1\). Scaling the parameters makes their sum one. Every normalized ordered quadruple has a unique form
+\[
+ t+u+v,\quad t+u,\quad t+v,\quad t+1.
+\]
+Distinctness means \(u\notin\{0,1\}\), \(v\notin\{0,1,u,u+1\}\). The two coordinate sums vanish precisely when
+\[
+ t+t^s=1+u^s v+uv^s,\qquad
+ t^2=C=u^2v+uv^2+u^2+uv+v^2 .
+\]
+The second equation is obtained by setting the third elementary symmetric function to zero. For distinct parameters this already precludes a zero parameter. Squaring the first equation and using the second gives
+\[
+ C+C^s+(1+u^s v+uv^s)^2=0. \tag{M2}
+\]
+Once \(u,v\) solve (M2), \(t\) is determined uniquely by its square.
+
+\subsection*{Reducing to three trace conditions}
+Set
+\[
+ U=u^\tau,\quad w=u+U,\quad B=1+w,\quad P=u^2+u=w+w^\tau,\quad D=v^\tau+v.
+\]
+Here \(w\ne0\), \(T(w)=0\), and \(B\ne0\) since \(T(B)=1\). Raising (M2) to the power \(\tau\) and collecting terms gives
+\[
+ B^\tau D^2+(P+P^\tau)D^\tau+P D=B^2. \tag{M3}
+\]
+For example the coefficients of \(v^{2\tau},v^\tau,v^2,v\) are respectively \(B^\tau,P^\tau,1+u+U^2,P\). The value \(D=1\) is a particular solution. The left side vanishes at \(D=w\) as well as at zero, so all solutions automatically exclude the four forbidden \(v\)'s.
+
+Write \(D=1+w z\). Using \(P+P^\tau=w+w^2\), the equation becomes
+\[
+ B^\tau w^2 (z^\tau+z)^\tau + P w(z^\tau+z)=0.
+\]
+The branch \(z^\tau+z=0\) has \(z\in\mathbb F_2\), giving \(T(D)=1\), impossible. In the other branch,
+\[
+ z^\tau+z=A,\qquad A=\left(\frac{P}{B^\tau w}\right)^{\tau+1},
+\]
+because \((\tau-1)(\tau+1)\equiv1\bmod(q-1)\). For each \(u\), there are exactly two \(z\) if \(T(A)=0\), and none otherwise. Each \(z\) gives two choices of \(v\) if \(T(D)=0\), and none otherwise. As \(T(wz)=T(U(z^\tau+z))\), the second condition is \(T(UA)=1\).
+
+For a simplification put \(R=(w/B)^{\tau-1}\). We have \(P/(B^\tau w)=1+R\), hence
+\[
+ A=1/B+R+R^\tau,\qquad T(A)=T(1/B).
+\]
+Also,
+\[
+ \begin{aligned}
+ T(UA)&=T(U/B+wR)=T(U/B+B+B/B^\tau)\\
+      &=T(U/B+P/B^\tau)=T(u^s/B).
+ \end{aligned}
+\]
+Here \(B+B^\tau=P\), \(T(B)=T(1)=1\), and \(P^s=U+u^s\). Finally \(A_m(w)=u^s+T(u)\), by telescoping the conjugates of \(w=u+u^\tau\). Therefore \(T(UA)=T(A_m(B)/B)\) whenever \(T(1/B)=0\).
+
+Every \(B\in\mathcal B\) is different from one and gives exactly two values of \(u\) via \(u+u^\tau=B+1\). Each \(u\) gives exactly four \(v\) as just proved, and different \(z\) give disjoint choices. Thus there are \(8|\mathcal B|\) normalized ordered quadruples. Removing order and restoring the common scale gives \((q-1)|\mathcal B|/3\) sets not containing zero. Including the sets containing zero and using (M1) gives \(L-\operatorname{rank}H_{d_-}=2|\mathcal B|/3+2[3\mid n]\).
+
+\subsection*{Transfer to the other run}
+For a general run length \(j\), with \(1<j<n\), consider all additive maps
+\[
+ x\longmapsto a x^{2^j}+b x^2+c x,\qquad abc\ne0 .
+\]
+Their kernel dimension distribution is unchanged on replacing \(j\) by \(n+1-j\). In fact the trace adjoint followed by squaring is
+\[
+ a^{2^{n+1-j}}x^{2^{n+1-j}}+b x+c^2 x^2 .
+\]
+This transformation bijects coefficient triples and preserves rank. For each dimension \(k\ge1\), mark a nonzero root \(y\) in every kernel of that dimension. This multiplies the count by \(2^k-1\). Substitute \(x=y X\) and divide by \(a y^{2^j}\). The normalized map is \(X^{2^j}+b'X^2+(1+b')X\) with \(b'\notin\{0,1\}\), and each normalized map has exactly \((q-1)^2\) marked antecedents, indexed by \(a,y\). Thus the derivative pair multiplicity distributions agree away from values zero and one.
+
+Taking \(j=m\) gives \(n+1-j=m+2\). At values zero and one, the new multiplicities are \(3[3\mid n],1\) by the two gcd tests. Their combined contribution to the rank defect decreases by \(2[3\mid n]\). Thus the defect for the length \(m+2\) is \(2|\mathcal B|/3\).
+
+\subsection*{Evaluating the defect by a Kloosterman sum}
+Write \(B=1/(v+v^\tau)\). This lists every nonzero \(B\) with \(T(1/B)=0\) exactly twice as \(v\) runs through \(K\setminus\{0,1\}\). When \(T(B)=1\), we have
+\[
+ \begin{aligned}
+ T(A_m(B)/B)&=T\big(v(A_m(B)+A_m(B)^s)\big)\\
+   &=T\big(v(1+\sqrt{B})\big)=T\left(\frac{v^{\tau+1}}{v+v^\tau}\right).
+ \end{aligned}
+\]
+Indeed the two half sums together cover every conjugate except \(B^{2^{2m}}=\sqrt B\), and \(T(v\sqrt B)=T(v^2 B)\). Thus the required two trace-one conditions have arguments
+\[
+ R(v)=1/(v+v^\tau),\qquad R(1/v)=v^{\tau+1}/(v+v^\tau).
+\]
+The sum of \(\chi(R(v))\) over these \(v\) is
+\[
+ 2\sum_{y\ne0,\,T(y)=0}\chi(1/y)
+ =\sum_{y\ne0}(1+\chi(y))\chi(1/y)=\kappa_n-1.
+\]
+The same holds for \(R(1/v)\). The sum for \(R(v)+R(1/v)\) is the negative of this value, since \(R(v)+R(1/v)=1+R(1/(v+1))\) and \(T(1)=1\). Expanding the two trace indicators gives
+\[
+ 8|\mathcal B|
+ =\sum_{v\ne0,1}(1-\chi(R(v)))(1-\chi(R(1/v)))
+ =q-2-3(\kappa_n-1)=q+1-3\kappa_n.
+\]
+
+\subsection*{The same count for the short run}
+For \(j=3\) the derivative is \(1+y+y^3\), where \(y=x^2+x\) ranges over the trace-zero space, once per unordered pair. Two distinct arguments give the same result exactly when
+\[
+ y^2+yz+z^2=1.
+\]
+There are no diagonal solutions of trace zero since \(T(1)=1\). This conic has \(q+1\) affine points. At \(y=0\) there is one, and at \(y\ne0\) there are two when \(T(1/y)=1\) and none otherwise, by dividing the equation by \(y^2\). Consequently the sum of \(\chi(y)\) on the conic is
+\[
+ 1+\sum_{y\ne0}(1-\chi(1/y))\chi(y)=-\kappa_n.
+\]
+By symmetry the same holds for \(z\) and \(y+z\). Thus \((q+1-3\kappa_n)/4\) ordered pairs have both traces zero. The unordered collision count is \(|\mathcal B|\). The derivative pair multiplicities are in \(\{0,1,3\}\), by the kernel test for \(x^8+b x^2+(1+b)x\) and the fact that at \(b=1\) only \(y=0\) occurs. Therefore (M1) gives defect \(E_n\). Passing from \(j=3\) to \(j=n-2\) by the same adjoint argument swaps the exceptional dimensions, adding \(2[3\mid n]\) to the defect.
+
+Finally \(\kappa_n\) is the excess over \(q+1\) of the point count on the smooth elliptic curve \(Y^2+XY=X^3+X\), by writing \(Y=Xz\) for \(X\ne0\) and adding the points at zero and infinity. Hasse's bound gives \(|\kappa_n|\le2\sqrt q\), proving the claimed asymptotic and strict positivity for \(q\ge128\). Equivalently, the elliptic curve point-count recurrence evaluates the ranks from
+\[
+ \kappa_0=-2,\qquad \kappa_1=1,\qquad
+ \kappa_j=-\kappa_{j-1}-2\kappa_{j-2}\quad(j\ge2),
+\]
+since the curve has four points over \(\mathbb F_2\). This proves Theorem~\ref{midrank}.\hfill\(\square\)
+
+The accompanying \texttt{middle.py} checks the trace and rank identities directly for odd dimensions five through fifteen, and checks the recurrence against rank rows in a supplied CSV if given.

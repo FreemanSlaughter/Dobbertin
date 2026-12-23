@@ -1,0 +1,83 @@
+\section{Ratios of two Gold powers}\label{rat}
+The signed-digit argument also works when the binary weight of the exponent is unbounded. As in the study of fractional representations by Budaghyan et al.~\cite{two}, we parametrize a power graph using two low-degree powers.
+
+\begin{theorem}\label{ratthm}
+Let \(n\ge2,\ s=2^a,\ M=2^n-1\), with \(a\ge1\) and \(\gcd(s+1,M)=1\). Then the exponent
+\[
+ d=(s^2+1)/(s+1)\pmod M
+\]
+is APN exactly when \(\gcd(a,n)=1\) and \(n\in\{5,7\}\).
+\end{theorem}
+First, if \(g=\gcd(a,n)>1\), restriction to \(\mathbb F_{2^g}\) gives the identity. If \(g=1\) and \(n\) is even then \(a\) is odd and \(3\mid\gcd(s+1,M)\), excluded. For odd \(n\), replacing \(a\) by \(-a\bmod n\) changes \(d\) by a Frobenius factor. In dimension three the quotient is a Frobenius power. In dimension five \(2a\equiv-3a\), so up to Frobenius the quotient is \((s^3+1)/(s+1)=s^2-s+1\), a Kasami exponent. In dimension seven \(3(2a)\equiv-a\), so its inverse is Kasami up to Frobenius. Below \(n\) is odd and \(\gcd(a,n)=1\).
+
+\subsection*{The collision equations}
+The graph is parametrized by \(x\mapsto(x^{s+1},x^{s^2+1})\) over \(K=\mathbb F_{2^n}\). Four parameters summing to zero have form \(x,x+u,x+v,x+u+v\). Their first coordinates cannot sum to zero for distinct parameters, since \(uv^s+u^sv=0\) forces \(v/u\) fixed by \(s\) for \(u\ne0\). Otherwise scale the parameters to have sum one and write them as
+\[
+ t+u+v,\quad t+u,\quad t+v,\quad t+1.
+\]
+Writing \(B_b(u,v)=uv^b+u^bv\), we need \(t+t^b=1+B_b(u,v)\) for both \(b=s,s^2\). Any solution gives four distinct points, since a repeated first coordinate would force two equal pairs and parameter sum zero.
+
+Put \(z=u+u^s,\ w=v+v^s\) and write \(T\) for absolute trace. Adding the first equation to its \(s\)-th power and comparing with the second yields
+\[
+ zw^s+z^sw=1.
+\]
+This follows from \(B_s+B_s^s+B_{s^2}=zw^s+z^sw\). The other requirement is \(T(B_s)=1\), the solvability criterion for \(t+t^s=1+B_s\). Trace invariance gives \(T(B_s)=T(zw)\). In particular \(z\ne0\). Set
+\[
+ A=1/(zz^s),\quad Y=u^s,\quad w=zb.
+\]
+We need \(b+b^s=A\), equivalent to \(T(A)=0\) for existence of \(b\). Then \(T(w)=T(YA)\) and \(T(zw)=T(Y^2 A)\), using \(T((u+u^s)b)=T(u^s(b+b^s))\) and its version for \(u^2\). Hence a collision exists exactly when some \(u\notin\{0,1\}\) satisfies
+\[
+ T(A)=T(YA)=0,\qquad T(Y^2 A)=1. \tag{R}
+\]
+
+\subsection*{Isolating a coefficient}
+Assume \(n\ge257\) and orient \(a\) so its positive inverse \(\lambda\bmod n\) is at most \((n-1)/2\). As in the proof of Theorem~\ref{allprogressions}, choose \(u\) linearly in \(z\) on the trace-zero space and extend the section linearly. Write
+\[
+ Z_j=z^{s^j},\quad Y_j=u^{s^{j+1}},\quad A_j=1/(Z_j Z_{j+1}),\quad
+ S_b=\sum_j Y_j^b A_j\quad (b=0,1,2).
+\]
+An APN power would force the following polynomial identity on \(K^*\):
+\[
+ (1+\textstyle\sum Z_j)(1+S_0)(1+S_1)S_2=0. \tag{P}
+\]
+In deriving coefficients we may use every identity valid on the trace-zero space before multiplying by the first factor. Each \(Y_j\) or \(Y_j^2\) is linear in the \(Z_i\) as a function. Thus terms have at most nine signed powers in their exponents.
+
+Suppose first \(\lambda\ge3\). Only the product \((\sum Z_j) S_0 S_1 S_2\) can contribute nine signed powers. Repeated negative indices shorten the representation. For the three starts \(0,p,r\) with \(0<p<r<n\), summing over their six permutations gives the numerator
+\[
+ (\textstyle\sum Z_i)\,(L H^2+H L^2),\qquad
+ L=Y_0+Y_p=\sum_{i\in(0,p]}Z_i,\quad
+ H=Y_p+Y_r=\sum_{i\in(p,r]}Z_i .
+\]
+Indeed this is the determinant with rows \(1,Y_j,Y_j^2\) on the three starts, multiplied by \(\sum Z_i\). In the squared linear forms we replace \(Z_i^2\) by \(Z_{i+\lambda}\). The denominator consists of the six indices \(0,1,p,p+1,r,r+1\).
+
+Choose
+\[
+ \alpha\in(0,\lambda],\qquad \beta\in(\lambda,p],\qquad
+ \gamma\in(p,r],\qquad r\le n-\lambda+\alpha-1
+\]
+where the last inequality ensures that \(\alpha-\lambda\bmod n\) lies outside \((0,r]\), taking residue zero as \(n\). In fact it suffices to have \(r<n-\lambda+\alpha\).
+Then the coefficient of \(Z_\alpha Z_\beta Z_\gamma\) is one. The two indices \(\alpha,\beta\) belong to \(L\), neither belongs to \(H\), and only \(\beta\) belongs to \(L^2\) among these two. Neither belongs to \(H^2\). The choices for \(LH^2\) cancel in pairs, while \(HL^2\) has one choice.
+
+It remains to make these choices so the signed monomial is unique. Require no adjacency among negatives in bit order and no distances zero, one or two from positives to negatives. Among positives exclude distances zero and one. Recall that in the index order bit distances one and two correspond to differences \(\pm\lambda,\pm2\lambda\).
+\begin{itemize}
+\item For \(3\le\lambda\le30\), take \(p=\lambda+40,\ r=p+40,\ \alpha=2\). All required separations among the negatives and from \(\alpha\) hold since \(p-2>2\lambda\) and \(r+1<n-2\lambda\).
+\item For \(\lambda\ge31\), choose \(p\) between \(\lambda+36\) and \(\lambda+45\), avoiding \(n-\lambda\) and its two neighbors. Choose \(r\) between \(p+36\) and \(p+45\), avoiding \(n-\lambda,p+\lambda\) and their neighbors. These exclude at most six values in a range of ten. No negative pair is bit-adjacent. Choose \(\alpha\) in the last 31 places of \((0,\lambda]\), avoiding the at most 30 positions forbidden by the six negatives. Then \(r\le\lambda+90<n-30\le n-\lambda+\alpha\).
+\end{itemize}
+In either case choose \(\beta,\gamma\) in order. Their two intervals each have length at least 36. The negatives forbid at most 30 positions and earlier positives forbid at most four more, since their own indices lie in other intervals. By Lemma~\ref{signed}, this exponent has just one signed representation of length at most nine. Its three separated pairs of consecutive negative indices force the starts \(0,p,r\), so the coefficient cannot cancel. This contradicts (P).
+
+\subsection*{Two special orientations}
+For \(\lambda=2\) we have \(Y_j^2=Y_j+Z_{j+1}+Z_j^2\), so
+\[
+ S_2+S_1=\sum_j(1/Z_j+Z_j/Z_{j+1}).
+\]
+Replace \(S_2\) in (P) by this sum since \((1+S_1)S_1=0\) on the trace-zero space. Terms of maximum length eight must now come from
+\[
+ \sum_{i<j,k}\frac{(\sum_b Z_b)(\sum_{b\in(i,j]}Z_b)\, Z_k}
+ {Z_i Z_{i+1} Z_j Z_{j+1} Z_{k+1}}.
+\]
+Here the sum ranges over \(0\le i<j<n\) and all \(k\), combining the two orders from \(S_0 S_1\). Take \(i=0,j=50,k=100\) and the two free positives \(20,70\). The negative indices \(0,1,50,51,101\) force these choices of starts. Only \(20\) is in \((0,50]\), so the coefficient is one. The signed conditions hold since bit distances one and two now mean index differences \(\pm2,\pm4\). This again contradicts Lemma~\ref{signed} and (P).
+
+For \(\lambda=1\), \(s\) acts by squaring. The three trace arguments in (R) are \(1,u^2,u^4\) divided by \((u+u^2)^3\). Each nonempty binary combination has a pole at zero or one, since the numerator has degree at most four. All remaining poles have order one or three since the numerator is a square. Thus each Artin--Schreier curve for these combinations is geometrically irreducible of genus at most three. With \(Q=2^n\), each corresponding additive character sum over \(u\ne0,1\) has absolute value at most \(6\sqrt Q+3\) by Hasse--Weil, omitting zero, one and infinity. Expanding the three binary trace indicators gives at least \((Q-2-7(6\sqrt Q+3))/8>0\) solutions for \(n\ge257\).
+
+\subsection*{Finite check}
+For every odd \(9\le n\le255\) and \(1\le a\le(n-1)/2\) coprime to \(n\), the file \texttt{ratio/graph.csv} gives the integers \(n,a,p,x_1,x_2,x_3,x_4\). The field modulus is \(X^n+p(X)\) in binary coefficient encoding. The script \texttt{ratio/check.py} checks the modulus, the distinctness of the four elements, and the vanishing of both \(\sum x_i^{s+1}\) and \(\sum x_i^{s^2+1}\) directly. Thus the small cases use neither the trace calculation nor assumptions about the search. This proves Theorem~\ref{ratthm}.\hfill\(\square\)

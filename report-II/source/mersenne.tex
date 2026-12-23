@@ -1,0 +1,77 @@
+\section{Additive quotients and a single run of ones}\label{run}
+
+Let \(q=2^m\) with \(m\ge2\). For each \(y\in\mathbb F_q\) the polynomial \(X^2+X+y\) has a pair of roots \(x,x+1\) in \(\mathbb F_{q^2}\). Define \(R_d(y)=D_d(x)\). This is well-defined and lies in \(\mathbb F_q\) because the \(q\)-power map preserves the pair. Also \(R_d(0)=1\), and \(R_d\) commutes with squaring. If \(x^d\) is APN on \(\mathbb F_{q^2}\), then \(R_d\) must permute \(\mathbb F_q\). Indeed each of its arguments already accounts for two solutions of the derivative equation.
+
+\begin{theorem}\label{addquot}
+Suppose \(x^d\) is APN on \(\mathbb F_{q^2}\). It is a Gold power up to Frobenius if and only if there exist two \(\mathbb F_2\)-linear maps \(F,G:\mathbb F_q\to\mathbb F_q\), with \(G\) invertible, such that
+\[
+ R_d(y)=F(y)/G(y)\qquad(y\ne0).
+\]
+\end{theorem}
+
+\begin{proof}
+A Gold power, up to Frobenius, has
+\[
+ R_d(y)=1+\left(\sum_{j=0}^{a-1}y^{2^j}\right)^{2^u}
+\]
+for a Gold index \(a\) and an output shift \(u\), by telescoping. Thus \(G=R_d+1\) is linear and invertible, and we may take \(F=G^2+G\), with squaring pointwise.
+
+Conversely, put \(L=(F+G)\circ G^{-1}\). The map \(v\mapsto L(v)/v\) permutes \(\mathbb F_q^*\) since \(R_d\) permutes \(\mathbb F_q\) and has value one at zero. We first give the determinant argument for the resulting rigidity of \(L\).
+
+\subsection*{A determinant with prescribed roots}
+Write \(L(V)=\sum_{j=0}^{m-1}c_j V^{2^j}\), using the linearized representation. Form the matrix \(B_{ij}=c_{j-i}^{2^i}\), with subscripts taken modulo \(m\). For each \(v\in\mathbb F_q^*\), some nonzero \(w\) satisfies \(L(w)=vw\). Its successive conjugates form a nonzero kernel vector for the matrix in
+\[
+ P(V)=\det\big(B+\operatorname{diag}(V,V^2,\ldots,V^{2^{m-1}})\big)
+\]
+at \(V=v\). This monic polynomial of degree \(q-1\) must equal \(V^{q-1}+1\). The coefficient at \(\sum_{i\notin S}2^i\) is precisely the principal minor of \(B\) on \(S\), by uniqueness of binary expansion. Thus all nonempty proper principal minors vanish.
+
+Place a directed edge from \(i\) to \(j\) whenever \(B_{ij}\ne0\). Some step occurs since \(L\ne0\), and it occurs at all vertices, so there is a cycle. A shortest cycle has no additional edges on its vertices, since any such edge would close a shorter cycle. Its principal determinant is therefore a nonzero product. The cycle must use all \(m\) vertices, and there are no further edges. Consequently
+\[
+ L(V)=c V^{2^i},\quad c\ne0,\quad 1\le i<m,\quad \gcd(i,m)=1,
+ \qquad R_d(y)+1=c G(y)^{2^i-1}.
+\]
+The last equality includes \(y=0\).
+
+\subsection*{The subfield forces \(i=1\)}
+Let \(e\) be the representative of \(d\bmod(q-1)\) in \([1,q-1]\). For \(x\in\mathbb F_q\) we have
+\[
+ D_e(x)+1=c\, A(x)^{2^i-1},\qquad A(x)=G(x^2+x).
+\]
+The linear map \(A\) has kernel \(\mathbb F_2\). Write its reduced linearized polynomial as \(\sum_{k\bmod m}a_k X^{2^k}\) with nonzero coefficient positions \(U\). There are at least two such positions because \(A(1)=0\) and \(A\ne0\).
+
+Consider the product of the \(i\) polynomials \(A(X)^{2^j}\) for \(0\le j<i\), reducing functions modulo \(X^q-X\). Each factor is linearized with its positions in \(U+j\). The \(i\) coefficient rows are independent over \(\mathbb F_q\), since a dependence would give a nonzero polynomial of degree at most \(2^{i-1}\) vanishing on the image of \(A\), which has size \(2^{m-1}\). A term of binary weight \(i\) in the product must use distinct positions. Repetition causes a carry, cyclically at the top bit, reducing the weight. Thus its coefficient is the corresponding maximal minor of these rows, since signs disappear in characteristic two. Some such coefficient is nonzero, and every nonzero column belongs to at least one nonzero maximal minor.
+
+By the binary binomial expansion, \(D_e+1\) has highest weight \(\mathrm{wt}(e)-1\) with positions drawn from the bits of \(e\), since a one-bit \(e\) would give the zero polynomial. Comparing the two sides gives
+\[
+ \mathrm{wt}(e)=i+1,\qquad
+ \left|U+\{0,\ldots,i-1\}\right|\le i+1.
+\]
+For \(m\ge3\), \(e=q-1\) is impossible because the derivative is zero on all subfield inputs except \(0,1\). Thus \(i\le m-2\) in that case. For \(m=2\) we already have \(i=1\).
+
+Suppose \(i\ge2\). The union of the length-\(i\) intervals starting at \(U\) misses a point of the circle. Cut there. Two distinct starts already require at least \(i+1\) positions, with equality only for consecutive starts, and no third interval can fit. Hence \(U=\{j,j+1\}\) cyclically. Since \(A(1)=0\), \(A(X)\) represents a nonzero scalar times \((X^2+X)^{2^j}\). Applying an output Frobenius shift to remove \(j\) gives
+\[
+ D_{e'}(X)+1=c'(X^2+X)^{2^i-1}
+\]
+on \(\mathbb F_q\), for a rotated exponent \(e'\) and \(c'\ne0\). Both polynomials have degree less than \(q\), so they agree as polynomials. The right side has a term of odd degree \(2^i-1\), forcing \(e'\) odd. But then \(e'>1\) gives a nonzero linear term on the left, impossible for \(i\ge2\).
+
+\subsection*{Recovering the lift}
+We now have \(\mathrm{wt}(e)=2\) and \(R_d+1\) linear. Normalize \(e=1+h\), \(h=2^a\), by Frobenius. The same linearity holds after this change. On the trace-zero hyperplane \(R_d(y)+1\) agrees with \(A_a(y)=\sum_{j=0}^{a-1}y^{2^j}\), by taking \(x\in\mathbb F_q\). Hence on \(\mathbb F_q\) it is \(A_a(y)+\epsilon T(y)\) for some \(\epsilon\in\mathbb F_q\), where \(T\) is the absolute trace. Commutation with squaring gives \(\epsilon\in\mathbb F_2\).
+
+Write \(d=1+h+b(q-1)\). For \(x^q=x+1\) put \(z=(x+1)/x\). Then \(T(x^2+x)=1\). Multiplying the derivative identity by \((1+z)^{1+h}\) gives
+\[
+ z^b+z^{1+h-b}=1+z^{1+h}+\epsilon(1+z)^{1+h}.
+\]
+This holds on \(\mu_{q+1}\setminus\{1\}\) and also at one. Coefficient comparison modulo \(z^{q+1}-1\) gives \(b\equiv0,1+h\) for \(\epsilon=0\), or \(b\equiv1,h\) for \(\epsilon=1\). These give \(1+h,q+h\) and their \(q\)-shifts, all two-bit exponents. The APN assumption forces the Gold coprimality condition by the derivative kernel test.
+\end{proof}
+
+\begin{corollary}
+For \(n=2m\ge4\) and \(1\le t\le 2m\), the exponent \(2^t-1\) is APN exactly when \(t=2\). Thus among words with one cyclic run of ones the cube is the only APN orbit in these dimensions.
+\end{corollary}
+\begin{proof}
+For \(d=2^t-1\) and \(y\ne0\) we have
+\[
+ R_d(y)=\frac{x^{2^t}+x}{x^2+x}=\frac{\sum_{j=0}^{t-1}y^{2^j}}y.
+\]
+Apply Theorem~\ref{addquot} and count the bits. Conversely the cube is Gold.
+\end{proof}
+In odd dimension the parameters \(x^2+x\) in the ambient field are restricted to the trace-zero hyperplane. Injectivity there does not give the determinant identity above. Indeed for odd \(n\ge3\) and \(t=(n+1)/2\), the exponent \(2^t-1\) is inverse to the Gold exponent \(2^t+1\) modulo \(2^n-1\).

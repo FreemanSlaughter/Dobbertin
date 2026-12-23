@@ -1,0 +1,42 @@
+\section{The largest ranks in odd prime dimensions}\label{census}
+Here the goal is to determine how close the best nonstandard exponents get to full rank. We computed the rank for every unit \(d\bmod (2^n-1)\), identifying rotations and inversion, for the following primes. The powers with full rank are exactly the classical APN classes. The table lists the largest rank strictly below full rank and the number of classes attaining it.
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+\(n\)&Classes&Full rank classes&Next rank&Defect&Attaining it\\
+\midrule
+7&10&6&50&14&2\\
+11&90&12&870&154&6\\
+13&316&14&3,368&728&8\\
+17&3,856&18&55,540&9,996&6\\
+19&13,798&20&221,978&40,166&2\\
+23&178,482&24&3,547,130&647,174&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+In every row, every maximizing class has a representative \(2^t-1\). At \(n=23\) the six representatives are exactly the runs of lengths \(4,6,9,15,18,20\). This suggests looking closely at single runs but does not establish an extremal theorem. In particular the four lengths in Theorem~\ref{midrank} need not maximize the rank.
+
+\subsection*{How to reproduce the calculation}
+For each unit use the least representative under cyclic shift and inversion. In polynomial basis coordinates first take one pair \(\{x,x+1\}\) per orbit under squaring. Evaluate the two powers using a multiplicative generator, reducing the product of the log index and the exponent modulo \(2^n-1\). Apply the toggling procedure of Theorem~\ref{compression}. There is no early exit on the first collision, since the full parity count is needed. The files \texttt{ranks.csv} and \texttt{ranks23.csv} record \(n,d\), the least rotation of \(d^{-1}\), and the rank. The code compares full-rank cases to the standard families.
+
+For \(n=23\) there are 182,361 input orbits besides the singleton. The optimized enumeration uses a binary linear coordinate change \(z\mapsto (h(z^{2^i}))_{i=0}^{22}\) with \(h\) a parity of selected bits. It verifies full rank of this change so that squaring is a rotation. Apart from zero and one, every coordinate word admits a rotation with the two low bits equal to the integer one. The program stores an orbit identifier for words in this form, omitting the two fixed bits, and checks this table against full enumeration of every nonconstant word. It handles one separately. The scan covers all \(8{,}210{,}080\) units for \(n=23\).
+
+The census check reconstructs the full standard list and sums orbit sizes to the totient of \(2^n-1\). A second program forms the compressed matrix directly from the binary split rule in all unit classes for \(n=3,5,7,11\), comparing both rank formulas to the actual derivative list. Verification of all the large rank values requires rerunning the scans.
+
+\subsection*{Testing the pattern at larger primes}
+For prime \(n\ge7\), the adjoint argument in Section~\ref{midruns} shows that \(t\) and \(n+1-t\) have identical ranks for \(2\le t<n\), since the two exceptional kernel dimensions are one. The run of length \((n+1)/2\) is inverse Gold, by \((2^{(n+1)/2}-1)(2^{(n+1)/2}+1)\equiv1\). Lengths \(2,n-1\) give the cube and a rotation of inversion.
+
+We also computed exact ranks for single runs at \(n=29,31\). The largest nonstandard ranks among runs are \(226{,}881{,}240\) and \(907{,}552{,}560\), respectively. In all the tested prime dimensions from 11 through 31, the rank at length \(t\) also equals that at \(t^{-1}\bmod n\) for \(2\le t<n\). This is an observation. Inverting the exponent and inverting the run length are different operations.
+
+The independent program \texttt{runs.cpp} uses a normal basis \(b_i=b^{2^i}\). In that basis \(y=x^2+x\) runs once over the even-weight words, with one \(y\) per input pair. For every nonconstant necklace of even weight it takes one representative \(y\). A solution \(x\) is obtained linearly by replacing each bit \(b_i\) by \(\sum_{j<i}b_j\), since the extra \(b_0\) cancels for even weight. The algorithm computes all \(D_{2^t-1}(x)=(x^{2^t}+x)/y\) with the same denominator. It takes a canonical rotation of the normal coordinate word for each output and toggles its bit. The constant pair is handled separately. The program checks that the number of necklaces processed is \((2^{n-1}-1)/n\).
+
+\begin{theorem}[Computer-assisted]\label{runsieve}
+For every prime \(7\le n\le509\) the only APN powers with a single cyclic run of ones have run lengths \(2,(n+1)/2,n-1\).
+\end{theorem}
+\begin{proof}
+It remains to treat \(3\le t\le(n-1)/2\), by the adjoint symmetry and the three positive cases above. Length one is linear and the all-ones exponent is constant off zero. For each of the remaining cases choose a small even polynomial word \(x>1\), calculate \(b=(x^{2^t}+x)/(x^2+x)\), and solve
+\[
+ y^{2^t}+b y^2+(1+b)y=0
+\]
+by binary elimination. The kernel contains \(1,x\). As soon as a third independent element appears, it yields a second derivative pair. A failed trial merely leads to another choice of \(x\). In the file \texttt{longruns/witnesses.csv} all \(11{,}034\) required instances have explicit \(x,y\). The verifier checks irreducibility, the complete index range, distinct pairs, and the cross-multiplied identity directly, with no dependence on the linear solver. This proves the finite assertion.
+\end{proof}

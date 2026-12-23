@@ -1,0 +1,86 @@
+\section{A uniform comparison outside the runs}\label{sec:sidon}
+For a positive odd integer $d=2m+1$, set
+\[
+ f_d(X)=X^d+(X+1)^d=G_d(X^2+X).
+\]
+These polynomials satisfy $G_0=0$, $G_1=1$, $G_j=G_{j-1}+YG_{j-2}$, since $X,X+1$ are the two roots of $Z^2+Z+Y$. Thus $G=G_{2m+1}$ is monic of degree $m$.
+
+\begin{theorem}\label{thm:sidon}
+Let $n\ge7$ be prime, $m\ge5$ odd, $m+1$ not a power of two, and $\sqrt q\ge32m^3$. Then
+\[
+ W(2m+1)<0.383q<W(15)<q/2.
+\]
+Thus the comparison covers every $d\equiv3\bmod4$ outside the runs in the stated size range. No hypothesis about distinct critical values is needed.
+\end{theorem}
+
+The proof first classifies the permutation group of the roots over the rational function field $\overline{\F}_2(v)$. This geometric group is the key to counting pairs and triples of preimages. We also give a rank asymptotic for each fixed odd $m$ outside the runs. The counting step will apply to some even $m$ as well.
+
+\subsection*{Why the polynomial cannot decompose}
+\input{indecomp}
+
+\subsection*{Classifying the geometric group}
+\input{jones}
+
+\paragraph{The arithmetic group.}
+When the geometric group is alternating, the arithmetic group over $\F_2(v)$ cannot be larger. Indeed the fiber over $v=0$ is unramified and is indexed by the nonidentity $(2m+1)$-th roots of unity modulo inversion, via $z=(X+1)/X$. Frobenius acts by doubling indices modulo sign. In representatives $1,\ldots,m$ its list of images is
+\[
+ 2,4,\ldots,m-1,\ m,m-2,\ldots,1.
+\]
+Writing $m=2b+1$, this list has $b(b+1)$ inversions, an even number. This Frobenius maps to a generator of the arithmetic quotient by the geometric group, so the quotient is trivial. For the symmetric group the equality is automatic.
+
+\paragraph{The single-run exception.}
+For $m=2^a-1$, $G(Y)=A_{a+1}(Y)/Y$ by telescoping, so the $m$ roots over the generic value are the nonzero vectors of a binary space of dimension $a$. The splitting-group argument in Section~\ref{sec:fixedruns} gives the full $\GL_a(2)$ even geometrically. In this case the ordered triples split according to linear dependence for $a\ge3$, which is exactly where the following counting method ceases to give the same bound.
+
+\input{lift}
+
+\subsection*{Counting ordered roots and their lifts}
+Let $m\ge5$ be of either parity, $2m+1$ not a Gold exponent, and suppose that the geometric group contains $A_m$. For $1\le i\le m-2$, take ordered distinct roots of $G(Y)=v$ and adjoin solutions of $X_j^2+X_j=y_j$ for the chosen roots. Over the finite unramified values this is a geometrically irreducible finite \'etale cover. Indeed $A_m$ acts transitively on such ordered lists and Lemma~\ref{lem:alternatinglift} gives independent choices of all $2^i$ lifts even over the splitting field. Its degree is $N_i=2^i m!/(m-i)!$. Denote by $A_i'$ its point count over $\F_q$. Thus
+\[
+ A_i'=2^i i!\sum_{v\ {\rm unramified,\ finite}}\binom{r_v}{i}
+      =q+O_m(\sqrt q)
+\]
+by Hasse--Weil. The sum of all $m$ roots is $m(m+1)/2$ reduced modulo two. Indeed $[Y^a]G_j=\binom{j-1-a}{a}$ for $0\le2a\le j-1$ by the recurrence. Apply this with $j=2m+1$, $a=m-1$.
+
+\begin{corollary}\label{cor:asym}
+For fixed odd $m\ge5$ with $m+1$ not a power of two, put $e_m=1$ for geometric group $S_m$ and $e_m=2$ for $A_m$. In odd dimensions tending to infinity,
+\[
+ \frac{W(2m+1)}q=
+ \frac12\sum_{i=1}^{m-2}\frac{(-1)^{i-1}}{i!}
+ +e_m\left(-\frac1{2(m-1)!}+\frac{[m\equiv3\bmod4]}{m!}\right)+O_m(q^{-1/2}).
+\]
+\end{corollary}
+\begin{proof}
+For $i=m-1$ the ordered-root cover has $e_m$ geometric components. Each is defined over $\F_2$ by equality of the arithmetic and geometric groups. The Artin--Schreier lifts preserve geometric connectedness on each one by Lemma~\ref{lem:alternatinglift}, so $A'_{m-1}=e_m q+O_m(\sqrt q)$.
+
+If $m-1$ of the roots are rational and trace zero, the remaining one is rational and has trace zero exactly for $m\equiv3\bmod4$ in odd dimension. Thus on unramified fibers the sum of $\binom{r_v}{m}$ is $[m\equiv3\bmod4]/m$ times the sum of $\binom{r_v}{m-1}$. The finitely many omitted fibers cost $O_m(1)$. The identity $r\bmod2=\sum_{i\ge1}(-2)^{i-1}\binom ri$ proves the formula.
+\end{proof}
+
+\subsection*{A uniform estimate using only two covers}
+\begin{proof}[Proof of Theorem~\ref{thm:sidon}]
+Theorem~\ref{thm:jones} supplies the group hypothesis. From here we need only the transitivity with lifts for $i=2,3$, so the argument also works for even $m\ge5$ under the hypotheses of the preceding counting step.
+For $i=2,3$ the smooth completion has genus at most
+\[
+ g_2=\frac{(2m-3)(2m-4)}2,\qquad
+ g_3=1+\frac{(2m-2)(2m-4)(4m-10)}2
+\]
+respectively. To see this, eliminate $v$ and take the Newton divided differences $G[Y_1,Y_2]$ and, for $i=3$, $G[Y_1,Y_2,Y_3]$, with $Y_j=X_j^2+X_j$. The equations are polynomial, monic in the latest variable of degrees $2m-2,2m-4$. Over the generic value $v=G(Y_1)$ they select successive distinct roots, since the divided differences are the successive quotients by the already chosen linear factors. These equations are finite over $X_1$, so no curve component lies over the deleted fibers. Their homogenizations have only finitely many points at infinity, since the leading forms are also monic in the latest variable and $X_1=0$ there would force all coordinates zero. Thus the projective curve is a complete intersection, generically reduced and irreducible, with no embedded components. Its arithmetic genus bounds the genus of the normalization, giving the displayed formulas by adjunction.
+
+At most $(m+1)/2$ base points are removed including infinity, because $G'$ is a nonzero square of degree at most $m-1$. Each has at most $N_i$ points above it on the smooth model. Hence
+\[
+ A'_2\ge q+1-2g_2\sqrt q-\tfrac{m+1}2N_2,\qquad
+ A'_3\le q+1+2g_3\sqrt q.
+\]
+On unramified fibers use $r\bmod2\le r-2\binom r2+4\binom r3$, an equality through three and an upper bound thereafter. On other fibers use $r\bmod2\le r$. Since $\sum_v r_v=q/2$, we get
+\[
+ W(d)\le q/2-A'_2/4+A'_3/12
+ \le q/3+(g_2/2+g_3/6)\sqrt q+(m+1)N_2/8.
+\]
+Now $g_2<2m^2$, $g_3<8m^3$, $N_2<4m^2$. For $\sqrt q\ge32m^3\ge4000$ the right side is below $0.383q$. By \eqref{eq:fixedbound} with $m=3$ in that section, $|R_4-1/q-71/168|<108/\sqrt q$, giving $0.395<R_4<0.451$ in this range. This proves the comparison.
+\end{proof}
+
+\begin{corollary}\label{cor:paironly}
+Under the hypotheses of Theorem~\ref{thm:sidon}, replacing the size condition by the weaker $\sqrt q\ge4m^2$ still guarantees a derivative collision. The same holds whenever the group and lift hypotheses in the counting step hold.
+\end{corollary}
+\begin{proof}
+The lower bound on $A'_2$ is positive, since $2g_2=4m^2-14m+12$ and $(14m-12)\sqrt q>2(m+1)m(m-1)$. Two distinct trace-zero arguments with the same derivative value prove the claim.
+\end{proof}

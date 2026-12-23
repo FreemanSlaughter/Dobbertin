@@ -1,0 +1,44 @@
+\section{A related test using small positive fractions}\label{rational}
+
+One may also detect exclusions when \(sd-r\), rather than \(d+1\), has a large common divisor with \(Q-1\). The test below does not require the rational exponent \(r/s\) itself to be classified.
+
+\begin{theorem}
+Let \(r,s\) be distinct positive odd coprime integers, with \(\gcd(s,Q-1)=1\). Let \(u\) be the odd part of \(|r-s|\), and put
+\[
+ h=\frac{Q-1}{\gcd(sd-r,Q-1)}.
+\]
+If
+\[
+ h>3+3u+u^2
+ \quad\text{and}\quad
+ \sqrt Q>3+rs h^2\big((r+s)h-4\big),
+\]
+then \(F_d\) is not APN.
+\end{theorem}
+
+\begin{proof}
+Take \(H=(\mathbb F_Q^*)^{sd-r}\). We choose \(c_1,\ldots,c_4\in H\) so that no nonempty subsum \(\sum t_i^s\) vanishes for any choices of \(t_i\) over the algebraic closure satisfying \(t_i^{r-s}=1/c_i\). Choose the \(c_i\)'s successively. For a fixed subset of \(j\ge1\) earlier indices, there are \(u^j\) choices of their roots. To cancel their sum, the new root must have a prescribed nonzero \(s\)-th power. Raising this prescribed value to the power \(s-r\) determines \(c_{\rm new}^s\), and hence at most one possible \(c_{\rm new}\in H\) since \(\gcd(s,h)=1\). Simultaneous multiplication of the earlier roots by a common \(u\)-th root of unity does not change that forbidden coefficient, giving at most \(u^{j-1}\) exclusions for the subset.
+There are at most \(3+3u+u^2\) exclusions, as desired. Divide through by \(c_4\) to normalize \(c_4=1\). This rescales all roots by a common factor.
+
+Consider the complete intersection in \(\mathbb P^3\)
+\[
+ \sum_i X_i^s=0,\qquad \sum_i c_i X_i^r=0 .
+\]
+The two gradients are independent at every common point. Otherwise on the nonzero coordinates \(c_i X_i^{r-s}\) is constant, so after rescaling we get a forbidden subsum. The same argument holds in every coordinate plane, and no two coordinates vanish together by the condition on two-term sums (or directly by raising a ratio to powers \(s\) and \(r\)). Thus this is a smooth geometrically connected curve by connectedness of projective complete intersections, hence geometrically irreducible. Its degree is \(rs\), and the four coordinate planes meet it transversely in \(4rs\) distinct geometric points in total. By adjunction its genus \(g_0\) satisfies \(2g_0-2=rs(r+s-4)\).
+
+As in Theorem~\ref{main}, choose \(A_i^{sd-r}=c_i\) in \(\mathbb F_Q^*\) for \(i=1,2,3\), then adjoin \(h\)-th roots of \(X_i/(A_iX_4)\). The valuations over the first three coordinate planes now include the three unit vectors. The cover again has degree \(h^3\), is geometrically connected, and has index \(h\) at every boundary point. Its genus satisfies
+\[
+ 2g=2+h^3rs(r+s-4)+4rsh^2(h-1).
+\]
+The bound on \(\sqrt Q\) ensures \(Q+1-2g\sqrt Q>4rsh^2\), giving a rational point off the boundary. Set \(x_i=X_i/X_4\). Then \(x_i^{sd-r}=c_i\) and the four inputs \(x_i^s\) sum to zero, as do their outputs \(c_i x_i^r\). The \(c_i\)'s are distinct by construction, and \(s\)-th powering permutes the field, so the inputs are distinct.
+\end{proof}
+
+\begin{corollary}
+When \(s=1,\ r=2^j+1\) with \(j\ge1\), the first hypothesis can be weakened to \(h>1\). In particular, for any fixed \(j\) and fixed \(k\ge7\), over \(\mathbb F_{q^k}\) with \(q\) a sufficiently large power of two this eliminates every exponent
+\[
+ d=2^j+1+a(q^k-1)/(q-1),\qquad a\not\equiv0\pmod{q-1}.
+\]
+\end{corollary}
+\begin{proof}
+Use a scaling of the coefficients \(1,1,1,c\) with \(c\in H\setminus\{1\}\). In the full plane and in each coordinate plane, proportional gradients would require all the remaining coordinates to be nonzero, with their \(2^j\)-th powers proportional to the reciprocals of their coefficients. This would force the corresponding reciprocal coefficients to sum to zero. Neither the full sum nor any three-term sum vanishes. Thus the curve is smooth and all coordinate sections are transverse. Two coordinate sections can meet only when the other two coefficients coincide. For each of the first three sections this happens only with the fourth, at one point. Consequently each of the first three has at least \(r-1\) points on no other section, giving the same three independent valuation vectors. There are at most \(4r\) boundary points, each with index \(h\). The preceding estimates still apply, and the coefficients cannot occur in equal pairs. Finally \(h\le q-1\) while \(q^{k/2}\) grows faster than \(q^3\).
+\end{proof}

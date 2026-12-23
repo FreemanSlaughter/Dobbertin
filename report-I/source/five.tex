@@ -1,0 +1,33 @@
+\subsection*{The residual exponent \(7-2q\)}
+For \(q=2^m\), \(m\ge7\), the following argument eliminates the extra candidate with restriction \(5\). We construct \(x\) with \(x+x^q=s\notin\{0,1\}\) such that \(D(x)=D(x^q)\), where \(D\) is the derivative at one for exponent \(7-2q\). This suffices since the two input pairs are disjoint.
+
+Put \(S=s^2+s\), \(v=(x^q)^2+x^q\) and \(z=x^2+x=v+S\). We have
+\[
+ D(x)=\frac{z^2(z^2+z+1)+s^2(z^3+z+1)}{v^2}
+ =v^2+(1+s^2)v+1+(1+s^2)S+\frac{s^6}{v}+\frac{s^7}{v^2}.
+\]
+Indeed, putting the two terms over a common denominator introduces \((x+1)^7x^2+x^7(x+1)^2=z^2D_5(x)\) and \(s^2 D_7(x)\). Conjugation sends \(v\) to \(v+S\). Writing \(w=v(v+S)\), subtraction and division by \(S\) give the condition
+\[
+ (1+s)w^2+s^6w+s^7 S=0,
+\]
+which is satisfied by \(w=s^4(1+s)\).
+
+Let \(r=1+s\) and denote the absolute trace on \(\mathbb F_q\) by \(T\). We claim it suffices to have
+\[
+ r\ne0,1,\quad T(r^3+1/r)=0,\qquad T(r+1/r)=1.
+\]
+Indeed, choose \(P\in\mathbb F_q\) solving \(P^2+P=s^4/r=r^3+1/r\) and set \(p=rP\). Then
+\[
+ T(p/s^2)=T\big((1/s^2+1/s)P\big)
+ =T\big((P^2+P)/s^2\big)=T(r+1/r)=1.
+\]
+Thus \(X^2+sX+p\) is irreducible over \(\mathbb F_q\). Either root \(x\) has trace \(s\) and norm \(p\), giving \(w=p(p+s+1)=s^4r\) as required.
+
+Finally, write \(\chi(u)=(-1)^{T(u)}\). Four times the count of suitable \(r\) equals
+\[
+ \sum_{r\ne0}(1+\chi(r^3+1/r))(1-\chi(r+1/r)).
+\]
+The term at \(1\) vanishes. The three nonconstant sums have absolute values bounded by \(4\sqrt q,2\sqrt q,2\sqrt q+1\), respectively. Indeed the Artin--Schreier curves \(Y^2+Y=f(r)\) for the first two have pole orders \((3,1)\), \((1,1)\), hence genera two and one, with one rational point above each pole. For \(f=r^3+r\) the genus is one and the term at zero is omitted. These genus statements follow from the usual Artin--Schreier different exponent \(d+1\) at a pole of odd order \(d\). Hasse--Weil now gives the stated estimates. The count is at least \((q-2-8\sqrt q)/4>0\).\hfill\(\square\)
+
+\subsection*{Conclusion for Gold restrictions}
+For \(2\le\ell\le14\) and \(2\ell\le m\), a Gold restriction of index \(\ell\) therefore gives only Gold lifts. Indeed, the two exponents \(2^\ell+1\) and \(q+2^\ell\) are, up to Frobenius, Gold exponents of indices \(\ell\) and \(m-\ell\), respectively. Under the proved coprimality condition each is APN exactly when its index is odd. The cube case also allows the Kasami lift described in the preceding section. The argument leaves Gold restrictions of larger reduced index and general subfield restrictions open.

@@ -1,0 +1,99 @@
+\section{Classification of the equally spaced cubic exponents}
+
+\begin{theorem}\label{allprogressions}
+Suppose three distinct bit positions form an arithmetic progression modulo \(n\). The corresponding monomial is APN exactly when \(n=5\).
+\end{theorem}
+
+We prove the large-dimension part without enumeration. The method is to isolate a single nonzero coefficient in the product of the two traces in the preceding test. Passing to the variable \(X+X^s\) permits very sparse signed exponents.
+
+\subsection*{A uniqueness lemma for signed powers of two}
+\begin{lemma}\label{signed}
+Let \(E=\sum_{i\bmod n}x_i2^i\), where \(x_i\in\{0,1,-1\}\) and \(w\) digits are nonzero, with \(2w<n\). Suppose that cyclically no two nonzero digits are adjacent, and no two opposite digits are at distance two. Then any representation of \(E\) modulo \(2^n-1\) by at most \(w\) signed powers of two uses exactly those terms, up to reordering and reduction of the indices modulo \(n\).
+\end{lemma}
+\begin{proof}
+Combine repetitions at any index by cancellation or carrying forward, reducing the number of terms until we have digits \(y_i\in\{0,1,-1\}\). There are cyclic integer carries with
+\[
+ y_i=x_i+2c_i-c_{i-1}.
+\]
+Indeed, for \(d_i=y_i-x_i\) take
+\(
+ c_{i-1}=\sum_{j=0}^{n-1} 2^j d_{i+j}/(2^n-1)
+\),
+an integer by rotating the congruence. Each carry has absolute value at most one, since the bound two would require all differences to equal two or all to equal minus two.
+
+At a zero digit of \(x\), a nonzero incoming carry costs one additional digit of \(y\), while a zero incoming carry forces zero outgoing carry. At a nonzero digit of \(x\), an incoming carry saves one digit by parity. Thus if carries are nonzero everywhere, the cost is \(n-2w>0\). Otherwise take a maximal run of nonzero carries. Its starting digit is nonzero, with the outgoing carry opposite to that digit. At a zero digit a continuing carry keeps its sign. At a nonzero digit with an incoming carry, continuation requires the digit to be opposite to the carry, while termination requires the digit to equal the carry. Each nonzero digit following the start through the last affected index is preceded by a zero, paying for its saving. If termination occurs on a zero there is an extra cost of one. If termination occurs on a nonzero digit, the preceding nonzero digit has opposite sign, so there are at least two intervening zeros. Again the cost is positive. This rules out all nonzero carries and any initial combinations.
+\end{proof}
+
+\subsection*{A Laurent polynomial on the full multiplicative group}
+It suffices to consider \(d=1+2^a+2^{2a}\) with \(n\) odd and \(\gcd(n,a)=1\) by Theorem~\ref{cubic} and its corollary. Assume \(n\ge257\). Set \(s=2^a\). Reversing the step \(a\) is allowed by a Frobenius shift of the three bit positions. Choose the orientation so that the positive inverse \(\lambda\) of \(a\bmod n\) satisfies \(\lambda\le(n-1)/2\). All indices below are modulo \(n\). For an index \(j\), the power \(s^j\) on a field element denotes the Frobenius with bit position \(aj\bmod n\).
+
+For \(v=X+X^s\ne0\) put
+\[
+ V_j=v^{s^j},\qquad Y_j=X^{s^{j+1}},\qquad
+ A_j=Y_j^2+Y_j=\sum_{i\in(j,j+\lambda]}V_i .
+\]
+Intervals here and below run forward cyclically by steps of one. The last equality follows from \(Y_i+Y_{i-1}=V_i\) and \(Y_j^2=Y_{j+\lambda}\). Write \(T\) for absolute trace. The preceding exact test shows that APN implies \(FG=0\), where
+\[
+ F=\sum_j\frac{A_j}{V_j V_{j+1}},\qquad
+ G=T(Y_0)+\sum_j\frac{Y_j A_j}{V_j V_{j+1}}.
+\]
+Here \(F=F(X)\) and \(G=F(1/X)\) in that test. Every nonzero \(v\) of trace zero occurs, since \(X\mapsto X+X^s\) has kernel \(\mathbb F_2\).
+
+To extend this identity, choose any binary linear section \(X=X(v)\) of that map on the trace-zero space and extend it linearly to \(K\). Thus each \(Y_j\) and \(T(Y_0)\) is a binary linear function of \(v\), representable by a linear combination over \(K\) of the \(V_i\) by the standard linearized polynomial representation. In expressions valid on the trace-zero space we may replace
+\[
+ Y_j+Y_k=\sum_{i\in(j,k]}V_i\qquad(j\ne k).
+\]
+After making all such replacements specified below, multiply by
+\(1+T(v)=1+\sum_i V_i\).
+The resulting Laurent polynomial must vanish for all \(v\in K^*\), since this factor vanishes off the trace-zero space. Consequently the combined coefficient at each exponent modulo \(2^n-1\) must vanish. Indeed the reduced polynomial has degree less than \(|K^*|\).
+
+Each factor \(V_i\) or \(1/V_i\) contributes a signed power of two to an exponent. In this indexing bit adjacency corresponds to indices differing by \(\pm\lambda\), and bit distance two to \(\pm2\lambda\).
+
+\subsection*{Steps with \(\lambda\ge3\)}
+For each unordered pair \(j,k\) choose the orientation with \(0\le j<k<n\) and combine the cross terms in \(FG\), replacing \(Y_j+Y_k\) as above. After multiplication by \(1+T(v)\), all terms involving eight signed powers are contained in
+\[
+ \sum_{j<k}
+ \frac{(\sum_i V_i)\,
+       (\sum_{i\in(j,j+\lambda]}V_i)\,
+       (\sum_{i\in(k,k+\lambda]}V_i)\,
+       (\sum_{i\in(j,k]}V_i)}
+      {V_jV_{j+1}V_kV_{k+1}} . \tag{1}
+\]
+The other cross terms have at most seven signed powers. Diagonal terms have repeated denominator factors and reduce to shorter representations by carrying. The terms involving \(T(Y_0)\) have at most five signed powers.
+
+Take \(j=0\), and choose \(k\) below, with \(0<k<n-\lambda\) and \(k\ne\lambda\). The coefficient in the numerator of the product of four distinct variables, one in each interval cut out by \(0,\lambda,k,k+\lambda\), is one. In fact it is the determinant in characteristic two of the four incidence rows of the index sets in (1) on these four columns. The rows are independent, since the changes at the cuts \(\lambda,k+\lambda,k\) force the coefficients of the last three rows successively to be zero, and the first row is constant one.
+
+We now choose one positive index from each interval, with negative indices \(0,1,k,k+1\). The four negatives must have no adjacent bits. Positive indices must avoid distances zero, one and two from the negatives and distances zero and one from each other, all in bit order.
+\begin{itemize}
+\item If \(\lambda\ge54\), set \(k=\lfloor\lambda/2\rfloor\). The four intervals all have length at least 27. The negative indices are not bit-adjacent, since their ordinary differences avoid \(\lambda,n-\lambda\). Choose positives one interval at a time. At most 20 positions are forbidden by the four negatives and six more by the at most three earlier positive choices, since previously chosen indices themselves lie in other intervals.
+\item If \(3\le\lambda\le53\), set \(k=\lfloor n/2\rfloor\). The negative indices again avoid bit adjacency. Take \(2,k+2\) in the two short intervals \((0,\lambda],(k,k+\lambda]\). These are admissible since within each group the ordinary differences from the negatives are one and two, less than \(\lambda\), and between groups the cyclic distances are at least \(k-2>2\lambda\). Choose the remaining positives as before in intervals of length at least \(k-\lambda\ge75\).
+\end{itemize}
+Lemma~\ref{signed} shows that only those eight signed terms can yield this exponent. Its negative positions force exactly the pair of starts \(0,k\), since the two disjoint consecutive pairs are separated in index order. Thus its coefficient in (1) is one and cannot cancel, a contradiction.
+
+\subsection*{The short steps}
+Take \(k=\lfloor n/2\rfloor\) in both cases. If \(\lambda=1\), then \(A_j=V_{j+1}\) and
+\[
+ F=\sum_j\frac1{V_j},\qquad
+ G=T(Y_0)+\sum_j\frac{Y_j}{V_j}.
+\]
+After the same replacements and multiplication, the only terms capable of producing four signed powers are
+\[
+ \sum_{j<l}\frac{(\sum_i V_i)(\sum_{i\in(j,l]} V_i)}{V_j V_l}.
+\]
+Choose negative indices \(0,k\) and one positive in each of \((0,k],(k,0]\), avoiding forbidden distances as before. The numerator coefficient is one, since just one positive belongs to \((0,k]\). Lemma~\ref{signed} gives the contradiction.
+
+If \(\lambda=2\), then \(A_j=V_{j+1}+V_j^2\), so
+\[
+ F=\sum_j\frac{1+V_{j-1}}{V_j},\qquad
+ G=T(Y_0)+\sum_j\frac{Y_j+Y_{j-1}V_{j-1}}{V_j}.
+\]
+The only terms capable of producing six signed powers are
+\[
+ \sum_{j<l}
+ \frac{V_{j-1}V_{l-1}(\sum_i V_i)(\sum_{i\in(j-1,l-1]} V_i)}
+ {V_jV_l}.
+\]
+Choose negatives \(0,k\) and positives \(-1,k-1\), which meet the separation conditions since bit distances one and two correspond to index differences \(\pm2,\pm4\). Choose one further positive in each of \((-1,k-1],(k-1,-1]\) avoiding the forbidden distances and earlier positive indices. The intervals have length at least 128, so these choices exist. Again the numerator coefficient is one and the signed representation is unique. This completes the proof for \(n\ge257\).
+
+\subsection*{Small dimensions}
+For \(7\le n\le256\) the verified cubic enumeration in this note leaves only rotations of the triples \(\{0,2,3\}\) and \(\{0,1,(n-1)/2\}\) in odd dimension. Neither is an arithmetic progression for \(n\ge7\), by testing each position as midpoint. In dimension three the only triple gives a constant off zero. In dimension five the step can be taken to be one or two up to reversal. The resulting exponents \(7,21\) have inverses \(9,3\) modulo \(31\), both Gold exponents. This proves Theorem~\ref{allprogressions}.\hfill\(\square\)

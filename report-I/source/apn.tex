@@ -1,0 +1,63 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Partial results on Dobbertin's conjecture}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research note}
+\fancyfoot[L]{\small\color{ink}Partial results on Dobbertin's conjecture}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} Partial results on Dobbertin's conjecture\par}
+\vspace{3pt}
+{\large\color{teal} Norms, cubic exponents and quadratic extensions\par}
+\vspace{10pt}
+
+\textbf{Status.} The general problem remains open in this note. We obtained proofs for several infinite subcases and found no exponent outside the standard families. The proofs below are research drafts. We do not claim priority or external peer review.
+
+\subsection*{The question}
+Let \(K=\mathbb F_{2^n}\). A function \(F:K\to K\) is almost perfect nonlinear (APN) if for each \(a\ne0\) and \(b\in K\), the equation \(F(x+a)+F(x)=b\) has at most two solutions. For a power \(F_d(x)=x^d\) with positive exponent, scaling reduces the test to \(a=1\). Write
+\[
+ D_d(x)=(x+1)^d+x^d .
+\]
+An equivalent obstruction is four distinct inputs with sum zero whose outputs sum to zero. Pairing the four inputs gives equal nonzero differences and equal output differences.
+
+Dobbertin's conjecture~\cite{dob,two} asks whether the Gold, Kasami, Welch, Niho, inverse and Dobbertin families exhaust APN powers, up to multiplication of exponents by powers of two modulo \(2^n-1\) and modular inversion when defined. The latter operation exchanges graph coordinates. The question allows \(d\) to vary with \(n\), unlike the exceptional APN problem for a fixed exponent.
+
+\subsection*{Main results}
+\begin{itemize}
+\item The generalized Dobbertin sequence \(d=q+q^2+\cdots+q^{k-1}-1\) over \(\mathbb F_{q^k}\) yields only the inverse, the cube and the Dobbertin cases. The argument uses a cover of a plane cubic. A second cover gives a test for exponents near small rational powers.
+\item If \(1+2^i+2^j\) is APN for \(0<i<j<n\), then \(n\) is odd and \(\gcd(n,i,j)=1\). If its bits form a cyclic arithmetic progression, every prime divisor of \(n\) is \(1\bmod4\).
+\item For \(7\le n\le256\), every binary-weight-three APN exponent is a Frobenius shift of \(13\) or \(2^{(n-1)/2}+3\) in odd dimension. The weight-four search in dimensions \(35\) through \(44\), \(46\) and \(48\) leaves only Kasami cases.
+\item When the restriction to the index-two subfield is the cube up to Frobenius, only Gold and Kasami exponents lift to APN powers. We classify all lifts of Gold powers with reduced index at most 14, for unbounded subfield dimension.
+\end{itemize}
+
+\textbf{What remains.} Even the cubic case still requires an argument in unbounded odd dimensions for triples with coprime offsets. Subfield restrictions alone give little information when \(n\) is prime. The searches do not cover arbitrary binary weights.
+\clearpage
+\input{norm}
+\input{rational}
+\input{cubic}
+\input{progression}
+\input{computation}
+\clearpage
+\input{cube}
+\input{gold}\input{five}
+\begin{thebibliography}{9}
+\bibitem{dob} H. Dobbertin, Almost perfect nonlinear power functions on \(\mathrm{GF}(2^n)\): a new case for \(n\) divisible by 5, \emph{Finite Fields and Applications}, Springer (2001), 113--121.
+\bibitem{two} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski, \href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental Problems on APN Power Functions}, \emph{IEEE Transactions on Information Theory} (2022), especially Table I and Section IV.
+\bibitem{ff} H. Stichtenoth, \emph{Algebraic Function Fields and Codes}, 2nd ed., Springer (2009). Standard Kummer and Artin--Schreier theory, Riemann--Hurwitz and the Hasse--Weil bound.
+\end{thebibliography}
+\end{document}

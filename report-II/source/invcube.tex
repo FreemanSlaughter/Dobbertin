@@ -1,0 +1,67 @@
+\section{The inverse cube on an odd-degree subfield}
+
+\begin{theorem}\label{invcube}
+Suppose \(m\ge5\) is odd, \(q=2^m\) and \(3d\equiv1\pmod{q-1}\). The monomial of exponent \(d\) is APN on \(\mathbb F_{q^2}\) exactly when \(m=5\) and \(d\bmod(q^2-1)\) is \(135\) or \(228\). Both cases are Frobenius shifts of the Kasami exponent \(57\).
+\end{theorem}
+
+\subsection*{From traces to an interval on a circle}
+Write \(M=q+1\), \(N=M/3\), \(C(t)=t+t^{-1}\). Suppose the monomial is APN. On \(\mathbb F_q\), its derivative values \(b\) satisfy \(T(b^{-3})=1\) for absolute trace \(T\). Indeed for \(u=x^d\), \(v=(x+1)^d\), we have \(b=u+v\ne0\) and \(b^{-3}=D_3(u/b)\). This accounts for all \(q/2\) possibilities. Thus on the \(q\) inputs \(x^q=x+1\), whose derivative values again belong to \(\mathbb F_q\), zero occurs twice and every nonzero derivative value \(b\) satisfies \(T(b^{-6})=0\).
+
+As usual, \(z=(x+1)/x\) ranges over \(\mu_M\setminus\{1\}\). The zeros show \(\gcd(d,M)=3\), and \(b^2=C(z^d)/C(z)^d\). Put \(t=z^d\). For \(t\ne1\) we have
+\[
+ T\big(C(z)/C(t)^3\big)=0.
+\]
+Replacing \(z\) by \(\omega z\) for \(\omega\in\mathbb F_4^*\) preserves \(t\). These three trace identities imply
+\[
+ \operatorname{Tr}_{\mathbb F_{q^2}/\mathbb F_4}\big(z/C(t)^3\big)=0.
+\]
+Indeed each identity is the absolute trace over \(\mathbb F_2\) of \(\omega z/C(t)^3\), by conjugation over \(\mathbb F_q\). The trace pairing on \(\mathbb F_4\) is nondegenerate.
+
+On this circle, \(z/C(t)^3=z t^4(1+t)^{q-7}\), using \((1+t)^{q-1}=1/t\). The polynomial extends by zero to \(t=1\), so its relative trace vanishes identically on \(\mu_M\). The support of \(t^4(1+t)^{q-7}\) before reduction consists of indices \(4,5\pmod8\) from zero to \(q\), by the binary binomial expansion. Since \(q=3N-1\) and \(N\equiv3\pmod8\), summing the coefficients at \(j,j+N,j+2N\) for \(0\le j<N\) gives one except at \(j\equiv0,3\pmod8\). Those exceptional indices are exactly
+\[
+ j=8v\bmod N,\qquad |v|\le\lfloor N/8\rfloor.
+\]
+
+Write \(d=3u\), with \(u\) coprime to \(N\). The exponents of the polynomial in \(z\) are therefore all residues \(1\pmod3\) modulo \(M\), except \(1+24uv\) for these \(v\). Multiply all indices by a unit \(D\bmod M\) such that \(D\equiv1\pmod3\) and \(8uD\equiv\pm1\pmod N\). This is possible by the Chinese remainder theorem when \(3\nmid N\) and by choosing the sign when \(3\mid N\). This permutation of indices commutes with the multiplication by four in the trace. Thus the missing indices are exactly those \(1\pmod3\) in the circular interval of radius
+\[
+ A=3\lfloor N/8\rfloor=q/8-1
+\]
+about \(D\). Since \(m\) is odd, vanishing of the trace polynomial modulo \(z^M-1\) implies
+\[
+ \sum_{i=0}^{m-1}
+ [\,\|y(-2)^i-D\|_M\le A\,]\equiv1\pmod2
+ \qquad (y\equiv1\pmod3), \tag{I}
+\]
+where \(\|\cdot\|_M\) denotes distance to the nearest multiple of \(M\). Indeed \((-2)^m\equiv1\pmod M\), so powers of \(-2\) and inverse powers of four give the same multiset of multipliers.
+
+\subsection*{Six tests and a reduction by four}
+For odd \(m\ge7\) the tests for
+\[
+ \mathcal Y=\{1,-5,7,-11,13,19\}
+\]
+already have no common center. It suffices to check centers
+\[
+ D=y_0(-2)^j+s\pmod M,\qquad
+ y_0\in\mathcal Y,\quad 0\le j<m,\quad s\in\{-A,A+3\}.
+\]
+Indeed these are the starts and first excluded positions of all the test intervals when traversing the circle in steps of three among residues \(1\pmod3\). The whole vector of parities is constant between consecutive such positions.
+
+Here is a reduction from odd \(m\ge45\) to \(m'=m-4\), where \(q'=q/16\). We keep the choices of \(y_0\) and type of endpoint \(s\), using the new radius. For each test \(y\), put
+\[
+ \Delta=y(-2)^i-y_0(-2)^j.
+\]
+The membership comparison is whether for some integer \(t\), \(|t|\le21\), the number \(\Delta\) lies between the following inclusive bounds:
+\[
+ \begin{array}{c|cc}
+ s&\text{lower}&\text{upper}\\\hline
+ -A &(t-1/4)q+t+2&tq+t\\
+ A+3&tq+t+3&(t+1/4)q+t+1
+ \end{array}
+\]
+The bound on \(t\) follows from \(|\Delta|\le19q\). We match all but four indices \(i\) to the smaller dimension.
+
+\textbf{Case 1.} If \(j\le m-20\), keep \(j\) fixed. Match \(i<m-11\) unchanged. Here \(|\Delta|\le19(2^{m-12}+2^{m-20})<q'/4-24\), so the comparisons agree. Match \(i\ge m-7\) to \(i-4\). For each bound the difference between \(y(-2)^i\) and the multiple of \(q\) in the bound is a multiple of \(2^{m-7}\), scaled by \(1/16\) on reduction. If nonzero it dominates all remaining terms even after reduction, since \(2^{m-11}>19\cdot2^{m-20}+24\). Otherwise the residual comparison is unchanged. For the four unmatched indices \(m-11\le i<m-7\), we have \(24<|\Delta|<q/4-24\), and the sign alternates with \(i\). Their contributions cancel in pairs.
+
+\textbf{Case 2.} If \(j\ge m-19\), replace \(j\) by \(j-4\). Match \(i\ge m-26\) to \(i-4\). The difference between \(\Delta\) and any multiple of \(q\) in the bounds is a multiple of \(2^{m-26}\) scaled by \(1/16\). A nonzero difference still dominates every constant offset, since \(2^{m-30}>24\). Match \(i<m-30\) unchanged. The difference between \(-y_0(-2)^j\) and the multiple of \(q\) in each bound is a multiple of \(2^{m-19}\), again scaled by \(1/16\). If nonzero it dominates the remaining terms even after reduction, since \(2^{m-23}>19\cdot2^{m-31}+24\). If zero the remaining terms are unchanged. For the four unmatched indices \(m-30\le i<m-26\), the same leading multiple of \(2^{m-19}\) dominates \(19\cdot2^{m-27}+24\) if nonzero. If zero, the comparison depends only on the sign of \(y(-2)^i\). Thus all comparisons depend at most on the parity of \(i\) and these four contributions again cancel.
+
+Every passing boundary would therefore yield one four dimensions lower. The short script \texttt{invcube\_check.py} evaluates all these boundaries for odd \(7\le m\le43\), with none passing. It also checks the 33 lifts at \(m=5\) directly by computing derivative image sizes over \(\mathbb F_2[X]/(X^{10}+X^3+1)\). The only survivors are \(228=4\cdot57\) and \(135\equiv32\cdot228\pmod{1023}\), as claimed.\hfill\(\square\)

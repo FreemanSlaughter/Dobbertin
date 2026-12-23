@@ -1,0 +1,20 @@
+\subsection*{Searching beyond the doubled index}
+For arbitrary \(1\le i<j\le\lfloor n/2\rfloor\), consider
+\[
+ \big(x^{1+2^i},x^{1+2^j}\big).
+\]
+Whenever either exponent is a unit modulo \(M\), this is the graph of a quotient power up to exchanging the two coordinates. For \(7\le n\le155\), the only APN quotients in this search have
+\[
+ n\text{ odd},\qquad
+ \gcd(i-j,n)=\gcd(i+j,n)=1,\qquad
+ j\equiv\pm3i\ \text{or}\ i\equiv\pm3j\pmod n.
+\]
+They are Kasami powers or their inverses up to a shift. Indeed, if \(j\equiv\pm3i\) then \(\gcd(i,n)=1\) by the difference condition, and the fraction simplifies as in Theorem~\ref{ratthm}. Reversing the roles gives the other case.
+
+To check completeness, negating a step modulo \(n\) gives a Frobenius shift in the respective graph coordinate, allowing the range above. Equal steps give a linear map. If either \(\gcd(i-j,n)\) or \(\gcd(i+j,n)\) exceeds one, the restriction to the corresponding subfield is a Frobenius power. Also a numerator having gcd greater than three with \(M\) gives more than two zeros of the derivative at one by the roots-of-unity test.
+
+After these exclusions and the positive cases, we give 50,017 direct four-point witnesses in odd dimensions and 14,244 in even dimensions. For fixed \(u\), the two equations
+\[
+ t+t^{2^k}+uv^{2^k}+u^{2^k}v=1,\qquad k=i,j,
+\]
+are affine linear in \(t,v\). Solving them constructs the four parameters of the preceding argument, without any need for \(j\equiv2i\). The verifier checks distinctness and both original power sums directly. The search does not assume every collision has nonzero parameter sum. A single exhibited collision per excluded quotient suffices.

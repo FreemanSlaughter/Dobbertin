@@ -1,0 +1,78 @@
+\section{The negative sign for Sidon subgroups}\label{sec:fixedsigned}
+
+\begin{theorem}\label{thm:fixedsigned}
+Suppose \(\ell\ge3\) is odd and no four distinct elements of \(\mu_\ell\subset\overline{\mathbb F}_2\) sum to zero. Put \(D=2\ell-1\), \(d=-D\), \(q=2^n\). Then
+\[
+ \operatorname{rank}H_d=
+ \left(\frac12\sum_{j=1}^{D-1}\frac{(-1)^{j-1}}{j!}
+       +\frac1{D!}\right)q+O_\ell(\sqrt q).
+\]
+The leading coefficient is at most \(77/240\), strictly below \(5/12\) for the run of length three. In particular this applies to every fixed negative Gold exponent \(-(2^i+1)\), \(i\ge2\).
+\end{theorem}
+
+\begin{proof}
+Write \(Y=x^2+x\) and \(B_D(Y)=x^D+(x+1)^D\). This is a monic polynomial in \(Y\) of degree \(\ell-1\) with simple nonzero roots. Indeed it is invariant under \(x\mapsto x+1\), of degree \(D-1\) in \(x\), and its roots correspond to reciprocal pairs of nontrivial \(D\)-th roots of unity by \(t=x/(x+1)\). On the nonzero trace-zero elements \(Y\), the derivative value is
+\[
+ h(Y)=\frac{B_D(Y)}{Y^D}.
+\]
+This omits just the pair \(\{0,1\}\).
+
+\smallskip
+\noindent\textbf{Geometric monodromy.}
+The map \(h\) is separable of degree \(D\). Away from \(x=0,1,\infty\), differentiation with respect to \(x\) is differentiation with respect to \(Y\). A critical point requires \(t^{d-1}=1\), so \(t\in\mu_\ell\setminus\{1\}\). Its ramification index is exactly two since \(\binom{d}{2}\) is odd and \(t^{d-2}\ne1\). Here the Taylor expansion for negative powers is taken at a nonzero point. The branch value is \((1+t)^{1-d}\). Distinct reciprocal pairs give distinct values. Indeed equality implies \(w=(1+t)/(1+t')\in\mu_\ell\). The relation \(1+t=w+wt'\) forces \(\{1,t\}=\{w,wt'\}\) by hypothesis. Thus inertia at each such value acts as a single transposition on the \(D\) sheets.
+
+Inertia at \(s=0\) gives an \(\ell\)-cycle fixing the other \(\ell-1\) roots of \(h(Y)=s\), since \(Y=\infty\) has ramification index \(\ell\) and the finite zeros are simple. This forces the transitive geometric Galois group to be primitive. A nontrivial system of blocks of size \(b\) would have \(1<b\le D/2<\ell\). The cycle cannot fix each block, and if it permutes blocks nontrivially its support must be a union of whole blocks. This would give \(b\mid\ell\) and \(b\mid D\), impossible. In a primitive group containing a transposition the graph of its conjugate transpositions is connected. Hence the group is \(S_D\).
+
+\smallskip
+\noindent\textbf{Trace conditions.}
+Let \(y_1,\ldots,y_D\) be the roots over \(\overline{\mathbb F}_2(s)\). No nonempty proper subset sum is \(z^2+z\) in the splitting field. To see this put \(s=t^\ell\) locally at zero. The \(\ell\) large roots have leading terms \(\zeta/t\), \(\zeta\in\mu_\ell\), and the remaining roots are finite. All lift in the Laurent series field by simplicity of the leading roots. By the symmetric group, for any specified nonempty proper subset we can arrange a nonzero sum of its coefficients of \(t^{-1}\). Indeed interchanging two unequal coefficients, one inside and one outside the subset, changes that sum. Thus some place gives a simple pole, impossible for \(z^2+z\).
+
+For \(1\le j<D\) take the curve of ordered lists of \(j\) distinct roots over the complement of the branch values, adjoining \(z_i^2+z_i=y_i\) for each listed root. It is smooth and geometrically irreducible. Indeed the ordered-root cover is finite \'etale and geometrically connected by the symmetric group action. The Artin--Schreier classes are independent even over the full geometric splitting field, so adjoining the \(z_i\)'s preserves geometric connectedness. Let \(r_s\) count nonzero trace-zero preimages of \(s\) under \(h\) in the field. Each ordered list of \(j\) such distinct roots gives exactly \(2^j\) rational points on this curve, up to the finitely many excluded fibers. Hence Hasse--Weil gives
+\[
+ C_j:=\sum_s\binom{r_s}{j}=\frac{q}{2^j j!}+O_\ell(\sqrt q)
+ \qquad(1\le j<D).
+\]
+The sum of all roots of \(sY^D+B_D(Y)\) is zero for \(s\ne0\). Thus at an unramified value \(D-1\) distinct trace-zero roots force the last root to be rational of trace zero too. Consequently \(C_D=C_{D-1}/D+O_\ell(1)\). The parity identity
+\(\operatorname{rank}H_d=\sum_{j=1}^D(-2)^{j-1}C_j+O(1)\)
+gives the formula. Increasing \(D\) by two changes the leading coefficient by \(-1/(2D!)-1/(2(D+1)!)+1/(D+2)!<0\). Taking \(D=5\) gives \(77/240\).
+
+Finally if \(\ell\mid 2^a+1\), the \(2^a\)-th power on \(\mu_\ell\) is inversion. Two distinct elements are determined as an unordered pair by their nonzero sum, since dividing this sum by its \(2^a\)-th power gives their product. This proves the hypothesis for \(\ell=2^{i-1}+1\).
+\end{proof}
+
+\paragraph{An explicit estimate.}
+Write \(c=(\ell-1)/2\), \(N_j=2^j j!\binom Dj\). For \(1\le j<D\) one may use
+\[
+ \left|2^j j! C_j-q\right|
+ \le \big(2+N_j(c+1)\big)\sqrt q +1+(c+2)N_j .
+\]
+Indeed the smooth projective model has degree \(N_j\) over the \(s\)-line, so replacing the counts in the \(c+2\) branch fibers changes the total by at most \((c+2)N_j\). To bound its genus, consider the full splitting field with all Artin--Schreier roots adjoined, over algebraically closed constants. At each of the \(c\) nonzero finite branch values the local extension is quadratic with different exponent two, since the derivative has a double zero there by \(d-1=-2\ell\). The Artin--Schreier equations at finite roots introduce no further ramification. Above infinity ramification is tame since \(Y=0\) has pole order \(D\), and all roots are integral there. The normalized different exponent (different exponent divided by ramification index) is thus one at the first \(c\) values and less than one at infinity.
+
+Above zero the tame extension \(s=t^\ell\) suffices for the splitting field locally. Adjoin at most \(\ell\) Artin--Schreier roots with right sides of pole order one in \(t\). If the current ramification index over the \(t\)-field is \(e\), the next quadratic step has different exponent at most \(e+1\) by the Artin--Schreier different formula, since reducing the right side modulo \(z^2+z\) can only decrease the pole order. Its contribution to the normalized different over the original base is at most \((e+1)/(2e\ell)\le1/\ell\). Thus the normalized different at zero is at most two. The same upper bounds apply in subextensions by transitivity of the different. Riemann--Hurwitz gives \(2g_j\le2+N_j(c+1)\), proving the estimate. In particular one may use the elementary inequality \(r\bmod 2\le r-2\binom r2+4\binom r3\) for \(r\ge0\) to obtain the finite bound
+\[
+ \operatorname{rank} H_d
+ \le \frac{q}{3}+1+
+ \frac{E_2}{4}+\frac{E_3}{12},
+ \qquad E_j=\big(2+N_j(c+1)\big)\sqrt q+1+(c+2)N_j .
+\]
+
+\begin{corollary}\label{cor:negativegold}
+For every prime \(n\ge7\), each of \(-5,-9,-17\) has rank at most that of the run of length three. Equality occurs only for \(-9,-17\) at \(n=7\), both equivalent to this run.
+\end{corollary}
+\begin{proof}
+For \(D=5,9\) the explicit upper bound is below \(q/3+1226\sqrt q+1700\). For \(D=17\) it is below \(q/3+14962\sqrt q+18000\). The formula for length three in Section~\ref{sec:fixedruns} gives the lower bound \(5q/12-\sqrt q/2-1/12\). The desired strict comparisons follow for \(n\ge29\) and \(n\ge37\), respectively. In the remaining prime dimensions the exact results are
+\begin{center}
+\begin{tabular}{rrrrr}
+\(n\)&\(-5\)&\(-9\)&\(-17\)&Length three\\
+\hline
+7&22&50&50&50\\
+11&694&584&650&870\\
+13&2,588&2,666&2,588&3,368\\
+17&41,668&41,498&41,872&54,588\\
+19&167,410&163,686&166,384&218,254\\
+23&2,689,414&2,653,672&2,650,360&3,493,954\\
+29& & &169,894,616&223,686,136\\
+31& & &678,673,546&894,807,530
+\end{tabular}
+\end{center}
+For reproducibility, \texttt{negative.cpp} enumerates the nonzero trace-zero elements \(Y\) up to Frobenius by generating even-weight binary necklaces in normal coordinates. It evaluates \(h(Y)=(1+\sum_{j=0}^{i-1}Y^{2^j})/Y^{2^i+1}\) for \(D=2^i+1\), and toggles a parity bit for the canonical rotation of each output, adding the pair at zero separately. The output is always nonzero since \(\gcd(D,2^n-1)=1\). Each surviving nonconstant orbit contributes \(n\), and the orbit of one contributes one if present. At dimension seven, multiplying \(-9\) and \(-17\) by \(7\) modulo \(127\) gives \(64\) and \(8\), respectively.
+\end{proof}

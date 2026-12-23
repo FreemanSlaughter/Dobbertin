@@ -1,0 +1,3 @@
+n=9 checked=59 hits=13
+base n=27 alpha=2 tail=39 choices=65536 known=39
+checks=569069 trials=1588833388 max_trials=10997 unresolved=0

@@ -1,0 +1,80 @@
+\section{Exponents close to a negative Frobenius power}
+
+Let \(Q=2^n\). Write \(F_d(0)=0\) and \(F_d(x)=x^d\) for nonzero \(x\in\mathbb F_Q\). Exponents may be reduced modulo \(Q-1\). The following test uses the size of the multiplicative image of \(x^{d+1}\). It also applies after multiplying \(d\) by a power of two, since this only applies a Frobenius automorphism to the output.
+
+\begin{theorem}\label{main}
+Put \(h=(Q-1)/\gcd(Q-1,d+1)>1\). Then \(F_d\) is not APN if
+\[
+ \sqrt Q> 3+6h^2(h-1).
+\]
+If the subgroup of order \(h\) contains four distinct elements summing to zero, the smaller bound \(3+4h^3-6h^2\) suffices.
+\end{theorem}
+
+\noindent
+The idea is to specify the values of \(x_i^{d+1}\) before searching for a collision. Once fixed, the four output values are constant multiples of reciprocals. This leaves a plane cubic independent of the size of \(d\). A covering curve enforces the multiplicative conditions.
+
+\subsection*{The cubic and its boundary}
+Let \(H=(\mathbb F_Q^*)^{d+1}\). Choose a tuple \((c_1,c_2,c_3,c_4)\) in \(H^4\), scaling all entries so \(c_4=1\). For the first bound take a scaling of \((1,1,1,c)\) with \(c\in H\setminus\{1\}\). For the second take the four distinct elements in the hypothesis. In the plane \(\sum_i X_i=0\) in projective three-space, form the cubic
+\[
+ C:\qquad \sum_{i=1}^4 c_i\prod_{j\ne i} X_j=0 .
+\]
+On \(X_i=0\) the equation reduces to the product of the other three coordinates times \(c_i\). Thus the boundary consists of six points \(P_{ij}\), with two zero and two equal nonzero coordinates. Each coordinate line meets \(C\) in three distinct simple points. In particular these points are smooth, and \(X_i\) vanishes simply at each \(P_{ij}\) in a local trivialization.
+
+On the open set with all coordinates nonzero the equation is \(\sum_i c_i/X_i=0\). Singularity on the plane requires all \(c_i/X_i^2\) equal. Thus the first choice gives a smooth cubic since \(\sum_i c_i\ne0\), and the second has a singular point with coordinates \(\sqrt{c_i}\).
+
+For the second choice the cubic is geometrically irreducible. Any reducible plane cubic over the algebraic closure has a line component. On such a line none of the coordinate forms vanishes identically. Their zeros must occur in pairs by the boundary description. Hence after relabeling the four coordinates on the line are \(u,au,v,bv\) for independent linear forms \(u,v\). The plane forces \(a=b=1\), and the reciprocal equation then forces \(c_1=c_2,\ c_3=c_4\), impossible. The first choice is geometrically irreducible by smoothness and B\'ezout. By the plane genus formula the normalization \(C_0\) has genus \(g_0=1\) in the first case and \(0\) in the second.
+
+\subsection*{Enforcing the multiplicative conditions}
+Choose \(A_i\in\mathbb F_Q^*\) with \(A_i^{d+1}=c_i\) for \(1\le i\le3\). On \(C_0\) adjoin three roots
+\[
+ Y_i^h=f_i,\qquad f_i=\frac{X_i}{A_i X_4},\qquad 1\le i\le3.
+\]
+Here \(h\) is odd and divides \(Q-1\). To see that the resulting smooth projective curve \(B\) is geometrically connected of degree \(h^3\) over \(C_0\), work over the algebraic closure of the constants. At \(P_{12},P_{13},P_{23}\) the three valuation vectors are the rows of
+\[
+ \begin{pmatrix}1&1&0\\1&0&1\\0&1&1\end{pmatrix}.
+\]
+Its determinant is \(-2\), a unit modulo \(h\). Thus a product \(\prod f_i^{b_i}\) can be an \(h\)-th power only if each \(b_i\) is divisible by \(h\). The degree assertion follows by Kummer theory, also for composite \(h\).
+
+The only ramification is at the six boundary points, each with index \(h\). Indeed in the local Laurent series field over the algebraically closed constants, units have \(h\)-th roots and some \(f_i\) has valuation \(1\) or \(-1\) at each such point. This gives \(h^2\) geometric points above each. Tame Riemann--Hurwitz gives
+\[
+ 2g(B)=2+h^3(2g_0-2)+6h^2(h-1).
+\]
+The Hasse--Weil bound gives at least \(Q+1-2g(B)\sqrt Q-6h^2\) rational points away from the boundary. This is positive under the stated bounds, since \(\sqrt Q>2g(B)+1\) and \(\sqrt Q>6h^2\) for odd \(h\ge3\) under those bounds.
+
+For any such point set \(x_i=X_i/X_4\), so \(x_4=1\). The group of \(h\)-th powers in \(\mathbb F_Q^*\) is exactly the kernel of \(x\mapsto x^{d+1}\). Thus \(x_i^{d+1}=c_i\), and
+\[
+ \sum x_i=0,\qquad \sum F_d(x_i)=\sum c_i/x_i=0 .
+\]
+If two inputs coincide, the others coincide as well, requiring the \(c_i\)'s to occur in equal pairs. Neither tuple permits this. The four distinct inputs contradict APN, proving Theorem~\ref{main}.\hfill\(\square\)
+
+\section{A complete subcase of the conjecture}
+\begin{corollary}\label{norm}
+Write \(q=2^m\), \(Q=q^k\), \(M=(Q-1)/(q-1)\). For \(k\ge6\), no function
+\[
+ x\longmapsto \frac{N_{\mathbb F_Q/\mathbb F_q}(x)^a}{x},\qquad x\ne0,
+\]
+extended by zero, is APN unless \(a\equiv0\pmod{q-1}\). In that case it is the inverse and is APN precisely for odd \(mk\).
+\end{corollary}
+\begin{proof}
+Here \(d=aM-1\) and \(h=(q-1)/\gcd(a,q-1)\). Suppose \(h>1\), so \(q\ge4\). When \(k=6\), the sum \(M=1+q+\cdots+q^5\) is a multiple of three for either residue of \(q\) modulo three. Thus \(d\equiv-1\pmod 3\) and the restriction to \(\mathbb F_4\) is squaring, contradicting APN. Take \(k\ge7\) from now on. For \(q\ge64\) we have \(\sqrt Q\ge q^{7/2}\ge8q^3>3+6h^2(h-1)\). For \(q=4,32\), the same strict comparison with \(3+6(q-1)^2(q-2)\) follows by substitution. For \(q=8,16\) with \(h<q-1\) it follows from \(h\le(q-1)/3\). In the two remaining cases \(H=\mathbb F_q^*\) contains four distinct elements summing to zero, for instance any coset of a two-dimensional binary subspace avoiding zero. The smaller bounds are \(1081\) and \(12153\), respectively, below \(8^{7/2}\) and \(16^{7/2}\).
+
+For the inverse the derivative at \(1\) equals \(1/(x^2+x)\) off \(0,1\), where it has fibers of size at most two. It meets the value \(1\) taken at \(0,1\) exactly when the field contains \(\mathbb F_4\).
+\end{proof}
+
+\begin{corollary}\label{sequence}
+For \(k\ge2\) the generalized Dobbertin sequence
+\[
+ d=q+q^2+\cdots+q^{k-1}-1=M-2
+\]
+is APN on \(\mathbb F_{q^k}\) exactly in the following cases (overlap allowed).
+\begin{itemize}
+\item \(q=2\) and \(k\) odd, giving the inverse.
+\item \(q=4,\ k=2\), giving the cube.
+\item \(k=5\), giving the Dobbertin family.
+\end{itemize}
+\end{corollary}
+\begin{proof}
+For \(k\ge7\) take the square root of the output, giving the preceding corollary with \(2a\equiv1\pmod{q-1}\) for \(q>2\). For \(q=2\) the norm on nonzero elements is \(1\). For \(q>2\), restriction to \(\mathbb F_q\) gives exponent \(k-2\). For \(k=3,4,6\) this is linear over \(\mathbb F_2\) and fails APN. For \(k=2\) the restriction is constant off zero, giving \(q-2\) solutions of the zero derivative equation. This eliminates \(q>4\). The remaining positive cases use the classical Gold and Dobbertin theorems.
+\end{proof}
+
+Budaghyan et al.~\cite{two}, Section IV, explicitly proposed this sequence as a place to look for further APN powers. Their discussion includes earlier exclusions and computational data. The cover argument above addresses the sequence for all extension degrees and also permits arbitrary powers of the norm in Corollary~\ref{norm}.

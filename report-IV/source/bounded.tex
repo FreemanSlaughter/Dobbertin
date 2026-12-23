@@ -1,0 +1,49 @@
+\section{All exponents up to 2047 in every odd prime dimension}\label{sec:bounded}
+\begin{theorem}[Computer-assisted]\label{thm:bounded}
+Let $n$ be any odd prime. If the exponent or any equivalent exponent has a representative $1\le d\le2047$, then APN implies membership in the six standard families. For $n\ge29$ and odd $1\le d\le2047$, the APN exponents in this range are exactly the integers
+\[
+ 2^i+1,\qquad 2^{2i}-2^i+1 \qquad (i\ge1)
+\]
+that lie in the range. For $n\ge71$, every other odd $d$ in the range apart from the runs satisfies $W(d)<0.383q<W(15)$.
+\end{theorem}
+Equivalently the first conclusion applies whenever, up to the allowed equivalences, the binary support lies inside eleven consecutive cyclic positions. We can divide an even representative by two without changing the rank. The argument uses the odd-$m$ classification above, finite cycle data for even $m$, and a separate analysis of $205$.
+
+\subsection*{Certifying large groups with Frobenius permutations}
+Take even $m\le1023$, $d=2m+1$ neither a Gold nor a Kasami integer. There are 498 such $m$ (the first is 10). We show that all but $m=102$ have geometric group containing $A_m$. This claim concerns polynomials over the rational function field, so a finite certificate works for all extension degrees.
+
+For a monic irreducible $P\in\F_2[Z]$ of degree $a$ such that $P(G(Y))$ is square-free, take $v$ to be a root of $P$. The $2^a$-power Frobenius permutation of the roots of $G(Y)=v$ belongs, up to conjugacy, to the arithmetic group over $\F_2(v_{\rm gen})$. Here $v_{\rm gen}$ denotes an indeterminate. Indeed this is the Frobenius at an unramified place, acting on the roots by reduction. Equivalently one can lift the roots at that place by simple-root lifting. If the irreducible factors of $P(G(Y))$ over $\F_2$ have degrees $a t_i$, the cycle lengths are the $t_i$. Each orbit over $\F_2$ visits the chosen fiber once every $a$ steps.
+
+The procedure in \texttt{cycles.py} recovers the cycle lengths by taking successive gcds with $Y^{2^{aj}}-Y$, removing the factors found at each step. The surviving polynomial when its degree is below $2aj$ has at most one irreducible factor. The file \texttt{even.csv} supplies the bit encodings of the polynomials $P$ and the resulting cycle types. To verify the certificates, \texttt{even.py} recomputes the types and checks the following two conditions.
+\begin{enumerate}
+\item Every possible proper block size $1<b<m$, $b\mid m$, is excluded. Indeed a cycle of length $t$ would visit some $h$ blocks, where $h\mid t$ and $h\le m/b$. Their union has size $bh$ and is invariant. The other cycles contained in it must have lengths divisible by $h$, totaling $bh-t$. The verifier excludes $b$ when for some permutation and some $t$ no such $h$ and subset exist.
+\item Some permutation has a prime cycle length $p\le m-3$ occurring once, with no other cycle length divisible by $p$. Raising to the least common multiple of the other lengths produces a single $p$-cycle.
+\end{enumerate}
+The arithmetic group is transitive by irreducibility over the rational function field. The first condition gives primitivity, and the second implies containment of $A_m$ by Jordan's prime-cycle theorem~\cite{jordan}. The geometric group is a transitive normal subgroup of the arithmetic group, hence also contains $A_m$ since $m\ge5$ and the only nontrivial normal subgroups of $S_m$ are $A_m,S_m$. The 497 successful certificates therefore give the rank bound of Section~\ref{sec:sidon}.
+
+\subsection*{Why 205 needs a different argument}
+The block test for $m=102$ failed for a mathematical reason. In this case
+\[
+ G_{205}(Y)=U(V(Y)),\qquad
+ V(Y)=Y(Y+1)^5=G_{13}(Y)+1,\qquad
+ U(Z)=Z^{17}+Z^{16}+Z^{13}+Z+1.
+\]
+The recurrence verifies the identity. The outer map has geometric group containing $A_{17}$. Its degree is prime and over $\F_4$ the specialization at a primitive cube root of unity has cycle lengths $2,7,8$. Thus Jordan's theorem applies again. The script \texttt{verify205.py} checks the identity and the factor degrees.
+
+Put $B(X)=V(X^2+X)$. We claim that over a generic value of $U(B(X))$ the geometric group acts transitively on ordered $j$-tuples of roots having pairwise distinct $B$-values for $j=2,3$. To see this, the $204$ roots partition into 17 blocks of size 12 according to the roots of $U(Z)=v$. The action on blocks contains $A_{17}$. The only finite branch value of $B$ is zero, since $V'(Y)=(Y+1)^4$. Above zero, $B$ has two points of index five and two simple points. Also $U(0)=1$ and $U(Z)+1$ is square-free. Therefore at $v=1$ tame inertia gives a permutation supported on a single block, with two disjoint five-cycles and two fixed letters there. The other blocks are unramified.
+
+The setwise stabilizer of the block acts on it as the full geometric group of $B(X)=Z$ over $\overline{\F}_2(Z)$. Indeed the block stabilizer fixes the chosen $Z$ and restriction to the splitting field of $B(X)-Z$ is surjective by Galois theory. This group is transitive. Take the subgroup generated by the conjugates of the preceding inertia permutation under that stabilizer. It acts only on this block. It is normal in the block stabilizer, so its orbits there form a system of blocks of equal size, at least five. They thus have size six or twelve. Size six would give two blocks and hence a quadratic intermediate field for $B$, hence an outer quadratic polynomial in a decomposition, by the argument of Lemma~\ref{lem:alternatinglift}. This is impossible because $B$ has a nonzero $X^9$ term, of odd degree greater than six. Consequently we have transitivity supported on a single block and hence independently on each block by conjugation. Together with the action on blocks this proves the claim.
+
+On rational input pairs $B$ is injective in odd dimension, by the Kasami APN property of exponent $13$ with index two. Thus the counted tuples with distinct $B$-values give exactly the desired ordered tuples of distinct input pairs with their two lifts apiece. The curve proof in Section~\ref{sec:sidon} now uses the divided differences of $U$ at the $B(X_i)$. These equations have degrees $192,180$, bounded by $2m-2,2m-4$ for $m=102$. The ordered covers have degrees $12^j17!/(17-j)!\le N_j$. There are at most four finite branch values for $U$ by its derivative, plus the value one from $B$ and infinity. Thus all the estimates used for $A'_2,A'_3$ continue to hold, giving the same strict comparison.
+
+\subsection*{Completing the finite ranges}
+\begin{proof}[Proof of Theorem~\ref{thm:bounded}]
+For $n\ge71$, $\sqrt q>32\cdot1023^3$. The preceding arguments handle every odd exponent in the stated range other than Gold, Kasami and the runs. Gold and Kasami indices in this range are coprime to $n$ for all primes $n\ge29$, giving APN. For run lengths $3\le t\le11$, non-APN follows from the certificates of Theorem~\ref{thm:finite} through $1021$, and above that from Theorem~\ref{thm:shortmax} and the estimate $|R_4-1/q-71/168|<108/\sqrt q$. Length one is linear and length two is Gold.
+
+For the ten primes $29\le n\le67$, exactly 1000 odd exponents per prime remain after removing the literal Gold, Kasami and run integers. The archive supplies a collision for every one of these $10{,}000$ cases. To find one, choose $x$, put $v=f_d(x)$, and take the polynomial gcd
+\[
+ \gcd\left(G_d(Y)+v,\ \sum_{i=0}^{n-1} Y^{2^i}\right).
+\]
+Its distinct roots are exactly the trace-zero preimages under $G_d$. When the degree is two, the second root is obtained from the linear coefficient of the monic gcd and the known root $x^2+x$. A trace-zero element $z$ lifts to an input by $\sum_{i=0}^{(n-1)/2}z^{2^{2i}}$. Other gcd degrees can simply be skipped. The independent verifier in \texttt{bounded} checks the field, the full index range, $x+y\notin\{0,1\}$ and $f_d(x)=f_d(y)$ directly.
+
+For primes $7\le n\le23$ use the complete rank census below. Dimensions three and five are checked directly on all residues by the same verifier. This proves the assertion, including the stated equivalences by rank invariance.
+\end{proof}

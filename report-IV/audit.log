@@ -1,0 +1,71 @@
+7 10 6 50 14 d [7, 21]
+11 90 12 870 154 d [7, 15, 31, 127, 255, 341]
+13 316 14 3368 728 d [7, 15, 31, 63, 255, 273, 585, 1365]
+17 3856 18 55540 9996 d [15, 31, 127, 2047, 4369, 16383]
+19 13798 20 221978 40166 d [255, 4095]
+23 178482 24 3547130 647174 d [15, 63, 511, 32767, 262143, 1048575]
+single runs 11 checked
+single runs 13 checked
+single runs 17 checked
+single runs 19 checked
+single runs 23 checked
+single runs 29 checked
+single runs 31 checked
+negative 7 {2: 22, 3: 50, 4: 50} run3 50
+negative 11 {2: 694, 3: 584, 4: 650} run3 870
+negative 13 {2: 2588, 3: 2666, 4: 2588} run3 3368
+negative 17 {2: 41668, 3: 41498, 4: 41872} run3 54588
+negative 19 {2: 167410, 3: 163686, 4: 166384} run3 218254
+negative 23 {2: 2689414, 3: 2653672, 4: 2650360} run3 3493954
+negative 29 {4: 169894616} run3 223686136
+negative 31 {4: 678673546} run3 894807530
+nonunits 11 11 (684, 759)
+ gcd 23 8 (684, 759)
+ gcd 89 2 (232, 445)
+ gcd 2047 1 (2, 2047)
+nonunits 23 7763 (2682630, 440625)
+ gcd 47 7760 (2682630, 440625)
+ gcd 178481 2 (1036, 892405)
+ gcd 8388607 1 (2, 8388607)
+all units tested 2144 standard 30
+run 28 standard 3 nonstandard after run filter 25 largest (226881240, 67108863) multiplicity 6
+weight3 126 standard 2 nonstandard after run filter 122 largest (172255100, 32771) multiplicity 1
+signed3 846 standard 30 nonstandard after run filter 791 largest (172255100, 32771) multiplicity 1
+weight4 812 standard 1 nonstandard after run filter 809 largest (169881218, 131587) multiplicity 1
+ratio 650 standard 28 nonstandard after run filter 597 largest (172255100, 32771) multiplicity 1
+all 2144 standard 30 nonstandard after run filter 2089 largest (172255100, 32771) multiplicity 1
+top 10 nonstandard nonruns [(172255100, 32771), (172229812, 53687091), (169898618, 13605363), (169894616, 86846765), (169881218, 131587), (169864920, 38333879), (169863180, 24731215), (169860164, 82177), (169859642, 16639), (169857728, 1155)]
+1279 493 5956 1 0 493 ties 1
+2203 844 10168 1 0 844 ties 1
+2281 873 10516 1 0 873 ties 1
+3217 1231 14812 1 0 1231 ties 1
+4423 1692 20344 1 0 1692 ties 1
+5003 1914 23008 1 0 1914 ties 1
+6079 2326 27952 1 0 2326 ties 1
+8191 3133 37636 1 0 3133 ties 1
+1279 791 5896 1 1 -488
+2203 1362 10132 1 1 -841
+2281 1410 10492 1 1 -871
+3217 1989 14776 1 1 -1228
+4423 2734 20308 1 1 -1689
+5003 3093 22960 1 1 -1910
+6079 3758 27892 1 1 -2321
+8191 5063 37576 1 1 -3128
+Direct field checks 25
+510 tested, 483 pass, 366 Sidon
+misses [(7, 0), (15, 0), (21, 0), (31, 0), (51, 1), (63, 0), (73, 0), (85, 0), (93, 0), (105, 0), (117, 13), (127, 0), (195, 0), (217, 0), (255, 0), (273, 0), (315, 0), (341, 0), (381, 0), (455, 0), (465, 0), (511, 0), (585, 0), (771, 1), (819, 0), (889, 0), (1023, 0)]
+GL 8 [7, 15, 31, 63, 127, 255, 511, 1023]
+A 1 [455]
+S 501 
+Odd m from 5 through 1023: 510 polynomials, 1145 ordered degree splits, 0 decompositions.
+19 Frobenius cycle certificates verified
+Even degrees checked 497 other than Gold or Kasami: [102]
+d=205 verified. Over F4 the outer cycle lengths are 2, 7, 8.
+Exact small field check 3 3
+Exact small field check 5 25
+Verified 10000 bounded-exponent collisions
+29 critical exceptions outside runs 19 top (169821710, 547)
+31 critical exceptions outside runs 19 top (679035254, 631)
+Bounds and tables checked.
+39667 run collisions verified in 169 prime dimensions through 1021
+All certificate and table audits passed.

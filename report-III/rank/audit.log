@@ -1,0 +1,13 @@
+7 10 6 50 14 d [7, 21]
+11 90 12 870 154 d [7, 15, 31, 127, 255, 341]
+13 316 14 3368 728 d [7, 15, 31, 63, 255, 273, 585, 1365]
+17 3856 18 55540 9996 d [15, 31, 127, 2047, 4369, 16383]
+19 13798 20 221978 40166 d [255, 4095]
+23 178482 24 3547130 647174 d [15, 63, 511, 32767, 262143, 1048575]
+single runs 11 checked
+single runs 13 checked
+single runs 17 checked
+single runs 19 checked
+single runs 23 checked
+single runs 29 checked
+single runs 31 checked

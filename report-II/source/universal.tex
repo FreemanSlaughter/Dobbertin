@@ -1,0 +1,83 @@
+\section{An exact binary test in arbitrary dimension}\label{universal}
+
+The quadratic-extension arguments exploit the fact that a set of derivative pairs has to fill an entire smaller field. To see how much can be recovered without any proper subfield, we return to the full list of derivative pairs. The following formulation gives a binary matrix for the remaining problem, also in prime dimensions.
+
+Put \(n\ge2,\ q=2^n,\ M=q-1,\ L=q/2\). For \(d>0\) define \(\rho(0)=0\) and, for \(a>0\), let \(\rho(a)\) be the representative of \(da\bmod M\) in \(\{1,\ldots,M\}\). For \(0<k<M\), compute one bit \(p_k\) as follows.
+\begin{enumerate}\tightlist
+\item Split the set bits of \(k\) into two disjoint parts \(u,v\), counting unordered splits once and allowing an empty part. Identify the parts with the corresponding integers.
+\item Count the splits for which the bitwise union of \(\rho(u)\) and \(\rho(v)\) equals \(M\), excluding \(\rho(u)=\rho(v)=M\). Take the parity of this count.
+\end{enumerate}
+Set \(p_0=0\).
+
+\begin{theorem}
+The binary Hankel matrix \(H=(p_{i+j})_{0\le i,j<L}\) has rank equal to the number of derivative values attained on an odd number of unordered input pairs. In particular \(x^d\) is APN if and only if \(\det H=1\).
+\end{theorem}
+\begin{proof}
+List the derivative values \(b_1,\ldots,b_L\) once per pair \(\{x,x+1\}\), with repetitions. In characteristic two,
+\[
+ \sum_{s=1}^L b_s^k=\sum_{x\in\mathbb F_q}x\big(x^d+(x+1)^d\big)^k.
+\]
+Use the constant polynomial one for exponent zero. For \(k=0\) the sum is zero. For positive \(k\) the binomial expansion gives ordered splits by the binary digits of \(k\). Interchange \(x\) and \(x+1\) in one of the two terms for each unordered split. The two weights then sum to one. Its contribution is
+\[
+ \sum_x x^{\rho(u)}(x+1)^{\rho(v)} .
+\]
+Writing \(a=\rho(u), b=\rho(v)\), geometric summation selects the term \(x^M\) exactly when \(M-a\) is a bit subset of \(b\), equivalently the stated union condition. A second term \(x^{2M}\) occurs only for \(a=b=M\), cancelling the first. The constant term sums to zero. Thus the moment is \(p_k\).
+
+Delete pairs of equal values from the list until all remaining entries are distinct. Let \(V\) have rows \((1,b,\ldots,b^{L-1})\) for the remaining entries. Then \(H=V^{\mathsf T}V\). By the Vandermonde determinant \(V\) has full row rank, hence \(V^{\mathsf T}\) is injective. Thus the rank is the remaining list length, and the rank is unchanged on passing from \(\mathbb F_q\) to \(\mathbb F_2\). It equals \(L\) precisely when the original list had no repetitions.
+\end{proof}
+
+\subsection*{A weaker test and its failure}
+Let \(\delta\) be the parity of the number of zero entries in the original list, so \(\delta=(\gcd(d,M)-1)/2\bmod2\). This formula follows from the roots of \(z^d=1\) other than one. Let \(W=\operatorname{rank}H-\delta\), the number of nonzero values left after cancellation. Define \(a_0=\delta,\ a_k=p_k\) for \(1\le k<M\), and let \(C=(a_{i-j\bmod M})_{0\le i,j<M}\). Then
+\[
+ \det(I+X C)=(1+X)^W.
+\]
+Indeed \(a_k\) is the sum of the \(k\)-th powers of the surviving nonzero entries. For every \(z\in\mathbb F_q^*\), the vector with entries \(z^j\) is an eigenvector with eigenvalue \(\sum_k a_k z^{-k}\), equal to one exactly when \(z\) survives. These vectors form a basis.
+
+For \(n\ge3\), comparing the \(X^2\) coefficient gives a necessary condition for APN,
+\[
+ \sum_{k=1}^{(M-1)/2} p_k p_{M-k}=0\quad\text{in }\mathbb F_2.
+\]
+In fact the principal minors of size two sum to \(\binom M2\delta+M\sum_k p_k p_{M-k}\), with the same half range. For APN, \(W=L-\delta\) and \(\binom W2\equiv\binom M2\delta\bmod 2\). But for \(n=11,d=11\) the sum vanishes while the rank is only \(672\) out of \(1024\). The accompanying \texttt{universal.py} checks this failed candidate and compares the moment and rank formulas against direct field evaluation for every exponent in dimensions two through eight.
+
+Thus a single parity test loses information even in a prime dimension. The exact matrix still has exponential size. A proof by this route would require an explanation of why its rank must drop for every exponent outside the six families, which the moment formula alone does not supply.
+
+\subsection*{A shorter binary test for quadratic extensions}
+Now take \(q=2^m,\ m\ge2,\ M=q-1\), and work in dimension \(2m\). The permutation condition on \(R_d\) from Section~\ref{run} has a useful bit test that costs only \(2^{\mathrm{wt}(k)-1}\) splits for moment \(k\). Write \(J(a,b)=1\) if the bitwise union of \(a,b\) is \(M\) and they are not both \(M\), and zero otherwise. Use \(\rho\) as above, now with modulus \(M\).
+
+\begin{theorem}
+For \(1\le k<M\), again split \(k=u+v\) without carries, taking \(u<v\). For each split let \(a+qb\) be the representative in \([1,q^2-1]\) of \(d(u+qv)\) modulo \(q^2-1\), with \(0\le a,b<q\). Then
+\[
+ \sum_{y\in\mathbb F_q}R_d(y)^k
+ =\sum_{u,v}\big(J(\rho(u),\rho(v))+J(a,b)\big)
+ \quad\text{in }\mathbb F_2.
+\]
+If \(\gcd(d,q^2-1)=3\), vanishing for every such \(k\) is equivalent to \(R_d\) permuting \(\mathbb F_q\).
+\end{theorem}
+\begin{proof}
+The two preimages \(x,x+1\) of every \(y\) together range over the two cosets \(x^q+x=0,1\). As above, weighting the derivative powers by \(x\) and pairing ordered splits gives the sum of \(x^{du}(x+1)^{dv}\) over these cosets. Over the subfield we get the first term. On the other coset \(x+1=x^q\), so the summand is \(x^{a+qb}=x^a(x+1)^b\). For any translate of \(\mathbb F_q\), the sum of \(x^j\) for \(0\le j\le2M\) is one for \(j=M,2M\) and zero otherwise. Indeed, expand the translate by the binary binomial rule. No \(M<j<2M\) contains all the bits of \(M\), and for \(j=2M\) only the highest term contributes. This gives the second term.
+
+With the stated gcd, exactly one argument of \(R_d\) gives zero. The two solutions of \(D_d(x)=0\) are the nonidentity cube roots of unity, with \(x^2+x=1\). If all the displayed sums vanish, the multiplicity parities of \(R_d\) on \(\mathbb F_q^*\) are constant by the Vandermonde system on the nonzero field elements, since the rows with exponents \(1,\ldots,M-1\) have kernel spanned by the all-ones vector. The constant is one since there are \(q-1\) nonzero entries. Each nonzero value therefore occurs exactly once. Necessity follows by summing powers over the field.
+\end{proof}
+
+In particular an APN exponent in dimension \(2m\ge6\) must have \emph{two zero bits at distance \(m\)} in its \(2m\)-bit word. Indeed, the APN property forces \(\gcd(d,q^2-1)=3\) by restriction to \(\mathbb F_4\) and the zero count. For \(k=1\) the first term is zero since \(M>3\). The second term tests the two halves of \(d\) in reverse order, and they cannot both equal \(M\). Thus their bitwise union must omit a bit.
+
+\subsection*{An infinite family passing every one of these shorter tests}
+Take even \(m\ge4\) and \(d=q+5\). Here \(\gcd(d,q^2-1)=3\) by reduction modulo \(q-1\) and \(q+1\). Its restriction is the APN exponent six. Yet even knowing that restriction and all the shorter moments still leaves an obstruction outside the two cosets. In fact
+\[
+ R_{q+5}(y)=
+ \begin{cases}
+  1+y^2 & T(y)=0,\\
+  y & T(y)=1.
+ \end{cases}
+\]
+On the first class \(D_6(x)=1+(x^2+x)^2\). On the second, \(x^{q+5}=y x^4\), giving the formula. Since \(T(1)=0\), these two branches permute their own classes. Hence all the shorter tests pass.
+
+Choose \(v\in\mathbb F_q\setminus\mathbb F_4\) and \(x\) with
+\[
+ S=x^q+x=\frac{v^4+v^2}{v^4+v}.
+\]
+Then \(S\notin\{0,1\}\), and
+\[
+ D_{q+5}(x+v)+D_{q+5}(x)=(S+1)v^4+Sv+v^2=0.
+\]
+Thus the collision is entirely outside the tested pairs. This is a counterexample to sufficiency of the smaller-field conditions. It is consistent with Dobbertin's conjecture. The script \texttt{folded.py} checks the moment formula for every exponent in dimensions four, six, eight and ten and confirms the failure of the first example, \(d=21\) in dimension eight.

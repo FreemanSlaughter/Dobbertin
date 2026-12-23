@@ -1,0 +1,117 @@
+\section{Lifting Gold exponents through quadratic extensions}\label{a-finite-test-for-lifts-of-gold-exponents-to-every-quadratic-extension}
+
+We next extend the trace argument to other Gold exponents. Only a finite range of dimensions requires computation.
+
+\textbf{Proposition.} Put \(q=2^m\), and let \(2\le\ell\le14\), \(2\ell\le m\). If \(x^d\) is APN over \(\mathbb F_{q^2}\) and \[
+ d\equiv 2^u(2^\ell+1)\pmod{q-1}
+\] for some \(u\), then \(\gcd(\ell,m)=1\). Up to multiplication by powers of two modulo \(q^2-1\), the only possibilities are
+
+\begin{itemize}
+\tightlist
+\item
+  \(2^\ell+1\) when \(\ell\) is odd,
+\item
+  \(q+2^\ell\) when \(m-\ell\) is odd,
+\item
+  \(7-2q\) when \(\ell=2\) and \(m\ge7\) is odd.
+\end{itemize}
+
+The first two are Gold exponents up to a Frobenius power. The last is excluded at the end of this section. The case \(\ell=1\) was proved in the preceding section. The symmetry \(2^{m-\ell}(2^\ell+1)\equiv 2^{m-\ell}+1\pmod{q-1}\) lets us use the smaller Gold index. This proposition concerns the actual residue up to a power of two. It does not include a multiplicative inverse of a Gold exponent simply on the grounds of equivalence on the smaller field.
+
+\subsection*{Normalization and trace}\label{normalization-and-trace}
+
+Let \(h=2^\ell\), \(N=q+1\), \(D_d(x)=(x+1)^d+x^d\). Normalize \(d\) by a Frobenius power so that \(d=h+1-r(q-1)\pmod{q^2-1}\). On \(\mathbb F_q\), \(D_d(x)=1+x^h+x\). Its linear part has kernel of size \(2^{\gcd(\ell,m)}\), giving the coprimality condition. In particular \(m\ge2\ell+1\). Write \(T\) for the absolute trace on \(\mathbb F_q\). This derivative takes every value in \(1+\ker T\) exactly twice.
+
+The parameter \(r\) is taken modulo \(N\). Replacing \(d\) by \(qd\) sends \(r\) to \(-h-1-r\). We may take \(-h/2\le r\le(q-h)/2\). At the upper endpoint \(N\mid d\), so \(D_d(x)=0\) for all \(q\) solutions of \(x^q=x+1\), contradicting APN. In what follows use only \[
+ -h/2\le r\le q/2-h/2-1. \tag{1}
+\]
+
+When \(x^q=x+1\), the derivative lies in \(\mathbb F_q\) and must avoid \(1+\ker T\). Therefore \(T(D_d(x))=m+1\pmod2\). Write \(z=(x+1)/x\), which ranges over \(\mu_N\setminus\{1\}\), and note \((1+z)^{q-1}=1/z\). Then \[
+ D_d(x)=\frac{z^{-r}+z^{r+h+1}}{(1+z)^{h+1}}
+ =(z^{-r}+z^{r+h+1})z(1+z)^{q-h-2}.
+\] Call the polynomial on the right \(P(z)\), reducing exponents modulo \(N\). It vanishes at \(1\). Its two summands are exchanged by \(z\mapsto z^{-1}\). In particular the coefficient at zero cancels. Since the trace polynomial \(\sum_{i=0}^{m-1}P(z)^{2^i}\) on \(\mu_N\) equals \((m+1)\sum_{k=1}^{N-1}z^k\) there, their coefficients modulo \(z^N-1\) must agree.
+
+\subsection*{Coefficients as threshold tests}\label{coefficients-as-threshold-tests}
+
+For any integer \(v\), let \(A(v)\) be one if bits \(0,\ell\) of its residue modulo \(2h\) are both zero, and zero otherwise. In characteristic two \((1+z)^{q-h-2}\) has coefficient \(A(v)\) at every \(0\le v<q\). Indeed the binary expansion of \(q-h-2\) omits just bits \(0,\ell\) among the first \(m\) bits. The coefficient at \(q\) is zero.
+
+Set \(C_r(j)=[z^j]P(z)\) for \(1\le j\le q/2\), with exponents modulo \(N\). In the first summand of \(P\), we need the exponent \(r+j-1\) reduced modulo \(N\). Write \(w=r+j\). For \(w\ge0\) the coefficient is \(A(w-1)\), also valid at \(w=0\) because the resulting exponent \(q\) has coefficient zero and \(A(-1)=0\). For \(w<0\), reduction gives \(q+w\), with coefficient \(A(w)\). The second summand is obtained by changing \(j\) to \(-j\). Thus, in \(\mathbb F_2\), \[
+ C_r(j)=\sum_{t\in\{-j,j\}} A\big(r-t-[r\ge t]\big).
+\] With \(\|b\|_N\) the distance to the nearest multiple of \(N\), inversion symmetry and \(2^m\equiv-1\pmod N\) yield the necessary tests \[
+ E_k(m,r):=\sum_{i=0}^{m-1}C_r(\|2^ik\|_N)\equiv m+1 \pmod2. \tag{2}
+\] We use only odd \(1\le k<\min(q/2,8h)\). We show that in larger dimensions these tests reduce to the same list in a bounded range.
+
+\subsection*{Reduction in dimension}\label{reduction-in-dimension}
+
+Put \(L=\ell+3\), \(K=2^L=8h\), \(M=3L+9\). We prove that for \(m>M\) every parameter \(r\) satisfying (1) has a counterpart \(r'\) at \(m'=m-2\), \(q'=q/4\), with identical tests (2). We will preserve \(r\bmod2h\), the residues of matched distances modulo \(2h\), and comparisons with their positive and negative thresholds. The two unmatched distances will make equal contributions and cancel.
+
+Here is a useful observation. For \(i\le m-L-1\), the distance is simply \(k2^i<q/2\). For higher \(i=m-b\) with \(1\le b\le L\), choose the nearest integer \(c\) to \(k/2^b\), rounding ties down. The distance is \[
+ \left|(k/2^b-c)q-c\right|.
+\] Indeed \(0\le c<K\), and the expression is at most \((q+1)/2\) since a nontie has a margin of at least \(q/2^L\) and the tie has positive residual. The residual before subtracting \(c\) has magnitude at least \(q/2^L\), since \(k\) is odd. The same formula, sign and \(c\) apply at \(q'\) with \(i'=i-2\). In particular these matched distances agree modulo \(2h\) and each is at least \(q'/2^L-K\).
+
+\textbf{Case 1.} If \(r<q/2^{L+3}\), use \(r'=r\). Match the high distances just described. They all exceed \(|r|\). Match the unchanged low distances \(0\le i\le m-L-3\) by the same index. The two remaining distances at \(i=m-L-2,m-L-1\) are both multiples of \(2h\) exceeding \(|r|\), so cancel. This preserves (1) and (2).
+
+\textbf{Case 2.} Suppose \(r\ge q/2^{L+3}\). Put \(a=m-2L-3\), \(B=2^a\), \(B'=B/4\). We have \(B\ge128K\). Write \(r=AB+u\), \(|u|\le B/2\), choosing either nearest integer \(A\) in a tie. Set \(r'=AB'+u'\) as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  If \(|u|\le K\), keep \(u'=u\).
+\item
+  Otherwise choose \(u'\equiv u\pmod{2h}\) with the same sign and \(K<|u'|\le K+2h\).
+\end{itemize}
+
+Since \(A\ge K\) and \(A\le q/(2B)\), this lies in (1) at \(q'\). At the uppermost center \(A=q/(2B)\) the offset stays negative and has magnitude at least \(h/2+1\).
+
+For \(i\ge a\), match \(i\) to \(i-2\). Each matched distance has form \(DB+v\) and \(DB'+v\) for the same integer \(D\) and \(|v|\le K\). This follows from the observation for high indices and from \(k2^i\) for the others. Since \(B'\ge32K\), these distances agree modulo \(2h\) and their comparisons with \(r,r'\) agree. For equal centers this follows from the offset rule. For distinct centers it follows from the spacing. Negative thresholds are automatic since \(r,r'>0\).
+
+All indices \(i<a\) have distances at most \(kB/2<KB/2\le r\), and in the smaller dimension all \(i<a-2\) give distances below \(KB'/2<r'\). Match these latter indices to the same indices. The two original indices \(a-2,a-1\) that remain have distances divisible by \(2h\) below \(r\) and hence cancel. This proves the reduction.
+
+The reduced \(r'\) can be one of \(-h/2,-1,0,2\) only if \(r=r'\) in Case 1. It can be \(q'/2-h\) only if \(r=q/2-h\) in Case 2, by the offset rule. Importantly, the reduction only needs (2), not coprimality of \(\ell\) and \(m-2\).
+
+\subsection*{Finite verification}\label{finite-verification}
+
+The accompanying \texttt{gold\_bound.cpp} checks every \(2\le\ell\le14\) and \(2\ell+1\le m\le M\), skipping only the case that \textbf{both} indices are even. This skip is invariant under reduction by two. It checks all of (1) exactly.
+
+For a fixed residue \(\rho=r\bmod2h\), make the sorted multiset of thresholds \(t=\pm\|2^ik\|_N\) for each \(k\). Start with \((m+1)\bmod2\) plus the XOR of \(A(\rho-t)\) for every threshold. When \(r\) reaches \(t\), toggle this value by \[
+ A(\rho-t)+A(\rho-t-1)=[(\rho-t)\bmod2h<h].
+\] Thus on each interval between thresholds a single parity bit decides whether all integers congruent to \(\rho\) satisfy the test. The program retains only the passing intervals, clipped to start with a representative of the required residue. Repeated thresholds are counted with their multiplicities.
+
+The survivors from the finite check are as follows.
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Condition & Surviving \(r\) \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\ell=2\), odd \(m\) & \(-1,2\) \\
+\(\ell\ge3\), odd \(m\), odd \(\ell\) & \(0\) \\
+\(\ell\ge3\), odd \(m\), even \(\ell\) & \(-1\) \\
+even \(m\), odd \(\ell\) & \(-h/2,-1,0,q/2-h\) \\
+\end{longtable}
+
+For \(m=2\ell+1\), include also the value \[
+ R_\ell=\frac{q+(-1)^{\ell+1}h-1-3(h+1)}6.
+\] For \(\ell=2\) this is the already listed value \(2\). All dimensions larger than \(M\) reduce to \(M\) or \(M-1\), both strictly above \(2\ell+1\), so the exceptional value does not propagate. The reduction proves the same table for all \(m>M\).
+
+\subsection*{Eliminating extra survivors}\label{eliminating-extra-survivors}
+
+For each exceptional \(R_\ell\) the file \texttt{witnesses.txt} supplies integers \(\ell,p,x,y,z\) in decimal. The bits of each field element are coefficients in the polynomial basis modulo the binary polynomial encoded by \(p\). The script \texttt{check\_witnesses.py} verifies irreducibility, \(y\notin\{x,x+1\}\) and \(D_d(x)=D_d(y)=z\) for all these cases.
+
+For \(r=-h/2\), multiply the exponent by \(2^{m-\ell+1}\) to get \(q+1+2^{m-\ell+1}\) modulo \(q^2-1\). For \(r=q/2-h\), multiply by \(2q\) to get \(q+1+2^{\ell+1}\). Both have form \(q+1+H\) for \(H=2^b\), \(0<b<m\). Put \(s=x^q+x\). Then \[
+ D_{q+1+H}(x)=x^H+x^2+1+s(x^H+x+1).
+\] Choose \(v\in\mathbb F_q\) with \(v^H\ne v\), and choose \(x\) of relative trace \(s=(v^H+v^2)/(v^H+v)\). Replacing \(x\) by \(x+v\) preserves \(s\) and the derivative. Since \(v\notin\{0,1\}\), these exponents cannot be APN.
+
+The remaining \(r=0,-1\) correspond to \(h+1,q+h\). For \(\ell=2\), \(r=2\) gives \(7-2q\), with \(m=5\) already ruled out by the witness check. This proves the proposition.
+
+\subsection*{Reproduction}\label{reproduction}
+
+Use ordinary C++17 and Python 3, with assertions enabled.
+
+\begin{verbatim}
+g++ -std=c++17 -O3 gold_bound.cpp -o gold_bound
+./gold_bound
+python3 check_witnesses.py
+\end{verbatim}

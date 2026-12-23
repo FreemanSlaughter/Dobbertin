@@ -1,0 +1,29 @@
+\begin{lemma}\label{lem:allindecomp}
+For every odd $m\ge3$ the polynomial $G_{2m+1}$ is indecomposable over $\overline{\mathbb F}_2$.
+\end{lemma}
+\begin{proof}
+Put $G=G_{2m+1}$ and $d=2m+1$. At a finite critical point $y=x^2+x$ of $G$ one has
+\[
+ x^{2m}=(x+1)^{2m}=G(y)=c\ne0.
+\]
+In particular $y\ne0$. Write
+$G(y+z)=c+A_y z^2+B_y z^3+O(z^4)$.
+Substituting $z=w+w^2$ leaves both displayed nonconstant coefficients unchanged. Since $d\equiv3\pmod4$, both $\binom d2$ and $\binom d3$ are odd. Expanding the two powers at $x+w$ therefore gives
+\[
+ A_y=c(1/x+1/(x+1))=c/y,\qquad
+ B_y=c(1/x^2+1/(x+1)^2)=c/y^2.
+\]
+In particular all these points have ramification index two and the ratio $A_y^3/B_y^2=cy$ separates the critical points over any fixed value $c$.
+
+Suppose $G=U\circ V$ with both degrees greater than one. Both degrees are odd, so $U'$ is nonconstant and has a root $a$. For every $y$ with $V(y)=a$, multiplicativity of ramification indices forces $U$ to have index two at $a$ and $V'(y)\ne0$. Thus there are $\deg V$ distinct such $y$. If $U(a+z)=c+A z^2+B z^3+O(z^4)$, then
+\[
+ A_y=A V'(y)^2,\qquad B_y=B V'(y)^3,
+\]
+since a square has no cubic term in characteristic two. Both coefficients are nonzero, so $A_y^3/B_y^2=A^3/B^2$ is constant on the fiber. This contradicts separation.
+\end{proof}
+
+As an independent finite check, \texttt{indecomp.py} tests all $510$ odd $m$ from $5$ through $1023$, with $1{,}145$ ordered proper degree splits and no decompositions. For a proposed split $m=ab$, normalize $G=U\circ V$ with $V$ monic of degree $b$ and $V(0)=0$, so $U$ is monic of degree $a$. In the ring $\overline{\mathbb F}_2[Z]/(Z^b)$ one has
+\[
+ Z^mG(1/Z)=(Z^bV(1/Z))^a .
+\]
+Every unit of constant coefficient one has order dividing the least power of two at least $b$. Raising to the inverse of $a$ modulo this power recovers $Z^b V(1/Z)$ exactly, since it has degree below $b$. Hence $V$ is defined over $\mathbb F_2$. Repeated division by $V$ then gives a composition precisely when every remainder is constant.

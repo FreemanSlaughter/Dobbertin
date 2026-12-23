@@ -1,0 +1,36 @@
+\section{Lifting the inverse function}\label{invsec}
+The norm obstruction and the quadratic-extension method meet in the next result.
+
+\begin{theorem}\label{invcase}
+Let \(q=2^m\) for odd \(m\ge5\), and suppose \(d\equiv-1\bmod(q-1)\). Then \(x^d\) on \(\mathbb F_{q^2}\) is APN exactly for \(m=5\) and \(d\equiv309\) or \(681\bmod1023\). These are shifts of the Dobbertin exponent \(339\).
+\end{theorem}
+\begin{proof}
+Let \(D=D_d\) and suppose the function is APN. On the subfield, \(D\) takes the value one on \(0,1\) and elsewhere equals \(1/(x^2+x)\). Thus its image there consists of \(1\) together with the reciprocals of all nonzero trace-zero elements.
+
+The third and fifth power sums of this image are both one. In fact the reciprocal set by itself has both sums zero. Its generating polynomial with constant term one is
+\[
+ E(X)=\prod_{y\in\ker T\setminus\{0\}}(1+X/y)
+     =T(X)/X=\sum_{i=0}^{m-1} X^{2^i-1},
+\]
+where \(T(X)\) denotes the trace polynomial. Indeed, both sides have the same roots and constant term. The positive power sums of the reciprocals are the coefficients of \(XE'(X)/E(X)=1+1/E(X)\). Since \(E=1+XE^2+X^{q-1}\), the latter series agrees with \(XE\) through degree five, proving the assertion.
+
+Put \(M=q+1,\ N=M/3,\ b=d\bmod M\) and \(C_j(z)=z^j+z^{-j}\). As before \(\gcd(b,M)=3\). On \(x^q=x+1\), the values of \(D(x)^2\), once per input pair, are the complement of the smaller-field image, because that image is stable under squaring. They equal
+\[
+ C_1(z)C_b(z),\qquad z=(x+1)/x\in\mu_M\setminus\{1\},
+\]
+one value per inversion orbit. Their third and fifth power sums must also be one, since the corresponding sums over the whole subfield vanish.
+
+Now \(\sum_{z\bmod\mathrm{inv}} C_j(z)\) over the nonidentity inversion orbits is one if \(M\nmid j\), zero otherwise, by geometric summation. Use
+\[
+ C_iC_j=C_{i+j}+C_{i-j},\qquad C_i^3=C_{3i}+C_i,\qquad C_i^5=C_{5i}+C_{3i}.
+\]
+Each power expands into eight terms, so at least one of their indices must vanish modulo \(M\). For the cube, \(3\mid b\) leaves only
+\[
+ b\equiv\pm3\pmod M\quad\text{or}\quad 3b\equiv\pm3\pmod M.
+\]
+The first option fails the fifth-power test, since neither \(9\) nor \(15\) is congruent to \(\pm3,\pm5\) modulo \(M\ge33\). Hence \(b\equiv\pm1\pmod N\).
+
+Conjugating the output if needed, assume \(b\equiv-1\pmod N\). The coprime integers \(q-1,N\) then both divide \(d+1\), so \((q^2-1)/\gcd(d+1,q^2-1)\) divides three. It cannot be one because \(3\mid d\). Theorem~\ref{main} with \(h=3\) gives a contradiction for \(q>111\), covering all odd \(m\ge7\).
+
+For \(m=5\), the two congruences \(b\equiv\pm1\bmod11,\ b\equiv0\bmod3\) leave \(b=12,21\bmod33\). Together with \(d\equiv-1\bmod31\) these give \(309,681\bmod1023\), respectively, the rotations \(2^4\cdot339\) and \(2^9\cdot339\). Both are APN by Dobbertin's theorem.
+\end{proof}

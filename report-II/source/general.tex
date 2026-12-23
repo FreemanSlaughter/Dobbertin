@@ -1,0 +1,164 @@
+\section{Gold restrictions of arbitrary index}
+
+We now remove the bound on the Gold index in the preceding argument, apart from one explicit sequence treated separately. The key is to view the coefficient index in (2) as a binary vector. The trace then becomes an orbit sum of a Boolean polynomial. Its highest degrees admit a short combinatorial description.
+
+\begin{theorem}\label{thm:gold-all}
+Let \(m=\ell+n\), \(\ell,n\ge15\), \(h=2^\ell\), \(q=2^m\). Suppose \(x^d\) is APN over \(\mathbb F_{q^2}\), and \(d\equiv h+1\pmod{q-1}\). Up to Frobenius powers, the exponent is Gold, with the following possible exception. For some \(j\in\{\ell,n\}\) with \(m=2j+1\), it can be
+\[
+ 2^j+1-R_j(q-1),\qquad
+ R_j=\frac{q+(-1)^{j+1}2^j-1-3(2^j+1)}6 .
+\]
+\end{theorem}
+
+Throughout this section \(n=m-\ell\) denotes the length of the second binary block. Put \(H=2^n\), so \(q=hH\). By the previous trace argument \(\gcd(\ell,m)=1\), in particular \(\ell\ne n\). The two block lengths are interchangeable. For the representative \(d=h+1-r(q-1)\), multiplication by \(H\) replaces \(\ell\) by \(n\) and \(r\) by \(Hr-1\) modulo \(q+1\). Conjugation then gives the alternative \(q-H-(Hr-1)\). Thus negative \(r=-j\) from (1) can be replaced by \(H(j-1)\). We assume
+\[
+ 0\le r\le(q-h)/2-1,\qquad r=(a-1)h+b,\quad
+ 1\le a\le H/2,\quad 0\le b<h .
+\]
+If \(a=H/2\), then \(b<h/2\).
+
+\subsection*{The Boolean trace identity}
+
+Represent the nonzero residues \(k\bmod(q+1)\) by the \(m\)-bit vector of \(x=k-1\), least significant bit first. Doubling \(k\) sends \(x\) to \(Sx\), the cyclic left shift with the bit crossing from position \(m-1\) to \(0\) complemented. Thus \(S^m x=\bar x\), the bitwise complement. Write \(x=u+hv\) with \(0\le u<h\), \(0\le v<H\). Let
+\[
+ C=[u+b\ge h],\qquad B=[v+a\ge H].
+\]
+Subscripts on integers denote bits. Define \(f(x)\) as the coefficient at exponent \(k\) of \(z^{1-r}(1+z)^{q-h-2}\) modulo \(z^{q+1}-1\). Then, with Boolean arithmetic,
+\[
+ f(x)=(1+x_0+b_0+B)(x_\ell+a_0+C),\qquad
+ \mathcal T f(x):=\sum_{i=0}^{2m-1}f(S^i x)=m+1\pmod 2. \tag{G}
+\]
+Indeed, the coefficient is obtained by checking that bits \(0,\ell\) of \(x+r\bmod(q+1)\) are zero, with residue \(q\) excluded. If \(x+r\ge q\), one must subtract one after reduction modulo \(q\). This changes the answer precisely when bit \(\ell\) of \(x+r\) is zero, because among two consecutive integers only the even one can contribute. At \(x+r=q\) this also gives zero. We therefore obtain the displayed product with \([v+a-1+C\ge H]\) in place of \(B\). These differ only at \(v=H-a,\ C=0\), where the second factor vanishes. Finally the second summand of the polynomial \(P\) in the previous section contributes \(f(\bar x)\). Inverse shifts give the same full orbit sum as forward shifts, so coefficient comparison gives (G) at every \(x\).
+
+We work in multilinear Boolean polynomials, with \(x_i^2=x_i\). If a monomial has support \(W\subseteq\mathbb Z/m\), its image under \(\mathcal T\) has degree at most \(|W|-1\). At that degree its contribution is
+\[
+ \partial W=\sum_{w\in W}\ \sum_{i\bmod m} X_{(W\setminus\{w\})+i},
+ \qquad X_U=\prod_{j\in U}x_j.
+\]
+This follows by pairing each shift with its complement. Thus a nonzero sum of these terms from the top supports contradicts (G) when the resulting degree is positive.
+
+We record a few facts about \(\partial\). A run means a maximal interval of consecutive positions on the circle.
+\begin{itemize}\tightlist
+\item For one run of length at least three with complementary gap at least two, \(\partial W\ne0\). Deleting the second position creates a singleton gap, distinguished from the original gap, and gives a unique deletion up to rotation.
+\item For two runs, with total length at least three and no half-turn symmetry, again \(\partial W\ne0\). If one run is a singleton, delete it. Otherwise shorten the shorter run by deleting an endpoint. If the lengths differ, the shortened run is distinguished and the two endpoint choices give different ordered gaps. If the lengths agree, the gaps differ, and deleting next to the larger gap enlarges it uniquely once the shortened run and the order of the gaps are specified. In each case some deletion has a unique rotation class and trivial stabilizer.
+\item For a single run \(W\) of length at least three with a gap of at least two, \(\partial W\) contains no term supported on one run, since the two end deletions cancel, and none with three runs.
+\end{itemize}
+
+\subsection*{The initial degree test}
+
+For a length-\(D\) block \(y\) let \(F_c(y)=[y+c\ge2^D]\). For \(0<c<2^D\), its unique highest term uses the positions \(\nu_2(c),\ldots,D-1\). This follows by induction from the carry recursion
+\[
+ t_0=0,\qquad t_{i+1}=y_i c_i+(y_i+c_i)t_i.
+\]
+If \(b=0\), the only term of \(f\) beyond the elementary product \((1+x_0)(x_\ell+a_0)\) is
+\[
+ (x_\ell+a_0) B=(x_\ell+a_0)F_{\lfloor a/2\rfloor}(\lfloor v/2\rfloor).
+\]
+If \(\lfloor a/2\rfloor\ne0\), the top support is a run ending at \(m-1\) with the additional position \(\ell\). The preceding facts exclude degree at least three, since this support is one run or a singleton and a run. The only remaining values are \(a=1,H/2\), giving \(r=0,q/2-h\). The latter is excluded by the derivative collision for \(q+1+2^{\ell+1}\) in the previous section. The former is Gold, with its index necessarily coprime to \(2m\) by the kernel test.
+
+Suppose now \(b>0\), and put
+\[
+ t=\nu_2(b),\quad s=\nu_2(a),\quad
+ U=[t,\ell),\quad V=[\ell+s,m).
+\]
+Swapping the lengths as above replaces \((b,a)\) by \((H-a,b)\) if \(b<h/2\), or \((a,h-b)\) if \(b\ge h/2\). In particular the valuations and run lengths interchange.
+
+If both runs have length at least two, the unique top term is \(X_{U\cup V}\). For \(t+s\ge2\), the run facts exclude it. When both gaps are positive, half-turn symmetry would require equal lengths and equal gaps and hence \(\ell=n\). For \(t=s=0\) the full monomial is present. Its paired sum in degree \(m-1\) has each coefficient \(m\bmod 2\), excluding odd \(m\). For even \(m\), consider the coefficient missing positions \(0,1\). The full monomial contributes \(m-1\) modulo two, because of the \(m\) shifts exactly one separates those two positions by the complement boundary. Each monomial missing one position contributes twice. This too contradicts (G).
+
+If both runs have length one, \(a=H/2,\ b=h/2\), already out of range. If only one has length one, swap to make \(U=\{\ell-1\}\). For \(s=0\) there is just one top support, the interval \(U\cup V\). For \(s>0\) the two top supports are \(V\cup\{\ell-1\}\) and \(V\cup\{\ell\}\). If \(s=1\), the latter is an interval and the former has an uncancelled one-run deletion. For \(s>1\) and \(|V|\ge3\), deleting the first point of \(V\) in the former creates a gap \(s+1\) from the isolated point to a run of length \(|V|-1\). This ordered pattern is unique. For \(|V|=2\), the pairs left after isolated-point deletions cancel. The other pairs have separations \(\ell,\ell+1,\ell+1,\ell+2\) up to sign. Cancellation requires \(m=2\ell+2\), since only antipodal pairs have even stabilizer. Here \(r=q/4-h/2\). The coefficient test at \(k=1\) has value zero, whereas \(m+1\) is odd. Indeed \(r\equiv3h/2\bmod2h\). In the coefficient formula for \(C_r(2^i)\) the two terms vanish at \(i=0\) by bit \(\ell\), at \(1\le i\le m-3\) by parity and at \(i=m-2,m-1\) by parity or bit \(\ell\).
+
+\subsection*{A nearly full monomial and its tournament}
+
+Only \(t+s=1\) remains. Swap so \(t=1,\ s=0\). Now \(C=F_{b/2}(\lfloor u/2\rfloor)\), \(B=F_a(v)\), with odd parameters on blocks \(1,\ldots,\ell-1\) and \(\ell,\ldots,m-1\). For odd \(c\) on a block of length \(D\ge2\), set \(p_0=p_1=c_1\), \(p_i=c_i\) for \(i\ge2\) in local coordinates. The carry recursion gives the exact expansion
+\[
+ F_c=\prod_{i=0}^{D-1}(y_i+p_i)
+ +\sum_{j=2}^{D-1}(p_j+p_{j-1})\prod_{i=j}^{D-1}(y_i+p_i)+p_{D-1}.
+ \tag{H}
+\]
+For example this follows by expanding the recursion and writing \(y_i=(y_i+p_i)+p_i\). Use global indices \(p_1,\ldots,p_{m-1}\) for the two concatenated lists. Then \(p_1=p_2,\ p_\ell=p_{\ell+1},\ p_{m-1}=0\). Put
+\[
+ g=\prod_{i=1}^{m-1}(x_i+p_i),\qquad
+ e=p_2+p_3,\qquad b_*=p_{\ell+1}+p_{\ell+2}.
+\]
+In \(f+g\), terms of degree \(m-3\) have supports missing \(\{0,1,2\}\) and \(\{0,\ell,\ell+1\}\), with coefficients \(e,b_*\), respectively. All others have lower degree.
+
+For distinct \(i,j\) put \(w_{ij}=p_{j-i}+[j<i]\), with the subscript reduced modulo \(m\). In the shift of \(g\) missing position \(i\), these are the constant terms in the other factors, up to simultaneous complementation. For a set \(J\) of missing positions, that shift paired with its complement contributes to the coefficient missing \(J\) exactly
+\[
+ \prod_{j\in J\setminus\{i\}}w_{ij}
+ +\prod_{j\in J\setminus\{i\}}(1+w_{ij}),\quad i\in J .
+\]
+For \(|J|=3\), summing this expression gives the sum of \(p_d+p_{-d}\) over the three pairwise distances. Its vanishing for every triple makes \(d\mapsto p_d+p_{-d}\) additive on \(\mathbb Z/m\), extending by zero. Thus \(p_d+p_{-d}=\alpha d\bmod2\) for a bit \(\alpha\), zero if \(m\) is odd.
+
+Write \(a_{ij}=w_{ij}+\alpha i\). Since \(a_{ij}+a_{ji}=1\), these bits describe a tournament, with \(a_{ij}=0\) indicating \(i\to j\). The paired contribution for \(|J|\ge2\) is unchanged by the row flips. It counts vertices of \(J\) having all edges in \(J\) oriented the same way at that vertex, that is, sources or sinks. On four vertices the parity of this count equals the parity of the number of directed triangles. Indeed if the outdegrees are \(d_i\), the source and sink count has parity \(\sum_i\binom{d_i}2\), the number of transitive triples modulo two. To see this, \(\binom{d_i}2\) counts degrees two and three modulo two, and the number of odd degrees is even.
+
+Mark each triple of the form \(\{i,i+1,i+2\}\) if \(e=1\) and each \(\{i,i+\ell,i+\ell+1\}\) if \(b_*=1\), taking positions modulo \(m\). By (H) and \(\partial\), the degree \(m-4\) condition is that on every four vertices the number of directed triangles has the parity of the number of marked triples. Switching at a vertex means reversing all its incident edges. This preserves that parity, since among the other three vertices the number of pairs consisting of one in-neighbor and one out-neighbor is even. Switch to make a chosen vertex \(z\) a source. A triple disjoint from \(z\) is now cyclic exactly when the four vertices obtained by adjoining \(z\) contain an odd number of marks.
+
+\subsection*{The case with no marks}
+
+Suppose \(e=b_*=0\). After switching to make \(0\) a source the tournament has no cyclic triangles, hence is transitive. Then \(\mathcal T g\) is constant. Indeed order any set \(J\) of at least two vertices transitively after switching, and label the vertices by whether they were switched. In the original tournament a vertex has uniform incident directions on \(J\) exactly when the labels to its left are constant and the labels to its right are constant with the opposite value, allowing an empty side. There are two choices for a constant string, two at a single change of label and none otherwise. This proves vanishing at all positive degrees, since the cases \(|J|\le1\) vanish directly.
+
+We show \(\mathcal T(f+g)\) cannot be constant. Write \(c=p_{\ell-1}\). In (H) denote the full products by \(G_L,G_R\) and the sums of shorter products by \(L,R\), respectively. Then \(C=G_L+L+c,\ B=G_R+R\), so
+\[
+ f+g=(1+x_0)(1+x_\ell)+(1+x_0)C+(1+x_\ell+c)B+L B+G_L R.
+\] The following are the only candidates for highest supports of degree at least three in \(f+g\).
+\begin{enumerate}\tightlist
+\item The interval \([0,\ell)\), from \((1+x_0)C\).
+\item The interval \([\ell,m)\), if \(1+c=p_\ell\), from \((1+x_\ell+c)B\).
+\item The interval \([1+d,m)\), if the lower list has a first change at local index \(d\), so \(p_{1+d}\ne p_d\), \(3\le d\le\ell-2\).
+\item The set \([1,\ell)\cup[\ell+D,m)\), if the upper list has a first change at local index \(D\), so \(p_{\ell+D}\ne p_{\ell+D-1}\), \(3\le D\le n-1\).
+\end{enumerate}
+Indeed the last two terms use the first changed suffix of one block and the full product of the other. Products of shorter suffixes are strictly lower in degree. In the second item the full product vanishes when \(1+c\ne p_\ell\), and all remaining terms are lower than the fourth item if present. There is no upper constant in (H), since \(p_{m-1}=0\).
+
+The three intervals have distinct lengths. The third has length strictly greater than \(n\). Equality with \(\ell\) would require \(d=n-1\), so \(p_1,\ldots,p_{n-1}\) would be constant and \(p_n\) opposite. The relation \(p_i+p_{m-i}=\alpha i\) and \(p_{\ell+1}=p_{\ell+2}\) then give \(\alpha=0\). But this forces \(p_\ell\ne p_{\ell+1}\), a contradiction. Each interval has gap at least two. If the fourth support ties or dominates, it has gaps \(1,D\). If its second run is a singleton, deleting it gives a one-run term. Otherwise deleting an interior point of the long first run gives a three-run term unique up to rotation, since the gap \(D\) distinguishes the ordered runs on its two sides and identifies the split run. Neither can be cancelled by derivatives of intervals. Thus the top degree test applied to \(f+g\) excludes this case.
+
+\subsection*{The marked cases}
+
+We use one small finite observation, reproduced by \texttt{tournaments.py}. Assume \(b_*=1\). Take the two four-vertex blocks
+\[
+ 0,1,2,3\quad\hbox{and}\quad \ell,\ell+1,\ell+2,\ell+3.
+\]
+A tournament on these eight vertices whose cyclic triples are precisely the marked triples exists only if \(m-2\ell=1\). In that case the three consecutive edges within each block all have the same direction along the block.
+
+Here are details of the finite check. Call the vertices of the two blocks \(A_i,B_i\), respectively, \(0\le i\le3\), and write \(\delta=m-2\ell\). Mark the two consecutive triples in each block if \(e=1\), the triples \(A_i B_i B_{i+1}\) for \(0\le i<3\), and \(B_i A_{i-\delta} A_{i-\delta+1}\) for \(0\le i-\delta<3\). No other triples are marked, since both block lengths \(\ell,n\) are at least 15. Start with an empty tournament and adjoin vertices in the order \(A_0,B_0,\ldots,A_3,B_3\), trying all choices of directions to the previous vertices and retaining precisely the assignments realizing all prescribed triangle statuses so far. The counts of complete assignments are
+\[
+\begin{array}{c|rrrrrrr}
+\delta&-2&-1&0&1&2&3&\text{other}\\\hline
+e=0&0&0&0&2&0&0&0\\
+e=1&0&0&0&2&0&0&0 .
+\end{array}
+\]
+The two assignments in each nonempty case reverse each other and have the asserted consecutive directions. This applies to the original problem after switching to make \(z=8\) a source, since no mark uses 8 and two of these eight vertices.
+
+Next switch from the original tournament to make 0 a source. At consecutive positions \(i,i+1\) away from 0, the new direction bit is
+\[
+ p_1+\alpha i+p_i+p_{i+1}. \tag{I}
+\]
+This follows by switching exactly those vertices \(j\ne0\) with \(a_{0j}=p_j=1\). If \(b_*=0,e=1\), all consecutive triples in the interval \(2,\ldots,m-2\) are cyclic, since none of the marked triples containing 0 has two other vertices there. Thus all the consecutive directions in that interval agree. Applying (I) at \(i=\ell,\ell+1\), where both successive differences of \(p\) are zero, gives \(\alpha=0\). Comparing \(i=2,\ell\) now contradicts \(e=1\).
+
+It remains to take \(b_*=1\), so \(m=2\ell+1\), \(\alpha=0\), and \(p_i=p_{m-i}\). The pairs completing 0 to a mark of the second type are
+\(\{\ell,\ell+1\},\{1,\ell+1\},\{\ell,m-1\}\).
+
+If \(e=1\), every consecutive triple within \(2,\ldots,\ell\) is cyclic, so \(p_i+p_{i+1}=1\) for \(2\le i<\ell\), by (I) and the value at \(i=2\). Since \(p_1=p_2=p_{m-1}=0\), we obtain
+\[
+ p_i=i\bmod 2\quad (2\le i\le\ell),\qquad p_{m-i}=p_i.
+\]
+Reading back the bits gives \(r=R_\ell\). Explicitly,
+\[
+ r=2+\sum_{\substack{3\le i<\ell\\ i\ {\rm odd}}}2^i
+    +\sum_{\substack{2\le i\le\ell\\ i\ {\rm odd}}}2^{m-i},
+\]
+whose geometric sums yield the stated formula.
+
+If \(e=0\), use the eight-vertex check on the translated blocks starting at \(u,u+\ell\) for each \(2\le u\le\ell-4\). None contains a pair completing 0 to a mark. Thus every consecutive direction within \(2,\ldots,\ell-1\) agrees. Equation (I) and \(e=0\) give \(p_2=\cdots=p_{\ell-1}=0\). By symmetry and \(b_*=1\), only \(p_\ell=p_{\ell+1}=1\) are nonzero. This gives \(r=2h+2\).
+
+The last value fails (2). In fact the indices \(0\le i\le 2\ell\) with \(C_r(\|2^i k\|_{q+1})=1\) are
+\[
+\begin{array}{c|l}
+ k& i\\\hline
+ 1 & \ell+2,\ldots,2\ell\\
+ 3h/2+1 & 0,\ \ell+1,\ \ell+3,\ldots,2\ell .
+\end{array}
+\]
+For clarity, the two coefficients to compare at a positive residue \(j\) are the bit tests at \(r\pm j-1\bmod(q+1)\), excluding \(q\). For \(k=1\) the two tests agree through \(i=\ell+1\), then only the negative sign passes. For the second \(k\), only the negative sign passes at \(i=0\). At \(1\le i\le\ell\), \(j=k2^i\) is even and exceeds \(r\), and \(r-j\bmod 2h\) has bit \(\ell\) set. At \(i=\ell+1\) the residue \(q/2+2h-1\) passes only for the positive sign. At \(i=\ell+2\) the residue \(4h-3\) passes neither test. Higher residues are \((4h-3)2^{i-\ell-2}\), passing only the negative sign. The row counts have opposite parity, a contradiction.
+
+This completes the proof of Theorem~\ref{thm:gold-all}.\hfill\(\square\)

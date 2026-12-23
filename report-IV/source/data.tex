@@ -1,0 +1,79 @@
+\subsection*{When critical values coincide}
+A preliminary test suggested some difficult cases before the proof of Theorem~\ref{thm:jones}. For odd $m\ge5$, write $u_m$ for the number of finite critical values with just one critical point above them. Put
+\[
+ A=\F_2[Y]/(G_m),\qquad V=\F_2[Y^m]\subset A.
+\]
+The polynomial $G_m$ is square-free of degree $(m-1)/2$ by its parametrization by the reciprocal pairs of nonidentity $m$-th roots. In fact those pairs give distinct roots, and at a root $Y=x^2+x$ one has $x^m=(x+1)^m$. Thus $Y^m=x^{2m}$ is exactly the critical value for $d=2m+1$.
+
+After scalar extension to $\overline{\F}_2$, the algebra $A$ consists of functions on the roots of $G_m$. The subspace $V$ is exactly the functions constant on fibers of the critical value, by interpolation. Such a function $f$ satisfies $Yf\in V$ precisely when it vanishes on every nonsingleton fiber, since the roots are distinct. Taking the kernel of $V\to A/V$, $f\mapsto Yf\bmod V$, gives
+\[
+ u_m=2\dim V-\dim(V+YV).
+\]
+In particular the test needs neither a splitting field nor the construction of the group $\mu_m$.
+
+Of the 510 odd integers $5\le m\le1023$, 483 satisfy the preliminary threshold $u_m>(m/p-1)/2$ with $p$ the least prime factor of $m$, of which 366 have every entry unique. The threshold by itself suffices for primitivity. Indeed in a decomposition $G_{2m+1}=U\circ V$ of inner degree $b>1$, all singleton critical fibers must come from critical points of $V$, since any outer critical point has $b$ unramified inner points above it. Thus $u_m\le(b-1)/2\le(m/p-1)/2$. The local expansion argument in Lemma~\ref{lem:allindecomp} removes this restriction.
+
+All 27 exceptions were tested directly for ranks in dimensions 29 and 31. Eight are themselves runs. The largest ranks among the remaining 19 were $169{,}821{,}710$ at $d=547$ for $n=29$ and $679{,}035{,}254$ at $d=631$ for $n=31$. Both are strictly below the rank of the length-four run. These tests use the same orbit method as above, with field polynomial $X^{31}+X^3+1$ in dimension 31.
+
+For the 19 nonruns, \texttt{cycles.py} gives an independent prime-cycle certificate as in Section~\ref{sec:bounded}, using primitivity from Lemma~\ref{lem:allindecomp}. The exact sign test of Theorem~\ref{thm:jones} finds 501 symmetric groups, eight run cases and just one alternating group, at $m=455$. Indeed for each $0\le i<(m-1)/2$ the power sum of order $1+mi$ over the roots $y$ of $G_m$ is $\sum_c c^i\sum_{y\in B_c} y$. The Vandermonde matrix on the distinct values $c$ has full column rank, so simultaneous vanishing is equivalent to vanishing of all the fiber sums. The program \texttt{fullgroup.py} uses Newton's identities for these power sums.
+
+\subsection*{Combining the unit and nonunit censuses}
+For completeness, the archive includes the earlier unit tables and their code. Each class is represented by the lesser of the least rotations of the exponent and its inverse. Checking the standard list, total class sizes, unit ranks and the added nonunit tables gives the following results. Counts in the second column include only units. The fourth column takes the maximum over all nonstandard exponents.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$n$&Unit classes&Full rank classes&Largest nonstandard rank&Maximizers\\
+\midrule
+7&10&6&50&2\\
+11&90&12&870&6\\
+13&316&14&3,368&8\\
+17&3,856&18&55,540&6\\
+19&13,798&20&221,978&2\\
+23&178,482&24&3,547,130&6\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every maximizer has a single-run representative. A stronger finite claim that length four itself always maximizes would fail. For instance at $n=19$ the length-eight run has rank $221{,}978$, exceeding $220{,}952$ at length four. This is consistent with Theorem~\ref{thm:density}, whose comparison has an exceptional set and is asymptotic.
+
+\section{Direct tests of the unresolved run lengths}
+\begin{theorem}[Computer-assisted]\label{thm:finite}
+For every odd prime $n\le1021$ the only APN runs have lengths $2,(n+1)/2,n-1$, with coincidences allowed.
+\end{theorem}
+\begin{proof}
+For $n\ge7$ it suffices by reflection to test $3\le t\le(n-1)/2$. For all $39{,}667$ instances over 169 primes, the file \texttt{longruns/witnesses.csv} gives $x,y$ such that $1,x,y$ are binary independent and
+\[
+ (x^{2^t}+x)(y^2+y)=(y^{2^t}+y)(x^2+x).
+\]
+The search solves $L_v(y)=0$ by binary elimination after choosing a small $x$ to determine $v$. The verifier checks the displayed identity directly by polynomial arithmetic. It also checks completeness of the index set, binary independence, and that each field modulus $P(X)$ of degree $n$ is irreducible. Indeed $P$ has no binary root and divides $X^{2^n}-X$, whose irreducible factors have degrees one or $n$. These certificates force $T_2>0$. The first 11,034 certificates through dimension 509 are from the previous report. The remaining small and positive cases were treated in Section 1.
+\end{proof}
+
+\subsection*{Two targeted tests in larger dimensions}
+To test cases far outside the effective criterion, we chose the length $t_*$ maximizing
+\[
+ \min_{\ell\ge1,\, k\in\mathbb Z}
+ \ell\big(21\ell+12|\ell t-kn|+19\big),
+ \qquad 3\le t\le (n-1)/2.
+\]
+For each $\ell$ choose the nearest integer to $\ell t/n$. The term $\ell(21\ell+19)$ bounds the useful search range by comparison with the value at $\ell=1$. A second choice $t_\alpha=\lceil(\sqrt5-1)n/2\rceil$ tests the obstruction in Theorem~\ref{thm:bettilower}. Both have explicit collision certificates in each dimension below.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$&$t_*$&Maximum of the minimum&$t_\alpha$\\
+\midrule
+1279&493&5,956&791\\
+2203&844&10,168&1362\\
+2281&873&10,516&1410\\
+3217&1231&14,812&1989\\
+4423&1692&20,344&2734\\
+5003&1914&23,008&3093\\
+6079&2326&27,952&3758\\
+8191&3133&37,636&5063\\
+\bottomrule
+\end{tabular}
+\end{center}
+The verifiers in \texttt{hard} check all 16 certificates independently of the linear solver. These results establish singularity for the tested lengths and their reflections. They leave the exact ranks undetermined.
+
+\section*{What remains}
+For runs, a point-count argument using only the total Betti number faces the obstruction in Theorem~\ref{thm:bettilower}. One possible refinement is to bound the traces separately in the cohomological degrees just below $2\ell$. The large total dimension of cohomology does not say how much of it occurs in those degrees. The finite checks give no reason to assume a positive lower bound without such an argument.
+
+For the extremal conjecture, the comparison with length four for almost all run lengths controls only the runs themselves. The other theorems bound several classes of competitors. A uniform upper bound for all the remaining exponents, including those with large, irregular binary support, is still missing.

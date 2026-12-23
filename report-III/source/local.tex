@@ -1,0 +1,26 @@
+\subsection*{Resolution in the open torus}\label{neg-local}
+
+Here \(a,b\) are coprime positive odd integers, \(c=-a\) or \(c=a\) with \(c\ne b\), and \(|c-b|=\pi L\) with \(\pi\) a power of two and \(L\) odd. Write \(\epsilon=\operatorname{sgn}(c-b)\). On the open torus of the projective surface \(\sum X_i^b=0\), consider the curve \(\sum X_i^c=0\) and remove its three lines of equal pairs. We show that its remaining singularities in this open set require at most two successive blowups over any one point, with an explicit bound on the squared multiplicities.
+
+Dependence of the two gradients forces the nonzero \(X_i^{c-b}\) to be equal. Normalize \(X_4=1\). Thus the coordinates \(\alpha_i\) of each singular point of the full curve belong to \(\mu_L\). Write \(\beta_i=\alpha_i^b\), so \(\sum\beta_i=0\) and \(\beta_4=1\). Since \(\gcd(b,L)=1\), the first two values \(\beta_1,\beta_2\) determine the point, giving at most \(L^2\) possibilities. In particular the singular locus in the torus is finite.
+
+In formal coordinates \(w_i=(X_i/\alpha_i)^b-1\) we have \(w_4=0\) and \(\sum\beta_i w_i=0\), a two-dimensional plane. These coordinates are invertible locally because \(b\) is odd. If \(U=X_i/\alpha_i\), then
+\[
+ U^c=(1+w_i)(U^{\epsilon L})^\pi,\qquad U^{\epsilon L}=1+w_i+O(w_i^2).
+\]
+As \(\alpha_i^c=\beta_i\), the equation in the plane is
+\[
+ F_\pi+F_{\pi+1}+\text{terms of degree at least }2\pi=0,
+ \qquad F_j=\sum_i\beta_i w_i^j .
+\]
+Here \(F_\pi\) is zero or a power of a linear form. The binary form \(F_{\pi+1}\) is squarefree. Indeed, its differential on the plane could vanish only if \(w_1^\pi=w_2^\pi=w_3^\pi\). This forces \(w_1=w_2=w_3=0\), since \(\beta_1+\beta_2+\beta_3=1\).
+
+If \(F_\pi=0\), the full curve has an ordinary point of multiplicity \(\pi+1\). Removing equal-pair lines simply deletes the respective distinct tangent factors. Otherwise the full curve has multiplicity \(\pi\) and a unique tangent. Write its tangent form as \(y^\pi\) in linear coordinates \((x,y)\) on the plane. Blowing up by \(y=xv\), the strict transform at the unique point above the origin has equation
+\[
+ v^\pi+x F_{\pi+1}(1,v)+O(x^2)=0.
+\]
+If \(F_{\pi+1}(1,0)\ne0\), it is smooth. If this value vanishes, squarefreeness gives a nonzero coefficient of \(xv\) in the quadratic part. Hence this is an ordinary double point, including for \(\pi=2\), since a binary quadratic with nonzero mixed coefficient is not a square in characteristic two. One more blowup suffices.
+
+Removing line components cannot increase the multiplicity of a strict transform. Consequently the sum of squared multiplicities charged to the residual curve over a single torus point is at most \((\pi+1)^2\), using \(\pi^2+4\le(\pi+1)^2\). When \(L=1\), the only point is the all-ones point. There \(F_\pi=0\) and the three lines meet, so its residual multiplicity is exactly \(\pi-2\) and its distinct tangent directions need no further separation after the first blowup.
+
+When \(\pi=2\), the all-ones point has no residual branch. A point with a repeated coordinate has two equal pairs since \(\sum\beta_i=0\). Away from the all-ones point it lies on exactly one removed line and \(F_2\ne0\): on the plane, \(F_2=0\) identically would force the three coefficients \(\beta_i^{1/2}\) to be proportional to \(\beta_i\) for \(1\le i\le3\), hence all equal, which forces all four coordinates equal. Thus such a paired point has residual multiplicity one. It need not be blown up for the residual curve. For \(\pi=2\) we may accordingly charge at most \(9(L-1)(L-2)\) overall, since a point with four distinct coordinates requires \(\beta_1,\beta_2\) distinct and both different from one.

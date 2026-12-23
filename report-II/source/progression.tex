@@ -1,0 +1,103 @@
+\section{Three equally spaced bits}
+
+\begin{theorem}\label{progression}
+Let \(n\equiv3\pmod4\), and suppose \(0,a,2a\) are distinct modulo \(n\). Then \(x^{1+2^a+2^{2a}}\) is not APN on \(K=\mathbb F_{2^n}\).
+\end{theorem}
+
+If \(\gcd(a,n)>1\), Theorem~\ref{cubic} applies after reducing the bit positions modulo \(n\). For \(n=3\) the function is constant off zero. Assume henceforth that \(\gcd(a,n)=1\) and \(n=2r+1\ge7\) with \(r\) odd. Put \(M=2^n-1\).
+
+\subsection*{An identity for cubic APN monomials}
+For any cubic monomial \(f(x)=x^d\), write \(D(x)=f(x+1)+f(x)\) and
+\[
+ S(e)=\sum_{x\in K}xD(x)^e\quad(1\le e<M).
+\]
+These sums are binary by squaring and reindexing. Pairing \(x,x+1\) reduces each sum to one term \(D(x)^e\) per pair, so they are also invariant under replacing \(e\) by \(2e\bmod M\).
+
+Suppose \(f\) is APN. Then it is a permutation. Indeed \(D(x)=0\) has \(\gcd(d,M)-1\) solutions by the substitution \((x+1)/x\), and \(3\nmid M\) since \(n\) is odd. Thus \(I=D(K)\subset K^*\) has \(2^{n-1}\) elements and \(S(e)=\sum_{z\in I}z^e\), by pairing \(x,x+1\). On \(K^*\) its indicator is
+\[
+ F(z)=\sum_{e=1}^{M-1} S(e) z^{M-e},
+\]
+by finite geometric summation and the even size of \(I\). Since \(4\mid |I|\), the sum of \(F(u)F(v)\) over unordered distinct pairs in \(K^*\) is zero in \(K\). On expanding, equal-exponent terms vanish by scaling both inputs, since \(M\nmid 2e\). Two distinct exponents \(e,e'\) contribute
+\[
+ S(e)S(e')\sum_{u\ne v\in K^*} u^{-e}v^{-e'},
+\]
+with the sum now ordered, hence equal to one if \(e+e'=M\) and zero otherwise.
+
+Let \(\operatorname{wt}\) denote binary weight. If \(\operatorname{wt}(e)<r\), then \(S(e)=0\), since \(xD(x)^e\) has binary algebraic degree at most \(1+2\operatorname{wt}(e)<n\), and summation over the binary cube kills every such monomial. Complementary exponents have weights summing to \(n\). We obtain the necessary identity
+\[
+ \sum_{\operatorname{wt}(e)=r} S(e) S(M-e)=0. \tag{*}
+\]
+
+\subsection*{Which terms can contribute?}
+Return to the equally spaced triple. Use indices modulo \(n\) and put \(X_j=x^{2^{aj}}\), interpreting the Frobenius index modulo \(n\). Then
+\[
+ D_j=D(x)^{2^{aj}}=(1+X_j)(1+X_{j+1})(1+X_{j+2})+X_j X_{j+1} X_{j+2}.
+\]
+If \(J\) indexes the bits of \(e\) in this order, then \(S(e)\) sums \(X_0\prod_{j\in J}D_j\) over \(x\). Each monomial contributes one exactly when its positive exponent is a multiple of \(M\). In the \(X_j\) variables a repeated factor can be combined by \(X_j^2=X_{j+u}\), where \(au\equiv1\pmod n\). Combining until all factors are distinct gives a multiple of \(M\) exactly when all \(n\) variables remain.
+
+For \(|J|=r\) there are at most \(n\) factors before combining. Thus we want the coefficient of \(\prod_{j=0}^{n-1}X_j\), using only quadratic terms in the \(D_j\). That coefficient is the determinant of the \(n\) linear forms
+\[
+ X_0,\quad X_j+X_{j+1},\quad X_j+X_{j+2}\quad(j\in J),
+\]
+where \(X_0\) occurs once. Indeed the product of each indicated pair agrees with the quadratic part of \(D_j\) modulo squares, and in characteristic two the permanent equals the determinant. Thus the coefficient is one precisely when the triples \(\{j,j+1,j+2\}\) are connected on all \(n\) vertices. Consecutive starts share a pair and force a dependence among the difference forms. Therefore \(J\) must be an independent set of size \(r\) on a cycle of length \(2r+1\). These sets are exactly the \(n\) rotations of \(\{0,2,\ldots,2r-2\}\), since gaps must all be two except for one gap of three. Each gives connected triples. Their complements are rotations of \(\{0,2,\ldots,2r\}\).
+
+\subsection*{The complementary coefficient}
+Let \(c\) have support \(\{0,2,\ldots,2r\}\) in this index order. The summand for \(S(c)\) is
+\[
+ X_0\prod_{j=0}^r D_{2j}.
+\]
+It has at most \(n+2\) factors after expansion. Including the leading \(X_0\), only \(X_0\) can occur three times. The variables \(X_1,X_2,X_4,\ldots,X_{2r}\) can occur twice and all others at most once. To contribute, an exponent vector must reduce to all ones in at most two combinations. Reversing a combination adds two copies at \(j\) while deleting one at \(j+u\). Thus the only possible vectors are
+\begin{enumerate}
+\item all ones,
+\item three at \(0\), zero at \(u\), and one elsewhere,
+\item three at \(0\), two at \(u\), zero at \(2u\), and one elsewhere. This last case is possible only for \(u\in B=\{1,2,4,\ldots,2r\}\), where the list after \(1\) consists of the even indices.
+\end{enumerate}
+Indeed, for \(w_j\) reverse steps adding two copies at \(j\), the required multiplicity is \(1+2w_j-w_{j-u}\). Two steps at the same index would give five copies. For two distinct steps one destination must be the source of the other, since only index zero permits three copies. This forces steps at \(0,u\).
+
+To compute the coefficient of a vector, choose a binary variable \(H_j\) for each \(D_{2j}\). Value one chooses the triple product and zero chooses the product of three binomials in the displayed formula for \(D_j\). For a variable occurring in two such factors, let \(s\) be the number of them with \(H=1\). Its polynomial is \(X^s(1+X)^{2-s}\). A required exponent of zero forces both choices zero, one forces the two choices different, and two gives no restriction. A variable occurring just once imposes no condition for exponent one and forces its choice zero for exponent zero. At index zero subtract the leading \(X_0\) first.
+
+The indices in \(B\) label edges of a cycle on the choices \(H_0,\ldots,H_r\). Index \(2j\) joins \(H_{j-1},H_j\) for \(1\le j\le r\), and index \(1\) joins \(H_r,H_0\). Index zero also uses \(H_r,H_0\).
+\begin{itemize}
+\item The first vector requires \(H_r=H_0=0\) at index zero but different values at index one. Its coefficient vanishes.
+\item The second vector leaves index zero unrestricted. If \(u\in B\), the edge \(u\) forces both endpoints zero, whereas the remaining path of odd length \(r\) requires alternating choices. This is impossible. If \(u\notin B\), the whole cycle has even length and requires alternating choices, with one choice fixed to zero by index \(u\). There is precisely one solution.
+\item For the third vector, when \(u\in B\), the edge \(u\) has no restriction. The remaining edges form a path. If \(2u\notin B\), one choice is fixed to zero and the path alternates, giving one solution. If \(2u\in B\), that edge forces both endpoints zero, and alternation extends uniquely in each direction. Again the coefficient is one.
+\end{itemize}
+Consequently \(S(c)=1\) in every case. In \((*)\) exactly \(n\) terms contribute one, impossible for odd \(n\). This proves Theorem~\ref{progression}.\hfill\(\square\)
+
+\begin{corollary}
+If a cubic APN exponent has its three bit positions in cyclic arithmetic progression, every prime divisor of \(n\) is \(1\pmod4\).
+\end{corollary}
+\begin{proof}
+Theorem~\ref{cubic} and the even-dimensional exclusion give odd \(n\) and \(\gcd(a,n)=1\). At an odd prime divisor \(p\) of \(n\), restriction to \(\mathbb F_{2^p}\) preserves the progression and its three positions remain distinct. Apply Theorem~\ref{progression}.
+\end{proof}
+
+\subsection*{An exact test for the remaining progressions}
+Here is a further reduction for odd \(n\ge5\) and \(\gcd(n,a)=1\). Write \(s=2^a\), \(0<a<n\), and let \(T\) denote absolute trace. For \(X\notin\{0,1\}\), define \(Y=X^s,\ W=Y^s,\ Z=X+Y\), and
+\[
+ B(X)=\frac{Y^2+Y}{(X+Y)(Y+W)},\qquad F(X)=T(B(X)).
+\]
+Then the progression exponent is APN if and only if
+\[
+ F(X) F(1/X)=0\qquad\text{for all }X\notin\{0,1\}.
+\]
+To prove this, put \(v=x+x^s\). The equation \(D(x+X)=D(x)\) becomes
+\[
+ vZ^s+v^s Z=D(X)+D(0),\qquad
+ R:=\frac{D(X)+D(0)}{ZZ^s}=1+\frac1Z+\frac1{Z^s}+B(X).
+\]
+These formulas follow by expanding the three factors. Thus we need \(b+b^s=R\) with \(v=Zb\) of trace zero. The first equation is soluble exactly when \(T(R)=0\). Then \(T(Zb)=T(Y(b+b^s))=T(YR)\). By trace invariance, \(T(R)=1+F(X)\) and \(T(YR)=T(Y)+1+T(YB(X))\). Also \(B(1/X)=XW B(X)/Y\). Expanding \(XW=(Z+Y)(Z^s+Y)\) gives
+\[
+ F(1/X)=T(Y+1)+T\left((Y^2+Y)(1/Z+1/Z^s)\right)+T(YB(X))
+       =T(Y)+T(YB(X)),
+\]
+since the middle trace is \(T((Y^2+Y+X^2+X)/Z)=1\). The two required trace zeros are therefore equivalent to \(F(X)=F(1/X)=1\).
+
+This criterion has a version using integers only. Put \(e=-(s-1)^{-1}\bmod M\). The substitution \(t=X^{s-1}\) permutes \(K^*\) and sends \(B(X)\) to \((t+t^e)/(1+t)^{1+s}\). For \(i,j\) between zero and \(n-1\) let \(c_{ij}\) be the least residue of \((1+s)(2^i+2^j)\) modulo \(M\). It is nonzero since \(1+s\) is coprime to \(M\). For each \(k\) modulo \(M\), form the parity of the number of tuples
+\[
+ (i,j,u,v),\qquad u\in\{1,e\},\quad v\in\{s,1+s-e\},
+\]
+for which the least residue of \(k-2^iu-2^jv\) modulo \(M\) has no set bit in common with \(c_{ij}\). APN is equivalent to all these parities vanishing. Indeed expanding the product of the two traces gives terms
+\[
+ t^{2^iu+2^jv}(1+t)^{M-c_{ij}},
+\]
+valid away from \(t=1\), with the polynomial also zero at \(1\). The exponent \(M-c_{ij}\) is the bitwise complement of \(c_{ij}\) on \(n\) bits. The binomial expansion in characteristic two gives precisely the asserted coefficients modulo \(t^M-1\). Checking a single parity takes \(4n^2\) bit-mask tests. The next argument avoids a case analysis of these parities by changing variables.
