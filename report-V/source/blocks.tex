@@ -1,0 +1,95 @@
+\section{Cohomology near the top degree for arbitrary tuple size}
+\label{sec:blocks}
+
+Let $h\ge3$, $d=h-1$, and let $B\subset\mathbb P^{h-1}$ be the open set of points with binary linearly independent coordinates. Work geometrically in characteristic two. All varieties and coefficient complexes below descend to $\mathbb F_2$, and we use $\mathbb Q_p$ coefficients for an odd prime $p$. We use the same signed cyclic path space $U$ as in the trace estimate. Our goal is to bound the first few groups below $H_c^{2\ell}(U)$ separately, uniformly in the size of the Frobenius twist.
+
+For $m\ge1$, denote by $Z_m$ the space of paths of $m$ ordinary edges in $B$, with both endpoints included. Write
+\[
+ f_m: Z_m\longrightarrow B\times B
+\]
+for the map recording the ordered endpoints. Given a representative vector $P$ of the current vertex, every allowed edge can be written uniquely with next representative $P^2+uP$, powers taken coordinatewise. The forbidden $u$ are exactly the $2^h$ binary combinations of the coordinates of $P$. Indeed a nonzero binary linear form with value $x$ on $P$ has value $x(x+u)$ on $P^2+uP$, and $u=0$ gives the excluded square endpoint. Infinity gives the other excluded endpoint. The Moore determinant on the first two coordinates recovers $u$ regularly. Thus, beginning with first coordinate one, each additional edge amounts to an affine line with $2^h$ disjoint sections deleted over the preceding path space.
+
+\begin{lemma}\label{lem:blockmonodromy}
+For $m\ge h$, $f_m$ is smooth and surjective of relative dimension $m-d$, and its geometric generic fiber is irreducible.
+\end{lemma}
+\begin{proof}
+First take $m=h$. Normalize the endpoints $P,R$ to have first coordinate one. Write $W$ for the monic additive polynomial of degree $2^h$ annihilating the binary span of the coordinates of $P$, and $L$ for the unique additive polynomial of degree at most $2^{h-1}$ taking $P$ to $R$ coordinatewise. Both are regular in these parameters by Moore inversion. In particular $W$ is separable, and $L$ has no nonzero zero in the root space of $W$.
+
+Starting at $P$, compose the $h$ maps $X\mapsto X^2+u_iX$. Their monic composite $F$ takes $P$ to $vR$ for some nonzero scalar $v$. Moore inversion forces
+\[
+ F=F_v=W+vL.
+\]
+Conversely, let $v\ne0$ and require $F_v$ to be separable, excluding at most one more value since $W'\ne0$. Its monic factorizations into the indicated $h$ maps correspond exactly to complete flags in $\ker F_v$. In one direction take the kernels of the initial composites. In the other direction, if an initial composite has been formed, the image of the next flag space under it is a binary line. Its unique nonzero element is the next $u_i$. The final monic polynomial agrees with $F_v$ by its roots. Each intermediate vector is independent since dependence would propagate to $vR$. These constructions are algebraic, as one can also see by passing to an \'etale cover trivializing the root space and choosing bases adapted to the flags. Hence $Z_h$ is the finite \'etale flag cover of the indicated open of $(B\times B)\times\mathbb G_m$. Smoothness, surjectivity and relative dimension one follow.
+
+Let $K$ be the algebraic closure of the function field of $B\times B$. We claim that the Galois group of $F_v$ over $K(v)$ is the full general linear group on its root space $V$. First, $F_v/X$ is irreducible by linearity in $v$ and coprimality of $W/X,L/X$. Thus the group acts transitively on $V\setminus\{0\}$. Write $W_i,L_i$ for the coefficients of $X^{2^i}$. Generically
+\[
+ L_0\ne0,\qquad W_1 L_0 + W_0 L_1\ne0.
+\]
+In fact for fixed $P$ the possible $L$ form a dense open of the affine hyperplane $L(1)=1$, by Moore inversion and the independence condition on $R$. Neither linear form vanishes identically there since $W_0\ne0$.
+
+At $v_0=W_0/L_0$, the reduction is $F_{v_0}=H^2$ with $H$ separable of degree $2^{h-1}$. Work over $K((z))$ for $z=v+v_0$. Every root is integral and Hensel factorization gives two lifts of each root of $H$. The reduction kernel is therefore a line $\langle e\rangle$. The local group consists of transformations $x\mapsto x+\lambda(\bar x)e$ for a binary subspace of forms $\lambda$ on $V/\langle e\rangle$. For any nonzero root $y$ of $H$ one has $L(y)\ne0$. A lift $y+\xi$ satisfies
+\[
+ H(\xi)^2=z(L(y)+L(\xi)),\qquad \operatorname{ord}_z(\xi)>0,
+\]
+so $\operatorname{ord}_z(\xi)=1/2$. Thus the local group exchanges the two lifts of every nonzero $y$ by some element, and the forms have zero common annihilator. This gives all forms. Transitivity on nonzero vectors now gives all transvections, proving the claim. The general linear group is transitive on complete flags, so the geometric generic fiber of $f_h$ is irreducible.
+
+For $m>h$ first take $m-h$ free steps from $P$ to a point $P'$, then join $P'$ to $R$ by the last $h$ steps. The first part is a tower of punctured affine lines, and the second is a base change of $f_h$. This proves the smoothness and dimension statements. At the generic point of the first part the pair $(P',R)$ is generic in $B\times B$. Indeed the endpoint map from free paths to $B$ is dominant since the formula extends to all $u_i=0$, where it gives a power of Frobenius on $P$. Over geometric generic $(P,R)$ the base of the first part is irreducible, and the second part therefore has geometrically irreducible generic fiber over that base. The total fiber is smooth, so its irreducible components are open, and each dominates the base by openness of the smooth map. There can be only one.
+\end{proof}
+
+Set
+\[
+ A_h=1+2^h,\qquad B_h=\prod_{j=1}^{h-1}(1+2^j),\qquad
+ \Lambda_h(k)=(1+kB_h)(1+2k B_h^2 A_h^{2h-1}).
+\]
+The total compactly supported Betti number of $B$ is at most $B_h$. Indeed, after normalizing the first coordinate to one, each new coordinate avoids all binary combinations of the preceding ones. Excision for the disjoint sections and the affine bundle formula give the stated product, and likewise $B_c(Z_m)\le B_h A_h^m$.
+
+\begin{theorem}\label{thm:blockbetti}
+Let $k=\lfloor\ell/h\rfloor\ge2$. For the signed cyclic space $U$,
+\[
+ \dim H_c^{2\ell-i}(U)\le \Lambda_h(k)^i
+ \qquad(0\le i<k-1).
+\]
+This estimate is independent of the size and sign of the twist.
+\end{theorem}
+\begin{proof}
+Divide the cycle into $k$ consecutive blocks of lengths $m_a$ between $h$ and $2h-1$, with marked vertices at their endpoints. Place the twist on a marked vertex, using the last edge of a block in the positive case and the first edge of a block in the negative case. Thus the ordered endpoint maps
+\[
+ g_a:B^k\longrightarrow B\times B
+\]
+are adjacent coordinate projections, with one coordinate in one of these maps raised to the $2^s$ power. Write $d_a=m_a-d$, so $kd+\sum_a d_a=\ell$. By base change for compact supports and the relative K\"unneth formula, the compactly supported cohomology of $U$ is
+\[
+ R\Gamma_c\left(B^k,\ \bigotimes_a g_a^* K_a\right),
+ \qquad K_a=R(f_{m_a})_!\mathbb Q_p .
+\]
+By Lemma~\ref{lem:blockmonodromy} there is a trace triangle
+\[
+ E_a\longrightarrow K_a\longrightarrow
+ C_a=\mathbb Q_p(-d_a)[-2d_a]\longrightarrow E_a[1].
+\]
+On every geometric fiber the trace is surjective in degree $2d_a$, and at the geometric generic point it is an isomorphism. Indeed the top compactly supported cohomology has one generator per geometric component, and the trace sums these generators. Thus $E_a$ has no cohomology above $2d_a$, and $\mathcal H^{2d_a}(E_a)$ is supported on a proper closed subset of $B\times B$.
+
+Expand the tensor product by these triangles. In any fixed degree, the dimension is bounded by the sum of the dimensions in the same degree for the $2^k$ choices of $E_a$ or $C_a$. Denote by $I$ the set of indices with $E_a$. Consider first how high a degree a given term can reach. In the ordinary cohomology sheaves of the tensor product, suppose $b$ indices of $I$ are taken below their maximum and $c=|I|-b$ are taken at their maximum. This already loses at least $b$ degrees. Among the $c$ edges of the cycle there are at least $\lfloor c/2\rfloor$ edges with disjoint endpoints, or at least $\lceil c/2\rceil$ if the selected edges form a proper subset of the cycle. This follows by alternating along paths, with the full cycle of two parallel edges allowed. Each disjoint edge forces a proper closed support condition on a distinct pair of coordinates, also when one coordinate is Frobenius twisted. Hence the support dimension drops by at least the size of this matching. The vanishing of compactly supported cohomology above twice the support dimension and the hypercohomology spectral sequence give
+\[
+ i\ \ge\ b+2\lfloor c/2\rfloor\ \ge\ |I|-1
+\]
+for a contribution in degree $2\ell-i$. If $i<k-1$, the set $I$ must be proper, and the stronger matching bound then gives $|I|\le i$.
+
+For proper $I$ the active edges form a forest of paths. The Frobenius twist can now be removed without changing any cohomology dimensions. On the vertices of each path choose nonnegative integers $e_v$ so that on each active edge the two Frobenius exponents become equal after pulling back the vertex variables by $\mathrm{Fr}_{e_v}$. These are difference equations on a forest and one can add a common constant on each component. The pullback is by a finite universal homeomorphism, and a common Frobenius on the two endpoints pulls each complex back to an isomorphic complex since it descends to $\mathbb F_2$.
+
+Let $v$ be the number of vertices incident to $I$, so $v\le2|I|$. On these vertices the total cohomology dimension for the active factors is bounded by
+\[
+ 2^{|I|} B_h^{2|I|} A_h^{(2h-1)|I|}.
+\]
+Indeed expand each $E_a$ again by its triangle in terms of $K_a$ and $C_a$, now ignoring shifts since we bound the total dimension. Each resulting term is, up to shifts and twists, the compactly supported cohomology of a product of ordinary path spaces and isolated copies of $B$. There are at most $v$ factors and the sum of their path lengths is at most $(2h-1)|I|$.
+
+The remaining $k-v$ isolated vertices contribute cohomology of $B^{k-v}$ within $i$ degrees of the top, because the active factors have no cohomology above their respective dimension bounds. This part has total dimension at most
+\[
+ \sum_{j=0}^i \binom{k}{j}B_h^j\le(1+kB_h)^i .
+\]
+Indeed the top cohomology of $B$ is one-dimensional and at most $i$ factors may be taken below the top. Summing the preceding bounds over all $I$ of size at most $i$ gives
+\[
+ (1+kB_h)^i
+ \sum_{a=0}^i\binom{k}{a}(2B_h^2 A_h^{2h-1})^a
+ \le \Lambda_h(k)^i .
+\]
+\end{proof}

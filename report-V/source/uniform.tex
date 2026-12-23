@@ -1,0 +1,42 @@
+\section{Uniform asymptotics for the ranks of runs}
+\label{sec:uniform}
+For the remainder of the paper $n\ge7$ is prime and $2\le t<n$. Define $w_*=w_*(n,t)$ to be the least width of any relation as in Section~\ref{sec:density}. Such a relation exists by taking $\ell=1$, $k=0$. Primality implies $\gcd(\ell,r)=1$ for each such relation. In particular $w_*\ge2$.
+
+\begin{theorem}\label{thm:fixedmom}
+For fixed $i\ge2$, uniformly in $t$, one has $T_i=0$ if $w_*\le i$, and otherwise
+\[
+ \frac{T_i}{q}=1+O_i(2^{-\epsilon_i n})
+\]
+for some $\epsilon_i>0$.
+\end{theorem}
+\begin{proof}
+Vanishing is Theorem~\ref{thm:tuple} applied at the minimum. Otherwise put $h=i+1$. Let $C=5+2(h-1)$, so $B_c(U)\le 2^{C(\ell+s)}$ by~\eqref{eq:affine}. Fix $Q=12hC$ and suppose $n>Q$. By Dirichlet approximation there is a reduced fraction $k/\ell$ with
+\[
+ 1\le\ell\le Q,\qquad |\ell t/n-k|\le 1/(Q+1).
+\]
+Indeed among the $Q+1$ multiples of $t/n$ from zero through $Q$ on the circle two are that close, and reducing the resulting fraction only improves the bound. For $r=\ell t-kn$ we have $s=|r|>0$, $r\ne\ell$ and $\ell s<n$. In particular the width of this relation is at least $h$.
+
+Let $J=\max(1,\lfloor\ell/h\rfloor-1)$. We have $J\ge\ell/(3h)$, so the part of~\eqref{eq:graded} with indices at least $J$ is bounded by
+\[
+ 2^{C(\ell+s)-nJ/(2\ell)}
+ \le 2^{C Q-n/(12h)}.
+\]
+If $J>1$, Theorem~\ref{thm:blockbetti} bounds all Betti numbers needed for smaller indices by a constant depending only on $h$, since $\ell\le Q$. Their contribution is $O_h(2^{-n/(2Q)})$. This proves the assertion.
+\end{proof}
+
+Apply the following formulas with $w=w_*$.
+\input{moments}
+
+\begin{corollary}\label{cor:uniform}
+Uniformly over all lengths $2\le t<n$,
+\[
+ \lim_{\substack{n\to\infty\\n\ {\rm prime}}}
+ \max_{2\le t<n} |R_t-c_{w_*(n,t)-1}|=0 .
+\]
+In particular, along any sequence for which the least width tends to infinity, the normalized rank tends to $c_\infty=\lim_{j\to\infty}c_j$.
+\end{corollary}
+\begin{proof}
+For fixed even $j$, all partial sums through $S_{j+1}$ agree with the corresponding $c$ sums up to exponentially small error when both are truncated at $w_*-1$. This uses $T_1=q-2$ and Theorem~\ref{thm:fixedmom}. If $w_*\le j+1$ use the exact identity for the rank. Otherwise $S_j,S_{j+1}$ bracket $R_t-1/q$ and $c_j,c_{j+1}$ bracket $c_{w_*-1}$. The resulting limiting upper bound $c_{j+1}-c_j$ tends to zero as $j$ grows.
+\end{proof}
+
+This argument avoids the density exception of Report IV. We next give a second estimate for the high cohomology groups so that the rank comparison can be made effective with a smaller threshold.

@@ -52,6 +52,8 @@ For $d=2^t-1$ a collision is detected by a three-dimensional binary space of roo
 The main quantitative step separates two sources of error. An affine complete intersection bounds the total Betti number, with a cost depending on the Frobenius twist. A second bound for the cohomology closest to top degree is independent of the twist. In the projective plane it comes from splitting off a constant kernel from the incidence correspondence. Together the bounds leave just 48 rational intervals to check for every $n\ge1024$. Direct witnesses and restriction to subfields handle smaller dimensions.
 
 The argument builds on the signed paths and finite prime certificates of Report IV. All facts needed from that report are reproduced here. The proof of Theorem~\ref{thm:class} ends in Section~\ref{sec:complete}.
+\subsection*{Rank comparison}
+The later sections give uniform asymptotics in prime dimension and an explicit comparison. For primes $n\ge12000$ each of the six lengths $4,-3,4/3,-1/3,1/4,3/4$ modulo $n$ beats every other non-APN run by more than $q/10000$ in rank (Theorem~\ref{thm:six}). The comparison with arbitrary nonstandard powers remains open.
 \clearpage
 \input{setup}
 \input{galois}
@@ -60,5 +62,10 @@ The argument builds on the signed paths and finite prime certificates of Report 
 \input{budget}
 \input{incidence}
 \input{conclude}
+\clearpage
+\input{blocks}
+\input{uniform}
+\input{perv}
+\input{extremal}
 \input{refs}
 \end{document}

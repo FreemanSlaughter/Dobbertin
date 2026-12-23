@@ -1,0 +1,89 @@
+\section{A perverse estimate in every tuple dimension}
+\label{sec:perv}
+This argument uses the two projections of the open edge itself. Work geometrically with constructible $\mathbb Q_p$-complexes, for an odd prime $p$, and omit Tate twists in geometric isomorphisms. Write $\mathbf 1$ for the constant sheaf and $^pH^i$ for middle perverse cohomology.
+
+Let $d=h-1$, and let $B\subset\mathbb P^d$ consist of points whose $h$ coordinates are independent over $\mathbb F_2$. Put
+\[
+ R=2^h,\qquad
+ D(z)=\prod_{i=1}^d(1+2^i z),\qquad
+ D_*(z)=\frac{D(z)-1-(2^{d+1}-2)z}{z^2}.
+\]
+The coefficient of $z^i$ in $D(z)$ bounds $\dim H_c^{2d-i}(B)$. Indeed, after normalizing the first coordinate to one, forgetting the last coordinate gives an affine-line bundle minus $2^d$ disjoint sections. Localization gives constant compactly supported direct images of ranks $2^d,1$ in degrees one and two. Iterate this argument.
+
+\begin{theorem}\label{thm:highall}
+For the signed path space $U$ of Section~\ref{sec:density} with $r\ne\ell$ and $3\le h\le w$, let $b_j=\dim H_c^j(U)$. If $\ell>2d$ and $z>0$ satisfies $zD_*(z)<1$, then
+\[
+ \sum_{1\le i<\ell-2d} b_{2\ell-i} z^i
+ \le \frac{D(z)(1+Rz)^\ell}{1-zD_*(z)}-1.
+\]
+\end{theorem}
+
+\subsection*{Two smooth projections}
+Let $V\subset\mathbb A^h$ be the independent vectors, $\lambda:V\to B$ projectivization, $A(Z)=Z^2+Z$ coordinatewise, and $J=A^{-1}(V)$. The open edge is isomorphic to $J$, with projections
+\[
+ a(Z)=[Z],\qquad b(Z)=[A(Z)] .
+\]
+Indeed $J\subset V$, and for fixed $P$ represented by $Z_0$ the choice $Z=cZ_0$ gives $b(Z)=[Z_0+c Z_0^2]$. The parameter $c$ is recovered regularly on the edge from the first two coordinates. Thus $a$ is smooth with fibers affine lines minus $2^h$ points, including zero among the deletions. These are disjoint sections, so $R^j a_!\mathbf 1$ is constant of ranks $R,1$ in degrees $1,2$ and vanishes otherwise.
+
+The same conclusions about smoothness, connectedness and direct images hold for $b$. It is the composite of a finite \'etale map and $\lambda$. Over $Q\in B$ its fiber is given by $Z_i^2+Z_i=uQ_i$ with $u\in\mathbb G_m$. It is geometrically connected because nonzero binary combinations of the right sides have a simple pole at infinity. Indeed a proper subgroup of the group of translations would fix a nontrivial binary combination of the roots. To calculate the direct images, normalize $Q_0=1$ and decompose the finite cover on $B\times\mathbb G_m$ by the characters of $\mathbb F_2^h$. Each nontrivial character gives the Artin--Schreier local system for $u\sum_i e_iQ_i$ with $e\ne0$. Scaling $u$ by the nowhere zero function $\sum_i e_iQ_i$ makes the family constant. The compactly supported cohomology of the nontrivial Artin--Schreier sheaf on $\mathbb G_m$ has rank one in degree one only. This follows by subtracting the trivial character in the cover $z^2+z=u$ of $\mathbb G_m$, with total space $\mathbb A^1\setminus\{0,1\}$. Including the trivial character proves the assertion.
+
+Allow an auxiliary factor $X=B$ and write $a,b$ also for their products with $\mathrm{id}_X$. Write $\pi:X\times B\to X$ for projection. Define
+\[
+ T K=Rb_! a^* K[1],\qquad F K=R\pi_! K[d],\qquad I C=\pi^* C[d].
+\]
+For $f=a,b,\pi$ of relative dimension $e$, the functor $f^*[e]$ is perverse exact and $Rf_![e]$ is its left adjoint up to twist, by smooth purity. In particular the latter preserves $^pD^{\le0}$. Here $Rf_!\mathbf1$ has constant cohomology, with rank one at the top in degree $2e$. By the projection formula the counit $Rf_!f^*P[2e]\to P$ for perverse $P$ induces an isomorphism in perverse degree zero. Indeed integration identifies the top term and the other terms have strictly negative perverse degrees. Thus $f^*[e]$ is fully faithful on perverse sheaves.
+
+These pullbacks preserve simple perverse sheaves. Indeed smooth pullback with shift commutes with intermediate extension, and an irreducible local system remains irreducible because a smooth surjection with geometrically connected fibers induces a surjection on \'etale fundamental groups, also after restriction to the smooth stratum of the support. To see the surjection, the pullback of every connected finite \'etale cover is connected by openness and connectedness of fibers. The essential images are closed under subobjects and quotients. For a simple subobject, its isomorphism class comes from a composition factor of the original perverse sheaf, and the injection descends by full faithfulness. Quotient out that subobject and induct on length.
+
+\subsection*{Rigidity of a common pullback}
+We claim that if perverse $K,N$ on $X\times B$ satisfy $a^*K\simeq b^*N$, then $K,N$ both belong to the image of $I$. All constructions below leave $X$ unchanged.
+
+On $J$, the pullback of $K$ by $Z\mapsto[Z]$ is invariant under translation by any standard basis vector $e_i$, because $A(Z+e_i)=A(Z)$. Consider
+\[
+ L_i=\{(Z,c):Z,Z+c e_i\in V\}.
+\]
+On the open where $c\ne0$ and $Z/c\in J$ we obtain an isomorphism of the pullbacks of $K$ under $[Z]$ and $[Z+c e_i]$ by applying the preceding translation to $Z/c$. The isomorphism extends over $L_i$. Indeed both maps $L_i\to B$ are smooth of relative dimension two with geometrically connected fibers, being restrictions of projections on an open set after an invertible coordinate change. The indicated open is dense in every fiber of both maps. For fixed independent $Z$ only finitely many $c$ are excluded, and $J$ is stable under $e_i$-translation. Thus, with the common shift, every simple factor of both pullbacks has support meeting the open densely. Each pullback is its own intermediate extension from this open, proving the assertion.
+
+Now compare $Z,W\in V$ by replacing the coordinates of $Z$ one at a time by those of $W$. On the open where the intermediate vectors are all independent the preceding isomorphisms identify the pullbacks under $[Z]$ and $[W]$. Again this open meets every fiber of either projection densely, since one can take $W=Z$. The same intermediate-extension argument extends the isomorphism to $V\times V$. Normalize $Z_0=1$ and take $W$ equal to a fixed independent vector. It follows that $K$ is pulled back from $X$ and, with the shift $[d]$, comes from a perverse sheaf there. Then $b^*N\simeq a^*K=b^*K$, so full faithfulness proves the claim.
+
+\subsection*{The sole possible positive perverse degree}
+For $K\in{}^pD^{\le0}$ one has
+\begin{equation}\label{eq:pervtop}
+ TK\in{}^pD^{\le1},\qquad {}^pH^1(TK)\simeq I\,{}^pH^0(FK).
+\end{equation}
+The amplitude follows by adjunction as above. For the isomorphism we may replace $K$ by $^pH^0 K$. Put $N={}^pH^1(TK)$. The projection $TK\to N[-1]$ corresponds by adjunction to a map $a^*K[1]\to b^*N[1]$. Its image is both $a^*K'[1]$ for a quotient of $K$ and $b^*N'[1]$ for a subobject of $N$. Factoring through the latter shows that the identity of $N$ factors through $N'$, so $N'=N$. Rigidity gives $N$ in the image of $I$. For any perverse $C$ on $X$, adjunction and full faithfulness now give
+\[
+ \begin{aligned}
+ \operatorname{Hom}(N,IC)
+ &=\operatorname{Hom}(TK,IC[-1])\\
+ &=\operatorname{Hom}(a^*K[1],b^*IC[1])\\
+ &=\operatorname{Hom}(K,IC)
+ =\operatorname{Hom}({}^pH^0 FK,C).
+ \end{aligned}
+\]
+This proves \eqref{eq:pervtop}.
+
+\subsection*{Top-degree accounting}
+Let $K_0=\Delta_*\mathbf1[d]$ on $B\times B$ and $K_{j+1}={}^p\tau_{\le0} TK_j$. Put $A_j=F K_j$, $C_j={}^pH^0 A_j$. There are triangles
+\[
+ K_{j+1}\longrightarrow TK_j\longrightarrow IC_j[-1]\longrightarrow.
+\]
+The complex $A_0$ is $\mathbf1[2d]$. All $A_j$ have ordinary cohomology sheaves filtered by constants. Indeed $FTK_j$ is obtained by the projection formula from $K_j$ and $Ra_!\mathbf1[1]$, hence has successive triangle terms $R$ copies of $A_j$ and one copy of $A_j[-1]$ (here $R=2^h$). On the smooth $X$ the perverse truncations of complexes with lisse cohomology are the shifted ordinary ones. Thus $C_j$ is a local system filtered by constants, shifted by $[d]$. Applying $F$ to the triangle, the last term is $C_j\otimes R\Gamma_c(B,\mathbf1)[2d-1]$, proving the induction.
+
+Let $P_j(z)=\sum_{k\ge0} p_{jk} z^k$ where $p_{jk}$ is the local-system rank of $^pH^{-k} A_j$, and put $c_j=p_{j0}$. Then $P_0=z^d$. The long exact sequence gives the coefficientwise inequality
+\[
+ P_{j+1}(z)\le R P_j(z)+\frac{P_j(z)-c_j}{z}+c_jD_*(z).
+\]
+Indeed the contribution of the last term to degree $-k$ comes from its degree $-k-1$, hence from $H_c^{2d-2-k}(B)$. In particular $c_j=0$ for $j<d$. Multiplying by $z^{j+1}(1+Rz)^{\ell-1-j}$ and summing gives
+\begin{equation}\label{eq:pervtel}
+ (1-zD_*(z))\sum_{j=0}^{\ell-1}c_j z^{j-d}(1+Rz)^{\ell-1-j}
+ \le (1+Rz)^\ell .
+\end{equation}
+
+Finally pull $T^\ell K_0$ back along $P\mapsto(P,\mathrm{Fr}_s P)$ for the positive sign or $P\mapsto(\mathrm{Fr}_s P,P)$ for the negative sign. The compactly supported cohomology is that of $U$ shifted by $[d+\ell]$, by base change and composition of the edge correspondences. The iterated triangles give terms $K_\ell$ and $T^{\ell-1-j}IC_j[-1]$ for $0\le j<\ell$. Pullback by the graph preserves $^pD^{\le0}$ because the graph is a closed immersion. Thus the first term has compactly supported cohomology only through degree $d$, by the perverse support bound. It contributes nothing to $b_{2\ell-i}$ for $i<\ell-2d$.
+
+For the other terms, each application of $T$ to a constant has ordinary cohomology of ranks $R,1$ in degrees zero and one, by the calculation of $Rb_!\mathbf1$. Thus the contribution of the $j$-th term to these Betti numbers, weighted by $z^i$, is at most
+\[
+ c_j z^{j-d}D(z)(1+Rz)^{\ell-1-j}.
+\]
+Indeed the highest possible cohomology degree after undoing the shift is $2\ell+d-j$. Summing by \eqref{eq:pervtel} and subtracting $b_{2\ell}=1$ by geometric irreducibility proves Theorem~\ref{thm:highall}.\hfill$\square$

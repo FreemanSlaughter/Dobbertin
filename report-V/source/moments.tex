@@ -1,0 +1,13 @@
+\subsection*{Rank from the counts}
+Write $D_i=\prod_{a=1}^i(2^a-1)$ and
+\[
+ c_j=\sum_{i=1}^j\frac{(-1)^{i+1}}{2^iD_i},\qquad
+ S_j=\sum_{i=1}^j\frac{(-1)^{i+1}T_i}{q\,2^iD_i}.
+\]
+Since $|\GL_i(2)|=2^{\binom i2}D_i$, binary subspace inclusion-exclusion gives
+\[
+ R_t-1/q=S_{w-1},\qquad
+ S_{2a}\le R_t-1/q\le S_{2a-1}\quad(a\ge1).
+\]
+Indeed for $k>0$ the partial sum of $(-1)^{i+1}2^{\binom i2}\binom{k}{i}_2$ for $1\le i\le j$ equals $1+(-1)^{j+1}2^{\binom{j+1}2}\binom{k-1}{j}_2$, by the Gaussian binomial recurrence. For $k=0$ the sum is zero.
+

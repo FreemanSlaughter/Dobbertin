@@ -32,3 +32,9 @@ In the certificates directory compile find.cpp using the same flags and run the 
 From the source directory run the following twice with a recent TeX Live installation.
 
     pdflatex -halt-on-error apn.tex
+
+## Uniform rank comparison
+
+Sections 7 through 10 address ranks in prime dimensions. They give a uniform asymptotic formula and a proposed reduction of the maximum among non-APN single runs to six lengths for primes n ≥ 12,000. These lengths are 4, −3, 4/3, −1/3, 1/4 and 3/4 modulo n. Every other non-APN run has rank lower by more than 2^n / 10,000. The comparison with arbitrary supports and exact equality among the six candidates remain open here.
+
+The check script runs certificates/rank_bound.py. It verifies the 507-step rational interval cover, bounds for the moment errors, the gap arithmetic and the primitive width-four list.
