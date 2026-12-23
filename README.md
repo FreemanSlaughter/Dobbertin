@@ -11,5 +11,6 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [V](report-V/Dobbertin-V.pdf) | Single-run classification for n ≥ 3 and six candidate rank maximizers for primes n ≥ 4,096 | [Proof and verification](report-V/) |
 | [Derivative note](derivative-note/derivatives.pdf) | Decomposition of even-degree derivative polynomials and ranks for a class of nonruns | [Proof and verification](derivative-note/) |
 | [Width-four note](width-four/six.pdf) | An exact incidence identity and the remaining trace conditions for the six candidates | [Proof and verification](width-four/) |
+| [Twelve positions](twelve/twelve.pdf) | Bounded binary support in every odd prime dimension | [Proof and verification](twelve/) |
 
 The drafts have not undergone external peer review. The checksums verify file integrity. The mathematical arguments require separate review. To check a package, enter its directory and run `sha256sum -c SHA256SUMS`, then follow its README with Python assertions enabled.

@@ -1,0 +1,75 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Twelve consecutive binary positions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research note}
+\fancyfoot[L]{\small\color{ink}Twelve consecutive binary positions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} Twelve consecutive binary positions\par}
+\vspace{4pt}
+{\large\color{teal} A supplement to Reports IV and V and the derivative note\par}
+\vspace{8pt}
+This research draft extends the eleven-position conclusion of Report IV. It depends on the proofs and certificates identified below. It has not undergone external peer review.
+
+\begin{theorem}[Computer-assisted]
+Let $n$ be an odd prime and $q=2^n$. If the binary support of a positive exponent, up to cyclic rotation or inversion modulo $q-1$ when defined, lies in twelve consecutive cyclic positions, then APN implies membership in the six standard families up to these equivalences.
+
+For every prime $n\ge29$ the complete list of odd APN exponents in $[1,4095]$ consists of the integers
+\[
+ 2^e+1,\qquad 2^{2e}-2^e+1,\qquad e\ge1
+\]
+lying in that interval. For primes $n\ge79$, every remaining odd integer in this interval apart from the single runs satisfies
+\[
+ W(d)<0.383q<W(15)<q/2.
+\]
+Here $W(d)$ counts derivative values occurring on an odd number of unordered input pairs $\{x,x+1\}$.
+\end{theorem}
+
+\subsection*{Reduction}
+We use the six families Gold, Kasami, Welch, Niho, inverse and Dobbertin, with the equivalences of Report IV. For $n\le23$ the complete census and small-field check of that report settle the issue for all supports. For $n\ge29$ rotate the support so that the least significant bit is one and the representative is at most $4095$. The rotation and inversion reductions follow from rank invariance, as recalled in Report V. APN is equivalent to $W(d)=q/2$.
+
+Report IV, Theorem 16, covers $d\le2047$. In the new range $2049\le d\le4095$ the only literal Gold, Kasami and single-run integers are respectively $2049$, $4033$ and $4095$. The first two are APN by the classical family theorems, since their indices are coprime to $n$. The last has length twelve and fails the test in Report V, Theorem 1.
+
+For the other odd $d$ write $m=(d-1)/2$. For odd $m$, apply Report IV, Theorem 10. For even $m$, apply Corollary 5 of \emph{Polynomial decomposition of binary power derivatives}. Together they prove the rank comparison as soon as $\sqrt q\ge32m^3$. This holds for all $m\le2047$ when $n\ge79$. We can lower the field-size requirement for the APN question alone by counting pairs without estimating triples.
+\clearpage
+\subsection*{A plane curve for dimensions at least 53}
+Put $f_d(X)=X^d+(X+1)^d=G_d(X^2+X)$. For the remaining odd $d$ in the new range, choose $R,B$ with $f_d=R\circ B$ as follows.
+\begin{itemize}
+\item For $d=3277,3641$ use the decomposition in Theorem 1 of the derivative note. Here $B=f_{13}+1$ or $f_{57}+1$ respectively, and $R$ is the outer polynomial in that theorem.
+\item Otherwise use $B=X^2+X$, $R=G_d$.
+\end{itemize}
+In each case the geometric group of $f_d(X)-v$ over $\overline{\mathbb F}_2(v)$ acts transitively on ordered pairs of roots whose $B$-values are distinct. For odd $m$ this is Report IV, Theorem 12 and Lemma 13, with the ordered-lift argument following that lemma. For even $m$ it is the group argument for Theorem 4 and the finite group certificates in Corollary 5 of the derivative note. In particular the two decomposable examples use transitivity across distinct blocks. These geometric statements have no lower bound on $n$.
+
+Take the plane curve defined by the polynomial
+\[
+ \frac{R(B(X))-R(B(Y))}{B(X)-B(Y)} .
+\]
+Its degree is $D=2m-b$, where $b=\deg B\le D$. It is absolutely irreducible. Indeed, over the open of unramified values this is the irreducible ordered-pair cover just described. Pairs with equal $B$-values cannot occur there because $R'$ is nonzero at their common value. The map to $v=f_d(X)$ is finite since the equation is monic in $Y$ up to a scalar, so every curve component meets this open, and separability gives generic reducedness.
+
+The smooth projective normalization has genus at most $(D-1)(D-2)/2$ by the plane genus formula. The Hasse--Weil bound therefore gives at least
+\[
+ q+1-(D-1)(D-2)\sqrt q
+\]
+rational points. At most $D(b+1)$ lie over infinity or $B(X)=B(Y)$ by pulling back the two divisors to the normalization. Since $D\le4094$ and $\sqrt q>2^{26}$ for $n\ge53$, the difference is positive. The surviving point gives distinct unordered pairs since $B(X+1)=B(X)$, so the power fails APN.
+
+\subsection*{The remaining six primes}
+For $n=29,31,37,41,43,47$ the file \texttt{bounded.csv} gives direct witnesses for $1021$ odd integers per prime, totaling $6126$. The checker verifies the entire index set, proves each binary field modulus irreducible, and checks $x+y\notin\{0,1\}$ and $f_d(x)=f_d(y)$. The generator uses the trace-polynomial gcd method of Report IV. Verification uses only the displayed identities. This completes the proof.\hfill$\square$
+\subsection*{A growing support bound}
+Combining this theorem with Report III, Theorem 3, the same APN classification holds in
+$\max(12,\lfloor n/4\rfloor)$ consecutive cyclic positions. Indeed for odd $4095<d<2^{n/4}$ outside the two displayed positive forms, take $a=d$, $b=1$ in its positive case. With $D=d-3$ and $G=(D-1)(D-2)$ we have $\sqrt q>d^2$, hence $q+1-G\sqrt q-10D>0$. That theorem gives a rank defect.
+\end{document}
