@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\begin{document}
+\section*{A common plane incidence count for width four}
+
+Let \(q=2^n\) with \(n\ge7\) prime, \(K=\mathbb F_q\), and \(\sigma:x\mapsto x^{2^a}\) any generator of the field automorphisms. Define
+\[
+ L_v(X)=X^{\sigma^4}+v X^\sigma+(1+v)X .
+\]
+Write \(T_i(\sigma)\) for the number of choices of \(v\in K\) and \(i\) elements \(x_1,\ldots,x_i\in\ker L_v\) independent together with 1 over \(\mathbb F_2\). The kernel has dimension at most four by the Moore determinant for the generator \(\sigma\). Directly, dividing a proposed relation of order \(d\) by a nonzero root via \(X=x_0 Z\) gives an operator in \(Z^\sigma+Z\) of order \(d-1\), and induction bounds the dimension by \(d\).
+
+Define \(W_\sigma=1+\#\{v:\dim\ker L_v\ge2\}\). Since \(T_1=q-2\) and the possible quotient dimensions are \(0,1,2,3\), elementary counting gives
+\[
+ W_\sigma=q/2-T_2(\sigma)/12+T_3(\sigma)/168.
+ \tag{1}
+\]
+For example, a kernel of dimension \(k+1\) contributes \(\prod_{j=1}^i(2^{k+1}-2^j)\) to \(T_i\).
+
+\textbf{Relation to the six lengths.}
+The kernel distribution depends only on the support \(\{0,a,4a\}\) up to translation and negation modulo \(n\). Indeed, take all trinomials with this support and all coefficients nonzero. Output Frobenius shifts the support and the trace adjoint negates it, preserving the distribution. Marking a nonzero kernel vector multiplies each count by the number of nonzero vectors in its kernel. Substituting that vector times \(X\) and normalizing the leading term gives \(L_v\), \(v\ne0,1\), with exactly \((q-1)^2\) antecedents. The cases \(v=0,1\) both have kernel dimension one.
+
+For respective choices \(a=1,1/4,1/3\bmod n\), translation gives supports
+\(\{0,1,4\}\), \(\{0,1,1/4\}\), \(\{0,1,-1/3\}\).
+Negation followed by translation by one gives the reflected lengths \(-3,3/4,4/3\). For the support \(\{0,1,t\}\), \(W_\sigma\) is the run rank for \(2^t-1\) by the derivative formula \((x^{2^t}+x)/(x^2+x)\) off \(\mathbb F_2\).
+
+\begin{proposition}
+For every generator \(\sigma\), the number of pairs \((t,z)\in(K^*)^2\) satisfying
+\[
+ 1+t+z+(t+z)t^\sigma+z z^\sigma=0
+ \tag{2}
+\]
+is exactly \(q+1-(1+\mathrm{i})^n-(1-\mathrm{i})^n\).
+\end{proposition}
+\begin{proof}
+Put
+\[
+ B=\begin{pmatrix}1&0&0\\1&1&0\\1&1&1\end{pmatrix}.
+\]
+Equation (2) says \(P^{\mathsf T}B P^\sigma=0\) at \(P=(1,t,z)\) in the projective plane. No solution has a zero coordinate. Indeed if two coordinates are nonzero the condition becomes \(u^\sigma=1/(1+u)\) for their ratio. This fractional transformation has order three, so \(3\nmid n\) forces a fixed point, impossible since \(K\) does not contain \(\mathbb F_4\). One nonzero coordinate is impossible as well.
+
+Let \(A_{P,Q}=[P^{\mathsf T}B Q=0]\) and let \(S\) be the permutation matrix sending the basis vector indexed by \(P\) to that indexed by \(P^2\). We seek \(\operatorname{Tr}(AS^a)\). These matrices commute. Moreover
+\[
+ (A^2)_{P,Q}=1+q[B^{\mathsf T}P\sim BQ],
+\]
+by intersection of lines. The projective map \(B^{-1}B^{\mathsf T}\) has order four by direct multiplication. Hence on the subspace of coefficient sum zero,
+\((A/\sqrt q)^8=1\).
+On this subspace write \(M=AS/\sqrt q\). Choose \(k\equiv a\bmod n\), \(k\equiv1\bmod8\). Then \(M^k=AS^a/\sqrt q\), and \(\gcd(k,8n)=1\). Its trace is obtained from that of \(M\) by the cyclotomic automorphism \(\zeta_{8n}\mapsto\zeta_{8n}^k\). But the trace of \(M\) belongs to \(\mathbb Q(\sqrt2)\) and this automorphism fixes that field. On constants \(AS^a\) always acts by \(q+1\). Thus the count is independent of the generator.
+
+For ordinary squaring the equation defines a smooth plane cubic over \(\mathbb F_2\), since its gradient is \(BP^2\). It has just one binary point. The elliptic curve point-count formula with trace two now gives the stated number.
+\end{proof}
+
+\section*{The trace conditions that remain}
+Put \(\mathcal T=\ker\operatorname{Tr}_{K/\mathbb F_2}\). For a solution of (2) let \(V,w\) be the unique nonzero elements satisfying
+\[
+ V^\sigma/V=t,\qquad w^\sigma/w=z/t .
+\]
+Let \(Y=V^{\sigma^{-1}}\). Retain the solution precisely when
+\[
+ V,w\in\mathcal T,\qquad uY\in\mathcal T\quad\text{for }u^\sigma+u=w.
+ \tag{3}
+\]
+Either choice of \(u\) gives the same last condition. Let \(b_t\) be the number of retained \(z\)'s at \(t\).
+
+\begin{lemma}
+The exact moments are \(T_2=8\sum_t b_t\) and \(T_3=32\sum_t b_t(b_t-1)\).
+\end{lemma}
+\begin{proof}
+For independent \(1,x_1,x_2\), put \(Y=x_1^\sigma+x_1\), \(uY=x_2^\sigma+x_2\), so \(u\ne0,1\). The two derivative parameters agree precisely when
+\[
+ w V+(w+w^\sigma)V^\sigma+
+ (w+w^\sigma+w^{\sigma^2})V^{\sigma^2}=0,\qquad
+ w=u^\sigma+u,\quad V=Y^\sigma.
+\]
+Indeed \(x^{\sigma^4}+x=\sum_{j=0}^3 (x^\sigma+x)^{\sigma^j}\). Dividing the last equation by \(wV\) gives (2). Conversely (3) guarantees exactly two choices of \(u\) and two lifts of each input, giving the factor eight. For a third input, the two ratios \(u_2,u_3\) must be independent together with one, equivalently their two nonzero \(w\)'s must be distinct. The first input has two lifts and each further input gives four choices, yielding the factor 32.
+\end{proof}
+
+The unweighted count in the proposition is exactly invariant. The two weighted counts in the lemma impose the additional conditions (3). This argument has not proved invariance after those conditions, so exact rank equality remains open.
+
+\textbf{Finite check.} The accompanying \texttt{verify.py} computes the normalized slopes directly for every generator in each of the following prime degrees. The three counts agree for all generators in each row. For \(n=7,11\) the program also enumerates (2), checks the unweighted count and verifies the moment formulas using (3).
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+\(n\)&\(W_\sigma\)&\(T_2\)&\(T_3\)\\
+\midrule
+7 &64&0&0\\
+11&870&1,848&0\\
+13&3,368&8,736&0\\
+17&55,540&119,952&0\\
+19&220,952&549,024&766,080\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{document}
