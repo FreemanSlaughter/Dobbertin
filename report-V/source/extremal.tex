@@ -1,32 +1,52 @@
 \section{Six candidate lengths with an explicit threshold}
 \label{sec:extremal}
 \begin{theorem}\label{thm:six}
-Let $n\ge12000$ be prime. Apart from the three APN lengths, the largest rank among single runs is attained within
+Let $n\ge4096$ be prime. Apart from the three APN lengths, the largest rank among single runs is attained within
 \[
  \mathcal S_n=\{4,-3,4/3,-1/3,1/4,3/4\}\pmod n .
 \]
-Every one of these six ranks exceeds the rank of every other non-APN run by more than $q/10000$. For $t\in\mathcal S_n$ we have $R_t=71/168+o(1)$ as $n$ grows.
+Every one of these six ranks exceeds the rank of every other non-APN run by more than $q/8000$. For $t\in\mathcal S_n$ we have $R_t=71/168+o(1)$ as $n$ grows.
 \end{theorem}
 \begin{proof}
-We first bound $|T_i/q-1|$ by $\eta=0.00052$ for $2\le i\le5$ with $w_*>i$. Here $h=i+1\le6$. Equation~\eqref{eq:affine} gives $B_c(U)\le2^{12\ell+8s}$, since $24(8/3)^5<3300$ and $(8/3)^5<135$, leaving room for $\ell+1$.
+We bound $|T_i/q-1|$ separately by $\eta_i$ for $2\le i\le5$ with $w_*>i$. Put $d=i$, $h=d+1$ for each row of the following table.
+\[
+\begin{array}{c|rrr|r|rr|r}
+ d & L & f & c & \eta_d & B_3 & B_7 & \text{steps}\\ \hline
+ 2 & 32 &32 &22 &0.000001 &39&33&14\\
+ 3 & 64 &32 &16 &0.00002  &58&49&57\\
+ 4 &112 &18 &10 &0.016    &77&65&144\\
+ 5 &160 &12 & 1 &17       &96&81&268
+\end{array}
+\]
+The large tolerance on the last line is useful because $T_5/q$ enters the rank bound with coefficient $1/312480$.
 
-Use the same open-interval test as in Section~\ref{sec:complete}, this time with $1\le\ell\le240$ and
+For $1\le\ell\le L$ set $H=\max(1,\ell-2d)$, except that $H=2$ for $(d,\ell)=(5,11)$. We have $z\le 2^{-f}$ since $2fL\le4096$. For $j\in\{3,7\}$ put $x=2^{-j}$, $A_3=32$ and $A_7=26$. The constants in the table satisfy
 \[
- H=\max(1,\ell-10),\qquad
- \delta_\ell=\min\left(\frac1{\ell^2},
- \frac{H/(2\ell)-(12\ell+16)/12000}{8\ell}\right).
+ \left(\frac{3}{1-2x}\right)^{16}\le2^{A_j},\qquad
+ \left(\frac{2}{1-x}\right)^{16d}\le2^{B_j}.
 \]
-Use all reduced centers in $[0,1/2]$ with positive radius. Starting at zero, repeatedly take the largest right endpoint of any interval containing the current point. The exact rational check in \texttt{certificates/rank\_bound.py} goes past $1/2$ in 507 steps. Reflection as before gives a relation with
+Use the individual bound of Wan and Zhang~\cite[Theorem 4.2.1(ii)]{wan} in Section~\ref{sec:bounds}. For $0\le a\le\ell$ it gives $b_{2\ell-a}\le1+3^\ell 2^{d(\ell+s)}H_a$, since $U$ is an open and closed part of the complete intersection. Lower degrees below $\ell$ vanish by smooth affineness and duality. Here $H_a$ denotes the complete homogeneous symmetric polynomial as in that section. Since $z<x$, the terms of~\eqref{eq:graded} with $a\ge H$ are bounded by
 \[
- \ell s<n,\qquad 12\ell+8s+16< nH/(2\ell).
+ 2(z/x)^H\left(\frac{3}{1-2x}\right)^\ell
+ \left(\frac{2}{1-x}\right)^{d(\ell+s)}
+ \le 2^{1+jH-nH/(2\ell)+((A_j+B_j)\ell+B_j s)/16}.
 \]
-Thus the indices $a\ge H$ in~\eqref{eq:graded} cost less than $2^{-16}$.
+This follows by absorbing the extra one into a factor of two, then summing the generating function for $H_a$.
 
-For $1\le a<H$ use Theorem~\ref{thm:highall}. Here $z\le z_0=2^{-25}$. The polynomials $D,D_*$ have nonnegative coefficients increasing weakly with $d$. Use $d=5$ in both. Direct rational evaluation gives $z_0D_*(z_0)<1$ and
+Choose the radius at each reduced center $k/\ell$ in $[0,1/2]$ to be
 \[
- 2^{-16}+\frac{D(z_0)(1+64z_0)^{240}}{1-z_0D_*(z_0)}-1 < \eta .
+ \delta_\ell=\min\left\{\frac1{\ell^2},\
+ \max_{j=3,7}\frac{16}{B_j\ell}
+ \left(\frac{H}{2\ell}-\frac{(A_j+B_j)\ell/16+c+1+jH}{4096}\right)\right\}.
 \]
-This proves the asserted moment bound, also when the near-top sum is empty.
+Discard nonpositive radii. Starting at zero, repeatedly take the largest right endpoint of any open interval containing the current point. The exact rational check in \texttt{certificates/rank\_bound.py} goes past $1/2$ in the numbers of steps indicated. Reflecting the intervals as in Section~\ref{sec:complete} gives a relation with $\ell s<n$ for each $t/n$. Since $s/n=\ell|t/n-k/\ell|$, the displayed exponent of two in the bound for $a\ge H$ is less than $-c$ for the maximizing $j$.
+
+For $1\le a<H$ use Theorem~\ref{thm:highall}. In the exceptional case $(d,\ell)=(5,11)$ use Lemma~\ref{lem:boundary} instead, at a cost of at most $2^{120-186}=2^{-66}$. For each row substitute $z_0=2^{-f}$. Direct rational evaluation gives $z_0 D_*(z_0)<1$ and
+\[
+ 2^{-c}+2^{-66}+
+ \frac{D(z_0)(1+2^{d+1}z_0)^L}{1-z_0D_*(z_0)}-1 < \eta_d .
+\]
+This proves the moment bounds since all the polynomials have nonnegative coefficients.
 
 Width four has exactly six primitive pairs $(\ell,r)$,
 \[
@@ -34,11 +54,11 @@ Width four has exactly six primitive pairs $(\ell,r)$,
 \]
 Each gives an admissible relation at the corresponding residue $t=r/\ell$. In fact $\ell s<n$, and $\gcd(k,\ell)=1$ follows from $\gcd(r,\ell)=1$. Two different reduced pairs of width at most four cannot give the same residue because their nonzero cross determinant has absolute value at most 32. Thus $w_*=4$ exactly on $\mathcal S_n$. Width two gives just the APN lengths.
 
-In $R_t=1/q+S_{w_*-1}$ the constant $1/q$ cancels the correction from $T_1=q-2$. For $w_*=4$ the main term is $c_3=71/168$, with the asserted asymptotic by Theorem~\ref{thm:fixedmom}. For $w_*=3,5$ it is respectively $c_2,c_4$. For $w_*\ge6$ use $1/q+S_5$ as an upper bound, with main term $c_5$. All three competing main terms are at most $c_5$. The comparison therefore gives the normalized gap
+In $R_t=1/q+S_{w_*-1}$ the constant $1/q$ cancels the correction from $T_1=q-2$. For $w_*=4$ the main term is $c_3=71/168$, with the asserted asymptotic by Theorem~\ref{thm:fixedmom}. For $w_*=3,5$ it is respectively $c_2,c_4$. For $w_*\ge6$ use $1/q+S_5$ as an upper bound, with main term $c_5$. All three competing main terms are at most $c_5$. The first two errors can occur on both sides of the comparison, while the last two occur only for the competitor. The normalized gap is therefore at least
 \[
- c_3-c_5-2\eta\sum_{i=2}^5\frac1{2^iD_i}
- =\frac{61}{312480}-2\eta\sum_{i=2}^5\frac1{2^iD_i}
- =\frac{398981}{3906000000}>\frac1{10000}.
+ c_3-c_5-2\sum_{i=2}^3\frac{\eta_i}{2^iD_i}
+ -\sum_{i=4}^5\frac{\eta_i}{2^iD_i}
+ =\frac{178673}{1302000000}>\frac1{8000}.
 \]
 Lengths one and $n$ have ranks zero and two respectively. The same strict gap holds since the six ranks divided by $q$ exceed $0.42$.
 \end{proof}

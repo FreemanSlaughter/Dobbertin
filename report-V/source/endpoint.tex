@@ -1,0 +1,18 @@
+\subsection*{One more degree when the path has eleven steps}
+\begin{lemma}\label{lem:boundary}
+For $h=6$ and $\ell=11$, one has $b_{21}<2^{120}$ independently of $s$.
+\end{lemma}
+\begin{proof}
+Here $d=5$. Use the perverse truncations $K_j$ just defined. The total stalk dimension of $T^{11}K_0$ at a fixed pair $P,R$ of geometric points of $B$ is the total compactly supported Betti number of the free paths from $P$ to $R$. In the equations of Section~\ref{sec:bounds}, fix the endpoints, use eleven ordinary edges, and omit the twist. There are $5\cdot10+22=72$ variables, 55 quadratic equations and eleven cubic equations. Any binary relation at an intermediate point propagates to $R$, so no independence conditions are needed. The dimension is six by Lemma~\ref{lem:blockmonodromy}. By the complete intersection estimate used for~\eqref{eq:affine}, the total stalk dimension is bounded by
+\[
+ M=7+2^{55}3^{11}4^6(4/3)^{55}2^{11}<2^{119}.
+\]
+
+Evaluate the recurrence for $P_j$ directly at $z=1/128$. Since $64+128+D_*(1/128)<2^{11}$ and $P_0(1/128)=2^{-35}$, we get $c_j\le 2^{11j-35}$. Thus
+\[
+ M'=\sum_{j=0}^{10}c_j\,65^{10-j}<2^{79}.
+\]
+The terms $T^{10-j}IC_j[-1]$ have total stalk dimension summed over $j$ at most $M'$ by the incoming projection calculation. Their total contribution after pulling back to the graph and integrating is at most $D(1)M'$, since all factors are built from constant sheaves. Reading the same triangles in the other direction bounds the total stalk dimension of $K_{11}$ by $M+M'$ at any pair of endpoints.
+
+In degree $21-(11+5)=5$, the perverse upper bound on $\gamma^*K_{11}$ leaves only the ordinary sheaf in degree $-5$ contributing, by the support estimate $j+2\min(5,-j)\le5$ with equality only at $j=-5$. Its top compactly supported cohomology has dimension at most its generic rank. Indeed one may restrict to a smooth dense open on which it is lisse and then apply duality, since the complement has dimension at most four. The generic rank is at most $M+M'$. This proves $b_{21}\le M+(1+D(1))M'<2^{120}$.
+\end{proof}
