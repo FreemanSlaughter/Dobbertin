@@ -1,0 +1,33 @@
+\section{From a run to ordered root tuples}
+
+For any positive $d$ let $H_d$ be the $q/2$ by $q/2$ matrix with entries $\sum_b r_b b^{i+j}$, starting at index zero, where the zeroth power is one. Squaring permutes the list of derivative values, so the entries are binary. Deleting equal values in pairs gives $H_d=V^{\mathsf T}V$, with one row $(1,b,\ldots,b^{q/2-1})$ per remaining value. The Vandermonde matrix $V$ has full row rank, so $V^{\mathsf T}$ is injective and the rank is $W(d)$. Squaring the output preserves this number. For a permutation power, its inverse with exponent $e$ sends the input pairs $\{x^d/b,(x+1)^d/b\}$ to differences $b^{-e}$ whenever the original derivative is $b$. This operation is reversible and $b$ cannot be zero, so inversion preserves the rank as well.
+
+Use $2\le t<n$, $n\ge3$. For the run $d=2^t-1$, away from $x=0,1$ the derivative is
+\[
+ \frac{x^{2^t}+x}{x^2+x}.
+\]
+Thus with $L_v(X)=X^{2^t}+vX^2+(1+v)X$ and
+$k_v=\dim_{\F_2}\ker(L_v|_K)-1$, we have
+\[
+ r_v=2^{k_v}-1+[v=1],\qquad
+ k_0=\gcd(t,n)-1,\qquad k_1=\gcd(t-1,n)-1.
+\]
+Indeed $0,1$ are roots and the two special kernels are subfields. Consequently APN requires
+\begin{equation}\label{eq:gcd}
+ \gcd(t,n)\le2,\qquad \gcd(t-1,n)=1 .
+\end{equation}
+For odd $n$ satisfying these requirements both special kernels have dimension one. Put $R_t=W(2^t-1)/q$. In this odd case
+\[
+ qR_t=1+\#\{v:k_v>0\}.
+\]
+
+For all $n$ let $T_i$ count, over $v\ne0,1$, ordered lists $1,x_1,\ldots,x_i$ of independent kernel elements. These amount to choosing $i$ independent vectors in the quotient by $\F_2$ and then taking lifts. In terms of the number $\binom{k}{i}_2$ of $i$-spaces in a binary $k$-space,
+\[
+ T_i=2^i|\GL_i(2)|\sum_{v\ne0,1}\binom{k_v}{i}_2 .
+\]
+In particular $T_2>0$ proves a derivative collision. For odd $n$ satisfying~\eqref{eq:gcd}, $T_1=q-2$ by counting the possible $x_1$. We will show that $T_2$ is large for every sufficiently large dimension outside the stated cases subject to~\eqref{eq:gcd}, and estimate higher counts for the rank problem.
+
+\subsection*{Positive cases and reflection}
+The derivative of $X^{2^a+1}$ at one is $X^{2^a}+X+1$. Its fibers have size at most two when $\gcd(a,n)=1$. This covers length two and, by inversion, length $(n+1)/2$ for odd $n$, since $(2^{(n+1)/2}-1)(2^{(n+1)/2}+1)\equiv1\bmod(q-1)$. Length $n-1$ is a rotation of inversion, whose derivative away from $0,1$ is $1/(X^2+X)$. This can meet the special value one only if $\F_4\subset K$. Thus it is APN for odd $n$. Length one is linear and the full run is constant on $K^*$, both failing for $n\ge3$.
+
+The counts $T_i$ are invariant under $t\mapsto n+1-t$. Indeed the trace adjoint of $aX^{2^t}+bX^2+cX$ followed by squaring is $a^{2^{n+1-t}}X^{2^{n+1-t}}+bX+c^2X^2$. This bijects coefficient triples with $abc\ne0$ and preserves kernel dimension. Marking a nonzero root multiplies each count by $2^{\dim\ker}-1$. Substituting that root times $X$ and dividing by the new leading coefficient gives $L_v$ with $v\ne0,1$, with exactly $(q-1)^2$ antecedents given by the marked root and $a$. For odd $n$ condition~\eqref{eq:gcd} is invariant under this reflection. It follows that $R_t=R_{n+1-t}$ when that condition holds, and otherwise both lengths fail the APN test.

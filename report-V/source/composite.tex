@@ -1,0 +1,15 @@
+\subsection*{Odd composite dimensions}
+
+\begin{theorem}[Computer-assisted]\label{thm:finitecomposite}
+For every odd composite $n\le1023$ the only APN single runs have lengths
+$2,(n+1)/2,n-1$.
+\end{theorem}
+\begin{proof}
+The three positive cases work in every odd dimension. For the others we certify the existence of $x,y$ with $1,x,y$ binary independent and
+\[
+ (x^{2^t}+x)(y^2+y)=(y^{2^t}+y)(x^2+x).
+\]
+For $a=\gcd(t,n)>1$ the numerator vanishes on $\mathbb F_{2^a}$, and for $a=\gcd(t-1,n)>1$ it equals the denominator on $\mathbb F_{2^a}$. In both cases $a\ge3$, so the required independent elements exist. When both gcds are one the special kernels for derivative values zero and one have dimension one, and the trace adjoint reflection applies as in prime dimension. Equivalently, a three-term linearized polynomial with all coefficients nonzero and kernel dimension at least three gives another at length $n+1-t$ by taking its trace adjoint and squaring. Rescale by any nonzero root and normalize the leading coefficient to recover a collision. Thus it suffices to consider $3\le t\le(n-1)/2$.
+
+Proceed in increasing dimension. For $m>1$ properly dividing $n$, restriction to $\mathbb F_{2^m}$ replaces $t$ by $t\bmod m$ in the displayed equation. A collision in that dimension therefore suffices. The script \texttt{composite/verify.py} checks all $90{,}128$ reflected cases in $340$ composite dimensions. The gcd test accounts for $46{,}015$, and proper subfields account for $43{,}384$ more. The remaining $729$ have direct witnesses in \texttt{composite/witnesses.csv}. The same file includes $4{,}928$ witnesses covering the required prime subfield dimensions through $341=\lfloor1023/3\rfloor$. The verifier checks the identity and binary independence for every row. It verifies each degree-$n$ modulus by divisibility into $X^{2^n}-X$ and coprimality with $X^{2^m}-X$ for every proper divisor $m$ of $n$, including $m=1$. This forces irreducibility.
+\end{proof}

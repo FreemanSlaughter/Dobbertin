@@ -1,0 +1,64 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,longtable,array,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={APN powers with one run}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research note / V}
+\fancyfoot[L]{\small\color{ink}APN powers with one run}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+{\huge\bfseries\color{ink} APN powers with one run\par}
+\vspace{3pt}
+{\large\color{teal} Fifth report on Dobbertin's conjecture\par}
+\vspace{10pt}
+\textbf{Status.} This research draft proposes a computer-assisted proof of the following classification. It has not undergone external peer review. The general conjecture for arbitrary binary supports remains open. We make no claim of priority.
+
+\begin{theorem}[Single runs]\label{thm:class}
+Let $n\ge3$ and $1\le t\le n$. The power $X^{2^t-1}$ on $\F_{2^n}$ is almost perfect nonlinear if and only if
+\[
+ \begin{array}{ll}
+ t\in\{2,(n+1)/2,n-1\} & \text{for odd } n,\\
+ t=2 & \text{for even } n .
+ \end{array}
+\]
+The same applies to every cyclic rotation of the exponent.
+\end{theorem}
+
+For $q=2^n$, put $K=\F_q$. An APN function $f$ has at most two solutions of $f(x+a)+f(x)=b$ for every $a\ne0$ and every $b$. For a power, scaling reduces this to $a=1$. Count unordered pairs $\{x,x+1\}$ with $x^d+(x+1)^d=b$ by $r_b$. Let $W(d)$ count the values of $b$ for which $r_b$ is odd. Since $\sum_b r_b=q/2$, the APN condition is precisely $W(d)=q/2$. For background on APN powers and on this particular sequence of exponents see~\cite{two,BC}.
+
+\subsection*{Proof outline}
+For $d=2^t-1$ a collision is detected by a three-dimensional binary space of roots of a linearized polynomial, apart from two elementary special cases. A rational approximation $k/\ell$ to $t/n$ represents these roots by a cyclic path of $\ell$ projective points. A signed shift on this space has an iterate equal to Frobenius. Geometric irreducibility gives the leading term in the fixed point count.
+
+The main quantitative step separates two sources of error. An affine complete intersection bounds the total Betti number, with a cost depending on the Frobenius twist. A second bound for the cohomology closest to top degree is independent of the twist. In the projective plane it comes from splitting off a constant kernel from the incidence correspondence. Together the bounds leave just 48 rational intervals to check for every $n\ge1024$. Direct witnesses and restriction to subfields handle smaller dimensions.
+
+The argument builds on the signed paths and finite prime certificates of Report IV. All facts needed from that report are reproduced here. The proof of Theorem~\ref{thm:class} ends in Section~\ref{sec:complete}.
+\clearpage
+\input{setup}
+\input{galois}
+\input{trace}
+\input{paths}
+\input{budget}
+\input{incidence}
+\input{conclude}
+\input{refs}
+\end{document}

@@ -1,0 +1,26 @@
+\section{The path space and its fixed points}
+\label{sec:density}
+Let $1\le\ell<n$, $\ell t=kn+r$, $0<s=|r|$, $\gcd(\ell,k)=1$, $\ell s<n$, and define
+\[
+ w=\max(0,\ell,r)-\min(0,\ell,r).
+\]
+Assume $r\ne\ell$. We do not require $\ell$ to be coprime to $n$.
+
+\begin{theorem}\label{thm:tuple}
+For $i\ge w$ one has $T_i=0$. For $2\le i<w$,
+\[
+ \left|\frac{T_i}{q}-1\right|
+ \le B_c(U)\,2^{-n/(2\ell)}.
+\]
+Here $U$ is taken with $h=i+1$. The actual fixed point count is $T_i$.
+\end{theorem}
+\begin{proof}
+We supply the geometric irreducibility and dimension used in the signed shift argument. Set $h=i+1$. For $r>0$ start with a vector representing $P_0$, and rescale the next point at each step so that it equals $X^2+u_jX$ on the preceding vector, coordinatewise. Both coefficients of each edge are nonzero, so this choice exists and is unique. For the final edge the resulting vector must equal $v$ times the $2^r$ power of the starting vector. Thus its starting coordinates are independent roots of the first polynomial of Lemma~\ref{lem:pathgroup}.
+
+For $r<0$ start with a vector for $P_{\ell-1}$. Apply $\mathrm{Fr}_s$ to it, then take the final edge first and proceed through the other edges in order. This time normalize each step to $X+u_jX^2$. After $\ell$ steps the result equals $v$ times the original vector. This gives exactly the second polynomial of the lemma.
+
+In either description all $u_j$ and $v$ are nonzero. The degree stays $2^w$ everywhere on this torus because $r\ne\ell$, and the linear coefficient does not vanish. Conversely, starting from independent roots, independence persists at every step. A binary relation would propagate to the final vector and contradict independence at the start. The maps consequently give valid edges with both coefficients nonzero. These constructions are inverse algebraic maps between the parameter space with an ordered independent $h$-tuple of roots and $U\times\mathbb G_m$. The extra coordinate records the first component of the starting vector. The coefficients are recovered regularly by solving in the first two coordinates, whose two-by-two Moore determinant is nonzero. This also covers $\ell=1$.
+
+For $h>w$ the space is empty. Otherwise Lemma~\ref{lem:pathgroup} gives geometric irreducibility, and the finite \'etale projection to the $(\ell+1)$-dimensional parameter torus shows that $\dim U=\ell$. The fixed points from the signed shift argument count $T_i$ exactly, with $v$ in $L_v$ equal to $1+a$ in the normalized edge notation. This proves the estimate.
+\end{proof}
+

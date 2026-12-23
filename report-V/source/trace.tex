@@ -1,0 +1,61 @@
+\subsection*{An effective trace estimate for roots of Frobenius}\label{sectwist}
+
+Write \(q=2^n\), and write \(\mathrm{Fr}_a\) for the \(2^a\)-power Frobenius on a variety over \(\mathbb F_2\), with \(\mathrm{Fr}_0=\mathrm{id}\). For an odd auxiliary prime \(p\), write
+\[
+ B_c(U)=\sum_i\dim H_c^i(U_{\overline{\mathbb F}_2},\mathbb Q_p).
+\]
+
+\begin{lemma}\label{lem:twistedtrace}
+Suppose \(U\) is a separated geometrically irreducible variety of dimension \(D\) over \(\mathbb F_2\). Let \(\ell,u\ge1\), \(\ell u\le n\), and let \(\Psi_0\) be an endomorphism over \(\mathbb F_2\) satisfying \(\Psi_0^\ell=\mathrm{Fr}_{n-\ell u}\). Then \(\Psi=\Psi_0\mathrm{Fr}_u\) satisfies
+\[
+ \left|\#\operatorname{Fix}(\Psi|_U)-q^{D/\ell}\right|
+ \le (B_c(U)-1)q^{(2D-1)/(2\ell)}
+\]
+where fixed points are counted over \(\overline{\mathbb F}_2\).
+\end{lemma}
+\begin{proof}
+Put \(e=n-\ell u\). Choose a proper compactification \(Y\) over \(\mathbb F_2\) by Nagata's theorem. Compactify \(U\) equivariantly by taking the closure of the graph
+\(
+ x\mapsto(x,\Psi_0 x,\dots,\Psi_0^{\ell-1}x)
+\)
+in \(Y^\ell\). The cyclic shift with final coordinate \(\mathrm{Fr}_e x\) extends \(\Psi_0\) to this closure and is finite. Its \(\ell\)-th power is \(\mathrm{Fr}_e\), so the boundary is preserved in both directions. The same holds for \(\Psi\).
+
+Apply the Lefschetz--Verdier trace formula on the proper closure to the graph \((\Psi,\mathrm{id})\) and the constant sheaf on \(U\) extended by zero. There are only finitely many geometric fixed points since \(\Psi^\ell=\mathrm{Fr}_n\). At each, pullback by \(\Psi\) takes the maximal ideal into its square because \(u\ge1\). Hence the graph is contracting near that point. The local term theorem for contracting correspondences of Varshavsky~\cite{varsh} identifies each local term with the trace on the stalk, one on \(U\) and zero at the boundary. In particular
+\[
+ \#\operatorname{Fix}(\Psi|_U)=
+ \sum_i(-1)^i\operatorname{Tr}(\Psi^*\mid H_c^i(U_{\overline{\mathbb F}_2},\mathbb Q_p)).
+\]
+In degree \(2D\), top compactly supported cohomology of the irreducible variety is one-dimensional. The finite pullback acts by the generic degree, which is \(q^{D/\ell}\) since its \(\ell\)-th power has degree \(q^D\). In lower degrees the eigenvalues have complex absolute value at most \(q^{i/(2\ell)}\). Indeed their \(\ell\)-th powers are eigenvalues of \(\mathrm{Fr}_n\) and Deligne's weight bound~\cite{deligne} applies. This proves the estimate without a smoothness assumption.
+\end{proof}
+
+\subsection*{A signed cyclic shift}
+Suppose
+\[
+ \ell t=kn+r,\qquad \gcd(k,\ell)=1,\qquad
+ s=|r|>0,\quad \epsilon=\operatorname{sgn}(r).
+\]
+For \(1\le\ell<n\) and \(h\ge3\) take points \(P_i\) in \(\mathbb P^{h-1}\), \(0\le i<\ell\). For positions \(0\le i<\ell-1\) take the ordered edges \((P_i,P_{i+1})\). For the final edge take
+\[
+  (P_{\ell-1},\mathrm{Fr}_s P_0)\quad(r>0),
+  \qquad
+  (\mathrm{Fr}_s P_{\ell-1},P_0)\quad(r<0).
+\]
+Let \(U\) be the locally closed set where each point has binary linearly independent coordinates, and for each edge \((P,Q)\) the point \(Q\) lies on the projective line spanned by \(P,P^2\) and differs from both. Assume \(U\) geometrically irreducible of dimension \(\ell\).
+
+Let \(S\) act by
+\[
+ (P_1,\ldots,P_{\ell-1},\mathrm{Fr}_s P_0)
+ \quad (r>0),\qquad
+ (\mathrm{Fr}_s P_{\ell-1},P_0,\ldots,P_{\ell-2})
+ \quad(r<0).
+\]
+It preserves \(U\) and \(S^\ell=\mathrm{Fr}_s\). Choose \(0\le j<\ell\) with \(jk\equiv-\epsilon\pmod\ell\). Then
+\[
+ u=\frac{n-js}{\ell}\in\mathbb Z.
+\]
+Suppose \(u\ge1\), as holds whenever \(\ell s<n\). The endomorphism \(\Psi=S^j\mathrm{Fr}_u\) satisfies \(\Psi^\ell=\mathrm{Fr}_n\). Its fixed points are exactly the tuples in \(U\) with \(P_i=\mathrm{Fr}_{it}P_0\) and \(P_0\) rational over \(\mathbb F_q\). Indeed every fixed tuple is rational over \(\mathbb F_q\). On such a tuple \(S^j\) acts by \(\mathrm{Fr}_{-u}\) and \(S^\ell\) by \(\mathrm{Fr}_s\), taking subscripts modulo \(n\). Now \(-u\equiv j\epsilon t\) and \(s\equiv\ell\epsilon t\pmod n\), directly from the integer formulas. Since \(j\) and \(\ell\) are coprime, integer combinations of these two identities give \(S=\mathrm{Fr}_{\epsilon t}\) on that tuple. This yields the stated description and conversely any such tuple is fixed. In particular, after normalizing the first coordinate to one, the coordinates of \(P_0\) belong to the kernel of a single additive polynomial
+\[
+ X^{2^t}+aX+(1+a)X^2,\qquad a\in\mathbb F_q\setminus\{0,1\}.
+\]
+Conversely every projective point over \(\mathbb F_q\) admitting such a normalization and having binary independent coordinates gives a fixed point. The parameter \(a\) is unique since \(P_0\ne P_0^2\).
+

@@ -8,5 +8,6 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [II](report-II/Dobbertin-II.pdf) | Even dimensions 44 through 60, quadratic extensions and a moment criterion | [Files and instructions](report-II/) |
 | [III](report-III/Dobbertin-III.pdf) | Rank defects in odd prime dimensions and single runs through dimension 509 | [Files and instructions](report-III/) |
 | [IV](report-IV/Dobbertin-IV.pdf) | Density results, bounded support and single runs through dimension 1021 | [Files and instructions](report-IV/) |
+| [V](report-V/Dobbertin-V.pdf) | Proposed classification of single-run APN powers in every dimension n ≥ 3 | [Proof and verification](report-V/) |
 
 The drafts have not undergone external peer review. The checksums verify file integrity. The mathematical arguments require separate review. To check a package, enter its directory and run `sha256sum -c SHA256SUMS`, then follow its README with Python assertions enabled.

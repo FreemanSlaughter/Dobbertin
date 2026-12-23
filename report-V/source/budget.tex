@@ -1,0 +1,46 @@
+\section{Two estimates for the error}
+\label{sec:bounds}
+Put $b_j=\dim H_c^j(U_{\overline{\mathbb F}_2},\mathbb Q_p)$ and
+$z=2^{-n/(2\ell)}$. We use a stronger form of the estimate in Theorem~\ref{thm:tuple}. Retaining each degree separately in Lemma~\ref{lem:twistedtrace} gives
+\begin{equation}\label{eq:graded}
+ \left|\frac{T_{h-1}}q-1\right|
+ \le \sum_{a=1}^{2\ell} b_{2\ell-a} z^a,\qquad 3\le h\le w.
+\end{equation}
+We bound the sum of all Betti numbers first. For the few terms with the smallest exponents of $z$ we will use a separate estimate specific to projective planes. This distinction is important. The total Betti number by itself can already exceed $1/z$ for every admissible approximation to certain lengths.
+
+\subsection*{An affine complete intersection}
+Let $d=h-1$ and assume $r\ne\ell$. Write every vertex with first coordinate one. For each edge $(P,Q)$ introduce two variables $u,b$ and impose
+\[
+ u(Q+P)=P^2+P,\qquad u(u+1)b=1 .
+\]
+The vector equality gives $d$ equations, since the first coordinate is automatic. It says $Q=(1+1/u)P+(1/u)P^2$. On the locus of independent coordinates the parameters are recovered regularly, using just the first two coordinates. Introduce $ds$ more variables and quadratic equations for the successive squarings in the twist. Denote the space so obtained, before imposing independence, by $W$.
+
+Projection to the $\ell$ coordinates $u$ makes $W$ finite \'etale over $(\mathbb A^1\setminus\{0,1\})^\ell$. In fact, writing $F_i(X)=(1+1/u_i)X+X^2/u_i$ for the successive maps, each coordinate after the first on $P_0$ must satisfy the same equation
+\[
+ \begin{cases}
+ (F_{\ell-1}\circ\cdots\circ F_0)(X)+X^{2^s}=0,&r>0,\\
+ F_{\ell-1}\big((F_{\ell-2}\circ\cdots\circ F_0)(X)^{2^s}\big)+X=0,&r<0.
+ \end{cases}
+\]
+An empty composition denotes the identity. The leading and linear coefficients are invertible and the degree is $2^w$. The remaining coordinates are forced by propagation. A binary relation at any vertex propagates around the cycle and squaring preserves and reflects it. A relation at $P_0$ is open and closed on this cover, because zero and one are sections of the finite \'etale additive root scheme. Therefore $U$ is isomorphic to an open and closed part of $W$, so $B_c(U)\le B_c(W)$.
+
+There are $e=(d+1)\ell+ds$ equations in $e+\ell$ variables. Their degrees are bounded by a list $\mathbf d$ of $d(\ell+s)$ twos and $\ell$ threes. As $\dim W=\ell$, the affine complete intersection theorem of Wan and Zhang~\cite[Theorem 4.2.1(ii)]{wan} gives
+\[
+ B_c(W)\le\sum_{i=0}^{\ell} M(e+i;\mathbf d).
+\]
+Here, for $D=\prod_j d_j$ and $H_a$ the complete homogeneous symmetric polynomial of degree $a$ in the numbers $d_j-1$,
+\[
+ M(e+i;\mathbf d)=D\sum_{a=0}^i(-1)^{i-a} H_a-[i>0](-1)^i.
+\]
+Indeed their first term is $D$ times the coefficient of $t^i$ in $(1-t)^{e+i}\prod_j(1-d_jt)^{-1}$. Factor out $(1-t)^{-e}$ from the product of inverses and expand in $t/(1-t)$ to get the stated expression.
+
+Since $H_a$ is nondecreasing, each summand is at most $1+DH_i$. Evaluating the generating function at $1/4$ now yields
+\begin{equation}\label{eq:affine}
+ B_c(U)\le \ell+1+D\,4^\ell(4/3)^{d(\ell+s)}2^\ell
+ =\ell+1+24^\ell(8/3)^{d(\ell+s)} .
+\end{equation}
+In particular, when $h=3$,
+\begin{equation}\label{eq:8and3}
+ B_c(U)\le 2^{8\ell+3s}.
+\end{equation}
+Indeed the exponential term divided by $2^{8\ell+3s}$ equals $(2/3)^\ell(8/9)^s$ and $\ell+1$ fits in the remaining third.

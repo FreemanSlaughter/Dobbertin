@@ -1,0 +1,77 @@
+\section{An incidence estimate in the plane}
+\label{sec:incidence}
+In this section $h=3$. Let $B$ be the complement of the seven binary lines in the projective plane. Work over the algebraic closure, with constructible $\mathbb Q_p$-complexes, $p$ odd. We denote the constant sheaf by $\mathbf 1$ and use cohomological shifts. Write $A\subset B\times B$ for the relation of one allowed edge. We will show that for every $0\le i<\ell-4$,
+\begin{equation}\label{eq:plane}
+ b_{2\ell-i}\ \le\ [Z^i]\,(1+6Z+8Z^2)
+ \sum_{a=0}^{\ell-1}(24Z)^a(1+8Z)^{\ell-1-a}.
+\end{equation}
+In particular this bound is independent of $s$.
+
+\subsection*{The two projections}
+The three nonzero compactly supported Betti numbers of $B$, from degree four down to degree two, are $1,6,8$. Indeed the removed lines meet in triples at seven binary points. The incidence graph of the seven lines and seven points is connected, with 21 edges and first Betti number eight. The normalization sequence for the union gives Betti numbers $1,8,7$ in degrees zero through two. Restriction in degree two from the plane is the diagonal map, giving the assertion by excision.
+
+Write $B^\vee$ for the analogous open in the dual plane. There is a finite universal homeomorphism
+\[
+ \rho:B\longrightarrow B^\vee,\qquad P\longmapsto P\times P^2
+\]
+using the cross product. Indeed $P,P^2,P^4$ are independent by the Moore determinant, so $\rho(P)$ and $\rho(P)^2$ are distinct with intersection $P^2$. If $\rho(P)$ contained a binary point this intersection would be that point, which is impossible. Thus $\rho$ takes values in $B^\vee$, and composing with its dual gives $\Fr_1$ in either order. This proves the assertion, since the maps are bijective on geometric points over every algebraically closed extension and proper by properness of the composites and separatedness of the other factor.
+
+For either projection $A\to B$ the direct image with compact supports of $\mathbf1$ has constant cohomology sheaves of ranks $8,1$ in degrees $1,2$ only. For fixed source $P$ take the line $\rho(P)$ and remove its intersections with the seven binary lines and the two points $P,P^2$. These nine sections are disjoint since $\rho(P)$ contains no binary point. For fixed target $Q$ use the pencil of lines through $Q$, removing seven dual sections and the two possibilities $P=Q$ and $P^2=Q$. More precisely, transport $P$ to $\rho(P)$ using invariance of the \'etale site under universal homeomorphisms. Each of the two extra deleted loci projects by a finite universal homeomorphism to the base, and they are disjoint from each other and from the seven sections. In both cases the projective bundle formula and excision give the claim, with restriction in degree zero the diagonal into nine copies of $\mathbf1$.
+
+\subsection*{An upper bound in the perverse t-structure}
+Keep a copy $X=B$ to record the initial vertex. For a kernel on $B\times B$ let its transform on $X\times B$ be
+\[
+ K\longmapsto R p_{2!}(p_1^*K\otimes \text{kernel}),
+\]
+where $p_i$ retains $X$ and the $i$th point, and pullback of the kernel is implicit. Use $T$ for the transform of $\mathbf1_A[1]$ extended by zero and $\bar T$ for that of the full incidence $\rho(P)\cdot Q=0$ with the same shift. Use $M$ for the constant kernel $\mathbf1[3](1)$, so
+\[
+ M K=\pi^* R\pi_! K[3](1),\qquad \pi:X\times B\to X .
+\]
+Compose extension by zero $T\to\bar T$ with the Gysin map $\bar T\to M$ pulled back from the universal incidence in the dual plane times $B$. Take the fiber at the level of kernels to define $E$, giving a triangle
+\[
+ E K\longrightarrow T K\longrightarrow M K\longrightarrow E K[1].
+\]
+
+\begin{lemma}\label{lem:perv}
+$E$ preserves $ {}^pD^{\le0}$ for the middle perverse t-structure. Also $E\mathbf1$ is an ordinary sheaf with a filtration by constant sheaves and rank at most $24$.
+\end{lemma}
+\begin{proof}
+The fiber of $T K\to\bar T K$ is the sum of $K$ and its direct image under $\mathrm{id}_X\times\Fr_1$, by excision for the two deleted graphs and the shift by one. Both preserve the perverse upper bound.
+
+For the fiber of $\bar T K\to M K$, transport $K$ by $\mathrm{id}_X\times\rho$ and extend by zero to $X\times(\PP^2)^\vee$, obtaining $K'$. These steps preserve the perverse upper bound, by finiteness and by extension by zero for the open immersion. On $X\times(\PP^2)^\vee\times B$ use $p_1,p_2$ for the analogous projections. Let $i$ be the closed universal incidence and $j$ its complement. With $F=p_1^*K'$ the localization triangle reads
+\[
+ i_*i^*F[1]\longrightarrow F[3](1)
+ \longrightarrow Rj_*j^*F[3](1)\longrightarrow i_*i^*F[2].
+\]
+Here $i^!F=i^*F[-2](-1)$ by transitivity of extraordinary pullback, since $p_1$ and $p_1i$ are smooth of relative dimensions two and one. This is the relative Gysin morphism tensored with $F$, as is also seen locally by trivializing the family of lines over the dual plane. Applying $Rp_{2*}$ gives $\bar T K\to M K$ on the first two terms by properness of $p_2$ and extension by zero in the source. Its fiber is
+\[
+ R(p_2 j)_*(p_1j)^*K'[2](1).
+\]
+The map $p_1j$ is smooth of relative dimension two. The map $p_2j$ is affine, a bundle of affine planes over $X\times B$. Smooth pullback with shift two and the affine direct image theorem for perverse sheaves~\cite[\S4.1]{BBD} preserve $ {}^pD^{\le0}$. The triangle of fibers for the composite proves the first assertion.
+
+For the second, $T\mathbf1$ has constant cohomology in degrees zero and one of total rank nine by the incoming projection. The cohomology of $M\mathbf1$ is constant in degrees $-1,0,1$ of total rank fifteen. The fiber consequently has cohomology only in degrees at least zero, with successive constant factors of total rank at most 24. Any nonzero such sheaf has full support. Since $\mathbf1[\dim(X\times B)]$ is perverse, the support condition for the first assertion forces all positive ordinary degrees of $E\mathbf1$ to vanish.
+\end{proof}
+
+\subsection*{Closing a free path}
+Start with the perverse sheaf $K_0=\Delta_*\mathbf1_B[2]$ on $B\times B$. The complex $T^\ell K_0$ is the direct image with compact supports of all free paths of length $\ell$ to their two endpoints, shifted by $\ell+2$. Use
+\[
+ \gamma=(\mathrm{id},\Fr_s)\quad(r>0),
+ \qquad \gamma=(\Fr_s,\mathrm{id})\quad(r<0).
+\]
+In the negative case begin with the last edge and follow it by the other edges in order. In both cases base change for compact supports gives
+\[
+ R\Gamma_c(B,\gamma^*T^\ell K_0)=R\Gamma_c(U,\mathbf1)[\ell+2].
+\]
+Expanding the outermost $T$ first and then continuing on the $E$ side gives, by successive triangles, the terms
+\[
+ E^\ell K_0,\qquad E^a M T^{\ell-1-a}K_0\quad(0\le a<\ell).
+\]
+Dimensions in any degree after applying $R\Gamma_c(B,\gamma^*(-))$ are bounded by the sum for these terms. No compatibility with the cyclic shift is needed.
+
+The first term stays in $ {}^pD^{\le0}$ on pulling back by the closed immersion $\gamma$. Hence it contributes in degrees at most two on $B$. Indeed the ordinary sheaf in degree $j$ has support dimension at most $\min(2,-j)$, so its contribution is in degrees at most $j+2\min(2,-j)\le2$. In the original unshifted cohomology of $U$ this gives degrees at most $\ell+4$.
+
+For $j=\ell-1-a$, the complex $R\pi_! T^j K_0$ records the $j$ free steps from a fixed starting point, shifted by $j+2$. It is built by triangles from constant sheaves in degrees at most $j-2$. Counting copies by the drop from this maximum gives the polynomial $(1+8Z)^j$. This follows by integrating out the last vertex repeatedly, using the outgoing projection and the projection formula. Thus $M T^j K_0$ has maximum degree $j-5$. Each application of $E$ preserves this upper bound and multiplies the number of constant factors by at most 24 by Lemma~\ref{lem:perv}, applied to the successive factors. Pullback by $\gamma$ and integration over $B$ add at most four degrees with polynomial $1+6Z+8Z^2$. Restoring the shift gives a maximum of
+\[
+ (j-5)+4+(\ell+2)=2\ell-a .
+\]
+Summing proves~\eqref{eq:plane}.

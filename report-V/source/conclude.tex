@@ -1,0 +1,50 @@
+\section{Completing the classification}
+\label{sec:complete}
+\subsection*{All dimensions at least 1024}
+Suppose $n\ge1024$, $2\le t<n$ and~\eqref{eq:gcd} holds. For a positive integer $\ell$ define
+\[
+ H=\max(1,\ell-4),\qquad
+ \delta_\ell=\min\left\{\frac1{\ell^2},
+ \frac1{3\ell}\left(\frac{H}{2\ell}-\frac{8\ell+3}{1024}\right)\right\}.
+\]
+An exact rational covering of $[0,1/2]$ is given by the open intervals with the following reduced centers $k/\ell$ and radii $\delta_\ell$.
+\[
+\begin{array}{rrrrrrrr}
+0/1&1/6&3/17&2/11&4/21&6/31&8/41&10/51\\
+1/5&10/49&8/39&6/29&4/19&3/14&2/9&3/13\\
+5/21&7/29&1/4&8/31&6/23&4/15&3/11&2/7\\
+3/10&4/13&6/19&1/3&7/20&5/14&4/11&3/8\\
+5/13&9/23&13/33&17/43&19/48&2/5&19/47&15/37\\
+11/27&7/17&5/12&3/7&7/16&4/9&5/11&1/2
+\end{array}
+\]
+The check reads across the rows, starting with $x=0$. Each interval contains the current $x$, which is then replaced by its right endpoint. The smallest excess of $x$ over a left endpoint is $100/4372281$, and the final $x$ exceeds $1/2$. See \texttt{certificates/cover.py}. Reflecting these intervals by $\alpha\mapsto1-\alpha$ covers the rest of $[0,1]$ with the same denominators.
+
+Apply this to $\alpha=t/n$, set $r=\ell t-kn$ and $s=|r|$. The cases $r=0$ and $r=\ell$ would force $n$ to divide $\ell t$ and $\ell(t-1)$ respectively, impossible by~\eqref{eq:gcd} and $\ell\le51$. The two radius bounds give
+\[
+ \ell s<n,\qquad 8\ell+3s+3<\frac{nH}{2\ell}.
+\]
+Width at most two now requires $(\ell,r)$ to be $(1,2),(2,1)$ or $(1,-1)$. These yield exactly the positive cases, since $t=n-1$ in even dimension violates~\eqref{eq:gcd}. In all other cases $w\ge3$, so use $h=3$ in~\eqref{eq:graded}.
+
+The terms of index $a\ge H$ sum to less than $1/8$ by~\eqref{eq:8and3} and the second strict inequality. For $1\le a<H$ use~\eqref{eq:plane}. Since $z=2^{-n/(2\ell)}\le 1/1024$, the sum of these terms is at most
+\[
+ \frac{(1+6z+8z^2)(1+8z)^{50}}{1-24z}-1 < 0.520 .
+\]
+Indeed the constant coefficient of the bounding polynomial is one, and the last inequality follows by substitution of $1/1024$ in the rational expression. When $H=1$ this part is empty. Thus $|T_2/q-1|<0.645$, proving the existence of a collision for every remaining length.
+
+\subsection*{Prime dimensions below 1024}
+Dimensions three and five follow directly from the positive cases. For each prime $7\le n<1024$ reflection leaves $3\le t\le\lfloor n/2\rfloor$. The file \texttt{certificates/witnesses.csv} from Report IV supplies all $39{,}667$ pairs of witnesses in $169$ dimensions. For each row the verifier checks that $1,x,y$ are independent and that
+\[
+ (x^{2^t}+x)(y^2+y)=(y^{2^t}+y)(x^2+x).
+\]
+These conditions give distinct unordered pairs with the same derivative. In prime dimension the degree-$n$ modulus is certified by divisibility into $X^{2^n}-X$ and the absence of binary roots. The script \texttt{certificates/verify.py} checks these conditions and the entire index set.
+
+\input{composite}
+
+\subsection*{Even dimensions below 1024}
+The case $n=4$ follows from~\eqref{eq:gcd} and the cube. Proceed by induction in even dimension $n=2m\ge6$, using the classification in odd dimensions already proved. Test every length $3\le t<n$ satisfying~\eqref{eq:gcd}, without the reflection. On the subfield of dimension $m$ the derivative away from $0,1$ depends only on $t\bmod m$, and the special pair still has derivative one. Residue zero already fails because the derivative vanishes away from the special pair, and residue one fails by linearity. Therefore it is enough to keep residues
+\[
+ \{2\}\quad(m\text{ even}),\qquad
+ \{2,(m+1)/2,m-1\}\quad(m\text{ odd}).
+\]
+The file \texttt{even/lengths.py} enumerates precisely these remaining cases. There are $635$ in $381$ dimensions. The checker \texttt{even/verify.py} checks the corresponding rows of \texttt{even/even.csv} by the same independence, cross-multiplication and irreducibility tests used in odd composite dimension. This completes the proof of Theorem~\ref{thm:class}.
