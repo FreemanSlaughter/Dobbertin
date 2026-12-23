@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Trinomial kernel distributions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research note}
+\fancyfoot[L]{\small\color{ink}Trinomial kernel distributions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} Trinomial kernel distributions\par}
+\vspace{4pt}
+{\large\color{teal} A finite test of invariance under changing the Frobenius generator\par}
+\vspace{8pt}
+
+Let $n$ be an odd prime, $q=2^n$, $K=\mathbb F_q$, and let $S$ be a three-element subset of $\mathbb Z/n\mathbb Z$. For coefficients $c_i\in K^*$ define
+\[
+ L_{S,c}(X)=\sum_{i\in S} c_iX^{2^i}.
+\]
+The distribution $\mathcal D(S)$ records, for every binary dimension $k$, the number of choices of the three coefficients for which the kernel on $K$ has dimension $k$.
+
+\begin{theorem}[Finite computation]
+For primes $7\le n\le31$ the distribution is invariant under every affine change of the support,
+\[
+ \mathcal D(aS+b)=\mathcal D(S)\qquad(a\ne0\bmod n).
+\]
+This includes $12{,}055$ unordered supports over the eight dimensions. The computations also establish equality of the two ordered moments in the width-four note for every Frobenius generator in these dimensions.
+\end{theorem}
+
+This statement is a finite observation. The general invariance question and the extremal comparison with arbitrary powers remain open.
+
+\subsection*{Reductions that hold in all prime dimensions}
+Translation follows from applying an output Frobenius power. Negation follows from taking the trace adjoint. Both operations preserve the kernel dimension and biject the coefficient choices. For $\sigma(x)=x^{2^a}$ and $2\le t<n$, take $S=\{0,a,ta\}$. For the fixed support one can instead count the kernels of
+\[
+ L_v(X)=X^{\sigma^t}+vX^\sigma+(1+v)X,\qquad v\ne0,1.
+\]
+Indeed, marking a nonzero kernel element of $L_{S,c}$ and scaling the input by it, followed by normalizing the leading coefficient, gives this form. For dimension $k>0$, the two counts satisfy
+\[
+ (2^k-1)\mathcal D(S)_k=(q-1)^2\#\{v\ne0,1:\dim\ker L_v=k\}.
+\]
+The factor on the right records the marked element and the original coefficient at $ta$. The remaining dimension-zero count follows by subtraction.
+
+Ordering the three positions differently replaces $t$ by an element of
+\[
+ \{t,1-t,1/t,1-1/t,1/(1-t),1-1/(1-t)\}
+\]
+and rescales $a$. Hence to test all supports it suffices to take the smallest residue $t$ in each such set and test every $1\le a\le(n-1)/2$, using negation for the other half. This reduction does not assume invariance under dilation. For $t=2$ all kernels have dimension at most two, since the substitution $V=X^\sigma+X$ reduces the root equation to $V^\sigma+(1+v)V=0$. The nonzero $V$ in the trace-zero hyperplane give distinct parameters because $\sigma$ fixes just the binary field. Thus this distribution is independent of $a$.
+\clearpage
+\subsection*{Computing the histograms}
+The map $X\mapsto V=X^\sigma+X$ has kernel $\mathbb F_2$ and image the trace-zero hyperplane. For $V\ne0$ in this hyperplane, the parameter is
+\[
+ v=\frac{V+V^\sigma+\cdots+V^{\sigma^{t-1}}}{V}.
+\]
+It cannot be zero or one because $t$ and $t-1$ are nonzero modulo the prime $n$. A kernel of dimension $k$ gives precisely $r=2^{k-1}-1$ such $V$ for the parameter. Thus the histogram of positive multiplicities determines all normalized counts, using subtraction from $q-2$ for the missing parameters.
+
+Both input and output orbits under squaring have length $n$, and the formula commutes with squaring. Each input orbit mapping to an output orbit contributes one to the multiplicity of every member. Work in a normal basis, so squaring is rotation and trace is parity of the normal word. Enumerate the binary necklaces of length $n$ and even weight, omitting the constant words. The recursion in \texttt{spectra.cpp} constructs the least rotation by extending a repeated prefix, either continuing its period or raising the next zero bit to one and beginning a new period of the full prefix length. This is the binary necklace generation algorithm of Fredricksen, Kessler and Maiorana. The count is checked against $(2^{n-1}-1)/n$.
+
+The program constructs an irreducible modulus, checks the change of basis on every basis vector, and performs multiplication in the polynomial basis. Each output is indexed by the least rotation of its normal word. This representative starts with zero and ends with one. When the cyclic word has consecutive zeroes, we need only consider rotations starting with two zeroes. The histogram is checked against the total number of inputs. Comparisons in the supplied tables use all multiplicities. The 227 histograms for the nonprogression cases were computed by exhaustive enumeration. The Python audit checks coverage, equality and consistency with Report IV. Regenerating the histograms requires the C++ program.
+
+\subsection*{The width-four specialization}
+For $t=4$ the separate direct scan in \texttt{generators.cpp} gives the following common values. Here $W_\sigma$ and $T_i$ have the meanings in the width-four note. For the corresponding three run supports and their reflections the rank is $W_\sigma$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$&$W_\sigma$&$T_2$&$T_3$\\
+\midrule
+7 &64&0&0\\
+11&870&1,848&0\\
+13&3,368&8,736&0\\
+17&55,540&119,952&0\\
+19&220,952&549,024&766,080\\
+23&3,547,130&8,296,008&7,418,880\\
+29&226,881,240&537,069,792&537,868,800\\
+31&907,552,560&2,147,654,208&2,147,362,560\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each multiplicity $r$ the contributions to $T_2,T_3$ are $4r(r-1)$ and $8r(r-1)(r-3)$. The rank is one plus the number of attained parameters. Thus the observed rank equality here is already present separately in both moments.
+\end{document}
