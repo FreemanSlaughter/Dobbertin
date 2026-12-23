@@ -1,0 +1,69 @@
+\section{Comparison with the run of length four}\label{sec:counting}
+
+\begin{theorem}\label{thm:comparison}
+Let \(d=sl+1\), \(m=sl/2\) as in Section~\ref{sec:decompose}. Suppose either \(G_d\) is decomposable or its geometric group contains \(A_m\). If \(n\ge7\) is prime, \(q=2^n\), and \(\sqrt q\ge32m^3\), then
+\[
+ W(d)<0.383q<W(15)<q/2 .
+\]
+\end{theorem}
+
+\subsection*{Counting ordered pairs and triples}
+Write \(f_d(X)=R(B(X))\). When the group contains \(A_m\), take \(R=G_d\), \(B=X^2+X\). In the decomposable case take \(R=R_j\), \(B=f_{d_1}+1\). With \(a=\deg R,\ b=\deg B\) we have \(ab=2m\). In both cases two facts hold.
+\begin{enumerate}
+\item The geometric group of \(f_d(X)-v\) is transitive on ordered lists of \(i=2,3\) roots with pairwise distinct \(B\)-values. For \(B=X^2+X\) this follows from transitivity of \(A_m\) on ordered lists of at most \(m-2\) letters and Lemma~\ref{lem:alternatinglift}. Indeed over the splitting field of \(G_d(Y)-v\) the independent Artin--Schreier classes give all \(2^i\) choices of lifts. The case \(B=f_{d_1}+1\) was proved in Section~\ref{sec:wildeven}.
+\item On \(\mathbb F_q\), \(B\) separates the unordered input pairs \(\{x,x+1\}\). In the decomposable case this uses the Kasami APN theorem~\cite{two}, since \(d_1=2^{2e}-2^e+1\) and \(e<n\) by the size condition, so \(\gcd(e,n)=1\).
+\end{enumerate}
+
+Over the finite unramified values, the indicated lists form a finite \'etale cover of degree
+\[
+ N_i=b^i a!/(a-i)!\le 2^i m!/(m-i)!.
+\]
+It is geometrically irreducible by transitivity. Thus if \(A_i\) counts its rational points, we have
+\[
+ A_i=2^i i!\sum_{v\ \mathrm{unramified,\ finite}}\binom{r_v}i.
+\]
+The genus of the smooth completion is at most
+\[
+ g_2=\frac{(2m-3)(2m-4)}2,\qquad
+ g_3=1+\frac{(2m-2)(2m-4)(4m-10)}2 .
+\]
+Indeed set \(Z_j=B(X_j)\). Impose the divided difference equation \(R[Z_1,Z_2]=0\), and for \(i=3\) also \(R[Z_1,Z_2,Z_3]=0\). Here \(R[Z_1,Z_2]=(R(Z_1)-R(Z_2))/(Z_1-Z_2)\) and the next divided difference subtracts overlapping first differences and divides by \(Z_1-Z_3\). These are polynomial equations, monic in the newest variable, of degrees \(b(a-1),b(a-2)\), at most \(2m-2,2m-4\). Over the unramified values they select the desired lists by successively removing chosen simple roots. Finiteness over \(X_1\) excludes vertical curve components. At infinity the leading equations are still monic in each newest variable and \(X_1=0\) would force all other coordinates zero, so there are only finitely many points there. Thus the projective closures are complete intersections, irreducible and generically reduced, with no embedded components. The asserted bounds follow from adjunction and normalization~\cite{hart}.
+
+The affine critical values all come from \(G_d\), since \(X^2+X\) is unramified there. Its derivative is a nonzero square of degree at most \(m-1\), so including infinity at most \((m+1)/2\) values are omitted. Hasse--Weil~\cite{st} gives
+\[
+ A_2\ge q+1-2g_2\sqrt q-\tfrac{m+1}{2}N_2,\qquad
+ A_3\le q+1+2g_3\sqrt q.
+\]
+Use \(r\bmod 2\le r-2\binom r2+4\binom r3\) on the retained values and \(r\bmod 2\le r\) on the others. Since \(\sum_v r_v=q/2\), this gives
+\[
+ W(d)\le q/2-A_2/4+A_3/12
+ \le q/3+(g_2/2+g_3/6)\sqrt q+(m+1)N_2/8.
+\]
+With \(g_2<2m^2,\ g_3<8m^3,\ N_2<4m^2,\ m\ge5\) and \(\sqrt q\ge32m^3\) this is below \(0.383q\).
+
+\subsection*{A direct bound for \(W(15)\)}
+The identity
+\[
+ G_{15}(Y)=1+Y+Y^3+Y^7
+\]
+shows that the nonzero roots of
+\(L_v(Y)=Y^8+Y^4+Y^2+(1+v)Y\)
+are the roots of \(G_{15}(Y)=v\) off zero. We show the ordered-pair cover with lifts \(X^2+X=Y\) is geometrically irreducible.
+
+The generic roots of \(L_v\) form a binary vector space of dimension three. The geometric group is transitive on its nonzero vectors by irreducibility of \(G_{15}(Y)-v\). At \(u=v+1=0\) the equation becomes
+\[
+ (Y^4+Y^2+Y)^2+uY=0.
+\]
+Each of the four distinct residue roots has two lifts. Reduction on the root space has a one-dimensional kernel with nonzero member \(d_0\). Local automorphisms fix \(d_0\) and act by \(Y\mapsto Y+\lambda(\bar Y)d_0\) with binary linear forms \(\lambda\) on the reduction space. At a nonzero residue root the difference from either lift has \(u\)-valuation \(1/2\) by the displayed equation, so some local automorphism exchanges the two lifts there. Hence the forms have zero common annihilator, and as they form a subspace, every form occurs. By transitivity and conjugation the group contains all transvections, and thus equals \(\mathrm{GL}_3(2)\). It is transitive on ordered pairs of distinct nonzero vectors.
+
+At infinity put \(p^7=1/v\). Replacing \(Y\) by \(Z/p\) and multiplying \(L_v\) by \(p^8\) gives reduction \(Z^8+Z\), with simple roots. Every nonzero generic root therefore has a simple pole in \(k((p))\), which contains the splitting field after choosing a place. The sum of two distinct roots is another nonzero root, so no nonempty subset of such a pair sums to an Artin--Schreier difference. This proves transitivity also with lifts.
+
+The pair curve now has genus at most \(55\) by the same plane-curve bound, and the omitted values are one and infinity. Write \(C_2=\sum_v\binom{r_v}{2}\) for this exponent. At \(v=1\) only the pair with \(Y=0\) contributes, since \(Y^4+Y^2+Y=0\) forces \(Y^8=Y\) and its only root in \(\mathbb F_2\) is zero. Here \(3\nmid n\). At other values, trace-zero roots of \(L_v\) form a subspace and the input pairs correspond exactly to its nonzero members. Indeed \(X^2+X\) has image the trace-zero hyperplane. Thus \(r_v\in\{0,1,3,7\}\), and
+\[
+ q+1-110\sqrt q-336\ \le\ 8 C_2\ \le\ q+1+110\sqrt q.
+\]
+The lower bound is positive in the stated range. Also \(r\bmod2\ge r-\tfrac23\binom r2\) for these four multiplicities. Consequently
+\[
+ q/2>W(15)\ge 5q/12-(110\sqrt q+1)/12>0.383q.
+\]
+This completes the proof of Theorem~\ref{thm:comparison}.

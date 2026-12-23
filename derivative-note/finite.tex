@@ -1,0 +1,48 @@
+\section{Finite checks and the remaining cases}\label{sec:finite}
+
+\begin{corollary}[Computer-assisted]\label{cor:finite}
+Let \(1<d\le4095\), \(d\equiv1\pmod4\), and \(m=(d-1)/2\). Exclude the integers \(2^e+1\) and \(2^{2e}-2^e+1\). For prime \(n\ge7\) with \(\sqrt{2^n}\ge32m^3\) one has \(W(d)<0.383q<W(15)<q/2\).
+\end{corollary}
+
+\begin{proof}
+For all \(1{,}023\) even degrees \(2\le m<2048\), the verifier processes the following tests in order and counts each degree in the first applicable row.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Case & Degrees\\
+\midrule
+Gold & 10\\
+Kasami & 5\\
+Decomposable, \(d=205,3277,3641\) & 3\\
+\(h(l)>0\) & 932\\
+\(h(\gcd(l,s-1))>0\) & 18\\
+Frobenius certificate & 55\\
+\bottomrule
+\end{tabular}
+\end{center}
+Theorem~\ref{thm:comparison} covers the third row. Theorem~\ref{thm:primitive} supplies the geometric group hypothesis for the next two.
+
+To compute \(h(u)\) for odd \(u>1\), take \(A=\mathbb F_2[Y]/(G_u)\), \(V=\mathbb F_2[Y^u]\subset A\). The polynomial \(G_u\) has simple roots parametrized by the reciprocal pairs. At such a root, \(Y^u\) is the square of the corresponding entry of \(\mathcal C_u\). Thus after extension to \(k\), \(V\) consists by interpolation of all functions on these roots constant on each fiber of that list. Such a function belongs to the kernel of \(V\to A/V,\ z\mapsto Yz\bmod V\) precisely when it vanishes on every fiber of size greater than one. Hence
+\[
+ h(u)=2\dim V-\dim(V+YV).
+\]
+The code uses binary elimination on powers of \(Y^u\) and their products by \(Y\).
+
+For each remaining degree, Theorem~\ref{thm:compose} gives indecomposability. Consequently the geometric and arithmetic permutation groups are primitive. Each row of \texttt{certificates.csv} gives an irreducible \(P\in\mathbb F_2[Z]\) of degree \(a\), with \(P(G_d(Y))\) square-free. The \(2^a\)-power Frobenius over a root of \(P\) acts as an element of the arithmetic group, by unramified specialization. The irreducible factors of \(P(G_d)\) have degrees \(a t_i\), where the \(t_i\)'s are the cycle lengths, since a binary Frobenius orbit returns to the chosen fiber every \(a\) steps. The verifier obtains these degrees by successive gcds with \(Y^{2^{aj}}-Y\), removing previously found factors. If the remaining degree falls below \(2aj\) before step \(j\), at most one factor remains.
+
+In each row a prime \(p\le m-3\) occurs once as a cycle length and divides no other length. Taking the power given by the least common multiple of the other lengths yields a single \(p\)-cycle. Jordan's theorem~\cite{jordan} gives arithmetic group containing \(A_m\). The geometric group is transitive, normal in the arithmetic group, and \(m\ge5\), so it too contains \(A_m\) by simplicity of \(A_m\) and the normal subgroup structure of \(S_m\). This completes the last row.
+\end{proof}
+
+\subsection*{Additional checks of the polynomial identities}
+The program \texttt{verify.py} also checks the proposed compositions directly for \(d=205\), \(3277\), \(3641\), \(52429\), \(61681\) and \(233017\). It computes the derivative by enumerating proper subsets of the set bits of \(d\). Separately, it tests \(2{,}958\) ordered degree splits \(m=ab\) with \(a,b>1\), \(a\) odd, in the indicated range. For a monic decomposition \(G_d=U(V)\), \(\deg U=a,\ \deg V=b,\ V(0)=0\), one has
+\[
+ Z^m G_d(1/Z)\equiv\big(Z^b V(1/Z)\big)^a\pmod{Z^b}.
+\]
+Every unit of constant coefficient one in this truncated ring has order dividing the least power of two at least \(b\). Raising to the inverse of \(a\) modulo that power recovers \(V\) uniquely. Repeated division by \(V\) tests whether \(G_d\) is a polynomial in \(V\). The only successful splits are
+\[
+ (d,a,b)=(205,17,6),\quad(3277,273,6),\quad(3641,65,28).
+\]
+These checks are separate from the proof of Theorem~\ref{thm:compose}.
+
+\subsection*{What remains open}
+For larger indecomposable degrees the inertia criterion may fail to produce a single cycle. In particular, when \(l=2^h-1\) with \(h\ge3\), all the finite critical values coincide. If also \(\gcd(e,h)=1\), all those points are wild. The argument above does not establish alternating monodromy in general for this and other multiple-critical-point cases. Nor does the size condition in Theorem~\ref{thm:comparison} address arbitrary powers in a fixed field. No new APN family follows from the polynomial decompositions.

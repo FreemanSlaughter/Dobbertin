@@ -1,0 +1,4 @@
+Exact identities in X for d = [205, 3277, 3641, 52429, 61681, 233017]
+Odd outer degree splits: 2958 decompositions (d, outer, inner): [(205, 17, 6), (3277, 273, 6), (3641, 65, 28)]
+Even m below 2048: 1023 [('Gold', 10), ('Kasami', 5), ('certificate', 55), ('decomposable', 3), ('single', 932), ('tame', 18)]
+Recomputed all 55 prime-cycle certificates.

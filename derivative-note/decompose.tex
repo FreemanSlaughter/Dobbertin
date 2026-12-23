@@ -1,0 +1,134 @@
+\section{Polynomial decomposition in the even-degree case}\label{sec:decompose}
+
+Let \(k=\overline{\mathbb F}_2\). Put \(Y=X^2+X\) and \(f_d(X)=X^d+(X+1)^d=G_d(Y)\). In this section write
+\[
+ d=s l+1,\qquad s=2^e\ge4,\qquad l\ge3\ \text{odd}.
+\]
+The polynomial \(G_d\) is monic of even degree \(m=sl/2\). The case \(l=1\) is Gold and has been excluded. Define
+\[
+ d_j=\frac{s^{2j+1}+1}{s+1},\qquad j\ge1.
+\]
+Here \(d_1=s^2-s+1\) is Kasami and \(d_2=205\) when \(s=4\).
+
+The first nontrivial example is
+\[
+ G_{205}=R_2(G_{13}+1),\qquad
+ G_{13}(Y)+1=Y(Y+1)^5,\qquad
+ R_2(T)=T^{17}+T^{16}+T^{13}+T+1.
+\]
+
+\begin{theorem}\label{thm:compose}
+Over \(k\), the polynomial \(G_d\) decomposes into polynomials of degrees greater than one if and only if \(d=d_j\) for some \(j\ge2\). In this case one has
+\[
+ G_{d_j}(Y)=R_j(G_{d_1}(Y)+1),\qquad
+ \deg R_j=\frac{s^{2j}-1}{s^2-1}.
+\]
+Both factors are indecomposable. The polynomials \(R_j\) can be taken over \(\mathbb F_2\).
+\end{theorem}
+
+\subsection*{Local restrictions}
+
+Write \(\mu_l\) for the \(l\)-th roots of unity in \(k\), \(P_l(X)=X^l+(X+1)^l\) and \(K_s=X+X^s\). We have
+\[
+ f_d=XP_l^s+(X+1)^{sl},\qquad f_d'=P_l^s.
+\]
+The \(l-1\) roots of \(P_l\) are simple, parametrized by \(x/(x+1)\in\mu_l\setminus\{1\}\). For such a root \(x\), put \(y=x^2+x\) and \(c=x^{sl}=(x+1)^{sl}\ne0\). Binomial expansion gives
+\[
+ f_d(x+w)=c+\frac{c}{y^s}\left((x+x^s)w^s+w^{s+1}\right)+O(w^{s+2}).
+ \tag{D1}
+\]
+These two coefficients are unchanged in the coordinate \(w+w^2\). At every finite critical point the derivative thus has order \(s\), and the ramification index is \(s\) or \(s+1\), the latter exactly for \(x\in\mathbb F_s\). We also use the elementary identity
+\[
+ f_d=K_sP_l^s+f_{l+1}^s.
+ \tag{D2}
+\]
+
+The only additive periods of \(f_d\) are zero and one. Indeed \(d\) has at least three set bits. If \(f_d(X+z)=f_d(X)\), then for each pair of distinct set bits \(i,j\) the coefficient of \(X^{d-2^i-2^j}\) in \(f_d(X+z)+f_d(X)\) gives \(z^{2^i}=z^{2^j}\). These powers all equal \(z\) since \(d\) is odd. Removing three set bits instead gives \(z^3+(z+1)^3+1=z^2+z=0\). Consequently \(G_d\) has no nonzero additive period, since every shift in \(Y\) lifts to a shift in \(X\).
+
+Consider a decomposition \(G_d=U\circ V\) with both degrees greater than one. Suppose first that \(V\) is indecomposable. No finite critical point of \(V\) can map to a critical point of \(U\). To prove this, let \(a\) be a critical point of \(U\). At a point of \(V^{-1}(a)\) let \(u,v\) be the indices of \(V,U\) respectively. If \(uv=s\) and \(u,v>1\), both are even, so the orders of the two derivatives are at least \(u,v\), respectively. The chain rule would give an order at least \(u+uv>s\). If \(uv=s+1\) and \(u,v>1\), then \(v\) is odd and all points of \(V^{-1}(a)\) must have the same index \(u=(s+1)/v\), since \(v\) cannot divide \(s\). Hence \(V-a\) is a perfect \(u\)-th power. By indecomposability \(V-a\) is a constant times \((Y-y)^u\).
+
+In this last case \(G_d\) is invariant under the substitutions \(Y\mapsto y+\zeta(Y-y)\) for all \(\zeta\in\mu_u\). Applying Frobenius to the coefficients gives the same invariance about \(y^2\). Composing two such maps with inverse multipliers \(\zeta,\zeta^{-1}\), \(\zeta\ne1\), shows \(y=y^2\), by absence of nonzero periods. Also \(y\ne0\) since zero is unramified, so \(y=1\). By (D1), \(x^2+x=1\) would have a solution in \(\mathbb F_s\), forcing \(3\mid s-1\). On the other hand, \(u\) divides \(\deg G_d\) and \(\deg G_d'+1=m-s/2+1\) by the chain rule and \(\deg V'=u-1\). Thus \(u\mid s/2-1\) as well as \(u\mid s+1\), forcing \(u=3\) and \(3\mid s+1\). This contradicts \(3\mid s-1\), proving the assertion.
+
+\subsection*{The form of the inner polynomial}
+
+For this step assume only that no finite critical point of \(V\) maps to one of \(U\). Normalize \(V\) to be monic with \(V(0)=0\) and write \(B=V(X^2+X)\), \(b=\deg B\), \(a=\deg U\). Thus \(b\ge4\) is even and \(ab=sl\). We first show that \(a\) is odd and \(b=st\) for some odd \(t\ge3\).
+
+If \(a\) is even, then
+\[
+ sl-s=\deg f_d'\le (a-2)b+(b-2),
+\]
+so \(b\le s-2\). If \(a\) is odd, then \(b=st\) with \(t\) odd. In either case \(b\le s\) is impossible. Indeed write \(D_i\) for the coefficient of \(T^i\) in the expansion at \(X+T\). All \(D_i f_d\) vanish for \(2\le i<s\). If \(b\le s\) then \(B'\) has no zero, since any such zero would give index at least \(s\) for \(B\) and order \(s\) for \(B'\) because \(U\) is then unramified. This would contradict \(\deg B'\le b-2\). Thus \(B'\) is constant. Inductively \(D_iB\) is constant for \(1\le i<s\). In \(D_i(U(B))\) for \(i\ge2\), the term \(U'(B)D_iB\) is the only one involving \(D_iB\), and all others lie in \(k[B]\) by induction. Hence \(D_iB\in k(B)\), and being polynomial of degree below \(b\) it is constant. Here and below we use \(k(B)\cap k[X]=k[B]\), since the pullback of a finite pole of a rational function would have a finite pole. Since \(b\le s\), \(D_bB=1\), and \(B(0)=0\), we obtain \(B(X+T)=B(X)+B(T)\). Since \(B\) is separable of degree at least four, this gives extra periods of \(f_d\), a contradiction.
+
+Now \(a\) is odd, \(b=st\), \(t\ge3\), and \(\deg B'=b-s\). We claim \(D_i B=D_i U=0\) for \(2\le i<s\). Inductively the vanishing of \(D_i f_d\) gives
+\[
+ \frac{D_iB}{(B')^i}=\frac{(D_iU)(B)}{U'(B)}.
+\]
+There are no finite poles, since the possible poles of the two sides are disjoint. The left side vanishes at infinity since \(i(b-s)>b-i\), proving the claim. The binomial coefficients modulo two now show that only exponents \(0,1\bmod s\) can occur in either polynomial. Write
+\[
+ B=XH^s+J^s,\qquad U(T)=T A(T)^s+C(T)^s.
+\]
+Here \(H\) is monic of degree \(t-1\), \(J\) is monic of degree \(t\) with zero constant, and \(A\) is nonconstant since \(\deg U=a>1\) is odd. Comparing coefficients in the two residue classes gives
+\[
+ P_l=H A(B),\qquad (X+1)^l=J A(B)+C(B).
+\]
+Choose a root \(\beta\) of \(A\). All \(b\) points of \(B^{-1}(\beta)\) are simple because \(P_l\) is square-free. At such \(x\) one has \((x+1)^{l-1}=x P_l'(x)\). Differentiating the two identities at \(x\) gives
+\[
+ J(x)+x H(x)=C'(\beta)/A'(\beta).
+\]
+As \(t<b\), the polynomial \(J+XH\) is constant and hence zero. Consequently
+\[
+ B=K_s H^s,\qquad P_l=H A(B),\qquad f_{l+1}=C(B).
+ \tag{D3}
+\]
+
+We must exclude the possibility that \(l+1\) is a power of two in this proper decomposition. In that case \(YP_l=X+X^{l+1}\), where \(Y=X^2+X\). Differentiate \(YH A(B)=X+X^{l+1}\) at the roots of \(H\). This gives \(YH'=1/A(0)=H(0)\) there. As \(\deg(YH')\le t-1\), evaluation at zero yields the polynomial identity \(YH'=H+H(0)\). Differentiating on the whole line now gives
+\[
+ 1=H(0)A(B)+YH^{s+1}A'(B).
+\]
+Here \(A'\ne0\), since \(A\) is nonconstant and \(A(B)\) is square-free. Thus \(YH^{s+1}\in k[B]\). Its degree is \(st+t-s+1\), which is positive and below \(2st\). It must be \(st\), so \(t=s-1\), and monicity and the value at zero give \(YH^{s+1}=B\). Therefore \(YH=K_s\) and
+\[
+ A(B)=\frac{X+X^{l+1}}{X+X^s}.
+\]
+In particular \(\mathbb F_s\subseteq\mathbb F_{l+1}\). This quotient minus one has order \(s-1\) at every point of \(\mathbb F_s\), because \(l+1>s\). But \(B\) has a simple zero at zero and zeros of order \(s+1\) at \(\mathbb F_s\setminus\mathbb F_2\), contradicting the displayed identity.
+
+\subsection*{Descent and the exceptional sequence}
+
+If a proper decomposition exists, choose one with indecomposable inner polynomial \(V\), for instance by minimizing the inner degree. We have \(B=K_s H^s\) and \(H\) is nonconstant. Write \(l+1=cw\) with \(c\) a power of two and \(w>1\) odd. By (D3), \(f_w^c\in k[B]\). Since \(k(X)/k(B)\) is separable, this gives \(f_w\in k(B)\), hence \(f_w\in k[B]\).
+
+Write \(w=s'u+1\) with \(s'\) a power of two and \(u\) odd. In fact \(s'=s\). At a zero of \(B'\) the derivative has order \(s\), and the ramification index is at least \(s\). This rules out \(s'=2\) by the local expansion (D1), which holds also for \(s'=2\), and rules out \(u=1\) since then \(f_w'\) is constant. If the outer polynomial in \(f_w\in k[B]\) is linear, the order of the derivative there gives \(s'=s\). Otherwise the no-common-ramification argument applies again to the same indecomposable \(V\), giving \(s'=s\) by the chain rule.
+
+Repeat this descent. In every proper step \(1<w<sl+1\), so eventually the outer polynomial is linear. At the last stage the exponent must be \(st+1\) by degree and \(f_{st+1}=B+1\). Differentiating gives \(H=P_t\). By (D2) we have \(f_{t+1}=1\), so \(r=t+1\) is a power of two by the binary binomial expansion. In particular \(YH=X+X^r\).
+
+Consider any step from \(sl+1\) to \(w=su+1\), keeping \(c=(l+1)/w\). Write
+\[
+ P_l=H A(B),\qquad f_w=R(B),\qquad P_u=H A_0(B)
+\]
+where \(A_0=1\) is allowed at the last step. Both \(l,u\) are multiples of \(t\) by degree. Thus \(c\equiv1\bmod t\), so \(c\) is a positive power of \(r\), since the order of two modulo \(r-1\) is \(\log_2 r\). We shall prove \(c=r=s\).
+
+The identities \(YP_l=X^{cw}+X f_w^c\) and \(X^w=X f_w+Y P_u^s\) give, after division by \(YH\),
+\[
+ A(B)=L R(B)^c+M A_0(B)^{sc},\qquad
+ L=\frac{X+X^c}{X+X^r},\qquad
+ M=(X+X^r)^{c-1} H^{(s-1)c}.
+ \tag{D4}
+\]
+Here \(L\) is a polynomial since \(\mathbb F_r\subseteq\mathbb F_c\), and \(R,A_0\) are coprime because \(f_w\) does not vanish at any root of \(P_u\). Also
+\[
+ \deg M=sct-(s-2)c-r < sct\le \deg R(B)^c.
+\]
+Expand \(L,M\) in the free \(k[B]\)-basis \(1,X,\ldots,X^{st-1}\) of \(k[X]\). In each positive basis position (D4) forces the coefficient of \(M\) to be divisible by \(R(B)^c\). Its degree is too small, since the degrees in different positions are distinct modulo \(st\). Therefore \(M\in k[B]\).
+
+The zero set of \(M\) is exactly \(\mathbb F_r\) since \(YH=X+X^r\). Now \(M(0)=0\), so every zero of \(B\) is a zero of \(M\). This forces \(\mathbb F_s\subseteq\mathbb F_r\). At zero, \(B\) has order one and \(M\) has order \(c-1\). At a point of \(\mathbb F_s\setminus\mathbb F_2\), \(B\) has order \(s+1\) and \(M\) has order \(sc-1\). Hence
+\[
+ sc-1=(s+1)(c-1),\qquad c=s.
+\]
+Since \(c\) is a power of \(r\) and \(r\ge s\), this also gives \(r=s\). Thus \(V=G_{d_1}+1\), and reversing the descent replaces \(w\) by \(s^2w-s+1\), giving precisely the sequence \(d_j\).
+
+Conversely let \(B=G_{d_1}(Y)+1=K_s P_{s-1}^s\) and start with \(R_1(T)=1+T,\ A_1(T)=1\). The preceding identities give
+\[
+ A_{j+1}=R_j^s+T^{s-1}A_j^{s^2},\qquad
+ R_{j+1}=T A_{j+1}^s+R_j^{s^2}.
+\]
+Indeed with \(l=(d_{j+1}-1)/s\), \(w=d_j\) one has \(l+1=sw\). Substituting in the identities preceding (D4) and dividing by \(Y P_{s-1}\) gives its right side with \(L=1\), \(M=B^{s-1}\). Thus by induction \(P_{(d_j-1)/s}=P_{s-1} A_j(B)\), and (D2) then gives \(f_{d_j}=R_j(B)\). The degree formula follows immediately. The classification just proved for indecomposable inner factors implies that \(G_{d_1}\) itself cannot decompose.
+
+It remains to prove \(R_j\) indecomposable for \(j\ge2\). Suppose \(R_j=U\circ W\) is a proper decomposition and normalize \(W\) monic with zero constant term. Use \(B_*=W(B)\) as inner polynomial in \(f_{d_j}\). No critical point of \(B_*\) can map to one of \(U\). Indeed the only points of index \(s+1\) of \(f_{d_j}\) are in \(\mathbb F_s\setminus\mathbb F_2\), where \(B\) already has this index. At index \(s\) the chain-rule argument above excludes common ramification. Thus (D3) applies to \(B_*\), so all its finite critical points map to zero, and the descent gives \(f_{d_{j-1}}\in k[B_*]\). The same no-common-ramification argument applies at every earlier \(d_i\). The descent cannot terminate with a linear outer polynomial at \(i\ge2\), since \(f_{d_i}\) has at least two finite critical values. Indeed, a single such value would equal one by Frobenius and nonvanishing, forcing \(1+z\in\mu_{(d_i-1)/s}\) for every \(z\ne1\) in this group. Adjoining zero would give a field, impossible since \((d_i-1)/s+1=s d_{i-1}\) is not a power of two. We would therefore have \(f_{d_1}\in k[B_*]\), contrary to \(\deg B_*>\deg f_{d_1}\). This proves Theorem~\ref{thm:compose}.

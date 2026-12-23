@@ -1,0 +1,44 @@
+\section{Local permutations and the decomposable family}\label{sec:wildeven}
+
+\subsection*{Inertia at a wild point}
+
+For a polynomial \(F\) over \(k\) the geometric group is the Galois group of \(F(X)-v\) over \(k(v)\), acting on the roots. At an unramified point the local root lifts by Hensel's lemma. At a branch value we may compute permutations by taking the splitting field over the completed base. This local group embeds into the geometric group as an inertia group since the residue field is algebraically closed~\cite{st}.
+
+We give a local calculation for finite branch values. Suppose the parameter \(t\) on the base and a local parameter \(w\) above it satisfy
+\[
+ t=A w^s+B w^{s+1}+O(w^{s+2}),\qquad AB\ne0,
+ \qquad I=\frac{A^{s+1}}{B^s}.
+\]
+An unramified change of \(w\) does not change \(I\), since it multiplies the two coefficients by powers \(s,s+1\) of the same nonzero scalar.
+
+Put \(h^{s-1}=t\) and \(\alpha^{s-1}=I\). Over \(k((h))\) the local extension of degree \(s\) becomes
+\[
+ z^s+z=\frac{\alpha}{h}.
+ \tag{W1}
+\]
+Indeed put \(p=Bw/A\) and \(H=h/\alpha\). Then \(H^{s-1}=p^s(1+p+O(p^2))\), so \(p/H\) satisfies (W1) up to an integral term, since \(p^2/H\) has positive valuation. This error is removed by Hensel lifting. The root \(z\) has \(h\)-valuation \(-1/s\), so it generates the full degree-\(s\) extension. The compositum of the original local field with \(k((h))\) is therefore exactly \(k((h))(z)\), by the degree bound \(s\). This field is already Galois over \(k((t))\), with translations by \(\mathbb F_s\) and automorphisms \((h,z)\mapsto(\zeta h,\zeta^{-1}z)\) for \(\zeta\in\mathbb F_s^*\). On the \(s\) sheets the translations act regularly and a generator of the complement fixes a letter and cycles the remaining \(s-1\). To see this, translations have trivial intersection with a sheet stabilizer of order \(s-1\). A generator of the complement acts on the translation coordinates by an affine map with primitive multiplier and hence one fixed point.
+
+For different points above the same value with distinct \(I\), their two fields (W1) are linearly disjoint over \(k((h))\). Indeed their quadratic subfields have Artin--Schreier classes \(\lambda\alpha/h\), \(\lambda\in\mathbb F_s^*\), obtained by applying \(\sum_{i=0}^{e-1}(\lambda z)^{2^i}\) to the root. These exhaust the \(s-1\) index-two subgroups. Distinct \(I\)'s give disjoint lists of classes, since a nonzero simple pole cannot be \(u^2+u\). A nontrivial intersection of these elementary abelian extensions would contain a quadratic subfield. Thus in the splitting group one may translate one cluster while fixing the other pointwise. This argument requires independence of just two clusters at a time.
+
+\subsection*{The group on the outer roots}
+
+Let \(j\ge2\), \(d=d_j\), \(R=R_j\), \(a=\deg R=1+s^2+\cdots+s^{2j-2}\), and \(B(X)=G_{d_1}(X^2+X)+1\). We have \(f_d=R(B)\). All finite critical points of \(B\) are the elements of \(\mathbb F_s\setminus\mathbb F_2\), with index \(s+1\), and all map to zero. These points already have index \(s+1\) in \(f_d\). Hence \(R'(0)\ne0\), and every finite critical point of \(R\) has index \(s\) and derivative order \(s\) by (D1). There are exactly \((a-1)/s\) such points. At a critical point \(T\) of \(R\) above \(c\), choose \(x\) with \(B(x)=T\). Using the unramified change of parameter at \(x\), (D1) gives
+\[
+ I=c\,\frac{(x+x^s)^{s+1}}{(x^2+x)^s}=cB(x)=cT.
+\]
+Here the middle equality uses \((X^2+X)P_{s-1}=X+X^s\). Thus distinct critical points above \(c\) give distinct invariants.
+
+There are at least two finite branch values of \(R\). Otherwise the only one is nonzero and Frobenius fixed, hence one. Since \(R(0)=1\), this would give just one finite critical value of \(f_d\), already excluded in the proof of Theorem~\ref{thm:compose}. Choose the smallest critical fiber of \(R\), having \(b\le(a-1)/(2s)\) critical points. If \(b\ge2\), (W1) gives a nonidentity permutation moving at most \(s(b-1)<(a-1)/2\) letters. If \(b=1\), the same strict bound follows from \(s<(a-1)/2\).
+
+By indecomposability the geometric group on the \(a\) roots of \(R(T)=v\) is primitive. Indeed an intermediate field from a block system would yield a polynomial decomposition by L\"uroth's theorem and the unique pole at infinity. It contains an \(a\)-cycle by tameness at infinity. We claim the group contains \(A_a\). If it does not, the classification of primitive groups with a full cycle~\cite[Theorem 1.2]{jones} leaves only affine maps of prime degree or projective semilinear actions, since the exceptional degrees \(11,23\) do not occur for \(a=17\) or \(a\ge65\).
+
+In both remaining actions a nonidentity element moves at least \((a-1)/2\) letters, a contradiction. This is immediate for affine maps in prime degree. In a projective action of degree \(a=1+Q+\cdots+Q^{b-1}\), \(b\ge2\), the fixed points of a nonscalar linear representative are eigenlines. The dimensions of the eigenspaces sum to at most \(b\) and are at most \(b-1\) each. Hence the number of fixed points is at most \(1+(Q^{b-1}-1)/(Q-1)\), by concentrating the dimensions as much as possible. This leaves \(Q^{b-1}-1\ge(a-1)/2\) moved points. For a nontrivial field automorphism \(\sigma\), if the fixed lines span, take a basis along them. In this basis the action has form \(x_i\mapsto c_i\sigma(x_i)\). After normalizing the first nonzero entry, each next coordinate has at most \(Q_0=|\operatorname{Fix}(\sigma)|\) choices, since any two nonzero solutions have ratio fixed by \(\sigma\). This gives at most \(1+Q_0+\cdots+Q_0^{b-1}\le(a+1)/2\) fixed lines, as \(Q\ge 2Q_0\). If the fixed lines do not span, even the hyperplane bound suffices.
+
+\subsection*{Transitivity within each block}
+
+The roots of \(f_d(X)=v\) are partitioned into \(a\) blocks of size \(s(s-1)\) by the value \(T=B(X)\). There is an inertia element acting only on one block and there as \(s-2\) cycles of length \(s+1\) and two fixed points. Indeed above \(v=1\), the simple root \(T=0\) of \(R(T)=1\) gives this tame local splitting field of degree \(s+1\) from the zeros of \(B\). At all other roots \(B\) is unramified and the local splitting fields come from \(R\). Their compositum has degree dividing a power of two times \(s-1\) by (W1), coprime to \(s+1\). Thus the indicated permutation can be supported on the one block even when \(v=1\) is a branch value of \(R\).
+
+Conjugate this element by the stabilizer of its block. The subgroup generated is supported on that block, and its orbits there have equal size, by normality and transitivity of the block stabilizer. Each orbit must contain a fixed letter of the inertia element, since otherwise the orbit size is divisible by \(s+1\), coprime to the block size. Hence there are at most two orbits. Two would give a two-block system for the group of \(B(X)=T\), which is the group induced by the stabilizer on the block by restriction of Galois automorphisms. It would follow that \(B\) is a composition with an outer quadratic polynomial. This is impossible because a quadratic in a polynomial of degree \(s(s-1)/2\) has no odd term of larger degree. But \(B=f_{d_1}+1\) has the odd term of degree \(s^2/2+1\), by the binary expansion of \(d_1=s^2-s+1\).
+
+We have proved that the geometric group acts transitively on each block by elements fixing the other blocks pointwise. The action on blocks contains \(A_a\). Thus for \(i=2,3\) the geometric group is transitive on the ordered \(i\)-tuples of roots with pairwise distinct \(B\)-values.
+
