@@ -1,0 +1,41 @@
+# Guide to the results
+
+Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+
+**Dobbertin’s conjecture remains open.** The question is whether every almost perfect nonlinear (APN) power belongs, up to rotation and inversion when defined, to the Gold, Kasami, Welch, Niho, inverse or Dobbertin families. The drafts here give proofs for several classes. They have not undergone external peer review. The computational certificates verify finite steps in the proofs.
+
+## From the two Moore manuscripts to the current results
+
+The two manuscripts are *Two families of APN exponents and one Moore code* and *APN power functions and Moore exponent sets*. The numbering below distinguishes them. The research notes in this repository record successive stages and retain their original statements of open problems.
+
+| Question | Current result in these drafts | Where to check |
+| --- | --- | --- |
+| Does affine dilation preserve the entire kernel distribution for all supports? Conjecture 6 in the first manuscript and Conjecture 5 in the second | False. At $n=17$ the maximum nonzero nullity drops from 6 to 5 under $S=\{0,2,5,13\}\mapsto 8S+1=\{0,1,3,7\}$. Both supports fail the Moore condition. | [Counterexample and independent census](affine-counterexample/) |
+| What about triples? Conjecture 15 in the first manuscript | The full distribution is invariant for triples in every dimension over any finite base field. This implies the stated binary point-count identity. | [All triples, Theorem 1 and Corollary 7](all-triples/affine.pdf) |
+| Which binary Moore triples exist? | Exactly the three-term progressions with step coprime to the dimension. This also classifies their complementary supports. | [All triples, Corollary 8](all-triples/affine.pdf) |
+| Which powers of binary weight three are APN? Theorem 44 in the first manuscript gives the polar criterion. | For $n\ge3$, exactly the rotations of $13$ and $2^{(n-1)/2}+3$ in odd dimensions $n\ge5$. | [Weight-three classification, Theorem 1](cubic-classification/classification.pdf) and [checks](cubic-classification/) |
+| Does the progression sum satisfy $\Sigma_b=\mathcal K-1$? Conjecture 61 in the first manuscript | The identity holds for the coprime steps in odd degree. The same argument proves the permutation property in Observation 15 of the second manuscript. | [Progressions](dickson/) and [joint trace distributions](jacobi/) |
+| Are the six candidate single-run ranks equal? | In prime degree at least 83 the six lengths $4,-3,1/4,-1/3,4/3,3/4$ modulo $n$ tie for the largest rank among non-APN single runs. The gap to every other non-APN run exceeds $2^n/10000$. | [Spectral curves, Sections 7 and 8](spectral/spectral.pdf) |
+
+The single-run APN classification itself is independently known. Kaimin Cheng and Jie Hu [give the odd-degree proof](https://arxiv.org/abs/2612.01066v1) and cite Göloğlu’s even-degree result. [Report V](report-V/) contains a separate argument. No priority claim is intended.
+
+## Why the two questions about triples differ
+
+For a support $S$, the Moore problem asks how large a kernel a nonzero linearized polynomial supported on $S$ can have. The APN problem concerns the power with exponent $\sum_{i\in S}2^i$. Those two questions use different equations. The affine symmetry of the first problem does not imply affine symmetry of the second.
+
+The [all-triples proof](all-triples/) gives a matrix presentation on a torus. Its determinant has a triangular Newton polygon. The three sides define filtrations of the space of sections on the torus. The Frobenius condition forces each step to change the order at exactly one boundary point. This is why noninvertible differences between positions can be handled, even when the boundary is singular. Tensoring by a line bundle then compares two generators while preserving the fiber dimension.
+
+The [weight-three proof](cubic-classification/) has to solve an inhomogeneous equation. It uses the affine action on the solution space after marking the plane of two homogeneous solutions. A finite cyclic index records tied positions when the short multiplier shares a factor with the dimension. The error in the fixed point estimate then depends on that common factor. The proof includes this loss. The induction uses compatibility of the two possible positive patterns on overlapping subfields.
+
+## Other families and the general problem
+
+* [Ratios of Gold exponents](gold-duality/) are classified in every odd degree. For $n\ge3$ odd, the power $(2^b+1)/(2^a+1)$ is APN exactly when at least one of $a,b$ is a unit modulo $n$ and either an index is zero or one is congruent to plus or minus three times the other.
+* [Fractional Frobenius exponents](templates/) give a way to look for entire families. Fix $\ell,P,Q$ as in that paper, take $e=\ell^{-1}\bmod n$ and consider $P(2^e)/Q(2^e)$. For large $n$ coprime to $\ell$, failure, including a nonunit denominator, is equivalent to divisibility by one of finitely many integers. The classifier in this directory tests agreement with the standard families. For the example $13+2^{(n+1)/2}$, the only APN odd dimensions $n\ge3$ are 3, 5 and 7.
+* [Moore sets at fixed cardinality](moore-triples/triples.pdf) are classified for sufficiently large primes at each fixed size $k\ge3$, with a sufficient bound $n>(18k)^k$. This is a result about linearized polynomial codes.
+
+## Two gaps in a general proof
+
+1. **The extremal rank argument needs a comparison outside single runs.** Write $r_b$ for the number of pairs $\{x,x+1\}$ with derivative value $b$. The moment matrix rank $W(d)$ counts the $b$ for which $r_b$ is odd. APN is equivalent to $W(d)=2^{n-1}$. To use the single-run maximum in prime dimensions at least 83 one still needs an upper bound for every nonstandard power with more than one run. Composite degrees require their own argument.
+2. **The fixed-formula result needs uniform control.** For an individual formula failing the algebraic test for standard families, a geometric component preserved by the one-step shift excludes all large admissible dimensions. Proving that no such component exists would instead produce nonstandard APN powers for all sufficiently large primes. The paper constructs a preserved component in Theorem 9 for $m+2^e$, $m>1$, $m\equiv1\bmod4$, $\ell\ge2$. The argument does not settle all formulas. Also, the numerical bound grows with the input polynomials. Encoding an arbitrary exponent in one dimension does not ensure the bound applies.
+
+Each linked directory has a README with the verification procedure. Counts in different papers can overlap and should not be added as a count of distinct exponents.
