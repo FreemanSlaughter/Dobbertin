@@ -1,0 +1,265 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Affine invariance for every triple}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad MOORE EXPONENT SETS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Affine invariance for every triple}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Affine invariance for every triple\par}
+\vspace{5pt}
+{\large\color{teal} The three boundary filtrations of a periodic recurrence\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{Statement}
+Let $q$ be a prime power, $K=\F_{q^n}$, and $F(z)=z^q$. For $S\subset\mathbb Z/n$ let $D_j(S)$ count the coefficient lists $(a_s)_{s\in S}\in K^S$ for which $\sum_{s\in S} a_s F^s$ has kernel dimension $j$ over $\F_q$.
+
+\begin{theorem}\label{thm}
+For $|S|=3$, every unit $a$ modulo $n$ and every $b$ modulo $n$,
+\[
+ D_j(aS+b)=D_j(S)\qquad(0\le j\le n).
+\]
+\end{theorem}
+
+The earlier spectral argument~\cite{spectral} assumed that each difference between two positions was a unit. In composite dimension even all three differences may be nonunits. For instance, $\{0,2,27\}$ in $\mathbb Z/30$ has difference gcds $2,3,5$. We prove that the twisted Frobenius condition forces three boundary filtrations to be described by ordinary orders of vanishing on the normalization. This is the step that removes the unit assumptions. We derive Conjecture~15 of~\cite{notes} at the end. The analogue of Theorem~\ref{thm} for arbitrary sets fails for four positions in dimension $17$~\cite{counter}.
+
+\subsection{Reductions}
+Translation of $S$ composes the output with a Frobenius power and reindexes coefficients. Thus write $S=\{0,b,c\}$. If $g=\gcd(n,b,c)>1$, work over $\F_{q^g}$ with relative degree $n/g$ and indices $b/g,c/g$. The original nullities are $g$ times the new ones, and a unit modulo $n$ stays a unit modulo $n/g$. Hence assume $\gcd(n,b,c)=1$.
+
+It suffices to vary $\sigma=F^a$ over generators. The cases in which some coefficient vanishes have invariant counts. Indeed, the nonzero roots of a two-term operator, when they exist, form a coset of $\F_{q^d}^*$ for $d$ the gcd of the index difference and $n$. The admissible coefficient ratios constitute a coset of the image of $z\mapsto z^{q^d-1}$ on $K^*$, by cyclicity. One-term operators and zero are immediate. For three nonzero coefficients divide by the first, giving the operator
+\[
+ X+A\sigma^b(X)+B\sigma^c(X),\qquad A,B\in K^*.
+\]
+This removes the same factor $|K|-1$ in each count.
+
+\section{A periodic presentation}
+Fix $k=\overline{\F}_q$. For $u=(i,j)\in\mathbb Z^2$ write $[u]=bi+cj\bmod n$. Put $M=\ker[\,\cdot\,]$ and denote the monomials of $k[M]$ by $X^m$. The map to $\mathbb Z/n$ is onto. Use arrays $(A_l,B_l)_{l\in\mathbb Z/n}$ of nonzero elements of $k$. Introduce generators $s_u$ subject to
+\begin{equation}\label{rec}
+ s_u+A_{[u]}s_{u+(1,0)}+B_{[u]}s_{u+(0,1)}=0,\qquad
+ s_{u+m}=X^m s_u\quad(m\in M).
+\end{equation}
+This is a square presentation over $k[M]$ using one generator and one relation per class. Call its module $G$ and its determinant $f$, with row and column representatives chosen identically.
+
+Write $\rho^h(A,B)_l=(A_{l+h},B_{l+h})$ and $\Fr$ for $q$th power on coefficients, fixing the monomials. For $h=a^{-1}\bmod n$,
+\[
+ \Fr(A,B)=\rho^h(A,B)
+\]
+means exactly $(A_l,B_l)=(\sigma^l(A),\sigma^l(B))$ for $A,B\in K^*$. In fact $\Fr^n$ fixes the lists and $\Fr^a$ shifts by one. At the identity of the torus $\operatorname{Spec}k[M]$ the fiber dimension of $G$ is then the nullity in question. This follows by splitting $K\otimes_{\F_q}k$ along the embeddings $\sigma^l$.
+
+Changing $s_u$ to $r_{[u]}s_u$ for a periodic nonzero list $r$ changes the two coefficients by the corresponding ratios of scalars. Call this rescaling. Its group $(k^*)^n/k^*$ acts freely on arrays since $b,c$ generate together. Both rescaling and shift preserve $f$. For shift use representatives translated by a lift of $h$, which changes the presentation by simultaneous row and column relabeling and inverse monomial factors. A twisted array therefore has $f$ defined over $\F_q$.
+
+\begin{lemma}\label{gauge}
+Each rescaling class fixed by $\rho^{-h}\Fr$ contains exactly $(q^n-1)/(q-1)$ fixed arrays.
+\end{lemma}
+\begin{proof}
+On $(k^*)^n$ the map $r\mapsto(\rho^{-h}\Fr r)/r$ is onto. Around the single cycle its equations reduce to choosing a $(q^n-1)$st root of a nonzero scalar. It is thus onto on the quotient by constants, giving a fixed representative. Every fixed quotient element lifts to a fixed list after a constant adjustment, since the $(q-1)$st power map is onto. Fixed lists have $q^n-1$ choices and fixed constants $q-1$, proving the count by freeness.
+\end{proof}
+
+\subsection{The triangle and its three ends}
+Every determinant term has exponent equal to the sum of the chosen steps, since the representative vectors cancel. The Newton polygon of $f$ in $M$ is the triangle with vertices $(0,0),(n,0),(0,n)$, each vertex coming from exactly one permutation. In particular the constant coefficient is one. Put
+\[
+ \lambda_1(i,j)=i,\quad \lambda_2(i,j)=j,\quad \lambda_3(i,j)=-i-j,\qquad
+ d_\nu=\text{positive generator of }\lambda_\nu(M).
+\]
+The three values $d_\nu$ are respectively $\gcd(n,c),\gcd(n,b),\gcd(n,b-c)$. For example $bi+cj\equiv0$ is soluble for $j$ exactly when $\gcd(n,c)\mid i$. The length of the edge minimizing $\lambda_\nu$, measured in primitive steps of $M$, is $d_\nu$, because its primitive tangent step has ordinary lattice length $n/d_\nu$.
+
+The triangle cannot be a sum of two positive-dimensional lattice polygons in $M$. The edge directions of both summands must occur in the sum with the same outward normals, so a segment is impossible, and two triangular summands would be homothetic. Their three edge lengths would split the given lengths in a common ratio, impossible since $\gcd(d_1,d_2,d_3)=1$. As Newton polygons multiply by Minkowski addition, $f$ is irreducible. The torus curve $C^\circ$ is integral. The module $G$ gives a rank-one torsion-free sheaf on $C^\circ$. Indeed at $(f)$ the square presentation has determinant of valuation one, and the adjugate embeds its cokernel into a free module over $k[M]/(f)$.
+
+Complete $C^\circ$ by adding the points of the smooth projective model at which some monomial has nonzero order, leaving all torus singularities unchanged. Denote the integral projective curve so obtained by $C$. At an added point the minimum of the monomial orders in $f$ must occur at least twice. Thus the order functional is a positive multiple of one $\lambda_\nu/d_\nu$. Call the points with this normal $E_\nu$. For $P\in E_\nu$ write
+\[
+ \operatorname{ord}_P X^m=e_P\,\lambda_\nu(m)/d_\nu,\qquad e_P>0 .
+\]
+Then $\sum_{P\in E_\nu}e_P=d_\nu$. To see this choose a basis of $M$ giving a transverse monomial $x$ of height $d_\nu$ and a primitive tangent monomial $y$. After a monomial shift, $f$ in $k[x,y^{\pm1}]$ has specialization at $x=0$ of width $d_\nu$ in $y$. The intersection length there is $d_\nu$. It equals the sum of the orders of $x$ on the normalization, since the finite-length quotient of the normalization by the local ring has equal kernel and cokernel lengths under multiplication by $x$. This chart includes precisely these boundary branches. The three charts and normalization also give the construction of $C$ over $\F_q$ when $f$ is rational over that field.
+
+\section{Three filtrations and their saturation}
+For each $\nu$ define
+\[
+ G^\nu_t=\operatorname{span}_k\{s_u:\lambda_\nu(u)\ge t\}\ \subset G,\qquad t\in\mathbb Z.
+\]
+The convention is decreasing in $t$. For any period $m\in M$ one has $X^mG^\nu_t=G^\nu_{t+\lambda_\nu(m)}$.
+
+\begin{lemma}\label{fil}
+Each successive quotient $G^\nu_t/G^\nu_{t+1}$ has dimension one. Also
+\[
+ \dim_k\bigcap_{\nu=1}^3 G^\nu_{t_\nu}=\max(0,1-t_1-t_2-t_3).
+\]
+\end{lemma}
+\begin{proof}
+Unfolding the presentation over $k$, the symbols $s_{i,j}$ have just the first relations in \eqref{rec} for all $(i,j)$. Indeed the monomial translates of the finitely many generators and relations are indexed exactly by the full lattice. On any line $i=t$, the symbols span a free vector space on those symbols, and the next line embeds in it by expressing $s_{t+1,j}$ as a combination of $s_{t,j},s_{t,j+1}$ with two nonzero coefficients. To justify freeness, start with abstract free spaces on the lines. Each indicated map is injective by the extreme index of a finite combination. Their direct limit as $t$ decreases has precisely the unfolded presentation. The images have codimension one at each step since consecutive generators in the quotient are proportional with nonzero ratios and these relations on a line are consistent. Thus the line $i=t$ spans $G^1_t$. The identical argument holds for $j=t$ and for $-i-j=t$, using the two terms on a common line to express the single term on the next line.
+
+In particular each $s_u$ is nonzero in its corresponding successive quotient on every side. In the unique expression along $i=t_1$, the smallest $j$ determines the exact second level, since its term is the sole survivor at that level. Likewise the largest $j$ determines the exact third level. The intersection therefore has basis $s_{t_1,j}$ for $t_2\le j\le -t_1-t_3$.
+\end{proof}
+
+Fix an array class satisfying $\Fr=\rho^h$ up to rescaling, and choose $v\in\mathbb Z^2$ with $[v]=h$. There is a semilinear automorphism $\tau$ of $G$ covering $\Fr$ which takes $s_u$ to a nonzero multiple of $s_{u+v}$. In a fixed representative from Lemma~\ref{gauge} the scalar can be one by \eqref{rec}. Put $h_\nu=\lambda_\nu(v)$. Then
+\[
+ \tau G^\nu_t=G^\nu_{t+h_\nu},\qquad \gcd(h_\nu,d_\nu)=1.
+\]
+Indeed $v$ generates $\mathbb Z^2/M$, so the images of $v$ under the three primitive linear forms generate their respective cyclic quotients.
+
+\begin{lemma}\label{sat}
+Embed $G$ in the function field $k(C)$ by a choice of generic trivialization. For $P\in E_\nu$ put $m_{P,t}=\min\{\operatorname{ord}_P(z):0\ne z\in G^\nu_t\}$. These minima are finite, and
+\[
+ G^\nu_t=\{z\in G:\operatorname{ord}_P(z)\ge m_{P,t}\text{ for all }P\in E_\nu\}.
+\]
+At each step exactly one minimum increases by one, with all others unchanged. If $P_{\nu,t}$ denotes that point then
+\[
+ P_{\nu,t+d_\nu}=P_{\nu,t},\qquad
+ P_{\nu,t+h_\nu}=\Fr(P_{\nu,t}).
+\]
+In particular $E_\nu$ is one Frobenius orbit.
+\end{lemma}
+
+\begin{proof}
+Use the edge chart of the preceding section and abbreviate $d=d_\nu$. Write $U_t=G^\nu_t$. This is a finite module over the chart ring. Indeed the $d$ consecutive lines from $t$ to $t+d-1$ suffice under multiplication by $x$ and the powers of $y$, and each line has finitely many representatives modulo the tangent period. Inverting $x$ recovers $G$. This proves finiteness of the minima and
+\[
+ m_{P,t+d}=m_{P,t}+e_P .
+\]
+On the function field $\tau$ acts by coefficient Frobenius followed by multiplication by a fixed rational function. Thus the nonnegative increments $m_{P,t+1}-m_{P,t}$ are carried to the corresponding increments at $(\Fr(P),t+h_\nu)$. Their sum over $P$ is periodic with periods $d,h_\nu$, hence constant. Its sum over $d$ consecutive steps is $\sum e_P=d$. This proves the assertions about the unique increment. Every point occurs since $e_P>0$, and the jump indices are traversed by addition of $h_\nu$.
+
+Write $V_t$ for the module on the right side of the asserted equality. It is finite over the chart ring. In fact retain the original sheaf on the torus and extend at the boundary of this chart on its partial normalization using the indicated orders. Pushforward is finite since normalization of a curve of finite type over a field is finite. Then $V_t/U_t$ is finite and supported at $x=0$, so $V_{t+Nd}=x^N V_t\subset U_t$ for some $N$. At every step $U_i$ maps onto $V_i/V_{i+1}$, since this quotient embeds in the leading coefficient line of the sole moving point and a minimum is attained. Iterating from $t$ to $t+Nd$ proves $U_t=V_t$.
+\end{proof}
+
+\section{Recovering the presentation}
+Fix a polynomial $f$ occurring for some twist. For a chosen $h,v$ as above, choose three sequences of points satisfying the periodicity and Frobenius rules of Lemma~\ref{sat}, one sequence in each $E_\nu$. Each sequence is determined by its point at zero, which can be chosen arbitrarily in $E_\nu$. Indeed $E_\nu$ is one orbit, so all $e_P$ on it are equal and its cardinality divides $d_\nu$. The step $h_\nu$ generates $\mathbb Z/d_\nu$. Over a period each point occurs $e_P$ times.
+
+Write $D_\nu(0)=0$ and $D_\nu(i+1)-D_\nu(i)=P_{\nu,i}$ for all integers $i$. For $\mathbf t\in\mathbb Z^3$ set
+\[
+ D(\mathbf t)=\sum_\nu D_\nu(t_\nu),\qquad
+ \lambda(u)=(\lambda_1(u),\lambda_2(u),\lambda_3(u)),\quad
+ \mathbf h=\lambda(v).
+\]
+There are two useful identities,
+\begin{equation}\label{twists}
+ D(\mathbf t+\lambda(m))=D(\mathbf t)+\operatorname{div}X^m\ (m\in M),
+ \qquad D(\mathbf t+\mathbf h)=D(\mathbf h)+\Fr D(\mathbf t).
+\end{equation}
+The first follows by counting occurrences in full periods and the second follows by taking successive differences.
+
+\begin{proposition}\label{class}
+The rescaling classes with determinant $f$ fixed by $\rho^{-h}\Fr$ are in bijection with the choices of the three sequences and the isomorphism classes of rank-one torsion-free sheaves $\cA$ on $C$ satisfying
+\begin{equation}\label{lang}
+ \chi(\cA)=1,\qquad \Fr\cA\simeq\cA(-D(\mathbf h)).
+\end{equation}
+The module $G$ is the module of sections of $\cA$ over $C^\circ$.
+\end{proposition}
+
+\begin{proof}
+Starting with an array, take the sheaf given by $G$ on $C^\circ$. Extend it by the local orders $m_{P,0}$ of Lemma~\ref{sat} at the added smooth points, using the chosen generic trivialization. Denote this sheaf by $\cA$. Changing the trivialization gives an isomorphic sheaf and leaves the sequences unchanged. The identities $\tau G^\nu_t=G^\nu_{t+h_\nu}$ give the isomorphism in \eqref{lang} by the description of the boundary lattices. The two lemmas give
+\begin{equation}\label{counts}
+ H(\mathbf t)=H^0(C,\cA(-D(\mathbf t))),\qquad
+ \dim H(\mathbf t)=\max(0,1-\textstyle\sum t_\nu).
+\end{equation}
+Taking $t_1$ very negative and $t_2=t_3=0$ gives $\chi(\cA)=1$, by vanishing of $H^1$ in large degree along the ample divisor $\sum_{P\in E_1}e_P P$ and the exact sequences at smooth points.
+
+Conversely take the specified data. We first prove that \eqref{counts} is automatic. By \eqref{twists} and \eqref{lang}, the dimension of $H(\mathbf t)$ is unchanged by adding $\lambda(M)$ and $\mathbf h$. These generate the whole lattice of vectors of coordinate sum zero. Thus the dimension depends only on $l=-\sum t_\nu$, and we call it $H_l$. It is $l+1$ for $l$ large, by the same vanishing argument, and its increments are zero or one.
+
+Suppose $H_{-1}>0$. Then for some $l\ge-1$ we have $H_l=H_{l+1}>0$. Regard these spaces as subspaces of the space of rational sections. For every $\mathbf t$ at level $l$ the spaces indexed by $\mathbf t$ and $\mathbf t-\mathbf e_i+\mathbf e_j$ are contained in that indexed by $\mathbf t-\mathbf e_i$, so they are equal. All spaces at this level must coincide. In particular the same nonzero finite-dimensional space would be stable under multiplication by every monomial $X^m$, by \eqref{twists}. A nonconstant monomial exists by the boundary order formula. Its powers times a nonzero rational section are linearly independent, a contradiction. Thus $H_{-1}=0$ and the increment bound with eventual equality proves \eqref{counts}.
+
+Choose generators $s_u$ of the lines $H(\lambda(u))$, coherently under periods by $s_{u+m}=X^m s_u$. Each has exact level $\lambda_\nu(u)$ at each side, since raising any one required order gives a space of dimension zero. For $u=(i,j)$ the three sections indexed by $u,u+(1,0),u+(0,1)$ belong to $H(i,j,-i-j-1)$ of dimension two. They are pairwise independent by their different levels. Hence they satisfy \eqref{rec} with nonzero coefficients, unique up to the rescalings already allowed. The coefficients are periodic. The isomorphism in \eqref{lang} and \eqref{twists} carry the conjugate lines to those indexed by $u+v$, proving twisted invariance up to rescaling.
+
+To verify recovery, the sections $s_{t_1,j}$ for $t_2\le j\le-t_1-t_3$ form a basis of $H(\mathbf t)$ by their distinct second levels and \eqref{counts}. These spaces exhaust the sections on $C^\circ$ as all bounds decrease. Every finite relation among the resulting sections reduces by \eqref{rec} to one on a fixed line $i=t_1$, and there are no relations on that line. This proves that the module in the presentation is exactly the original module on the torus. Its determinant is $f$, since it vanishes on the integral curve, has the given Newton triangle and has constant term one. Keeping any one bound fixed and decreasing the others recovers the corresponding edge module by the same basis argument, permuting the three sides if necessary. These modules recover the chosen orders and points, since their sections generate the stalks on the affine normalized boundary charts. In the direction starting with an array each original $s_u$ already spans its line. Thus both constructions are inverse.
+\end{proof}
+
+\section{Comparing two generators}
+\begin{proof}[Proof of Theorem~\ref{thm}]
+Fix $f$ occurring for either generator. Pair the three sequences for $h$ and $h'$ by keeping their points at zero fixed. Denote the resulting divisor functions by $D,D'$, and use the chosen lifts to define $\mathbf h,\mathbf h'$. The divisor $D(\mathbf h)-D'(\mathbf h')$ has degree zero and is supported on smooth points. Its line bundle belongs to the connected Picard group, since differences of smooth points on an integral curve belong to that group.
+
+By Lang's theorem~\cite{langref} on the reduced identity component of the Picard scheme~\cite{pic}, a connected commutative algebraic group over $\F_q$, choose a line bundle $\cB$ in this component such that
+\[
+ \Fr\cB\otimes\cB^{-1}\simeq\OO_C\big(D(\mathbf h)-D'(\mathbf h')\big).
+\]
+Tensoring by $\cB$ takes \eqref{lang} to the corresponding condition for $h'$ and is invertible. Euler characteristic stays fixed by constancy in a connected flat family. Tensoring also preserves the dimension of the fiber at the torus identity, including at a singular point. If the identity lies off the curve both dimensions are zero. Proposition~\ref{class} and Lemma~\ref{gauge} give equal counts for the two generators on this $f$. Summing and undoing the reductions proves the result.
+\end{proof}
+
+\section{Consequences}
+
+\begin{corollary}\label{extension}
+Fix distinct residues $0,b,c$ modulo $n$ with $\gcd(n,b,c)=1$, using specific integer lifts. Fix any finite list of positive integers $d$. For each $a$ prime to all $nd$, let $\sigma=F^a$ and vary $(A,B)$ over $(\F_{q^n}^*)^2$. The joint distribution of the nullities of
+\[
+ X+A\sigma^b(X)+B\sigma^c(X)\quad\text{on }\F_{q^{nd}}
+\]
+for those $d$, together with the spectral determinant in degree $n$, is independent of $a$.
+\end{corollary}
+\begin{proof}
+The comparison preserves the restriction of the module to every finite subscheme of the torus up to isomorphism. Indeed a line bundle becomes trivial on a finite scheme, a disjoint union of spectra of Artinian local rings. This observation applies on the scheme-theoretic intersection with the curve.
+
+To see which finite scheme is needed, let $M'\subset M$ be the kernel of $u\mapsto bi+cj\bmod nd$ for $u=(i,j)$ and put $r=\gcd(nd,b,c)$. Here $r\mid d$ and $[M:M']=d/r$, by the orders of the two images. The matrix of the operator in the splitting by $\sigma$ has rows indexed modulo $nd$, with coefficient arrays periodic modulo $n$. The shifts $b,c$ give $r$ components. They are identical up to translation by multiples of $n$, because $\gcd(n,r)=1$. On the component of zero the relations are \eqref{rec} with $X^m=1$ for $m\in M'$. Thus the nullity is
+\[
+ r\dim_k\big(G\otimes_{k[M]} k[M/M']\big).
+\]
+The group algebra defines a finite subscheme even when the characteristic divides its order. The same comparison works for all $d$ at once.
+\end{proof}
+
+\begin{corollary}[Conjecture 15 of~\cite{notes}]
+For any $m\ge3$ the number of pairs $u,v\in\F_{2^m}$ satisfying
+\[
+ (u^{2^b}+u)(v^{2^c}+v)=(v^{2^b}+v)(u^{2^c}+u)
+\]
+depends only on the affine class of $\{0,b,c\}$ modulo $m$.
+\end{corollary}
+\begin{proof}
+Write $Q=2^m$ and $g=\gcd(m,b,c)$. Repeated positions make the equation identically true, so assume three distinct positions. Let $N$ count the pairs in the statement. Form the three-by-three matrix whose rows are $(1,u,v)$ and its two Frobenius transforms. Its rank is one for exactly $R=2^{2g}$ pairs and at most two for exactly $N$ pairs. Counting coefficient lists of linearized polynomials $L$ with the three positions, together with triples of roots $(x,y,z)$ and $x\ne0$, gives
+\[
+ \sum_j D_j(\{0,b,c\})(2^j-1)2^{2j}
+   =(Q-1)\big(RQ^2+(N-R)Q+(Q^2-N)\big).
+\]
+Indeed for fixed $x$ write $y=xu$, $z=xv$ and absorb the nonzero powers of $x$ into the three coefficients. The number of admissible coefficient lists is then $Q^{3-\mathrm{rank}}$. The left side is invariant by Theorem~\ref{thm}, and $g$ is invariant as the gcd of the differences with $m$. The coefficient of $N$ is nonzero, proving the claim.
+\end{proof}
+
+\subsection{Binary Moore triples in all dimensions}
+A set of $k$ distinct positions is a binary Moore set if every nonzero linearized polynomial supported on the set has binary kernel dimension at most $k-1$.
+
+\begin{corollary}\label{mooreall}
+For every $n\ge3$, the three-position binary Moore sets are exactly the translates of $\{0,a,2a\}$ with $\gcd(a,n)=1$. For $n\ge4$ the complements of these triples are exactly the Moore sets of cardinality $n-3$.
+\end{corollary}
+\begin{proof}
+A three-term progression with unit step has the property by Theorem~\ref{thm} and the ordinary degree bound for $\{0,1,2\}$. Conversely if a pair has difference with gcd at least three with $n$, the binomial with coefficients one on the pair has kernel dimension at least three. Thus all pairwise gcds are at most two. If none is one, translate so that all positions are even, with $n$ even. Take two elements independent over $\F_4$. Imposing that both be roots gives only two equations in three coefficients over $\F_{2^n}$. A nonzero solution has kernel containing their $\F_4$-span, of binary dimension four. The polynomial is nonzero as an operator since its degree is less than $2^n$. This excludes the case.
+
+With a unit difference, apply Theorem~\ref{thm} to reduce to $\{0,1,t\}$, $2\le t<n$. When $n$ is even we can ensure $t$ is even by replacing $t$ by $1-t\bmod n$ if needed. In all cases $\gcd(t-1,n)=1$, since this gcd is odd and at most two. Now for each $v\in\F_{2^n}$ the map
+\[
+ L_v(X)=X^{2^t}+vX^2+(1+v)X
+\]
+has $0,1$ as roots and at most four roots in total. The derivative at one of the power $2^t-1$ at $x\ne0,1$ is $(x^{2^t}+x)/(x^2+x)$, so a value $v$ is attained on at most one such pair $\{x,x+1\}$. The special pair $\{0,1\}$ gives $v=1$, for which $L_1$ has only the two binary roots by the gcd condition. Hence this power is APN. The single-run classification~\cite{runs,cheng} leaves $t=2$ in even dimension and $t=2,(n+1)/2,n-1$ in odd dimension. Each gives a progression with unit step.
+
+For completeness, use the pairing of binary operators $(A,B)\mapsto\operatorname{tr}_{\rm mat}(AB^*)$, where $*$ is adjoint for the field trace form. The spaces of operators with complementary supports are orthogonal complements. Indeed over the algebraic closure the embeddings diagonalize multiplication and turn Frobenius into a cyclic permutation. Distinct positions thus have disjoint matrix diagonals, and the trace form becomes the dot product. For a $k$-position space the Moore property says precisely that restriction to each $k$-dimensional subspace $U$ is injective, hence bijective by dimension. Its failure for some $U$ is equivalent to a nonzero element $B$ of the orthogonal complement with $\operatorname{im}(B^*)\subset U$, since these give the linear functionals factoring through restriction to $U$. This is equivalent to a nonzero complementary operator of rank at most $k$, exactly the failure of the complementary Moore property. Apply this for $k=3$.
+\end{proof}
+
+
+This answers the question for triples of positions, including composite and even dimensions. The classification of APN powers with arbitrary binary support needs additional input beyond this symmetry.
+
+\begin{thebibliography}{9}
+\bibitem{notes} \emph{Two families of APN exponents and one Moore code}, supplied manuscript, Conjectures 6 and 15.
+\bibitem{spectral} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/spectral}{Affine invariance for trinomial supports}, companion research draft.
+\bibitem{counter} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/affine-counterexample}{A four-position counterexample}, companion research draft.
+\bibitem{runs} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-V}{APN powers with one run}, Report V, Theorem 1.
+\bibitem{cheng} K. Cheng and J. Hu, \href{https://arxiv.org/abs/2612.01066v1}{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$}, arXiv:2612.01066v1 (2026), odd dimensions.
+\bibitem{pic} S. L. Kleiman, \href{https://arxiv.org/abs/math/0504020}{The Picard scheme}, \emph{Fundamental Algebraic Geometry}, Mathematical Surveys and Monographs 123 (2005).
+\bibitem{langref} S. Lang, Algebraic groups over finite fields, \emph{American Journal of Mathematics} 78 (1956), 555--563.
+\end{thebibliography}
+\end{document}
+

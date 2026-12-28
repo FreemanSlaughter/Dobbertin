@@ -1,0 +1,7 @@
+n=4: 3 supports containing 0, all 4096 coefficient lists per support, 45 full-support gauge classes summed across supports, 2 unit multipliers. OK
+n=6: 10 supports containing 0, all 262144 coefficient lists per support, 756 full-support gauge classes summed across supports, 2 unit multipliers. OK
+n=8: 21 supports containing 0, all 16777216 coefficient lists per support, 6885 full-support gauge classes summed across supports, 4 unit multipliers. OK
+n=30, S=(0,2,27), coefficients in F_(2^10), 1023 gauge classes (107 Frobenius orbits), 8 unit multipliers, 59 joint determinant/norm/nullity bins. OK
+  Nullity frequencies per gauge class: [(0, 201), (1, 392), (2, 240), (3, 130), (4, 55), (5, 5)]
+n=30, S=(0,2,27), coefficients in F_(2^15), 32767 gauge classes (2191 Frobenius orbits), 8 unit multipliers, 305 joint determinant/norm/nullity bins. OK
+  Nullity frequencies per gauge class: [(0, 9391), (1, 9298), (2, 11338), (3, 2430), (4, 275), (5, 35)]
