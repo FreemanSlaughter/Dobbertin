@@ -1,0 +1,6 @@
+n=5, r=1, t=3, e=1, 961 arrays, 136 with vertical fiber at x=1 per generator
+n=5, r=2, t=3, e=1, 30752 arrays, 3481 with vertical fiber at x=1 per generator
+n=5, r=1, t=2, e=2, 30752 arrays, 3481 with vertical fiber at x=1 per generator
+n=7, r=1, t=3, e=1, 16129 arrays, 736 with vertical fiber at x=1 per generator
+n=7, r=2, t=4, e=0, 16256 arrays, 0 with vertical fiber at x=1 per generator
+n=7, r=e=2, t=4, repeated vertical fiber, generic coranks 1 and 2 verified

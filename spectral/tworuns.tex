@@ -1,0 +1,105 @@
+\section{Unions of two intervals}
+\label{sec:runs}
+
+There is a larger class of supports for which the argument still works. We include a proof because the spectral curve can now be reducible.
+
+\begin{theorem}\label{thm:runs}
+Let $n$ be an odd prime. Suppose $S$ is an affine image modulo $n$ of
+\[
+ \{0,1,\ldots,r\}\ \cup\ \{t,t+1,\ldots,t+e\},
+ \qquad 0\le r<t,\qquad e\ge0,\qquad t+e<n .
+\]
+Then $D_j(aS+b)=D_j(S)$ for every $j$, every unit $a$, and every $b$ modulo $n$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Reduction to nonzero endpoints.}
+We vary the generator $\sigma=F^a$ in the ordered support of the theorem. For an interval alone the result follows from the usual Moore rank bound. A nonzero $\sigma$-polynomial of degree $d<n$ has kernel dimension at most $d$. Indeed, substituting $uX$ for a nonzero root $u$ makes the coefficients sum to zero, allowing right factorization through $\sigma-1$. Induct using $\ker(\sigma-1)=\F_2$. On an interval of length $m$, each given collection of $i\le m-1$ independent arguments imposes $i$ independent conditions over $K$ on the coefficients, by applying that bound to the first $i$ positions. Counting ordered independent $i$-tuples of roots for $0\le i<m$, subtracting the zero polynomial, gives a triangular system for the kernel counts with diagonal entries $|\mathrm{GL}_i(2)|$. Thus their distribution is independent of $a$.
+
+For two intervals require all endpoint coefficients to be nonzero, allowing arbitrary interior coefficients. After treating this case, inclusion-exclusion on the events that individual endpoint coefficients vanish gives the theorem by induction on the size of the support. Each such deletion shortens one of the intervals or removes it.
+
+Normalize the coefficients at $0,t$ to one by scaling the input and output, as in Section 2 but using $\sigma^t$. There are $(|K|-1)^2$ original lists for each normalized list. Use arrays $A_{ij},B_{il}$ with row index $i$ cyclic modulo $n$ and column indices $0\le j\le r$, $0\le l\le e$, subject to
+\[
+ A_{i0}=B_{i0}=1,\qquad A_{ir}B_{ie}\ne0 .
+\]
+The array of conjugates of a normalized coefficient list consists of its $\sigma^i$-transforms in row $i$. These are precisely the arrays with $\Fr=\rho^h$ in the sense of \eqref{twist}, where $\rho$ shifts rows and $h=a^{-1}\bmod n$. As before, we will preserve the determinant and the corank at $(1,1)$ for each such twist.
+
+\textbf{The matrix and projective curve.}
+Over the $x$-torus introduce a projective parameter $[y:z]$ and write $w=z/y$. Form the matrix
+\[
+ M=y\sum_{j=0}^r\operatorname{diag}(A_{ij})T(x)^j
+   +z\sum_{l=0}^e\operatorname{diag}(B_{il})T(x)^{t+l}.
+\]
+Let $f=\det M$, fixed throughout the argument. For a twisted array it is defined over $\F_2$ by invariance under simultaneous cyclic shift. A term $x^u y^{n-b}z^b$ satisfies
+\[
+ tb\le nu\le rn+(t+e-r)b .
+\]
+The coefficient of $y^n$ has constant term one and degree $r$ in $x$, by taking all zero or all maximal steps. Similarly the coefficient of $z^n$ is $x^t\beta(x)$ with $\beta(0)=1$ and $\deg\beta=e$.
+
+The valuation argument of Lemma~\ref{curve} makes $f(x,1,w)$ irreducible over $k(x)$, with valuations of $w$ equal to $-t/n$ at zero and $(t+e-r)/n$ at infinity. Both denominators are exact since $n$ is prime. Over the $x$-torus write $f=\psi(x)f_0$ where $\psi$ is the monic common divisor of its coefficients in $y,z$, and $f_0$ is primitive. Thus the curve $C^\circ$ cut out by $f$ in $\mathbb G_m\times\mathbb P^1$ has one integral component dominating the $x$-line and a possibly empty vertical part
+\[
+ V=\{\psi(x)=0\}\times\mathbb P^1.
+\]
+We retain the multiplicities of the roots of $\psi$. The intersection of the two parts is finite, since $f_0$ is primitive. The subschemes form a scheme-theoretic union by coprimality of $f_0$ and $\psi$.
+
+Complete the curve by normalizing only over $x=0,\infty$, adding the two smooth points $P,Q$ on the dominating component. Write $C$ for the result, $C_0$ for the completed integral component and $\pi:C\to\mathbb P^1$ for the $x$-projection. The construction is over $\F_2$, $\operatorname{div}(x)=n(P-Q)$, and $w$ has orders $-t,t+e-r$ at these points. The projection is finite away from the vertical fibers. Let $D$ be the divisor $y=0$ inside $C^\circ$, regarded as a divisor on $C$ supported there. It is Cartier since no component lies in $y=0$, and has length $e$ by the coefficient $x^t\beta(x)$.
+
+\textbf{The sheaf and two vanishing conditions.}
+Take the cokernel $\cA$ of the row relations given by $M$ on $\mathbb G_m\times\mathbb P^1$, with exact presentation
+\[
+ 0\longrightarrow\OO(-1)^n\xrightarrow{M^{\mathsf T}}\OO^n
+    \longrightarrow\cA\longrightarrow0 .
+\]
+The twists refer to the projective parameter $[y:z]$. This is a sheaf on $C^\circ$ by the determinant identity. At the generic point of each component, its length over the ambient discrete valuation ring is the multiplicity of that component in $f$, by elementary divisors. It has no nonzero subsheaf of finite support. Indeed locally the adjugate embeds it into a free module on the curve, since $\operatorname{adj}(M^{\mathsf T})v=fu$ implies $v=M^{\mathsf T}u$ over the ambient local ring. A hypersurface in a smooth surface has no embedded points.
+
+On the $x$-torus the presentation and its twist by $\OO(-1)$ give
+\[
+ \pi_*\cA\simeq\OO^n,\qquad \pi_*(\cA(-D))\simeq\OO^n,\qquad
+ R^1\pi_*\cA=R^1\pi_*(\cA(-D))=0
+\]
+by the cohomology of $\OO,\OO(-1),\OO(-2)$ on $\mathbb P^1$. The quotient $\cA/\cA(-D)$ has length $e$, since restricting the presentation to $y=0$ gives a square matrix of determinant $x^t\beta(x)$ on the $x$-torus. The standard sections $s_0,\ldots,s_{n-1}$ generate $\cA$ on $C^\circ$. Put $s_{i+n}=x s_i$. The $s_i$ for all integers form a $k$-basis of global sections over $C^\circ$. No nonzero such section is supported on $V$, by freeness of the pushforward.
+
+Extend the sheaf over $P,Q$ as before with $s_0$ of orders $0,-1$. The orders of $s_i$ are again $i,-i-1$. Indeed the relations are
+\begin{equation}\label{eq:runrelation}
+ \sum_{j=0}^r A_{ij}s_{i+j}=w\sum_{l=0}^e B_{il}s_{i+t+l}.
+\end{equation}
+At $P$ a minimum of $\operatorname{ord}_P(s_i)-i$ propagates from $i$ to $i+t$. At $Q$ a minimum of $\operatorname{ord}_Q(s_j)+j+1$ propagates from $j=i+r$ to $i+t+e$. This follows by comparing the orders of the two endpoint terms of smallest possible order, as in \eqref{orders}. The two increments $t,t+e-r$ are units modulo $n$. The same basis argument therefore gives $h^0(C,\cA((i+d)Q-iP))=d$ for $d\ge0$. For large multiples $d=mn$, the first cohomology of $\cA(dQ)$ vanishes by $R^1\pi_*\cA=0$ and Serre vanishing applied to $(\pi_*\cA)(m)$, since $nQ$ is the pullback of infinity. Hence $\chi(\cA)=0$. The row shift tensors this class by $\cL=\OO_C(Q-P)$, as seen by shifting the sections.
+
+\textbf{A line bundle implementing the change of twist.}
+For units $h,h'$ choose a line bundle $\cB$ on $C$ trivial on $V$, of degree zero on $C_0$, with
+\begin{equation}\label{eq:langruns}
+ \Fr(\cB)\otimes\cB^{-1}\simeq\cL^{h'-h}.
+\end{equation}
+Here are details when $V$ is nonempty. First solve \eqref{eq:langruns} on the integral curve $C_0$ using Lang's theorem as in Theorem~\ref{main}. On $V$ take the trivial bundle, using the natural trivialization of $\cL$ there. Glue these bundles along the finite scheme $Z=C_0\cap V$ by an isomorphism of their restrictions. Such an isomorphism exists since line bundles on a finite scheme over $k$ are trivial. The chosen Frobenius isomorphisms on the two parts may differ under this identification by a unit in $H^0(Z,\OO_Z)^*$. Multiplying the gluing isomorphism by a unit $b$ changes the discrepancy by $\Fr(b)/b$ or its inverse. This map is surjective by Lang's theorem, since the units of the finite algebra form a connected algebraic group over $\F_2$ after descent by the given model of $Z$. Indeed they form the open where the determinant of multiplication is nonzero in the affine space of the algebra. Thus we can glue compatibly. The gluing on this closed union gives a line bundle, as can also be checked locally by lifting the identifying unit from the intersection to one side.
+
+Such a $\cB$ is trivial over the inverse image of a neighborhood of the vertical fibers. Extend the chosen generator on $Z$ to a section over $C_0\setminus\{P,Q\}$, which is affine. It glues to the chosen generator on $V$. The glued section is nonvanishing along $V$, and removing the images of its finitely many zeros elsewhere proves the assertion.
+
+\textbf{Automatic vanishing after translation.}
+Starting from an array twisted by $h$, set $\cA'=\cA\otimes\cB$. Its Euler characteristic is zero. To see this, take the quotient of $\cA$ on $C_0$ modulo torsion. This is rank one and torsion-free on $C_0$, and the kernel of the quotient map is supported on $V$. Tensoring by $\cB$ preserves the Euler characteristic of the quotient by degree zero, and preserves the kernel up to isomorphism by local triviality near $V$. Also $\Fr(\cA')\simeq\cA'\otimes\cL^{h'}$. The sheaf
+\[
+ \mathcal J=\cA'(-D+eQ)
+\]
+has the same twisted Frobenius property and Euler characteristic zero, by the length calculation at $D$. For both $\mathcal F=\cA',\mathcal J$, the sheaf $\pi_*\mathcal F$ is torsion-free and $R^1\pi_*\mathcal F=0$, by the previous pushforwards near vertical fibers and finiteness elsewhere. The evaluation map $\pi^*\pi_*\cA'\to\cA'$ is surjective on $C^\circ$, again by the presentation near vertical fibers and finiteness elsewhere.
+
+For either $\mathcal F$ the dimension $H(d)=h^0(C,\mathcal F((i+d)Q-iP))$ is independent of $i$ by the twisted Frobenius property. It equals $d$ for large multiples of $n$ by the pushforward argument. As in Lemma~\ref{automatic}, a positive value of $H(0)$ forces a nonzero finite-dimensional space stable under multiplication by $x$. This is impossible, since $\pi_*\mathcal F$ is torsion-free and so every nonzero section on $C^\circ$ is nonzero on the dominating component. We conclude $H(0)=0$, and the increments give $H(d)=d$ for all $d\ge0$.
+
+\textbf{Recovering the array.}
+For each $i$ choose $s'_i\ne0$ in the line of sections of $\cA'((i+1)Q-iP)$ with $s'_{i+n}=x s'_i$. As before their orders at $P,Q$ are exactly $i,-i-1$. Consecutive blocks of length $d$ form bases of the corresponding spaces of dimension $d$, so all these sections span the sections over $C^\circ$. They generate the sheaf there by the preceding evaluation property and affineness of the $x$-torus.
+
+In the block $s'_{i+t},\ldots,s'_{i+t+e}$ there is up to scalar a unique combination vanishing along $D$. Indeed this subspace is
+\[
+ H^0(C,\mathcal J((i+t+1)Q-(i+t)P)),
+\]
+of dimension one. Omitting either endpoint leaves no such nonzero section, by the same dimension formula with $d=0$. Multiplying the chosen combination by $w$ gives a section regular on $C^\circ$, since its pole divisor there is canceled. Its orders at $P,Q$ are $i,-i-r-1$ respectively, so it is a linear combination of $s'_i,\ldots,s'_{i+r}$ with both endpoint coefficients nonzero. We obtain homogeneous relations as in \eqref{eq:runrelation} with periodic coefficients, for now normalizing only $A_{i0}=1$.
+
+The resulting presentation maps onto $\cA'$ on $C^\circ$ by generation. Its determinant $f'$ is nonzero by the $y^n$ coefficient. At each generic point of the curve the length of the new cokernel over the ambient discrete valuation ring is at least that of $\cA'$, which equals the multiplicity in $f$. Thus $f$ divides $f'$ in $k[x,x^{-1},y,z]$, including all vertical multiplicities. Both have degree $n$ in $y,z$, so their quotient is a Laurent polynomial in $x$. The $y^n$ coefficients of both have constant term one and degree $r$, forcing the quotient to be one. Comparing the $x^tz^n$ coefficient gives $\prod_i B_{i0}=1$. Rescale the sections periodically by $s'_i\mapsto c_i s'_i$ with $c_{i+t}/c_i=B_{i0}$. This normalizes $B_{i0}=1$ and leaves only a common scalar freedom since $t$ is a unit.
+
+The surjection of the new cokernel onto $\cA'$ is now an isomorphism at each generic point by equality of lengths. Its kernel vanishes by the absence of subsheaves of finite support, as proved using the adjugate. The orders at $P,Q$ give the desired extension there as well. The recovery is unique and commutes with shift and conjugation of coefficients, hence gives a twisted array for $h'$. Tensoring by $\cB^{-1}$ reverses the construction. The fiber dimension at $x=w=1$ is preserved, proving the claimed corank distribution for normalized arrays. The initial reductions conclude the proof.
+\end{proof}
+
+\begin{corollary}
+For an odd prime $n$, affine invariance of $D_j$ holds for every four-element set in $\mathbb Z/n$ with a repeated nonzero ordered difference.
+\end{corollary}
+\begin{proof}
+If the equal differences share an endpoint the set contains a three-term progression, giving $r=2,e=0$ after affine change. Otherwise the two disjoint pairs of equal difference give $r=e=1$.
+\end{proof}
