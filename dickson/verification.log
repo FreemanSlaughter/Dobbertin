@@ -1,8 +1,8 @@
-n= 3  tested b= 2  K=   -5  Sigma=   -6  J=   -4
-n= 5  tested b= 4  K=   11  Sigma=   10  J=   12
-n= 7  tested b= 6  K=  -13  Sigma=  -14  J=  -12
-n= 9  tested b= 6  K=   -5  Sigma=   -6  J=   -4
-n=11  tested b=10  K=   67  Sigma=   66  J=   68
-n=13  tested b=12  K= -181  Sigma= -182  J= -180
-n=15  tested b= 8  K=  275  Sigma=  274  J=  276
-n=17  tested b=16  K= -101  Sigma= -102  J= -100
+n= 3  tested b= 2  K=   -5  Sigma=   -6  J=   -4  G=    7
+n= 5  tested b= 4  K=   11  Sigma=   10  J=   12  G=   -9
+n= 7  tested b= 6  K=  -13  Sigma=  -14  J=  -12  G=  -41
+n= 9  tested b= 6  K=   -5  Sigma=   -6  J=   -4  G=    7
+n=11  tested b=10  K=   67  Sigma=   66  J=   68  G=   23
+n=13  tested b=12  K= -181  Sigma= -182  J= -180  G=  -25
+n=15  tested b= 8  K=  275  Sigma=  274  J=  276  G=  567
+n=17  tested b=16  K= -101  Sigma= -102  J= -100  G=  647

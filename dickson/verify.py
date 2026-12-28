@@ -42,6 +42,7 @@ def verify(n, p):
         chi.append(1-2*z)
 
     K = sum(chi[x ^ power(x, -1)] for x in range(1, q))
+    G = sum(chi[power(x, 3) ^ power(x, -1)] for x in range(1, q))
     tests = 0
     for b in range(1, n):
         if gcd(n, b) != 1:
@@ -89,10 +90,11 @@ def verify(n, p):
                 count += bool(hits)
             assert 4*count == q+4-3*J
 
-        # This comparison remains conjectural outside the finite checks.
+        # Compare both sums of Helleseth and Li's Open Problem 6.
+        assert G == sum(chi[power(x, r+1) ^ power(x, -1)] for x in range(1, q))
         assert J == 1 + K
         tests += 1
-    print(f"n={n:2d}  tested b={tests:2d}  K={K:5d}  Sigma={K-1:5d}  J={K+1:5d}")
+    print(f"n={n:2d}  tested b={tests:2d}  K={K:5d}  Sigma={K-1:5d}  J={K+1:5d}  G={G:5d}")
 
 
 if __name__ == '__main__':

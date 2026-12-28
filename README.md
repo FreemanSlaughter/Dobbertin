@@ -16,10 +16,11 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Affine counterexample](affine-counterexample/proof.pdf) | Dimension 17 disproves affine invariance for four positions | [Two checks and census](affine-counterexample/) |
 | [Moore triples](moore-triples/triples.pdf) | Three-element Moore sets in every prime dimension and an asymptotic classification at each fixed size | [71,113 witnesses and proof](moore-triples/) |
 | [Cubic denominator](cubic-ratios/ratios.pdf) | APN classification of (2^b + 1)/3 in every odd degree | [559 witnesses and proof](cubic-ratios/) |
-| [Cubic progressions](dickson/progressions.pdf) | A permutation proof and an equivalent Dickson sum for the progression moment problem | [Identities and checks](dickson/) |
+| [Cubic progressions](dickson/progressions.pdf) | Proof of the progression moment formula and both exponential sum identities for coprime steps in odd degree | [Identities and checks](dickson/) |
 | [Spectral curves](spectral/spectral.pdf) | Affine invariance of trinomial kernel distributions and exact equality of the six candidate ranks | [Proof and finite checks](spectral/) |
 | [Gold ratios](cubic-ratios/large.pdf) | Ratios of Gold exponents when one index a satisfies n > 52a + 125 in prime degree | [Proof](cubic-ratios/) |
 | [Weight three](weight-three/weight.pdf) | Kasami and Welch classification in prime dimension | [Proof and 203,642 collisions](weight-three/) |
+| [Jacobi matrices](jacobi/jacobi.pdf) | Joint Gold and inverse trace distributions in characteristic two | [Proof and checks](jacobi/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

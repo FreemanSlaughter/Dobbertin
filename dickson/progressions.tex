@@ -16,7 +16,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
-\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 \newcommand{\F}{\mathbb F}
@@ -28,11 +28,11 @@
 \begin{document}
 {\huge\bfseries\color{ink} Cubic progressions and Dickson sums\par}
 \vspace{5pt}
-{\large\color{teal} A reduction of the progression moment conjecture\par}
+{\large\color{teal} Two exponential-sum identities from the spectral curve of a trinomial\par}
 \vspace{5pt}
 Freeman Slaughter \quad University of South Florida \quad \texttt{fslaughter@usf.edu}
 
-\section{An exact reduction}
+\section{The two identities}
 Let $n\ge3$ be odd, $q=2^n$, $K=\F_q$ and $1\le b<n$ with $\gcd(b,n)=1$. Put $r=2^b$, $\sigma(x)=x^r$, $T=\Tr_{K/\F_2}$ and $\chi(x)=(-1)^{T(x)}$. Write $A^{1+\sigma}=A A^\sigma$ and let $h$ be the inverse of $r+1$ modulo $q-1$. This inverse exists because $n$ is odd. Set $0^{-h}=0$.
 
 For $d=1+r+r^2$ let $\Delta(x)=x^d+(x+1)^d$ and let $N_b$ count $u\in K\setminus\F_2$ for which $\Delta(x+u)=\Delta(x)$ has a solution. Let
@@ -40,23 +40,26 @@ For $d=1+r+r^2$ let $\Delta(x)=x^d+(x+1)^d$ and let $N_b$ count $u\in K\setminus
  \Phi_b(u)=\frac{(u^2+u)^\sigma}{(u+u^\sigma)^{1+\sigma}},\qquad
  \Sigma_b=\sum_{u\in K\setminus\F_2}\chi(\Phi_b(u)).
 \]
+Define the exponential sums
+\[
+ \mathcal K=\sum_{x\in K^*}\chi(x+x^{-1}),\quad
+ G_b=\sum_{x\in K^*}\chi(x^{1+\sigma}+x^{-1}),\quad
+ J_b=\sum_{x\in K}\chi\big((x^3+x)^{-h}\big).
+\]
 \begin{theorem}\label{thm:main}
-Put $D_3(X)=X^3+X$ and
-$J_b=\sum_{x\in K}\chi(D_3(x)^{-h})$. Then
+For every odd $n\ge3$ and every $b$ coprime to $n$,
 \[
- \Sigma_b=J_b-2,\qquad N_b=\frac{q+4-3J_b}{4}.
+ \boxed{\ \Sigma_b=\mathcal K-1,\qquad G_b=G_1\ } .
 \]
-If $R_b(Q)$ counts the solutions in $K$ of $t^\sigma(1+t)=Q$, then also
+Consequently
 \[
- \Sigma_b=2\sum_{\substack{Q\in K^*\\R_b(Q)=1}}\chi(Q).
+ N_b=\frac{q+1-3\mathcal K}{4}.
 \]
+The Dickson sum also satisfies $J_b=1+\mathcal K$.
 \end{theorem}
-In particular the conjecture $\Sigma_b=\mathcal K-1$ from \emph{Two families of APN exponents and one Moore code}, Conjecture 61, becomes
-\[
- J_b=1+\mathcal K,\qquad
- \mathcal K=\sum_{x\in K^*}\chi(x+x^{-1}).
-\]
-This note leaves that equality open in general. The APN exclusion itself is already established for these progressions in Report II. We also give a proof of the permutation property called Observation 63 in the same manuscript, or Observation 15 in \emph{APN power functions and Moore exponent sets}. This polynomial belongs to the M\"uller--Cohen--Matthews family.
+The boxed identities answer Open Problem 6 in Helleseth and Li~\cite{HL}, arising from work of Johansen, Helleseth and Kholosha~\cite{JHK}. In the notation of Liu, Harrison and Luo~\cite[Definition 3 and Conjectures 2, 4]{LHL}, $K'_n=1+\Sigma_b$ because the term at $1$ is included with phase zero. Their paper treats the case $b=3$. The assertion about $G_b$ here is for odd $n$ and $\gcd(b,n)=1$. We do not use the more general statement of their Conjecture 2.
+
+The first equality is also Conjecture 61 of \emph{Two families of APN exponents and one Moore code}~\cite{notes}. Our proof uses the spectral invariance theorem of the companion note~\cite{spectral}. The second equality follows from two coefficients of the same spectral polynomial. The final sections derive an additional identity involving the Dickson polynomial $D_3(X)=X^3+X$ by an independent character calculation.
 
 \subsection*{The starting identity}
 We reproduce the reduction in the supplied manuscript for clarity. With $P=1+x+x^\sigma$ one has $\Delta(x)=P^{1+\sigma}+(x^2+x)^\sigma$. Fix $u\notin\F_2$ and write $A=u+u^\sigma$, $c=(\Delta(u)+\Delta(0))/A^{1+\sigma}$. The collision condition becomes
@@ -67,14 +70,14 @@ Indeed $x+x^\sigma$ ranges over all trace-zero elements. Since $T(u^\sigma(y+y^\
 
 Replacing $u$ by $u+1$ leaves $c$ unchanged, and replacing $u$ by $1/u$ multiplies $c$ by $u^\sigma$. For the latter, the numerator is the sum of $d$th powers on the plane $\langle1,u\rangle_{\F_2}$ and scales by $u^{-d}$, while the denominator scales by $u^{-(1+r)^2}$. Thus on the orbit under these two operations the six arguments split into pairs with traces $T(c),T(u^\sigma c),T((u+1)^\sigma c)$ summing to zero. Each orbit has six elements because $K$ contains no $\F_4$. Either all three traces vanish or exactly two equal one, giving orbit contributions $(6,-6)$ or $(0,2)$ to $(N_b,\Sigma_b)$. Consequently $4N_b=q-2-3\Sigma_b$.
 
-We may assume $b$ odd. Indeed replacing $b$ by $n-b$ preserves $\Sigma_b$ since applying $\inv$ inside the trace gives the symmetric argument
+For $Q\in K^*$ let $R_b(Q)$ denote the number of solutions $t\in K$ of $t^\sigma(1+t)=Q$. For the first identity and the Dickson sum we may assume $b$ odd. Indeed replacing $b$ by $n-b$ preserves $\Sigma_b$ since applying $\inv$ inside the trace gives the symmetric argument
 \[
  \frac{u^2+u}{(u+u^\sigma)(u+u^{\inv})}.
 \]
 It preserves $J_b$ since the corresponding inverse exponent is $rh$ modulo $q-1$. It preserves $R_b(Q)$ as well, since the two equations are interchanged by $t\mapsto1+t^\sigma$.
 
 \section{The M\"uller--Cohen--Matthews substitution}
-Assume $b$ odd. Put $L_b(v)=\sum_{i=0}^{b-1}v^{2^i}$. This map is invertible because $L_b(v)^2+L_b(v)=v+v^\sigma$ and $L_b(1)=1$.
+Assume $b$ odd. The following lemma includes the permutation assertion of Observation 63 in~\cite{notes}, also Observation 15 in~\cite{notes2}. The polynomial is a member of the M\"uller--Cohen--Matthews family. Put $L_b(v)=\sum_{i=0}^{b-1}v^{2^i}$. This map is invertible because $L_b(v)^2+L_b(v)=v+v^\sigma$ and $L_b(1)=1$.
 \begin{lemma}\label{lem:mcm}
 The map
 \[
@@ -126,7 +129,67 @@ Finally $v=u^2+u$ ranges twice over the nonzero trace-zero elements as $u$ range
          =2\sum_{Q\in K^*}[R_b(Q)=1]\chi(Q).
 \]
 
+
+\section{Applying spectral invariance}
+\subsection*{The generalized Kloosterman sum}
+
+We recall the precise result used from~\cite[Corollary 5]{spectral}. For $a$ coprime to $n$, set $\tau(x)=x^{2^a}$. For $c$ ranging over $K^*$, the joint distribution of
+\[
+ \left(T(c),\quad\dim_{\F_2}\ker(X\mapsto X+X^\tau+cX^{\tau^2})\right)
+\]
+is independent of $a$. This is the case $t=2$ of that corollary, whose conditions on $t$ hold because $n$ is odd.
+
+Apply $\sigma$ to $M_Q(X)=0$ and divide by $Q$ to obtain
+\[
+ X+Q^{-1}X^\sigma+(Q^\sigma/Q) X^{\sigma^2}=0.
+\]
+Choose $\lambda\in K^*$ with $\lambda^\sigma/\lambda=Q$. This is possible since $\gcd(b,n)=1$. The substitution $X=\lambda Y$ and division by $\lambda$ give
+\[
+ Y+Y^\sigma+cY^{\sigma^2}=0,\qquad c=(Q^\sigma)^2.
+\]
+Here $Q\mapsto c$ is a bijection of $K^*$ and $T(Q)=T(c)$. We have shown above that $R_b(Q)=1$ precisely when the kernel has dimension one. Hence the spectral result shows
+\[
+ \Sigma_b=2\sum_{\substack{Q\in K^*\\R_b(Q)=1}}\chi(Q)=\Sigma_1 .
+\]
+For $b=1$ the argument $\Phi_1(u)$ is $1/(u^2+u)$. Thus
+\[
+ \Sigma_1=\sum_{v\ne0}(1+\chi(v))\chi(1/v)=\mathcal K-1.
+\]
+This proves the first equality and the formula for $N_b$.
+
+\begin{corollary}
+For odd $n\ge3$ and $\gcd(b,n)=1$, the progression power $x\mapsto x^{1+2^b+2^{2b}}$ is APN exactly when $n=5$.
+\end{corollary}
+\begin{proof}
+By homogeneity, APN is equivalent to $N_b=0$. The Weil bound $|\mathcal K|\le2\sqrt q$ gives $N_b\ge(q+1-6\sqrt q)/4>0$ for $n\ge7$. In the two smaller cases direct summation gives $\mathcal K=-5$ for $n=3$ and $\mathcal K=11$ for $n=5$.
+\end{proof}
+
+\subsection*{The sum with phase $x^{1+\sigma}+x^{-1}$}
+We return to any $b$ coprime to $n$. The proof of~\cite[Theorem 1]{spectral} establishes invariance of the distribution of the entire polynomial
+\[
+ f_c(X,w)=\det\!\left(I+D(X)+w\operatorname{diag}(c_i)D(X)^2\right),
+ \quad c_i=c^{\sigma^i},\quad c\in K^*,
+\]
+where $D(X)$ shifts an $n$-vector to the left and replaces the last entry by $X$ times the original first entry. Thus we may compare any coefficients simultaneously.
+
+Put $l=(n-1)/2$. The two needed coefficients are
+\[
+ [Xw]f_c=T(c),\qquad
+ [Xw^l]f_c=T\left(\prod_{j=0}^{l-1} c^{\sigma^{2j}}\right).
+\]
+Indeed a permutation contributing to the coefficient of $X$ has total forward displacement $n$, counting steps of lengths zero, one and two. Each nonconstant cycle has displacement a positive multiple of $n$. Thus there is a single such cycle, going once around the circle. A step of length two skips a fixed point. With one step of length two its starting position determines all other steps, giving the first formula. With $l$ steps of length two there is one unit step. Starting right after that unit step, the successive double steps start at $i,i+2,\ldots,i+2l-2$, cyclically. This gives the second formula.
+
+The power $x\mapsto c=x^{1+\sigma}$ permutes $K^*$. With this parametrization
+\[
+ \prod_{j=0}^{l-1} c^{\sigma^{2j}}
+ =\prod_{j=0}^{n-2} x^{\sigma^j}
+ =\frac{1}{x^{\sigma^{n-1}}},
+\]
+since the norm to $\F_2$ is one. Consequently the two displayed coefficients have the joint distribution of $T(x^{1+\sigma})$ and $T(1/x)$. Its independence of $b$ proves $G_b=G_1$.
+
 \section{A character of semilinear maps}
+The two exponential-sum identities are now proved. To establish the Dickson sum formula, we show independently that $\Sigma_b=J_b-2$. Assume again that $b$ is odd.
+
 We give the calculation explicitly. Let $E=\F_{q^2}$ with $\bar x=x^q$, $N(x)=x\bar x$, $[x,y]=x\bar y+\bar x y$, and let $U$ be its norm-one group. It has a character $\theta:U\to\mathbb C^*$ of order three because $n$ is odd. On the space
 \[
  \mathcal H=\{f:E\longrightarrow\mathbb C:f(\zeta x)=\theta(\zeta)f(x),\ \zeta\in U\}
@@ -197,12 +260,22 @@ As $D_3$ has the two zeros $0,1$ and $z\mapsto z^{-h}$ permutes $K^*$, the sum i
 \[
  \sum_{z\in K^*}(B(z)-1)\chi(z^{-h})=J_b-2+1.
 \]
-This proves Theorem~\ref{thm:main}.
+Thus $\Sigma_b=J_b-2$, which completes the proof of Theorem~\ref{thm:main}.
 
 \subsection*{One more equivalent formulation for odd $b$}
 Write $m=(r+1)/3$. For a fixed $x\notin\{0,1\}$ put $y=D_3(x)^{-h}$ and $z=1/(y^m(1+x))$. Then $z^3=x/(1+x)$ and $y^m=1/z+z^2$. Conversely $z\in K^*\setminus\{1\}$ determines $x$ uniquely since cubing permutes $K^*$. Consequently
 \[
  J_b=1+\sum_{z\in K^*}\chi\big((z^2+1/z)^{1/m}\big)
 \]
-where $1/m$ denotes the inverse exponent modulo $q-1$. For $b=1$ this gives $1+\mathcal K$ immediately. For other odd $b$ the missing step is to show that inserting the exponent $1/m$ leaves this particular character sum unchanged.
+where $1/m$ denotes the inverse exponent modulo $q-1$. In particular, inserting the exponent $1/m$ into this specific sum leaves it unchanged, since $J_b=1+\mathcal K$ by Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\small\raggedright\setlength{\itemsep}{1pt}
+\bibitem{HL} T. Helleseth and C. Li, \href{https://arxiv.org/abs/2407.16072}{An updated review on crosscorrelation of $m$-sequences}, arXiv:2407.16072 (2024), Open Problem 6.
+\bibitem{JHK} A. Johansen, T. Helleseth and A. Kholosha, \href{https://doi.org/10.1109/TIT.2009.2032854}{Further results on $m$-sequences with five-valued cross correlation}, \emph{IEEE Transactions on Information Theory} 55 (2009), 5792--5802.
+\bibitem{LHL} X. Liu, M. Harrison and Y. Luo, \href{https://doi.org/10.1109/LCOMM.2014.2343622}{A note on the five valued conjectures of Johansen, Helleseth and Kholosha and zeta functions}, \emph{IEEE Communications Letters} 18 (2014), 1483--1486. Numbering follows the \href{https://arxiv.org/abs/1309.5674}{preprint}.
+\bibitem{spectral} F. Slaughter, \emph{Affine invariance for trinomial supports}, companion note, Theorem 1 and Corollary 5.
+\bibitem{notes} \emph{Two families of APN exponents and one Moore code}, supplied manuscript, Conjecture 61 and Observation 63.
+\bibitem{notes2} \emph{APN power functions and Moore exponent sets}, supplied manuscript, Observation 15.
+\end{thebibliography}
 \end{document}

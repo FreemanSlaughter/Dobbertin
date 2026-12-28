@@ -1,0 +1,13 @@
+m= 3, modulus=X^3+0x3, 14 tuples verified
+m= 4, modulus=X^4+0x3, 30 tuples verified
+m= 5, modulus=X^5+0x5, 124 tuples verified
+m= 6, modulus=X^6+0x3, 252 tuples verified
+m= 7, modulus=X^7+0x3, 762 tuples verified
+m= 8, modulus=X^8+0x1d, 1,530 tuples verified
+m= 9, modulus=X^9+0x11, 4,088 tuples verified
+m=10, modulus=X^10+0x9, 8,184 tuples verified
+m=11, modulus=X^11+0x5, 20,470 tuples verified
+m=12, modulus=X^12+0x53, 40,950 tuples verified
+m=13, modulus=X^13+0x1b, 98,292 tuples verified
+m=14, modulus=X^14+0x2b, 196,596 tuples verified
+m=15, modulus=X^15+0x3, 458,738 tuples verified

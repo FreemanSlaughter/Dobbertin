@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Gold and inverse trace distributions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad EXPONENTIAL SUMS}
+\fancyhead[R]{\small\color{teal}Research note}
+\fancyfoot[L]{\small\color{ink}Gold and inverse trace distributions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Gold and inverse trace distributions\par}
+\vspace{6pt}
+{\large\color{teal} A periodic Jacobi matrix in characteristic two\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\vspace{6pt}
+
+\section{The result}
+
+Let $q$ be a power of two, $K=\F_{q^n}$, and $\sigma(u)=u^{q^a}$ with $\gcd(a,n)=1$. Use $\operatorname{Tr}$ for the relative trace from $K$ to $\F_q$.
+
+\begin{theorem}\label{main}
+As $u$ ranges over $K^*$, the joint distribution of
+\[
+ \bigl(\operatorname{Tr}(u\sigma(u)),\ \operatorname{Tr}(1/u)\bigr)
+\]
+is independent of the choice of generator $\sigma$.
+\end{theorem}
+
+\begin{corollary}\label{jhk}
+For positive integers $m,b$ define
+\[
+ G_m^{(b)}=\sum_{u\in\F_{2^m}^*}
+ (-1)^{\operatorname{Tr}_{\F_{2^m}/\F_2}(u^{2^b+1}+1/u)}.
+\]
+Then $G_m^{(b)}=G_m^{(\gcd(b,m))}$.
+\end{corollary}
+\begin{proof}
+Take $g=\gcd(b,m)$, $q=2^g$, $n=m/g$ and compare $a=b/g$ with $a=1$ in Theorem~\ref{main}. Use transitivity of trace.
+\end{proof}
+
+This is the identity in Liu, Harrison and Luo~\cite[Conjecture 2]{LHL} on the sums of Johansen, Helleseth and Kholosha~\cite{JHK}. Our argument treats odd and even relative degrees. It uses the spectral construction in~\cite{spectral} with a different matrix. We give the details here.
+
+\section{A periodic matrix}
+
+The theorem is immediate for $n=1,2$. Assume $n\ge3$ and let $k=\overline{\F}_2$. For $\mathbf c=(c_0,\ldots,c_{n-1})\in(k^*)^n$ let $T(x)$ shift a vector left, appending $x$ times its first entry. Define $p_{\mathbf c}(z)$ by
+\begin{equation}\label{eq:det}
+ \det\bigl(T(x)+T(x)^{-1}+z\operatorname{diag}(c_i)\bigr)
+ =x+x^{-1}+p_{\mathbf c}(z).
+\end{equation}
+In the determinant expansion, a permutation is either a full oriented cycle or a product of disjoint transpositions of adjacent indices, with fixed points allowed. The two full cycles give $x$ and $x^{-1}$. Each transposition has weight one and each fixed point weight $zc_i$. In particular the powers of $z$ in $p_{\mathbf c}$ have parity $n$, and
+\begin{align}
+ [z^n]p_{\mathbf c}&=\prod_i c_i, &
+ [z^{n-2}]p_{\mathbf c}&=\left(\prod_i c_i\right)\sum_i\frac1{c_i c_{i+1}}. \label{eq:top}
+\end{align}
+Indices are read cyclically. For $n$ odd, a single fixed point leaves a path with a unique perfect matching, so
+\begin{equation}\label{eq:odd}
+ [z]p_{\mathbf c}=\sum_i c_i.
+\end{equation}
+For even $n$ there are two perfect matchings and they cancel in characteristic two. Two prescribed fixed points allow a matching of all other vertices exactly when they have opposite parity, and then the matching is unique. Thus
+\begin{equation}\label{eq:even}
+ p_{\mathbf c}(0)=0,\qquad
+ [z^2]p_{\mathbf c}=\left(\sum_{i\ \mathrm{even}} c_i\right)\left(\sum_{i\ \mathrm{odd}} c_i\right).
+\end{equation}
+
+Let $\rho(\mathbf c)_i=c_{i+1}$ and $\Fr(\mathbf c)_i=c_i^q$. The tuples $c_i=\sigma^i(1/u)$ for $u\in K^*$ are exactly the solutions of
+\begin{equation}\label{eq:twist}
+ \Fr(\mathbf c)=\rho^h(\mathbf c),\qquad h=a^{-1}\bmod n.
+\end{equation}
+Indeed iterating $n$ times places all coordinates in $K$, and iterating $a$ times gives $\Fr^a(\mathbf c)=\rho(\mathbf c)$. Since the polynomial in \eqref{eq:det} is invariant under cyclic shift, for such tuples $p_{\mathbf c}$ lies in $\F_q[z]$.
+
+\begin{proposition}\label{prop:poly}
+For each fixed polynomial $p\in\F_q[z]$, the number of tuples satisfying \eqref{eq:twist} and $p_{\mathbf c}=p$ is independent of the unit $h$ modulo $n$.
+\end{proposition}
+
+\section{The curve and its sheaves}
+
+For the proof, fix $p$ occurring as $p_{\mathbf c}$ for at least one tuple satisfying \eqref{eq:twist} for some $h$. Let $C^\circ$ be the affine curve
+\[
+ x+x^{-1}=p(z),\qquad x\ne0.
+\]
+It is integral over $k$. Indeed a rational root of $X^2+p(z)X+1$ would be a unit of $k[z]$ by integrality, hence constant, which is impossible. Retain all affine singularities and complete by taking the smooth model only over $z=\infty$. There are two smooth rational points $P,Q$ there with local parameter $1/z$, and
+\[
+ \operatorname{div}(x)=n(P-Q).
+\]
+For example, writing $v=1/z$ and $x=v^n y$ in $x^2+p(z)x+1=0$ gives at $v=0$ a simple nonzero root in $y$. Interchange $x$ and $1/x$ to obtain the other point. The resulting projective curve $C$ is defined over $\F_q$ and the two points are rational over that field.
+
+Put $\cL=\OO_C(Q-P)$, so $\cL^n\simeq\OO_C$. Call a rank-one torsion-free coherent sheaf $\cA$ on $C$ admissible if
+\[
+ \chi(\cA)=0,\qquad H^0(C,\cA\otimes\cL^i)=0\quad(i\in\mathbb Z).
+\]
+For any such sheaf we have
+\begin{equation}\label{eq:dimension}
+ h^0(C,\cA((i+d)Q-iP))=d\qquad(d\ge0).
+\end{equation}
+Indeed at $d=0$ the first cohomology vanishes as well, since twisting by $\cL^i$ preserves Euler characteristic. Adding the smooth point $Q$ successively gives \eqref{eq:dimension}.
+
+\begin{lemma}\label{lem:automatic}
+If a rank-one torsion-free sheaf $\cA$ of Euler characteristic zero satisfies
+\begin{equation}\label{eq:fixed}
+ \Fr(\cA)\simeq\cA\otimes\cL^h
+\end{equation}
+for a unit $h$ modulo $n$, then $\cA$ is admissible. Here $\Fr$ acts on sheaf classes by conjugating coefficients over $\F_q$.
+\end{lemma}
+\begin{proof}
+The dimension $H(d)=h^0(C,\cA((i+d)Q-iP))$ is independent of $i$, since conjugating coefficients advances $i$ by $h$ and $\cL^n$ is trivial. For large $d$ it equals $d$ by vanishing of first cohomology. It increases by zero or one at each step. If $H(0)>0$ there must be $d$ with $H(d)=H(d+1)>0$. For every $i$ the spaces of rational sections at $(i,d)$ and $(i+1,d)$ are both contained in that at $(i,d+1)$. Thus they agree. Advancing by $n$ would preserve this same nonzero finite-dimensional space while multiplying it by $x$, which is impossible since $x$ is nonconstant.
+\end{proof}
+
+\subsection*{The sheaf of a tuple}
+Given $p_{\mathbf c}=p$, take the module with row relations
+\begin{equation}\label{eq:rec}
+ s_{i-1}+s_{i+1}=z c_i s_i,\qquad s_{i+n}=x s_i.
+\end{equation}
+The periodic convention on $c_i$ is understood. This module is free on $s_0,\ldots,s_{n-1}$ over $k[x,x^{-1}]$, since the equations prescribe the action of $z$. The determinant annihilates it. By irreducibility, after extending to $k(x)$ this becomes one-dimensional over $k(C)$, since $p(z)+x+x^{-1}$ has degree $n$ in $z$. Thus the module gives a rank-one torsion-free sheaf on $C^\circ$. Extend it over $P,Q$ by choosing the local lattices in the generic fiber for which $s_0$ has orders $0,-1$ respectively. We then have
+\begin{equation}\label{eq:ord}
+ \operatorname{ord}_P(s_i)=i,\qquad \operatorname{ord}_Q(s_i)=-i-1.
+\end{equation}
+Indeed $b_i=\operatorname{ord}_P(s_i)-i$ is periodic. If $b_i$ is minimal, the orders in \eqref{eq:rec} force $b_{i-1}=b_i$, since $z$ has a simple pole. For $\operatorname{ord}_Q(s_i)+i+1$ a minimum propagates to $i+1$ instead.
+
+The $s_i$ for all integer $i$ form a $k$-basis of the sections over $C^\circ$. Their distinct orders at each of the two boundary points preclude cancellation of leading terms. Thus \eqref{eq:dimension} holds with basis $s_i,\ldots,s_{i+d-1}$. In particular the resulting sheaf $\cA_{\mathbf c}$ is admissible, using large $d$ in \eqref{eq:dimension} for its Euler characteristic.
+
+\subsection*{Recovering a tuple}
+For any admissible $\cA$, choose $s_i\ne0$ in the line
+\[
+ H^0(C,\cA((i+1)Q-iP))
+\]
+with $s_{i+n}=x s_i$. Their orders are as in \eqref{eq:ord}, since improving either one gives a section forbidden by admissibility. Thus by \eqref{eq:dimension} any consecutive $d$ of them are a basis for the corresponding space. Since $z$ has simple poles at both $P,Q$ and no other poles,
+\begin{equation}\label{eq:abc}
+ z s_i=A_i s_{i-1}+B_i s_i+D_i s_{i+1}
+\end{equation}
+with periodic coefficients. Here $A_i,D_i$ are nonzero by the exact orders at $P,Q$.
+
+\begin{lemma}\label{lem:recover}
+The sheaf classes arising from tuples are precisely the admissible classes with all $B_i=0$. Each class is represented by one tuple for odd $n$. For even $n$ its tuples are exactly
+\[
+ (\lambda^{(-1)^i}c_i)_{0\le i<n},\qquad \lambda\in k^*,
+\]
+for any one representative $\mathbf c$. On classes, shifting $\mathbf c$ by $\rho$ tensors the sheaf by $\cL$.
+\end{lemma}
+\begin{proof}
+A change $s_i\mapsto r_i s_i$ with periodic $r_i\in k^*$ does not change $B_i$. A tuple gives $B_i=0$ by \eqref{eq:rec}. Conversely suppose these coefficients vanish. The determinant of
+\[
+ zI+\operatorname{diag}(A_i)T(x)^{-1}+\operatorname{diag}(D_i)T(x)
+\]
+vanishes at the generic point of $C$. As a polynomial in $z$ it is monic of degree $n$, so equals $(x+x^{-1}+p(z))/[z^n]p(z)$. Comparing the two oriented cycles gives $\prod A_i=\prod D_i$. For even $n$, comparing the constant term in both $x$ and $z$ also gives
+\[
+ \prod_{i\ \mathrm{even}} A_i\prod_{i\ \mathrm{odd}} D_i
+ =\prod_{i\ \mathrm{odd}} A_i\prod_{i\ \mathrm{even}} D_i
+\]
+by the two perfect matchings and $p(0)=0$. Hence the product of $D_i/A_i$ equals one separately on each parity class, since the field has characteristic two.
+
+We may therefore solve $r_{i+1}/r_{i-1}=D_i/A_i$ periodically. There is one cyclic chain when $n$ is odd and two parity chains otherwise. Rescaling $s_i$ by $r_i$ makes the two outer coefficients of \eqref{eq:abc} equal to a common value $1/c_i$ in each row. This gives \eqref{eq:rec}, and the resulting tuple has $p_{\mathbf c}=p$ by the determinant identity. Every section over $C^\circ$ lies in one of the spaces in \eqref{eq:dimension} by allowing poles at $P,Q$. Thus \eqref{eq:rec} recovers the whole module, and \eqref{eq:ord} recovers both boundary lattices. The remaining freedom is one common scalar per chain, giving exactly the tuple choices claimed. Replacing $s_i$ by $s_{i+1}$ proves the shift assertion.
+\end{proof}
+
+\section{Preservation under square twists}
+
+The restriction $B_i=0$ is essential. We now prove the fact needed to keep it under a suitable translation on the Picard group.
+
+\begin{lemma}\label{lem:square}
+Let $\cA=\cA_{\mathbf c}$ be the sheaf of a tuple, and let $\cB$ be any line bundle. If $\cA'=\cA\otimes\cB^{\otimes2}$ is admissible, then it too is the sheaf of a tuple.
+\end{lemma}
+\begin{proof}
+There is a $k$-derivation $\partial$ of $k(C)$ defined by
+\[
+ \partial z=z,\qquad \partial x=nx.
+\]
+It respects $x+x^{-1}+p(z)=0$ because all powers in $p$ have parity $n$. On $C^\circ$ it preserves the coordinate ring. On rational sections of $\cA$ use the additive operator $\nabla$ prescribed by
+\[
+ \nabla(s_i)=i s_i,\qquad
+ \nabla(f s)=(\partial f)s+f\nabla(s).
+\]
+These rules are consistent. On the $k$-basis of all $s_i$ over the affine open, multiplication by $x$ shifts $i$ by $n$, and multiplication by $z$ is a linear combination of shifts by $1$ and $-1$, both odd. This proves the product rule for the generators and gives the extension to rational sections by localization.
+
+On $\cA'$ define $\nabla'(s\otimes b^{\otimes2})=\nabla(s)\otimes b^{\otimes2}$ for any local generator $b$ of $\cB$. The rule is independent of $b$ since $\partial$ kills squares. It preserves regular sections over $C^\circ$. At both $P,Q$, in the local parameter $v=1/z$ the derivation is $v\,d/dv$. Indeed $\partial v=v$, and $k(C)/k(z)$ is separable by the quadratic equation for $x$. With rational frame $s_0\otimes b^{\otimes2}$ the operator acts on coefficients by that derivation. It cannot lower orders at either point.
+
+Consequently it preserves each of the one-dimensional spaces $H^0(C,\cA'((i+1)Q-iP))$. On any generator $s'_i$ the eigenvalue is $i$ in $k$, by reading the coefficient of $v^i$ at $P$ using \eqref{eq:ord}. Now $z s'_i$ has eigenvalue $i+1$, the same as $s'_{i-1},s'_{i+1}$ and different from $s'_i$. Hence every middle coefficient in \eqref{eq:abc} is zero for $\cA'$. Lemma~\ref{lem:recover} applies.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:poly}]
+Let $h,h'$ be units modulo $n$. Choose an integer $l$ with $2l\equiv h'-h\pmod n$, possible also for even $n$ since then both units are odd. The line bundle $\cL$ belongs to the connected Picard group as a difference of smooth points on an integral curve. Lang's theorem~\cite{Lang} on the reduced identity component of the Picard scheme~\cite{Kleiman} gives a line bundle $\cB$ in that component with
+\[
+ \Fr(\cB)\otimes\cB^{-1}\simeq\cL^l.
+\]
+Tensoring by $\cB^{\otimes2}$ preserves Euler characteristic and takes classes satisfying \eqref{eq:fixed} for $h$ to those for $h'$. They are admissible by Lemma~\ref{lem:automatic}. By Lemma~\ref{lem:square} this maps classes of tuples to classes of tuples. The inverse is given by the square of the dual line bundle.
+
+The tuple construction commutes with conjugation of coefficients. By Lemma~\ref{lem:recover}, for odd $n$ a class satisfying \eqref{eq:fixed} and arising from a tuple has exactly one representative satisfying \eqref{eq:twist}. For even $n$, write $\lambda\cdot\mathbf c$ for the parity rescaling in that lemma. Then $\Fr(\mathbf c)=\mu\cdot\rho^h(\mathbf c)$ for some unique $\mu\in k^*$. For $\lambda\cdot\mathbf c$ to satisfy \eqref{eq:twist} we need $\lambda^q\mu=\lambda^{-1}$, since $h$ is odd. There are exactly $q+1$ choices in $k^*$. Thus the two sets of fixed tuples have equal size, as required.
+\end{proof}
+
+\section{Recovering the traces}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use Proposition~\ref{prop:poly} with $c_i=\sigma^i(1/u)$. The ratio of the coefficients in \eqref{eq:top} is $\operatorname{Tr}(u\sigma(u))$. For odd $n$ the other trace is given by \eqref{eq:odd}.
+
+For even $n$ put $U=\sum_{i\ \mathrm{even}} c_i\in\F_{q^2}$, since $\sigma^2$ fixes this sum. The odd-index sum is $U^q$, and \eqref{eq:even} gives $[z^2]p_{\mathbf c}=U^{q+1}$. Within a class of tuples satisfying \eqref{eq:twist}, the $q+1$ representatives differ by parity rescalings with $\lambda^{q+1}=1$. Their second traces are
+\[
+ \lambda U+(\lambda U)^q,\qquad \lambda^{q+1}=1.
+\]
+If $U=0$ all vanish. Otherwise $\lambda U$ runs once through the elements of $\F_{q^2}$ of norm $[z^2]p_{\mathbf c}$. Thus the multiset of second traces per class depends only on the polynomial. The first trace is already determined by that polynomial, and the count of classes per polynomial is independent of $h$. This proves the joint invariance in all cases.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{LHL} X. Liu, M. Harrison and Y. Luo, \href{https://arxiv.org/abs/1309.5674}{A note on the five valued conjectures of Johansen and Helleseth and zeta functions}, arXiv:1309.5674v3 (2013).
+\bibitem{JHK} A. Johansen, T. Helleseth and A. Kholosha, Further results on $m$-sequences with five-valued cross correlation, \emph{IEEE Transactions on Information Theory} 55 (2009), 5792--5802.
+\bibitem{spectral} F. Slaughter, \emph{Affine invariance for trinomial supports}, companion note.
+\bibitem{Kleiman} S. L. Kleiman, \href{https://arxiv.org/abs/math/0504020}{The Picard scheme}, in \emph{Fundamental Algebraic Geometry}, Mathematical Surveys and Monographs 123, American Mathematical Society, 2005.
+\bibitem{Lang} S. Lang, Algebraic groups over finite fields, \emph{American Journal of Mathematics} 78 (1956), 555--563.
+\end{thebibliography}
+\end{document}
