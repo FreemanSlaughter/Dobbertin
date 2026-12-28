@@ -36,6 +36,7 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [A moving binary position](moving/) extends the stable component theorem to all odd m > 1 and positive a coprime to ℓ ≥ 2 for P = m + T^a. A multiple critical fiber occurs at m = 91, a = 13 and ℓ = 2. The proof treats it by primitivity and excludes that formula in every odd dimension from 151 on.
 * [Every position of one moving bit](positions/) proves the reverse-shift theorem and combines both signs using the nine residues 0, b, …, 8b. For odd m ≥ 3, gcd(n,210) = 1 and n > 100 log₂(2m+4), every APN exponent m + 2^b is Gold, Kasami or Welch up to rotation. The paper gives necessary and sufficient tests.
 * [Two moving blocks](blocks/) handles arbitrary odd coefficients a,b ≥ 3, including common factors, when ℓ ≥ 3 and k is a positive unit modulo ℓ. For ℓ = 2 the proof has additional hypotheses. The six-point critical fiber of 5 + 3√2 illustrates why.
+* [The local test](poles/) certifies a + bT^k for ℓ = 2, all odd a,b from 3 through 255 and odd k from 1 through 13. For a,b through 15 it covers all positive odd k. For arbitrary odd a,b ≥ 3 with gcd(n,210) = 1 and n > 100 log₂(2a+2b+2), any new APN power a + b·2^t must satisfy |2t−n| ≤ 2 log₂(8(a+b−1)(a+b+1)²).
 
 ## Two gaps in a general proof
 

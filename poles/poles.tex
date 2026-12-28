@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A local test for stable components}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A local test for stable components}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} A local test for stable components\par}
+\vspace{5pt}
+{\large\color{teal} One prime from the ramification at infinity\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{From a single collision to an infinite family}
+The product bound in~\cite{secants} uses a collection of small field degrees. We show how to replace this collection by a single prime if one can control the action of Frobenius on the poles of a curve. As an application we certify $112903$ ordered triples $(a,b,k)$ for the formulas $a+bT^k$ with $T^2=2$.
+
+Use the notation of~\cite{templates}. In particular $U_3$ is the smooth open of nondegenerate normalized four-column collisions and $D$ is the shift with $D^\ell$ equal to squaring. For an odd prime $p$ and a positive integer $d=2^v h$ with $h$ odd, use the condition
+\begin{equation}\label{avoid}
+ p\nmid h\varphi(h),\qquad \operatorname{ord}_p(2)>v,
+\end{equation}
+where $\varphi$ denotes Euler's totient function.
+
+\begin{lemma}\label{normal}
+Let $I$ be a finite transitive permutation group on $d$ letters with a normal $2$-subgroup $W$ and cyclic odd quotient $I/W$. If~\eqref{avoid} holds, the permutation normalizer of $I$ has order prime to $p$.
+\end{lemma}
+\begin{proof}
+The $W$-orbits have a common power-of-two size and are permuted transitively by a cyclic group of odd order. There are therefore $h$ orbits, of size $2^v$. Since $W$ is the unique Sylow $2$-subgroup it is characteristic. On these orbits the normalizer normalizes a regular cyclic group of degree $h$. Its order in that action divides $h\varphi(h)$, since the image of a chosen letter and the induced automorphism determine the permutation.
+
+It remains to check that the normalizer of a transitive $2$-group on $2^v$ letters has order prime to $p$ if $\operatorname{ord}_p(2)>v$. Induct on $v$, with $v=0$ immediate. The elements of order at most two in the center form a nontrivial characteristic elementary abelian group. It acts freely since a central element fixing one letter fixes all. If this group has order $2^j$, its orbits form blocks for the normalizer, which on blocks normalizes a transitive $2$-group of degree $2^{v-j}$. The kernel on blocks embeds into a product of normalizers of regular elementary abelian groups of order $2^j$, each of order $2^j |\mathrm{GL}_j(2)|$. This has no factor $p$ by the order assumption. Induction proves the claim, applied separately to the action of $W$ on each orbit.
+\end{proof}
+
+\begin{theorem}\label{one}
+Take $p$ odd, $p\nmid\ell$. Suppose the geometric generic sheets of the secant map of~\cite[Theorem 1]{secants} can be described by a separable cover of a line over an algebraically closed field $K$ of characteristic two. More precisely we allow extra independent target variables, purely inseparable changes and extension of the other parameters to $K$. Require an automorphism of $K$ acting by squaring on $\overline{\F}_2$ and fixing the remaining target parameters, compatible with the description of sheets. Write $t$ for the independent line parameter, fixed by that automorphism.
+Suppose the resulting permutation of poles over $t=\infty$ has order prime to $p$ and the order of each pole satisfies~\eqref{avoid}. Then a single $D^p$-fixed point of $U_3$ forces a geometric component preserved by $D$.
+\end{theorem}
+\begin{proof}
+Extend the given automorphism coefficientwise to $K((1/t))$ and then to an algebraic closure. This acts on the sheets by a permutation $g$ inducing coefficient Frobenius on the components over $\overline{\F}_2$, since the target parameters are fixed. It normalizes the geometric local Galois action. Each pole gives a transitive local orbit of size its pole order, with group an image of inertia since $K$ is algebraically closed. Such a group has a normal wild $2$-subgroup with cyclic odd quotient by the tame inertia theorem.
+
+Raise $g$ to the order of its permutation of poles. On each orbit this power normalizes the corresponding inertia image, so it has order prime to $p$ by Lemma~\ref{normal}. Hence $g$ itself has order prime to $p$. If a component through a $D^p$-fixed point were not fixed by $D$, its period under $D^\ell$ would be $p$ by smoothness and coprimality. The corresponding nonempty graph on the generic secant sheets would have period $p$ under $g$ by the proof of~\cite[Theorem 1]{secants}. This contradicts the order of $g$.
+\end{proof}
+
+\section{Two positions modulo two}
+Take odd $a,b\ge3$, odd $k\ge1$, $q=2^k$ and $\ell=2$. Put $P=a+bT^k$, $Q=1$. Require~\eqref{avoid} for $d$ in the list
+\begin{equation}\label{list}
+ a,\quad b,\quad a+qb-1,\quad qb,\qquad
+ \text{and also } a-1,\ qb-1 \text{ if }\gcd(a,b)>1.
+\end{equation}
+\begin{proposition}\label{poles}
+For this list, the pole hypotheses of Theorem~\ref{one} hold.
+\end{proposition}
+\begin{proof}
+In a generic secant $(x,y)$ the tuple $x+y$ is the $Q$-target. Divide both lists entrywise by this tuple. The resulting lists differ by one, and the $P$-target is divided by the corresponding monomial of the tuple. This change of independent target variables is birational over $\F_2$ and multiplication recovers the sheets. Reorder by indices $0,k$ on lists and the derivative target, a purely inseparable change since $k$ is odd. With
+\[
+ F(X,Y)=X^aY^b+(X+1)^a(Y+1)^b,\qquad h_m(Z)=Z^m+(Z+1)^m ,
+\]
+the equations of the sheets become
+\[
+ F(X,Y)=c,\qquad F(Y,X^q)=t .
+\]
+Use the algebraic closure $K$ of the field of the first independent parameter $c$ and the two unused sum parameters over $\overline{\F}_2$. Coefficient Frobenius extends to $K$ fixing these parameters.
+
+In $\mathbb P^1\times\mathbb P^1$ the first equation is a smooth irreducible curve of bidegree $(a,b)$. Indeed the simultaneous zeros of the two partial derivatives on the affine plane are constant points. Away from binary coordinates, substituting $V=X/(X+1)$, $W=Y/(Y+1)$ yields $V^{a-1}W^b=V^aW^{b-1}=1$, hence $V=W$ and $V^{a+b-1}=1$. On binary coordinates the assertion is immediate. None of these points is on the generic fiber. At $(\infty,\zeta)$ with $h_b(\zeta)=0$ the first equation is
+\[
+ Y^b+(1+Z)^a(Y+1)^b=cZ^a,\qquad Z=1/X.
+\]
+The two linear coefficients are nonzero since the roots of $h_b$ are simple and nonbinary. Thus $Z$ and $Y-\zeta$ are each local parameters. The same applies with the roles reversed at $(\xi,\infty)$, $h_a(\xi)=0$. At $(\infty,\infty)$ the linear part in reciprocal coordinates is their sum. These exhaust the boundary and prove smoothness. Any nontrivial splitting into disjoint effective divisors would contradict the intersection pairing for a divisor with both degrees positive. This proves irreducibility.
+
+At $(\infty,\infty)$ the pole order of $t$ is $a+qb-1$. In expanding $F(Y,X^q)$, the leading surviving term is $Y^{a-1}X^{qb}$ because $q>1$. At $(\infty,\zeta)$ the leading coefficient is $h_a(Y)$, giving order $qb$ if $h_a(\zeta)\ne0$. Otherwise the simple zero lowers the order to $qb-1$. At $(\xi,\infty)$ the leading coefficient is $h_b(X)^q$, so the order is $a$ unless $h_b(\xi)=0$, in which case the term of degree $a-1$ in $Y$ gives order $a-1$. The shared-root case occurs exactly for $\gcd(a,b)>1$ by the root-of-unity description of $h_m$. In particular the map is separable since some pole has odd order. All poles occur at the boundary, so the generic sheets are precisely those of the secant problem, ignoring the unused sum parameters.
+
+The permutation on the first set of finite neighbors is squaring on nonidentity $b$th roots of unity, and on the second set it is squaring on nonidentity $a$th roots. Its order divides $\operatorname{lcm}(\varphi(a),\varphi(b))$. The all-infinite point is fixed. The list~\eqref{list} thus suffices.
+\end{proof}
+
+\subsection{Using only part of the fiber}
+In Theorem~\ref{one} we may restrict to a Frobenius-invariant collection of poles which accounts for \emph{strictly more than half} of the sheets, imposing the two pole conditions on this collection alone. Indeed more than half the sheets then have $g$-cycle length prime to $p$. A nonempty graph of period $p$ on the sheets is impossible. Such a graph has constant positive outdegree and indegree, equal by counting, by transitivity of the geometric monodromy. There would be an edge with both endpoints in the indicated majority, and iterating $g$ by the least common multiple of their cycle lengths would put this edge in a disjoint graph.
+
+For our two-row problem write $r=\gcd(a,b)$. The precise counts are
+\[
+\begin{array}{lrrr}
+\toprule
+\text{Pole location}&\text{Count}&\text{Order}&\text{Bound on permutation order}\\
+\midrule
+ (\infty,\zeta),\ h_a(\zeta)\ne0 & b-r&qb&\varphi(b)\\
+ (\infty,\zeta),\ h_a(\zeta)=0 & r-1&qb-1&\varphi(b)\\
+ (\xi,\infty),\ h_b(\xi)\ne0 & a-r&a&\varphi(a)\\
+ (\xi,\infty),\ h_b(\xi)=0 & r-1&a-1&\varphi(a)\\
+ (\infty,\infty)&1&a+qb-1&1\\
+\bottomrule
+\end{array}
+\]
+The last column lists multiples of the orders. In particular the total number of sheets is $a^2+qb^2-1-2(r-1)$. The verifier may discard entire rows whose contribution would prevent the use of a given prime.
+
+\section{Reducing all shifts to a short interval}
+Let $a,b\ge3$ be odd and set
+\[
+ H=a+b,\quad C=8(H-1)(H+1)^2,\quad A=\log_2 C .
+\]
+\begin{theorem}\label{big}
+For $\ell=2$ and any odd $k>2A$, the formula $P=a+bT^k$, $Q=1$ has a shift-stable component.
+\end{theorem}
+\begin{proof}
+Take arbitrarily large primes $n$ and put $t=(n+k)/2$. The specialization is $a+b2^t$. Rotate by $2^{n-t}$, getting $b+a2^{n-t}$. Let $j$ be the greatest odd integer below $n/k$. For large $n$ we have $3\le j<n$ and
+\[
+ j(n-t)\equiv v=(n-jk)/2\bmod n,\qquad 1\le v<k,\quad\gcd(v,j)=1.
+\]
+Apply the two-block theorem~\cite[Theorem 1]{blocks} with denominator $j$ and shift $v$. Its bound has
+\[
+ \frac2n\log_2\left(j+1+C^j(20/9)^{2v}\right)\longrightarrow\frac{2A}{k}<1 .
+\]
+Thus the specialization is non-APN in every sufficiently large prime dimension. For the original fixed formula a shift-stable component follows by~\cite[Theorem 1 and its proof]{templates}, since otherwise every sufficiently large prime would be good.
+\end{proof}
+
+Whenever a shift-stable component exists in this problem, we may use the bound
+\[
+ B=3+C^2(20/9)^{2k}.
+\]
+Indeed normalization in the last section of~\cite{blocks} identifies $U_3$ with the derivative collision open where all four inputs are nonzero and distinct in each row. Allowing binary entries but keeping the Jacobian and distinctness conditions gives a larger smooth open, still containing the stable component as a dense open in its closure. The affine complete intersection and fixed point calculation there only uses existence of a stable component. It gives failure in every odd dimension $n\ge3$ with $2^n>B^2$.
+
+\section{Certified cases and an all-position consequence}
+\begin{theorem}\label{finite}
+For $\ell=2$, $P=a+bT^k$, $Q=1$, the following ranges of odd positive integers have a shift-stable component of $U_3$.
+\begin{enumerate}
+\item $3\le a,b\le255$ and $k\le13$. Every odd dimension $n\ge181$ gives failure.
+\item $3\le a,b\le15$ and \emph{all} odd $k\ge1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+There are $127^2\cdot7=112903$ ordered triples in the first range. For the second we only need $15\le k\le2\log_2 C$ by Theorem~\ref{big}. This adds $411$ ordered triples, with no floating point calculation since the comparison is $2^k\le C^2$.
+
+For each of the $113314$ triples, the accompanying \texttt{verify.py} finds a prime $p$ from the supplied field data and a verified collision for
+\[
+ d=a+b2^{[k/2]_p}\pmod{2^p-1},
+\]
+where $[k/2]_p$ denotes the least nonnegative residue. The inputs $x,x+1,y,y+1$ are distinct and nonzero. Their $d$th powers sum to zero and their $(d-1)$st powers are not all equal. By taking the two unequal slopes first and dividing by the last input, as in~\cite{secants}, we obtain a $D^p$-fixed point of $U_3$.
+
+The verifier checks~\eqref{list} for the first range and the strict-majority variant for the additional triples. Every prime is at most $53$. It checks all $33418$ field witnesses directly by binary polynomial arithmetic, including irreducibility of each field modulus. The two additional cases $(11,13,33)$ and $(15,9,31)$ illustrate why one needs flexibility in $p$. At $p=37$ they give, after rotation, $57$ and $129$, respectively Kasami and Gold. Both admit certificates at $p=53$. Finally, in the first range $C\le8\cdot509\cdot511^2$ gives $B^2<2^{180}$, proving the numerical statement.
+\end{proof}
+
+\begin{corollary}
+Let $3\le a,b\le15$ be odd, $0\le t<n$, $\gcd(n,210)=1$ and $n>100\log_2(2(a+b)+2)$. The power $X^{a+b2^t}$ is APN exactly in the following cases.
+\begin{itemize}
+\item $9t\le n$ and the odd part of $a+b2^t$ is Gold or Kasami with index coprime to $n$.
+\item $9(n-t)\le n$ and $b+a2^{n-t}$ is Gold or Kasami with index coprime to $n$.
+\end{itemize}
+More generally, for arbitrary odd $a,b\ge3$ under the same dimension bound, any APN exponent outside these two cases must satisfy
+\[
+ |2t-n|\le 2\log_2\big(8(a+b-1)(a+b+1)^2\big).
+\]
+\end{corollary}
+\begin{proof}
+Use the argument of~\cite[Theorem 1]{positions} with $H=a+b$. At either end the odd integer after the indicated rotation and removal of powers of two is at most $H2^{n/9}<2^{n/8}$. Thus the integer theorem used there applies, with a pure Frobenius again excluded. In the remaining interval the same circle argument gives $2\le j\le8$, $0<v\le n/9$ and $jt\equiv\pm v\bmod n$ with $v,j$ coprime. Rotate and interchange $a,b$ for the negative sign. If $j\ge3$ use~\cite[Theorem 1]{blocks}. For $j=2$ we have $v=|2t-n|$ and use Theorem~\ref{big} or~\ref{finite}. Whenever these results apply the bound is $j+1+C^j(20/9)^{2v}$, whose square is less than $2^n$ by the same estimate as in~\cite{positions} since $C<(2H+2)^3$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, \texttt{templates/templates.tex}.
+\bibitem{secants} F. Slaughter, \emph{Small fields and stable components}, \texttt{secants/secants.tex}.
+\bibitem{positions} F. Slaughter, \emph{Every position of one moving bit}, \texttt{positions/positions.tex}.
+\bibitem{blocks} F. Slaughter, \emph{Two moving blocks}, \texttt{blocks/blocks.tex}.
+\end{thebibliography}
+\end{document}
