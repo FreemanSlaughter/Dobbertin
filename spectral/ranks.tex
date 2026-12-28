@@ -1,0 +1,19 @@
+\section{Consequences for single-run ranks}
+Suppose $n\ge7$ is prime and $2\le t<n$. Write $W_t$ for the binary Hankel rank in Report V~\cite{five} for the exponent $2^t-1$. Then
+\[
+ W_t=1+\frac{1}{(2^n-1)^2}
+ \sum_{j=2}^{n-1}(2^j-1)D_j(\{0,1,t\}).
+\]
+Indeed away from zero and one the derivative is $(x^{2^t}+x)/(x^2+x)$, taking the value $v\notin\F_2$ exactly on the nonbinary roots of
+$F^t+vF+(1+v)I$. A kernel of dimension $j\ge2$ gives $2^{j-1}-1$ binary pairs, an odd number. The pair $\{0,1\}$ alone contributes the value one. The rank is the number of values occurring on an odd number of pairs by the Vandermonde factorization of Report V. To count the normalized operators of nullity $j\ge2$, mark a nonzero root of a trinomial of that nullity, substitute the marked root times $X$ and divide by the new leading coefficient. All three coefficients are necessarily nonzero, and the normalization has exactly $(2^n-1)^2$ antecedents by freely choosing the root and leading coefficient. This proves the formula.
+
+For any such $t$, the six lengths
+\[
+ t,\quad 1-t,\quad 1/t,\quad 1/(1-t),\quad t/(t-1),\quad (t-1)/t
+ \pmod n
+\]
+therefore have exactly the same rank, since their supports are affine images obtained by reordering the three indices and normalizing two to zero and one. In particular, for $t=4$ this resolves the equality left open by the width-four note. By the comparison in Report V, for every prime $n\ge4096$ the six distinct residues
+\[
+ 4,\ -3,\ 1/4,\ -1/3,\ 4/3,\ 3/4
+\]
+are \emph{all} maximizers among the non-APN single runs. The comparison with arbitrary exponents remains open.

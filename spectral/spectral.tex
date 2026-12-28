@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Affine invariance for trinomial supports}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad MOORE EXPONENT SETS}
+\fancyhead[R]{\small\color{teal}Research note}
+\fancyfoot[L]{\small\color{ink}Affine invariance for trinomial supports}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Affine invariance for trinomial supports\par}
+\vspace{6pt}
+{\large\color{teal} A spectral curve and a translation of rank-one sheaves\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\vspace{6pt}
+
+\section{The result}
+
+Let $K=\F_{2^n}$ and $F(u)=u^2$. For $S\subset\mathbb Z/n$ let $D_j(S)$ be the number of coefficient lists $(a_s)_{s\in S}\in K^S$ for which the binary linear map $\sum_{s\in S}a_s F^s$ has kernel dimension $j$.
+
+\begin{theorem}\label{main}
+Suppose $|S|=3$ and every difference of two distinct elements of $S$ is a unit modulo $n$. For every unit $a$ and every $b$ modulo $n$,
+\[
+ D_j(aS+b)=D_j(S)\qquad(0\le j\le n).
+\]
+In particular the conclusion holds for all triples in prime dimension.
+\end{theorem}
+
+The question arises in the study of single-run power functions and the rank distributions of Moore codes~\cite{notes}. The theorem is restricted to three positions. The analogous symmetry for all supports fails already for four positions in dimension $17$~\cite{counter}.
+
+The proof gives the stronger joint invariance of a trace and a kernel dimension in Corollary~\ref{joint}. It uses a spectral curve associated with a cyclic three-diagonal matrix. This approach is inspired by the spectral transform for periodic difference operators and torus dimers~\cite{GK}. We prove the needed correspondence directly, including the case of singular curves. The key point is that all sheaves fixed by the relevant twisted Frobenius automatically satisfy the section-vanishing conditions for the correspondence.
+
+\section{Normalized matrices}
+
+Translation of $S$ composes the output with a Frobenius power and bijectively reindexes the coefficients. Write a translated triple as
+\[
+ \{0,a,at\},\qquad 2\le t<n,\qquad
+ \gcd(a,n)=\gcd(t,n)=\gcd(t-1,n)=1.
+\]
+For fixed $t$ we will vary $a$. Terms supported in at most two positions have invariant distributions. For a binomial with both coefficients nonzero there is exactly one nonzero root, since raising to $2^u-1$ permutes $K^*$ whenever $\gcd(u,n)=1$.
+
+Put $\sigma=F^a$. For each $A,B\in K^*$ there is a unique $r\in K^*$ with $\sigma(r)/r=A/B$. Substituting $rX$ and dividing by $Ar$ changes $AX+B\sigma(X)+C\sigma^t(X)$ to
+\[
+ X+\sigma(X)+d\sigma^t(X),\qquad d=C\sigma^t(r)/(Ar).
+\]
+This gives $(|K|-1)^2$ original triples for each $d\in K^*$ and preserves kernel dimension.
+
+Over $k=\overline{\F}_2$, let $T=T(x)$ shift an $n$-vector cyclically to the left with last entry $x$ times the original first entry. Given $\mathbf d=(d_0,\ldots,d_{n-1})\in(k^*)^n$, put
+\[
+ M_{\mathbf d}(x,w)=I+T(x)+w\operatorname{diag}(d_i)T(x)^t,\qquad
+ f_{\mathbf d}(x,w)=\det M_{\mathbf d}(x,w).
+\]
+Write $\rho(\mathbf d)_i=d_{i+1}$ cyclically and $\Fr(\mathbf d)_i=d_i^2$. For $h=a^{-1}\bmod n$, the tuples $d_i=\sigma^i(d)$ with $d\in K^*$ are exactly the solutions of
+\begin{equation}\label{twist}
+ \Fr(\mathbf d)=\rho^h(\mathbf d).
+\end{equation}
+Indeed the equation implies $\Fr^n(\mathbf d)=\mathbf d$ and $\Fr^a(\mathbf d)=\rho(\mathbf d)$. In the splitting $K\otimes_{\F_2}k\cong k^n$ by the embeddings $\sigma^i$, the normalized operator has matrix $M_{\mathbf d}(1,1)$. Thus its binary nullity equals the corank of this matrix over $k$.
+
+Conjugation by $T(x)$ gives $M_{\rho(\mathbf d)}$, so $f_{\rho(\mathbf d)}=f_{\mathbf d}$. Consequently a tuple satisfying \eqref{twist} has $f_{\mathbf d}$ defined over $\F_2$. We will prove equality of the corank distributions for each fixed such polynomial separately.
+
+\section{The curve}
+
+Fix $f=f_{\mathbf d}$. For a term $x^j w^b$ of $f$, the determinant expansion chooses $b$ shifts by $t$, some number $u$ of shifts by one and $n-b-u$ zero shifts. The total shift equals $n$ times the number of wraps, since the chosen columns permute all positions. Hence
+\[
+ tb\le nj=tb+u\le n+(t-1)b,\qquad
+ f(x,0)=1+x,\qquad [w^n]f=x^t\prod_i d_i.
+\]
+These constraints hold after cancellations.
+
+\begin{lemma}\label{curve}
+The affine curve $C^\circ$ defined by $f=0$ in $\mathbb G_m\times\mathbb A^1$ over $k$, with coordinates $(x,w)$, is integral. There is an integral projective curve $C$ containing it, obtained by normalizing only over $x=0,\infty$. Its complement consists of two smooth points $P,Q$ over $0,\infty$ respectively. The point $R=(1,0)$ is smooth and
+\[
+ \operatorname{div}(x)=n(P-Q),\qquad
+ \operatorname{div}(w)=-tP+(t-1)Q+R.
+\]
+If $f$ is defined over $\F_2$ this construction and the three points are defined over $\F_2$.
+\end{lemma}
+
+\begin{proof}
+Over $k(x)$ the polynomial in $w$ has degree $n$. For any root, extend the valuation at $x=0$, normalized by $v(x)=1$. The displayed inequalities imply $v(w)=-t/n$. Indeed, if $v(w)>-t/n$ only the constant term has minimum valuation, and if $v(w)<-t/n$ only the term of degree $n$ does. Since $\gcd(n,t)=1$, the ramification index is at least $n$ and the polynomial is irreducible. It is separable since $n$ is odd, as follows from the unit conditions. Its leading coefficient is a unit in $k[x,x^{-1}]$, so $C^\circ$ is integral and finite over $\mathbb G_m$.
+
+At infinity, with $v(x)=-1$, the same argument using $nj\le n+(t-1)b$ gives $v(w)=(t-1)/n$. The two ramification indices equal $n$ by the unit conditions. On the smooth projective model of the function field there is just one point over each of zero and infinity. Glue the curve $C^\circ$ to the smooth model near these two points, using their common open away from the finitely many singular fibers. This gives the stated partial normalization, finite over $\mathbb P^1$. Inside $C^\circ$ the only zero of $w$ is $R$, smooth with uniformizer $w$ since $f(x,0)=1+x$. The valuation computations give both divisors. Uniqueness of the points and the construction give the descent assertion.
+\end{proof}
+
+\section{The sheaf correspondence}
+
+Let $\cL=\OO_C(Q-P)$, so $\cL^n\simeq\OO_C$ and $\OO_C(Q-R)\simeq\cL^t$. Consider rank-one torsion-free coherent sheaves $\cA$ on $C$. They are line bundles at smooth points but need not be locally free elsewhere. Write $\chi(\cA)=h^0(\cA)-h^1(\cA)$. Call a sheaf admissible if
+\begin{equation}\label{adm}
+ \chi(\cA)=0,\qquad H^0(C,\cA\otimes\cL^i)=0\quad(i\in\mathbb Z).
+\end{equation}
+
+\begin{proposition}\label{bijection}
+Tuples $\mathbf d\in(k^*)^n$ with $f_{\mathbf d}=f$ correspond bijectively to isomorphism classes of admissible sheaves. Cyclic shift $\rho$ corresponds to tensoring by $\cL$. When $f$ is defined over $\F_2$ the correspondence commutes with coefficient Frobenius. If $Z=(1,1)\in C^\circ$, then
+\[
+ \operatorname{corank}M_{\mathbf d}(1,1)=\dim_k(\cA\otimes k(Z)).
+\]
+If $Z\notin C^\circ$ the corank is zero.
+\end{proposition}
+
+\begin{proof}
+\textbf{From a tuple to a sheaf.}
+Over $B=k[x,x^{-1}]$, form the $B[w]$-module with generators $s_0,\ldots,s_{n-1}$ and relations
+\begin{equation}\label{relation}
+ s_i+s_{i+1}=d_i w s_{i+t},\qquad
+ s_{i+n}=x s_i,\qquad d_{i+n}=d_i.
+\end{equation}
+The latter two conventions extend the indices to all integers. The relation matrix has rows given by $M_{\mathbf d}$. The coefficient of $w$ is invertible over $B$, so this is a free $B$-module on the given generators, with the action of $w$ prescribed by the relations. The determinant $f$ annihilates the module by the adjugate identity. After tensoring with $k(x)$ the module is one-dimensional over the field $k(x)[w]/(f)$, by irreducibility and dimension. Thus it defines a rank-one torsion-free sheaf on $C^\circ$. Evaluating the presentation at $Z$ proves the assertion about corank.
+
+To extend the sheaf over $P,Q$, use the generic generator $s_0$ to choose the local lattices with $\ord_P(s_0)=0$ and $\ord_Q(s_0)=-1$. Here an order denotes that of a rational section in a local trivialization. These lattices determine the extension uniquely, by gluing on sufficiently small neighborhoods where the given generic generator trivializes the punctured sheaf. We claim
+\begin{equation}\label{orders}
+ \ord_P(s_i)=i,\qquad \ord_Q(s_i)=-i-1.
+\end{equation}
+The integers $p_i=\ord_P(s_i)-i$ are periodic modulo $n$. In \eqref{relation} the three orders at $P$ are $i+p_i,i+1+p_{i+1},i+p_{i+t}$. If $p_i$ is minimal then $p_{i+t}=p_i$, so all $p_i$ coincide since $t$ is a unit. At $Q$ write $q_i=\ord_Q(s_i)+i+1$. The orders are $-i-1+q_i,-i-2+q_{i+1},-i-2+q_{i+t}$. A minimal $q_{i+1}$ forces $q_{i+t}=q_{i+1}$, so all coincide since $t-1$ is a unit. The chosen orders at $i=0$ prove \eqref{orders}.
+
+The sections on $C^\circ$ have $k$-basis $(s_i)_{i\in\mathbb Z}$ by freeness over $B$. Their distinct orders at each boundary point preclude cancellation of the lowest order. Consequently
+\[
+ H^0(C,\cA((j+d)Q-jP))=\langle s_j,\ldots,s_{j+d-1}\rangle_k
+ \qquad(j\in\mathbb Z,\ d\ge0).
+\]
+At $d=0$ this gives the required vanishing. At $j=0$ and $d$ large it gives $\chi(\cA)=0$, since $Q$ is ample, $H^1(C,\cA(dQ))=0$ for large $d$, and twisting by a smooth point increases Euler characteristic by one.
+
+\textbf{From a sheaf to a tuple.}
+Suppose now that $\cA$ satisfies \eqref{adm}. Euler characteristic is unchanged by twisting by $\cL^i$, so the first cohomology of every such twist also vanishes. Adding $d\ge0$ copies of $Q$ by the exact sequence at a smooth point gives
+\[
+ h^0(C,\cA((i+d)Q-iP))=d .
+\]
+In particular $H^0(C,\cA((i+1)Q-iP))$ is a line of rational sections. Every nonzero section in this line has the orders in \eqref{orders}, since improving either would give a section of a twist in \eqref{adm}. Evaluation at $R$ is nonzero as well, since subtracting $R$ gives $\cA\otimes\cL^{i+t}$ up to isomorphism. Choose $s_i$ in this line by requiring its value at $R$ to be a common nonzero vector. Then $s_{i+n}=x s_i$ since $x(R)=1$.
+
+The two sections $s_i,s_{i+1}$ form a basis of $H^0(C,\cA((i+2)Q-iP))$ by their distinct orders. By the divisor of $w$, the nonzero section $w s_{i+t}$ belongs to that space and vanishes at $R$. Thus it is a nonzero scalar multiple of $s_i+s_{i+1}$. This gives \eqref{relation} with a unique $d_i\in k^*$, independent of the common vector chosen at $R$. The coefficients are periodic. The rational vector of sections is nonzero, so $f_{\mathbf d}$ vanishes in $k(C)$. Both $f$ and $f_{\mathbf d}$ have degree $n$ in $w$ and the same nonzero constant term $1+x$, hence $f_{\mathbf d}=f$.
+
+Finally, the consecutive sections $s_i,\ldots,s_{i+d-1}$ form a basis of $H^0(C,\cA((i+d)Q-iP))$ by their number and distinct orders. All sections over $C^\circ$ occur for some such $i,d$, by allowing poles at $P,Q$. This recovers the entire module on $C^\circ$, and \eqref{orders} recovers both boundary lattices. Conversely the sections initially constructed from a tuple already agree at $R$ by \eqref{relation} and do not vanish there by admissibility. The constructions are inverse. For $\cA\otimes\cL$ the sequence of sections is $(s_{i+1})$, giving the stated shift. All constructions commute with coefficient Frobenius.
+\end{proof}
+
+\section{Twisted Frobenius}
+
+Suppose $f$ is defined over $\F_2$. Write $\Fr$ for the action of the field automorphism $u\mapsto u^2$ of $k$ on geometric sheaf classes, using the $\F_2$-model of $C$. This is conjugation of coefficients.
+
+\begin{lemma}\label{automatic}
+Let $h$ be a unit modulo $n$. Every rank-one torsion-free sheaf $\cA$ of Euler characteristic zero satisfying
+\begin{equation}\label{twisted}
+ \Fr(\cA)\simeq\cA\otimes\cL^h
+\end{equation}
+is admissible.
+\end{lemma}
+\begin{proof}
+For $d\ge0$ the dimension
+\[
+ H(d)=h^0(C,\cA((j+d)Q-jP))
+\]
+is independent of $j$. Indeed conjugating the coefficients leaves the dimension unchanged and increases $j$ by $h$, and $\cL^n$ is trivial. The increment $H(d+1)-H(d)$ is zero or one, and $H(d)=d$ for $d$ sufficiently large by vanishing of $H^1$.
+
+If $H(0)>0$, there must be a $d\ge0$ for which $H(d+1)=H(d)>0$. View the sections as rational sections of $\cA$. For every $j$ the spaces
+\[
+ W_j=H^0(C,\cA((j+d)Q-jP)),\qquad W_{j+1}
+\]
+are both contained in $H^0(C,\cA((j+d+1)Q-jP))$, which has the same dimension. Thus $W_j=W_{j+1}$ for every $j$. But $W_{j+n}=xW_j$, so the nonzero finite-dimensional space $W_j$ would be stable under multiplication by $x$. The powers of a nonconstant function times a nonzero rational section are linearly independent over $k$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Fix any polynomial $f$ occurring for a tuple satisfying \eqref{twist} for some unit $h$. In particular $f$ is defined over $\F_2$. By Proposition~\ref{bijection} and Lemma~\ref{automatic}, the corresponding tuples for a given unit $h$ are indexed by \emph{all} rank-one torsion-free sheaves of Euler characteristic zero satisfying \eqref{twisted}, up to isomorphism.
+
+For a second unit $h'$, choose a degree-zero line bundle $\cB$ on $C$ such that
+\[
+ \Fr(\cB)\otimes\cB^{-1}\simeq\cL^{h'-h}.
+\]
+Indeed $\cL$ belongs to the connected Picard group, as $Q-P$ is a difference of smooth points on an integral curve. The reduced identity component of the Picard scheme of the projective integral curve is a connected commutative algebraic group over $\F_2$~\cite{Kleiman}. The map $B\mapsto\Fr(B)B^{-1}$ on it is surjective by Lang's theorem~\cite{Lang}. Equivalently, its differential at the identity is minus the identity, so its image is an open subgroup and hence the full connected group.
+
+Tensoring by $\cB$ is a bijection from the classes satisfying \eqref{twisted} for $h$ to those for $h'$, with inverse tensoring by $\cB^{-1}$. Euler characteristic is unchanged under a twist in the identity component, by constancy in a connected flat family. The dimension of the fiber at $Z=(1,1)$ is unchanged, since a line bundle is locally free of rank one. This proves equality of corank distributions on each $f$, including singular curves. Summing and undoing normalization proves the theorem.
+\end{proof}
+
+\section{A joint distribution}
+
+\begin{corollary}\label{joint}
+Fix $2\le t<n$ with $\gcd(t,n)=\gcd(t-1,n)=1$. Let $a$ vary over units modulo $n$ and set $\sigma=F^a$. As $d$ ranges over $K^*$, the joint distribution of
+\[
+ \left(\operatorname{Tr}_{K/\F_2}(d),\quad
+ \dim_{\F_2}\ker\bigl(X\mapsto X+\sigma(X)+d\sigma^t(X)\bigr)\right)
+\]
+is independent of $a$.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{main} preserves the entire polynomial $f_{\mathbf d}$ and the corank simultaneously. We have
+\[
+ [xw]f_{\mathbf d}=\sum_{i=0}^{n-1}d_i=\operatorname{Tr}_{K/\F_2}(d).
+\]
+Indeed, a determinant term linear in $w$ chooses a unique step of length $t$, say from row $i$ to column $i+t$. Row $i+t$ must take a unit step because its own column is occupied. Continuing around the circle forces unit steps through row $i-1$, ending in column $i$. The intervening rows $i+1,\ldots,i+t-1$ take zero steps, as seen by working backward from the occupied column $i+t$. Thus the term is unique for each $i$ and has total shift $n$, contributing $xd_i$.
+\end{proof}
+
+input{ranks}
+\begin{thebibliography}{9}
+\bibitem{notes} \emph{Two families of APN exponents and one Moore code}, supplied manuscript, Conjecture 6 and Proposition 11.
+\bibitem{counter} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/affine-counterexample}{Four-position counterexample}, companion note.
+\bibitem{GK} A. Goncharov and R. Kenyon, Dimers and cluster integrable systems, \emph{Annales scientifiques de l'\'Ecole normale sup\'erieure} 46 (2013), 747--813.
+\bibitem{Kleiman} S. L. Kleiman, \href{https://arxiv.org/abs/math/0504020}{The Picard scheme}, in \emph{Fundamental Algebraic Geometry}, Mathematical Surveys and Monographs 123, American Mathematical Society, 2005.
+\bibitem{Lang} S. Lang, Algebraic groups over finite fields, \emph{American Journal of Mathematics} 78 (1956), 555--563.
+bibitem{five} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-V}{Report V}, rank formula and six candidate lengths.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Gold ratios in large prime degree},pdfauthor={Freeman Slaughter}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\color{ink}\bfseries Gold ratios in large prime degree}
+\author{Freeman Slaughter\\University of South Florida\\\texttt{fslaughter@usf.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For prime $n>52a+125$ we classify, simultaneously for all $b$, the APN exponents $(2^b+1)/(2^a+1)$ over $\mathbb F_{2^n}$. The proof uses twisted cycles of orthogonal points on a Hermitian surface, the Cheng--Hu trace method and a short lattice vector. A reduction of the last edge equation keeps the coefficient of the twist small in the Betti estimate. This research draft extends the method of the companion paper on cubic denominators.
+\end{abstract}
+
+\section{Result}
+Let $K=\mathbb F_{2^n}$ and use division of exponents modulo $2^n-1$, taking the output at zero to be zero. For odd $n$, every $2^j+1$ is invertible modulo $2^n-1$. A function is APN if each nonzero input difference gives at most two solutions for any prescribed output difference. Equivalently its graph contains no four distinct points with sum zero. This is preserved under interchanging the coordinates of a permutation graph and under Frobenius shifts of either coordinate.
+
+\begin{theorem}\label{thm:main}
+Suppose $a\ge1$ and $n>52a+125$ is prime. For any $b$ modulo $n$, the power with exponent
+\[
+ d_{a,b}=(2^b+1)/(2^a+1)
+\]
+is APN if and only if
+\[
+ b\equiv0,\ \pm3a\pmod n
+ \qquad\text{or}\qquad
+ 3b\equiv\pm a\pmod n.
+\]
+\end{theorem}
+
+In particular the bound can use the smallest nonzero absolute residue of the two indices, by inverting the exponent or changing the signs of the indices. Thus any unclassified Gold ratio in prime degree, apart from standard cases, must have both indices far from zero modulo $n$.
+
+For sufficiency, $b=0$ gives the inverse Gold map up to a Frobenius shift. The identity
+\[
+ \frac{2^{3a}+1}{2^a+1}=2^{2a}-2^a+1
+\]
+gives Kasami at $b=3a$, and inversion gives the case $3b=a$. Changing either index to its negative only shifts the power by Frobenius. These cases are standard~\cite{two}. The case $b=\pm a$ is linear and fails the APN condition.
+
+Write $F$ for squaring and set $h=2^a$. The graph is parametrized by $x\mapsto (x^{h+1},x^{2^b+1})$. Thus a point $P=(P_1,P_2,P_3,P_4)\in K^4$ with
+\begin{equation}\label{eq:witness}
+ \sum P_i=1,\qquad P\cdot F^aP=P\cdot F^bP=0
+\end{equation}
+excludes the exponent. The four parameters are distinct since one equality would force the other pair equal by injectivity of $(h+1)$-st powers.
+
+\section{Hermitian surface and paths}
+Work over $k=\overline{\mathbb F}_2$. Put
+\[
+ S=\{P\in\mathbb P^3:P\cdot F^aP=0\}.
+\]
+Its gradient $F^aP$ shows smoothness. It is irreducible since distinct surface components would meet. Remove all lines of $S$ and the plane $\sum P_i=0$, obtaining an open $B$. Indeed a line represented by a two-dimensional vector subspace $L$ lies on $S$ precisely when $F^aL=L^\perp$, by the mixed terms of the equation on $L$. Hence $F^{2a}L=L$, giving only finitely many lines. The open is defined over $\mathbb F_2$.
+
+For $P\in B$ the plane curve $C_P=S\cap P^\perp$ has no line component. Such a line $L$ would put $P$ on $L^\perp=F^aL$, a line of $S$. Its unique singular point is $W=F^{-a}P$, by the gradient. Using plane coordinates $zW+V$, with $V$ in a complementary two-dimensional space, gives the equation
+\[
+ z(W\cdot F^aV)+ V\cdot F^aV=0 .
+\]
+The binary coefficients in $V$ have no common factor because any such factor gives a line. The coefficient of $z$ is nonzero for the same reason. Thus $C_P$ is integral with normalization $\mathbb P^1$ by projection from $W$. The curve spans its plane and has nonempty intersection with $B$. Moreover it contains no $\mathbb F_{h^2}$-rational point $Q$. Otherwise $P\in C_Q$, a union of lines since the coefficient of $z$ above vanishes for $W=F^aQ$ and $V\in Q^\perp$.
+
+\begin{lemma}\label{lem:three}
+For $P,R\in B$, the variety of triples of consecutive edges
+\[
+ P\perp Q,\qquad Q\perp X,\qquad X\perp R,\qquad Q,X\in B
+\]
+has dimension at most one. It is a nonempty irreducible curve if
+\[
+ P\not\perp R,\quad F^{2a}P\not\perp R,\quad P\not\perp F^{2a}R,
+ \qquad F^aP\ne R,\quad P\ne F^aR.
+\]
+\end{lemma}
+\begin{proof}
+Pull $Q\cdot X=0$ back to the product of normalizations of $C_P,C_R$. The equation is nonzero because the two planes spanned by these curves cannot be orthogonal. It gives a divisor of bidegree $(h+1,h+1)$ on $\mathbb P^1\times\mathbb P^1$.
+
+At a singular point the following two disjunctions hold.
+\[
+ \big(P=F^aQ\ \text{or}\ X=F^aQ\ \text{or}\ P=X\big)
+ \quad\text{and}\quad
+ \big(R=F^aX\ \text{or}\ Q=F^aX\ \text{or}\ R=Q\big).
+\]
+Indeed if $P\ne F^aQ$, then $Q$ is smooth on $C_P$. Vanishing of the derivative in that variable forces $X$ onto the line joining $P,F^aQ$. If distinct from both, $X$ has this line in its tangent plane on $S$ since $F^aX\perp F^aQ$. The equation along any such line has order at least $h$ at $X$ by expansion of $(X+zV)\cdot F^a(X+zV)$. With the two further points $P,F^aQ$ this forces the line onto $S$, impossible. The argument for the other variable is identical.
+
+When $X=F^aQ$, the possibility $Q=F^aX$ is excluded by the absence of $\mathbb F_{h^2}$-points on $C_P$. The other two possibilities give $F^{2a}P\perp R$ or $P\perp R$. The symmetric argument handles $Q=F^aX$. The remaining four combinations yield $P\perp R$, $F^aP=R$ or $P=F^aR$. The sufficient conditions thus ensure smoothness of the complete divisor. A smooth divisor of this bidegree is irreducible since the intersection pairing $(u,v)\cdot(w,z)=uz+vw$ forbids a pairwise disjoint decomposition. Both projections are dominant, so restricting to $B$ leaves a nonempty open. Its image under the normalization maps proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:two}
+Let $s>0$ be odd and $P$ generic in $S$. The intersection of $S$ with the line $(P,F^sP)^\perp$ is an irreducible degree-$h+1$ point over $k(S)$.
+\end{lemma}
+\begin{proof}
+Set $q=2^{s+2a}$. Choose $D\in S(\mathbb F_q)$ with $D\cdot F^{3a}D\ne0$. To justify the choice, $q$ has odd binary degree, so $(h+1)$-st powering permutes $\mathbb F_q$ and $\#S(\mathbb F_q)=q^2+q+1$. At rational points the vanishing condition is equivalent to $D\cdot F^jD=0$ with $j=|a-s|$, by reduction modulo $s+2a$ and symmetry. Since $s$ is odd, $j\ne a$. At $j=0$ this is the doubled plane $\sum D_i=0$. At $j>0$ the gradient $F^jD$ is generically independent of $F^aD$, so the condition cuts a curve of degree $(h+1)(2^j+1)<q$. Indeed $(h+1)(2^j+1)<2^{a+j+2}\le q$. A curve of degree $e$ has at most $e(q+1)$ rational points by projecting each geometric component to a nonconstant coordinate ratio. Each rational point lies in a rational fiber or in the base locus, and the base points are included in every defining hyperplane section. This proves the choice.
+
+Put $E=F^sD$, $U=F^a E$, so $F^aU=D$. Then $D,E\perp U$ by the equations for $U,E$. Also $E\cdot F^aD\ne0$ since its $h^2$-th power is $D\cdot F^{3a}D$. Thus $D,E$ are independent. On $L_D=(D,E)^\perp$, choose $V$ independent of $U$. In
+\[
+ (U+zV)\cdot F^a(U+zV)
+\]
+the mixed terms vanish because $F^aU=D$ and $U=F^aE$. The leading coefficient is nonzero. Otherwise $L_D$ would lie on $S$, so $F^aL_D=\langle D,E\rangle$ would lie there, contradicting $E\cdot F^aD\ne0$.
+
+In the regular local ring of $S$ at $D$, choose a local frame $U(P),V(P)$ of the moving line specializing to $U,V$. The leading coefficient of the corresponding polynomial in $z$ is a unit and all lower coefficients vanish at $D$. The constant coefficient has differential
+\[
+ D\cdot dU(P)=U\cdot dP,
+\]
+by differentiating $P\cdot U(P)=0$. This is nonzero on the tangent space of $S$, since $U$ proportional to $F^aD$ would force $D$ proportional to $F^{2a}D$ and $D\cdot F^{3a}D=0$. The order at the maximal ideal defines a discrete valuation on $k(S)$ because the associated graded ring is a polynomial ring. The constant coefficient has order one, giving Eisenstein irreducibility.
+\end{proof}
+
+\begin{proposition}\label{prop:cycles}
+Suppose $\ell\ge2$, $s\ge1$ and $\gcd(\ell,s)=1$. If $\ell=3$, suppose further that $s\notin\{a,3a\}$. The variety
+\[
+ U_{\ell,s}=\{(P_0,\ldots,P_{\ell-1})\in B^\ell:
+ P_i\perp P_{i+1}\ (0\le i<\ell),\ P_\ell=F^sP_0\}
+\]
+is geometrically irreducible of dimension $\ell$.
+\end{proposition}
+\begin{proof}
+Every component has dimension at least $\ell$ by the number of equations. At $\ell=2$ project to $P=P_0$. The fibers are finite because $C_P$ has no line, except at the finitely many $P=F^sP$ where the fibers have dimension one. The generic fiber before imposing $P_1\in B$ is irreducible by Lemma~\ref{lem:two}. Its point $P_1$ is generic on $S$ over $k$. Indeed for fixed $P_1$ the possible $P\in B$ lie on $S$ in two planes with normals $P_1,F^{-s}P_1$. When these differ, the set is finite as no line on $S$ contains $P$. At the finitely many exceptional $P_1$ it has dimension at most one. Thus this two-dimensional family dominates $S$ under projection to $P_1$. The generic point survives the restriction to $B$, and all components dominate the first factor, as required.
+
+Ordinary paths of $m$ edges in $B$ form an irreducible variety of dimension $m+2$. Induct by forgetting the last vertex, with fibers nonempty open subsets of integral $C_P$ even over geometric generic points. Components over a proper closed subset of the base are impossible by the dimension bound from the number of equations. For $m\ge2$ the map to pairs of endpoints is dominant. At $m=2$ the source has dimension four, the inverse image of the diagonal has dimension three, and all other fibers are finite since $C_P$ contains no line. For the induction, moving the last point to a generic neighbor preserves genericity of the pair since the incidence variety of ordinary edges in $B$ projects dominantly to either factor.
+
+For $\ell\ge3$ project to the initial path of $\ell-3$ edges, a base of dimension $\ell-1$. Every fiber has dimension at most one by Lemma~\ref{lem:three} with $P=P_{\ell-3}$ and $R=F^sP_0$, so all components dominate the base. For $\ell\ge5$ these endpoints are independent generic points. At $\ell=4$, $P$ is generic in $C_{P_0}$, and the three forbidden orthogonalities put $P$ in planes with normals $F^sP_0,F^{s-2a}P_0,F^{s+2a}P_0$, distinct from $P_0$ since $s$ is odd. These and the two forbidden equalities each exclude at most finitely many points. At $\ell=3$ the orthogonalities reduce to $P\cdot F^jP=0$ with $j=s,|s-2a|,s+2a$. Each $j$ differs from $a$ by hypothesis. None vanishes generically by the gradient argument of Lemma~\ref{lem:two}, including the plane case $j=0$. The forbidden equalities also fail generically. The geometric generic fiber is therefore a nonempty irreducible curve in every case, proving the proposition.
+\end{proof}
+
+
+\section{An affine model and its point count}
+Write $P=(t+u+v,t+u,t+v,t+1)$ on the chart $\sum P_i=1$. With $Q$ given by $(T,U,V)$ the surface and edge conditions become
+\[
+ t^h+t=1+u^hv+v^hu,\qquad T=t+1+uV+vU.
+\]
+Keep the surface and cycle equations on this chart, replacing the line exclusions with $U\ne u^h$ along each edge, including the closing edge to $F^sP_0$. Call the resulting variety $Y$. It is smooth of dimension $\ell$ wherever nonempty. Indeed on the surface the derivative of an edge in its source vanishes only when $Q=F^aP$, by the projective tangent plane and $P\perp Q$. The new inequality excludes this. The closing edge has zero derivative in $P_0$ as $s>0$. Inspection of $P_0,\ldots,P_{\ell-1}$ in order now gives independence of all edge differentials.
+
+Under the hypotheses of Proposition~\ref{prop:cycles}, $Y\cap U_{\ell,s}$ is nonempty. For $\ell\ge3$, the first edge has $P_1$ generic in $C_{P_0}$ over $P_0$. At $\ell=3$ this follows from dominance of both projections of the curve of Lemma~\ref{lem:three}. For $\ell\ge4$ it follows from dominance over the initial path. The equality $U=u^h$ puts $P_1$ in the plane with normal
+\[
+ w=(1,0,1,0)+u^h(1,1,1,1),
+\]
+different from $P_0^\perp$ for generic $P_0$. At $\ell=2$ the irreducible degree-$h+1$ point cannot satisfy this linear condition unless the entire line lies in that plane. If $w$ were in the span of $P_0,F^sP_0$, adding coordinates one and three and then two and four would force the ratio of those two pair sums of $P_0$ to lie in $\mathbb F_{2^s}$. This is impossible for generic $P_0$. Thus the first inequality holds generically in every case.
+
+The rotation
+\[
+ A(P_0,\ldots,P_{\ell-1})=(P_1,\ldots,P_{\ell-1},F^sP_0)
+\]
+satisfies $A^\ell=F^s$. It acts by a universal homeomorphism on the cycles and permutes the inequalities up to Frobenius. Thus every inequality holds generically. The irreducible intersection with $U_{\ell,s}$ meets a unique geometric component $Y_0$ of $Y$ by smoothness. It is open and closed in $Y$, defined over $\mathbb F_2$, and stable under $A$.
+
+\subsection*{A bound with two squaring chains}
+Let $B_c$ denote the sum of compactly supported Betti numbers over $k$ for any fixed odd coefficient prime. Set
+\[
+ C=3a+4+\frac{24}{7h},\qquad E=2+\frac{6}{7h}.
+\]
+We claim
+\begin{equation}\label{eq:betti}
+ 2\log_2 B_c(Y_0)\le2C\ell+2Es+2a+1 .
+\end{equation}
+For an affine complete intersection of dimension $\ell$ with defining degrees bounded by $d_i\ge2$, Wan and Zhang~\cite[Theorem 4.2.1(ii)]{wan} give
+\[
+ B_c\le\ell+1+x^{-\ell}\prod_i\frac{d_i}{1-(d_i-1)x},
+ \qquad 0<x<1/\max_i(d_i-1).
+\]
+Indeed the individual bounds are at most $1+(\prod_i d_i)H_j$ for $0\le j\le\ell$, by truncating the alternating sum of the complete homogeneous symmetric functions $H_j$ in the $d_i-1$. Evaluating their generating function gives the display.
+
+Write $s=qa+r$, $0\le r<a$. Keep $t_i,u_i,v_i$ for each vertex, and introduce the two chains $u'_j=u_0^{2^j},v'_j=v_0^{2^j}$ for $1\le j\le s$ by successive squaring, with $u'_0=u_0,v'_0=v_0$. For $t_0$ use just $r$ successive squarings. The first surface equation yields
+\[
+ t_0^{2^s}=t_0^{2^r}+
+ \sum_{k=0}^{q-1}
+ \big(1+u'_{r+(k+1)a}v'_{r+ka}+v'_{r+(k+1)a}u'_{r+ka}\big).
+\]
+Thus even the closing edge is quadratic in these variables. Inverting $U+u^h$ on each edge with one auxiliary variable and retaining the surface equations gives $2\ell$ equations of degree at most $h+1$ and $\ell+2s+r$ quadratics in $4\ell+2s+r$ variables, with the required dimension $\ell$.
+
+At $x=1/(4h)$ write $Z=2/(1-1/(4h))$. Since $Y_0$ is open and closed in $Y$, we have
+\[
+ B_c(Y_0)\le\ell+1+
+ \left[4h\left(\frac{4(h+1)}3\right)^2 Z\right]^\ell Z^{2s+r}.
+\]
+Now
+\[
+ \log_2 Z\le1+\frac{3}{2(4h-1)}\le1+\frac3{7h}=\frac E2.
+\]
+Also $\log_2(1+1/h)\le3/(2h)$ and $\log_2(128/9)<4$, so the base in brackets has logarithm at most $C$. Doubling the exponential term absorbs $\ell+1$. Since $Er+2\le E(a-1)+2\le2a+1$, this proves~\eqref{eq:betti}.
+
+\subsection*{Rotated trace}
+Suppose $\ell b\equiv s\pmod n$, $n>\ell$ prime, and the hypotheses of Proposition~\ref{prop:cycles} hold. The argument of Cheng and Hu~\cite[Theorem 2.7 and Lemma 2.9]{cheng} gives at least
+\begin{equation}\label{eq:points}
+ 2^n-(B_c(Y_0)-1)2^{n/2}
+\end{equation}
+points in $Y_0(K)$ with $AP_\bullet=F^bP_\bullet$.
+
+Here is the precise application. Choose integers $i\ge1,j\ge0$ with $is-j\ell=1$ and put $\Theta=A^i F^{-j}$ on the perfection. Then $\Theta^\ell=F$ and $\Theta^s=A$. If $D$ is the coordinate algebra of $Y_0$, adjoin $(\Theta^c)^*D$ for $0\le c<\ell$ inside its perfection. This extension is finite and purely inseparable since $2^{cj}$-th powers of the indicated generators belong to $D$. It is stable under $\Theta$ by $\Theta^\ell=F$. The resulting finite universal homeomorphic cover is reduced affine, and the endomorphism $\Theta$ there satisfies the trace formula for all powers at least $\ell$ by \cite[Lemma 2.9]{cheng} with trivial finite-order twist. Since $Y_0$ is smooth and geometrically connected of dimension $\ell$, \cite[Theorem 2.7]{cheng} applies with $\gcd(n,\ell)=1$. It supplies the lower bound~\eqref{eq:points} for $\#\operatorname{Fix}(\Theta^n)$. A fixed point is rational over $K$ and satisfies $F^b=\Theta^{\ell b}=\Theta^s=A$ on its orbit. The cover induces a bijection on geometric points, proving the claim.
+
+In particular, if
+\begin{equation}\label{eq:short}
+ 2C\ell+2Es<n-2a-1 ,
+\end{equation}
+then~\eqref{eq:betti} makes~\eqref{eq:points} positive. The first vertex gives~\eqref{eq:witness}, excluding the APN property.
+
+\section{Completing the proof}
+Assume $b$ is outside the stated classes and $b\ne\pm a$. The lattice $\ell b\equiv t\pmod n$ has determinant $n$. The open diamond $2C|\ell|+2E|t|<n-2a-1$ has area
+\[
+ \frac{(n-2a-1)^2}{2CE}>4n .
+\]
+Indeed $a/h\le1/2$, $1/h\le1/2$ give
+\[
+ CE=6a+8+\frac{18a+72}{7h}+\frac{144}{49h^2}
+ \le6a+8+\frac{45}{7}+\frac{36}{49},
+\]
+so $8CE+4a+2<52a+125<n$. Minkowski's theorem gives a nonzero lattice point. Neither coordinate vanishes as their absolute values are below $n$ and $b$ is nonzero modulo the prime $n$. We may divide out their common divisor, which is prime to $n$. Replacing $b$ by $-b$ if needed and taking absolute values gives $\ell b\equiv s\pmod n$, $\gcd(\ell,s)=1$, $\ell,s>0$, satisfying~\eqref{eq:short}. For $\ell\ge2$ the point count applies. Indeed $\ell=3,s=a$ is a listed case and $\ell=3,s=3a$ violates coprimality.
+
+It remains to handle $\ell=1$. Then $b$ is represented by $s$, and $n>4s+2a+1+2C>4(a+s)+14$ by~\eqref{eq:short} and $a\ge1$. Put $p=\max(a,s)$ and $q=\min(a,s)$, so $p>q\ge1$. Reduce $(2^p+1)/(2^q+1)$ to coprime odd integers $A/D$, possibly inverting the original exponent. If $D=1$, the two-adic valuation of $A-1$ is $q$. Should $A$ be a Gold or Kasami integer, its index must therefore be $q$. The Kasami identity forces $p=3q$. In the Gold case $2^p=2^{2q}+2^{q+1}$ forces $q=1,p=3$, also $p=3q$. These are precisely cases already excluded by assumption.
+
+Apply the signed fraction estimate in \cite[Theorem 3]{third} to $A/D$. With
+\[
+ W=AD-3,\qquad G=2+W^2/D+(D-4)W
+\]
+it suffices to have $2^n+1-G\,2^{n/2}-10W>0$. This follows from $W<2^{p+q+2}$, $G<2^{2p+2q+6}$ and $n>4(p+q)+14$. This completes the proof of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{two} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski, \href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental Problems on APN Power Functions}, \emph{IEEE Transactions on Information Theory} (2022), Table I.
+\bibitem{cheng} K. Cheng and J. Hu, \href{https://arxiv.org/abs/2612.01066v1}{On the APN property of $x^{2^t-1}$ over $\mathbb F_{2^n}$}, arXiv:2612.01066v1, Section 2.
+\bibitem{third} \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-III}{Rank defects and Dobbertin's conjecture}, third report in this repository, Theorem 3.
+\bibitem{wan} D. Wan and D. Zhang, \href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums}, arXiv:2501.12623v1, Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}

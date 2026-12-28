@@ -31,3 +31,7 @@ pdflatex -halt-on-error ratios.tex
 ```
 
 The main file includes `geometry.tex`, `two.tex`, `count.tex` and `finish.tex`. Keep all five files in the same directory.
+
+## Extension to other denominators
+
+The [companion note](large.pdf) covers all ratios (2^b + 1)/(2^a + 1) in prime degrees n > 52a + 125. It has no finite verification step. Its standalone source is large.tex.

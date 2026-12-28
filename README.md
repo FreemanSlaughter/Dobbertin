@@ -17,6 +17,8 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Moore triples](moore-triples/triples.pdf) | Three-element Moore sets in every prime dimension and an asymptotic classification at each fixed size | [71,113 witnesses and proof](moore-triples/) |
 | [Cubic denominator](cubic-ratios/ratios.pdf) | APN classification of (2^b + 1)/3 in every odd degree | [559 witnesses and proof](cubic-ratios/) |
 | [Cubic progressions](dickson/progressions.pdf) | A permutation proof and an equivalent Dickson sum for the progression moment problem | [Identities and checks](dickson/) |
+| [Spectral curves](spectral/spectral.pdf) | Affine invariance of trinomial kernel distributions and exact equality of the six candidate ranks | [Proof and finite checks](spectral/) |
+| [Gold ratios](cubic-ratios/large.pdf) | Ratios of Gold exponents when one index a satisfies n > 52a + 125 in prime degree | [Proof](cubic-ratios/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

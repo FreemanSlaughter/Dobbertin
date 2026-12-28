@@ -1,0 +1,6 @@
+n= 3, modulus=X^3+0x3,   2 ordered (t,a), 14 tuples verified
+n= 5, modulus=X^5+0x5,  12 ordered (t,a), 372 tuples verified
+n= 7, modulus=X^7+0x3,  30 ordered (t,a), 3,810 tuples verified
+n= 9, modulus=X^9+0x11,  18 ordered (t,a), 9,198 tuples verified
+n=11, modulus=X^11+0x5,  90 ordered (t,a), 184,230 tuples verified
+n=13, modulus=X^13+0x1b, 132 ordered (t,a), 1,081,212 tuples verified

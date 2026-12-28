@@ -1,0 +1,16 @@
+# Affine invariance for trinomial supports
+
+[Research draft](spectral.pdf) by Freeman Slaughter, University of South Florida, fslaughter@usf.edu.
+
+The main theorem gives equality of the kernel distributions under affine transformations of a triple whose pairwise differences are units modulo the dimension. This includes every triple in prime dimension. It also gives joint invariance of the trace and nullity in a normalized family. The last section proves rank equality for the six lengths from Report V.
+
+The argument uses a spectral curve and rank-one torsion-free sheaves. It is independent of the [Moore classification by monodromy](../moore-triples/). The [counterexample with four positions](../affine-counterexample/) limits the scope of this symmetry.
+
+Run the following in this directory with Python 3.10 or later and assertions enabled.
+
+```sh
+python3 verify.py > /tmp/trinomial-check.log
+cmp /tmp/trinomial-check.log results.log
+```
+
+The check enumerates the entire joint distribution of spectral polynomial and nullity for all allowed parameters in odd dimensions 3 through 13. Run `pdflatex spectral.tex` three times to rebuild the paper with `ranks.tex` in the same directory.
