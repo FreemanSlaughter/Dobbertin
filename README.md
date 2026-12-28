@@ -29,6 +29,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Fractional Frobenius](templates/templates.pdf) | Effective dichotomy for fixed formulas, standard-family test and an exclusion for a moving binary position | [Proof, classifier and 59 certificates](templates/) |
 | [Small fields](secants/secants.pdf) | A product criterion for stable components and a linear search interval for new APN powers | [Proof and 11,106 certificates](secants/) |
 | [One moving position](moving/moving.pdf) | Stable components for m + T^a with every odd m > 1 and every positive a coprime to ℓ ≥ 2 | [Proof and explicit bound](moving/) |
+| [All positions](positions/positions.pdf) | APN classification of m + 2^b for every b, odd m ≥ 3, gcd(n,210) = 1 and n > 100 log₂(2m+4) | [Proof](positions/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

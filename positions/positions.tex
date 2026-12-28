@@ -1,0 +1,94 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Every position of one moving bit}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Every position of one moving bit}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Every position of one moving bit\par}
+\vspace{5pt}
+{\large\color{teal} Reverse shifts and a uniform APN classification\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{A classification uniform in the position}
+We allow a fixed binary pattern and one extra bit at any position, including positions causing carries. The size of the pattern may grow with the dimension. The term APN means that each derivative in a nonzero direction takes any given value at most twice.
+
+\begin{theorem}\label{all}
+Suppose $m\ge3$ is odd, $0\le b<n$, and
+\[
+ \gcd(n,210)=1,\qquad n>100\log_2(2m+4).
+\]
+In particular this applies to every prime dimension above the bound. The power $X^{m+2^b}$ on $\F_{2^n}$ is APN if and only if at least one of the following tests succeeds.
+\begin{enumerate}
+\item $b\le n/9$ and the odd part of $m+2^b$ is $2^j+1$ or $2^{2j}-2^j+1$ for some $j\ge1$ coprime to $n$.
+\item $n-b\le n/9$ and $1+m2^{n-b}$ is one of those same two forms with $\gcd(j,n)=1$.
+\item $m=3$ and $b=(n-1)/2$.
+\end{enumerate}
+\end{theorem}
+
+Thus the APN cases here are Gold, Kasami and Welch up to a power of Frobenius. For example, every odd $m$ with $3\le m<2^{n/100-1}-2$ falls in the range. The numerical constant comes from using just eight possible multipliers. No search over positions or field elements is needed.
+
+\begin{proof}
+The positive results follow from the standard families~\cite{standard}, using that multiplying the exponent by a power of two preserves APN. For the second test multiply by $2^{n-b}$ modulo $2^n-1$.
+
+First deal with either end of the interval of positions, as in tests one and two. Let $d$ be the indicated odd integer. Then
+\[
+ d\le (m+1)2^{n/9}<2^{n/8}.
+\]
+If $d=1$ the power is linear and fails APN. When $d$ has either displayed form with $\gcd(j,n)>1$, its restriction to $\F_{2^{\gcd(j,n)}}$ is squaring or the identity, again excluding APN. For $d>1$ outside the two forms use the integer case of~\cite[Theorem 3]{fraction}. Its condition for failure is
+\[
+ 2^n+1-\big(2+(d-3)^2-3(d-3)\big)2^{n/2}-10(d-3)>0 .
+\]
+This holds since $d^2<2^{n/4}$ and $n>300$.
+
+Now let $n/9<b<8n/9$. Two of the nine residues $0,b,\ldots,8b$ on the circle modulo $n$ are within distance $n/9$. Thus $1\le\ell\le8$ gives
+\[
+ \ell b-kn=\pm u,\qquad 0<u\le n/9
+\]
+for an integer $k$. Equality to zero is impossible by the coprimality assumption. Divide $\ell,k,u$ by $\gcd(\ell,k)$, retaining the notation. We have $\ell\ge2$ by the range of $b$, and $\gcd(u,\ell)=\gcd(n,\ell)=1$.
+
+For the positive sign use Theorem 1 of~\cite{moving}. For the negative sign rotate by $2^{n-b}$ and use Theorem~\ref{thm:reverse} below for $1+m2^{n-b}$, since $\ell(n-b)\equiv u\bmod n$. The exceptional triple in that theorem is exactly test three. Otherwise both theorems give failure whenever $2^n>B^2$ for
+\[
+ B=\ell+1+\big(8m(m+2)^2\big)^\ell(20/9)^{2u}.
+\]
+To check this put $A=\log_2(2m+4)>3$. Using $(20/9)^{200}<2^{231}$ gives
+\[
+ 2\log_2 B<2+48A+4.62n/9<n ,
+\]
+since $(1-4.62/9)100 A>2+48A$. This completes the deduction.
+\end{proof}
+
+\input{reverse}
+\begin{thebibliography}{9}
+\bibitem{standard} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski, \href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental Problems on APN Power Functions}, \emph{IEEE Transactions on Information Theory} (2022).
+\bibitem{fraction} F. Slaughter, \emph{Report III}, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-III}{signed fraction bound and proof}.
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{research draft}.
+\bibitem{moving} F. Slaughter, \emph{A moving binary position}, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/moving}{research draft}.
+\end{thebibliography}
+\end{document}

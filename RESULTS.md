@@ -34,6 +34,7 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Moore sets at fixed cardinality](moore-triples/triples.pdf) are classified for sufficiently large primes at each fixed size $k\ge3$, with a sufficient bound $n>(18k)^k$. This is a result about linearized polynomial codes.
 * [Small fields and stable components](secants/) gives a bound on the product of all bad odd prime dimensions in the absence of a stable component. This forces a counterexample in a prime interval linear in the formula size if a nonstandard formula has no stable component. All 11,106 nonstandard representatives in the four specified coefficient ranges have a stable component.
 * [A moving binary position](moving/) extends the stable component theorem to all odd m > 1 and positive a coprime to ℓ ≥ 2 for P = m + T^a. A multiple critical fiber occurs at m = 91, a = 13 and ℓ = 2. The proof treats it by primitivity and excludes that formula in every odd dimension from 151 on.
+* [Every position of one moving bit](positions/) proves the reverse-shift theorem and combines both signs using the nine residues 0, b, …, 8b. For odd m ≥ 3, gcd(n,210) = 1 and n > 100 log₂(2m+4), every APN exponent m + 2^b is Gold, Kasami or Welch up to rotation. The paper gives necessary and sufficient tests.
 
 ## Two gaps in a general proof
 
