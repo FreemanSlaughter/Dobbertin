@@ -1,0 +1,397 @@
+=== REPORT_III_PRIME_UNIT_CENSUSES (n = 7, 11, 13, 17, 19, 23) ===
+Reference constants: APN = 0.500000q | single-run peak c3 = 71/168 = 0.422619q | Poisson(1/2) odd-fiber density (1 - e^-1)/2 = 0.316060q
+n= 7: unit_classes=    10 APN= 6 max_run=     50 (0.390625q) max_nonrun=     22 (0.171875q) gap=0.218750q excess_over_Poisson=-0.144185q
+   top_nonrun: rk=22 (0.171875q) d=19 (10011) dinv=47 (101111)
+n=11: unit_classes=    90 APN=12 max_run=    870 (0.424805q) max_nonrun=    782 (0.381836q) gap=0.042969q excess_over_Poisson=+0.065776q
+   top_nonrun: rk=782 (0.381836q) d=317 (100111101) dinv=381 (101111101)
+   top_nonrun: rk=782 (0.381836q) d=29 (11101) dinv=75 (1001011)
+   top_nonrun: rk=760 (0.371094q) d=79 (1001111) dinv=183 (10110111)
+n=13: unit_classes=   316 APN=14 max_run=   3368 (0.411133q) max_nonrun=   3082 (0.376221q) gap=0.034912q excess_over_Poisson=+0.060160q
+   top_nonrun: rk=3082 (0.376221q) d=303 (100101111) dinv=947 (1110110011)
+   top_nonrun: rk=3030 (0.369873q) d=671 (1010011111) dinv=1355 (10101001011)
+   top_nonrun: rk=3004 (0.366699q) d=767 (1011111111) dinv=1271 (10011110111)
+n=17: unit_classes=  3856 APN=18 max_run=  55540 (0.423737q) max_nonrun=  44728 (0.341248q) gap=0.082489q excess_over_Poisson=+0.025187q
+   top_nonrun: rk=44728 (0.341248q) d=8155 (1111111011011) dinv=44023 (1010101111110111)
+   top_nonrun: rk=44048 (0.336060q) d=5621 (1010111110101) dinv=12009 (10111011101001)
+   top_nonrun: rk=44014 (0.335800q) d=9359 (10010010001111) dinv=20349 (100111101111101)
+n=19: unit_classes= 13798 APN=20 max_run= 221978 (0.423389q) max_nonrun= 172274 (0.328587q) gap=0.094803q excess_over_Poisson=+0.012526q
+   top_nonrun: rk=172274 (0.328587q) d=18093 (100011010101101) dinv=28137 (110110111101001)
+   top_nonrun: rk=171514 (0.327137q) d=20893 (101000110011101) dinv=64667 (1111110010011011)
+   top_nonrun: rk=171248 (0.326630q) d=8037 (1111101100101) dinv=122575 (11101111011001111)
+n=23: unit_classes=178482 APN=24 max_run=3547130 (0.422851q) max_nonrun=2696636 (0.321464q) gap=0.101387q excess_over_Poisson=+0.005404q
+   top_nonrun: rk=2696636 (0.321464q) d=178993 (101011101100110001) dinv=490823 (1110111110101000111)
+   top_nonrun: rk=2695164 (0.321289q) d=182577 (101100100100110001) dinv=244017 (111011100100110001)
+   top_nonrun: rk=2694198 (0.321173q) d=4099 (1000000000011) dinv=599625 (10010010011001001001)
+
+=== ALL_RANKS (ALL EXPONENTS: UNITS, NON-UNITS, AND LOCALLY ADMISSIBLE) ===
+n= 5 classes=4 APN=3 max_run=0 (0.000000q) max_nonrun_unit=0 (0.000000q) max_nonrun_nonunit=0 (0.000000q)
+  LOCALLY_ADMISSIBLE (gcd=1 & subfield-APN): nonAPN_runs=1 max_adm_run=0 (0.000000q) nonAPN_nonruns=0 max_adm_nonrun=0 (0.000000q)
+  top_run: d=1(g=1,rk=0) 
+n= 6 classes=10 APN=1 max_run=30 (0.468750q) max_nonrun_unit=24 (0.375000q) max_nonrun_nonunit=4 (0.062500q)
+  LOCALLY_ADMISSIBLE (gcd=3 & subfield-APN): nonAPN_runs=0 max_adm_run=0 (0.000000q) nonAPN_nonruns=0 max_adm_nonrun=0 (0.000000q)
+  top_run: d=31(g=1,rk=30) d=7(g=7,rk=28) d=15(g=3,rk=28) 
+  top_nonrun_unit: d=11(1011,rk=24,0.37500q) d=5(101,rk=0,0.00000q) 
+  top_nonrun_nonunit: d=27(g=9,11011,rk=4,0.06250q) d=9(g=9,1001,rk=0,0.00000q) d=21(g=21,10101,rk=0,0.00000q) 
+n= 7 classes=10 APN=6 max_run=50 (0.390625q) max_nonrun_unit=22 (0.171875q) max_nonrun_nonunit=0 (0.000000q)
+  LOCALLY_ADMISSIBLE (gcd=1 & subfield-APN): nonAPN_runs=3 max_adm_run=50 (0.390625q) nonAPN_nonruns=1 max_adm_nonrun=22 (0.171875q)
+  top_run: d=7(g=1,rk=50) d=21(g=1,rk=50) d=1(g=1,rk=0) 
+  top_nonrun_unit: d=19(10011,rk=22,0.17188q) 
+  top_adm_nonrun: d=19(g=1,10011,rk=22,0.17188q) 
+n= 8 classes=28 APN=3 max_run=126 (0.492188q) max_nonrun_unit=102 (0.398438q) max_nonrun_nonunit=122 (0.476562q)
+  LOCALLY_ADMISSIBLE (gcd=3 & subfield-APN): nonAPN_runs=1 max_adm_run=100 (0.390625q) nonAPN_nonruns=4 max_adm_nonrun=104 (0.406250q)
+  top_run: d=127(g=1,rk=126) d=15(g=15,rk=122) d=31(g=1,rk=120) 
+  top_nonrun_unit: d=13(1101,rk=102,0.39844q) d=53(110101,rk=96,0.37500q) d=19(10011,rk=72,0.28125q) 
+  top_nonrun_nonunit: d=45(g=15,101101,rk=122,0.47656q) d=111(g=3,1101111,rk=104,0.40625q) d=55(g=5,110111,rk=96,0.37500q) 
+  top_adm_nonrun: d=111(g=3,1101111,rk=104,0.40625q) d=87(g=3,1010111,rk=88,0.34375q) d=21(g=3,10101,rk=80,0.31250q) 
+n= 9 classes=36 APN=7 max_run=212 (0.414062q) max_nonrun_unit=198 (0.386719q) max_nonrun_nonunit=220 (0.429688q)
+  LOCALLY_ADMISSIBLE (gcd=1 & subfield-APN): nonAPN_runs=0 max_adm_run=0 (0.000000q) nonAPN_nonruns=6 max_adm_nonrun=184 (0.359375q)
+  top_run: d=7(g=7,rk=212) d=63(g=7,rk=212) d=15(g=1,rk=210) 
+  top_nonrun_unit: d=39(100111,rk=198,0.38672q) d=37(100101,rk=184,0.35938q) d=45(101101,rk=184,0.35938q) 
+  top_nonrun_nonunit: d=77(g=7,1001101,rk=220,0.42969q) d=91(g=7,1011011,rk=182,0.35547q) d=21(g=7,10101,rk=164,0.32031q) 
+  top_adm_nonrun: d=45(g=1,101101,rk=184,0.35938q) d=75(g=1,1001011,rk=180,0.35156q) d=55(g=1,110111,rk=150,0.29297q) 
+n=10 classes=78 APN=4 max_run=510 (0.498047q) max_nonrun_unit=416 (0.406250q) max_nonrun_nonunit=496 (0.484375q)
+  LOCALLY_ADMISSIBLE (gcd=3 & subfield-APN): nonAPN_runs=2 max_adm_run=442 (0.431641q) nonAPN_nonruns=19 max_adm_nonrun=396 (0.386719q)
+  top_run: d=511(g=1,rk=510) d=31(g=31,rk=496) d=63(g=3,rk=496) 
+  top_nonrun_unit: d=35(100011,rk=416,0.40625q) d=101(1100101,rk=396,0.38672q) d=29(11101,rk=390,0.38086q) 
+  top_nonrun_nonunit: d=155(g=31,10011011,rk=496,0.48438q) d=219(g=3,11011011,rk=496,0.48438q) d=183(g=3,10110111,rk=396,0.38672q) 
+  top_adm_nonrun: d=183(g=3,10110111,rk=396,0.38672q) d=21(g=3,10101,rk=392,0.38281q) d=69(g=3,1000101,rk=392,0.38281q) 
+n=11 classes=100 APN=12 max_run=870 (0.424805q) max_nonrun_unit=782 (0.381836q) max_nonrun_nonunit=684 (0.333984q)
+  LOCALLY_ADMISSIBLE (gcd=1 & subfield-APN): nonAPN_runs=7 max_adm_run=870 (0.424805q) nonAPN_nonruns=71 max_adm_nonrun=782 (0.381836q)
+  top_run: d=7(g=1,rk=870) d=15(g=1,rk=870) d=31(g=1,rk=870) 
+  top_nonrun_unit: d=29(11101,rk=782,0.38184q) d=317(100111101,rk=782,0.38184q) d=79(1001111,rk=760,0.37109q) 
+  top_nonrun_nonunit: d=759(g=23,1011110111,rk=684,0.33398q) d=69(g=23,1000101,rk=640,0.31250q) d=437(g=23,110110101,rk=596,0.29102q) 
+  top_adm_nonrun: d=29(g=1,11101,rk=782,0.38184q) d=317(g=1,100111101,rk=782,0.38184q) d=79(g=1,1001111,rk=760,0.37109q) 
+n=12 classes=282 APN=3 max_run=2046 (0.499512q) max_nonrun_unit=1792 (0.437500q) max_nonrun_nonunit=2018 (0.492676q)
+  LOCALLY_ADMISSIBLE (gcd=3 & subfield-APN): nonAPN_runs=0 max_adm_run=0 (0.000000q) nonAPN_nonruns=21 max_adm_nonrun=1518 (0.370605q)
+  top_run: d=2047(g=1,rk=2046) d=63(g=63,rk=2018) d=127(g=1,rk=2016) 
+  top_nonrun_unit: d=457(111001001,rk=1792,0.43750q) d=137(10001001,rk=1614,0.39404q) d=821(1100110101,rk=1494,0.36475q) 
+  top_nonrun_nonunit: d=189(g=63,10111101,rk=2018,0.49268q) d=441(g=63,110111001,rk=2018,0.49268q) d=693(g=63,1010110101,rk=2018,0.49268q) 
+  top_adm_nonrun: d=1371(g=3,10101011011,rk=1518,0.37061q) d=381(g=3,101111101,rk=1478,0.36084q) d=447(g=3,110111111,rk=1476,0.36035q) 
+n=13 classes=316 APN=14 max_run=3368 (0.411133q) max_nonrun_unit=3082 (0.376221q) max_nonrun_nonunit=0 (0.000000q)
+  LOCALLY_ADMISSIBLE (gcd=1 & subfield-APN): nonAPN_runs=9 max_adm_run=3368 (0.411133q) nonAPN_nonruns=293 max_adm_nonrun=3082 (0.376221q)
+  top_run: d=7(g=1,rk=3368) d=15(g=1,rk=3368) d=31(g=1,rk=3368) 
+  top_nonrun_unit: d=303(100101111,rk=3082,0.37622q) d=671(1010011111,rk=3030,0.36987q) d=767(1011111111,rk=3004,0.36670q) 
+  top_adm_nonrun: d=303(g=1,100101111,rk=3082,0.37622q) d=671(g=1,1010011111,rk=3030,0.36987q) d=767(g=1,1011111111,rk=3004,0.36670q) 
+n=14 classes=804 APN=5 max_run=8190 (0.499878q) max_nonrun_unit=6784 (0.414062q) max_nonrun_nonunit=8128 (0.496094q)
+  LOCALLY_ADMISSIBLE (gcd=3 & subfield-APN): nonAPN_runs=2 max_adm_run=6836 (0.417236q) nonAPN_nonruns=224 max_adm_nonrun=6176 (0.376953q)
+  top_run: d=8191(g=1,rk=8190) d=127(g=127,rk=8128) d=255(g=3,rk=8128) 
+  top_nonrun_unit: d=131(10000011,rk=6784,0.41406q) d=191(10111111,rk=6056,0.36963q) d=539(1000011011,rk=5810,0.35461q) 
+  top_nonrun_nonunit: d=635(g=127,1001111011,rk=8128,0.49609q) d=889(g=127,1101111001,rk=8128,0.49609q) d=1397(g=127,10101110101,rk=8128,0.49609q) 
+  top_adm_nonrun: d=69(g=3,1000101,rk=6176,0.37695q) d=81(g=3,1010001,rk=6176,0.37695q) d=2733(g=3,101010101101,rk=6008,0.36670q) 
+n=15 classes=1294 APN=11 max_run=13982 (0.426697q) max_nonrun_unit=13306 (0.406067q) max_nonrun_nonunit=12976 (0.395996q)
+  LOCALLY_ADMISSIBLE (gcd=1 & subfield-APN): nonAPN_runs=0 max_adm_run=0 (0.000000q) nonAPN_nonruns=365 max_adm_nonrun=11694 (0.356873q)
+  top_run: d=4095(g=7,rk=13982) d=15(g=1,rk=13980) d=7(g=7,rk=13722) 
+  top_nonrun_unit: d=529(1000010001,rk=13306,0.40607q) d=3247(110010101111,rk=11694,0.35687q) d=1675(11010001011,rk=11676,0.35632q) 
+  top_nonrun_nonunit: d=5301(g=31,1010010110101,rk=12976,0.39600q) d=4683(g=7,1001001001011,rk=11644,0.35535q) d=3535(g=7,110111001111,rk=11286,0.34442q) 
+  top_adm_nonrun: d=3247(g=1,110010101111,rk=11694,0.35687q) d=73(g=1,1001001,rk=11424,0.34863q) d=479(g=1,111011111,rk=11204,0.34192q) 
+n=16 classes=3094 APN=7 max_run=32766 (0.499969q) max_nonrun_unit=32640 (0.498047q) max_nonrun_nonunit=32642 (0.498077q)
+  LOCALLY_ADMISSIBLE (gcd=3 & subfield-APN): nonAPN_runs=1 max_adm_run=27400 (0.418091q) nonAPN_nonruns=376 max_adm_nonrun=22112 (0.337402q)
+  top_run: d=32767(g=1,rk=32766) d=255(g=255,rk=32642) d=511(g=1,rk=32640) 
+  top_nonrun_unit: d=7399(1110011100111,rk=32640,0.49805q) d=241(11110001,rk=30840,0.47058q) d=3857(111100010001,rk=30720,0.46875q) 
+  top_nonrun_nonunit: d=765(g=255,1011111101,rk=32642,0.49808q) d=1275(g=255,10011111011,rk=32642,0.49808q) d=1785(g=255,11011111001,rk=32642,0.49808q) 
+  top_adm_nonrun: d=5943(g=3,1011100110111,rk=22112,0.33740q) d=1407(g=3,10101111111,rk=22088,0.33704q) d=9381(g=3,10010010100101,rk=21952,0.33496q)
+
+=== WEIGHT4_CENSUS ===
+n= 4 orbits=   1 ruled_out=   1 survivors=0 mode=EXACT
+n= 5 orbits=   1 ruled_out=   0 survivors=1 mode=EXACT | d=15 {0,1,2,3}  ==> {0,1,2,3}:d=15->STANDARD(Inverse,d)
+n= 6 orbits=   3 ruled_out=   3 survivors=0 mode=EXACT
+n= 7 orbits=   5 ruled_out=   0 survivors=5 mode=EXACT | d=15 {0,1,2,3} | d=23 {0,1,2,4} | d=27 {0,1,3,4} | d=43 {0,1,3,5} | d=29 {0,2,3,4}  ==> {0,1,2,3}:d=15->STANDARD(Gold,1/d,k=3); {0,1,2,4}:d=23->STANDARD(Niho,1/d); {0,1,3,4}:d=27->STANDARD(Gold,1/d,k=2); {0,1,3,5}:d=43->STANDARD(Gold,1/d,k=1); {0,2,3,4}:d=29->STANDARD(Niho,d)
+n= 8 orbits=  10 ruled_out=   9 survivors=1 mode=EXACT | d=39 {0,1,2,5}  ==> {0,1,2,5}:d=39->STANDARD(Kasami,d,k=3)
+n= 9 orbits=  14 ruled_out=  13 survivors=1 mode=EXACT | d=27 {0,1,3,4}  ==> {0,1,3,4}:d=27->STANDARD(Welch,1/d)
+n=10 orbits=  22 ruled_out=  21 survivors=1 mode=EXACT | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=11 orbits=  30 ruled_out=  28 survivors=2 mode=EXACT | d=43 {0,1,3,5} | d=57 {0,3,4,5}  ==> {0,1,3,5}:d=43->STANDARD(Kasami,1/d,k=4); {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=12 orbits=  43 ruled_out=  43 survivors=0 mode=EXACT
+n=13 orbits=  55 ruled_out=  53 survivors=2 mode=EXACT | d=71 {0,1,2,6} | d=57 {0,3,4,5}  ==> {0,1,2,6}:d=71->STANDARD(Niho,d); {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=14 orbits=  73 ruled_out=  72 survivors=1 mode=EXACT | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=15 orbits=  91 ruled_out=  91 survivors=0 mode=EXACT
+n=16 orbits= 116 ruled_out= 115 survivors=1 mode=EXACT | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=17 orbits= 140 ruled_out= 139 survivors=1 mode=EXACT | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=18 orbits= 172 ruled_out= 172 survivors=0 mode=EXACT
+n=19 orbits= 204 ruled_out= 203 survivors=1 mode=EXACT | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=20 orbits= 245 ruled_out= 244 survivors=1 mode=EXACT | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=21 orbits= 285 ruled_out= 285 survivors=0 mode=EXACT
+n=22 orbits= 335 ruled_out= 334 survivors=1 mode=EXACT | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=23 orbits= 385 ruled_out= 384 survivors=1 mode=EXACT | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=24 orbits= 446 ruled_out= 446 survivors=0 mode=EXACT
+n=25 orbits= 506 ruled_out= 505 survivors=1 mode=DEEP_2^20 | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=26 orbits= 578 ruled_out= 577 survivors=1 mode=DEEP_2^20 | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=27 orbits= 650 ruled_out= 650 survivors=0 mode=DEEP_2^20
+n=28 orbits= 735 ruled_out= 734 survivors=1 mode=DEEP_2^20 | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=29 orbits= 819 ruled_out= 818 survivors=1 mode=DEEP_2^20 | d=57 {0,3,4,5}  ==> {0,3,4,5}:d=57->STANDARD(Kasami,d,k=3)
+n=30 orbits= 917 ruled_out= 917 survivors=0 mode=DEEP_2^20
+
+VERIFIED: 0 non-standard weight-4 APN survivors in 4 <= n <= 30.
+
+=== HALF_FROBENIUS_NUMBER_FIELD_TEST (templates/standard.py, ell=2) ===
+1 + T (Gold)          : j=1 eventually_standard=True matches=[{'family': 'Gold', 'ratio': 'P/Q'}]
+3 - T (Kasami)        : j=1 eventually_standard=True matches=[{'family': 'Kasami', 'ratio': 'P/Q'}]
+1 + 3T (Welch)        : j=1 eventually_standard=True matches=[{'family': 'Welch', 'ratio': 'P/Q'}]
+3 + T (m=3 mod 4)     : j=1 eventually_standard=False matches=[]
+5 + T (m=1 mod 4)     : j=1 eventually_standard=False matches=[]
+7 + T (m=3 mod 4)     : j=1 eventually_standard=False matches=[]
+9 + T (m=1 mod 4)     : j=1 eventually_standard=False matches=[]
+11 + T (m=3 mod 4)    : j=1 eventually_standard=False matches=[]
+13 + T (m=1 mod 4)    : j=1 eventually_standard=False matches=[]
+15 + T (m=3 mod 4)    : j=1 eventually_standard=False matches=[]
+1 + 5T                : j=1 eventually_standard=False matches=[]
+1 + 7T                : j=1 eventually_standard=False matches=[]
+1 + 9T                : j=1 eventually_standard=False matches=[]
+1 + 11T               : j=1 eventually_standard=False matches=[]
+1 - 3T                : j=1 eventually_standard=False matches=[]
+5 - T                 : j=1 eventually_standard=False matches=[]
+7 - T                 : j=1 eventually_standard=False matches=[]
+3 + 5T                : j=1 eventually_standard=False matches=[]
+
+=== HALF_FROBENIUS_L2 ===
+TEMPLATE 1 + T (Gold) (a=1, b=1):
+  n= 5 d=     9 W=    16 (0.50000q) [APN]
+  n= 7 d=    17 W=    64 (0.50000q) [APN]
+  n= 9 d=    33 W=   256 (0.50000q) [APN]
+  n=11 d=    65 W=  1024 (0.50000q) [APN]
+  n=13 d=   129 W=  4096 (0.50000q) [APN]
+  n=15 d=   257 W= 16384 (0.50000q) [APN]
+  n=17 d=   513 W= 65536 (0.50000q) [APN]
+  n=19 d=  1025 W=262144 (0.50000q) [APN]
+  n=21 d=2049 [NO_COLLISION_262K]
+  n=23 d=4097 [NO_COLLISION_262K]
+  n=25 d=8193 [NO_COLLISION_262K]
+  n=27 d=16385 [NO_COLLISION_262K]
+  n=29 d=32769 [NO_COLLISION_262K]
+TEMPLATE 3 - T (Kasami) (a=3, b=-1):
+  n= 5 d=    26 W=    16 (0.50000q) [APN]
+  n= 7 d=   114 W=    64 (0.50000q) [APN]
+  n= 9 d=   482 W=   256 (0.50000q) [APN]
+  n=11 d=  1986 W=  1024 (0.50000q) [APN]
+  n=13 d=  8066 W=  4096 (0.50000q) [APN]
+  n=15 d= 32514 W= 16384 (0.50000q) [APN]
+  n=17 d=130562 W= 65536 (0.50000q) [APN]
+  n=19 d=523266 W=262144 (0.50000q) [APN]
+  n=21 d=2095106 [NO_COLLISION_262K]
+  n=23 d=8384514 [NO_COLLISION_262K]
+  n=25 d=33546242 [NO_COLLISION_262K]
+  n=27 d=134201346 [NO_COLLISION_262K]
+  n=29 d=536838146 [NO_COLLISION_262K]
+TEMPLATE 1 + 3T (Welch) (a=1, b=3):
+  n= 5 d=    25 W=    16 (0.50000q) [APN]
+  n= 7 d=    49 W=    64 (0.50000q) [APN]
+  n= 9 d=    97 W=   256 (0.50000q) [APN]
+  n=11 d=   193 W=  1024 (0.50000q) [APN]
+  n=13 d=   385 W=  4096 (0.50000q) [APN]
+  n=15 d=   769 W= 16384 (0.50000q) [APN]
+  n=17 d=  1537 W= 65536 (0.50000q) [APN]
+  n=19 d=  3073 W=262144 (0.50000q) [APN]
+  n=21 d=6145 [NO_COLLISION_262K]
+  n=23 d=12289 [NO_COLLISION_262K]
+  n=25 d=24577 [NO_COLLISION_262K]
+  n=27 d=49153 [NO_COLLISION_262K]
+  n=29 d=98305 [NO_COLLISION_262K]
+TEMPLATE 3 + T (m=3 mod 4) (a=3, b=1):
+  n= 5 d=    11 W=    16 (0.50000q) [APN]
+  n= 7 d=    19 W=    22 (0.17188q)
+  n= 9 d=    35 W=   164 (0.32031q)
+  n=11 d=    67 W=   650 (0.31738q)
+  n=13 d=   131 W=  2536 (0.30957q)
+  n=15 d=   259 W= 10690 (0.32623q)
+  n=17 d=   515 W= 41872 (0.31946q)
+  n=19 d=  1027 W=167638 (0.31974q)
+  n=21 d=2051 [COLLISION]
+  n=23 d=4099 [COLLISION]
+  n=25 d=8195 [COLLISION]
+  n=27 d=16387 [COLLISION]
+  n=29 d=32771 [COLLISION]
+TEMPLATE 5 + T (m=1 mod 4) (a=5, b=1):
+  n= 5 d=    13 W=    16 (0.50000q) [APN]
+  n= 7 d=    21 W=    50 (0.39062q)
+  n= 9 d=    37 W=   184 (0.35938q)
+  n=11 d=    69 W=   640 (0.31250q)
+  n=13 d=   133 W=  2796 (0.34131q)
+  n=15 d=   261 W= 10280 (0.31372q)
+  n=17 d=   517 W= 41464 (0.31635q)
+  n=19 d=  1029 W=164066 (0.31293q)
+  n=21 d=2053 [COLLISION]
+  n=23 d=4101 [COLLISION]
+  n=25 d=8197 [COLLISION]
+  n=27 d=16389 [COLLISION]
+  n=29 d=32773 [COLLISION]
+TEMPLATE 7 + T (m=3 mod 4) (a=7, b=1):
+  n= 5 d=    15 W=    16 (0.50000q) [APN]
+  n= 7 d=    23 W=    64 (0.50000q) [APN]
+  n= 9 d=    39 W=   198 (0.38672q)
+  n=11 d=    71 W=   650 (0.31738q)
+  n=13 d=   135 W=  2614 (0.31909q)
+  n=15 d=   263 W= 10230 (0.31219q)
+  n=17 d=   519 W= 40954 (0.31245q)
+  n=19 d=  1031 W=163990 (0.31279q)
+  n=21 d=2055 [COLLISION]
+  n=23 d=4103 [COLLISION]
+  n=25 d=8199 [COLLISION]
+  n=27 d=16391 [COLLISION]
+  n=29 d=32775 [COLLISION]
+TEMPLATE 9 + T (m=1 mod 4) (a=9, b=1):
+  n= 5 d=    17 W=    16 (0.50000q) [APN]
+  n= 7 d=    25 W=    22 (0.17188q)
+  n= 9 d=    41 W=   112 (0.21875q)
+  n=11 d=    73 W=   694 (0.33887q)
+  n=13 d=   137 W=  2588 (0.31592q)
+  n=15 d=   265 W=  9874 (0.30133q)
+  n=17 d=   521 W= 41804 (0.31894q)
+  n=19 d=  1033 W=163610 (0.31206q)
+  n=21 d=2057 [COLLISION]
+  n=23 d=4105 [COLLISION]
+  n=25 d=8201 [COLLISION]
+  n=27 d=16393 [COLLISION]
+  n=29 d=32777 [COLLISION]
+TEMPLATE 11 + T (m=3 mod 4) (a=11, b=1):
+  n= 5 d=    19 W=    16 (0.50000q) [APN]
+  n= 7 d=    27 W=    64 (0.50000q) [APN]
+  n= 9 d=    43 W=   156 (0.30469q)
+  n=11 d=    75 W=   782 (0.38184q)
+  n=13 d=   139 W=  2380 (0.29053q)
+  n=15 d=   267 W= 10830 (0.33051q)
+  n=17 d=   523 W= 41430 (0.31609q)
+  n=19 d=  1035 W=165016 (0.31474q)
+  n=21 d=2059 [COLLISION]
+  n=23 d=4107 [COLLISION]
+  n=25 d=8203 [COLLISION]
+  n=27 d=16395 [COLLISION]
+  n=29 d=32779 [COLLISION]
+TEMPLATE 13 + T (m=1 mod 4) (a=13, b=1):
+  n= 5 d=    21 W=    16 (0.50000q) [APN]
+  n= 7 d=    29 W=    64 (0.50000q) [APN]
+  n= 9 d=    45 W=   184 (0.35938q)
+  n=11 d=    77 W=   518 (0.25293q)
+  n=13 d=   141 W=  2562 (0.31274q)
+  n=15 d=   269 W= 10084 (0.30774q)
+  n=17 d=   525 W= 40206 (0.30675q)
+  n=19 d=  1037 W=165320 (0.31532q)
+  n=21 d=2061 [COLLISION]
+  n=23 d=4109 [COLLISION]
+  n=25 d=8205 [COLLISION]
+  n=27 d=16397 [COLLISION]
+  n=29 d=32781 [COLLISION]
+TEMPLATE 15 + T (m=3 mod 4) (a=15, b=1):
+  n= 5 d=    23 W=    16 (0.50000q) [APN]
+  n= 7 d=    31 W=    50 (0.39062q)
+  n= 9 d=    47 W=   256 (0.50000q) [APN]
+  n=11 d=    79 W=   760 (0.37109q)
+  n=13 d=   143 W=  2796 (0.34131q)
+  n=15 d=   271 W= 10714 (0.32697q)
+  n=17 d=   527 W= 42586 (0.32491q)
+  n=19 d=  1039 W=165586 (0.31583q)
+  n=21 d=2063 [COLLISION]
+  n=23 d=4111 [COLLISION]
+  n=25 d=8207 [COLLISION]
+  n=27 d=16399 [COLLISION]
+  n=29 d=32783 [COLLISION]
+TEMPLATE 1 + 5T (a=1, b=5):
+  n= 5 d=    10 W=    16 (0.50000q) [APN]
+  n= 7 d=    81 W=    64 (0.50000q) [APN]
+  n= 9 d=   161 W=   164 (0.32031q)
+  n=11 d=   321 W=   540 (0.26367q)
+  n=13 d=   641 W=  2640 (0.32227q)
+  n=15 d=  1281 W= 10052 (0.30676q)
+  n=17 d=  2561 W= 40852 (0.31168q)
+  n=19 d=  5121 W=166270 (0.31713q)
+  n=21 d=10241 [COLLISION]
+  n=23 d=20481 [COLLISION]
+  n=25 d=40961 [COLLISION]
+  n=27 d=81921 [COLLISION]
+  n=29 d=163841 [COLLISION]
+TEMPLATE 1 + 7T (a=1, b=7):
+  n= 5 d=    26 W=    16 (0.50000q) [APN]
+  n= 7 d=   113 W=    64 (0.50000q) [APN]
+  n= 9 d=   225 W=   156 (0.30469q)
+  n=11 d=   449 W=   430 (0.20996q)
+  n=13 d=   897 W=  4096 (0.50000q) [APN]
+  n=15 d=  1793 W= 10206 (0.31146q)
+  n=17 d=  3585 W= 42450 (0.32387q)
+  n=19 d=  7169 W=164712 (0.31416q)
+  n=21 d=14337 [COLLISION]
+  n=23 d=28673 [COLLISION]
+  n=25 d=57345 [COLLISION]
+  n=27 d=114689 [COLLISION]
+  n=29 d=229377 [COLLISION]
+TEMPLATE 1 + 9T (a=1, b=9):
+  n= 5 d=    11 W=    16 (0.50000q) [APN]
+  n= 7 d=    18 W=    64 (0.50000q) [APN]
+  n= 9 d=   289 W=   156 (0.30469q)
+  n=11 d=   577 W=   540 (0.26367q)
+  n=13 d=  1153 W=  2588 (0.31592q)
+  n=15 d=  2305 W= 10300 (0.31433q)
+  n=17 d=  4609 W= 42484 (0.32413q)
+  n=19 d=  9217 W=167904 (0.32025q)
+  n=21 d=18433 [COLLISION]
+  n=23 d=36865 [COLLISION]
+  n=25 d=73729 [COLLISION]
+  n=27 d=147457 [COLLISION]
+  n=29 d=294913 [COLLISION]
+TEMPLATE 1 + 11T (a=1, b=11):
+  n= 5 d=    27 W=    16 (0.50000q) [APN]
+  n= 7 d=    50 W=    22 (0.17188q)
+  n= 9 d=   353 W=   256 (0.50000q) [APN]
+  n=11 d=   705 W=  1024 (0.50000q) [APN]
+  n=13 d=  1409 W=  2666 (0.32544q)
+  n=15 d=  2817 W=  9126 (0.27850q)
+  n=17 d=  5633 W= 39866 (0.30415q)
+  n=19 d= 11265 W=166878 (0.31829q)
+  n=21 d=22529 [COLLISION]
+  n=23 d=45057 [COLLISION]
+  n=25 d=90113 [COLLISION]
+  n=27 d=180225 [COLLISION]
+  n=29 d=360449 [COLLISION]
+TEMPLATE 1 - 3T (a=1, b=-3):
+  n= 5 d=     8 W=     0 (0.00000q)
+  n= 7 d=    80 W=    64 (0.50000q) [APN]
+  n= 9 d=   416 W=   256 (0.50000q) [APN]
+  n=11 d=  1856 W=   782 (0.38184q)
+  n=13 d=  7808 W=  2640 (0.32227q)
+  n=15 d= 32000 W= 10500 (0.32043q)
+  n=17 d=129536 W= 41838 (0.31920q)
+  n=19 d=521216 W=166346 (0.31728q)
+  n=21 d=2091008 [COLLISION]
+  n=23 d=8376320 [COLLISION]
+  n=25 d=33529856 [COLLISION]
+  n=27 d=134168576 [COLLISION]
+  n=29 d=536772608 [COLLISION]
+TEMPLATE 5 - T (a=5, b=-1):
+  n= 5 d=    28 W=    16 (0.50000q) [APN]
+  n= 7 d=   116 W=    64 (0.50000q) [APN]
+  n= 9 d=   484 W=   174 (0.33984q)
+  n=11 d=  1988 W=   694 (0.33887q)
+  n=13 d=  8068 W=  2588 (0.31592q)
+  n=15 d= 32516 W= 10330 (0.31525q)
+  n=17 d=130564 W= 40410 (0.30830q)
+  n=19 d=523268 W=162546 (0.31003q)
+  n=21 d=2095108 [COLLISION]
+  n=23 d=8384516 [COLLISION]
+  n=25 d=33546244 [COLLISION]
+  n=27 d=134201348 [COLLISION]
+  n=29 d=536838148 [COLLISION]
+TEMPLATE 7 - T (a=7, b=-1):
+  n= 5 d=    30 W=    16 (0.50000q) [APN]
+  n= 7 d=   118 W=    50 (0.39062q)
+  n= 9 d=   486 W=   130 (0.25391q)
+  n=11 d=  1990 W=   738 (0.36035q)
+  n=13 d=  8070 W=  2692 (0.32861q)
+  n=15 d= 32518 W= 10364 (0.31628q)
+  n=17 d=130566 W= 41532 (0.31686q)
+  n=19 d=523270 W=161558 (0.30815q)
+  n=21 d=2095110 [COLLISION]
+  n=23 d=8384518 [COLLISION]
+  n=25 d=33546246 [COLLISION]
+  n=27 d=134201350 [COLLISION]
+  n=29 d=536838150 [COLLISION]
+TEMPLATE 3 + 5T (a=3, b=5):
+  n= 5 d=    12 W=    16 (0.50000q) [APN]
+  n= 7 d=    83 W=    64 (0.50000q) [APN]
+  n= 9 d=   163 W=   174 (0.33984q)
+  n=11 d=   323 W=   672 (0.32812q)
+  n=13 d=   643 W=  2484 (0.30322q)
+  n=15 d=  1283 W= 10146 (0.30963q)
+  n=17 d=  2563 W= 41294 (0.31505q)
+  n=19 d=  5123 W=167448 (0.31938q)
+  n=21 d=10243 [COLLISION]
+  n=23 d=20483 [COLLISION]
+  n=25 d=40963 [COLLISION]
+  n=27 d=81923 [COLLISION]
+  n=29 d=163843 [COLLISION]
