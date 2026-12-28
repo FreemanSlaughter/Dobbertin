@@ -22,6 +22,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Weight three](weight-three/weight.pdf) | Kasami and Welch classification in prime dimension | [Proof and 203,642 collisions](weight-three/) |
 | [Jacobi matrices](jacobi/jacobi.pdf) | Joint Gold and inverse trace distributions in characteristic two | [Proof and checks](jacobi/) |
 | [Gold-ratio classification](gold-duality/selfdual.pdf) | All ratios of Gold exponents in every odd degree | [Proof and 43 additional witnesses](gold-duality/) |
+| [All cubic powers](cubic-classification/classification.pdf) | Weight-three classification in every dimension, including composite degrees | [Proof, software and certificates](cubic-classification/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

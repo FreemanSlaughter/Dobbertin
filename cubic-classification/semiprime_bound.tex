@@ -1,0 +1,49 @@
+\subsection{Products of two distinct primes}
+Let $n=pq$ with $3\le p<q$ odd primes and $p\le59$. We give an exact finite bound for the supports still to check after Theorem~\ref{thm:composite} and the restrictions to prime-degree subfields. All counts are up to translation of the three positions. The calculation uses \texttt{semiprime\_bound.cpp}.
+
+First exclude progressions by Report II and remove the two positive families. At each prime $r=p,q$ reduce the support modulo $r$. Three equal positions are excluded by the common-divisor test. If exactly two coincide, carry this pair to the next position. This must give two distinct positions since a further coincidence produces a linear power. Any two distinct positions in prime degree give a Gold power up to translation. For three distinct residues, use Theorem~\ref{main} at primes at least seven. All distinct triples at five are admissible, while at three the unique distinct triple fails.
+
+For a multiplier $\ell$ let $t=\gcd(\ell,n)$ and take $s$ to be the shortest cyclic span of the three multiplied residues, allowing ties. The two sufficient tests are
+\[
+ t(5A\ell+C s)<5n,\qquad
+ (A,C)\in
+ \begin{cases}
+ \{(13,26),(14,22)\}&t=1,\\
+ \{(18,26),(19,22)\}&t>1 .
+ \end{cases}
+\]
+Indeed cutting at a largest gap and translating achieves this span. It is enough to consider $\ell<n/13$.
+
+If the residues modulo $q$ are distinct, the support has a unique normalization $\{0,b,c\}$ giving $(b,c)=(2,3)$ or $(1,(q-1)/2)$ modulo $q$. These patterns also represent the two orbits at $q=5$. Uniqueness follows since their orbits are disjoint and a three-element set has no nonidentity translation stabilizer in prime degree $q\ge5$. If $q>51.6p$, take $\ell=p$ in the first case or $2p$ in the second. Then $t=p$ and $s\le3p$, sufficient for the first test. For smaller $q$ the program enumerates the $p^2$ lifts of each pattern.
+
+If exactly two residues coincide modulo $q$, translate one of that pair to zero and write $b=kq$. Translating the other to zero replaces $k$ by $p-k$, so there is a unique choice with $1\le k\le(p-1)/2$. We bound $q$ by covering the entire real interval $0\le y\le1$, where eventually $y=c/(pq)$. For an integer $Q_0>p$ consider only $1\le\ell<Q_0$. For every prime $q\ge Q_0$ we have $t=\gcd(\ell,p)$. Let $\beta$ be the signed residue of $\ell k$ modulo $p$ with $|\beta|\le(p-1)/2$. Set
+\[
+ S_0=5(pQ_0-tA\ell),\qquad B_0=CtQ_0 .
+\]
+When $|\beta|B_0<S_0$ include the open intervals
+\[
+ \frac{j p B_0+\max(0,\beta) B_0-S_0}{p B_0\ell}
+ <y<
+ \frac{j p B_0+\min(0,\beta) B_0+S_0}{p B_0\ell}
+ \qquad(j\in\mathbb Z).
+\]
+In such an interval the three lifts $0,\beta/p,\ell y-j$ have span less than $S_0/(pB_0)$. This is the allowable fraction of $n$ in the test at $Q_0$, and the fraction only increases with $q$. Consequently coverage of $[0,1]$ at $Q_0$ handles every $q\ge Q_0$.
+
+The program checks coverage exactly by starting at zero and advancing to the largest right endpoint of an interval whose left endpoint lies strictly below the current point. For a given multiplier and test only the largest such $j$ is needed. Failure to advance detects a gap. Success requires passing one strictly. All comparisons use integer cross products. The initial cutoff $10{,}000$ works throughout. Binary search for smaller cutoffs gives maxima $1504$ at $p=3$, $1144$ at $p=5$, and $736$ for $7\le p\le59$. Below each cutoff the program tests all remaining candidates.
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Repeated residues & Remaining orbits & Largest $n$\\
+\midrule
+Neither prime & 2,863 & 11,533\\
+Only modulo $p$ & 6,549 & 11,533\\
+Only modulo $q$ & 47,717 & 13,129\\
+Both primes & 79,609 & 13,129\\
+\midrule
+Total & 136,738 & 13,129\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus $13{,}129=19\cdot691$ is the largest degree still requiring a test by this argument. The triple $(n,b,c)=(13129,3455,1386)$ attains it. These are the inputs to Sections~\ref{sec:tensor} and~\ref{sec:direct}.
+

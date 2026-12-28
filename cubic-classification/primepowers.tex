@@ -1,0 +1,66 @@
+\section{Prime-power dimensions}
+\label{sec:primepowers}
+
+\begin{theorem}\label{thm:primepowers}
+The classification of Theorem~\ref{main} holds whenever $n\ge7$ is an odd prime power.
+\end{theorem}
+
+\begin{proof}
+Only $n=p^a$, $a\ge2$, $p$ an odd prime below $61$, remains after Theorem~\ref{main} and Corollary~\ref{cor:largeprimefactors}. We proceed by induction on $a$. Report II~\cite{second} gives the classification through $n=256$, so assume $n>256$. Then $m=n/p\ge7$. Restriction to $\F_{2^m}$ preserves the APN property. The three bit positions reduce modulo $m$.
+
+If the three reduced positions are distinct, the induction hypothesis lets us translate and order the original triple so that
+\[
+ (b,c)\equiv(2,3)\quad\text{or}\quad (1,(m-1)/2)\pmod m .
+\]
+The multipliers $p,2p$ respectively give span $s=3p$ after translation, with $t=p$. Thus $n>52p^2$ suffices by Theorem~\ref{thm:composite}.
+
+If at least two reduced positions coincide, translate and order so that $b=km$ with $1\le k\le(p-1)/2$. We can exchange the two coincident positions to choose this sign. We must have $c\not\equiv0,1\pmod p$. The first case violates the common-divisor theorem in Report II and the second restricts to $x^4$ on $\F_{2^p}$. In particular all three positions cannot coincide modulo $m$.
+
+\paragraph{An interval computation.}
+For each $p$ the following threshold $a_0$ excludes the entire coincident case when $a\ge a_0$.
+\[
+\begin{array}{c|cccccc}
+ p&3&5&7&11,13,17,19&23,29,31&37,41,43,47,53,59\\\hline
+ a_0&10&6&5&4&3&2
+\end{array}
+\]
+To verify this, take $n=p^{a_0}$ and $m=n/p$. For each $k$ and each $1\le\ell\le\min(m-1,360)$ put $t=\gcd(n,\ell)$, $A=14$ for $t=1$ and $A=19$ otherwise. Let $z$ be the representative of $k\ell\bmod p$ in $(-p/2,p/2)$. Put
+\[
+ H=5(n-tA\ell),\qquad B=22tm .
+\]
+Discard $\ell$ if $|z|B\ge H$. For the rest the open intervals
+\[
+ \frac{\max(0,z)B-H+i p B}{pB\ell}<X<
+ \frac{\min(0,z)B+H+i p B}{pB\ell},\qquad i\in\mathbb Z,
+\]
+cover $[0,1]$ for each $p,k$, as checked by \texttt{primepowers.py} with integer arithmetic. Indeed from each current endpoint the checker advances to the largest right endpoint over intervals whose left endpoint is strictly smaller. It starts at zero and must pass one. Coverage persists for larger powers, since each multiplier is below the initial $m$, so $t$ is unchanged and $H/B$ increases.
+
+At $X=c/n$ these inequalities mean the three real numbers $0,z/p,\ell X-i$ lie in a span strictly less than $H/(pB)$. Multiplying by $n$, translating by the minimum, and reordering give the alternative numerical test of Theorem~\ref{thm:composite}. This proves the threshold assertion.
+
+\paragraph{Finite tests.}
+It remains to check the distinct case with $n\le52p^2$ and the coincident case with $a<a_0$. Loop over the ordered lifts described above, removing translates of the two positive examples. For a candidate multiplier $\ell$ take $s$ equal to $n$ minus the largest circular gap of $0,\ell b,\ell c$. For $t=\gcd(\ell,n)=1$ use \eqref{size}. For $t>1$ put
+\[
+ h=5\ell+2s-\ell/t,\qquad
+ B_*=2^h\binom{h+\ell}{\ell}.
+\]
+Use $B_*^2<2^{n/t}$. This follows from the proof of Theorem~\ref{thm:composite}. In its equal-height case the extra equations for the products and their inverses number $(2j-1)\ell/j$, and $j\le t$. Including the diagonal inverses and the original equations, the total is at most $h$. In the distinct-height case there are only $3\ell+2s$ equations. Sum the displayed binomial series there through index $\ell$ to get $B_*$. This test remains sufficient after making the relation primitive. If the reduced multiplier still has common factor $t'>1$, the bound decreases and $n/t'$ increases weakly. If it becomes a unit, $n/2>th\ge3(4\ell+2s)$ already implies the unit test.
+
+The checker tries $\ell\le\min(300,\lfloor n/4\rfloor)$, omitting units for $p=3,b=n/3$. Exactly $3942$ cases remain. Each is excluded by a collision in the accompanying file \texttt{pp.csv}. We describe the certificate representation to make the finite calculation reproducible.
+
+\paragraph{Field representation.}
+Put $M=pn$ and
+\[
+ R=\F_2[X]/\Phi_M(X),\qquad \Phi_M(X)=1+X^n+\cdots+X^{(p-1)n}.
+\]
+Let $H$ be the subgroup of $(\mathbb Z/M)^*$ given by the $n$th powers of $1,\ldots,p-1$. For each dimension used, the verifier checks directly that this set is a subgroup of size $p-1$, that $2^n\in H$ and $2^{n/p}\notin H$. The subalgebra fixed by all $X\mapsto X^u$ with $u\in H$ is a copy of $\F_{2^n}$. Indeed over an algebraic closure the roots of $\Phi_M$ are the primitive $M$th roots, all simple. The invariant functions on these roots are the functions on their $n$ orbits under $H$. Squaring induces a transitive cycle on the orbits by the checked order conditions. Hence descent gives the claimed field.
+
+Write $P_j=\sum_{u\in H}X^{uj}$, reducing exponents modulo $M$. To decode, form a list beginning with $n$. In increasing order of $i=1,\ldots,n-1$, if $i$ is the least positive representative of its $H$-orbit modulo $n$, append $i,i+n,\ldots,i+(p-2)n$. Index this list from zero and write $e_i=P_j$ when $j$ is entry $i$. A binary word represents the sum of the $e_i$ for its set bits.
+
+The certificate columns are $p,n,b,c,k,y$. The direction is $x=e_1$ if $k=0$ and $x=e_1+e_k$ otherwise. The last column is a binary word in hexadecimal representing the second input $y$. The checker verifies $x\notin\F_2$ and
+\[
+ M_{0,b,c}\big((x^{2^i})_i,(y^{2^i})_i\big)
+   =\delta(x,x^{2^b},x^{2^c}).
+\]
+For these checks it uses polynomial arithmetic modulo $X^M+1$, then tests equality modulo $\Phi_M$. A word of length $M$ represents zero modulo $\Phi_M$ precisely when invariant under circular shift by $n$, since the multiples of $\Phi_M$ of degree below $M$ have $p$ identical blocks of length $n$. The checker only needs the decoding formula and the verified equalities. In particular it does not assume that the displayed periods are a basis. This completes the induction.
+\end{proof}
+

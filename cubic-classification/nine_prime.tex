@@ -1,0 +1,33 @@
+\subsection{Nine times a prime}
+Let $n=9p$, $p>3$ prime. Assume the weight-three classification in degrees $9$ and $3p$. The following finite reduction is conditional on these subfield results. It uses the same two tests of Theorem~\ref{thm:composite}. We again exclude progressions, common divisors of all three index differences and $n$, and the two standard families. In each subfield a pair of equal positions is carried to its next position. The result must be a Gold power with index difference coprime to the subfield degree. Indeed the binary kernel of the linear part of the derivative of $X^{1+2^a}$ in degree $m$ has size $2^{\gcd(a,m)}$.
+
+Write $m=3p$. If the three positions are distinct modulo $m$, there is a unique normalization with $(b,c)$ equal to $(2,3)$ or $(1,(m-1)/2)$ modulo $m$. The two patterns have different cyclic gaps and no nontrivial translation stabilizer since $m\ge15$. Take $\ell=3$ or $6$ respectively. The multiplied span is at most $9$ and $t=\gcd(\ell,n)=3$, so the first test holds for $p>51.6$. For smaller $p$ there are nine lifts per pattern to check.
+
+Otherwise translate one of the two tied positions to zero, choosing the unique orientation with $b=3p$. The residue $c$ must be prime to $3p$ by the common-divisor test and $c-1$ must also be prime to $3p$ by the Gold restriction. In particular $c\equiv2\bmod3$. The three positions are distinct modulo nine, since $3p\equiv3$ or $6\bmod9$, so the degree-nine classification leaves only two possible residues of $c$ modulo nine.
+
+For clarity the tail bound can be checked without using the degree-nine condition. Put $P=1427$ and consider multiples $0<\ell<P$ of three. For every prime $p\ge P$ we have $t=\gcd(\ell,9)$. The first two multiplied positions coincide and the shortest span divided by $n$ is $\|\ell y\|$ with $y=c/(9p)$, where $\|\cdot\|$ denotes distance to the nearest integer. For $(A,C)=(18,26)$ or $(19,22)$ put
+\[
+ \eta=\frac{5(9P-tA\ell)}{9PtC}.
+\]
+When $\eta>0$, every $y$ in any interval
+\[
+ \frac{j-\eta}{\ell}<y<\frac{j+\eta}{\ell},\qquad j\in\mathbb Z,
+\]
+meets the corresponding size test, since its permissible distance increases with $p$. The program \texttt{nine\_prime.py} verifies by integer cross products that these open intervals cover $[0,1]$. At each current point, starting at zero, take the largest right endpoint among intervals with left endpoint strictly less than the point. It suffices to try the largest eligible $j$ for each $\ell,A,C$. The resulting chain advances past one.
+
+For $p<P$ the program enumerates the admissible residues and tests all possible multipliers. For $b=3p$ only multiples of three are needed, since any other multiplier keeps the first two positions at cyclic distance $n/3$, beyond either size test. Each remaining support is counted once up to translation.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Repeated positions & Remaining orbits & Largest $n$\\
+\midrule
+Neither degree & 54 & 423\\
+Only modulo $9$ & 54 & 423\\
+Only modulo $3p$ & 24,682 & 11,943\\
+Both degrees & 0 & ---\\
+\midrule
+Total & 24,790 & 11,943\\
+\bottomrule
+\end{tabular}
+\end{center}
+The triple $(n,b,c)=(11943,3981,10280)$ attains the largest remaining degree. The command \texttt{python3 nine\_prime.py nine\_prime\_gaps.csv} reproduces the table and writes all remaining supports. They will be handled in Section~\ref{sec:direct}.

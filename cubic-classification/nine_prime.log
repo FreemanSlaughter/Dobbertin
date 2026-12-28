@@ -1,0 +1,5 @@
+Total residual orbits 24790
+Repeated modulo 9,3p 0 0 count 54 largest (p,n,b,c) (47, 423, 283, 352)
+Repeated modulo 9,3p 0 1 count 24682 largest (p,n,b,c) (1327, 11943, 3981, 10280)
+Repeated modulo 9,3p 1 0 count 54 largest (p,n,b,c) (47, 423, 283, 211)
+Repeated modulo 9,3p 1 1 count 0 largest (p,n,b,c) None

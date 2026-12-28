@@ -1,0 +1,70 @@
+\subsection{Two repeated pairs via a tensor product}
+\label{sec:tensor}
+
+Here $n=pq$ with $p<q$ distinct odd primes. Suppose exactly two of the three indices coincide modulo $p$ and exactly two coincide modulo $q$. The pairs cannot be the same. Translate their common index to zero and write the other two as $b,c$ with $q\mid b$, $p\mid c$. This translation preserves APN. Set
+\[
+ E=\mathbb F_{2^p},\quad L=\mathbb F_{2^q},\quad
+ K=\mathbb F_{2^{pq}}=E\otimes_{\mathbb F_2} L,\qquad
+ A=F^b|_E,\quad B=F^c|_L,
+\]
+where $F$ denotes squaring. Both $A,B$ generate their Galois groups. The tensor identification is multiplication, since the two degrees are coprime. Write $T_E,T_L,T_K$ for the absolute traces. We have $T_K(xy)=T_E(x)T_L(y)$ for $x\in E$, $y\in L$ by the Chinese remainder theorem.
+
+Choose $a\in E\setminus\mathbb F_2$ and $d\in L\setminus\mathbb F_2$ and put
+\[
+ X=a+a^A,\qquad Y=d+d^B,\qquad u=a+d.
+\]
+Both $X,Y$ have trace zero and are nonzero, hence neither equals one. Define
+\[
+ P_X(t)=\operatorname{Norm}_{E/\mathbb F_2}(1+tX)+1,\qquad
+ h_X^{A^{-1}}=(1+X)h_X,\quad h_X\ne0.
+\]
+The norm denotes the product over conjugates with $t$ fixed. The last equation has a unique nonzero solution since $z\mapsto z^{A^{-1}}/z$ permutes $E^*$. Define
+\[
+ J_X=T_E(a^A a^2+a),\qquad
+ V_X=\big(T_E(h_X),T_E(h_X(a^2+a))\big)\in\mathbb F_2^2
+\]
+and analogously $P_Y,h_Y,J_Y,V_Y$ using $L,B,d$.
+
+\begin{lemma}\label{lem:tensor}
+The power with support $\{0,b,c\}$ fails to be APN if
+\[
+ \gcd(P_X,P_Y)=t^2(t+1),\qquad
+ J_X=J_Y,\qquad \det(V_X,V_Y)=0 .
+\]
+\end{lemma}
+\begin{proof}
+The collision equation for the derivative at one, at inputs $z,z+u$, is
+\[
+ Y(z+F^b z)+X(z+F^c z)=
+ R,\qquad R=(a+a^2+X)+(d+d^2+Y)+XY .
+\]
+This follows by expanding the derivative, since $u+F^b u=X$ and $u+F^c u=Y$. Also $u\notin\mathbb F_2$ since $X\ne0$. Dividing by $XY$ gives a linear equation with right side $R/(XY)$ and operator
+\[
+ D_X\otimes I+I\otimes D_Y,\qquad
+ D_X(z)=(z+z^A)/X,\qquad D_Y(z)=(z+z^B)/Y .
+\]
+
+The characteristic polynomial of $D_X$ is $P_X$. Indeed after scalar extension along the embeddings $A^i$ its matrix is $\operatorname{diag}((X^{A^i})^{-1})(I+S)$ with $S$ the cyclic shift. The determinant formula follows from the two permutation terms and the norm of $X$ being one. Every eigenspace has dimension one by the first-order cyclic recurrence. Thus there is just one Jordan block per eigenvalue, with the analogous statement for $D_Y$. Viewing the kernel of the tensor sum as the space of intertwiners from $D_Y^{\mathsf T}$ to $D_X$, its dimension is $\deg\gcd(P_X,P_Y)$. Explicitly two blocks at different eigenvalues contribute nothing, and blocks of lengths $i,j$ at the same eigenvalue contribute $\min(i,j)$ by considering maps of cyclic modules over the polynomial ring. Hence the image has codimension three under the stated hypothesis.
+
+The three linear functionals on $K$ given by pairing under $T_K$ with
+\[
+ XY,\qquad XY(a^A+d^B),\qquad XY h_X h_Y
+\]
+annihilate the image. Indeed the functionals on $E$ paired with $X,Xa^A,Xh_X$, when precomposed with $D_X$, become those paired with $0,X,Xh_X$, respectively. This uses $T_E(g z^A)=T_E(g^{A^{-1}}z)$. The same applies over $L$, proving the assertion by tensoring. The first two are independent since $a^A+d^B$ is nonbinary. The third is independent of them since precomposing twice by $D_X\otimes I$ kills the first two and fixes the third.
+
+Evaluating on $R/(XY)$ gives $0,J_X+J_Y,\det(V_X,V_Y)$ respectively. In the second calculation, $T_E(a^A(a+a^2+X))=J_X$ and likewise over $L$. In the third, $T_E(h_XX)=0$ by the equation for $h_X$, and similarly for $h_Y$. Hence all three vanish and a collision exists.
+\end{proof}
+
+\paragraph{Why the extra functional is needed.}
+Both $P_X$ and $P_Y$ always contain $t^2(t+1)$. The constant and linear coefficients vanish by the trace condition, and $P_X(1)=0$ since $1+X\ne0$ has norm one. The quadratic coefficient of $P_X$ is the second elementary symmetric function of the conjugates of $X$. It need not equal one in both fields, since the gcd uses the smaller multiplicity. In fact for $i=b\bmod p$, $1\le i<p$, this coefficient is $T_E(a+a a^{2^i})$ and $J_X=T_E(a+a a^{2^{i-1}})$. The first formula follows by polarizing the second elementary symmetric function at $a,a^A$, the second by trace invariance. Thus at $i=1$ the bit $J_X$ is always zero, and at $2i\equiv1\bmod p$ the two bits coincide. A larger gcd would require additional tests, so we check the exact gcd directly.
+
+\paragraph{Finite verification.}
+The file \texttt{tensor.csv} supplies component records $(r,f,s,i)$, where $r$ is a prime factor of the field degree, $T^r+f$ is a binary field modulus, $s$ is a seed for one element $y$ of this field, and $i$ is the reduced step. For the factor $E$ take $X=y+y^2$, $G=1+X$, and
+\[
+ a=\sum_{\substack{1\le j<p\\j\ \mathrm{odd}}} G^{A^j},\qquad
+ h_X=\prod_{j=0}^{k-1}G^{A^{-j}},\qquad
+ -ik\equiv1\pmod p,\quad 1\le k<p .
+\]
+Then $a+a^A=G+T_E(G)=X$ and $h_X^{A^{-1}}/h_X=G^2/G=G$. Use the same construction for $L$.
+
+The evaluator \texttt{tensor\_eval.cpp} checks the prime-degree moduli and computes the component data. To find $P_X$ it computes a recurrence on the traces of successive powers, then checks directly that the reciprocal of $P_X+1$ is monic of degree $p$ and vanishes at $X$. Since $p$ is prime and $X$ is nonbinary this proves the polynomial identity. The script \texttt{tensor\_check.py} reads those results and the rows of \texttt{semiprime\_gaps.csv} with both repeat flags set, normalizes each support and checks the three conditions of Lemma~\ref{lem:tensor} for a pair of the supplied records. This covers $79{,}608$ rows. For the remaining row $(n,b,c)=(15,5,12)$ the script checks a direct collision. In the field modulo $T^{15}+T+1$, with bits in increasing order of powers, the derivative at one takes the value $5693$ at both $94$ and $2$. This accounts for all $79{,}609$ rows with two repeated pairs.

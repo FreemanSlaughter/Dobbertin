@@ -1,0 +1,46 @@
+\subsection{Direct witnesses for the remaining mixed dimensions}
+\label{sec:direct}
+There are $57{,}129$ remaining records at products of two distinct primes and $24{,}790$ at nine times a prime. For each of these $81{,}919$ records we provide an explicit derivative collision. We explain the method of finding them first, to account for the scale of the calculation.
+
+In this subsection write $n=pq$ where $p$ is the smaller prime or $9$, and $q$ is an odd prime coprime to $p$. Write
+\[
+ E=\F_{2^p},\qquad L=\F_{2^q},\qquad K=E\otimes_{\F_2} L=\F_{2^n}.
+\]
+Use $F$ for squaring on $K$. After translation and ordering, the support $\{0,b,c\}$ satisfies
+\[
+ (b,c)\equiv (ie,je)\pmod q,\qquad
+ (i,j)=(0,1),\ (2,3)\text{ or }(1,3),\quad e\not\equiv0\pmod q .
+\]
+If two positions coincide, take the first two to be this pair and $e=c\bmod q$. For $K_q$ take $e=1$. For $W_q$, first use $(b,c)\equiv(1,(q-1)/2)$, then replace $(b,c)$ by $(-c,b-c)$ and take $e=(q+1)/2$. For $n=9q$ the distinct patterns follow by reducing the chosen lift modulo $3q$ further modulo $q$.
+
+Let $\sigma$ fix $E$ and act on $L$ by $F^e$. Then $F^b=\alpha\sigma^i$, $F^c=\beta\sigma^j$, with $\alpha,\beta$ the $L$-linear extensions of the respective Frobenius powers on $E$. Choose $u\in K$ such that $X=u+F^b u\ne0$, and put $Y=u+F^c u$. The collision condition \eqref{eq:polarsystem} becomes
+\[
+ X\beta\sigma^j(z)+Y\alpha\sigma^i(z)+(X+Y)z=u^2+u+X+Y+XY .
+\]
+The leading coefficient $X\beta$ is an invertible $L$-linear operator. Thus the equation can be written
+\[
+ \sigma(W)=M W,\qquad W=(z,\sigma z,\ldots,\sigma^{j-1} z,1)^{\mathsf T}
+\]
+in $pj+1$ coordinates over $L$ with respect to a binary basis of $E$. Here $M$ shifts the first $j-1$ blocks, uses the solved equation for the last block and preserves the final coordinate. Conversely any solution with final coordinate one supplies the required $z$.
+
+Put $T(W)=\sigma^{-1}(MW)$. Then $T^q$ is $L$-linear with matrix
+$\sigma^{q-1}(M)\cdots\sigma(M)M$. Solve the linear system $T^q W=W$ with final coordinate one. For any solution, the vector $\sum_{a=0}^{q-1}T^a W$ is fixed by $T$, and still ends in one because $q$ is odd. This proves equivalence to the original system. Both matrix products and orbit sums can be formed by repeated doubling. The method replaces a binary system in $pq$ unknowns with one in at most $3p+1$ unknowns over $L$.
+
+\paragraph{Verification independent of the solver.}
+Each row records $p,q,b,c,f,g,k$ in decimal, then $p$ coefficients of $u$ and $p$ coefficients of $z$ in hexadecimal. The first four columns are in the original order before any additional translation for the search. The integer $k$ counts search trials and is unnecessary for verification. Work in
+\[
+ E=\F_2[A]/(A^p+f(A)),\qquad L=\F_2[B]/(B^q+g(B)).
+\]
+The bits of each integer encode the corresponding polynomial, with bit zero constant. The $p$ coefficients in $L$ are in ascending powers of $A$. The program \texttt{verify.cpp} checks both irreducible moduli and coprimality of the field degrees. It checks $u\notin\F_2$ and directly compares the values
+\[
+ 1+w+w^2+(w+F^b w)+(w+F^c w)+(w+F^b w)(w+F^c w)
+\]
+at $w=z$ and $w=z+u$. Translation of the support raises this common value to a Frobenius power, so no change of inputs is needed. The script \texttt{coverage.py} requires exact agreement with the two lists from the interval calculations, excluding precisely the rows handled in Section~\ref{sec:tensor}.
+
+\section{Conclusion of the classification}
+\begin{proof}[Proof of Theorem~\ref{all}]
+Even dimensions are excluded by Report II. In odd dimension the positive cases follow from the Kasami and Welch constructions. For necessity, dimensions three and five were handled at the start. Theorem~\ref{main} and Theorem~\ref{thm:primepowers} handle primes and powers of primes. Corollary~\ref{cor:largeprimefactors} and the product-of-two-primes calculation handle every $pq$ with distinct odd primes. Specifically, every residual support with two repeated pairs is excluded in Section~\ref{sec:tensor}, and the rest in Section~\ref{sec:direct}. This proves the subfield assumptions in the reduction for $9p$, for which all residual supports are excluded in Section~\ref{sec:direct}. Lemma~\ref{lem:glue} now completes strong induction on the dimension.
+\end{proof}
+
+This proves the weight-three case of the proposed classification of APN powers, subject to the cited inputs and the reproducible finite checks. For a permutation $f$, swapping coordinates in its graph preserves the number of representations of every difference up to the same swap. Hence $f$ and $f^{-1}$ are APN simultaneously. In particular the result also tests every invertible exponent whose inverse has weight three. For higher weights, the analogue of the derivative collision equation need no longer be linear in the second input. The present argument does not provide the corresponding monodromy statement in that setting.
+

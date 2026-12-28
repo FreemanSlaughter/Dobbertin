@@ -1,0 +1,25 @@
+\section{Gluing restrictions from proper subfields}
+\label{sec:glue}
+For odd $d\ge5$ write
+\[
+ K_d=\{0,2,3\},\qquad W_d=\{0,1,(d-1)/2\}\quad\text{in }\mathbb Z/d.
+\]
+Both reduce to the corresponding pattern at every divisor $h\ge5$ of $d$. In particular all three elements remain distinct. Their translation orbits are disjoint. In cyclic order the gaps are
+\[
+ (2,1,h-3),\qquad (1,(h-3)/2,(h+1)/2).
+\]
+At $h=5$ the gap multisets differ. At $h=7$ the cyclic orders differ. For $h\ge9$ only the first pattern has a gap of two. Neither pattern is periodic under a nonzero translation, which for three points would require three equal gaps.
+
+\begin{lemma}\label{lem:glue}
+Suppose $n$ is odd and has distinct prime divisors $p,q$ with $h=n/(pq)\ge5$. Suppose the weight-three classification holds in dimensions $m=n/p$ and $r=n/q$. Then it holds in dimension $n$.
+\end{lemma}
+\begin{proof}
+Let the support $S$ give an APN power. Label its three indices to keep track of them when taking residues. We may assume the differences do not all have a common factor with $n$, by Report II. In particular the three labels cannot all have the same residue modulo $h$.
+
+An APN function taking a subfield into itself restricts to an APN function there, since any derivative collision in that subfield persists in the large field. For a power, this restriction reduces the three indices modulo the subfield degree. If the indices are distinct modulo $m$, they give a translate of $K_m$ or $W_m$. They must therefore be distinct modulo $h$, and hence also modulo $r$. The same argument applies with $m,r$ exchanged.
+
+If there are ties in both projections, the tied pair is determined modulo $h$, since not all three are equal there. This pair then agrees modulo $\operatorname{lcm}(m,r)=n$, which contradicts distinctness. Thus both projections have three distinct indices. Their reductions to $h$ determine the same pattern and the same assignment of labels to its three positions, by disjointness and triviality of the translation stabilizers. Each labelled difference therefore coincides with the corresponding difference of $K_n$ or $W_n$ modulo both $m$ and $r$. The least common multiple is $n$, so $S$ itself is a translate of that pattern.
+\end{proof}
+
+It follows by strong induction that only two types of mixed dimensions require separate proofs. If $n$ has at least four prime factors counted with multiplicity, removing any two distinct primes leaves $h\ge9$. If there are three factors of at least two different types, we can leave a factor at least five while removing two distinct primes unless $n=9p$ with $p>3$ prime. Thus it suffices to treat $pq$ and $9p$, in that order. In the next two reductions we list the cases left after the geometric tests. The subsequent two subsections exclude every listed case.
+
