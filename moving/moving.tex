@@ -1,0 +1,251 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A moving binary position}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A moving binary position}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} A moving binary position\par}
+\vspace{5pt}
+{\large\color{teal} A stable component for every positive fractional shift\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{Statement and quantitative consequence}
+Let $\ell\ge2$, $a\ge1$, $\gcd(a,\ell)=1$ and let $m>1$ be any odd integer. Write $\theta=2^{1/\ell}$. This paper treats the formulas $m+\theta^a$. An APN power on $\F_{2^n}$ has at most two inputs with any specified derivative value for each nonzero direction. We will find four such inputs in direction one.
+
+\begin{theorem}\label{main}
+For $P=m+T^a$ and $Q=1$, the collision space $U_3$ of~\cite{templates} has a geometric component preserved by the one-step shift. More explicitly, put
+\[
+ B=\ell+1+\big(8m(m+2)^2\big)^\ell (20/9)^{2a}.
+\]
+Suppose $n\ge\ell$, $\gcd(n,\ell)=1$, and $\ell b\equiv a\bmod n$. If $2^n>B^2$, then $X^{m+2^b}$ is not APN over $\F_{2^n}$. Here $b$ is represented in $[0,n-1]$.
+\end{theorem}
+
+The proof does not require $m,\ell,a$ to be fixed as $n$ grows. In particular the test is uniform when $a+\ell\log_2(m+2)=o(n)$. The earlier argument~\cite[Theorem 9]{templates} assumed $a=1$ and $m\equiv1\bmod4$. Two new issues arise. A finite branch point may act on a large group of sheets, and the distinguished pole of the quotient cover may be wildly ramified. We deal with both without determining the entire monodromy group.
+
+\section{Reordering the derivative equations}
+Work over $k=\overline{\F}_2$. In the original indexing, a list $u$ has length $\ell$ with $u_{i+\ell}=u_i^2$ and $D$ shifts the list left by one. Set
+\[
+ g(Z)=(Z+1)^m,\quad h(Z)=Z^m+(Z+1)^m,\quad
+ F_c(Z)=g(Z)+c h(Z).
+\]
+The finite difference of $u_i^m u_{i+a}$ under simultaneous translation by one is $F_{u_{i+a}}(u_i)$. We want two lists with identical derivative lists, apart from the identical and translated solutions.
+
+Set $L=\ell-1$ and $q=2^a$. Replace $u$ by $x_i=u_{ia}$ for $0\le i\le L$. The indices $ia$ permute the residues modulo $\ell$, and each entry undergoes some number of squarings. Thus this is a finite universal homeomorphism, as is the same change on the target. It carries the original equations to
+\[
+ x_{L+1}=x_0^q,\qquad H_i(x)=F_{x_{i+1}}(x_i)\quad(0\le i\le L).
+\]
+In particular it preserves irreducible components, dimensions and dominance. The map on these reordered lists shifting left with a final $q$th power commutes with $\mathbf H$.
+
+\subsection{The cover of the line}
+Take algebraically independent $a_0,\ldots,a_{L-1}$ over $k$. Over an algebraic closure of their rational function field, write
+\[
+ X=x_0,\qquad x_{i+1}=R_{a_i}(x_i),\qquad
+ R_t(Z)=\frac{t+g(Z)}{h(Z)}\quad(i<L),\qquad
+ \Phi(X)=F_{X^q}(x_L).
+\]
+These equations describe a generic fiber of $\mathbf H$ after requiring $\Phi(X)=a_L$. Indeed $h(x_i)=0$ in a preceding row would make the independent parameter $a_i$ constant. Each $R_t$ has degree $m$ for generic $t$ and commutes with translation by one. The roots of $h$ are simple, corresponding to nonidentity $m$th roots of unity under $Z\mapsto Z/(Z+1)$. Each $R_t$ also fixes infinity with local degree one.
+
+The iterated function $x_L$ has degree $m^L$ with only simple poles. At each step, preimages of any root $c$ of $h$ under $R_{a_i}$ solve $F_c(Z)=a_i$. They are simple since $F_c'\ne0$, and transcendental over the previous parameters. They avoid all branch values of the previous composition. The old simple poles remain simple, proving the assertion inductively. Hence $\Phi$ has $m^L-1$ finite poles of order $m$ and one pole at infinity of order $m-1+q$. In particular it is separable. Translation invariance gives a rational map $\phi$ with
+\[
+ \Phi(X)=\phi(X^2+X),\quad
+ N=\deg\phi=\frac{m^\ell+q-1}{2},\quad
+ E=\frac{m-1+q}{2}.
+\]
+The poles of $\phi$ are infinity with order $E$ and $(m^L-1)/2$ finite poles of order $m$.
+
+\section{Critical pairs over finite branch values}
+\begin{lemma}\label{hypersurface}
+Let $S$ on $\mathbb A^\ell$ shift entries to the left with a final $q$th power, $q=2^a$ and $\gcd(a,\ell)=1$. No irreducible hypersurface over $k$ is preserved by $S^j$ with $0<j<\ell$.
+\end{lemma}
+\begin{proof}
+For such a hypersurface with reduced equation $R$, the universal homeomorphism $S^j$ would give $R\circ S^j=cR^b$ for some $c\in k^*$ and positive integer $b$. Iterate $\ell$ times and take degrees. Then $b^\ell=2^{aj}$, which would imply $\ell\mid j$.
+\end{proof}
+
+Put $e=2^{v_2(m-1)}$, $r=\min(e,q)$ and $d_i=g'(x_i)+x_{i+1}h'(x_i)$. The Jacobian of $\mathbf H$ is upper triangular with diagonal $d_i$. Its reduced critical locus consists of the divisors
+\[
+ C_j:\quad x_{j+1}=\beta(x_j),\quad
+ \beta(Z)=\frac{g'(Z)}{h'(Z)},\quad
+ H_j=\alpha(x_j),\quad
+ \alpha(Z)=\frac{(Z(Z+1))^{m-1}}{h'(Z)}.
+\]
+Indeed $g',h'$ have no common zero. The functions $\alpha,\beta$ are $e$th powers, and their $e$th roots are separable by the odd order of their zeros at one. The divisors are irreducible since $C_0$ is a graph and the shift $S$ permutes the loci cyclically, including the reduced locus of $x_0^q=\beta(x_L)$. They are distinct by Lemma~\ref{hypersurface}. No $h(x_i)$ vanishes identically on any of them.
+
+Write $R=(m-1)/e$. Call the case $L=1$, $q=m(m-1)+e$, $R>1$ the exceptional case. It occurs, for example, at $m=91$, $a=13$.
+
+\begin{lemma}\label{pair}
+The closures $\mathcal B_j$ of $\mathbf H(C_j)$ are distinct hypersurfaces. Outside the exceptional case the geometric generic fiber of each $C_j\to\mathcal B_j$ consists of two points, interchanged by simultaneous translation by one. In the exceptional case there are $2R$ points instead.
+\end{lemma}
+\begin{proof}
+By the shift it suffices to prove the fiber assertion for $C_0$. Finiteness of the generic fiber gives the dimension, and Lemma~\ref{hypersurface} then distinguishes the images.
+
+Suppose $L\ge2$ and let $x$ be generic on $C_0$. Then $x_0,x_2,\ldots,x_L$ are independent. If $y$ belongs to the same fiber, $\alpha(y_0)=\alpha(x_0)$ makes $y_0$ algebraic over $k(x_0)$, and $y_1=\beta(y_0)$. The remaining $y_i$ are determined by the recursion from $H_1$ through $H_{L-1}$. Indeed $h(y_1)\ne0$, and inductively each $y_i$ for $2\le i\le L$ is a nonconstant affine function of $x_i$ over the preceding variables and $y_0$. In particular $h(y_i)\ne0$. The last equation is a polynomial identity
+\[
+ F_d(\lambda Z+\delta)=F_c(Z),\qquad
+ Z=x_L,\quad c=x_0^q,\quad d=y_0^q.
+\]
+We have $\lambda^m=1$. Substituting $Z=U+1+c$ centers $F_c$ uniquely by killing its coefficient of degree $m-1$. In the centered polynomial the coefficients of degrees $m-e$ and $m-e-1$ are $c+c^e$ and $c+c^2$, respectively, by the binary expansion of $m$. The centers must match under the affine substitution, giving
+\[
+ d+d^e=\lambda^e(c+c^e),\qquad d+d^2=\lambda^{e+1}(c+c^2).
+\]
+Write $e=2^v$ and use $d+d^e=\sum_{i=0}^{v-1}(d+d^2)^{2^i}$. As $\lambda$ is constant, comparison of the linear terms in the transcendental element $c+c^2$ gives $\lambda=1$. Hence $y_0=x_0$ or $x_0+1$, which proves the assertion.
+
+For $L=1$ the map is $X\mapsto(\alpha(X),F_{X^q}(\beta(X)))$. Both coordinates are $r$th powers invariant under $X\mapsto X+1$. Thus they belong to $k(V)$ for $V=(X^2+X)^r$. The first has its only zero on the projective $V$-line at $V=0$, of order $(m-1)/r$. The order of the second in $X$ at zero is $\min(q,m(m-1))$, since $\beta(X)+1$ has order $m-1$ and $q\ne m(m-1)$. For $q<m(m-1)$ the two orders in $V$ are therefore coprime.
+
+For $q>m(m-1)$ put $z=q-m(m-1)$. Direct substitution gives
+\[
+ F_{X^q}(\beta(X))/\alpha(X)^m=(X+1)^z+X^z .
+\]
+Here $r=e$ and $2^{v_2(z)}=e$. When $z>e$, subtracting one from this ratio gives order exactly $e$ in $X$, hence one in $V$. In all these cases, and also when $(m-1)/r=1$, the map from the projective $V$-line to the smooth projective model of the image has degree one. Indeed only $V=0$ lies above its image, with ramification index dividing all the displayed orders in $V$, hence equal to one.
+
+The remaining case is precisely the exceptional one. Then the ratio is identically one, and the first coordinate on the $V$-line has degree $R$, since $\deg_X\alpha=2(m-1)$. This degree is odd, so the map is separable there. In every case the map from $X$ to $V$ gives exactly two geometric points generically. This proves the lemma.
+\end{proof}
+
+\section{Local ramification}
+At every finite point of $\Phi$ with finite value the earlier rows have finite coordinates and nonvanishing denominators. Poles persist in the recursion and give poles of $\Phi$. Differentiation gives
+\[
+ \Phi'(X)=d_L\prod_{i<L}\frac{d_i}{h(x_i)}.
+\]
+Any zero here is a generic point over $k$ on one $C_j$, since its image contains $L$ independent parameters. This also shows that the other diagonal entries and every $h(x_i)$ are nonzero. By Lemma~\ref{pair}, distinct critical divisors cannot give the same finite branch value in this fiber.
+
+\begin{lemma}\label{local}
+The ramification index of $\Phi$ at each such critical point is $r$. In a local parameter $t=X-X_0$ the derivative has order $\delta=e$ if $j<L$ and $\delta=r$ if $j=L$. Through degree $\delta$ the nonconstant part of the expansion consists only of powers of two.
+\end{lemma}
+\begin{proof}
+Freeze the closing subscript $X^q$ at $X_0^q$. Up to $x_j$ all changes are unramified. At $Z=x_j$ the expansion of $F_{\beta(Z)}(Z+w)$ has zero linear term and no other terms of positive degree below $e$, since $m\equiv1\bmod e$. Its coefficient of $w^e$ is
+\[
+ \frac{Z^{m-e}(Z+1)^{m-e}\big(Z^{e-1}+(Z+1)^{e-1}\big)}{h'(Z)},
+\]
+generically nonzero. For $j<L$ the change to $x_{j+1}$ is obtained by dividing the change of $F_{\beta(Z)}$ by the unit $h(Z+w)$. Thus the frozen composition has order $e$. Restoring the subscript adds $t^q h(x_L(X_0+t))$.
+
+If $e=q$, noncancellation follows by evaluating the coefficient at the list with $x_{j+1}=1$ and all other entries zero, cyclically. Here $h(x_i)=1$ for all $i$, so these coefficients are regular. Both $d_j$ and $d_{j+1}$ vanish cyclically. Thus two steps in the frozen composition have order at least $e$ and its change has order at least $e^2$, while the added term has coefficient one. This proves the index assertion.
+
+For $j<L$ use
+\[
+ d_j=h'(x_j)(a_j+\alpha(x_j))/h(x_j).
+\]
+The separability of $\alpha^{1/e}$ shows that the order of vanishing is $e$ for the factor $a_j+\alpha(x_j)$. If $q<e$, the change of $x_L$ has order $e$, so the restored term contributes only degree $q$ through degree $e$. For $j=L$ use $d_L=h'(x_L)(\beta(x_L)+X^q)$. The change of $\beta(x_L)$ has order $e$ by separability of $\beta^{1/e}$. If $e=q$, the coefficient in the parentheses is generically nonzero by the same binary list with $x_0=1$, where $x_L'=0$. This gives the claimed derivative orders and expansions.
+\end{proof}
+
+The quotient $X\mapsto X^2+X$ is unramified at every finite point. Thus the same local description holds for $\phi$, using $t$ as a formal parameter there.
+
+\begin{lemma}\label{two}
+On the $r$ sheets at a single such ramified point the inertia group acts doubly transitively.
+\end{lemma}
+\begin{proof}
+Write the local map as $f(t)$ with $f(0)=0$. Over the complete local field of the chosen sheet, the other local sheets are given by the positive-valuation roots of
+\[
+ \frac{f(t+w)-f(t)}{w}.
+\]
+There are $r-1$ of them, by Weierstrass preparation or local degree. The constant coefficient has valuation $\delta$ and that of $w^{r-1}$ is a unit. For $1<i<r$ the coefficient of $w^{i-1}$ has valuation at least $\delta+1-i$, since powers of two in the expansion through degree $\delta$ contribute no mixed terms. These points lie strictly above the segment from $(0,\delta)$ to $(r-1,0)$. All higher coefficients have nonnegative valuation. Thus each of the other local sheets has difference of valuation $\delta/(r-1)$ from the chosen one. Its reduced denominator is $r-1$. This forces one orbit under the stabilizer of the chosen sheet, proving double transitivity. The constants are algebraically closed, so the decomposition group is inertia.
+\end{proof}
+
+\section{The action on the sheets}
+Let $G$ be the geometric monodromy group of $\Phi$ over the algebraically closed coefficient field used above, with the last target coordinate transcendental. Write $H$ for the normal subgroup generated by inertia over all finite branch values, and $\overline G,\overline H$ for the actions on the $N$ translation pairs. These are the corresponding groups for $\phi$.
+
+\begin{lemma}\label{transitive}
+$H$ is transitive on the $2N$ sheets.
+\end{lemma}
+\begin{proof}
+Otherwise the orbits of $H$ give a nontrivial intermediate cover unramified over the affine line. By L\"uroth's theorem this gives $\Phi=\psi\circ\eta$ with $\deg\psi>1$ and $\psi$ unramified away from infinity. Riemann--Hurwitz forces some pole of $\psi$ to have even order. All preimages of that pole under $\eta$ are wild poles of $\Phi$. There is only one, so $\eta$ is totally ramified at infinity of degree $b\le E$ and may be taken polynomial by a change of coordinate. Therefore the sum of the different exponents over the finite target is at most $b-1$, by the degree of $\eta'$.
+
+For $q\le e$, just the first critical row $\alpha(X)=a_0$ contributes $2(m-1)$ to this sum, since $\alpha$ has degree $2(m-1)$ and inseparable degree $e$, and each point contributes $e$ by Lemma~\ref{local}. This exceeds $E-1$. For $q>e$, use $x_L\sim X$, $x_L'\sim1$ at infinity and $\deg h'=m-1-e$. Then $\Phi'$ has a pole of order $m-1+q-e>E-1$ there. The finite poles of $\Phi$ have odd order and are also poles of $\Phi'$. So all zeros of $\Phi'$ contribute to the finite different, again exceeding $E-1$.
+\end{proof}
+
+Outside the exceptional case the finite inertia groups each move just $r$ pairs, fixing all sheets outside those pairs. Indeed the two ramified points are translates and every other point is unramified. On the support the induced action on pairs is doubly transitive by Lemma~\ref{two}. The supports are proper since $r\le m-1<N$. Their union is connected by overlaps by Lemma~\ref{transitive}. Consequently $\overline H$ is doubly transitive. To see this, add supports one by one, each intersecting and enlarging the previous union. Two doubly transitive groups supported on intersecting sets generate a doubly transitive action on the union. They are transitive together, and for a point in the old set outside the new one its stabilizer is transitive on the remainder by the intersection.
+
+\subsection{When the critical values coincide}
+Suppose now $L=1$, $q=m(m-1)+e$ and $R=(m-1)/e>1$. The two critical images are
+\[
+ a_1=a_0^m,\qquad a_1^m=a_0^q,
+\]
+the second obtained by shifting the first. Thus $\phi$ has $m+1$ distinct finite branch values. Over each there are $R$ ramified points of index $e$ by Lemmas~\ref{pair} and~\ref{local}. In particular each finite inertia group moves exactly $m-1$ of the $N=m(m-1)+(m-1+e)/2$ pairs.
+
+\begin{lemma}
+In the exceptional case $\overline G$ is primitive.
+\end{lemma}
+\begin{proof}
+A nontrivial block system would give a decomposition $\phi=\psi\circ\eta$ with inner degree $b>1$ and outer degree greater than one, by L\"uroth's theorem. Some finite inertia group moves blocks by Lemma~\ref{transitive}. Hence $2b\le m-1$. The pole of $\psi$ under infinity has order at least $E/b>m$, since $2E=m-1+q>m(m-1)$. It can have no other preimage. Therefore $b\mid E$ and $\eta$ can be taken polynomial.
+
+There are at most $b-1$ finite ramification points of $\eta$, so at least one finite branch value of $\phi$ has none above it. The ramified points over that value are then whole fibers of $\eta$ of size $b$, giving $b\mid R$. Yet $\gcd(R,E)=1$, since $2E=eR+q$ and $R$ is odd. This is impossible.
+\end{proof}
+
+We use the minimal degree bound of Liebeck and Saxl~\cite{ls}. A primitive permutation group of degree $N$ not containing the alternating group has every nonidentity element moving at least $2(\sqrt N-1)$ letters. Here $m\ge7$ and $m-1<2(\sqrt N-1)$. A nonidentity element of finite inertia therefore forces $\overline G$ to contain $A_N$. Since $\overline H$ is a nontrivial normal subgroup it too contains $A_N$, in particular it is triply transitive.
+
+\subsection{Lifting from pairs to individual sheets}
+In both cases $H$ is transitive on sheets and doubly transitive on pairs. We show it is transitive on ordered sheets in different pairs. Choose binary labels within each pair. Let $\epsilon_i(h)$ be the flip of labels when $h$ carries pair $i$ to pair $hi$.
+
+Suppose transitivity on these ordered sheets fails. For any two distinct pairs the subgroup fixing both acts on their labels by a proper subspace of $\F_2^2$, invariant under exchange since the pairs can be interchanged. Thus it is contained in the diagonal. Transport a fixed ordered choice of two sheets in distinct pairs to every ordered pair of distinct pairs. The sum $s_{ij}$ of the transported labels is well-defined and
+\[
+ s_{hi,hj}=s_{ij}+\epsilon_i(h)+\epsilon_j(h).
+\]
+We claim that one can relabel so that $s_{ij}$ is constant for $i\ne j$.
+
+In the exceptional case $s_{ij}+s_{jk}+s_{ki}$ is invariant, hence constant for distinct $i,j,k$ by triple transitivity. Also $s_{ij}+s_{ji}$ is constant, hence zero by comparing the sums on a triple and its reverse. Fixing one index $t$ and changing the labels at each other $i$ by $s_{ti}$ makes all entries away from $t$ equal to the triple constant. Changing the label at $t$ by that constant finishes the claim.
+
+Otherwise take the last step of the chain of supports above. Write $A$ for the preceding union and $B$ for the last support. Both differences and the intersection are nonempty. The corresponding groups $H_A,H_B$ fix every sheet outside their respective sets and act doubly transitively on their sets of pairs. For $t$ outside $A$, changing the labels on $A$ by $s_{ti}$ makes $H_A$ preserve these labels, by the displayed identity. Thus $s_{ij}$ in the new labeling is constant inside $A$. Now choose $t'$ in $A\setminus B$. The analogous label change $s_{t'i}$ on $B$ is constant on $A\cap B$. Subtract this constant throughout $B$, so the change preserves the labeling on $A$ while making $H_B$ preserve the labels too. The two groups together act doubly transitively on the union of pairs, proving the claim.
+
+With $s_{ij}$ constant every element flips either all labels or none. All the finite inertia generators fix some sheet, so preserve every label, contradicting transitivity of $H$ on sheets.
+
+\section{The component and a uniform bound}
+The action just proved remains available over $k(a_0,\ldots,a_L)$, since extending coefficients could only restrict the permutations. By the correspondence between orbits in the geometric generic fiber and components dominating the target, $\mathbf H(x)=\mathbf H(y)$ has exactly one such component besides the identical and translated ones. Return to the original indexing using the universal homeomorphism. The nontrivial component is preserved by $D$ since this shift commutes with the derivative map, preserves dominance and preserves the two trivial components.
+
+Generically the four columns $u,u+\mathbf1,v,v+\mathbf1$ have nonzero and distinct entries in each row. Indeed both lists are generic, and equality up to translation in any row propagates around the recurrence. The first two slopes differ since their sum in row $i$ is
+\[
+ d_i^*(u)=g'(u_i)+u_{i+a}h'(u_i),
+\]
+nonzero generically. Dividing every row by its last entry gives a point of $U_3$ compatibly with $D$. The sum of the first two normalized entries recovers $1/(v_i+1)$, giving a rational inverse. The closure of the image in $U_3$ is irreducible of dimension $\ell$, hence a component by smoothness and the dimension of $U_3$ in~\cite{templates}.
+
+For a sharper estimate work directly in the two lists with equations
+\[
+ F_{u_{i+a}}(u_i)=F_{v_{i+a}}(v_i),\qquad
+ d_i^*(u)(u_i+v_i)(1+u_i+v_i)\ne0 \qquad (0\le i<\ell).
+\]
+This smooth space of dimension $\ell$ contains an open of the component just found. Indeed the Jacobian in $u$ is upper triangular and invertible, and the shift preserves the open. We need not delete binary entries since a derivative collision with such an entry is still valid. Adjoin $2a$ extra variables by squaring along the two lists and invert the indicated product in each row. This gives a closed affine complete intersection with $2a$ quadratics, $\ell$ equations of degree at most $m$, and $\ell$ of degree at most $m+2$.
+
+For degrees $b_j$, the compactly supported Betti bound of Wan and Zhang in the form used in~\cite[Section 3]{templates} is
+\[
+ \ell+1+t^{-\ell}\prod_j \frac{b_j}{1-(b_j-1)t}.
+\]
+At $t=1/(2(m+2))$ the quadratic factors are at most $20/9$, and the others at most twice their degrees. This gives $B$ of Theorem~\ref{main}. The proof of~\cite[Proposition 4]{templates} applies to this smooth open since $D^\ell$ is squaring. A fixed component contributes $2^n$ to the top trace of $D^n$, with total lower-weight error at most $B2^{n/2}$. Thus under the given bound there is a $D^n$-fixed point. Its lists are generated from their first entries in $\F_{2^n}$ by iterating the $2^{\ell^{-1}\bmod n}$ power, so the first row is exactly the required collision. This proves Theorem~\ref{main}.\hfill$\square$
+
+\section{An example and the dependence on the shift}
+For $m=91$, $\ell=2$ and $a=13$ we have $q=8192=91\cdot90+2$. The two finite critical images are $a_1=a_0^{91}$ and $a_1^{91}=a_0^{8192}$. At each of the $92$ finite branch values of the quotient there are $45$ ramified points of index two, moving $90$ of the $8236$ pairs. Thus the single-pair assertion really would fail in this example. Theorem~\ref{main} excludes
+\[
+ 91+2^{(n+13)/2}\qquad\text{for every odd }n\ge151,
+\]
+since $2^{150}<B^2<2^{151}$. The threshold is sufficient, with no optimality claim.
+
+The congruence in the theorem controls the sign of the approximation. If $b/n$ is just above $k/\ell$ in lowest terms, then $a=\ell b-kn$ is small and positive. In prime degree $n>\ell$ this automatically gives $\gcd(a,\ell)=1$. An approximation from the other side gives the reversed formula $1+mT^u$ after rotating the binary positions, with $u=kn-\ell b$. That case requires a separate argument.
+
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, research draft, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{proof and software}.
+\bibitem{ls} M. W. Liebeck and J. Saxl, Minimal degrees of primitive permutation groups, with an application to monodromy groups of covers of Riemann surfaces, \emph{Proc.\ London Math.\ Soc.} (3) \textbf{63} (1991), 266--314.
+\end{thebibliography}
+\end{document}
