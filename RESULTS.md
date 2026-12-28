@@ -32,6 +32,7 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Ratios of Gold exponents](gold-duality/) are classified in every odd degree. For $n\ge3$ odd, the power $(2^b+1)/(2^a+1)$ is APN exactly when at least one of $a,b$ is a unit modulo $n$ and either an index is zero or one is congruent to plus or minus three times the other.
 * [Fractional Frobenius exponents](templates/) give a way to look for entire families. Fix $\ell,P,Q$ as in that paper, take $e=\ell^{-1}\bmod n$ and consider $P(2^e)/Q(2^e)$. For large $n$ coprime to $\ell$, failure, including a nonunit denominator, is equivalent to divisibility by one of finitely many integers. The classifier in this directory tests agreement with the standard families. For the example $13+2^{(n+1)/2}$, the only APN odd dimensions $n\ge3$ are 3, 5 and 7.
 * [Moore sets at fixed cardinality](moore-triples/triples.pdf) are classified for sufficiently large primes at each fixed size $k\ge3$, with a sufficient bound $n>(18k)^k$. This is a result about linearized polynomial codes.
+* [Small fields and stable components](secants/) gives a bound on the product of all bad odd prime dimensions in the absence of a stable component. This forces a counterexample in a prime interval linear in the formula size if a nonstandard formula has no stable component. All 11,106 nonstandard representatives in the four specified coefficient ranges have a stable component.
 
 ## Two gaps in a general proof
 

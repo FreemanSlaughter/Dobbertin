@@ -27,6 +27,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [All cubic powers](cubic-classification/classification.pdf) | Weight-three classification in every dimension, including composite degrees | [Proof, software and certificates](cubic-classification/) |
 | [All triples](all-triples/affine.pdf) | Full affine invariance for triples over any finite base field and the binary Moore triple classification in every degree | [Proof and checks](all-triples/) |
 | [Fractional Frobenius](templates/templates.pdf) | Effective dichotomy for fixed formulas, standard-family test and an exclusion for a moving binary position | [Proof, classifier and 59 certificates](templates/) |
+| [Small fields](secants/secants.pdf) | A product criterion for stable components and a linear search interval for new APN powers | [Proof and 11,106 certificates](secants/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

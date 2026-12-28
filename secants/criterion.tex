@@ -1,0 +1,59 @@
+\section{A product of small prime degrees certifies a stable component}
+\label{sec:primeproduct}
+Work in the notation of the fractional Frobenius paper. Thus $\ell\ge1$, $\theta=2^{1/\ell}$ and $P,Q\in\mathbb Z[T]$ have odd constant terms and distinct nonzero values at $\theta$. For $R=P,Q$ use the list $R_i(x)=\prod_j x_{i+j}^{r_j}$ where $R=\sum_j r_jT^j$ and $x_{i+\ell}=x_i^2$. Write $F(x)=(P_i(x),Q_i(x))_{0\le i<\ell}$ on the torus $X=\mathbb G_m^\ell$ over $k=\overline{\mathbb F}_2$. Let $D$ denote the shift by one on lists. On geometric components $D^\ell$ acts as coefficient Frobenius.
+
+Recall that $U_3$ consists of triples of lists $(x,y,z)\in X^3$ with
+\[
+ F(x)+F(y)=F(z)+F(\mathbf1),
+\]
+such that $x_i,y_i,z_i,1$ are distinct and $P_i(x)Q_i(y)+Q_i(x)P_i(y)\ne0$ in every row. We will use the following computable upper bound. For each $R=P,Q$ let $u_{R,i}$ be the coefficient vector of the remainder of $T^iR$ modulo $T^\ell-2$. Define
+\[
+ w(u)=\sum_j|u_j|+\max(0,-\textstyle\sum_j u_j),\qquad
+ K=\prod_{i=0}^{\ell-1}w(u_{P,i})w(u_{Q,i}).
+\]
+Thus $K\le(2H)^{2\ell}2^{2s}$ for $H=\max(\|P\|_1,\|Q\|_1)$ and $s=\max(\deg P,\deg Q)$, since $\|u_{R,i}\|_1\le H2^{\lfloor(s+i)/\ell\rfloor}$ and $\sum_{i=0}^{\ell-1}\lfloor(s+i)/\ell\rfloor=s$.
+
+\begin{theorem}\label{thm:primeproduct}
+Let $S$ be any set of primes $p$ coprime to $\ell$ such that $D^p$ has a geometric fixed point on $U_3$ for each $p\in S$. If
+\[
+ \prod_{p\in S}p > (K/2)^2,
+\]
+then $D$ preserves a geometric component of $U_3$. More precisely one may replace $K$ by the separable degree of the secant map
+\[
+ \pi:X^2\longrightarrow\mathbb A^{2\ell},\qquad
+ (x,y)\longmapsto F(x)+F(y).
+\]
+\end{theorem}
+
+\begin{proof}
+The Jacobian of $\pi$ in row order is block upper triangular, with diagonal determinants
+\[
+ \frac{P_i(x)Q_i(y)+P_i(y)Q_i(x)}{x_i y_i}.
+\]
+Indeed wrapping around the list introduces a square, and the constant coefficients of $P,Q$ are odd. Each determinant is nonzero generically. The Laurent monomial with exponent vector $u_{P,i}-u_{Q,i}$ is nonconstant by evaluation at $\theta$. Hence $\pi$ is dominant, generically finite and separable. Its degree $d$ is at most $K$ by affine B\'ezout. For each equation $x^u+y^u=a$ on the torus, clearing by $x^{u^-}y^{u^-}$ gives degree $w(u)$, where $u^-$ records the absolute values of the negative entries. The bound counts isolated solutions, regardless of any extra components on coordinate hyperplanes.
+
+The projection $U_3\to X$ onto $z$ is \'etale by the same Jacobian, so every geometric component $C$ dominates $X$. In particular, on a dense open of each such $C$ all $P_i(z)+Q_i(z)$ are nonzero. We can therefore mark a generic second pair of the secant map by multiplying all four lists in $(x,y,z,\mathbf1)$ by a common $v\in X$ coordinatewise. This gives the open of the fiber product $X^2\times_{\mathbb A^{2\ell}} X^2$ where the first pair has invertible Jacobian and the four coordinates in each row are distinct. The inverse divides by the fourth list. In particular $C\times X$ corresponds to an irreducible component of this open dominating the target of $\pi$, since $(zv,v)$ varies dominantly in $X^2$. Restricting to the geometric generic fiber gives a nonempty relation $E_C\subset\Omega\times\Omega$, where $\Omega$ is the set of $d$ geometric sheets of $\pi$. The relations for distinct $C$ are disjoint. They are preserved by the geometric Galois group over $k(\mathbb A^{2\ell})$, which acts transitively on $\Omega$ by irreducibility of $X^2$. Thus $E_C$ is a regular directed graph. Its positive outdegree and indegree are constant and equal by counting the edges.
+
+Choose any automorphism of an algebraic closure of the target function field extending squaring on $k$ and fixing the transcendental target coordinates. Its permutation $g$ of $\Omega$ takes $E_C$ to $E_{D^\ell C}$. Suppose no component is preserved by $D$. Each $D^p$-fixed point belongs to just one component since $U_3$ is smooth. This component has $D$-period $p$, hence also $D^\ell$-period $p$ as $p$ is prime to $\ell$. In its graph $E_C$ no edge can have endpoints both on cycles of $g$ of length prime to $p$. Otherwise iterating $g$ by the least common multiple of the two lengths would fix the edge and carry it into a disjoint graph. By regularity at most half the vertices are on cycles of length prime to $p$, since all their outgoing edges end in the complementary set.
+
+The involution exchanging the two entries of each sheet is fixed-point-free and commutes with $g$. For an odd prime $p$, divisibility by $p$ of a cycle length of $g$ is equivalent to divisibility by $p$ of the corresponding cycle length on the $d/2$ unordered sheets. Thus for each odd $p\in S$ at least half of the unordered sheets have cycle length divisible by $p$. Writing $m=d/2$ and multiplying these divisibilities shows
+\[
+ \left(\prod_{p\in S,\ p\ne2}p\right)^{m/2}
+ \ \le\ \prod_{\omega\text{ unordered}}|\operatorname{orb}_g(\omega)|
+ \ \le\ m^m.
+\]
+Finally $2$ cannot be in $S$. At a $D^2$-fixed point with $\ell$ odd the entries in each row lie in $\mathbb F_4^*$, too small to supply four distinct values. This proves the theorem.
+\end{proof}
+
+For use with composite sample degrees, it suffices more generally to have a fixed point of $D^{p^a}$ for some $a\ge1$ for each odd $p\in S$ prime to $\ell$. In the absence of a stable component the corresponding $D^\ell$-period would be a positive power of $p$, and the same edge argument applies.
+
+\paragraph{Computing a smaller degree bound.}
+For any unimodular matrix $A\in\mathrm{GL}_\ell(\mathbb Z)$ one may replace $u_{R,i}$ by $u_{R,i}A$ in the definition of $K$. Indeed the simultaneous substitutions $x_i=\prod_j X_j^{A_{ij}}$ and $y_i=\prod_j Y_j^{A_{ij}}$ are torus automorphisms. They preserve the secant degree, which is the only quantity being bounded in this step. There is no requirement that they commute with $D$.
+
+\paragraph{Constructing fixed points.}
+Let $n\ge 3$ be odd and coprime to $\ell$, $M_n=2^n-1$, $e_n=[\ell^{-1}]_n$ and $\rho_n=2^{e_n}\bmod M_n$. If $Q(\rho_n)$ is a unit write $d_n=P(\rho_n)/Q(\rho_n)\bmod M_n$, taking its positive representative in $[1,M_n]$. Take $a,b\in\mathbb F_{2^n}$ such that
+\[
+ a,b,a+b\notin\{0,1\},\qquad
+ a^{d_n}+(a+1)^{d_n}=b^{d_n}+(b+1)^{d_n}.
+\]
+Require that the four powers $t^{d_n-1}$ for $t=a,a+1,b,b+1$ are not all equal. Order these four inputs $t$ so the first two have different powers. Replace each $t$ by $t^{1/Q(\rho_n)}$, interpreting the exponent modulo $M_n$, then divide all four results by the fourth. Each of the first three resulting parameters $u$ gives a list $x_i=u^{2^{ie_n}}$. The four distinct inputs had both graph sums zero, so the three lists together with $\mathbf1$ satisfy the equations. The two different slopes give the required nonzero determinant. Every row follows by Frobenius, and $D^n$ fixes this triple. Interchanging $P,Q$ is allowed since $U_3$ is unchanged.

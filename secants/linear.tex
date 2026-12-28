@@ -1,0 +1,38 @@
+\section{A search interval linear in the formula size}
+\label{sec:linear}
+As in the fractional Frobenius paper, an admissible dimension $n$ is one coprime to $\ell$. It is bad if $Q(\rho_n)$ is a nonunit or, when defined, $X^{d_n}$ fails to be APN over $\mathbb F_{2^n}$. Write
+\[
+ L=s+\ell\log_2 H,\qquad T=\lceil 96L+336\ell\rceil.
+\]
+
+\begin{theorem}\label{thm:linear}
+If $U_3$ has no $D$-stable geometric component, the product of all bad admissible odd primes is at most
+\[
+ 2^{6L+5\ell-2}.
+\]
+In particular, if the formula fails the number field test, exactly one of the following occurs.
+\begin{enumerate}
+\item A $D$-stable geometric component exists. All admissible $n\ge T$ are bad.
+\item There is no such component. In every interval $(t,4t]$ for integer $t\ge T$, at least one prime $p$ gives a nonstandard APN power. At most $(6L+5\ell-2)/\log_2 t$ primes in that interval fail to give one.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $R_W=|\operatorname{Norm}_{\mathbb Q(\theta)/\mathbb Q}W(\theta)|$ for $W=Q,P-Q$. Both norms are nonzero, and their product is at most $2^{2L+\ell}$ by bounding each conjugate of $W(\theta)$ by $\|W\|_1 2^{s/\ell}$. Each norm is a multiple of the corresponding $W(\theta)$ in $\mathbb Z[\theta]$, by the characteristic polynomial. If $W(\rho_p)$ is a nonunit, a prime divisor $r$ of $M_p$ divides $R_W$ by specialization. The order of two modulo $r$ is $p$, so $r>p$ and distinct primes $p$ give distinct $r$. Thus the product of primes $p$ exceptional for either $W$ is bounded by $2^{2L+\ell}$.
+
+At every other bad odd prime $p$ the map $x\mapsto x^{d_p-1}$ permutes $\mathbb F_{2^p}^{*}$. By scaling a collision, the derivative $x^{d_p}+(x+1)^{d_p}$ agrees at inputs $a,b$ with $a+b\notin\{0,1\}$. We may take both outside $\{0,1\}$. Indeed if one lies in $\{0,1\}$, the other, say $a$, has derivative one. Then $a^2$ also has derivative one, and $a+a^2\notin\{0,1\}$ because $p$ is odd. Hence a $D^p$-fixed point exists on $U_3$ by the preceding construction. If there is no stable component, the product of these remaining odd primes is bounded by $(K/2)^2\le 2^{4L+4\ell-2}$ by Theorem~\ref{thm:primeproduct}. The product bound applies first to every finite subset and hence to the whole set.
+
+For completeness we give the elementary prime estimate used here. Put $\vartheta(m)=\sum_{p\le m}\log_2 p$ over primes. Induction gives $\vartheta(m)\le2m$. The primes between $\lceil m/2\rceil$ (excluded) and $m$ divide $\binom{m}{\lfloor m/2\rfloor}$, which is at most $2^m$ for even $m$ and $2^{m-1}$ for odd $m$ by the two equal central coefficients. On the other hand, for even $m$,
+\[
+ \vartheta(m)\ge m-\log_2(m+1)-\sqrt m\log_2 m .
+\]
+Indeed the central coefficient is at least $2^m/(m+1)$, and in its prime factorization each prime power $p^j\le m$ contributes at most once by the factorial valuation formula. Powers with $j\ge2$ contribute at most $\log_2 m$ per prime $p\le\sqrt m$. At $m=4t\ge1344$ the two error terms together are smaller than $3m/8$, as is checked at $1344$ and follows thereafter by monotonicity of their ratios to $m$. Thus $\vartheta(4t)-\vartheta(t)>t/2>6L+5\ell-2$. Every prime in $(t,4t]$ is admissible. The product bound forces a good prime there and gives the claimed estimate on the exceptions. The composite standard-family criterion of the fractional Frobenius paper excludes standard powers for such primes when the number field test fails.
+
+Finally a stable component gives bad dimensions whenever $n\ge\ell$ and $2^n>B^2$ by the fixed point estimate of that paper, with
+\[
+ B=\ell+1+3^{6s+3\ell}(2H)^{2\ell}(4H+14)^{2\ell}.
+\]
+Using $4H+14\le18H$ gives $\log_2 B^2\le 24L+38\ell<T$. This proves the alternatives.
+\end{proof}
+
+The interval bound concerns the degrees of fields to check. Enumerating all their elements can still take exponential time. The theorem does not establish the existence of a stable component for all nonstandard formulas.
