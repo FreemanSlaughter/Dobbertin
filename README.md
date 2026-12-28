@@ -13,5 +13,6 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Width-four note](width-four/six.pdf) | An exact incidence identity and the remaining trace conditions for the six candidates | [Proof and verification](width-four/) |
 | [Twelve positions](twelve/twelve.pdf) | Bounded binary support in every odd prime dimension | [Proof and verification](twelve/) |
 | [Trinomial spectra](trinomial-spectra/spectra.pdf) | Kernel distributions for all 12,055 three-element supports in prime dimensions 7 through 31 | [Tables and verification](trinomial-spectra/) |
+| [Affine counterexample](affine-counterexample/proof.pdf) | Dimension 17 disproves affine invariance for four positions | [Two checks and census](affine-counterexample/) |
 
 The drafts have not undergone external peer review. The checksums verify file integrity. The mathematical arguments require separate review. To check a package, enter its directory and run `sha256sum -c SHA256SUMS`, then follow its README with Python assertions enabled.
