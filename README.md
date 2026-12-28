@@ -32,6 +32,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [All positions](positions/positions.pdf) | APN classification of m + 2^b for every b, odd m ≥ 3, gcd(n,210) = 1 and n > 100 log₂(2m+4) | [Proof](positions/) |
 | [Two moving blocks](blocks/blocks.pdf) | Geometric integrality for a + bT^k with odd a,b ≥ 3 and ℓ ≥ 3 coprime to k, plus part of ℓ = 2 | [Proof and integer verification](blocks/) |
 | [Local test](poles/poles.pdf) | A single prime can force stability. All positions for odd a,b from 3 through 15 in the stated dimension range | [Proof and 113,314 triples](poles/) |
+| [Signed shifts](signed/signed.pdf) | Stable components in both directions and classification of 2^b − r for every position in large degrees coprime to 210 | [Proof and explicit bound](signed/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

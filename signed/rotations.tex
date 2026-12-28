@@ -1,0 +1,55 @@
+\section{A rotation on one set of letters}\label{sec:rotation}
+
+This argument applies to every odd $r\ge3$ and every admissible $u$. Even if the cover has a wild pole, it suffices to control one additional sheet at a time.
+
+\subsection{Finite poles created in the last step}
+Retain $L=\ell-1$, $U=2^u$, $\Phi(X)=\phi(X^2+X)$ and the preceding recursions. Keep $b=b_{L-1}$ as an independent parameter, and let $K$ be the algebraic closure of $k(b_0,\ldots,b_{L-2})$, interpreted as $k$ if $L=1$. Write $f(X)=z_{L-1}$, so $f$ is the composition of $L-1$ maps $R_{b_j}$ (the identity for $L=1$), and $z_L=R_b(f(X))$. Choose $\lambda$ with $\lambda^r=1/b$. The simple zeros of $z_L+1$ away from the old zeros of $f+1$ are
+\[
+ x:\qquad f(x)=\zeta\lambda,\qquad \zeta^r=1.
+\]
+There are $r(2r)^{L-1}$ such centers, since $f$ has degree $(2r)^{L-1}$ and is separable. They correspond to distinct translation pairs since $\lambda$ is transcendental. They are poles of $\Phi$ of order $r$. Call the $r$ base letters at each corresponding pole of $\phi$ a cluster. The sheets above it approach $x$ and $x+1$ in pairs.
+
+Here are all other poles, with $C_y$ denoting the leading coefficient of $\Phi$ at a pole $y$, in the parameter $X-y$ or $1/X$. At any center $x$ just described,
+\[
+ C_x=(1+x)^U/z_L'(x)^r .
+\]
+At an old finite nonbinary zero $y$ of $f+1$ of order $j$, the pole has order $r^2j$ and $C_y$ is a member of $K^*$ times $(1+b)^{-r}$, since $R_b(1+t)+1=(1+b)t^r+O(t^{r+1})$. Translates have identical leading coefficients. The binary pair is a pole precisely when $U<r^\ell$, with order $r^\ell-U$, and its leading coefficient again lies in $(1+b)^{-r}K^*$. At infinity $z_L$ has order of pole $(r+1)^L$ and leading coefficient in $bK^*$. Consequently infinity is a pole precisely when $U>(r+1)^\ell$, of order $U-(r+1)^\ell$ in $\Phi$, with $C_\infty\in b^{-(r+1)}K^*$. Its order in $\phi$ is half as large. Indeed $h_{-r}(Z)=Z^{-r}+(Z+1)^{-r}$ has leading term $Z^{-r-1}$ at infinity and $\Phi=(z_L+1)^{-r}+X^U h_{-r}(z_L)$. Equality $U=(r+1)^\ell$ is excluded by coprimality.
+
+\subsection{Separating two centers}
+Let $M$ be the splitting field of the centers over $K(\lambda)$. For any distinct centers $x,y$ there is a place of $M$ above $b=1$ at which $1+x$ has normalized valuation one and $1+y$ is a unit. For $L=1$ take the simple zero of $1+x$ in $K(\lambda)$. We prove the assertion for $L\ge2$.
+
+First, $f$ is unramified over nonbinary constants of $k$. Indeed the preimages of a finite nonbinary $c$ under $R_a$ solve $F_c(Z)=a$. When $c$ is algebraic over the other parameters independent of $a$, the resulting roots are simple and transcendental over those parameters, since $F_c$ is separable by its odd pole order at zero. Proceed backwards through the composition. Over one, the point $X=1$ has index $D=r^{L-1}$ and all other preimages have indices dividing $D$ since every first nonbinary preimage of one has a simple equation $Z^r=1/a$ at the step with parameter $a$, and each subsequent binary step multiplies its index by $r$.
+
+At each place of $M$ over $b=1$, one target $\zeta\lambda$ specializes to one, and the others to nonbinary elements of $k$. All indices here are odd, so the local splitting field has ramification index their least common multiple $D$ over $K(\lambda)$. Thus the centers approaching one are precisely $D$ centers in a single target group, and their $1+x$ have valuation one. All other $1+x$ are units there.
+
+Within any one target group, declare two centers equivalent if they approach one at exactly the same places above $b=1$. The Galois group over $K(\lambda)$ is transitive on these centers and preserves this equivalence. Every center approaches one at some such place, by transitivity. The common class size $h_0$ divides $D$.
+
+In fact $h_0=1$. Consider the $D$ centers approaching one at a fixed place for this target. They form a single tame inertia cycle of length $D$. They are also partitioned into sets of size $r$ by equality of $R_{b_0}(x)$, since the first step has index $r$ at one. Both partitions are invariant under this cycle. On a regular cyclic set any invariant partition consists of cosets of a subgroup. Hence an equivalence class and a first-step fiber that meet on this set intersect there in $\gcd(h_0,r)$ points. This is the whole intersection since the equivalence class is contained in the $D$ centers. If $h_0>1$ the intersection size is an odd divisor $j>1$ of $r$.
+
+That intersection is a block in the first-step fiber under its setwise stabilizer. The action on this fiber is the full monodromy action of $R_{b_0}$, since for a generic intermediate value $v=R_{b_0}(x)$ the element $\lambda$ belongs to $K(v)$, and the splitting field of $R_{b_0}(X)=v$ is contained in $M$. Thus $R_{b_0}=\psi\circ\eta$ with $\deg\eta=j$ by L\"uroth's theorem. The only nonsimple pole of $R_{b_0}$ is infinity, of index $r+1>j$. Hence $\psi$ has a nonsimple pole and $\eta$ is totally ramified at infinity. This forces $j\mid r+1$, contradicting $j>1$ and $j\mid r$.
+
+Thus for distinct centers in one target group the incidence sets of places are distinct, and of equal size by transitivity. A place as claimed exists, also for centers from different targets since only one target specializes to one at any place.
+
+\subsection{Fixing one more sheet}
+View all generic sheets in an algebraic closure of $M((1/b_L))$. Fix a center $x$. Choose a sheet $Y$ outside its cluster, approaching a pole $y$ of order $m$ in $\Phi$. The pole coefficients and the separation assertion give a place $v$ of $M$ above $b=1$ with
+\[
+ v(C_x)\equiv U\bmod r,\qquad v(C_y)\equiv0\bmod r.
+\]
+For $y$ in another cluster, use its center as the second center in the separation assertion. For any other $y$ the second congruence holds at every such place by the preceding pole calculation.
+
+Use $w=Y-y$ if $y$ is finite and $w=1/Y$ otherwise. We may work over $M((w))$, with $b_L=\Phi(Y)=C_y w^{-m}(1+O(w))$. This field fixes $Y$ and contains the reordered target field $K(b,b_L)$. The $r$ solutions approaching $x$ of $\Phi(X)=\Phi(Y)$ have initial increments
+\[
+ X-x\sim \xi\, w^{m/r}(C_x/C_y)^{1/r},\qquad \xi^r=1 .
+\]
+Over $M((w^{1/r}))$, the leading coefficient $(C_x/C_y)^{1/r}$ has degree $r$. Indeed its valuation at $v$ has reduced denominator $r$, and extending coefficients to a Laurent series field preserves the degree. The extension is cyclic as all roots of unity are present. After adjoining this coefficient every root near $x$ lifts uniquely by Hensel's lemma, on substituting $X=x+w^{m/r}Z$ and reducing the resulting equation for $Z$ at $w=0$. Thus the Galois stabilizer of $Y$ contains a full cyclic rotation of the sheets near $x$, acting correspondingly on their translates.
+
+These are the same rotations within the given cluster for every choice of $Y$. In fact for any two solutions $X_1,X_2$ near $x$ the residue of $(X_1-x)/(X_2-x)$ is an $r$th root of unity. For an automorphism multiplying the leading radical by a fixed primitive $\xi$, the residue of $(\sigma X-x)/(X-x)$ is $\xi$ for every sheet there. This specifies the permutation independently of $Y$. Restricting to the generic splitting field therefore gives elements of $G$ with the same prescribed action on this cluster and fixing any one specified sheet outside it.
+
+\subsection{Ordered pairs}
+Enlarge $G$ to the group of all double-cover-preserving permutations preserving each $G$-orbit on ordered pairs of sheets. This group has the same ordered-pair orbits, and every cover-preserving normalizer of $G$ normalizes it. It contains the individual rotation of each displayed cluster with every other sheet fixed. Indeed on any ordered pair meeting this cluster its effect is realized by one of the permutations just constructed, fixing the outside sheet if necessary. On any other pair it acts as the identity.
+
+In the enlarged base action let $J$ be generated by all single $r$-cycles and let its orbits have size $b_*$. Every displayed cluster belongs to a single orbit. If $b_*=r$, these blocks would give an inner degree-$r$ map $\eta$ in a decomposition $\phi=\psi\circ\eta$, since the partition is preserved by the original line monodromy over an algebraic closure of $K(b)$. Each displayed cluster is an entire inertia orbit over the pole, so its block is fixed by inertia and the corresponding pole is totally ramified under $\eta$. There are at least $r\ge3$ clusters, contradicting Riemann--Hurwitz.
+
+In fact $b_*\ge2r$. Otherwise the orbit containing each cluster would be preserved by inertia at the pole and would have to contain between one and $r-1$ further letters. All other inertia orbits at the pole have size at least $r$ with at most one exception. Indeed the only candidates are the binary pair if $U<r^\ell$ and infinity if $U>(r+1)^\ell$, mutually exclusive. Since two distinct clusters cannot share such a small $J$-orbit, the single possible exception cannot supply the additional letters for every cluster.
+
+Apply Lemma~\ref{lem:specialcycle} with $a=r$ to the enlarged group. We obtain a distinguished ordered-pair orbit for $G$ because the enlargement has the same ordered-pair orbits and is normalized by the original cover-preserving normalizer.
