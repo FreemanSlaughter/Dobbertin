@@ -1,0 +1,79 @@
+\section{A nonconstant family with a stable component}
+The next result uses geometric monodromy to decide a family in which the index varies with the dimension. It does not require checking an exponentially large field.
+
+\begin{theorem}\label{offset}
+Let $\ell\ge2$ and $m>1$ with $m\equiv1\bmod4$. For $P=m+T$, $Q=1$, the space $U_3$ has a $D$-stable geometric component. Consequently $X^{m+2^{e_n}}$ is not APN for $\gcd(n,\ell)=1$ and $n\ge N_0$ of Section~4, with $s=1$ and $H=m+1$.
+\end{theorem}
+
+\subsection{The derivative as a rational cover}
+Work over $k=\overline{\mathbb F}_2$ and put $L=\ell-1$, $e=2^{v_2(m-1)}\ge4$. Use lists $x_0,\ldots,x_L$ with $x_{L+1}=x_0^2$. Define
+\[
+ g(X)=(X+1)^m,\quad h(X)=X^m+(X+1)^m,\quad
+ F_c(X)=g(X)+c h(X),\quad H_i(x)=F_{x_{i+1}}(x_i).
+\]
+These are the derivatives at one of the shifted products $x_i^m x_{i+1}$. In particular $\mathbf H(x+\mathbf1)=\mathbf H(x)$ for the map $\mathbf H=(H_i)_i$.
+
+For independent parameters $a_0,\ldots,a_{L-1}$ let $K$ be an algebraic closure of their rational function field over $k$. Write $X=x_0$ and solve the first $L$ equations $H_i=a_i$ by
+\[
+ x_{i+1}=R_{a_i}(x_i)=\frac{a_i+g(x_i)}{h(x_i)},\qquad
+ \Phi(X)=F_{X^2}(x_L).
+\]
+Then the final equation is $\Phi(X)=a_L$. Each $R_{a_i}$ has degree $m$, satisfies $R_{a_i}(X+1)=R_{a_i}(X)+1$, and has simple poles at infinity and the $m-1$ roots of $h$. Indeed the roots of $h$ correspond to nonidentity $m$th roots of unity by $X\mapsto X/(X+1)$. Genericity excludes simultaneous vanishing of numerator and denominator.
+
+All compositions in the recursion have only simple poles. Inductively, taking the preimages of a finite root $c$ of $h$ under $R_{a_i}$ requires solving $F_c(X)=a_i$. This polynomial has nonzero derivative and its roots are transcendental over the preceding parameters. They therefore avoid all branch values of the previous composition. At infinity each $R_{a_i}$ has local degree one and fixes infinity. This proves the induction. At a finite pole of $x_L$ the term of degree $m$ in $g$ dominates $X^2h(x_L)$. At infinity the latter dominates. Thus $\Phi$ has $m^L-1$ finite poles of order $m$ and a pole of order $m+1$ at infinity. It is separable by the odd finite pole orders.
+
+The function $\Phi$ is invariant under translation by one and therefore descends to a rational function $\phi$ of $T=X^2+X$ of degree $N=(m^\ell+1)/2$. Its pole orders are $m$ and $(m+1)/2$, all odd. This quotient is unramified above finite $T$ in the double cover $X\mapsto T$.
+
+\subsection{Critical divisors and their images}
+The Jacobian of $\mathbf H$ is upper triangular with diagonal entries $g'(x_i)+x_{i+1}h'(x_i)$. Since $g',h'$ have no common zero, its reduced critical locus is the union of the divisors
+\[
+ C_j:\quad x_{j+1}=B_0(x_j),\quad
+ B_0(X)=\frac{g'(X)}{h'(X)},\quad
+ A_0(X)=g(X)+h(X)B_0(X)=\frac{(X(X+1))^{m-1}}{h'(X)}.
+\]
+On $C_j$ we have $H_j=A_0(x_j)$. Both $A_0,B_0$ are nonconstant $e$th powers. Each $C_j$ is irreducible, including $C_L$ where the reduced equation reads $x_0=\sqrt{B_0(x_L)}$. The other entries are free. No $C_j$ is contained in $h(x_i)=0$ for any $i$.
+
+At any finite non-pole of $\Phi$, all preceding $h(x_i)$ for $i<L$ are nonzero, since an intermediate pole persists to the end. The chain rule gives
+\[
+ \Phi'(X)=\big(g'(x_L)+X^2 h'(x_L)\big)
+ \prod_{i=0}^{L-1}\frac{g'(x_i)+x_{i+1}h'(x_i)}{h(x_i)} .
+\]
+Every finite critical point with finite value therefore represents a generic point on a $C_j$ over $k$, since its image contains $L$ independent parameters and $\dim C_j=L$. In particular none of its coordinates is a zero of $h$.
+
+The image closures $\mathcal B_j=\overline{\mathbf H(C_j)}$ are distinct hypersurfaces. For $j<L$ use the rational coordinates
+\[
+ a_0,\ldots,a_{j-1},\ X,\ x_{j+2},\ldots,x_L
+\]
+on $C_j$. The image factors through the coordinate change replacing $X$ by $s'=X^2$. Indeed $A_0(x_j)$ and $B_0(x_j)$ are still squares in this smaller function field since $4\mid e$. In that field $dH_j=0$, and the remaining differentials are independent. The first $j$ are coordinate differentials. The next ones, from $H_{j+1}$ to $H_{L-1}$, have successive new terms $h(x_i)dx_{i+1}$. Finally $dH_L$ has the new term $h(x_L)ds'$, including when $j=L-1$. For $j=L$, $x_0=\sqrt{B_0(x_L)}$ is itself a square, so $dH_0,\ldots,dH_{L-1}$ are independent in $x_1,\ldots,x_L$ and $dH_L=0$. Thus the image has dimension $L$, with generic conormal line spanned by $da_j$. This distinguishes the images.
+
+\subsection{A single critical pair per finite branch value}
+We prove that the generic geometric fiber of $C_j\to\mathcal B_j$ has exactly two points, interchanged by simultaneous translation by one. It suffices to take $j=0$, since the shift $D$ is a universal homeomorphism, commutes with $\mathbf H$ and permutes the divisors cyclically.
+
+First take $L\ge2$. For $x$ generic on $C_0$ the entries $x_0,x_2,\ldots,x_L$ are independent. Let $y$ be another point of $C_0$ over the same image. Then $A_0(y_0)=A_0(x_0)$ makes $y_0$ algebraic over $k(x_0)$ and $y_1=B_0(y_0)$. In each row $1,\ldots,L-1$ the equations solve for $y_{i+1}$ as an affine function of $x_{i+1}$ over the earlier variables and $y_0$. In the last row we therefore have a polynomial identity
+\[
+ F_d(\lambda Z+\delta)=F_c(Z),\qquad Z=x_L,\quad
+ c=x_0^2,\quad d=y_0^2 .
+\]
+Here $Z$ is transcendental over the field generated by $c,d,\lambda,\delta$. The leading coefficients give $\lambda^m=1$. Center $F_c$ by substituting $Z=U+1+c$, the unique translation eliminating the coefficient in degree $m-1$. In the centered polynomial the coefficients in degrees $m-e$ and $m-e-1$ are $c+c^e$ and $c+c^2$. Indeed expand $(1+c)(U+c)^m+c(U+1+c)^m$, noting that $\binom me$ and $\binom m{e+1}$ are odd. The centers must match under the affine substitution, so
+\[
+ d+d^e=\lambda^e(c+c^e),\qquad d+d^2=\lambda^{e+1}(c+c^2).
+\]
+Writing $e=2^r$ gives $d+d^e=\sum_{i=0}^{r-1}(d+d^2)^{2^i}$. As $\lambda$ is constant, comparison of the linear coefficients in the transcendental element $c+c^2$ yields $\lambda^e=\lambda^{e+1}$. Hence $\lambda=1$ and $d=c$ or $c+1$. These give just $y=x$ and $y=x+\mathbf1$ by the recurrence.
+
+For $L=1$ the parametrization of $\mathcal B_0$ is
+\[
+ X\longmapsto\big(A_0(X),F_{X^2}(B_0(X))\big).
+\]
+Both coordinates belong to $k(V)$ with $V=(X^2+X)^2$. Indeed both are squares and both are fixed by translation by one. On the projective $V$-line the first coordinate vanishes only at $V=0$, because $A_0$ has zeros only at $0,1$ and a pole at infinity. The second coordinate has a simple zero there. In fact $B_0(X)=1+O(X^e)$ at zero, so $F_{X^2}(B_0(X))$ has order two in $X$. The map from the $V$-line to the smooth projective model of the image must have degree one. Above the image of $V=0$ there is only that point, and the simple zero forces ramification index one. This argument also excludes an inseparable degree. Returning to $X$, the generic geometric fiber consists of two points as claimed.
+
+A finite critical point of $\Phi$ with finite value lies over the generic point of exactly one $\mathcal B_j$, so by the preceding argument it has just one translated critical partner with that value. Its ramification index is two. To see this write the change of $X$ as $u$. If $j<L$, let $z$ be the original value of $x_j$. The polynomial $F_{B_0(z)}(Z)-F_{B_0(z)}(z)$ vanishes to order at least $e$ at $z$. The linear coefficient is zero and the exponents of the Taylor expansion are $0$ or $1$ modulo $e$ since $m\equiv1\bmod e$. Dividing by the unit $h(Z)$ shows that $x_{j+1}$ changes by $O(u^e)$. This persists through $x_L$, so the leading change in $\Phi$ is $h(x_L)u^2$. When $j=L$ apply the same Taylor argument to $F_{X^2}$ with its subscript held at the original value, then add the change caused by the subscript. This gives the same leading term. Thus every finite branch value of $\phi$ has exactly one ramified point, of index two.
+
+\subsection{Transitivity of the collision cover}
+Consider the geometric monodromy group of $\phi$ over $K(a_L)$. Each finite inertia group acts by a transposition on $N$ letters, since the inertia orbit lengths over the algebraically closed constants are the ramification indices. The normal subgroup generated by these inertia groups is the whole group. Otherwise the quotient Galois cover would be branched only at infinity and tame there since the pole orders of $\phi$ are odd. A nontrivial such cover is impossible by Riemann--Hurwitz. Thus a transitive group generated by transpositions acts on the letters, and it is $S_N$ by the connectivity of the graph of transpositions.
+
+For the original function $\Phi$ the letters are $N$ pairs exchanged internally by the translation $X\mapsto X+1$. The group maps onto $S_N$ and the kernel $W$ acts by binary flips within the pairs. At infinity the wild inertia acts trivially on the pairs as a set of $N$ letters, since the quotient map $\phi$ is tame there. It fixes every sheet in the odd-length inertia orbits above the finite poles of $\Phi$, since the wild subgroup is normal and its orbits have equal power-of-two sizes in each orbit of inertia. But it acts nontrivially on the orbit of $m+1$ sheets above $X=\infty$, since tame inertia has odd order in the finite permutation image. Thus $W$ contains a nonzero flip vector supported on at most $(m+1)/2<N$ pairs. It is invariant as a subspace under $S_N$. Adding a conjugate interchanging a supported and an unsupported position gives a vector of weight two. Consequently $W$ contains every even-weight vector. This suffices to prescribe the flips on any two pairs since $N\ge3$.
+
+It follows that the monodromy is transitive on ordered pairs of roots outside a common translation pair. This holds also over $k(a_0,\ldots,a_L)$ since passing to $K(a_L)$ only restricts the permutation group. The generic fiber of $\mathbf H$ is exactly the separable fiber of $\Phi$ by the recursion. Hence the variety $\mathbf H(x)=\mathbf H(y)$ has a unique component dominating the target apart from $y=x$ and $y=x+\mathbf1$. Its dimension is $\ell$. It is preserved by $D$, since the simultaneous shift commutes with the map to the target, permutes the components and preserves the two trivial ones.
+
+On this component take the four columns $x,x+\mathbf1,y,y+\mathbf1$. Generically all four entries are nonzero and distinct in every row. Indeed each list is generic over $k$, and equality up to translation at any index propagates around the recursion, including the closing squaring. The first two columns have different slopes in each row, since their slope difference is exactly $g'(x_i)+x_{i+1}h'(x_i)$, nonzero generically by separability. Divide each row by its last entry $y_i+1$. These normalized columns give a point of $U_3$, as division scales both sums in each row and preserves the inequalities. The transformation commutes with $D$. It has a rational inverse on the image since the sum of the first two normalized entries recovers $1/(y_i+1)$. Thus the closure of the image in $U_3$ is irreducible of dimension $\ell$, hence a component. Its $D$-stability proves Theorem~\ref{offset} by Proposition~\ref{estimate} and Lemma~\ref{exact}. \hfill$\square$
+

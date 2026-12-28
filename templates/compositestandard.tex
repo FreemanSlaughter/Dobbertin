@@ -1,0 +1,25 @@
+\subsection{Composite dimensions and a linear bound}
+\begin{proposition}\label{prop:compositestandard}
+Let $\gcd(n,\ell)=1$ and let $Q(\rho_n)$ be a unit. Put $s=\max(\deg P,\deg Q)$ and $H=\max(\|P\|_1,\|Q\|_1)$. If
+\[
+ n>96\bigl(s+\ell\log_2 H\bigr)+336\ell,
+\]
+then $d_n$ is standard exactly when the number field test of Theorem~\ref{thm:standardtemplates} succeeds with the following additional conditions. The inverse family requires odd $n$. For Gold and Kasami require $\gcd(j,n)=1$. No match with the Dobbertin family is possible.
+\end{proposition}
+\begin{proof}
+For sufficiency specialize the matching equality after clearing denominators. If $R^{-1}$ matches a representative, its specialization is automatically invertible since its product with $P(\rho_n)$ equals the unit $Q(\rho_n)$. Welch and Niho already force odd $n$ by the conditions on $\ell$.
+
+For necessity put $L=4\ell$ for odd $n$ and $L=\ell$ for even $n$. Then $\gcd(L,n)=1$. Use $\alpha,\eta$ as before and $A=P(X^{L/\ell})$, $B=Q(X^{L/\ell})$, interchanging the two when needed. For even $n$ only Gold, Kasami and Dobbertin need consideration.
+
+To shorten the carry bound, first replace $P,Q$ by polynomials with coefficients $0,\pm1$ representing the same elements of $\mathbb Z[\theta]$. Reduce modulo $X^\ell-2$ and expand the absolute value of each remaining coefficient in binary, retaining its sign and replacing $2^a X^r$ by $X^{r+a\ell}$. The result has degree at most $s+\ell\log_2 H$, since the coefficient at $r$ before expansion has magnitude at most $H2^{(s-r)/\ell}$. This preserves odd constant terms and the evaluated residues.
+
+Use the same blocks as before, with
+\[
+ D=2L+\max(\deg A,\deg B),\qquad w=3,\qquad C=2D+3L.
+\]
+For Welch expand $3\eta^{L/2}$ as $\eta^{L/2}+\eta^{3L/2}$ within its block. For Dobbertin write $n=5m$ and use $-1+\sum_{a=1}^4 2^{am}$, hence five signed copies of $B$ at shifts $K+aLm$ for $0\le a\le4$. Including $A$, there are at most six signed copies in every case, each with distinct binary positions internally since $D<n$. The displayed bound gives $n>12C>18(D+1)$, so a gap greater than three exists. At any such gap preceding position $b$, the preceding partial sum has absolute value at most $6\sum_{h=0}^{b-4}2^h<2^b$. For the initial cut take $b=n$, when this bound is also strictly below $M_n$. Thus all carry groups vanish as before.
+
+For Dobbertin the five shifts have pairwise cyclic distance at least $n/5>2C$. No two can be adjacent in the block graph, and $A$ can neighbor at most one. An isolated copy of $B$ would then vanish at $\alpha$ by the same lifting argument applied just to that block, a contradiction.
+
+For the other families the proof of Theorem~\ref{thm:standardtemplates} now applies with $4$ replaced by $L/\ell$ in the basis argument. In particular for a Gold or Kasami index $k$ it gives $(L/\ell)j\equiv\pm Lk\bmod n$. Since $k$ and $L$ are units modulo $n$, so is $j$.
+\end{proof}

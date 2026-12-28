@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Fractional Frobenius exponents}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Fractional Frobenius exponents}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Fractional Frobenius exponents\par}
+\vspace{5pt}
+{\large\color{teal} A finite decision theorem and the remaining classification problem\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{One formula across many finite fields}
+Put $\theta=2^{1/\ell}$ for an integer $\ell\ge1$. Choose $P,Q\in\mathbb Z[T]$ with odd constant coefficients. Assume $P(\theta),Q(\theta)$ are nonzero and distinct. For $n\ge 2$ coprime to $\ell$ put
+\[
+ M_n=2^n-1,\qquad e_n=\ell^{-1}\bmod n,\qquad
+ \rho_n=2^{e_n}\bmod M_n,\qquad d_n=P(\rho_n)/Q(\rho_n)\bmod M_n .
+\]
+Use the positive representative of $d_n$ in $[1,M_n]$ and define the power to vanish at zero. Call $n$ good when $Q(\rho_n)$ is a unit and $X^{d_n}$ is almost perfect nonlinear (APN) over $\F_{2^n}$. This means that for every nonzero $a$ each fiber of $x\mapsto f(x+a)+f(x)$ contains at most two elements. A nonunit denominator counts as bad. Only degrees coprime to $\ell$ are under consideration.
+
+A formula may encode exponents of unbounded binary weight. For instance with $\ell=4$ the expression $\theta^{-2}+\theta^{-1}-1$ gives both Niho cases. Indeed $-1/2$ modulo odd $n=2t+1$ is $t$, and $-1/4$ is $t/2$ for even $t$ and $(3t+1)/2$ for odd $t$. To normalize this expression multiply by $\theta^2$. Multiplying numerator and denominator separately by powers of $\theta$ changes the exponent only by an output Frobenius. This also explains the odd constant convention. In an integral expansion in powers of $\theta$, replace every coefficient by signed binary digits using $2=\theta^\ell$, then remove the smallest power in each polynomial separately.
+
+\begin{theorem}\label{finite}
+For each fixed formula there is an effective threshold $N_0$ and a finite, effectively computable set of positive integers $\mathcal D$ such that for $n\ge N_0$ coprime to $\ell$,
+\[
+ n\text{ is bad}\quad\Longleftrightarrow\quad
+ m\mid n\text{ for some }m\in\mathcal D.
+\]
+In particular there is a dichotomy. Either all sufficiently large admissible dimensions are bad, or every sufficiently large prime dimension is good. One explicit finite-field test decides which case occurs.
+\end{theorem}
+
+The proof gives a geometric test. A single irreducible component of an explicit smooth variety, preserved by a one-step shift, rules out the formula in all large admissible degrees. Conversely, if there is no such component, it supplies APN powers in all large prime degrees. The numerical decision bounds are large. They establish finiteness and are rarely practical for a field enumeration.
+
+\section{Two smooth collision spaces}
+Write $s=\max(\deg P,\deg Q)$, $H=\max(\|P\|_1,\|Q\|_1)$ where the norm sums absolute values of the coefficients. Work over $\F_2$. For a tuple $x$ of $\ell$ nonzero coordinates use the convention $x_{i+\ell}=x_i^2$ for $i\ge0$. Write
+\[
+ P_i(x)=\prod_{j=0}^s x_{i+j}^{p_j},\qquad
+ Q_i(x)=\prod_{j=0}^s x_{i+j}^{q_j},
+ \qquad P=\sum_jp_j T^j,\quad Q=\sum_jq_j T^j .
+\]
+For $t=2,3$ let $U_t$ have $t$ such tuples $x^{(a)}$, $1\le a\le t$. In every row $0\le i<\ell$ impose
+\begin{equation}\label{rows}
+ 1+\sum_a P_i(x^{(a)})=1+\sum_a Q_i(x^{(a)})=0 .
+\end{equation}
+Require the $t+1$ entries $1,x_i^{(1)},\ldots,x_i^{(t)}$ to be distinct and impose the open condition
+\[
+ J_i=P_i(x^{(1)})Q_i(x^{(2)})+P_i(x^{(2)})Q_i(x^{(1)})\ne0 .
+\]
+The shift $D$ replaces every tuple by $(x_1,\ldots,x_{\ell-1},x_0^2)$. It preserves the conditions since both equations and all the inequalities repeat by squaring. We have $D^\ell=\Fr_1$, the squaring endomorphism, and $D$ permutes geometric components.
+
+\begin{lemma}\label{smooth}
+Each nonempty $U_t$ is smooth affine of pure dimension $(t-2)\ell$. Its geometric components are disjoint. No point of $U_2$ is fixed by $D$.
+\end{lemma}
+\begin{proof}
+In row $i$ a variable of lower index occurs only through powers divisible by two. Likewise any occurrence at index $i+j$ with $j>0$ that wraps to $i$ has zero derivative. Thus the Jacobian in the first two tuples, ordered by rows, is block upper triangular. The determinant of block $i$ is $J_i/(x_i^{(1)}x_i^{(2)})$ since $p_0,q_0$ are odd. The smoothness and dimension statements follow. The open is principal in a closed subvariety of a torus. Smooth local rings are domains. Finally a $D$-fixed point would have every coordinate equal to one.
+\end{proof}
+
+\subsection{Collisions missed by the Jacobian open}
+When the denominator is a unit define
+\[
+ L_n=\gcd(P(\rho_n)-Q(\rho_n),M_n),\qquad
+ Z_n=\{0\}\cup\{z\in\F_{2^n}^*:z^{L_n}=1\}.
+\]
+A subset of a binary vector space is Sidon here if it contains no four distinct members with sum zero.
+
+\begin{lemma}\label{exact}
+With unit denominator the exponent fails APN precisely if $Z_n$ is not Sidon or $D^n$ has a geometric fixed point on $U_2$ or $U_3$.
+\end{lemma}
+\begin{proof}
+The graph is parametrized by $(x^{Q(\rho_n)},x^{P(\rho_n)})$ on nonzero parameters, together with $(0,0)$. Failure of APN is equivalent to four distinct graph points adding to zero. Scale all parameters by a common factor to make one of them one. This preserves both sums and leaves $t=2$ or $3$ nonzero parameters besides one. A zero parameter, if used, contributes zero to both sums.
+
+The fixed tuples of $D^n$ are precisely $x_i=x_0^{2^{i e_n}}$ with $x_0\in\F_{2^n}^*$. Indeed $D^n=1$ on these points and $D^\ell$ acts by squaring, so use $\ell e_n\equiv1\bmod n$. Conversely the formula gives fixed tuples. On them \eqref{rows} is just the pair of graph-sum equations and their conjugates.
+
+If two of the $t$ parameters have different ratios of second to first coordinates, order them first. The determinant condition then holds at all rows. If all $t$ ratios coincide, both sums over these $t$ entries are one, forcing the common ratio to be one. Then all graph points in the collision are diagonal. Their possible first coordinates are precisely $Z_n$, since $d_n-1$ has gcd $L_n$ with $M_n$. This proves the equivalence in both directions.
+\end{proof}
+
+\section{A uniform estimate for a specified formula}
+Set
+\[
+ A=2H+7,\qquad
+ B=\ell+1+3^{6s+3\ell}(2H)^{2\ell}(2A)^{2\ell}.
+\]
+The number of geometric components of either $U_t$ is at most $B$. In fact the total compactly supported geometric Betti number is at most $B$, using coefficients in $\mathbb Q_p$ for an odd prime $p$.
+
+To check this, for each tuple introduce both the coordinates and their inverses at indices $0,\ldots,\ell+s-1$. Require $t\ell$ initial inverse equations and $2ts$ squaring equations to form both lists. These are quadratics. The $2\ell$ equations in \eqref{rows} now have degrees at most $H$. In each row introduce one variable to invert the product of $J_i$ and all pairwise differences of the $t+1$ entries including one. These $\ell$ equations have degrees at most $A$. This realizes the open as a closed affine complete intersection by Lemma~\ref{smooth} and the dimension count. For dimension $m=(t-2)\ell$ and degrees $b_i$, the Wan--Zhang bounds~\cite[Theorem 4.2.1(ii)]{wan} give
+\[
+ B_c\le m+1+x^{-m}\prod_i\frac{b_i}{1-(b_i-1)x}
+ \qquad(0<x<1/\max b_i).
+\]
+Indeed one may bound each alternating coefficient sum by the corresponding complete homogeneous symmetric function in the $b_i-1$ plus the constant correction, then sum by its generating series as in~\cite{ratios}. At $x=1/(2A)$ the quadratic factors are at most three and the other factors at most twice their degrees. This proves the stated bound. The empty case is immediate.
+
+\begin{proposition}\label{estimate}
+For $n\ge\ell$ coprime to $\ell$, let $c_n$ denote the number of geometric components of $U_3$ taken to themselves by $D^n$. Then
+\[
+ \left|\#\operatorname{Fix}(D^n\mid U_3)-c_n 2^n\right|\le B\,2^{n/2}.
+\]
+If $c_n=0$ there are no fixed points. If $c_n>0$ and $2^n>B^2$, there is at least one.
+\end{proposition}
+
+\begin{proof}
+The components are disjoint, so a fixed point must be on a fixed component. On top compactly supported cohomology $D^n$ permutes the component lines with the pullback degrees as factors. On a fixed component its degree is $2^n$, since its $\ell$th iterate raises coordinates to $2^n$ and has degree $2^{n\ell}$ in dimension $\ell$. This gives the indicated top trace.
+
+For the remaining degrees we give the details of applying the weight cancellation of Cheng and Hu~\cite{cheng}. The proof of the fixed point lemma of~\cite[Section 3]{moore} applies to the entire smooth space. In particular $D^n=D^{n\bmod\ell}\Fr_{\lfloor n/\ell\rfloor}$ and the $\ell$th power of the first factor is $\Fr_{n\bmod\ell}$. The graph compactification there and the contracting trace formula give the fixed point counts as alternating compactly supported traces for every positive power of $D^n$. This argument uses no connectedness. Consequently the signed multiplicities of the nonzero eigenvalues are Galois invariant by the Vandermonde identity for their power sums.
+
+An eigenvalue of weight $w$ has every conjugate of absolute value $r=2^{nw/(2\ell)}$ since its $\ell$th power is a Frobenius eigenvalue. For its monic minimal polynomial $f(X)=\sum_{i=0}^a f_iX^i$, complex conjugation gives $X^a f(r^2/X)=f_0f(X)$. Thus $f_i\ne0$ implies $r^{2i}$ rational, or $\ell\mid wi$. Taking $i=a,a-1$ shows that the conjugate sum vanishes unless $\ell\mid w$. Below top degree, $w\le 2\ell-1$, so the surviving weights are at most $\ell$. Their contribution is bounded by $B2^{n/2}$.
+\end{proof}
+
+\section{Proof of the decision theorem}
+For $W=Q,P-Q$ put $R_W=|\operatorname{Res}(T^\ell-2,W(T))|$, a nonzero integer by Eisenstein and our hypotheses. Since $\rho_n^\ell=2$ modulo $M_n$, the gcd of $W(\rho_n)$ and $M_n$ divides $R_W$ by the resultant identity.
+
+Take any odd $b>1$ dividing $R_W$, and let $u_b$ be the order of two modulo $b$. Discard $b$ if $\gcd(u_b,\ell)>1$. Otherwise note that
+\[
+ b\mid\gcd(W(\rho_n),M_n)
+ \quad\Longleftrightarrow\quad
+ u_b\mid n\ \ \text{and}\ \
+ W\big(2^{[\ell^{-1}]_{u_b}}\big)\equiv0\pmod b.
+\]
+Indeed $b\mid M_n$ is exactly the order condition, and the inverse of $\ell$ modulo $n$ reduces to the same inverse modulo $u_b$. For $W=Q$ put $u_b$ on the list of obstructions whenever the congruence holds. For $W=P-Q$ do so if also $\{0\}\cup\mu_b$ is not Sidon, where $\mu_b$ is the group of $b$th roots of unity in $\F_{2^{u_b}}$. This detects precisely the diagonal exceptions in Lemma~\ref{exact} when the denominator is a unit. Indeed the condition persists in extensions, and one may take $b=L_n$ if the condition fails for $Z_n$. None of these orders is one.
+
+Add the cycle lengths of $D$ on the geometric components of $U_2$ and of $U_3$. We may omit lengths not coprime to $\ell$. For $U_2$ the components are points. For $U_3$, Proposition~\ref{estimate} detects a fixed point exactly when some cycle length divides $n$, provided
+\[
+ n\ge N_0=\max\{2,\ell,1+\lfloor\log_2(B^2)\rfloor\}.
+\]
+This proves the equivalence of Theorem~\ref{finite}. In particular the only possible obstruction of length one is a geometric component of $U_3$ preserved by $D$.
+
+\paragraph{An explicit decision algorithm.}
+Put $C_*=\max(B,R_Q,R_{P-Q},N_0)$. This bounds every obstruction length. Choose any prime $p>C_*$. For each $1\le b\le C_*$ coprime to $\ell$, test the formula by direct enumeration in degree $bp$. Use the list of those $b$ for which this test fails. This works since an original obstruction divides $bp$ exactly when it divides $b$. One can remove redundant multiples from the resulting list. The single test at $b=1$ decides whether there is a $D$-stable component of $U_3$. This proves effectivity without assuming an algorithm for finding the irreducible components. \hfill$\square$
+
+\begin{corollary}\label{zerocase}
+For every fixed formula, in every sufficiently large prime dimension the equation
+\[
+ X^{d_n}+(X+1)^{d_n}=1
+\]
+has only $0,1$ as solutions.
+\end{corollary}
+\begin{proof}
+A further solution gives a collision containing zero. The denominator and diagonal exceptions disappear at primes exceeding the two resultants. The only remaining possibility is a fixed point of $D^n$ on $U_2$, impossible for primes above $B$ by Lemma~\ref{smooth}.
+\end{proof}
+
+\input{standards}
+
+\input{compositestandard}
+\input{monodromy}
+
+\subsection{A four-position example in every odd dimension}
+\begin{corollary}
+For odd $n\ge3$ the exponent $13+2^{(n+1)/2}$ is APN precisely at $n=3,5,7$.
+\end{corollary}
+\begin{proof}
+Take $m=13$ and $\ell=2$. Then $s=1$, $H=14$ and $2^{125}\le B^2<2^{126}$. Theorem~\ref{offset} therefore applies from dimension $126$ onward for admissible $n$. In dimensions three, five and seven the exponent reduces to $3,21,29$, respectively. The first is Gold, the second is the inverse of $3$ modulo $31$, and $29\equiv4(2^3+2^5-1)\bmod127$ is a rotation of a Niho exponent. These small cases can also be checked directly.
+
+The $59$ remaining odd dimensions $9\le n\le125$ each have an explicit collision in \texttt{offset13.csv}. Each decimal row $(n,f,x,y)$ uses the field modulo $T^n+f(T)$, with bits in order of increasing powers. The verifier checks irreducibility via the Frobenius and gcd tests, then checks $x+y\notin\mathbb F_2$ and evaluates all four powers directly.
+
+For reproducibility the search uses the same rational recurrence as the proof. Write $\sigma=F^{(n+1)/2}$ for the given Frobenius power, so $\sigma^2=F$. With $a$ the derivative at $x$, an alternative input $Y$ must satisfy $h(Y)\sigma Y=a+g(Y)$. Applying $\sigma$ and substituting gives
+\[
+ F_{Y^2}\big((a+g(Y))/h(Y)\big)=\sigma a.
+\]
+After clearing denominators the polynomial has degree $170$. Take the gcd with $h(Y)Y^{2^{(n+1)/2}}+a+g(Y)$ by modular squaring. Remove the known factors at $x,x+1$. When a quadratic remains, solve it by the half-trace in odd degree and test the result. The certificates do not depend on finding a solution at any specified trial.
+\end{proof}
+
+\section{What remains for the general conjecture}
+Together Theorems~\ref{finite} and~\ref{thm:standardtemplates} give a test for a possible infinite family of counterexamples. For an individual formula failing the number field test, a proof that $D$ preserves no geometric component of $U_3$ would give a nonstandard APN power in \emph{every} sufficiently large prime dimension. A proof that $D$ preserves some component rules out the formula in all sufficiently large admissible dimensions. Both implications are effective. For ordinary fixed fractions ($\ell=1$), Report III~\cite{third} already supplies a separate signed fraction argument.
+
+For example, $m=13,\ell=2$ gives $R=13+\sqrt2$. Here $j=1$, since $P(\theta)-Q(\theta)=12+\sqrt2$. Neither $R$ nor its reciprocal occurs in the table. Theorem~\ref{offset} excludes the formula beyond the stated threshold. The preceding corollary settles the smaller dimensions as well.
+
+The remaining question for fixed formulas is to force a stable component whenever the number field test fails. Even a proof for all fixed formulas would need uniform estimates to classify individual exponents as $n$ varies. The constants in our bound depend on the formula. For example one could encode an arbitrary odd exponent by a polynomial of binary digits and $\ell=1$, but its degree can be comparable to $n$. Then $B^2<2^n$ need not hold. Thus the finite decision result for each formula does not decide Dobbertin's conjecture.
+
+\begin{thebibliography}{9}
+\bibitem{cheng} K. Cheng and J. Hu, \href{https://arxiv.org/abs/2612.01066v1}{On the APN property of $x^{2^t-1}$ over $\mathbb F_{2^n}$}, arXiv:2612.01066v1 (2026).
+\bibitem{moore} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/moore-triples}{Moore triples in prime dimension}, Section 3, fixed point lemma.
+\bibitem{ratios} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cubic-ratios}{APN powers with cubic denominator}, complete intersection bounds.
+\bibitem{third} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-III}{Report III}, Theorem 3, signed fractions.
+\bibitem{wan} D. Wan and D. Zhang, \href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums}, arXiv:2501.12623v1 (2025), Theorem 4.2.1(ii).
+\bibitem{standard} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski, \href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental Problems on APN Power Functions}, \emph{IEEE Transactions on Information Theory} (2022), standard families.
+\end{thebibliography}
+\end{document}
+

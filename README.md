@@ -24,6 +24,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Gold-ratio classification](gold-duality/selfdual.pdf) | All ratios of Gold exponents in every odd degree | [Proof and 43 additional witnesses](gold-duality/) |
 | [All cubic powers](cubic-classification/classification.pdf) | Weight-three classification in every dimension, including composite degrees | [Proof, software and certificates](cubic-classification/) |
 | [All triples](all-triples/affine.pdf) | Full affine invariance for triples over any finite base field and the binary Moore triple classification in every degree | [Proof and checks](all-triples/) |
+| [Fractional Frobenius](templates/templates.pdf) | Effective dichotomy for fixed formulas, standard-family test and an exclusion for a moving binary position | [Proof, classifier and 59 certificates](templates/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 
