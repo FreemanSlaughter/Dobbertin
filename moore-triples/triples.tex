@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Moore triples in prime dimension}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research note}
+\fancyfoot[L]{\small\color{ink}Moore triples in prime dimension}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\inv}{\sigma^{-1}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+{\huge\bfseries\color{ink} Moore triples in prime dimension\par}
+\vspace{6pt}
+{\large\color{teal} Simultaneous approximation of Frobenius indices\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{Statement and scope}
+Let $n$ be an odd prime, $q=2^n$, $K=\F_q$, and $F(x)=x^2$. For a set $S\subset\mathbb Z/n$ of size $h$, let $\kappa(S)$ denote the largest binary kernel dimension of a nonzero member of
+\[
+ \mathcal L_S=\left\{\sum_{j\in S} a_j F^j:a_j\in K\right\}.
+\]
+It is at least $h-1$ by imposing $h-1$ independent roots. Equality is the Moore exponent set property, or equivalently the maximum rank distance (MRD) condition for this code. Call $S$ a progression if it has the form $\{a,a+b,\ldots,a+(h-1)b\}$ with $b\ne0$.
+
+\begin{theorem}\label{main}
+A three-element subset $S$ of $\mathbb Z/n$ is a Moore exponent set over $\F_2$ if and only if it is a progression.
+\end{theorem}
+
+For $S=\{0,b,c\}$ put
+\[
+ T(S)=\#\{(x,y)\in K^2:1,x,y\text{ independent over }\F_2,\quad
+ (x^{2^b}+x)(y^{2^c}+y)=(x^{2^c}+x)(y^{2^b}+y)\}.
+\]
+This counts the ordered independent triples on which the Moore determinant vanishes, divided by $q-1$, since we may scale the first coordinate to one. Thus $T$ is unchanged by translating $S$ (Frobenius on the determinant). It is $168\nu(S)$ in the notation of the supplied manuscript~\cite{notes}, where $\nu$ counts scalar orbits of degenerate three-spaces for $n>3$. Indeed each has $168$ ordered bases and the scalar stabilizer is trivial, since a nonbinary stabilizing scalar generates $K$. The proof also gives
+\[
+ T(S)=2^n+O\big(2^{n/2+O(n^{2/3})}\big)
+ \qquad\text{uniformly for nonprogressions}.
+\]
+The main theorem uses an explicit finite check of $71{,}113$ witnesses. The asymptotic count is independent of that check.
+
+The APN bridge of~\cite{notes} uses $S=\{0,1,t\}$. For this shape the theorem recovers $t=2,(n+1)/2,n-1$ for the single-run powers $2^t-1$. Cheng and Hu~\cite{CH} already prove the single-run result for all odd degrees. We use their weight cancellation, a transfer recurrence with \emph{two} independently approximated indices, and a geometric group calculation. No invariance of the rank distribution under dilation is assumed. The theorem settles the MRD question for triples, while full equality of the distributions for dilated triples is left open. The four-element analogue of distribution invariance fails~\cite{counter}. The weight-three APN criterion in~\cite{notes} imposes an additional image condition. Failure of MRD alone does not verify it.
+
+\subsection*{The easy direction}
+For a progression, translating reduces the operators to polynomials in $\sigma=F^b$ of degree at most $h-1$ with coefficients acting by left multiplication. A nonzero such operator of degree $j$ has kernel dimension at most $j$. Indeed if $u\ne0$ is a root, substitute $uX$ for $X$. The coefficients now sum to zero, so the operator factors on the right through $\sigma-1$ with quotient of degree $j-1$. Use induction and $\ker(\sigma-1)=\F_2$. This also covers $n=3,5$, where every triple is a progression.
+
+\input{monodromy}
+
+\section{A fixed point estimate}
+Write $\Fr_a$ for the map raising coordinates to $2^a$ and $B_c$ for the sum of compactly supported geometric Betti numbers with $\mathbb Q_p$ coefficients, $p$ odd. We record the cancellation argument of Cheng and Hu~\cite[Lemmas 2.3, 2.4 and Theorem 2.7]{CH} in a form allowing dimension a multiple of the shift length.
+
+\begin{lemma}\label{trace}
+Let $U$ be a geometrically irreducible quasi-projective variety over $\F_2$ of dimension $D=e\ell$, with $e\ge1$. Suppose $\Psi=\Psi_0\Fr_a$, where $\Psi_0$ is an endomorphism over $\F_2$, $a\ge1$ and $\Psi_0^\ell=\Fr_{n-a\ell}$ with $n\ge a\ell$, $\gcd(n,\ell)=1$. Then
+\[
+ |\#\Fix(\Psi\,|\,U)-q^e|\le (B_c(U)-1)q^{e-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+In a projective compactification $Y$ of $U$ take the closure of the graph of $(1,\Psi_0,\ldots,\Psi_0^{\ell-1})$ in $Y^\ell$, with $1$ denoting the identity. The graph is open in its closure since it is closed in $U\times Y^{\ell-1}$. The shift with final coordinate $\Fr_{n-a\ell}$ of the first extends $\Psi_0$. Its $\ell$th power is Frobenius, so it is finite and preserves the boundary in both directions. For every $m\ge1$ there are finitely many geometric fixed points of $\Psi^m$, since $\Psi^{m\ell}=\Fr_{mn}$. Each is contracting since its maximal ideal pulls back into its square. Apply Lefschetz--Verdier to the constant sheaf on $U$ extended by zero. The contracting local term theorem~\cite{varsh} gives stalk traces one inside and zero outside, so
+\[
+ \#\Fix(\Psi^m\,|\,U)=\sum_j(-1)^j
+ \Tr((\Psi^*)^m\,|\,H_c^j(U_{\overline{\F}_2},\mathbb Q_p)).
+\]
+The top eigenvalue is $q^e$ with multiplicity one, by the generic degree of finite pullback. Each eigenvalue $\lambda$ in degree $j$ is algebraic since $\lambda^\ell$ is a Frobenius eigenvalue. Its conjugates have common modulus $\rho=2^{nw/(2\ell)}$ for an integer $0\le w\le j$ by the weight theorem~\cite{deligne}.
+
+The signed multiplicities of nonzero eigenvalues are Galois invariant. Apply a Galois automorphism to the integer power sums for all $m$ and use the invertible Vandermonde system on distinct nonzero bases. If $P(X)=\sum_{i=0}^d a_i X^i$ is the monic minimal polynomial of $\lambda$ over $\mathbb Q$, complex conjugation gives
+$X^dP(\rho^2/X)=a_0P(X)$. Hence $a_i\ne0$ implies $\rho^{2i}\in\mathbb Q$, so $\ell\mid wi$. Applying this to $i=d,d-1$ shows that if $\ell\nmid w$ the conjugate sum is zero. The largest surviving weight below $2D$ is at most $2D-\ell$. Summing absolute values on those orbits gives the result.
+\end{proof}
+
+\section{Returning to the original support}
+Choose $1\le\ell<n$. Multiply the three indices by $\ell$, cut the circle at a largest gap and translate the result to $\{0,r,s\}$ with $0<r<s<n$. Translate the \emph{original} set by the corresponding anchor and order the other two indices as $b,c$ so that
+\[
+ \ell b\equiv r,\qquad \ell c\equiv s\pmod n.
+\]
+Reducing $\ell,r,s$ by any common factor preserves these two relations. We assume this reduction has been made. From now on $S$ is a nonprogression, so $s\ne 2r$ and $d=s/\gcd(r,s)\ge3$.
+
+Use the normalized recurrence of Corollary~\ref{cor:mooremonodromy}. Enlarge its parameter base to $w_i\ne1$ allowing $w_i=0$. The cover stays finite \'etale by the same determinant calculation. Take $U$ to be the locus of ordered pairs with $\mathbf1,x,y$ independent over $E$. This is open and closed over the algebraic closure, since each linear relation is an equality between sections of a finite \'etale scheme. It descends to $\F_2$ by conjugation invariance. Each component of this finite \'etale cover dominates the connected base, so the corollary proves geometric irreducibility after the enlargement.
+
+Let $D$ shift all sequences left, appending the square of the first entry. It preserves the recurrence, and is $F^\alpha$-semilinear on solutions, so preserves independence. Since $D^\ell=\Fr_1$, apply Lemma~\ref{trace} to $\Psi=D^n$, factoring out $\Fr_{\lfloor n/\ell\rfloor}$. A fixed point lies over $K$ and on each sequence has
+\[
+ z_i=F^{i/\ell}z_0,\qquad i/\ell\text{ taken modulo }n.
+\]
+In fact $D^n=1$ on such points and $D^\ell=\Fr_1$, so the formula follows by a B\'ezout identity. Conversely the formula makes each sequence fixed. At a fixed point $E$-independence is equivalent to binary independence of $1,x_0,y_0$. One implication follows by propagation. For the other, at entry zero the fields $E$ and $K$ are linearly disjoint because $g<n$ and $n$ is prime.
+
+The first recurrence equation becomes
+\[
+ z_0^{2^c}+z_0=w_0(z_0^{2^b}+z_0).
+\]
+For independent inputs the equation on $x_0$ determines $w_0$, necessarily outside $\F_2$ since $b,c,b-c$ are units modulo $n$. The equation on $y_0$ now says exactly that the Moore determinant is zero, and all other rows follow. Thus
+\begin{equation}\label{bound}
+ \#\Fix(D^n\,|\,U)=T(S),\qquad |T(S)-q|\le (B_c(U)-1)\sqrt q .
+\end{equation}
+This is the step that retains the original field and support. Merely replacing $S$ by $\ell S$ would lead to a different counting problem.
+
+\subsection*{A complete intersection bound}
+Consider the whole pair cover, including dependent pairs. Drop the restrictions $w_i\ne1$. For each of the two sequences use $\ell+s$ entries, imposing $s$ squarings and $\ell$ recurrence equations. The space is finite free over $\mathbb A^\ell$ by the square-free basis argument, including at singular transfer matrices. On imposing $w_i=1$ in $\ell-m$ chosen rows, it has dimension $m$. Each fixed row leaves two linear equations. There are $2(s+m)$ quadratics. These equations define an affine complete intersection by the dimension count.
+
+By Wan and Zhang~\cite[Theorem 4.2.1(ii)]{wan}, for a complete intersection of dimension $m$ with $j$ quadratics and any number of linear equations the sum of compactly supported Betti numbers is at most
+\[
+ C(m,j)= 2^j
+ \sum_{\substack{0\le i\le m\\i\equiv m\bmod 2}}
+ \binom{j+i-1}{i}+[m\text{ odd}].
+\]
+Indeed, in codimension $a$ their bound $M(a+i;\mathbf d)$ on $\dim H_c^{2m-i}$ is
+$2^j\sum_{v=0}^i(-1)^{i-v}\binom{j+v-1}{v}-[i>0](-1)^i$.
+This follows by extracting $[t^i]$ in $(1-t)^{a+i}(1-t)^{-(a-j)}(1-2t)^{-j}$ and expanding in $t/(1-t)$. Summing over $i=0,\dots,m$ gives the formula. Repeated excision to remove the $\ell$ closed sets $w_i=1$, followed by restriction to an open and closed part, gives
+\[
+ B_c(U)\le B(\ell,s)=\sum_{m=0}^\ell \binom{\ell}{m} C(m,2(s+m)).
+\]
+The bound is increasing in both inputs. In particular dividing a common factor from the approximation costs nothing. Bounding the positive binomial series at $x=1/8$ gives
+\[
+ B(\ell,s)\le 2^\ell+
+ \left(\frac{256}{49}\right)^s
+ \left(1+\frac{2048}{49}\right)^\ell
+ < 2^{(11/2)\ell+(12/5)s}.
+\]
+For the last inequality absorb the $2^\ell$ by replacing $1+2048/49$ by $3+2048/49$ and compare powers directly.
+
+\section{Proof of Theorem~\ref{main}}
+On $\mathbb R^2$ let $H(u,v)=\max(0,u,v)-\min(0,u,v)$. For an initial translate $\{0,b,c\}$ the lattice of integer triples
+\[
+ (l,u,v),\qquad u\equiv lb,\quad v\equiv lc\pmod n
+\]
+has determinant $n^2$. The centrally symmetric convex body $11|l|+(24/5)H(u,v)<R$ has volume $2R^3/(11(24/5)^2)$, since $H<1$ has area three. At $R=n$ this exceeds $8n^2$ if $n>4\cdot11(24/5)^2$. Thus for $n>1100$, Minkowski gives a nonzero lattice vector. It has $0<|l|<n$ because $l=0$ would require both other coordinates to be zero. Negate if needed. The circular span $s$ from the largest-gap construction is at most $H(u,v)$. Therefore $(B(\ell,s)-1)^2<q$, so $T(S)>0$ by \eqref{bound}. Taking $R=11n^{2/3}$ for sufficiently large $n$ proves the uniform asymptotic estimate as well.
+
+\subsection*{Finite verification}
+Translation and negation preserve $\kappa$, the latter by taking trace adjoints (the coefficients are independently permuted by Frobenius). These operations permute three cyclic gaps arbitrarily. Equal gaps characterize progressions, so it suffices to take $0<b<c-b<n-c$. For every prime $7\le n\le1100$ and such pair:
+\begin{enumerate}
+\item Try positive $\ell<n$ as long as $(B(\ell,3)-1)^2<2^n$. Compute $s$ by sorting $\ell b,\ell c$ modulo $n$ and subtracting the largest gap from $n$. If $(B(\ell,s)-1)^2<2^n$, \eqref{bound} applies.
+\item For every remaining pair, read $p,x,y$ from the supplied table. Work in $\F_2[T]/(T^n+p)$ where a binary integer gives polynomial coefficients in increasing order of powers. Check irreducibility, $x,y\notin\F_2$, $x+y\notin\F_2$, and the displayed defining equation for $T(S)$.
+\end{enumerate}
+The table has $71{,}113$ rows and ends at $(709,161,410)$. The field test checks $T^{2^n}=T$ modulo the polynomial and excludes binary roots, sufficient for prime $n$. The witness generator solves a binary linear system for $y$ at selected small $x$. The independent verifier uses no elimination. This gives a three-dimensional kernel in every outstanding case and finishes the proof. \hfill$\square$
+
+
+\appendix
+\input{many}
+\section{A bound for larger supports}
+\begin{theorem}\label{large}
+Let $m\ge3$. If $n$ is prime and $n>(18m)^m$, the $m$-element Moore exponent sets over $\F_2$ are precisely the progressions.
+\end{theorem}
+\begin{proof}
+For an $m$-element nonprogression translate one index to zero and denote the others by $b_i$. The lattice defined by $u_i\equiv l b_i\bmod n$ in $m$ coordinates has determinant $n^{m-1}$. By Minkowski in a closed cube there is a nonzero vector of sup norm at most $n^{1-1/m}$. Again $l\ne0$, and negating if needed, then translating by the smallest of $0,u_i$, yields a positive shift length $\ell$ and compressed support as in Section~\ref{sec:manymonodromy}, with $\ell+s\le3n^{1-1/m}$. Divide out any common factor of all indices and the shift length. The original indices are translated by the corresponding anchor. The boundary observation gives $d\ge m$.
+
+Apply Corollary~\ref{cor:manymonodromy} with the intermediate coefficients allowed to vanish and $v_i\ne0$ retained. The normalized cover remains finite \'etale and the independent locus geometrically irreducible of dimension $(m-2)\ell$. Use $\ell$ inverse variables $v_i^{-1}$, imposing $\ell$ equations, and $(m-1)(\ell+s)$ equations for the $m-1$ sequences. All equations are quadratic, so for $j=\ell+(m-1)(\ell+s)$ the same bound gives
+\[
+ B_c\le C((m-2)\ell,j)\le 1+2^{(m-2)\ell}4^j
+ \le 2^{3m(\ell+s)}.
+\]
+Here one bounds the binomial series at $1/2$. The full cover is a complete intersection by its dimension and the independent part is open and closed. The hypothesis on $n$ gives $B_c<\sqrt q$. Lemma~\ref{trace} with $e=m-2$ gives a fixed point of $D^n$. Its first entries, together with $1$, give $m$ binary independent roots by exactly the disjointness and propagation argument above. The first row is a nonzero member of the original translated code since its last coefficient is one. Hence $\kappa\ge m$.
+\end{proof}
+
+\subsection*{Higher moments for triples}
+One further consequence will be useful for the rank problem. For the original triple $\{0,b,c\}$ write $T_i$ for the sum over $w\in K\setminus\F_2$ of the number of ordered $i$-tuples in the kernel of
+\[
+ F^c+wF^b+(1+w)\mathrm{id}
+\]
+that are independent together with $1$. Thus $T_2=T(S)$. These counts are invariant under translating or reordering the triple, since an operator vanishing at $1$ with two independent roots must have all three coefficients nonzero, and we count it once up to scalar. For any reduced approximation as above,
+\[
+ \left|T_i/q-1\right|
+ \le q^{-1/2}\Bigg(\sum_{m=0}^{\ell}\binom{\ell}{m}C(m,i(s+m))-1\Bigg)
+ \qquad (2\le i<d),
+\]
+and $T_i=0$ for $i\ge d$. Indeed, replace two sequences by $i$ in the same construction, using the full group of Theorem~\ref{thm:manymonodromy} for transitivity on $i+1$ independent roots. The vanishing follows just from the root dimension over $E$.
+
+\begin{thebibliography}{9}
+\bibitem{notes} \emph{Two families of APN exponents and one Moore code}, supplied manuscript, and \emph{APN power functions and Moore exponent sets}, companion status report, December 2026.
+\bibitem{CH} K. Cheng and J. Hu, \href{https://arxiv.org/abs/2612.01066v1}{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$}, arXiv:2612.01066v1 (2026).
+\bibitem{counter} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/affine-counterexample}{Four-position counterexample}, companion note.
+
+\bibitem{CK} P. J. Cameron and W. M. Kantor, \href{https://doi.org/10.1016/0021-8693(79)90090-5}{2-transitive and antiflag transitive collineation groups of finite projective spaces}, \emph{Journal of Algebra} 60 (1979), 384--422.
+\bibitem{varsh} Y. Varshavsky, Lefschetz--Verdier trace formula and a generalization of a theorem of Fujiwara, \emph{Geometric and Functional Analysis} 17 (2007). Local terms for contracting correspondences.
+\bibitem{deligne} P. Deligne, La conjecture de Weil II, \emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980). Weights on compactly supported cohomology.
+\bibitem{wan} D. Wan and D. Zhang, \href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums}, arXiv:2501.12623v1 (2025), Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}

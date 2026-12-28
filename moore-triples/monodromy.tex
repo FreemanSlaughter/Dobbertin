@@ -1,0 +1,82 @@
+\section{Monodromy of the three-term recurrence}
+\label{sec:mooremonodromy}
+
+Let $0<r<s$ and $\ell\ge1$ be integers with $\gcd(\ell,r,s)=1$. Put
+\[
+ g=\gcd(r,s),\qquad d=s/g,\qquad t=r/g,\qquad
+ Q=2^g,\qquad E=\mathbb F_Q,\qquad k=\overline{\mathbb F}_2.
+\]
+Extend any list $(x_0,\ldots,x_{\ell-1})$ by $x_{i+\ell}=x_i^2$. On geometric points this convention also makes sense at negative indices. Use the same convention for the parameters $u_i,v_i$ on the torus $(\mathbb G_m)^{2\ell}$. Consider roots of the system
+\begin{equation}\label{eq:mooreshift}
+ x_{i+s}=u_i x_{i+r}+v_i x_i\qquad(0\le i<\ell).
+\end{equation}
+Addition of roots is coordinatewise. Since $\gcd(g,\ell)=1$, choose $\alpha$ with $\alpha\ell\equiv1\bmod g$ and let $F$ be squaring on $E$. An action of $E$ on roots is
+\[
+ (\lambda\cdot x)_i=F^{\alpha i}(\lambda)x_i.
+\]
+Indeed the scalar agrees at indices $i,i+r,i+s$ and is squared at $i+\ell$. When $g=1$ this is just ordinary binary scaling.
+
+\begin{theorem}\label{thm:mooremonodromy}
+The root scheme of \eqref{eq:mooreshift} is finite \'etale of rank $2^s$ over the torus, and each geometric fiber is an $E$-vector space of dimension $d$. If $d\ge3$, its geometric Galois group is transitive on ordered $E$-independent triples. More precisely it is $\mathrm{GL}_d(Q)$, with the only possible exception an $A_7$ in $\mathrm{GL}_4(2)$, which also has the required transitivity.
+\end{theorem}
+
+\begin{proof}
+\textbf{Transfer matrices.}
+For the state $(x_i,\ldots,x_{i+s-1})^{\mathsf T}$, one step shifts left and appends $u_i x_{i+r}+v_i x_i$. Its matrix has determinant $v_i$. The product $A$ of the first $\ell$ steps is invertible. Thus a root is equivalent to an initial state $X$ satisfying
+\[
+ X^{[2]}=AX,
+\]
+where brackets indicate coordinatewise powers. This is an equivalence of schemes. The recurrence generates the entries past the initial state, and the matrix condition imposes precisely $x_{i+\ell}=x_i^2$ for $0\le i<s$, including overlaps when $\ell<s$. The quotient algebra is free with basis the square-free monomials since the leading monomials of these equations in any graded monomial order are the pairwise coprime $X_j^2$. The Jacobian is invertible. This proves the assertions on the fibers and the covering.
+
+\textbf{Removing the common factor.}
+Pass to the perfection of the field of geometric parameters $k(u_i,v_i:0\le i<\ell)$. This purely inseparable extension leaves the absolute Galois group unchanged. Take the subsequence $y_j=x_{gj}$, and write $a_j=u_{gj}$, $b_j=v_{gj}$. We obtain
+\begin{equation}\label{eq:moorereduced}
+ y_{j+d}=a_j y_{j+t}+b_j y_j,\qquad y_{j+\ell}=y_j^Q .
+\end{equation}
+This is an equivariant bijection on roots, taking the $E$-action to ordinary scalar multiplication. Indeed $gj$ runs through every residue modulo $\ell$. On choosing $0\le j<\ell$ each original entry is recovered by undoing a power of Frobenius. The same applies to the parameters, so the $a_j,b_j$ are algebraically independent and their function field has the same perfection as before. The first $\ell$ equations in \eqref{eq:moorereduced} are also the corresponding original equations raised to powers of two.
+
+The transfer matrix $B$ for $\ell$ steps of \eqref{eq:moorereduced} has size $d$ and determinant $\prod_j b_j$. Let $M$ be the matrix of $d$ initial states forming an $E$-basis. Then $M^{[Q]}=BM$ and $M$ is invertible even over the algebraic closure. Indeed any minimal dependence over the algebraic closure, normalized to have first coefficient one, is unchanged by raising coefficients to $Q$ and applying $B^{-1}$ to the resulting relation on the states. Thus its coefficients would belong to $E$. Consequently
+\[
+ (\det M)^{Q-1}=\prod_{j=0}^{\ell-1} b_j .
+\]
+The right side has valuation one at $b_0=0$ in the rational function field before perfection. Eisenstein's criterion, followed by separability and invariance under purely inseparable extension, shows the determinant character of the geometric group surjects onto $E^*$.
+
+\textbf{Nonzero roots at the geometric generic point.}
+All coordinates of every nonzero root of \eqref{eq:moorereduced} are nonzero there. To see this, fix the zero set $Z$ of a putative nonzero root, a proper subset of $\mathbb Z/\ell$. The coordinates have at most $\ell-|Z|$ free parameters. Among the $\ell$ equations on the $2\ell$ coefficients, only the rows
+\[
+ j\in Z,\qquad j+t\in Z,\qquad j+d\in Z
+\]
+can impose no condition. Every other row either is impossible or imposes one independent linear condition on its own pair of coefficients. For $Z$ nonempty the number of vacuous rows is strictly smaller than $|Z|$, since a subset closed under translation by $t$ and $d$ is either empty or full by $\gcd(t,d)=1$. Thus the total dimension is less than $2\ell$, which rules out generic parameters.
+
+\textbf{Independence of a pair.}
+Take an ordered $E$-independent pair $y,z$ of roots. At the geometric generic point put $h_j=z_j/y_j$, with $h_{j+\ell}=h_j^Q$. Let
+\[
+ Z=\{j\bmod\ell:h_j=h_{j+t}\}.
+\]
+Both equations at such a row force $h_{j+d}=h_j$. If $Z$ is full, $h$ has periods $t,d$, hence period one. Then $h_0^Q=h_0$, contradicting independence. For a fixed proper nonempty $Z$ we claim that its ratio conditions impose at least $|Z|+1$ dimensions of loss among the $\ell$ coordinates $h_j$.
+
+Use the graph on $\mathbb Z/\ell$ with edges from each $j\in Z$ to $j+t$ and $j+d$, labeled $t$ and $d$ respectively. Keep loops and parallel edges. Traverse edges in either direction, negating the label for a reverse traversal. In any connected component the ratios are determined up to one parameter by propagation from a chosen vertex, since each edge prescribes a Frobenius power or its inverse on geometric points. More explicitly, a walk starting at integer index $j$ and having label sum $b$ gives $h_{j+b}=h_j$. Each component contains a vertex outside $Z$, by the same closure argument as above.
+
+If a closed walk has nonzero label sum, that sum is a nonzero multiple of $\ell$. A ratio is then fixed by a nontrivial power of $Q$-Frobenius, giving only finitely many possibilities for the component. If every closed walk has sum zero, lift the component to integer indices by fixing a lift of one vertex and adding labels along walks. The result is independent of path. In a component containing vertices of $Z$, choose such a vertex with largest lift among them. Its two out-neighbors have distinct larger lifts, hence are distinct vertices outside $Z$. In either case a component containing $m>0$ vertices of $Z$ loses at least $m+1$ parameters. The claim follows.
+
+There are at most $\ell$ free parameters for $y$, and at most $\ell-|Z|-1$ for $h$. Outside $Z$ the two equations for $a_j,b_j$ have nonzero determinant, so determine both coefficients. At a row in $Z$ they leave at most one free coefficient. This gives a total of at most $2\ell-1$ parameters, again insufficient at the generic point. Thus $Z$ is empty.
+
+It follows that the entire geometric generic fiber of ordered independent pairs lies in the open set where each row determines $a_j,b_j$ uniquely. Over the parameter space this incidence open is isomorphic, by solving the rows, to an open of affine $2\ell$-space with coordinates $y,z$. Here one excludes zero coordinates, zero determinants and zero recovered coefficients. The open is nonempty because independent pairs exist at the geometric generic point. It is therefore irreducible and dominant, giving transitivity on ordered independent pairs by the Galois correspondence for finite \'etale covers.
+
+\textbf{From pairs to triples.}
+In particular the geometric group $G\le\mathrm{GL}_d(Q)$ acts doubly transitively on the projective points. Cameron and Kantor~\cite[Theorem I, p.~384]{CK} show for $d\ge3$ that a subgroup of $\Gamma\mathrm{L}_d(Q)$ with this property contains $\mathrm{SL}_d(Q)$ or is an $A_7$ inside $\mathrm{SL}_4(2)$. In the first case the determinant calculation gives the full general linear group.
+
+In the second case $G$ is also transitive on incident point-hyperplane pairs. Indeed the incidence matrix is invertible over $\mathbb Q$, since its product with its transpose is $4I+3J$ where $J$ is the all-ones matrix. It identifies the point and hyperplane permutation representations. The number of orbits on point-hyperplane pairs therefore equals that on ordered point pairs, namely two. Incidence and nonincidence are the two orbits. Over $\mathbb F_2$ an incident point-hyperplane pair determines a unique transvection with that center and fixed hyperplane. The group cannot contain one such transvection, since then it contains all, which generate $\mathrm{GL}_4(2)$. A nonidentity linear transformation fixing three independent vectors pointwise would be such a transvection. Hence the triple stabilizer is trivial. There are $15\cdot14\cdot12=2520=|A_7|$ ordered independent triples, so the action is transitive here as well.
+\end{proof}
+
+\begin{corollary}\label{cor:mooremonodromy}
+Let $d\ge3$ and consider
+\[
+ x_{i+s}=w_i x_{i+r}+(1+w_i)x_i,\qquad
+ w_i\ne0,1,\qquad x_{i+\ell}=x_i^2.
+\]
+The cover of ordered pairs of roots $x,y$ for which $\mathbf1,x,y$ are $E$-independent in the indicated scalar action is geometrically irreducible of dimension $\ell$.
+\end{corollary}
+\begin{proof}
+The ordered independent triple cover of \eqref{eq:mooreshift} is geometrically irreducible by the theorem. Restrict to the nonempty open where the first root $p$ has all entries nonzero. Divide the other two roots coordinatewise by $p$ and set $w_i=u_i p_{i+r}/p_{i+s}$. The equation on $p$ gives $1+w_i=v_i p_i/p_{i+s}$. This exhibits an isomorphism with the product of the claimed normalized cover and the $\ell$-dimensional torus recording $p$. Its inverse multiplies by $p$ and solves the two parameter formulas. The maps are $E$-linear on root spaces before marking the first vector. This proves irreducibility and the dimension claim.
+\end{proof}

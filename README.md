@@ -14,5 +14,8 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Twelve positions](twelve/twelve.pdf) | Bounded binary support in every odd prime dimension | [Proof and verification](twelve/) |
 | [Trinomial spectra](trinomial-spectra/spectra.pdf) | Kernel distributions for all 12,055 three-element supports in prime dimensions 7 through 31 | [Tables and verification](trinomial-spectra/) |
 | [Affine counterexample](affine-counterexample/proof.pdf) | Dimension 17 disproves affine invariance for four positions | [Two checks and census](affine-counterexample/) |
+| [Moore triples](moore-triples/triples.pdf) | Three-element Moore sets in every prime dimension and an asymptotic classification at each fixed size | [71,113 witnesses and proof](moore-triples/) |
+
+Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 
 The drafts have not undergone external peer review. The checksums verify file integrity. The mathematical arguments require separate review. To check a package, enter its directory and run `sha256sum -c SHA256SUMS`, then follow its README with Python assertions enabled.

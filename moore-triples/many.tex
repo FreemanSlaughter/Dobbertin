@@ -1,0 +1,93 @@
+\section{Full monodromy and supports of arbitrary size}
+\label{sec:manymonodromy}
+
+The geometric argument in Section~\ref{sec:mooremonodromy} extends to larger supports. We also eliminate the exceptional group in Theorem~\ref{thm:mooremonodromy} by explicit specializations.
+
+Let $m\ge3$ and write the support and the rescaled support as
+\[
+ S=\{0,r_1,\ldots,r_{m-2},s\},\qquad
+ 0<r_1<\cdots<r_{m-2}<s,\qquad
+ S/g=\{0,t_1,\ldots,t_{m-2},d\},
+\]
+where $g=\gcd(S)$ and $\gcd(\ell,g)=1$. Keep $Q=2^g$, $E=\mathbb F_Q$, $k=\overline{\mathbb F}_2$ and the twisted scalar action of Section~\ref{sec:mooremonodromy}. Take independent coefficients on a torus of dimension $(m-1)\ell$ and use the same extension of lists by squaring.
+\begin{equation}\label{eq:manyshift}
+ x_{i+s}=v_i x_i+\sum_{a=1}^{m-2}u_{ia}x_{i+r_a},
+ \qquad 0\le i<\ell,\qquad x_{i+\ell}=x_i^2 .
+\end{equation}
+
+\begin{theorem}\label{thm:manymonodromy}
+The root scheme of \eqref{eq:manyshift} is finite \'etale of rank $2^s$ and has fibers of dimension $d$ over $E$. If $d\ge3$ the geometric Galois group on the roots is $\mathrm{GL}_d(Q)$.
+\end{theorem}
+
+\begin{proof}
+\textbf{Transitivity on pairs.}
+The transfer matrix still has step determinant $v_i$, so the rank, \'etaleness, and dimension follow as before. The same decimation $y_j=x_{gj}$ after perfection gives
+\[
+ y_{j+d}=b_jy_j+\sum_{a=1}^{m-2}c_{ja}y_{j+t_a},\qquad
+ y_{j+\ell}=y_j^Q ,
+\]
+over independent $b_j,c_{ja}$. The determinant character is again surjective by the identical equation $(\det M)^{Q-1}=\prod_j b_j$.
+
+For a root with zero set $Z\subset\mathbb Z/\ell$, a row can be vacuous only if $j,j+t_1,\ldots,j+t_{m-2},j+d$ all belong to $Z$. When $Z$ is nonempty and proper the number of such rows is strictly smaller than $|Z|$ since $\gcd(t_1,\ldots,t_{m-2},d)=1$. Thus the dimension bound for this incidence is
+\[
+ (\ell-|Z|)+(m-1)\ell-(\ell-|Z|+1)=(m-1)\ell-1.
+\]
+All coordinates of all nonzero generic roots are nonzero.
+
+For independent roots $y,z$ and ratios $h_j=z_j/y_j$, the two equations on the coefficients of row $j$ have rank one exactly when $h_{j+t_a}=h_j$ for every $a$. In that case $h_{j+d}=h_j$ too. If all rows have rank one, $h$ has period one and hence is constant in $E$, which contradicts independence. For the nonempty proper set $Z$ of rank-one rows, apply the graph argument of Theorem~\ref{thm:mooremonodromy} with edges labeled $t_1,\ldots,t_{m-2},d$. Every component contains a vertex outside $Z$. Each component meeting $Z$ either has a closed walk of nonzero sum or lifts to the integers, where the largest lifted vertex of $Z$ has at least two distinct larger neighbors outside $Z$. The same loss of at least $|Z|+1$ dimensions follows. A row of rank one leaves $m-2$ free coefficients and a row of rank two leaves $m-3$. The incidence dimension is therefore at most
+\[
+ \ell+(\ell-|Z|-1)+(m-3)\ell+|Z|=(m-1)\ell-1 .
+\]
+Thus every row has rank two for every independent pair at the geometric generic point. Over the open of $(y,z)$ with nonzero coordinates and rank two in every row, solving the rows gives a Zariski locally trivial affine-space bundle of relative dimension $(m-3)\ell$. Indeed one solves for two coefficients per row on the opens specified by nonzero minors. The torus condition on the coefficients cuts out a nonempty open, since independent pairs exist at the generic point. This proves irreducibility of the incidence on that open and transitivity on ordered independent pairs. As before, Cameron and Kantor~\cite[Theorem I]{CK} and the determinant calculation leave only the possibility of an exceptional $A_7$ for $(d,Q)=(4,2)$.
+
+\textbf{Specialization.}
+In this case $g=1$, $s=4$. Allow $u_{ia}=0$ on an enlarged parameter space, keeping $v_i\ne0$. The root cover remains finite \'etale by the transfer argument. A specialization over $k(z)$, with $z$ transcendental over $k$, gives a subgroup of the generic geometric Galois group up to conjugation. To see this directly, consider the finite \'etale cover of ordered bases. Each connected component is integral because the enlarged base is smooth and integral, and each maps onto the base. The stabilizer of one component under change of basis is conjugate to the generic Galois group, since its generic fiber is a single Galois orbit. Choose a specialized basis in that component. Its Galois conjugates are in the same component, so the corresponding changes of basis stabilize that component. Restriction to the original parameter torus does not change the generic field.
+
+Write $P$ for the cyclic shift $(X_0,X_1,X_2,X_3)^{\mathsf T}\mapsto(X_1,X_2,X_3,X_0)^{\mathsf T}$ and $E_{ij}$ for the matrix units indexed from zero. Unless specified, set all $v_i=1$ and all interior coefficients to zero, so each unmodified step is $P$. We exhibit a specialization that has an element of order $15$ or a transvection. The former is impossible in $A_7$ by cycle lengths, and the latter was excluded in the proof of Theorem~\ref{thm:mooremonodromy}.
+
+\emph{Odd $\ell$.}
+Set $v_0=z$. The transfer matrix is $P^\ell\operatorname{diag}(z,1,1,1)$. The shift is a four-cycle, so $X^{[2]}=AX$ gives $X_0^{16}=zX_0$ and determines all other entries from $X_0$. Adjoining a fifteenth root of $z$ gives a cyclic group of order $15$.
+
+\emph{$\ell\equiv0\pmod4$.}
+At row zero set one interior coefficient of lag $r$ equal to $z$. Now $A=I+zE_{0r}$. All coordinates other than $X_0$ belong to $\mathbb F_2$, and $X_0^2+X_0=zX_r$. The polynomial $T^2+T+z$ has no root in $k(z)$ by the simple pole of $z$ at infinity. Its nontrivial automorphism acts by $X_0\mapsto X_0+X_r$, a transvection.
+
+\emph{$\ell\equiv2\pmod4$.}
+Use only the first two steps and one odd interior lag $r$, which exists since $g=1$. Denote the two coefficients of that lag by $u_0,u_1$. For $r=1$ take $u_0=u_1=v_0=1$ and $v_1=z$. The transfer matrix is
+\[
+ A_*=P^2
+ \begin{pmatrix}
+ 1&1&0&0\\
+ 0&z&1&0\\
+ 0&0&1&0\\
+ 0&0&0&1
+ \end{pmatrix}.
+\]
+For $r=3$ take $u_0=v_0=z^{-1}$ and $u_1=v_1=1$. Then
+\[
+ A=P^2
+ \begin{pmatrix}
+ z^{-1}&0&0&z^{-1}\\
+ z^{-1}&1&0&z^{-1}\\
+ 0&0&1&0\\
+ 0&0&0&1
+ \end{pmatrix}.
+\]
+The inverse transpose $A^{-\mathsf T}$ becomes $A_*$ on simultaneously relabeling the row and column indices by $i\mapsto i+1\bmod4$. The root representation for $A^{-\mathsf T}$ is dual to that for $A$. Indeed the inverse transpose of a basis matrix for the first system $X^{[2]}=AX$ is a basis matrix for the dual system. Duality preserves transvections, so it suffices to treat $A_*$.
+
+For $A_*$ one has $X_2=X_0^2$, $X_3=X_1^2$, $X_1=X_0^4+X_0$ and $X_1^4=zX_1+X_2$. Hence the root space is identified by $T=X_0$ with the roots of
+\[
+ f_z(T)=T^{16}+(1+z)T^4+T^2+zT
+       =(T^8+T^2+T)^2+z(T^4+T).
+\]
+Work over $k((z))$. All roots are integral and reduction maps the sixteen roots onto the eight roots of $T^8+T^2+T$, each with two preimages, by reducing the complete factorization. This linear map has one-dimensional kernel. Its target is fixed by the local Galois group. If $T$ reduces to $a\ne0$, then $a^4+a\ne0$, since $a\in\mathbb F_4$ would give $a^8+a^2+a=a$. In the equation $f_z(T)=0$ the last term $z(T^4+T)$ has valuation one, while $T^8+T^2+T$ has the same valuation as $T-a$. Thus $T-a$ has valuation $1/2$. The local Galois action is nontrivial and every nonidentity element of its image differs from the identity by a map of rank one, hence is a transvection in characteristic two over $\mathbb F_2$. This local image is a subgroup of the splitting group over $k(z)$ by restriction to the roots. This rules out the last exceptional possibility.
+\end{proof}
+
+\begin{corollary}\label{cor:manymonodromy}
+Suppose $d\ge m$. Normalize \eqref{eq:manyshift} by taking $v_i=1+\sum_a u_{ia}$ with $v_i$ and all $u_{ia}$ nonzero. The cover of ordered $(m-1)$-tuples of roots which, together with $\mathbf1$, are $E$-independent is geometrically irreducible of dimension $(m-2)\ell$.
+\end{corollary}
+\begin{proof}
+The general linear group is transitive on ordered independent $m$-tuples of roots. Restrict their cover to the open on which the first root $p$ has no zero coordinates. This open is nonempty by the generic nonvanishing argument. Divide the remaining roots coordinatewise by $p$ and replace each $u_{ia}$ by $u_{ia}p_{i+r_a}/p_{i+s}$ and $v_i$ by $v_i p_i/p_{i+s}$. The equation on $p$ ensures the normalization. As in Corollary~\ref{cor:mooremonodromy}, the resulting isomorphism with the normalized cover times the torus of $p$ gives the assertion.
+\end{proof}
+
+\paragraph{The arithmetic-progression boundary.}
+Always $d\ge m-1$ since $S/g$ has $m$ distinct integers in $[0,d]$. Equality holds precisely for $S=g\{0,1,\ldots,m-1\}$. If $S$ is a translate and invertible dilation modulo $n$ of an original support, this equality forces the original support to be an arithmetic progression modulo $n$. Conversely, when $2s<n$, an arithmetic progression modulo $n$ in $[0,s]$ is an ordinary arithmetic progression as a set. In progression order, the successive integer differences lie in $[-s,s]$ and are all congruent modulo $n$, so they coincide. For prime $n$, any nonzero step modulo $n$ gives a generator of the Galois group of $\mathbb F_{2^n}/\mathbb F_2$ by the corresponding Frobenius power. Hence such progressions have the usual Moore full-rank property.
