@@ -19,6 +19,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Cubic progressions](dickson/progressions.pdf) | A permutation proof and an equivalent Dickson sum for the progression moment problem | [Identities and checks](dickson/) |
 | [Spectral curves](spectral/spectral.pdf) | Affine invariance of trinomial kernel distributions and exact equality of the six candidate ranks | [Proof and finite checks](spectral/) |
 | [Gold ratios](cubic-ratios/large.pdf) | Ratios of Gold exponents when one index a satisfies n > 52a + 125 in prime degree | [Proof](cubic-ratios/) |
+| [Weight three](weight-three/weight.pdf) | Kasami and Welch classification in prime dimension | [Proof and 203,642 collisions](weight-three/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

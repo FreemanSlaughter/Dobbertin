@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Weight-three powers in prime dimension}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research note}
+\fancyfoot[L]{\small\color{ink}Weight-three powers in prime dimension}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\inv}{\sigma^{-1}}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+{\huge\bfseries\color{ink} Weight-three APN powers\par}
+\vspace{5pt}
+{\large\color{teal} Classification in prime dimension by affine monodromy\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\section{The classification}
+For a set of three distinct indices $S\subset\mathbb Z/n$, let $D(S)=\sum_{j\in S}2^j$, using representatives in $[0,n-1]$. Write $q=2^n$. A power over $\F_q$ is almost perfect nonlinear (APN) if for every nonzero $a$ its derivative $x\mapsto f(x+a)+f(x)$ has fibers of size at most two. For a power it suffices to use $a=1$ by scaling.
+
+\begin{theorem}\label{main}
+Let $n\ge7$ be prime. Then $x^{D(S)}$ on $\F_q$ is APN if and only if $S$ is a translate of one of
+\[
+ \{0,2,3\},\qquad \{0,1,(n-1)/2\}.
+\]
+\end{theorem}
+These are the Kasami exponent $13$ and the Welch exponent $2^{(n-1)/2}+3$. Both are APN~\cite{standard}, and translation squares the output repeatedly, so sufficiency follows. For $n=3$ the unique weight-three power is constant away from zero. For $n=5$ all triples are progressions, and the representatives $7,21$ have Gold inverses $9,3$ modulo $31$.
+
+For necessity, we use the polar criterion of the supplied manuscript~\cite[Theorem 44]{notes}. Its central question is whether an explicitly given right-hand side belongs to the image of a linear operator for some direction. The homogeneous Moore code alone does not answer this. We prove geometric irreducibility for an \emph{affine} system by analyzing the stabilizer of a marked plane in its homogeneous counterpart. A differential obstruction works except in a family with adjacent bits. There a pole calculation detects the exceptional Welch configuration. A point estimate and finite computation complete the argument.
+
+We use the homogeneous monodromy and fixed point results of~\cite{triples}, the latter based on Cheng and Hu~\cite{CH}. We also invoke the progression classification of Report II and the signed fraction bound of Report III. No affine symmetry conjecture for rank distributions is required. This research draft addresses one binary weight in prime dimension. Dobbertin's general conjecture is still open.
+
+\input{polar}
+\input{negative}
+\section{From the cover to a collision}
+Suppose $S$ is a nonprogression outside the two cases of Theorem~\ref{main}. Choose $1\le\ell<n$. Cut the three indices of $\ell S$ at a largest circular gap and translate the first index to zero. Thus a corresponding translate of the \emph{original} support is $\{0,b,c\}$ with
+\[
+ \ell b\equiv r,\qquad \ell c\equiv s\pmod n,\qquad 0<r<s<n .
+\]
+Divide $\ell,r,s$ by any common factor. The congruences are unchanged in meaning since $n$ is prime. Now $s/\gcd(r,s)\ge3$, since otherwise $s=2r$. When $\ell\ge2$ the only exception to Theorem~\ref{thm:cubicpolar} would be $s-r=\ell$, $s=3$, forcing $(\ell,r,s)=(2,1,3)$. In that case the original set translates to $\{0,1,-1/2\}$, which is Welch.
+
+For $\ell\ge2$ use the cover in Theorem~\ref{thm:cubicpolar}, enlarging its parameter open to the two inequalities per row
+\[
+ u_i+u_{i+r}\ne0,\qquad u_{i+r}+u_{i+s}\ne0.
+\]
+This suffices for a finite \'etale cover by the transfer argument. Geometric irreducibility persists since each component dominates the base. Call the resulting affine variety $Y$. Its dimension is $\ell$.
+The left shift $D$ on both lists with a final squaring is an endomorphism over $\F_2$ with $D^\ell=\Fr_1$. A fixed point of $D^n$ lies over $\F_q$. Since $n$ and $\ell$ are coprime, at any such point we have
+\[
+ u_i=u_0^{2^{i/\ell}},\qquad z_i=z_0^{2^{i/\ell}},
+ \qquad i/\ell\text{ interpreted modulo }n.
+\]
+Indeed $D^n$ fixes the point and $D^\ell$ acts as squaring, so a B\'ezout identity gives the formulas. In particular $u_0\notin\F_2$. The equation at row zero says that $z_0$ and $z_0+u_0$ have identical derivatives at one. Neither input is the other's translate by one. Thus this point rules out APN.
+
+Write $B_c$ for the total geometric compactly supported Betti number with coefficients in $\mathbb Q_p$, $p$ odd. The fixed point lemma in~\cite[Section 3]{triples}, applied to $D^n$ after factoring off $\Fr_{\lfloor n/\ell\rfloor}$, gives
+\[
+ |\#\Fix(D^n\mid Y)-q|\le (B_c(Y)-1)\sqrt q .
+\]
+\subsection{An explicit size test}
+Use $\ell+s$ entries of each list, $2s$ quadratic equations for the squarings and $\ell$ quadratic equations for \eqref{eq:polarsystem}. Add $\ell$ inverse variables with cubic equations to require that the product of the two differences in each row is nonzero. This is an affine complete intersection by its dimension. Put
+\[
+ H(X)=\sum_{i\ge0}H_i X^i=(1-2X)^{-\ell}(1-X)^{-\ell-2s}.
+\]
+The Wan--Zhang estimate~\cite[Theorem 4.2.1(ii)]{wan} gives
+\[
+ B_c(Y)\le B(\ell,s):=3^\ell 2^{\ell+2s}
+ \sum_{\substack{0\le i\le\ell\\i\equiv\ell\bmod 2}}H_i+[\ell\text{ odd}].
+\]
+Indeed the bound for $\dim H_c^{2\ell-j}$ is
+$3^\ell 2^{\ell+2s}\sum_{i=0}^j(-1)^{j-i}H_i-[j>0](-1)^j$, by expanding the formula there in $X/(1-X)$. Sum over $0\le j\le\ell$. The bound is increasing in $\ell,s$ by the positive coefficient formula (multiplying by the extra factors for one more row increases each next coefficient by at least a factor three). Evaluating the series at $1/6$ gives
+\[
+ B(\ell,s)-1\le (324/5)^\ell(144/25)^s<2^{6.5\ell+2.6s}.
+\]
+Consequently a sufficient condition for exclusion is
+\begin{equation}\label{size}
+ (B(\ell,s)-1)^2<2^n .
+\end{equation}
+It can be tested before dividing out a common factor.
+
+If the reduced $\ell$ is one, \eqref{size} implies $n>4s+5$ from $B(1,s)-1=6\cdot4^s(3+2s)$. The integer exponent $a=1+2^r+2^s$ is not Gold, and the only Kasami integer of weight three is $13$ since $2^{2j}-2^j+1$ has weight $j+1$. We excluded this case. Thus Report III~\cite[Theorem 3]{third} with denominator one applies. With $D'=a-3<3\cdot2^{s-1}$ and $G=2+(D')^2-3D'$, the inequality $q+1-G\sqrt q-10D'>0$ follows at once from $\sqrt q\ge8\cdot4^s$. This proves exclusion at $\ell=1$ too.
+
+\section{Completing the proof}
+If $S$ is a progression, use the theorem for equally spaced bits in Report II~\cite{second}. Otherwise the preceding sections apply. For $n>1500$, start with any translate $\{0,b,c\}$. The lattice in $\mathbb Z^3$ given by
+\[
+ u\equiv l b,\qquad v\equiv l c\pmod n
+\]
+has determinant $n^2$. The convex symmetric body
+\[
+ 13|l|+\frac{26}5\big(\max(0,u,v)-\min(0,u,v)\big)<n
+\]
+has volume $2n^3/(13(26/5)^2)>8n^2$. Indeed the two-dimensional norm has unit ball of area three. Minkowski's theorem gives a nonzero vector. We may take $0<l<n$, since $l=0$ would force both other coordinates to vanish. Set $\ell=l$ and use the largest circular gap as before. Its complementary span $s$ is at most the displayed difference of maximum and minimum, so \eqref{size} holds.
+
+\subsection*{Finite part}
+For primes $7\le n\le1500$ we enumerate translates once each, taking the shortest of the three distinct cyclic gaps first. Thus we loop over $0<b<c-b$, $b<n-c$, $c-b\ne n-c$. The two positive cases in these coordinates are $(b,c)=(1,n-2)$ and $(1,(n-1)/2)$. No reflection equivalence is assumed.
+
+For every remaining pair try all $\ell$ starting at one for which \eqref{size} holds at $s=3$. Compute $s$ as $n$ minus the largest gap of the three residues $0,\ell b,\ell c$. A successful size test at that span excludes the support. We compute $H_i$ in integers using $H_0=1$, $H_1=3\ell+2s$ and
+\[
+ (i+1)H_{i+1}=(3i+3\ell+2s)H_i-(2i-2+4\ell+4s)H_{i-1},
+\]
+obtained by logarithmic differentiation.
+
+Exactly $203{,}642$ pairs remain, with largest prime $769$. For each such pair the attached data give a modulus $T^n+p(T)$ and two field elements $x,y$ such that $x\notin\F_2$ and
+\[
+ f(y)+f(y+1)=f(y+x)+f(y+x+1),\quad f(z)=z^{1+2^b+2^c}.
+\]
+In the data the columns are $n,p,b,c,x,y$, with $y$ in hexadecimal and other entries decimal. Bit $i$ represents the coefficient of $T^i$. The verifier tests absence of binary roots and $T^{2^n}=T$ modulo the stated polynomial, implying irreducibility for prime $n$. It evaluates the derivative directly via
+\[
+ 1+z+z^2+U+V+UV,\qquad U=z^{2^b}+z,\quad V=z^{2^c}+z.
+\]
+The ordered coverage and derivative equalities give all remaining exclusions. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{notes} \emph{Two families of APN exponents and one Moore code}, supplied manuscript.
+\bibitem{triples} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/moore-triples}{Moore triples in prime dimension}, companion research draft.
+\bibitem{second} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-II}{Report II}, classification of equally spaced cubic exponents.
+\bibitem{third} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-III}{Report III}, Theorem 3 on signed fractions.
+\bibitem{CH} K. Cheng and J. Hu, \href{https://arxiv.org/abs/2612.01066v1}{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$}, arXiv:2612.01066v1 (2026).
+\bibitem{wan} D. Wan and D. Zhang, \href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums}, arXiv:2501.12623v1 (2025), Theorem 4.2.1(ii).
+\bibitem{standard} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski, \href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental Problems on APN Power Functions}, \emph{IEEE Transactions on Information Theory} (2022). Standard families and equivalences.
+\end{thebibliography}
+\end{document}
