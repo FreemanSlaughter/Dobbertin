@@ -1,0 +1,102 @@
+\section{Orthogonality paths on the Fermat cubic surface}
+\label{sec:goldpaths}
+Use the standard dot product on four coordinates in characteristic two. Write $F$ for coordinatewise squaring. Work over $k=\overline{\mathbb F}_2$, and put
+\[
+ S=\{P\in\mathbb P^3:P\cdot F P=0\}.
+\]
+This is a smooth cubic surface since the gradient is $FP$. Write $B$ for $S$ with all lines on $S$ and the plane section $\sum P_i=0$ removed. These are finitely many proper closed subsets. Indeed a line represented by a vector plane $L$ in the four-dimensional space is contained in $S$ exactly when $F L=L^\perp$, by polarizing the cubic on $L$. Consequently $F^2 L=L$, so all these lines are defined over $\mathbb F_4$. The open $B$ is defined over $\mathbb F_2$ and is cut out in $S$ by the two inequalities
+\[
+  \sum P_i\ne 0,\qquad P\cdot F^3P\ne0.
+\]
+Indeed any line on $S$ satisfies the vanishing of the second expression since $F^3 L=FL$. Conversely on the cubic,
+\[
+ P\cdot F^3P=(P_1^3+P_2^3)(P_1^3+P_3^3)(P_1^3+P_4^3).
+\]
+Vanishing forces the cubes to agree in two pairs, giving a line on $S$ by choosing cube roots of unity to specify the two coordinate ratios. This also holds for a zero pair.
+
+For $P\in B$ the curve $C_P=S\cap P^\perp$ is an integral plane cubic. A line component $L$ would put $P$ on $L^\perp=F L$, itself a line of $S$. Its unique singular point is $F^{-1}P$, by the gradient criterion. Thus its normalization is a projective line, by projection from the singular point. The open $C_P\cap B$ is nonempty since the cubic spans its plane and $P$ is not a binary point. No point $Q$ of $C_P$ is $\mathbb F_4$-rational. Otherwise $P\in C_Q$, which is a union of lines. In fact on the plane $Q^\perp$, translation along the vector $FQ$ leaves the cubic unchanged since $F^2Q=Q$ using coordinates over $\mathbb F_4$. The cubic therefore factors as a homogeneous binary form in two coordinates over $k$.
+
+\begin{lemma}\label{lem:threeedge}
+For $P,R\in B$ consider three ordinary orthogonality edges
+\[
+ P\perp Q,\qquad Q\perp X,\qquad X\perp R,
+ \qquad Q,X\in B .
+\]
+The resulting variety has dimension at most one. It is a nonempty irreducible curve provided
+\[
+ P\not\perp R,\quad F^2P\not\perp R,\quad P\not\perp F^2R,
+ \qquad FP\ne R,\quad P\ne FR .
+\]
+\end{lemma}
+\begin{proof}
+On $C_P\times C_R$ the equation $Q\cdot X=0$ is not identically zero because the two planes spanned by the cubics cannot be orthogonal. Pull it back to their normalizations, obtaining a divisor of bidegree $(3,3)$ on $\mathbb P^1\times\mathbb P^1$.
+
+At any singular point of the pulled-back divisor, one must have
+\[
+ \big(P=FQ\ \text{or}\ X=FQ\ \text{or}\ P=X\big)
+ \quad\text{and}\quad
+ \big(R=FX\ \text{or}\ Q=FX\ \text{or}\ R=Q\big).
+\]
+To prove the first disjunction, suppose $P\ne FQ$, so $Q$ is smooth on $C_P$. Differentiation in this variable forces the tangent line $P^\perp\cap(FQ)^\perp$ to lie in $X^\perp$. Hence $X$ lies on the line joining $P$ and $FQ$. If it differs from both endpoints, this line is tangent to $S$ at $X$, because $FX\cdot FQ=(X\cdot Q)^2=0$. It would meet the cubic with multiplicity at least four, so it must be contained in $S$, contrary to $P\in B$. The second disjunction follows by symmetry.
+
+If $X=FQ$, the alternative $Q=FX$ is impossible since $Q$ is not $\mathbb F_4$-rational. The other two possibilities give $R=F^2Q$ or $R=Q$, so $F^2P\perp R$ or $P\perp R$. The case $Q=FX$ is symmetric. Of the four remaining combinations two give $P\perp R$, and the other two give $R=FP$ or $P=FR$. Thus the displayed hypotheses ensure smoothness everywhere on the complete divisor.
+
+A smooth divisor of bidegree $(3,3)$ is irreducible. Otherwise its components would be pairwise disjoint, but the intersection pairing $(a,b)\cdot(c,d)=ad+bc$ forbids a decomposition of $(3,3)$ into pairwise disjoint effective components. Both projections of this curve are dominant, so restriction to $Q,X\in B$ leaves a nonempty open. Its image under the product of normalization maps proves the assertion.
+\end{proof}
+
+\input{two}
+
+\subsection*{Twisted cycles}
+For an integer $\ell\ge2$ and an integer $s\ge0$ define
+\[
+ U_{\ell,s}=\{(P_0,\ldots,P_{\ell-1})\in B^\ell :
+ P_i\perp P_{i+1}\ (0\le i<\ell),\ P_\ell=F^s P_0\}.
+\]
+Here and below we take the reduced structure for point counting.
+\begin{proposition}\label{prop:cycles}
+The variety $U_{\ell,s}$ is geometrically irreducible of dimension $\ell$ in each of the following cases.
+\begin{itemize}
+\item $\ell\ge5$ and $s$ arbitrary.
+\item $\ell=2,4$ and $s$ odd.
+\item $\ell=3$ and $s\notin\{1,3\}$.
+\end{itemize}
+\end{proposition}
+\begin{proof}
+We work over $k$. The variety of ordinary paths with $m$ edges in $B$ is irreducible of dimension $m+2$. This follows inductively by forgetting the last vertex. The fibers are nonempty open subsets of integral cubics $C_P$, and the same holds over a geometric generic point. Every component has dimension at least $m+2$ by the number of equations, so no component can lie over a proper closed subset of the base.
+
+For $m\ge2$ the map to the pair of endpoints is dominant. At $m=2$ the source has dimension four. The inverse image of the diagonal has dimension three and all other fibers are finite, since $C_P$ has no line component. This proves dominance. To extend a path by one edge, note that the ordinary incidence variety of pairs in $B$ projects dominantly to either factor with one-dimensional fibers. Thus a generic pair of endpoints remains generic after moving one of them to a generic neighbor.
+
+At $\ell=2$ project to $P=P_0$. The fibers are finite except at finitely many points $P=F^sP$, where they have dimension one. Before deleting the exclusions on $P_1$, the generic fiber is an irreducible cubic over $k(S)$ by Lemma~\ref{lem:twoedges}. In fact its point $P_1$ is generic on $S$ over $k$. For a fixed $P_1$ the possible $P\in B$ lie in the intersection of $S$ with $P_1^\perp$ and $(F^{-s}P_1)^\perp$. This set is finite unless $F^sP_1=P_1$, since a line on $S$ cannot contain $P\in B$. At those finitely many exceptional points it has dimension at most one. Thus the two-dimensional family dominates $S$ under projection to $P_1$. The generic cubic survives the restrictions to $B$. Every component of $U_{2,s}$ has dimension at least two, hence dominates the base. Irreducibility follows.
+
+For $\ell\ge3$ project to the initial path of $\ell-3$ edges. The base has dimension $\ell-1$ and every geometric fiber has dimension at most one by Lemma~\ref{lem:threeedge} with $P=P_{\ell-3}$ and $R=F^sP_0$. Again every component must dominate the base. We check the sufficient conditions for geometric irreducibility and nonemptiness of the generic fiber in that lemma.
+
+For $\ell\ge5$ the two endpoints are independent generic points by dominance. For $\ell=4$ the point $P$ is generic in $C_{P_0}$. The three forbidden orthogonalities would put $P$ in planes with normals $F^sP_0$, $F^{s-2}P_0$, $F^{s+2}P_0$. Since $s$ is odd none is proportional to $P_0$, so each plane cuts the cubic in a finite set. The two forbidden equalities also exclude at most finitely many points. For $\ell=3$ the orthogonalities reduce to $P\cdot F^jP=0$ with $j=s,|s-2|,s+2$. Each $j$ differs from one. At $j=0$ the expression is $(\sum P_i)^2$. For $j\ge2$ identically vanishing would give $F^jP$ proportional to $FP$ everywhere on $S$ by differentiation, which is impossible. The two forbidden equalities also fail generically since $s\ne1$. This proves the proposition.
+\end{proof}
+
+\subsection*{A smooth model for positive twist}
+On the chart $\sum P_i=1$ write
+\[
+ P=(t+u+v,t+u,t+v,t+1).
+\]
+The cubic and an ordinary edge to $Q$ with parameters $(T,U,V)$ become
+\[
+ t^2+t=1+uv(u+v),\qquad T=t+1+uV+vU .
+\]
+For $s>0$ form $Y$ by imposing the cubic and all twisted cycle equations in this chart, replacing the line exclusions at the vertices by
+\[
+ U\ne u^2 \quad\text{on each edge }(P,Q).
+\]
+On the closing edge take $Q=F^sP_0$. The variety $Y$ is smooth of dimension $\ell$ wherever nonempty. In fact the derivative of an edge equation in its source on the cubic surface vanishes only when $Q=FP$. This follows from the projective tangent plane $(FP)^\perp$ and $P\perp Q$. The inequality precludes this. The closing equation has zero derivative in $P_0$ because $s>0$. In a linear dependence of the edge differentials, inspection in order of $P_0,\ldots,P_{\ell-1}$ therefore forces all coefficients to vanish.
+
+In all the positive-twist cases of Proposition~\ref{prop:cycles}, $Y\cap U_{\ell,s}$ is nonempty. To see this, the first inequality holds generically when $\ell\ge3$ because $P_1$ is generic in $C_{P_0}$ over $P_0$. For $\ell=3$ this follows from dominance of the first projection of the $(3,3)$ curve in the proof of Lemma~\ref{lem:threeedge}. For $\ell\ge4$ it follows from dominance over the initial path. The equation $U=u^2$ would put $P_1$ in the plane with normal
+\[
+ v_*=(1,0,1,0)+u^2(1,1,1,1),
+\]
+which differs from $P_0^\perp$ since $P_0$ has pairwise distinct coordinates. For $\ell=2$, the generic irreducible degree-three point cannot satisfy this linear condition unless its entire line is contained in the plane. But $v_*$ cannot lie in $\langle P_0,F^sP_0\rangle$ generically. Otherwise adding coordinates one and three, then two and four, would force the ratio of these two pair sums of $P_0$ to be in $\mathbb F_{2^s}$. The generic point of $S$ satisfies no such plane condition.
+
+The rotation
+\[
+ A(P_0,\ldots,P_{\ell-1})=(P_1,\ldots,P_{\ell-1},F^sP_0),\qquad A^\ell=F^s
+\]
+preserves the equations of the cycles and permutes the inequalities up to Frobenius. It is a universal homeomorphism, so all inequalities hold generically on $U_{\ell,s}$. Since the intersection with $Y$ is irreducible and $Y$ is smooth, there is a unique geometric component $Y_0$ meeting this intersection. It is open and closed in $Y$, is defined over $\mathbb F_2$, and is stable under $A$.
+

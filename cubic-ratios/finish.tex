@@ -1,0 +1,61 @@
+\section{Reduction to finitely many parameters}
+We prove necessity in Theorem~\ref{thm:ratio} by induction on odd $n$. Assume the exponent is APN but the listed congruences fail. We may replace $b$ by $-b$ at any time. In every proper subfield $\mathbb F_{2^m}$ with $m\mid n$ and $m\ge3$ the restricted power is again APN and has the same ratio description modulo $2^m-1$. Thus the listed congruences must hold modulo $m$.
+
+\subsection*{One short index}
+If $1\le b\le(n-1)/2$ and $n>4b+3$, the assumption leads to a contradiction. The cases $b=1,3$ are already accounted for. For even $b$ take the coprime positive odd numerator and denominator $(a,c)=(2^b+1,3)$. For odd $b\ge5$ take $(a,c)=((2^b+1)/3,1)$. In the latter case $a>3$ is $3\bmod4$, so is neither a Gold nor a Kasami exponent as an integer. The signed fraction bound of \cite[Theorem 3]{third} applies. With $D=ac-3$, $G=2+D^2/c+(c-4)D$, it gives a collision whenever
+\[
+ 2^n+1-G\,2^{n/2}-10D>0.
+\]
+Indeed $D\le3\cdot2^b$ and $G<3\cdot4^b$, whereas $2^{n/2}\ge4\cdot4^b$. This suffices for all $b\ge2$.
+
+\subsection*{Primitive relations}
+Suppose $\ell b\equiv s\pmod n$ with $\ell,s>0$, $\gcd(\ell,s)=1$ and
+\[
+ 18\ell+6s+6<n .
+\]
+The one-index case $\ell=1$ is covered above, since $b$ is represented by $s<n/2$. For $\ell=2,4$ the twist is odd. At $\ell=3$ the exception $s=1$ would already be a positive case, while $s=3$ is impossible by coprimality. In all remaining cases Corollary~\ref{cor:path} gives a contradiction.
+
+For prime $n\ge228$, apply Minkowski's convex body theorem to the determinant-$n$ lattice of pairs $(\ell,r)$ with $\ell b\equiv r\pmod n$. The open diamond
+\[
+ 18|\ell|+6|r|<n-6
+\]
+has area $(n-6)^2/54>4n$ and so contains a nonzero lattice point. Neither coordinate can vanish because $n$ is prime and $b$ is nonzero modulo $n$. As both coordinates have absolute value below $n$, we may divide by their common divisor while preserving the relation. Changing signs and using $b\sim-b$ gives the required primitive relation with $s=|r|$ after division.
+
+\subsection*{Composite degrees}
+Write $n=pm$ with $p$ the smallest prime divisor, so $m\ge p$. Induction on the subfield of degree $m$ gives a relation
+\[
+ \delta b=um+\epsilon,\qquad
+ (\delta,\epsilon)\in\{(1,0),(1,3),(1,-3),(3,1),(3,-1)\}.
+\]
+Here $p\nmid u$ since otherwise $b$ is already a listed case modulo $n$.
+
+When $p\ge37$, choose $1\le h\le(p-1)/2$ with $hu\equiv\sigma\pmod p$ for $\sigma\in\{1,-1\}$. Then
+\[
+ (\delta h)b\equiv \sigma m+h\epsilon \pmod n .
+\]
+The right side is nonzero as an integer since $\gcd(h,m)=1$ and $m>3$. Divide by any common divisor of $\delta h$ and this right side, which is permissible because $\gcd(\delta h,n)=1$. After taking absolute values and changing $b$ to $-b$ if needed, the relation is short enough since
+\[
+ 18\delta h+6|\sigma m+h\epsilon|+6
+ \le60h+6m+6<pm.
+\]
+The last inequality follows from $m\ge p\ge37$.
+
+For $p\le31$ multiply the subfield relation by $p$. This gives $\ell=p\delta$, $s=p|\epsilon|$ and $k=\pm u$ after orienting $b$. Since $\gcd(\ell,s)=p$, the required $\gcd(\ell,s,k)=1$ holds. The only possible $\ell=3$ has $s=0$ or $9$. Thus Corollary~\ref{cor:path} applies as soon as $n>p(60p+6)$, for both zero and positive twist.
+
+\subsection*{Explicit finite verification}
+It remains to consider the primes below $228$ and the composites with smallest prime factor $p\le31$ and $p\le m\le60p+6$. The accompanying program \texttt{indices.py} enumerates $1\le b\le(n-1)/2$, dropping the listed positive cases and, for composites, requiring the listed cases modulo every proper divisor at least three. It first handles $b=1$ and the one-index bound. For each remaining pair it tries $2\le\ell\le\lfloor n/18\rfloor$ with $s$ the least absolute residue of $\ell b$ modulo $n$, testing exactly the coprimality and numerical hypotheses in Corollary~\ref{cor:path}. The parity requirements at $\ell=2,4$ follow automatically because $\gcd(\ell,s)\mid n$ once the coprimality test holds. The program skips $s=1,3$ at $\ell=3$.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+First applicable test & Pairs \\
+\midrule
+Linear map & 47\\
+One short index & 8,606\\
+Positive twist & 8,428\\
+Zero twist & 27\\
+Explicit witnesses & 559\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each remaining row of \texttt{witnesses.csv} specifies $n,b,p_0$ and four elements of $\mathbb F_2[Z]/(Z^n+p_0(Z))$, encoding a polynomial by the integer whose bit $i$ gives the coefficient of $Z^i$. The largest degree is $925$. Run \texttt{python3 verify.py} to check exact coverage, polynomial irreducibility and equations~\eqref{eq:goal}. Irreducibility follows by testing that $Z^{2^n}=Z$ modulo the proposed polynomial and that $Z^{2^j}+Z$ is coprime to it for every proper positive divisor $j$ of $n$. These conditions exclude all proper-degree irreducible factors. The optional search program \texttt{generate.py} fixes $u$ and solves the two equations for $(t,v)$ in the affine chart by binary linear algebra. Only direct evaluation of the witnesses is needed for verification. This completes the proof of Theorem~\ref{thm:ratio}.
+

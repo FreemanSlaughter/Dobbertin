@@ -15,6 +15,8 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Trinomial spectra](trinomial-spectra/spectra.pdf) | Kernel distributions for all 12,055 three-element supports in prime dimensions 7 through 31 | [Tables and verification](trinomial-spectra/) |
 | [Affine counterexample](affine-counterexample/proof.pdf) | Dimension 17 disproves affine invariance for four positions | [Two checks and census](affine-counterexample/) |
 | [Moore triples](moore-triples/triples.pdf) | Three-element Moore sets in every prime dimension and an asymptotic classification at each fixed size | [71,113 witnesses and proof](moore-triples/) |
+| [Cubic denominator](cubic-ratios/ratios.pdf) | APN classification of (2^b + 1)/3 in every odd degree | [559 witnesses and proof](cubic-ratios/) |
+| [Cubic progressions](dickson/progressions.pdf) | A permutation proof and an equivalent Dickson sum for the progression moment problem | [Identities and checks](dickson/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

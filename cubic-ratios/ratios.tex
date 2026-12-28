@@ -1,0 +1,62 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={APN powers with a cubic denominator in odd degree},pdfauthor={Freeman Slaughter}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\color{ink}\bfseries APN powers with a cubic denominator in odd degree}
+\author{Freeman Slaughter\\University of South Florida\\\texttt{fslaughter@usf.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the APN power maps with exponent $(2^b+1)/3$ over every binary field of odd degree at least three. We use paths of pairwise orthogonal neighbors on the Fermat cubic surface and the weight cancellation method of Cheng and Hu. Finite exceptional parameters in the argument are covered by 559 explicit four-point witnesses. This research draft resolves a subfamily of Dobbertin's conjecture. The full conjecture remains open.
+\end{abstract}
+
+\section{Statement and reduction}
+Put $K=\mathbb F_{2^n}$, with $n\ge3$ odd, and $M=2^n-1$. Use division modulo $M$ for exponents, and define all power maps here to take zero to zero. The denominators $2^j+1$ are invertible modulo $M$ because $n$ is odd.
+\begin{theorem}\label{thm:ratio}
+For $b\in\mathbb Z/n\mathbb Z$ the exponent
+\[
+ d_b=(2^b+1)/3\pmod M
+\]
+is APN if and only if
+\[
+ b\equiv0,\ \pm3\pmod n
+ \qquad\text{or}\qquad
+ 3b\equiv\pm1\pmod n.
+\]
+\end{theorem}
+Recall that an almost perfect nonlinear (APN) map has at most two solutions of $f(x+a)+f(x)=c$ for every $a\ne0$ and every $c$. Equivalently there are no four distinct inputs summing to zero whose outputs sum to zero. This condition is unchanged by Frobenius shifts of the output, or by interchanging the coordinates of the graph of a permutation. In particular $b$ and $-b$ are equivalent.
+
+The cases in the theorem are standard~\cite{two}. At $b=0$ the exponent is twice the inverse of the Gold exponent $3$. At $b=3$ it is $3$. At $3b\equiv1$ its inverse is the Kasami exponent
+\[
+ (2^{3b}+1)/(2^b+1)=2^{2b}-2^b+1\pmod M
+\]
+with $\gcd(b,n)=1$. These prove sufficiency. The residue $b=1$ gives the identity and fails the APN condition. These observations settle $n=3$.
+
+The graph is parametrized by $x\mapsto(x^3,x^{2^b+1})$. Thus to exclude an exponent it suffices to find $P=(P_1,P_2,P_3,P_4)\in K^4$ with
+\begin{equation}\label{eq:goal}
+ \sum P_i=1,\qquad \sum P_i^3=\sum P_i^{2^b+1}=0 .
+\end{equation}
+If two entries agree, the remaining pair agree by injectivity of cubing, contradicting the first condition. Conversely any collision has nonzero sum of parameters by the APN property of cubing, so can be scaled to this form.
+
+\input{geometry}
+\input{count}
+\input{finish}
+\begin{thebibliography}{9}
+\bibitem{two} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski, \href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental Problems on APN Power Functions}, \emph{IEEE Transactions on Information Theory} (2022), Table I.
+\bibitem{cheng} K. Cheng and J. Hu, \href{https://arxiv.org/abs/2612.01066v1}{On the APN property of $x^{2^t-1}$ over $\mathbb F_{2^n}$}, arXiv:2612.01066v1, Sections 2 and 4.
+\bibitem{deligne} P. Deligne, La conjecture de Weil II, \emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\bibitem{third} \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-III}{Rank defects and Dobbertin's conjecture}, third report in this repository, Theorem 3 and its proof on signed fractions.
+\bibitem{wan} D. Wan and D. Zhang, \href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums}, arXiv:2501.12623v1, Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}

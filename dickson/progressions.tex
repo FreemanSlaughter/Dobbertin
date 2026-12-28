@@ -1,0 +1,208 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Cubic progressions and Dickson sums}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research note}
+\fancyfoot[L]{\small\color{ink}Cubic progressions and Dickson sums}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\inv}{\sigma^{-1}}
+\begin{document}
+{\huge\bfseries\color{ink} Cubic progressions and Dickson sums\par}
+\vspace{5pt}
+{\large\color{teal} A reduction of the progression moment conjecture\par}
+\vspace{5pt}
+Freeman Slaughter \quad University of South Florida \quad \texttt{fslaughter@usf.edu}
+
+\section{An exact reduction}
+Let $n\ge3$ be odd, $q=2^n$, $K=\F_q$ and $1\le b<n$ with $\gcd(b,n)=1$. Put $r=2^b$, $\sigma(x)=x^r$, $T=\Tr_{K/\F_2}$ and $\chi(x)=(-1)^{T(x)}$. Write $A^{1+\sigma}=A A^\sigma$ and let $h$ be the inverse of $r+1$ modulo $q-1$. This inverse exists because $n$ is odd. Set $0^{-h}=0$.
+
+For $d=1+r+r^2$ let $\Delta(x)=x^d+(x+1)^d$ and let $N_b$ count $u\in K\setminus\F_2$ for which $\Delta(x+u)=\Delta(x)$ has a solution. Let
+\[
+ \Phi_b(u)=\frac{(u^2+u)^\sigma}{(u+u^\sigma)^{1+\sigma}},\qquad
+ \Sigma_b=\sum_{u\in K\setminus\F_2}\chi(\Phi_b(u)).
+\]
+\begin{theorem}\label{thm:main}
+Put $D_3(X)=X^3+X$ and
+$J_b=\sum_{x\in K}\chi(D_3(x)^{-h})$. Then
+\[
+ \Sigma_b=J_b-2,\qquad N_b=\frac{q+4-3J_b}{4}.
+\]
+If $R_b(Q)$ counts the solutions in $K$ of $t^\sigma(1+t)=Q$, then also
+\[
+ \Sigma_b=2\sum_{\substack{Q\in K^*\\R_b(Q)=1}}\chi(Q).
+\]
+\end{theorem}
+In particular the conjecture $\Sigma_b=\mathcal K-1$ from \emph{Two families of APN exponents and one Moore code}, Conjecture 61, becomes
+\[
+ J_b=1+\mathcal K,\qquad
+ \mathcal K=\sum_{x\in K^*}\chi(x+x^{-1}).
+\]
+This note leaves that equality open in general. The APN exclusion itself is already established for these progressions in Report II. We also give a proof of the permutation property called Observation 63 in the same manuscript, or Observation 15 in \emph{APN power functions and Moore exponent sets}. This polynomial belongs to the M\"uller--Cohen--Matthews family.
+
+\subsection*{The starting identity}
+We reproduce the reduction in the supplied manuscript for clarity. With $P=1+x+x^\sigma$ one has $\Delta(x)=P^{1+\sigma}+(x^2+x)^\sigma$. Fix $u\notin\F_2$ and write $A=u+u^\sigma$, $c=(\Delta(u)+\Delta(0))/A^{1+\sigma}$. The collision condition becomes
+\[
+ y+y^\sigma=c,\qquad T(Ay)=0,\qquad y=(x+x^\sigma)/A.
+\]
+Indeed $x+x^\sigma$ ranges over all trace-zero elements. Since $T(u^\sigma(y+y^\sigma))=T(Ay)$, this is soluble precisely when $T(c)=T(u^\sigma c)=0$. Also $T(c)=T(1+\Phi_b(u))$.
+
+Replacing $u$ by $u+1$ leaves $c$ unchanged, and replacing $u$ by $1/u$ multiplies $c$ by $u^\sigma$. For the latter, the numerator is the sum of $d$th powers on the plane $\langle1,u\rangle_{\F_2}$ and scales by $u^{-d}$, while the denominator scales by $u^{-(1+r)^2}$. Thus on the orbit under these two operations the six arguments split into pairs with traces $T(c),T(u^\sigma c),T((u+1)^\sigma c)$ summing to zero. Each orbit has six elements because $K$ contains no $\F_4$. Either all three traces vanish or exactly two equal one, giving orbit contributions $(6,-6)$ or $(0,2)$ to $(N_b,\Sigma_b)$. Consequently $4N_b=q-2-3\Sigma_b$.
+
+We may assume $b$ odd. Indeed replacing $b$ by $n-b$ preserves $\Sigma_b$ since applying $\inv$ inside the trace gives the symmetric argument
+\[
+ \frac{u^2+u}{(u+u^\sigma)(u+u^{\inv})}.
+\]
+It preserves $J_b$ since the corresponding inverse exponent is $rh$ modulo $q-1$. It preserves $R_b(Q)$ as well, since the two equations are interchanged by $t\mapsto1+t^\sigma$.
+
+\section{The M\"uller--Cohen--Matthews substitution}
+Assume $b$ odd. Put $L_b(v)=\sum_{i=0}^{b-1}v^{2^i}$. This map is invertible because $L_b(v)^2+L_b(v)=v+v^\sigma$ and $L_b(1)=1$.
+\begin{lemma}\label{lem:mcm}
+The map
+\[
+ \psi_b(v)=\frac{L_b(v)^{r+1}}{v^r}
+ =v\left(\sum_{i=0}^{b-1}v^{2^i-1}\right)^{r+1}
+\]
+permutes $K^*$. For $Q=1/\psi_b(v)$ define $M_Q(X)=X+Q X^\sigma+(QX)^{\inv}$. Then
+\[
+ T(v)\equiv\operatorname{rank}_{\F_2} M_Q\pmod2.
+\]
+\end{lemma}
+\begin{proof}
+Set $A=L_b(v)$, so $Q A^{1+\sigma}=v^\sigma$. The two conditions
+\[
+ M_Q(A)=1,\qquad T(Q A^{1+\sigma}+A)=0
+\]
+follow by multiplying the first by $A$ and by $T(A)=T(v)$ for the second.
+
+We show that at most one $A$ satisfies the two conditions. This is immediate if $M_Q$ is invertible. Otherwise fix $0\ne z\in\ker M_Q$, and write $w^2=Qz^{1+\sigma}$. Multiplication by $z$ gives $z=w+w^{\inv}$. Writing $A=zX$ and multiplying $M_Q(A)=1$ by $z$ now gives
+\[
+ w^2(X+X^\sigma)=w+c,\qquad c\in\F_2.
+\]
+Indeed the sum of the two sides and its $\inv$-transform is zero. The trace condition becomes
+\[
+ \begin{aligned}
+ 0&=T(w^2 X X^\sigma+zX)\\
+  &=T(w^2X^2+(w+c)X+w(X+X^\sigma))\\
+  &=cT(X)+1+cT(1/w).
+ \end{aligned}
+\]
+It follows that $c=1$, and exactly one of the two possible $X$ has the required trace since $n$ is odd. This proves uniqueness and hence bijectivity.
+
+For the parity assertion consider the symmetric bilinear form $B(X,Y)=T(X M_Q(Y))$. It has diagonal $B(X,X)=T(X)$ and $B(X,A)=T(X)$. Modulo its radical, split off orthogonal lines of norm one until the remaining form is alternating. On each such line $A$ has coefficient one, and its component in the alternating summand vanishes by nondegeneracy. Therefore $T(v)=T(A)=B(A,A)$ equals the number of lines modulo two. The remaining alternating summand has even dimension, proving the assertion.
+\end{proof}
+
+\subsection*{The radical and a projective equation}
+Each nonzero $z\in\ker M_Q$ determines a unique $w$ as above, and
+\[
+ Q=\frac{w^2}{(w+w^{\inv})(w+w^\sigma)}
+   =t^\sigma(1+t),\qquad t=\frac{w^{\inv}}{w^{\inv}+w}.
+\]
+Here $w\in K\setminus\F_2$. Conversely $w\mapsto t$ bijects $K\setminus\F_2$ with itself since $w\mapsto w/w^{\inv}$ permutes $K^*$. For any root $t$ the recovered value $z=w+w^{\inv}$ is nonzero and satisfies $M_Q(z)=0$. Consequently $R_b(Q)=2^{\dim\ker M_Q}-1$.
+
+For $Q\ne0$ the same number counts the fixed points of $t\mapsto 1+Q/t^\sigma$ on $\mathbb P^1(K)$, since neither zero nor infinity is fixed. A projective semilinear map with companion $\sigma$ has zero, one or three fixed points. If it fixes two points, move these to zero and infinity. The resulting map $t\mapsto c t^\sigma$ fixes just one additional point since $t\mapsto t^{\sigma-1}$ permutes $K^*$. As $n$ is odd, Lemma~\ref{lem:mcm} now gives $\chi(v)=2[R_b(Q)=1]-1$.
+
+Finally $v=u^2+u$ ranges twice over the nonzero trace-zero elements as $u$ ranges outside $\F_2$, and $L_b(v)=u+u^\sigma$. Thus $\Phi_b(u)=Q$ and
+\[
+ \Sigma_b=\sum_{v\in K^*}(1+\chi(v))\chi(1/\psi_b(v))
+         =2\sum_{Q\in K^*}[R_b(Q)=1]\chi(Q).
+\]
+
+\section{A character of semilinear maps}
+We give the calculation explicitly. Let $E=\F_{q^2}$ with $\bar x=x^q$, $N(x)=x\bar x$, $[x,y]=x\bar y+\bar x y$, and let $U$ be its norm-one group. It has a character $\theta:U\to\mathbb C^*$ of order three because $n$ is odd. On the space
+\[
+ \mathcal H=\{f:E\longrightarrow\mathbb C:f(\zeta x)=\theta(\zeta)f(x),\ \zeta\in U\}
+\]
+consider the following operators for $s\in K$, $c\in K^*$:
+\[
+ \begin{aligned}
+ \rho(n_s)f(x)&=\chi(s N(x))f(x), &n_s&=\begin{pmatrix}1&s\\0&1\end{pmatrix},\\
+ \rho(a_c)f(x)&=f(cx), &a_c&=\begin{pmatrix}c&0\\0&c^{-1}\end{pmatrix},\\
+ \rho(w)f(x)&=-q^{-1}\sum_{y\in E}\chi([x,y])f(y), &w&=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+ \end{aligned}
+\]
+These operators preserve $\mathcal H$ and give a representation of $G=\SL_2(K)$. For completeness, the upper triangular relations, $w^2=1$ and $wa_c=a_{1/c}w$ follow from the formulas and Fourier inversion. The last relation needed is
+\[
+ w n_s w=n_{1/s}a_{1/s}w n_{1/s}\qquad(s\ne0).
+\]
+Indeed the inner sum for the left side equals
+\[
+ \sum_{y\in E}\chi(sN(y)+[x+z,y])
+   =-q\,\chi(N(x+z)/s)
+\]
+by translation, since each nonzero norm has $q+1$ preimages. This is exactly the kernel on the right after dividing by $q^2$. The relations reduce every word to an upper triangular matrix or a unique expression $n_s a_c w n_t$, proving the representation claim.
+
+Let $\tau$ act on $E$ by $x\mapsto x^{2^{n+b}}$, inducing $\sigma$ on $K$. It preserves $\theta$ since $n+b$ is even. Then $Sf(x)=f(\tau^{-1}x)$ preserves $\mathcal H$ and satisfies $S\rho(g)S^{-1}=\rho(g^\sigma)$. Write
+\[
+ F(g)=\operatorname{Tr}(\rho(g)S),\qquad
+ m(g)=\#\operatorname{Fix}(g\sigma\mid\mathbb P^1(K)).
+\]
+
+\begin{lemma}\label{lem:char}
+For all $g\in G$ one has $F(g)=1-2[m(g)=1]$.
+\end{lemma}
+\begin{proof}
+Both functions are constant on the orbits of the action $g\mapsto xg(x^\sigma)^{-1}$. There are exactly three orbits. Indeed Burnside's lemma gives one orbit per ordinary conjugacy class of $G$ stable under $\sigma$. For a given $x$ the fixed elements $g$ exist precisely if $x$ is conjugate to $x^\sigma$, and then number $|C_G(x)|$. In characteristic two the conjugacy classes in $G$ consist of the identity, the nonidentity unipotents, and one class for each nonzero trace. For the last assertion the characteristic polynomial determines a nonscalar matrix up to $\GL_2$ conjugacy, and scalar rescaling of the conjugating matrix adjusts its determinant to one. Only trace one is fixed among nonzero traces.
+
+The function $m$ takes values $0,1,3$. For uniform $g$ we have $\mathbb E m=\mathbb E m(m-1)=1$ by double transitivity, so these three values occur with respective probabilities $1/3,1/2,1/6$. Thus $F$ depends only on $m$. Moreover
+\[
+ \mathbb E F=0,\qquad \mathbb E(mF)=0 .
+\]
+The first equality follows because the representation has no vectors fixed by all $n_s$, as $f(0)=0$ and every nonzero norm can be detected by the trace pairing. For the second, let $\pi$ be the permutation representation on the projective line. Then $m(g)F(g)$ is the trace of $(\pi(g)\otimes\rho(g))(\pi(\sigma)\otimes S)$. The average of $\pi(g)\otimes\rho(g)$ projects onto its invariant vectors, which vanish. Indeed the component at infinity would be fixed by every $n_s$, and transitivity forces all other components to vanish as well.
+
+Finally $m(1)=3$ and $F(1)=1$. To see the latter, functions in $\mathcal H$ are specified by their values at $x\in K^*$, since $x^2$ runs over all nonzero norms. On these coordinates $S$ permutes by $\sigma$, fixing just one coordinate. The two averages now give the asserted values of $F$.
+\end{proof}
+
+\section{The Dickson sum}
+For $Q\ne0$ put $g_Q=n_1wa_{1/\sqrt Q}$. The projective action of $g_Q\sigma$ is $t\mapsto1+Q/t^\sigma$, so $m(g_Q)=R_b(Q)$. Lemma~\ref{lem:char} gives
+\[
+ \Sigma_b=-1-\sum_{Q\ne0}\chi(Q)F(g_Q).
+\]
+For $x\in K^*$ the terms on the diagonal of $\rho(g_Q)S$ come from $y\in E^*$ with $\tau^{-1}(y/\sqrt Q)\in xU$, equivalently $y=\sqrt Q\,x^\sigma\zeta$ with $\zeta\in U$. The factor from the function value is $\theta(\zeta)$ since $\theta$ is $\tau$-invariant. We obtain
+\[
+ F(g_Q)=-\frac1q\sum_{x\in K^*}\sum_{\zeta\in U}
+ \theta(\zeta)\chi\big(x+\sqrt Q\,x^{1+\sigma}(\zeta+\zeta^{-1})\big).
+\]
+In the weighted sum over $Q$, use $\chi(Q)=\chi(\sqrt Q)$ and additive orthogonality. The constant term $-1$ from excluding $Q=0$ cancels because $\sum_\zeta\theta(\zeta)=0$. The other term requires $x^{1+\sigma}(\zeta+\zeta^{-1})=1$, with exactly one solution when $\zeta\ne1$. Hence
+\begin{equation}\label{eq:torus}
+ \Sigma_b=-1+\sum_{\zeta\in U\setminus\{1\}}
+   \theta(\zeta)\chi\big((\zeta+\zeta^{-1})^{-h}\big).
+\end{equation}
+
+For $z\in K^*$ define $B(z)=\#\{x\in K:D_3(x)=z\}$. Then
+\[
+ B(z)-1=\sum_{\substack{\zeta\in U\\\zeta+\zeta^{-1}=z}}\theta(\zeta).
+\]
+Indeed $x=t+t^{-1}$ for a pair of inverse elements of either $K^*$ or $U$, and $D_3(x)=t^3+t^{-3}$. If $z$ comes from a pair in $K^*$, cubing permutes $K^*$ and $B(z)=1$. Otherwise $z$ comes from a pair in $U$. This gives $B(z)=3$ if the two elements are cubes in $U$, and zero otherwise. Their two character values sum to two or minus one accordingly.
+
+As $D_3$ has the two zeros $0,1$ and $z\mapsto z^{-h}$ permutes $K^*$, the sum in~\eqref{eq:torus} equals
+\[
+ \sum_{z\in K^*}(B(z)-1)\chi(z^{-h})=J_b-2+1.
+\]
+This proves Theorem~\ref{thm:main}.
+
+\subsection*{One more equivalent formulation for odd $b$}
+Write $m=(r+1)/3$. For a fixed $x\notin\{0,1\}$ put $y=D_3(x)^{-h}$ and $z=1/(y^m(1+x))$. Then $z^3=x/(1+x)$ and $y^m=1/z+z^2$. Conversely $z\in K^*\setminus\{1\}$ determines $x$ uniquely since cubing permutes $K^*$. Consequently
+\[
+ J_b=1+\sum_{z\in K^*}\chi\big((z^2+1/z)^{1/m}\big)
+\]
+where $1/m$ denotes the inverse exponent modulo $q-1$. For $b=1$ this gives $1+\mathcal K$ immediately. For other odd $b$ the missing step is to show that inserting the exponent $1/m$ leaves this particular character sum unchanged.
+\end{document}

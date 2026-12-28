@@ -1,0 +1,19 @@
+\subsection*{Two edges and an odd twist}
+\begin{lemma}\label{lem:twoedges}
+Write $S\subset\mathbb P^3$ for $\sum_i X_i^3=0$ over $\overline{\mathbb F}_2$. Let $s\ge1$ be odd, $P$ the generic point of $S$ and $R=P^{2^s}$, with powers taken coordinatewise. On the line $L=(P,R)^\perp$ the cubic defining $S$ is irreducible over the function field of $S$.
+\end{lemma}
+\begin{proof}
+Set $m=s+2$ and $Q=2^m$. We first choose $A\in S(\mathbb F_Q)$ with $A\cdot A^8\ne0$. Since cubing permutes $\mathbb F_Q$, the surface has $Q^2+Q+1$ rational points. The form $P\cdot P^8$ does not vanish identically on $S$, since otherwise its gradient $P^8$ would be proportional to $P^2$ everywhere, forcing every point to be defined over $\mathbb F_4$. Its zero curve on $S$ has degree 27, thus at most $27(Q+1)$ rational points. For the latter bound, each geometric irreducible component of degree $e$ admits a nonconstant projection to $\mathbb P^1$ given by two coordinate functions. Each rational point off the base locus lies in a rational fiber, and points in the base locus lie in all the hyperplane sections defining the fibers. Each section contains at most $e$ points. Summing over components suffices. For $s\ge3$ the desired choice follows since $Q\ge32$. For $s=1$ we have $Q=8$ and $A\cdot A^8=(\sum A_i)^2$ on rational points. The hyperplane section has at most $3(Q+1)<Q^2+Q+1$ rational points.
+
+Write $B=A^{2^s}$ and $U=B^2$, so $U^2=A$. We have $A\cdot U=B\cdot U=0$ by the cubic equations for $U$ and $B$. Also $(B\cdot A^2)^4=A\cdot A^8\ne0$, so $A,B$ are independent. On $L_A=(A,B)^\perp$ the mixed coefficients in
+\[
+ (U+zV)\cdot (U+zV)^2
+\]
+vanish for every $V\in L_A$, since $U^2=A$ and $U=B^2$. The cubic is not identically zero on this line. Otherwise in vector notation $L_A^2=L_A^\perp=\langle A,B\rangle$, by vanishing of all mixed coefficients. The line $L_A^2$ would itself lie in $S$, contradicting $B\cdot A^2\ne0$. Thus the restricted cubic has a triple root at $U$.
+
+In the regular local ring of $S$ at $A$ choose a frame $U(P),V(P)$ of $L$ specializing to $U,V$, with $V$ independent of $U$. This is possible since the two defining linear forms stay independent locally. The polynomial in $z$ above, with the moving frame, has leading coefficient a unit and its other coefficients vanish at $A$. The constant coefficient has nonzero differential there, since
+\[
+ d(U(P)\cdot U(P)^2)=A\cdot dU(P)=U\cdot dP.
+\]
+The second equality follows by differentiating $P\cdot U(P)=0$. The last form is nonzero on the tangent space of $S$ since $U$ is not proportional to $A^2$. Indeed proportionality would imply $A^4\sim A$ and $A\cdot A^8=0$. The order at the maximal ideal of this regular local ring is a discrete valuation on its fraction field, as the associated graded ring is a polynomial ring. The constant coefficient has order one, so Eisenstein proves the claim.
+\end{proof}
