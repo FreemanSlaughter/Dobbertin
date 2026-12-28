@@ -1,0 +1,319 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,xcolor}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Scaling Gold ratios by spectral duality},pdfauthor={Freeman Slaughter}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\adj}{\operatorname{adj}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\OO}{\mathcal O}
+\title{\color{ink}\bfseries Scaling Gold ratios by spectral duality}
+\author{Freeman Slaughter\\University of South Florida\\\texttt{fslaughter@usf.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study the fourth moment of the binary quadratic sums attached to the two coordinates $x^{2^a+1},x^{2^b+1}$. For odd $n$ with $a-b,a+b$ units modulo $n$ we prove invariance under multiplying both indices by a unit. The proof uses rank-one torsion-free sheaves on a spectral curve with an involution. A duality of the sheaves preserves the restriction of the quadratic form to its radical, a condition visible in the derivative of a matrix presentation. Together with the cubic-denominator result, a separate argument for two nonunit indices and 43 further explicit certificates, this classifies all Gold ratios in odd degree. This is a research draft.
+\end{abstract}
+
+\section{Fourth moments}
+Let $K=\F_{2^n}$ for odd $n\ge3$, write $q=2^n$, let $F$ denote squaring, and let $\Tr$ denote the absolute trace. For $a,b$ modulo $n$ put
+\[
+ W_{a,b}(\alpha,\beta)=
+ \sum_{y\in K}(-1)^{\Tr(\alpha yF^ay+\beta yF^by)}.
+\]
+
+\begin{theorem}\label{main}
+Suppose $a-b,a+b$ are units modulo $n$. For each unit $r$ modulo $n$ the multiset of $W_{a,b}(\alpha,\beta)^2$ over $(\alpha,\beta)\in K^2$ is unchanged by replacing $(a,b)$ with $(ra,rb)$.
+\end{theorem}
+
+Consider the permutation with exponent $d_{a,b}=(2^b+1)/(2^a+1)$ modulo $q-1$, extended by zero. The denominators are invertible since $n$ is odd. The graph is parametrized by $(yF^ay,yF^by)$. Orthogonality gives that
+\[
+ q^{-2}\sum_{\alpha,\beta} W_{a,b}(\alpha,\beta)^4
+\]
+counts ordered quadruples of graph points with sum zero. Exactly $3q^2-2q$ are made of two equal pairs, by the three pairings and their common diagonal. Equality to this value is the APN condition, since four distinct graph points with sum zero are exactly a violation of the two-solution bound on a nonzero difference.
+
+\begin{corollary}\label{cor:gold}
+For odd $n\ge3$, the exponent $d_{a,b}$ is APN if and only if at least one of $a,b$ is a unit modulo $n$ and at least one of the following congruences holds.
+\[
+ a=0,\qquad b=0,\qquad b=\pm3a,\qquad\text{or}\qquad a=\pm3b
+ \quad\text{in }\mathbb Z/n.
+\]
+All positive cases are Gold or Kasami powers up to Frobenius shifts and inversion.
+\end{corollary}
+\begin{proof}
+If $j=\gcd(a-b,n)>1$ or $j=\gcd(a+b,n)>1$, restriction to $\F_{2^j}$ is a Frobenius power, hence excludes APN. None of the listed cases with a unit index permits this, since $n$ is odd. When neither index is a unit, Section~\ref{sec:nonunit} below excludes APN. Otherwise interchange the two coordinates if necessary to make $a$ a unit. Apply Theorem~\ref{main} with $r=a^{-1}$ and then the cubic-denominator classification~\cite{cubic}.
+\end{proof}
+
+We prove the theorem below. Coefficient pairs with a zero entry have the same distribution in all cases since each coordinate permutes $K$. For $\alpha\beta\ne0$ substitute $y\mapsto zy$ for the unique $z$ with $\beta zF^bz=1$. Thus it suffices to vary $d\in K^*$ in
+\[
+ Q_d(y)=\Tr(dyF^ay+yF^by),
+\]
+each $d$ occurring $q-1$ times. For any binary quadratic form $Q$ let $V$ be the radical of its polar bilinear form, of binary dimension $j$. Then
+\begin{equation}\label{square}
+ \left(\sum_y(-1)^{Q(y)}\right)^2=q\,2^j[Q|_V=0].
+\end{equation}
+Indeed group the pairs by their sum, and use character orthogonality on the polar form, then on $V$. Vanishing on $V$ may be tested after scalar extension to $k=\overline{\F}_2$, using the homogeneous quadratic polynomial. On the polar radical this polynomial is a sum of squares of individual coordinates.
+
+If an index is zero the nonzero index is a unit. After interchanging coordinates and scaling the input to normalize the nonlinear term, the sums are those of $\Tr(yF^ay+c y)$ as $c$ runs through $K^*$ with $a$ a unit. Its polar radical is $\F_2$, since $F^ay=F^{-a}y$ exactly there. The restriction vanishes precisely for $\Tr(c)=1$, a count independent of the index.
+
+\section{Cyclic presentations}
+Assume henceforth that both indices are nonzero. Put
+\[
+ p=b-a,\qquad e=(b+a)p^{-1},\qquad m=bp^{-1}\pmod n.
+\]
+Choose integer representatives $2\le e\le n-2$, $0\le m<n$. Thus $2m\equiv e+1$, $m-1\equiv ap^{-1}$, and $e$ is a unit. Multiplying both indices by a unit changes $p$ while keeping $e,m$ fixed.
+
+Let $S=S(x)$ shift an $n$-vector to the left, wrapping the first entry to the last position multiplied by $x$. Thus $S^n=xI$. Write $\rho$ for cyclic shift on coefficient lists and $D_u$ for a diagonal matrix with diagonal $u$. Use three lists $u,v,c\in(k^*)^n$ and put
+\[
+ M=I+D_u S+wD_v S^e+wD_c S^{e+1},\qquad f(x,w)=\det M .
+\]
+Call a tuple symmetric when
+\begin{equation}\label{sym}
+ c_i=1,\qquad u_i=v_{i+1-m}.
+\end{equation}
+In this case write $v_i=d_{i+m}$ and $N=S^{-m}M$. At $x=1$,
+\[
+ N(1,w)=L^\top+wL,\qquad L=D_{\mathbf d}S(1)^{m-1}+S(1)^m .
+\]
+For $d_i=F^{pi}d$, scalar extension of $K$ via the embeddings $F^{pi}$ identifies $Q_d$ with $Y^\top L Y$ on $k^n$. Thus $N(1,1)$ is the polar matrix, and
+\begin{equation}\label{diag}
+ Q_d(Y)=Y^\top (\partial_w N)(1,1)Y .
+\end{equation}
+For $h=p^{-1}\bmod n$ these coefficient lists are exactly the solutions of
+\begin{equation}\label{frob}
+ \Fr(\mathbf d)=\rho^h\mathbf d,
+\end{equation}
+where $\Fr$ squares the coefficients. Indeed this forces $\Fr^n\mathbf d=\mathbf d$ and $\Fr^p\mathbf d=\rho\mathbf d$.
+
+Cyclic shift of the three lists conjugates $M$ by $S$. Thus tuples satisfying~\eqref{sym} and~\eqref{frob} have $f$ defined over $\F_2$, and $\prod u_i=\prod v_i=\prod c_i=1$. We fix any $f$ occurring this way for some $h$ and will compare different units $h$ separately for this $f$, apart from one exceptional polynomial.
+
+
+\subsection*{The curve and the exceptional polynomial}
+Each term $x^j w^l$ in $f$ has
+\[
+ el\le nj\le el+n,\qquad f(x,0)=1+x,\qquad [w^n]f=x^e(1+x).
+\]
+In fact $l$ rows choose shifts $e$ or $e+1$, the other rows choose $0$ or $1$, and the total shift in a permutation term is $n$ times the number of wraps. For $0<l<n$ precisely one integer $j$ is allowed since $\gcd(n,e)=1$. In particular, if $f(1,w)$ vanishes identically, then
+\[
+ f=(1+x)(1+w^n x^e).
+\]
+At $Z=(1,1)$ this has order two, since $n$ is odd. The corank of $N(Z)$ is at most two by the order of its determinant, and is odd since the matrix is alternating of odd size. It is therefore one. The adjugate of $N(Z)$ is a nonzero multiple of $YY^\top$ for a generator $Y$ of its kernel. Since $\partial_w\det N(Z)=0$, the determinant derivative and~\eqref{diag} imply $Q_d(Y)=0$. Hence every such tuple gives the same squared sum $2q$. After all other polynomials are handled the number of these tuples follows by subtraction from $q-1$.
+
+Suppose now $f(1,w)$ is not identically zero. Homogenize in $w$ to degree $n$, and let $C^\circ$ be the curve so defined in $\mathbb G_m\times\mathbb P^1$. It is finite over $\mathbb G_m$ since there are no vertical components. For any root over $k(x)$, a valuation with $v(x)=1$ forces $v(w)=-e/n$ by the lower inequality above. Otherwise the term of degree zero or that of degree $n$ is the unique term of least valuation. The ramification index is at least $n$, proving irreducibility over $k(x)$, and $n$ odd gives separability. The absence of vertical components makes $C^\circ$ integral. The upper inequality similarly gives $v(w)=e/n$ when $v(x)=-1$.
+
+Complete the curve by normalizing only over $x=0,\infty$, retaining the given affine-base curve elsewhere. This is obtained by gluing the smooth projective model near those fibers to $C^\circ$ on their common nonsingular open. There is a single smooth point $P$ over zero and $Q$ over infinity by total ramification. The points $R=(1,0)$ and $T=(1,\infty)$ are smooth since the two endpoint coefficients have simple zeros at $1$. On this projective integral curve $C$,
+\begin{equation}\label{div}
+ \operatorname{div}(x)=n(P-Q),\qquad
+ \operatorname{div}(w)=-eP+eQ+R-T .
+\end{equation}
+All these data are defined over $\F_2$. The map $\tau(x,w)=(x^{-1},w^{-1})$ is an involution of $C$. Indeed
+\begin{equation}\label{dualM}
+ D_c^{-1} w S^{e+1} M(x^{-1},w^{-1})^\top
+ =I+D_{\rho v/c}S+wD_{\rho^e u/c}S^e+wD_{1/c}S^{e+1},
+\end{equation}
+with entrywise divisions. At a symmetric tuple the new lists are the old ones shifted by $m$, so $f(x,w)=w^n x^{e+1}f(x^{-1},w^{-1})$. This gives the involution, exchanging $P,Q$ and $R,T$.
+
+\section{The spectral correspondence}
+A change of generators by $s'_i=g_i s_i$, $g_{i+n}=g_i\in k^*$, conjugates the matrix by $D_g$. We identify tuples related by such changes. Every tuple with the fixed polynomial $f$ has $\prod u_i=\prod v_i=\prod c_i=1$ by the endpoint coefficients. Put $\cL=\OO_C(Q-P)$ so $\cL^n\simeq\OO_C$.
+
+\begin{proposition}\label{spectral}
+The classes of tuples with polynomial $f$ correspond bijectively to isomorphism classes of rank-one torsion-free sheaves $\cA$ on $C$ satisfying
+\begin{equation}\label{adm}
+ \chi(\cA)=0,\qquad
+ H^0(C,\cA\otimes\cL^i)=H^0(C,\cA\otimes\cL^i(Q-R))=0
+ \quad(i\in\mathbb Z).
+\end{equation}
+Cyclic shift corresponds to tensoring by $\cL$, and coefficient Frobenius commutes with the correspondence.
+\end{proposition}
+\begin{proof}
+The construction extends the three-diagonal correspondence~\cite{spectral}. On $\mathbb G_m\times\mathbb P^1$, with $\OO(-1)$ from the second factor, take the cokernel
+\[
+ 0\longrightarrow\OO(-1)^n\xrightarrow{M^\top}\OO^n
+ \longrightarrow \cA^\circ\longrightarrow0
+\]
+using the matrix homogenized to degree one in $w$. Its determinant annihilates the cokernel. Pushing to $\mathbb G_m$ gives the free module on $s_0,\ldots,s_{n-1}$ over $k[x,x^{-1}]$ because both cohomology groups of $\OO_{\mathbb P^1}(-1)$ vanish. Hence the sheaf on $C^\circ$ is torsion-free and of rank one, since $C^\circ$ is integral of degree $n$ over the base. Its rational sections obey
+\[
+ s_i+u_i s_{i+1}+w v_i s_{i+e}+w c_i s_{i+e+1}=0,\qquad
+ s_{i+n}=x s_i .
+\]
+Extend over $P,Q$ by the local lattices with $\ord_P(s_0)=0$, $\ord_Q(s_0)=-1$. Then
+\[
+ \ord_P(s_i)=i,\qquad \ord_Q(s_i)=-i-1.
+\]
+Indeed the deviations from these formulas are periodic by~\eqref{div}. If the deviation at $P$ is minimal at $i$, the orders in the relation force the same minimum at $i+e$, since the other terms have nominal orders one higher. At $Q$ a minimum at $i+1$ similarly propagates to $i+e+1$. The unit condition on $e$ proves the formulas.
+
+The sections on $C^\circ$ have $k$-basis $(s_i)_{i\in\mathbb Z}$. Distinct orders prevent cancellation at either boundary point, whence
+\[
+ H^0(C,\cA((i+j)Q-iP))=\langle s_i,\ldots,s_{i+j-1}\rangle_k\quad(j\ge0).
+\]
+This gives $\chi(\cA)=0$ by taking $i=0$ and $j$ large, and gives the first vanishing. At $R$ all $s_i$ are nonzero because $s_i=u_i s_{i+1}$ there and the sections generate. Thus the second vanishing holds as well. The analogous statement at $T$ follows also from $\OO_C(T-R)=\cL^e$.
+
+Conversely let $\cA$ satisfy~\eqref{adm}. For every $i$, both cohomology groups of $\cA\otimes\cL^i$ vanish by Euler characteristic. Adding $j\ge0$ copies of $Q$ gives $h^0(C,\cA((i+j)Q-iP))=j$ and $h^1=0$. Take nonzero $s_i$ in the one-dimensional space for $j=1$, imposing $s_{i+n}=x s_i$. They have the stated boundary orders since improving either would contradict vanishing. Evaluation at $R,T$ is nonzero by the second vanishing and~\eqref{div}.
+
+The four sections $s_i,s_{i+1},w s_{i+e},w s_{i+e+1}$ belong to the space for $(i+2)Q-iP+T$, of dimension three. The first two are independent and the third has a pole at $T$, so there is a unique relation up to scalar. All coefficients are nonzero. Indeed the last two must cancel their poles at $T$ and the first two cancel their values at $R$, while neither pair alone is dependent. Normalizing the first coefficient to one produces the asserted lists. The relation forces $\det M=0$ in $k(C)$, so $\det M$ equals $f$ up to a scalar in $k(x)$. At $x=1$ the nonzero polynomial $f(1,w)$ precludes a pole of that scalar, and the constant terms $1+x\prod u_i$ and $1+x$ now force equality.
+
+Consecutive sections form bases of the displayed spaces by their number and distinct orders. Allowing arbitrary poles at $P,Q$ recovers all sections on $C^\circ$. Thus the natural map from the constructed cokernel to $\cA^\circ$ is an isomorphism on the free modules over $k[x,x^{-1}]$, hence on the finite curve over that base. The orders recover the boundary lattices. Changing section choices amounts precisely to conjugation by $D_g$. Tensoring with $\cL$ replaces $s_i$ by $s_{i+1}$, and coefficient Frobenius respects every step.
+\end{proof}
+
+
+\section{Symmetry and duality}
+Write $M^\tau=M(x^{-1},w^{-1})$. Let $M^\dagger$ be the matrix in~\eqref{dualM}, with its lists $(\rho v/c,\rho^e u/c,1/c)$. Its polynomial is the same $f$ by reciprocity. Write
+\[
+ \cD=\OO_C\big((n-1)R+(n-2)P-Q\big).
+\]
+\begin{lemma}\label{pairing}
+If $M$ corresponds to $\cA$, then $M^\dagger$ corresponds to
+\[
+ \mathcal Hom_C(\tau^*\cA,\cD).
+\]
+For a symmetric tuple this gives an isomorphism
+\begin{equation}\label{self}
+ \cA\otimes\cL^m\simeq\mathcal Hom_C(\tau^*\cA,\cD).
+\end{equation}
+Near $Z=(1,1)$ the resulting pairing between $\tau^*\cA$ and $\cA$, after trivializing the line bundles, is represented on their generators by $\adj(N^\tau)$ up to a unit.
+\end{lemma}
+\begin{proof}
+Use $s_i$ for the generators of $\cA$ and $t_j$ for those of the sheaf of $M^\dagger$. Pair the rational sections $\tau^*s_i,t_j$ by the $(i,j)$ entry of $\adj(M^\tau)$. The adjugate identities give exactly the needed relations.
+
+On $C^\circ$ away from $R$ this induces an isomorphism with the indicated dual, even at singular points. To see this, write $H=M^\tau$ in a local ring of the ambient surface, where $\det H$ cuts out the curve. The two modules are presented by $H^\top$ and $H$, since the extra factors in~\eqref{dualM} are invertible here after using the chart at $w=\infty$ when necessary. Modulo $\det H$,
+\[
+ \ker H=\operatorname{im}(\adj H),\qquad
+ \ker(\adj H)=\operatorname{im} H .
+\]
+Indeed lift a vector in the first kernel to the ambient ring, write $Hy=(\det H)z$, and multiply by $\adj H$ to get $y=(\adj H)z$ by cancellation. The other equality follows by interchanging the two matrices. Thus $\adj H$ identifies $\operatorname{coker} H$ with the dual of $\operatorname{coker} H^\top$. At $R$ replace $H$ by $w M^\tau$. Its adjugate is $w^{n-1}\adj(M^\tau)$, accounting for the term $(n-1)R$.
+
+It remains to check the lattices over $P,Q$. We may use completed local fields and take $z^n=x$, since $n$ is odd, the valuations are $\pm n$, and the residue fields are algebraically closed. Put $D=\operatorname{diag}(z^{-i})_{0\le i<n}$. Then
+\[
+ D^{-1}S(x^{-1})D=z^{-1}S(1),\qquad \lambda=w^{-1}z^{-e}
+\]
+with $\lambda$ a unit at both points. At $P$ the reduction of $zD^{-1}M^\tau D$ is
+\[
+ D_uS(1)+\overline\lambda D_cS(1)^{e+1}.
+\]
+At $Q$ the reduction of $D^{-1}M^\tau D$ is $I+\overline\lambda D_v S(1)^e$. Both are singular since the determinant vanishes on the curve. Each has corank one with all left and right kernel coordinates nonzero, by the two-term recurrence and $\gcd(e,n)=1$. Thus all entries of the reduced adjugates are nonzero. Undoing the conjugation and scalar, the orders of $\adj(M^\tau)_{ij}$ at $P,Q$ are respectively
+\[
+ -(n-1)-i+j,\qquad i-j.
+\]
+The sums of the corresponding orders of $\tau^*s_i$ and $t_j$ are $-i-1+j$ and $i-j-1$. The differences are $-(n-2)$ and $1$, exactly the lattice shifts given by $\cD$.
+
+For symmetric lists the new lists are shifted by $m$, and we may take $t_j=s_{j+m}$ as sections of $\cA\otimes\cL^m$. Locally near $Z$ the column of these sections is $S^m s$. Consequently the pairing matrix in the original generators is $\adj(M^\tau)(S^{-m})^\top$. This is $\adj(N^\tau)$ up to a unit since $S(x^{-1})=(S(x)^{-1})^\top$.
+\end{proof}
+
+\begin{lemma}\label{uniquesym}
+A class of tuples corresponds to a sheaf satisfying~\eqref{self} if and only if it contains a symmetric tuple. That tuple is unique.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{spectral} and Lemma~\ref{pairing}, the condition is that the class be fixed by
+\[
+ J(u,v,c)=\rho^{-m}(\rho v/c,\rho^e u/c,1/c).
+\]
+A change by $g$ replaces $c_i$ by $c_i g_i/g_{i+2m}$. The products of $c_i$ on the cycles of addition by $2m$ are therefore invariant. Since $n$ is odd these cycles coincide with the cycles of addition by $m$. The map $J$ inverts each product, so for a fixed class every product is one in characteristic two. We can thus choose generators to make $c_i=1$ for every $i$.
+
+The remaining changes are given by $g_{i+m}=g_i$. Write $g\cdot M$ for conjugation by $D_g$. With $c=1$, the operation $J$ sends $(u_i,v_i)$ to $(v_{i+1-m},u_{i+m-1})$, and direct substitution gives $J(g\cdot M)=g^{-1}\cdot J(M)$. If $J(M)=g\cdot M$, taking entrywise square roots and changing by $\sqrt g$ produces a fixed representative. Being fixed is precisely~\eqref{sym}. Two such representatives differ by a change $g$ for which $g^2$ stabilizes the lists. The coefficient of $S$ forces $g_i^2=g_{i+1}^2$ for all $i$. Hence $g$ is constant and the representatives coincide.
+\end{proof}
+
+\section{Translation and the quadratic form}
+We use $\Fr$ on geometric sheaf classes for conjugation of coefficients by squaring, using the model over $\F_2$.
+
+\begin{lemma}\label{automatic}
+Any rank-one torsion-free sheaf $\cA$ with $\chi(\cA)=0$ and
+\begin{equation}\label{twist}
+ \Fr(\cA)\simeq\cA\otimes\cL^h
+\end{equation}
+for a unit $h$ modulo $n$ satisfies both vanishings in~\eqref{adm}.
+\end{lemma}
+\begin{proof}
+Use either $\mathcal E=\cA$ or $\mathcal E=\cA(Q-R)$. Each has Euler characteristic zero and satisfies~\eqref{twist}. The dimensions
+\[
+ H(j)=h^0(C,\mathcal E((i+j)Q-iP)),\qquad j\ge0,
+\]
+are independent of $i$ because conjugation moves $i$ by $h$ and $\cL^n$ is trivial. The increments $H(j+1)-H(j)$ are zero or one, and $H(j)=j$ for large $j$. If $H(0)>0$ then $H(j+1)=H(j)>0$ for some $j$. The spaces $W_i$ at this $j$ for consecutive $i$ are both contained in the space for $(i+j+1)Q-iP$, of the same dimension. Hence $W_i=W_{i+1}$ for all $i$. But $W_{i+n}=xW_i$, impossible since powers of a nonconstant function times a nonzero rational section are linearly independent. This proves the two vanishings.
+\end{proof}
+
+It follows that symmetric tuples satisfying~\eqref{frob} with the fixed nonexceptional polynomial $f$ are in bijection with all classes of rank-one torsion-free sheaves of Euler characteristic zero satisfying~\eqref{self} and~\eqref{twist}. Indeed both shift and coefficient Frobenius preserve symmetric representatives, so their equality on classes gives equality on lists by Lemma~\ref{uniquesym}.
+
+For a second unit $h'$ choose a degree-zero line bundle $\cB$ with
+\begin{equation}\label{translation}
+ \Fr(\cB)\otimes\cB^{-1}\simeq\cL^{h'-h},\qquad
+ \tau^*\cB\otimes\cB\simeq\OO_C .
+\end{equation}
+For existence use the reduced identity component of the Picard scheme of $C$, a connected commutative algebraic group over $\F_2$~\cite{kleiman}. The line bundle $\cL$ lies in it by varying a smooth point in the divisor $Q-P$. Take the image of the homomorphism sending $\mathcal E$ to $\mathcal E\otimes(\tau^*\mathcal E)^{-1}$. This connected algebraic subgroup is defined over $\F_2$. It contains $\cL$, since it contains $\cL^2$ and $\cL^n$ is trivial with $n$ odd. Lang's theorem~\cite{lang} on this subgroup gives~\eqref{translation}.
+
+Tensoring by $\cB$ now gives a bijection between the sheaves for $h$ and $h'$. Euler characteristic is unchanged by a twist in the identity component, by constancy in connected flat families. The first identity in~\eqref{translation} changes~\eqref{twist} as required and the second preserves~\eqref{self}. The inverse operation uses $\cB^{-1}$.
+
+
+\subsection*{Why the radical test is unchanged}
+The local fiber dimension at $Z$ is preserved by a line bundle twist, so the polar corank is preserved. We check the additional condition in~\eqref{square}.
+
+\begin{lemma}\label{local}
+Let two symmetric tuples of the same nonexceptional polynomial correspond to $\cA$ and $\cA'=\cA\otimes\cB$ where $\tau^*\cB\otimes\cB\simeq\OO_C$. Write $N,N'$ for their presentations. The quadratic forms
+\[
+ Y\longmapsto Y^\top\partial_w N(Z)Y,\qquad
+ Y'\longmapsto {Y'}^\top\partial_w N'(Z)Y'
+\]
+on their respective polar radicals are equivalent over $k$ up to a nonzero scalar.
+\end{lemma}
+\begin{proof}
+The isomorphism~\eqref{self} for $\cA'$ can be obtained by tensoring the one for $\cA$ with the chosen trivialization of $\tau^*\cB\otimes\cB$. It agrees with the isomorphism from Lemma~\ref{pairing} up to a nonzero scalar. Indeed any automorphism of a rank-one torsion-free sheaf on a projective integral curve is scalar. Its endomorphism algebra embeds into the function field and is finite-dimensional over the algebraically closed field $k$.
+
+Work in the ambient local ring $\mathcal R=k[x,w]_{(x-1,w-1)}$ at $Z$, preserved by $\tau$. Trivialize $\cB$ locally and identify the two modules. If $s,s'$ are the columns of their generators, we can write $s'=G s$ with $G\in\operatorname{GL}_n(\mathcal R)$. To see this, the two lists surject onto the same fiber modulo the maximal ideal, so an invertible change of basis on the source identifies the two surjections there. Lift that matrix and correct its entries by elements of the maximal ideal to get exact equality on the generators. The relations are the rows of $N,N'$ because the multipliers $S^{-m}$ are invertible. Thus
+\[
+ N'G=H N
+\]
+for a matrix $H$ over $\mathcal R$, invertible by taking determinants since $\det N'=\det N$.
+
+By compatibility of the pairings just proved and their local description in Lemma~\ref{pairing}, we have for a unit $v$ modulo $f$
+\[
+ \adj({N'}^\tau)=v G^\tau\adj(N^\tau)G^\top\pmod f .
+\]
+On the other hand the presentation identity gives
+\[
+ \adj({N'}^\tau)=
+ \frac{\det H^\tau}{\det G^\tau}G^\tau\adj(N^\tau)(H^\tau)^{-1}.
+\]
+Consequently for a unit $u$ modulo $f$,
+\[
+ \adj(N^\tau)\big((H^\tau)^{-1}-uG^\top\big)=0\pmod f.
+\]
+By the adjugate kernel identity of Lemma~\ref{pairing}, the columns in parentheses lie in the image of $N^\tau$ modulo $f$. At the fixed point $Z$ the matrix $N(Z)$ is symmetric. Thus for every $Y\in\ker N(Z)$,
+\[
+ H(Z)^{-\top}Y=u(Z)G(Z)Y .
+\]
+The presentation identity identifies the right kernels by $Y'=G(Z)Y$ and the left kernels by $H(Z)^{-\top}$. Differentiate it in $w$ and evaluate between this left kernel vector and $Y$ on the right. The terms with the derivatives of $G,H$ vanish, leaving
+\[
+ u(Z){Y'}^\top\partial_w N'(Z)Y'=Y^\top\partial_w N(Z)Y .
+\]
+This is the asserted equivalence.
+\end{proof}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+For each nonexceptional polynomial the translation gives a bijection of symmetric tuples for the two Frobenius shifts. Lemma~\ref{local} and~\eqref{diag} preserve vanishing on the polar radical, while the dimension of that radical is also preserved. By~\eqref{square} each pair of corresponding tuples has the same squared sum. There are $q-1$ normalized tuples in all for each shift. Thus the exceptional polynomial has the same number of tuples for each shift, all with squared sum $2q$. Undoing the input normalization proves the theorem.
+\end{proof}
+
+\input{composite}
+
+\begin{thebibliography}{9}
+\bibitem{cubic} F. Slaughter, \emph{APN powers with a cubic denominator in odd degree}, companion note.
+\bibitem{large} F. Slaughter, \emph{Gold ratios in large prime degree}, companion note. See the Hermitian surface and three-edge lemma there.
+\bibitem{spectral} F. Slaughter, \emph{Affine invariance for trinomial supports}, companion note on the three-diagonal spectral correspondence.
+\bibitem{third} \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-III}{Rank defects and Dobbertin's conjecture}, Report III, Theorem 3.
+\bibitem{kleiman} S. L. Kleiman, \href{https://arxiv.org/abs/math/0504020}{The Picard scheme}, in \emph{Fundamental Algebraic Geometry}, Mathematical Surveys and Monographs 123, American Mathematical Society, 2005.
+\bibitem{lang} S. Lang, Algebraic groups over finite fields, \emph{American Journal of Mathematics} 78 (1956), 555--563.
+\end{thebibliography}
+\end{document}

@@ -14,3 +14,6 @@ cmp /tmp/trinomial-check.log results.log
 ```
 
 The check enumerates the entire joint distribution of spectral polynomial and nullity for all allowed parameters in odd dimensions 3 through 13. Run `pdflatex spectral.tex` three times to rebuild the paper with `ranks.tex` in the same directory.
+## Extremal rank bound
+
+The last section of [the PDF](spectral.pdf) lowers the threshold for the single-run comparison to prime dimensions of at least 83. It uses the Grothendieck–Ogg–Shafarevich formula and [the homogeneous monodromy theorem](../moore-triples/). Run `python3 bound.py` to check the 4,938 exact inequalities for primes from 83 through 251.

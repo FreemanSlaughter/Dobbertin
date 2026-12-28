@@ -1,0 +1,34 @@
+\section{When neither Gold index is a unit}
+\label{sec:nonunit}
+We complete Corollary~\ref{cor:gold} using Theorem~\ref{main}. In this section $p,q$ denote primes and $n$ is odd and at least three. Write
+\[
+ d_{a,b}=(2^b+1)/(2^a+1)\pmod {2^n-1}.
+\]
+If a prime $p\mid n$ divides either $a-b$ or $a+b$, restriction to $\mathbb F_{2^p}$ gives a linear power, which rules out APN. Thus we may assume both differences are units in the indicated sense.
+
+Suppose neither $a$ nor $b$ is a unit. Choose primes $p\mid\gcd(a,n)$ and $q\mid\gcd(b,n)$. They are distinct by the preceding observation. Interchanging numerator and denominator preserves the APN property, so arrange $p<q$. Restrict to $\mathbb F_{2^{pq}}$. The restricted exponent still has the same ratio description since reduction of exponents modulo $2^{pq}-1$ respects the division. In this degree simultaneous scaling by a unit modulo $pq$ carries $(a,b)$ to $(p,q)$. Indeed we can take the scaling factor congruent to $p/a$ modulo $q$ and $q/b$ modulo $p$. The fourth moment criterion therefore reduces this entire case to excluding $d_{p,q}$ in degree $pq$.
+
+For $pq>4(p+q)+14$ use the short-index argument in the large-prime Gold-ratio note~\cite{large}, which in this step only needs odd field degree. Specifically $A/D=(2^q+1)/(2^p+1)$ in lowest terms has $D>1$ since $p,q$ are distinct odd primes (their original powers plus one have gcd three). With $W=AD-3$ we have $W<2^{p+q+2}$ and $2+W^2/D+(D-4)W<2^{2(p+q)+6}$. The signed fraction theorem of Report III~\cite[Theorem 3]{third} therefore excludes the ratio. If $p\ge5$ and this test fails then $(p-4)(q-4)\le30$, hence $q\le34$.
+
+\subsection*{An unbounded family with $p=3$}
+Assume $q>150$. Use the Hermitian surface of the large-prime note with $a=3$,
+\[
+ S=\{P\in\mathbb P^3:P\cdot F^3 P=0\},\qquad F(P)=P^2.
+\]
+Consider three points $P_0,P_1,P_2$ on this surface with consecutive points orthogonal, indices modulo three. At each point require $\sum_i P_i=1$ in normalized coordinates and $P\cdot F^9P\ne0$. The latter excludes every line on $S$ by the identity $F^6L=L$ and $F^3 L=L^\perp$ for such a line.
+
+This affine cycle variety $Y$ is geometrically irreducible of dimension three. To check the zero twist directly, first require all three points to lie in the open $B$ of the large-prime note, with only the lines and the plane at infinity removed. Project to $P=P_0$. The three-edge lemma there applies with equal endpoints $P=R$. Each fiber has dimension at most one, and over the geometric generic point the sufficient conditions hold because $P\cdot P=1$, $P\cdot F^6P\ne0$ and $P\ne F^3P$. The nonvanishing follows from the gradient test on $S$ since $6\ne3$. Thus the generic fiber is a nonempty irreducible curve. All components must dominate since the three edge equations give dimension at least three. By cyclic symmetry all three points are generic on $S$, so the stronger inequalities at index nine keep a dense open by the same gradient test.
+
+In the normalized chart there are three equations of each of degrees $9,2,514$, including one inverse variable per vertex. This gives a complete intersection in twelve variables. The Wan--Zhang bound in the large-prime note at $x=1/1024$ gives
+\[
+ B_c(Y)\le4+
+ \left(1024\frac{9}{1-8x}\frac{2}{1-x}\frac{514}{1-513x}\right)^3 <2^{75}.
+\]
+Write $A$ for cyclic left rotation. Fixed points of $A^{-1}F^q$ are rational over $\mathbb F_{2^{3q}}$ and satisfy $P_1=F^qP_0$. By the ordinary trace formula for the form over $\mathbb F_{2^q}$ obtained by twisting by this order-three automorphism, their count is at least
+\[
+ 2^{3q}-(B_c(Y)-1)2^{5q/2}>0 .
+\]
+Indeed the twist is effective by affine Galois descent from the cubic extension. Equivalently the commuting finite-order factor multiplies eigenvalues by roots of unity and acts trivially in top degree by geometric irreducibility. Thus the four entries of $P_0$ sum to one, and both their ninth powers and their $(2^q+1)$-st powers sum to zero. This excludes the ratio as claimed.
+
+\subsection*{Finite check}
+The remaining $43$ pairs are exactly the odd primes $p<q\le150$ with $pq\le4(p+q)+14$. The accompanying \texttt{pq.csv} contains one witness for each, with largest field degree $447$. The checker \texttt{verify\_pq.py} tests irreducibility of the listed field polynomial, distinctness of the four entries, sum one and zero sums of their $(2^p+1)$-st and $(2^q+1)$-st powers. Bit $i$ in each integer gives the coefficient of $T^i$, and the field modulus is $T^{pq}$ plus the listed polynomial tail. This completes the nonunit exclusion.
