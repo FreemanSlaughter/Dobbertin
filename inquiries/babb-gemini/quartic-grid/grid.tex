@@ -1,0 +1,360 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Two coprime shifts in weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Two coprime shifts in weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Two coprime shifts in weight four\par}
+\vspace{5pt}
+{\large\color{teal} A geometric component from binary lists and a complete calculation for orders three and five\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{\partial}
+\section{Statement}
+
+Let $p<q$ be odd primes, $h\ge1$, $R=pq$ and $n=Rh$.
+Consider the support in $\Z/n$ given by
+\[
+       S=\{0,1,u,v\},\qquad u=Aqh,\qquad v=Bph,
+       \qquad p\nmid A,\quad q\nmid B .
+\]
+The last two positions have additive orders $p$ and $q$, respectively.
+Take the representatives in $[0,n-1]$ and write $d=3+2^u+2^v$.
+The power $x^d$ is APN (almost perfect nonlinear) in degree $n$
+if and only if
+\[
+       \D_d(x)=x^d+(1+x)^d
+\]
+is injective on $\{x,x+1\}$ pairs over $\F_{2^n}$.
+Indeed, any nonzero input difference can be scaled to one.
+
+\begin{theorem}\label{thm:main}
+The support $S$ is not APN in each of the following cases.
+\begin{enumerate}
+\item $h\ge 9pq$.
+\item $p=3,\ q=5$, for every $h\ge1$.
+\end{enumerate}
+\end{theorem}
+
+This is the remaining configuration in the two-subfield reduction
+of~\cite{reduction}. In particular combining the two results gives the
+following statement. Write $\mathcal C(d')$ for the weight-four
+classification in degree $d'\ge14$, asserting that precisely the
+translates of $\{0,3,4,5\}$ work if $3\nmid d'$ and none work otherwise.
+
+\begin{corollary}
+Suppose $h\ge7$ and $\mathcal C(n/p),\mathcal C(n/q)$ hold.
+If $h\ge9pq$ or $(p,q)=(3,5)$, then $\mathcal C(n)$ holds.
+\end{corollary}
+\begin{proof}
+The two-subfield theorem of~\cite{reduction} leaves only the indicated
+Kasami possibilities and translates of $S$. Translation composes the
+output with a Frobenius. Theorem~\ref{thm:main} excludes the latter.
+\end{proof}
+
+Restriction alone can fail to detect this configuration. For example
+in degree $225$, $u=75$ and $v=45$ give Gold powers of steps $28$
+and $43$ on the maximal proper subfields of degrees $45$ and $75$.
+Both steps are coprime to the respective degree. We give collisions
+in the full extension even in such cases.
+
+\section{A component on a cyclic array}
+
+Write $Q=2^h$, $k=\overline{\F}_2$. We will use the following
+representatives of the two translations of order $p,q$ on $\Z/R$.
+Take
+\[
+  a=2q,\qquad b=rp,\qquad
+  r=\text{largest odd positive integer strictly below }2q/p,\qquad
+  e=a-b .
+\]
+Thus $a$ is even, $b$ is odd, $0<e<2p$, $2\le a<R$ and $1\le r<q$.
+There is a unit $\lambda\bmod R$ with
+$\lambda Aq=a$ and $\lambda Bp=b$ modulo $R$. These specify
+$\lambda\bmod p,q$ independently.
+
+On lists $X=(X_i)_{i\in\Z/R}$ over $k$ set
+\[
+ H_i(X)= X_i^3 X_{i+a}X_{i+b}
+            +(1+X_i)^3(1+X_{i+a})(1+X_{i+b}).
+\]
+Each polynomial has degree at most four. Let $W\subset\A_k^{2R}$ be
+defined by the $R$ equations $H_i(X)=H_i(Y)$.
+No assumption is made on purity or on singular points of $W$.
+
+\begin{lemma}\label{lem:component}
+There is a geometric irreducible component $C$ of $W$ of dimension
+$R$ and degree at most $4^R$, stable under binary Frobenius and all
+simultaneous cyclic shifts. It is contained in neither $Y=X$ nor
+$Y=X+\mathbf1$.
+\end{lemma}
+\begin{proof}
+Let $\tilde i$ denote the even lift of $i$ modulo $2R$. For $t\in\Z$
+put
+\[
+             X(t)_i=\left\lfloor\frac{\tilde i+t}{R}\right\rfloor
+                        \bmod 2 .
+\]
+In a row of phase $w=(i+t)\bmod R\in[0,R)$, the two neighbours use
+even increments $a$ and $b+R$. The neighbour at $i+a$ differs from
+the central bit exactly when $w\ge R-a$, the one at $i+b$ exactly
+when $w<R-b$. Hence each row contains both bits and $H_i(X(t))=0$.
+Consecutive lists differ at exactly one site. The line varying
+this site freely still has all $H_i=0$. In every affected row the
+two unchanged bits must be distinct, since otherwise an endpoint
+would be monochromatic.
+
+Consider the points $(X(t),X(t+s))$ for $s=e,e+1$.
+The lists differ in exactly $s$ positions, with $0<s<R$.
+We show that every such point is smooth of dimension $R$ on $W$.
+Write the row labels in the phase coordinates of the first list.
+In the block of derivatives with respect to the first list,
+the row is a single unit at column $i+b$ for $w<R-a$,
+zero on $I=[R-a,R-b)$, and a single unit at column $i+a$ for
+$w\ge R-b$. In the middle interval the centre is the minority
+and the cubic factor has zero derivative in the vanishing term.
+The other cases follow by differentiating a simple factor.
+
+In this block repetitions of a column can only join phases
+$j$ and $j-e\bmod R$ with $0\le j<e$. Indeed the former phase
+is below $R-a$ and the latter at least $R-b$, so reducing
+$j-e$ must involve a wrap. A left kernel vector is therefore a sum
+of vectors supported on $I$ and equal-coefficient pairs of this form.
+In the second block the same description is shifted by $-s$.
+
+Suppose first that $R-a>2e$, so $R\ge3e+2$.
+Then $I-s$ and $[-e-s,e-s)$ modulo $R$ both miss $[0,e)$.
+A common left kernel vector has no contribution from the first
+block's pairs. It is now supported on $I$. This interval misses
+$I-s$ and cannot contain both ends of a shifted pair, since its
+length is $e$ and the smaller circular distance of the ends is $e$.
+Thus the common kernel vanishes.
+
+For $p\ge5$ we have $(p-2)q\ge p^2-4>4p>2e$.
+For $p=3$ we have $e\le5$, which suffices if $q\ge11$.
+When $(p,q)=(3,5)$ we have $e=1$. The sole remaining pair
+$(3,7)$ gives $(R,a,b)=(21,14,9)$. For $t=0$ and $s=5,6$
+the two concatenated blocks have rank $21$ in each case,
+as checked by binary row elimination in \texttt{verify.py}.
+For other $t$ the rows and columns are just relabelled by phase.
+These calculations prove the asserted smoothness by the Jacobian
+criterion for the $R$ equations.
+
+Every smooth point has a unique geometric irreducible component.
+The two consecutive moves
+\[
+ \big(X(t),X(t+e+1)\big)\longrightarrow
+ \big(X(t+1),X(t+e+1)\big)\longrightarrow
+ \big(X(t+1),X(t+e+2)\big)
+\]
+lie on the lines just described in $W$. Each line is irreducible
+and its endpoints are smooth, so all these points are on a single
+component $C$. A simultaneous cyclic shift adds an even lift to $t$,
+and binary Frobenius fixes the displayed points. Uniqueness at those
+points proves both stability properties. The degree bound follows by
+successively intersecting with the defining hypersurfaces and using
+affine B\'ezout. At any step a component already contained in the
+next hypersurface keeps its degree. The displayed points also exclude
+containment in either of the two graphs.
+\end{proof}
+
+\section{Descent and counting}
+
+Choose a basis $\beta_0,\ldots,\beta_{R-1}$ of
+$\F_{Q^R}$ over $\F_Q$. Use the two copies of the linear change
+\[
+           X_{\lambda j}=\sum_{l=0}^{R-1}\beta_l^{Q^j}x_l,
+                       \qquad j\in\Z/R.
+\]
+The matrix is invertible. A dependence of its rows would give a
+nonzero $Q$-linearized polynomial of degree at most $Q^{R-1}$ vanishing
+on all $Q^R$ elements of the span. Under the change, $Q$-Frobenius
+on the new coordinates becomes $Q$-Frobenius followed by a cyclic
+shift on the lists, since
+$X_{\lambda j}(x^Q)=X_{\lambda(j-1)}(x)^Q$.
+By Lemma~\ref{lem:component} the inverse image $V$ of $C$ is therefore
+defined over $\F_Q$. For instance the coefficient spaces of its
+vanishing ideal in every bounded degree have Frobenius-invariant
+reduced row echelon bases. It is absolutely irreducible of dimension
+$R$ and degree $\delta\le4^R$.
+
+At an $\F_Q$-point the lists are the conjugates of the two entries
+at zero. The row of index zero is exactly $\D_d(X_0)=\D_d(Y_0)$,
+since $\lambda Aq=a,\lambda Bp=b$ modulo $R$.
+It suffices to avoid the two transformed graphs.
+Each meets $V$ in at most $\delta Q^{R-1}$ rational points.
+Indeed we can use one defining linear equation not identically zero
+on $V$ and apply B\'ezout. The bound of $d'Q^s$ points for an affine
+set of dimension at most $s$ and total component degree $d'$ follows
+by summing over components and slicing each positive-dimensional
+component by the $Q$ levels of a nonconstant coordinate.
+This induction also works for geometric components over $k$.
+
+By Cafure and Matera~\cite[Theorem 7.1]{cafure}, for
+$Q>2(R+1)\delta^2$ the number of rational points of $V$ is at least
+\[
+      Q^R-(\delta-1)(\delta-2)Q^{R-1/2}
+                     -5\delta^{13/3}Q^{R-1}.
+\]
+If $h\ge9R$ then the size hypothesis holds since
+$2(R+1)<2^{5R}$. The total relative error including the two
+graphs is at most
+\[
+       2^{-R/2}+5\cdot2^{-R/3}+2\cdot2^{-7R}<1
+       \quad (R\ge15).
+\]
+Thus there is a collision, proving the first assertion of
+Theorem~\ref{thm:main}. This argument needs smoothness only at the
+specified binary points.
+
+\section{Orders three and five}
+
+For $(p,q)=(3,5)$ write $h=h_0 t$, where $h_0$ is supported on
+$3,5$ and $\gcd(t,15)=1$. On restriction to degree $15h_0$ the
+two positions retain orders three and five, with multipliers $At$
+and $Bt$. A collision persists under extension. It suffices to treat
+$h=h_0<135$, since the first part settles the rest. These values are
+\[
+                  1,3,5,9,15,25,27,45,75,81,125 .
+\]
+At each value take $i=1,2$ and $j=1,2,3,4$ and form
+\[
+       u=5h(2i\bmod3),\qquad v=3h(2j\bmod5).
+\]
+Thus $u/h$ is $i$ modulo three and zero modulo five, and $v/h$
+is zero modulo three and $j$ modulo five. This indexes all cases.
+
+\subsection{Certificates}
+
+The file \texttt{certificates.csv} has exactly these $88$ rows.
+For the $16$ rows with $h=1,3$ we use the full field in a binary
+power basis. For $h=5,i=1$ and $h=9,j=3$ we use the subfields of
+degrees three and five respectively, on which the power is linear.
+These $22$ rows provide a modulus and two inputs directly.
+
+For each of the other $66$ rows let $H=\F_{2^h}$.
+Take $P,L$ equal to $3,5$ in either order. Use the algebra
+\[
+              E=H[U,V]/(f(U),g(V))
+\]
+where $f,g$ are monic irreducibles of degrees $P,L$ over $H$.
+This is a field of order $2^{15h}$ since the degrees are coprime.
+The given polynomials $a,b,\nu,z$ represent the inputs
+\[
+              x=a(U)b(V)+\nu(V),\qquad y=x+z(V).
+\]
+In particular the extension reaching degree $1875$ uses just fifteen
+coordinates over the base field.
+
+The verifier checks the binary modulus by repeated squaring and gcds.
+For each prime relative degree $P$ it checks
+$U^{Q^P}=U$ and $U^Q\ne U$ modulo $f$. Thus $f$ is square-free with
+factor degrees one or $P$, and cannot have only linear factors.
+The same applies to $g$. The verifier checks $x+y\notin\F_2$ and
+evaluates the four powers at $x,x+1,y,y+1$ by multiplication in
+the displayed algebra using the two relative Frobenius matrices.
+Their sum is zero in every row. These finite identities finish the
+proof of Theorem~\ref{thm:main}. \hfill$\square$
+
+
+\subsection{Finding the witnesses}
+
+We include the following derivation for reproducibility.
+The finite proof just given uses only the original four powers.
+Write $\sigma,\tau$ for the two automorphisms $x\mapsto x^{2^u}$,
+$x\mapsto x^{2^v}$, ordered so that $\sigma$ acts on $H[U]/(f)$
+with order $P$ and $\tau$ on $H[V]/(g)$ with order $L$.
+Each fixes the other field. Put $S_x=x+\sigma x$, $T_x=x+\tau x$.
+Expansion in characteristic two gives
+\[
+ \D_d(x)=x^4+x+1+S_x+T_x+(x^2+x+1)S_xT_x .
+\]
+Take $z\in H[V]/(g)$ and write
+\[
+ A=z+\tau z\ne0,\qquad c=z^2+z,\qquad
+ \mu=c/A,\qquad B=(z^4+\tau z)/A.
+\]
+Since $\sigma z=z$, the equality $\D_d(x+z)=\D_d(x)$ becomes
+\[
+               S_x(x^2+x+1+c+\mu T_x)=B .
+\]
+For $x=ba+\nu$ seek $b\ne0$ satisfying
+\[
+         b+\mu(b+\tau b)=b^2,\qquad K=B/b^3\in H .
+\]
+For $d'\in H$ it now suffices to solve
+\[
+ \begin{split}
+         (a+\sigma a)(a^2+a+d')&=K,\\
+  A(\nu^2+\nu+1+c+b^2d')&=c(\nu+\tau\nu).
+ \end{split}
+\]
+Indeed $S_x=b(a+\sigma a)$ and the second line makes the bracket
+in the preceding equation $b^2(a^2+a+d')$. The second line is
+binary affine linear. With $b=1$ and prescribed $K$ the equation
+$z^4+\tau z=K(z+\tau z)$ is binary linear as well.
+
+For $P=3$ the search tries $t'\in H\setminus\{0,1\}$,
+$J=t'^2+t'+1$, $d'=t'/J$ and $K=d'^2$.
+It takes a root $w$ of $w^3+Jw+J=0$ with
+$\sigma w=w^2+t'w$ in a cubic field. Then $a=d'w$ solves the
+first line. Indeed
+\[
+  (w^2+(t'+1)w)(d'w^2+w+1)=1
+\]
+by the cubic relation. For $P=5$ the search iterates the rational map
+$T(a)=a+K/(a^2+a+d')$. The desired roots occur among the roots of
+$T^5(a)=a$ (superscript denoting iteration), with the orientation
+selected by the Frobenius equation $\sigma a=T(a)$.
+Polynomial gcds and binary trace splitting find degree-five factors.
+
+For the last three searches of relative degree five we also try
+$b\ne1$. Here $h=5$ or $9$, $L=3$ and $B\ne0$.
+There is a unique $w$ with $w^3=B$ in the field of order $2^{3h}$,
+since $3h$ is odd. Retain $z$ if
+\[
+        P_0=(w+\mu(w+\tau w))/w^2\in H^\times .
+\]
+Then $b=P_0w$ satisfies both required conditions with $K=1/P_0^3$.
+This gives the extra freedom needed in the search.
+The generator needs no claim that the search parametrizes all
+collisions.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{cafure}
+A. Cafure and G. Matera,
+\href{https://arxiv.org/html/math/0405302v1\#S7}{Improved explicit
+estimates on the number of solutions of equations over a finite field},
+Finite Fields Appl.\ 12 (2006), 155--185, Theorem 7.1.
+\bibitem{reduction}
+\emph{Quadratic lifts of weight-four APN powers}, companion draft,
+\texttt{weight-four-reduction/reduction.tex}, section on two subfields.
+\end{thebibliography}
+\end{document}

@@ -13,6 +13,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Composite ranks, exact secant formulas and cubic-character classification | [PDF](admissible-ranks/ranks.pdf) | [Proof and checks](admissible-ranks/) | 26,305 orbit rows and 7 collisions |
 | Signed rational exponents, exact double fibers and a Poisson limit for growing coefficients | [PDF](signed-ranks/signed.pdf) | [Proof and checks](signed-ranks/) | 3,043 collisions and 529 APN cases |
 | Quadratic lifts and subfield gluing for weight four | [PDF](weight-four-reduction/reduction.pdf) | [Proof and checks](weight-four-reduction/) | 39,867 collisions and 11 periodic state proofs |
+| The remaining two-prime support in the gluing theorem | [PDF](quartic-grid/grid.pdf) | [Proof and checks](quartic-grid/) | 88 collisions through degree 1,875 |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -21,5 +22,7 @@ The product and moving-offset papers cover all three proposed structured familie
 The signed-fraction theorem gives W < 0.383q and more than q/40 exact double fibers when √q ≥ 64N³, with N and the coefficient restrictions in the [paper](signed-ranks/signed.pdf). If the larger coefficient grows and the product has logarithm o(n), the same theorem’s classes have a Poisson limit of mean 1/2.
 
 A weight-four APN support in degree 2m, m ≥ 14, has four distinct positions modulo m. A reduction to the Kasami support lifts only to that same support up to rotation. This proves the classification whenever the degree is at least 14 and its odd part is at most 53. It reduces the general weight-four problem to odd degrees ≥ 55. The subfield theorem isolates one extra support shape in gluing from two prime-index subfields.
+
+For distinct odd primes p,q and n = pqh, the remaining support {0,1,u,v} with u and v of orders p and q is excluded whenever h ≥ 9pq. For p = 3 and q = 5 it is excluded for every h.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general binomials remain open.
