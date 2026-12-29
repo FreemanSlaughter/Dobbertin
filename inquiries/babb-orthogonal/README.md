@@ -7,7 +7,7 @@ finite verification and questions under investigation.
 | Package | Research question | Status |
 |---|---|---|
 | [cfsg-cosets](cfsg-cosets/) | Which lifts of the action on unordered secants can have the [two fixed sheet counts](../../periods/cosets.tex)? | [Paper](cfsg-cosets/cosets.pdf) and 112 fiber checks |
-| `digital-discrepancy` | Which binary carry patterns and higher Walsh residues obstruct the prescribed spectra? | Planned |
+| [digital-discrepancy](digital-discrepancy/) | Which binary carry patterns and higher Walsh residues obstruct the prescribed spectra? | [Paper](digital-discrepancy/discrepancy.pdf) and 227 masks |
 | `terwilliger-sdp` | Which additional correlations distinguish the [formal enumerators](../../walsh/walsh.tex) from power rows? | Planned |
 | `birational-symmetries` | What do relative norms and the affine symmetries of monomial graphs force? | Planned |
 | `lean4` | Which algebraic and discrete steps can be checked independently in Lean? | Planned |
@@ -39,3 +39,19 @@ four-row Niho have the same projected group of order 72 with respective
 flip ranks eight and nine. The [cycle data](cfsg-cosets/samples.csv)
 illustrate the formulas. Determining which other primitive actions
 arise from secant maps remains open.
+
+## Digital discrepancy and higher Walsh layers
+
+[Propositions 1–3 and Theorems 4–7](digital-discrepancy/discrepancy.pdf)
+separate the valuation test from almost bentness. For odd $n=2k+1$
+a unit with $\lambda=k+1$ can fail APN. The smallest counterexample
+is $n=9,d=11$. The paper proves an exponential bound on the number
+of units with $\lambda\ge k$, evaluates all ratios of Gold exponents,
+and counts the minimizing masks by weight for the four almost bent families.
+
+The [227 masks](digital-discrepancy/masks.csv) certify upper bounds in
+every dimension from 31 through 257. Theorem 9 and Proposition 10 yield
+[four fourth- or fifth-bit obstructions](digital-discrepancy/layers.csv).
+Proposition 11 and Theorem 12 apply proper subfields to high-weight
+units, including four explicit examples in dimensions 51 and 57.
+Detecting small valuation alone does not settle the APN question.

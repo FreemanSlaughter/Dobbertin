@@ -1,0 +1,935 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Digital discrepancy of binary powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Digital discrepancy of binary powers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\begin{document}
+{\huge\bfseries\color{ink} Digital discrepancy of binary powers\par}
+\vspace{5pt}
+{\large\color{teal} Sparse multipliers, minimum layers and exact Walsh residues\par}
+\vspace{4pt}
+{\small Orthogonal inquiries into Dobbertin's conjecture\par}
+
+We give a quantitative exceptional-set bound for the binary weight test, an
+exact valuation for every ratio of two Gold exponents and formulas counting
+all minimum multipliers of four standard families. Two of the formulas use
+small directed graphs with independently reproducible integer certificates.
+A higher-precision Jacobi calculation gives four APN exclusions, with
+four high-weight applications by restriction. All statements about almost
+bent powers keep a necessary distinction. Divisibility of the Walsh spectrum
+alone can admit powers that fail APN.
+
+\section{The digital test and its limits}\label{notation}
+Put $q=2^n$, $M=q-1$ with $n\ge3$. Throughout $d$ is a unit modulo $M$.
+Use least nonnegative residues and write $w$ for binary weight. Define
+\[
+ e_j=[-dj]_M,\quad \ell_j=w(j)+w(e_j),\quad
+ \lambda(d)=\min_{1\le j<M}\ell_j,\qquad
+ \Delta(d)=\max_{1\le j<M}\big(w([dj]_M)-w(j)\big).
+\]
+Since $[dj]_M\ne0$, complementing its $n$ digits gives $e_j$.
+Thus $\lambda=n-\Delta$. The unit hypothesis matters at the zero
+residue. Rotating $d$ preserves the weights of both masks, and inversion
+interchanges the roles of $j$ and $e_j$.
+
+Write $\chi(x)=(-1)^{\Tr_{\F_q/\F_2}(x)}$ and
+\[
+ U(a,b)=\sum_{x\in\F_q}\chi(ax+b x^d),\qquad W(a)=U(a,1).
+\]
+For $b\ne0$ all rows are permutations of $W$ by scaling the input.
+In particular $W(0)=0$. The common 2-adic valuation of the entries is
+exactly $\lambda$ by the calculation in Section~\ref{gauss}, which also
+covers the linear case.
+
+\begin{proposition}\label{ab}
+For odd $n=2k+1$ put $h=k+1$. The power is almost bent (AB), meaning
+$U(a,b)\in\{0,\pm 2^h\}$ for all $a$ and all $b\ne0$, if and only if
+it is almost perfect nonlinear (APN) and $\lambda\ge h$. In this case
+$\lambda=h$.
+\end{proposition}
+\begin{proof}
+Orthogonality gives $\sum W^2=q^2$. The sum of $U^4$ over both arguments
+is $q^2$ times the number of ordered zero-sum quadruples in the graph.
+The $3q^2-2q$ quadruples with repetitions are precisely the pairings,
+counting each constant quadruple once. A quadruple with four different
+entries is equivalent to two disjoint pairs giving the same derivative
+value in the same nonzero direction. Consequently, after subtracting
+$q^4$ from $b=0$ and dividing by $q-1$, we have
+$\sum W^4\ge2q^3$, with equality exactly for APN.
+AB forces equality. Conversely, when $2^h$ divides every entry,
+$W^2(W^2-2q)\ge0$ termwise. Equality in the fourth moment forces each
+term to vanish. The second moment ensures at least one nonzero entry.
+\end{proof}
+
+\begin{proposition}\label{counter}
+The equality $\lambda=h$ alone fails to imply AB, already for $n=9$ and
+$d=11$. More generally $d=5/3\bmod M$ has $\lambda=h$ in every odd
+degree $n\ge5$, and fails APN for every odd multiple of three from nine on.
+\end{proposition}
+\begin{proof}
+If $d=(1+2^b)/(1+2^a)$, the positive sum
+$j+2^b j+e_j+2^a e_j$ vanishes modulo $M$. Place all its binary digits
+on the circle and carry pairs of coincident tokens to the next position.
+Each step decreases the number of tokens by one. The final string is
+nonempty and represents zero, hence is all ones. Thus $2\ell_j\ge n+1$
+by parity. This applies to $11=33/3$ and to $5/3$. At $n=9$ and $d=11$,
+$j=17$ gives $e_j=324$ and $\ell_j=5$. For $5/3$ use $j=5$ and
+\[
+ e_j=(M-25)/3=2+\sum_{i=2}^{k-1}2^{2i+1}.
+\]
+Both exponents reduce to $4$ modulo seven whenever $3\mid n$.
+On $\F_8$ the derivative in direction one is then constant.
+The independent exhaustive check in \texttt{verify.py} finds no unit
+counterexample to the equality test at $n=3,5,7$, and exactly $63$
+at $n=9$, with least representative $11$.
+\end{proof}
+
+\section{Sparse multipliers and the exceptional set}
+
+\subsection{Two translated copies of a support}
+For $0<r<n$ write $x_i$ for the cyclic digits of $d$ and
+$b_i=x_i+x_{i-r}$. For each $i$ with $b_i=2$ let $L_i$ be the smallest
+positive distance to the next position with $b\ne1$, allowing one
+full circuit. Set $C_r=\sum_{i:b_i=2}L_i$.
+\begin{proposition}\label{runs}
+One has
+\[
+ \lambda(d)\le \min\left\{n+1-w(d),\
+      n+2-2w(d)+\min_{0<r<n}C_r\right\}.
+\]
+The same bound holds with $d^{-1}$ in place of $d$. In particular,
+a disjoint cyclic translate of the support and $4w(d)\ge n+5$
+exclude AB in odd degree.
+\end{proposition}
+\begin{proof}
+The masks are $1$ and $1+2^r$. The cyclic addition of the two
+rotations cannot have all $b_i=1$, since the product is a nonzero
+residue. An outgoing carry is set at $b_i=2$, reset at $0$, and
+propagated at $1$. Hence there are exactly $C_r$ carries. Summing the
+digit equations gives output weight $2w(d)-C_r$. For disjoint supports
+$C_r=0$ and the displayed bound gives $\lambda\le(n-1)/2$.
+\end{proof}
+
+\subsection{A quantitative theorem for arbitrary supports}
+Let $H(t)=-t\log_2 t-(1-t)\log_2(1-t)$ for $0<t<1$.
+The following bound uses no distributional hypothesis on the input.
+
+\begin{theorem}\label{density}
+Fix $0<c,\alpha,\beta<1$ and suppose
+\[
+ \eta=cH(\alpha)-(1-c)(1-H(\beta))>0.
+\]
+Except for at most $2^{(1-\eta+o(1))n}$ units $d$ modulo $M$ there is a
+mask $0<j<2^{\lfloor cn\rfloor}$ of weight
+$\lfloor\alpha\lfloor cn\rfloor\rfloor$ with
+\[
+ \ell_j\le \big(c(1+\alpha)+(1-c)\beta\big)n+O(1).
+\]
+In particular, for each fixed $0<\epsilon<1/2$, outside at most
+$2^{(1-\epsilon+o(1))n}$ units,
+\[
+                  \lambda(d)\le (2-\log_2 3+\epsilon)n+O(1).
+\]
+For odd $n=2k+1$ the number of units with $\lambda\ge k$ is at most
+$2^{(5/2-\log_2 3+o(1))n}$. Each exceptional set has exponentially
+small proportion among units.
+\end{theorem}
+
+\begin{proof}
+Set $a=\lfloor cn\rfloor$, $m=n-a-3$, and let $J$ be all $a$-bit
+integers of weight $\lfloor\alpha a\rfloor$. We work with $n$ large
+enough that $m\ge1$ and $0\notin J$. On the circle $\mathbb R/\Z$ take
+all dyadic intervals of length $2^{-m}$ whose left endpoint has
+numerator of weight $\lfloor\beta m\rfloor$. On the middle half of
+each put a piecewise linear tent of height one with peak at the midpoint,
+zero at the ends. Let $f$ vanish elsewhere. Then
+\[
+ \mu=\int f=\tfrac14 2^{-m}\binom m{\lfloor\beta m\rfloor},\qquad
+ \int f^2\le\mu,\qquad \int |f'|^2\le16\cdot 2^{2m}.
+\]
+Partition the circle into equal cells about $d/M$ for $0\le d<M$.
+When $x$ is in such a cell and $j\in J$,
+the circular distance between $-jx$ and $-jd/M$ is at most
+$2^a/(2M)<2^{-m}/4$. Hence $f(-jx)>0$ places $\{-jd/M\}$ in the
+same dyadic interval. The first $m$ binary places of $e_j/M$ are
+exactly the first $m$ digits of the $n$-bit string for $e_j$, by
+repeating the string periodically. Thus such a hit gives
+\[
+             \ell_j\le\lfloor\alpha a\rfloor+\lfloor\beta m\rfloor+n-m .
+\]
+
+We bound the measure of cells with no suitable mask. Let $F=f-\mu$,
+$K=2^{3n}$ and let $F_K$ be its Fourier sum on $0<|u|\le K$.
+Parseval applied to the derivative gives
+$\|F-F_K\|_2^2\le16\cdot2^{-4n}$. For any nonzero frequency $v$ in
+$\sum_{j\in J}F_K(-jx)$ the number of contributing products $-ju=v$
+is at most $D_n=\max_{1\le r\le 2^{4n}}\tau(r)$, where $\tau$ counts
+positive divisors. Cauchy--Schwarz at each frequency and then Parseval
+give
+\[
+ \left\|\sum_{j\in J} F_K(-jx)\right\|_2^2
+       \le D_n |J|\,\|F_K\|_2^2\le D_n |J|\mu .
+\]
+Each nonzero integer multiplication preserves Lebesgue measure. The
+squared norm of the sum of tails is at most $16 |J|^2 2^{-4n}$.
+Since the full centered sum equals $-|J|\mu$ on every failed cell,
+their total measure is at most
+\[
+              \frac{2D_n}{|J|\mu}+\frac{32\cdot 2^{-4n}}{\mu^2}.
+\]
+For any fixed $\delta>0$, $r+1\le p^{\delta r}$ for $r\ge0$ and
+$p\ge2^{1/\delta}$. For each of the finitely many smaller primes the
+ratio has finite supremum over $r$. Multiplication proves
+$\tau(u)\le C_\delta u^\delta$, so $D_n=2^{o(n)}$.
+For $t=i/N$, $2^{NH(t)}/(N+1)\le\binom Ni\le2^{NH(t)}$ by taking
+the modal term of the binomial law of parameter $t$. Thus
+$|J|\mu=2^{(\eta+o(1))n}$ and $\mu\ge2^{-m}/4$. Multiplying the
+measure bound by $M$ proves the first claim.
+
+Take $\alpha=\beta=1/3$. Then $1-H(1/3)=5/3-\log_2 3$.
+Choosing $c=1-H(1/3)+\epsilon$ gives the second claim. For the third
+take $a=\lfloor n/6\rfloor-4$ in the proof. Bounded changes preserve
+the exponential rates, and the score is at most $n/3+a+2<k$.
+Finally $\varphi(M)/M=\prod_{p\mid M}(1-1/p)\ge1/\tau(M)$.
+\end{proof}
+
+For fixed $0<\eta<H(1/3)$, the choice $1/3$ minimizes the score exponent in this
+argument. Indeed the score exponent minus $\eta$ is
+$1+c(\alpha-H(\alpha))+(1-c)(\beta-H(\beta))$, and $t-H(t)$ has
+its unique minimum at $1/3$ by differentiation. The proof concerns
+the digital bound. It gives no upper bound on the number of APN
+powers with smaller valuation.
+
+\section{An exact valuation for all ratios of Gold exponents}
+\label{gold}
+Assume $n=2k+1$. The numbers $1+2^a$ are units modulo $M$, since
+the order of two at any prime dividing $M$ is odd. Indices are taken
+modulo $n$. The APN classification of these ratios is treated separately
+in \cite{ratios}. Here the question is their complete digital valuation.
+
+\begin{theorem}\label{allgold}
+For $d=(1+2^b)/(1+2^a)$ and $g=\gcd(n,a,b)$ one has
+\[
+ \lambda(d)=
+ \begin{cases}
+ n & b\equiv\pm a\pmod n,\\
+ (n+g)/2 & \text{otherwise}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+In the first case $d$ is a power of two. Otherwise consider the
+positive token sum in Proposition~\ref{counter}. At position $i$
+write $s_i$ for the initial count and $c_i$ for the total number of
+carries out of it. The final all-ones string gives
+\[
+                s_i=1+2c_i-c_{i-1},\qquad
+                2\ell_j=n+\sum_i c_i .
+\]
+In each residue class modulo $g$ the sum of the $s_i$ is even, because
+each input token occurs together with its translate by $a$ or $b$.
+Each such class has odd length $n/g$. Summing the first formula on
+each class shows that every class has odd total outgoing carries.
+This proves the lower bound.
+
+If $a=0$, rotate the output to use the exponent $1+2^b$. The shift
+by $b$ has $g$ cycles of odd length $n/g$. Take alternate positions
+in each cycle, leaving a gap, for a total of $(n-g)/2$ positions
+disjoint from their translates. Their mask attains the bound.
+Inversion handles $b=0$.
+
+Suppose $a,b$ are nonzero and distinct up to sign. To attain the bound
+prescribe $c_i=1$ for $0\le i<g$, zero elsewhere. We need initial
+degree three at $0$, two at $1,\ldots,g-1$, zero at $g$, and one
+elsewhere. Regard the positions as vertices, and allow the edges
+$\{i,i+a\}$ and $\{i,i+b\}$ for each $i$. These are all distinct
+because $n$ is odd and the two steps differ up to sign. Choosing an
+$a$-edge puts a bit in $e$ and choosing a $b$-edge puts a bit in $j$.
+The desired degrees imply $(1+2^a)e+(1+2^b)j\equiv0\bmod M$ by
+the carry equations. The total number of chosen edges is
+$(n+g)/2<n$, so neither mask is all ones. Neither can be zero, since
+then both must vanish. Thus $e=e_j$.
+
+The graph has $g$ connected components, all translates of the graph on
+$\Z/(n/g)$ with steps $a/g,b/g$. The steps generate this cyclic
+group. In one component we need a vertex of degree three and a
+different vertex omitted. In each other component one vertex needs
+degree two. All unspecified degrees are one. The following construction
+on any odd cyclic group of order $N$, with two nonzero generating
+steps $A,B$ distinct up to sign, finishes the proof. Translate the
+marked vertex to $0$.
+
+\paragraph{One double vertex.}
+Take the cycles of step $A$ as rows. The step $B$ acts on these
+rows in a single cycle. In the row of $0$, take both edges incident
+to $0$ and match the remaining even path consecutively. Pair the
+other rows consecutively in their cyclic order. For each pair take
+one $B$-edge between them and match each remaining row path
+consecutively. This includes the case of a single row.
+
+\paragraph{A triple vertex and an omission, with several rows.}
+If the omission lies in the row of $0$, take both $B$-edges from $0$
+to the adjacent rows. Match internally the row of $0$ minus the
+omission and each adjacent row minus the endpoint used. Pair the
+remaining rows as before. If the omission lies in a different row,
+match its remaining path internally. Pair all other rows consecutively
+in the order left after removing that row. In the pair containing $0$,
+choose the cross edge through $0$, then take both incident $A$-edges
+there and match the remaining path. All other affected rows have one
+cross endpoint and admit the same path matching as before.
+
+\paragraph{A triple vertex and an omission, with one row.}
+Here $A$ is a unit. Rescale to step one, and reflect if needed so
+the omitted vertex $s$ is even in $1,\ldots,N-1$. Take the odd
+representative $b=2u+1$ of the two signs of the other step, so
+$3\le b\le N-2$. Write $N=2K+1$. For $s<N-1$ join $0$ to
+$1,N-1,b$. For $s=N-1$ join it to $1,b,N-b$. In either case it
+remains to match $2,\ldots,N-2$ with the odd vertex $b$ and some
+even vertex $2t$ removed.
+
+Start with pairs $(2i,2i+1)$, $1\le i\le K-1$. On these indices use
+the directed moves $i\mapsto i-1$ and $i\mapsto i+u$ whenever the
+result is in range. From $u$ one reaches every index. Decreasing
+covers $1,\ldots,u$, and every larger $i$ follows from $i-u$.
+Take a simple path from $u$ to $t$. For each step $i\to j$ pair
+$2i$ with $2j+1$, using difference $-1$ or $b$, and retain all
+pairs off the path. This leaves exactly $2u+1$ and $2t$ unused.
+\end{proof}
+
+\section{Counting the minimum masks}\label{profiles}
+For $\lambda=h$ define the polynomial
+\[
+ \PP_d(X)=\frac1n\sum_{\ell_j=h}X^{w(j)} .
+\]
+Rotation of $d$ leaves $\PP$ unchanged and
+$\PP_{d^{-1}}(X)=X^h\PP_d(X^{-1})$. The next results give its
+coefficients in four standard families directly from their digital
+structure.
+
+\begin{theorem}\label{kas}
+Let $\gcd(n,a)=1$. For Gold $d=1+2^a$ one has $\PP_d=X^k$.
+For Kasami $d=1-2^a+2^{2a}$ let $1\le t\le k$ satisfy
+$2at\equiv\pm1\bmod n$. Then
+\begin{gather*}
+ \PP_d=X^t R_{k-t}(X),\qquad R_0=R_1=1,\quad R_2=1+X+X^2,\\
+ R_m=R_{m-1}+X R_{m-2}+X^3R_{m-3}\quad(m\ge3).
+\end{gather*}
+In both cases $\lambda=h$.
+\end{theorem}
+\begin{proof}
+For Gold, equality requires $w([dj]_M)=w(j)+k$, at most both
+$2w(j)$ and $2k$. Hence $w(j)=k$, with no carry. The selected
+positions form a maximum independent set in an odd cycle of step
+$a$. These sets have one gap of three and the others of two, giving
+$n$ choices, also when $n=3$.
+
+For Kasami use the ratio $(1+2^{3a})/(1+2^a)$ and
+Theorem~\ref{allgold}. Replacing $a$ by $-a$ rotates $d$, so take
+$a^{-1}=s=2t\bmod n$. A minimum has one carry. Rotate the masks
+to place that carry at zero, then index the positions by $ia\bmod n$.
+The unique carry makes the original rotation orbit have length $n$.
+Write $u_i,v_i$ for the bits of $e_j,j$ in this order. We need
+\[
+ u_i+u_{i-1}+v_i+v_{i-3}=1+2\mathbf1_{i=0}-\mathbf1_{i=s}.
+\]
+Conversely this equation gives the required masks as in the preceding
+proof, counting a loop twice if $3a=0$. Put
+$z_i=u_i+v_i-v_{i-1}+v_{i-2}$. Then $z_i+z_{i-1}$ is the left
+side. Odd cycle length gives a unique rational solution, explicitly
+\[
+ z_i=
+ \begin{cases}
+ 2\text{ for even }i,\ -1\text{ for odd }i & 0\le i<s,\\
+ 1\text{ for even }i,\ 0\text{ for odd }i & s\le i<n.
+ \end{cases}
+\]
+Every odd $i<s$ forces $v_{i-1}=1$ and $u_i=v_i=v_{i-2}=0$.
+Thus $v_0,v_2,\ldots,v_{s-2}$ give $t$ compulsory ones and
+$v_{n-1}=0$. At $0$ set $u_0=1-v_{n-2}$. The other even
+indices below $s$ have $u_i=0$, and $u_s=v_s=0$. For $s=n-1$
+this completes the unique solution. Otherwise $u_{s+1}=v_{s+1}=0$.
+
+Read the pairs of indices $(s+2,s+3),\ldots,(n-3,n-2)$.
+For each pair start with the preceding two $v$-bits and require
+$u_i=z_i-v_i+v_{i-1}-v_{i-2}$ to be binary. On the states
+$00,10,11$ the transition matrix, weighting each new one of $v$
+by $X$, is
+\[
+ B=\begin{pmatrix}1&X&X^2\\1&0&0\\0&X&0\end{pmatrix}.
+\]
+Indeed $00$ permits all three pairs, $10$ only $00$, and $11$ only
+$10$. All three states permit the last bit $v_{n-1}=0$.
+With $m=k-t\ge1$ this gives $R_m=(1,0,0)B^{m-1}\mathbf1$.
+The initial values and the recurrence follow by multiplication,
+using $B^3=B^2+XB+X^3I$ and checking $m=3$ separately.
+\end{proof}
+
+\subsection{Two finite carry graphs}
+\begin{theorem}\label{graphs}
+For Welch $d=2^k+3$ and Niho
+$d=2^k+2^{[-4^{-1}]_n}-1$ one has $\lambda=h$.
+For Niho,
+\[
+ \PP_d(X)=
+ \begin{cases}
+ 2X^2(1+X)^{r-1}-X^2 & n=4r+1,\\
+ X(1+X)^{r+1}-X^2 & n=4r+3.
+ \end{cases}
+\]
+For Welch, $\PP_d=[y^k]N(y,X)/D(y,X)$, where
+\begin{align*}
+ D&=(1-Xy)(1-Xy^2-X^3y^4-X^5y^6-X^8y^8),\\
+ N&=1+X-X^2y-2X^2y^2+X^3y^3+(X^3-X^4)y^4\\
+  &\hspace{11mm}{}+X^5y^5+X^7y^7-(X^8+X^9)y^8+X^{10}y^9 .
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+The proof uses a finite integer check specified below. First both
+powers are units. A common prime factor for Welch would have
+$2^k=-3$ and $2^{2k+1}=1$, hence divide $17$, where two has order
+eight. For Niho put $a=4^{-1}\bmod n$ and $v=2^a\bmod M$, so
+$v^4=2$ and $v^2d=1+v-v^2$. A common prime would give $v^2=v+1$
+and $2=v^4=3v+2$, hence divide three. Neither prime divides $M$
+in odd degree.
+
+Use bits $x_i$ for $j$, $y_i$ for the positive residue of the
+product (rotated by $v^2$ in the Niho case). For Welch index the
+ordinary bit positions by $ik\bmod n$. Multiplication by two shifts
+this index by $-2$. The three shifts in $d$ are $0,-2,1$. Rotating the output to
+use $0,2,3$ gives
+\[
+       x_i+x_{i-2}+x_{i-3}+c_{i+2}=y_i+2c_i.                 \tag{W}
+\]
+For Niho order positions by $ia\bmod n$, giving
+\[
+       x_i+x_{i-1}-x_{i-2}+c_{i-4}=y_i+2c_i.                 \tag{N}
+\]
+Here and below indices are cyclic. For clarity, if the difference
+of the raw product digits and the proposed output digits in ordinary
+order is $A_i$, the unique cyclic carry is
+\[
+ c_i=\frac{1}{M}\sum_{t=0}^{n-1}2^{n-1-t}A_{i-t}.
+\]
+It solves $2c_i-c_{i-1}=A_i$ and is integral whenever the two
+strings agree modulo $M$, since each numerator is a rotated sum.
+Conversely the equations imply the modular identity.
+
+The carry is a convex combination of the $A_i$. In (W) the
+endpoints $-1,3$ require constant extreme digits, excluded by
+$0<j<M$. Thus $c_i\in\{0,1,2\}$. In (N) the endpoints $-2,2$
+would require the raw digits $x_i+x_{i-1}-x_{i-2}$ to be
+identically $-1$ or identically $2$, both impossible since their
+average lies in $[0,1]$. Thus $c_i\in\{-1,0,1\}$.
+
+At step $i$ use the states
+\[
+ \begin{array}{ll}
+ \mathrm W & (x_{i-3},x_{i-2},x_{i-1}\,;\,c_i,c_{i+1}),\\
+ \mathrm N & (x_{i-2},x_{i-1}\,;\,c_{i-4},c_{i-3},c_{i-2},c_{i-1}).
+ \end{array}
+\]
+Append the next input bit and next carry, removing the oldest of each.
+Keep an edge precisely when the corresponding equation gives
+$y_i\in\{0,1\}$. Its input weight is $x_i$ and its cost is
+$w_i=1+2(x_i-y_i)$. A closed walk of length $n$ with nonconstant
+input is exactly the data for one mask with a marked starting position.
+In particular the input bits determine the output uniquely because
+the exponent is a unit, and the carries are then unique.
+The total cost equals $2\ell_j-n$.
+
+Discard edges between strongly connected components. Discard a component
+if it has no odd closed walk, or if its input histories never show both
+digits. All admissible walks of odd length remain. Give each retained
+vertex initial label $p=0$. Repeat the update
+$p(v)\leftarrow\min(p(v),p(u)+w)$ over all edges $u\to v$ once per
+retained vertex. The finite check verifies
+\[
+                    w+p(u)-p(v)\ge0
+\]
+on every retained edge. These reduced costs give the same closed sums.
+Thus $2\ell_j-n\ge1$ by parity. To count walks of cost one, form
+matrices $A_0,A_1$ by adding $X^{x_i}$ to entry $(u,v)$ for each
+edge of the indicated reduced cost. There must be exactly one edge
+of cost one. Consequently with $z$ the length variable we have
+\[
+ F(z,X)=z\tr\!\big(A_1(I-zA_0)^{-1}\big),\qquad
+                     \PP_d=[z^n]F(z,X)                      \tag{1}
+\]
+if the coefficient is nonzero. Indeed the trace starts the walk at
+its unique positive edge. There are $n$ choices of its position
+in the indexed word. A nontrivial period would repeat the positive
+edge. Constant input cannot contribute for $n>1$, since it gives
+a constant output (zero or all ones) and total cost divisible by $n$.
+
+\paragraph{Finite certificate.}
+The following are the graph sizes and degrees of the comparisons.
+Here $r_0$ is the number of retained vertices.
+\[
+\begin{array}{lrrrrr}
+\toprule
+ &\text{Vertices}&\text{Edges}&r_0&\text{Retained edges}&
+       \text{Last degree}\\
+\midrule
+ \mathrm W &72&144&48&96&67\\
+ \mathrm N &324&648&154&308&161\\
+\bottomrule
+\end{array}
+\]
+For (W) the asserted rational identity is $F=zN(z^2,X)/D(z^2,X)$.
+For (N) it is $F=zN_*(z^2,X)/D_*(z^2,X)$ with
+\begin{align*}
+ D_*&=(1-y)(1-(1+X)y^2),\\
+ N_*&=1+X-y-(1+3X)y^2+(1+2X+X^3)y^3 .
+\end{align*}
+The adjugate formula bounds the numerator and denominator degrees in
+$z$ of (1) by $r_0$. Thus multiplication by the proposed denominator
+and comparison with the proposed numerator through degree $r_0+19$
+or $r_0+7$, respectively, proves equality. The true denominator has
+constant term one. The functions \texttt{automaton} and
+\texttt{check\_language} in \texttt{verify.py} perform these checks
+with integer coefficients. They enumerate states by Cartesian products,
+find reachability with length parity by breadth-first search, verify
+every reduced cost and propagate counts from the end of each cost-one
+edge back to its source along cost-zero edges. This is a finite check
+of the rational identities for all lengths.
+
+Expanding $N_*/D_*$ gives the displayed Niho formulas. For instance
+one can sum the two formulas over $r\ge1$ and $r\ge0$ respectively
+with factors $y^{2r}$ and $y^{2r+1}$, then add the constant term
+$1+X$. Both formulas are nonzero. For Welch substitute $X=T^2$,
+$y=u/T$ in $N/D$. The resulting series in $T$ starts with
+\[
+ \frac{1+Tu}{1-u^2}
+ +T^2\left(1+\frac{u^4}{1-u^2}+\frac{u^4}{(1-u^2)^2}\right)
+ +T^3\left(\frac{u^5}{1-u^2}+\frac{u^5}{(1-u^2)^2}\right)
+ +O(T^4).
+\]
+All denominator terms have nonnegative $T$-degree and their constant
+term in $u$ is one. Thus the least input weight is $\lceil k/2\rceil$
+with coefficient one. For $k\ge4$ the next coefficient is
+$\lfloor k/2\rfloor$. This proves nonvanishing and the asserted
+valuation.
+\end{proof}
+
+\begin{corollary}\label{recognition}
+For odd $n\ge11$ the unordered pair
+$\{\PP_d(X), X^h\PP_d(1/X)\}$ distinguishes the four standard types
+Gold, Kasami, Welch and Niho, with the following conventions.
+All Gold indices have the same profile. Kasami index $\pm1$ is Gold.
+Every other Kasami index is recovered up to sign.
+This is a distinction within the list, with no assumption that a
+matching polynomial characterizes a power among all units.
+\end{corollary}
+\begin{proof}
+First compare direct profiles. Each starts with coefficient one.
+For Kasami the first degree is $t$, determining $a$ up to sign.
+The following coefficient is $k-t-1$ for $k-t\ge1$ by the recurrence.
+Gold starts at $k$. Welch begins at $\lceil k/2\rceil$ with next
+coefficient $\lfloor k/2\rfloor$, differing by one from the Kasami
+possibility. Niho at $n=4r+1$ starts at two with next coefficient
+$2r-2$ versus $2r-3$ for Kasami. At $n=4r+3$ it starts at one with
+next coefficient $r$ versus $2r-1$. These Niho degrees are smaller
+than the first Welch degree in the stated range.
+
+It remains to compare a direct type to a reversed one of another
+label. Write $m=k-t$ for Kasami, allowing $m=0$ for Gold.
+By induction on the recurrence,
+$\deg R_m\le m$ and $[X^m]R_m$ is one except for $m\equiv1\bmod3$,
+when it is zero. Also $[X^{m-1}]R_m$ at $m=3u,3u+1,3u+2$ is
+$u,2u+1,u+1$ respectively. In particular the reversed polynomial
+starts at one or two, ruling out a direct Welch polynomial.
+Two Kasami labels (including Gold) with equal total mass must have
+equal $m$, or $\{m,m'\}=\{0,1\}$, since $R_m(1)$ increases strictly
+from $m=1$. In the latter case the direct monomials have degrees
+$k,k-1$, while the reversed ones have degrees one and two.
+
+For $n=4r+1$ the reversed Niho polynomial starts with coefficient
+two, unlike any direct one. For $n=4r+3$ its first degree is $r$
+with next coefficient $r+1$. Direct Welch starts at $r+1$, and
+a Kasami polynomial starting at $r$ would have next coefficient $r$.
+This exhausts the comparisons.
+\end{proof}
+
+\section{More Walsh bits from integer binomials}\label{gauss}
+We give the digit calculation in detail to specify what the finite
+checks use. Work in the integers of the unramified extension of
+$\mathbb Q_2$ with residue field $\F_q$. For $x\ne0$ write $[x]$
+for the unique $M$th root of unity reducing to $x$, and put $[0]=0$.
+Uniqueness follows by simple-root lifting. Products and Frobenius
+commute with these lifts. Define
+\[
+ G(j)=\sum_{x\ne0}\chi(x)[x]^{-j},\qquad
+ g_j=2^{-w(j)}G(j)\quad(0<j<M).
+\]
+Frobenius permutes the summands, so $G(j)\in\mathbb Z_2$ and $G(2j)=G(j)$.
+Multiplicative Fourier inversion gives $\chi(x)=M^{-1}\sum_{j=0}^{M-1}
+G(j)[x]^j$ for $x\ne0$. Applying it twice, using $G(0)=-1$, gives
+\begin{equation}\label{fourier}
+             M W(a)=q+\sum_{j=1}^{M-1}G(j)G(e_j)[a]^{e_j},
+                    \qquad a\ne0 .
+\end{equation}
+
+\begin{theorem}\label{jacobi}
+For each $0<j<M$ the quantity $g_j$ is a 2-adic unit. For odd $n$
+and precision $P=2^b$, $b\ge2$, all the units modulo $P$ are computed
+by the following integer recursion. Put $T=P/2$ and $H_1=1$.
+Extend $H_j$ by cyclic rotation of its binary argument, and for
+$j=1+v$ with $v>0$ even set
+\[
+ J_v\equiv M\!\!\sum_{\substack{0\le i\le T(M-v)\\i\equiv T\bmod M}}
+                   \binom{T(M-v)}{i}\pmod P,\qquad
+ H_j=H_v/J_v .
+\]
+Then, with $r$ the inverse of $n$ modulo $P/2$,
+\[
+                  g_1\equiv H_{M-1}^{-r},\qquad
+                  g_j\equiv g_1^{w(j)}H_j\pmod P .
+\]
+In particular one needs only levels $\ell_j<\lambda+b$ in
+\eqref{fourier} to compute $W$ modulo $2^{\lambda+b}$.
+\end{theorem}
+\begin{proof}
+Grouping the product $G(1)G(v)$ by the nonzero sum of its inputs gives
+$G(1)G(v)=J_vG(1+v)$ with
+\[
+             J_v=\sum_{x\ne0,1}[x]^{-1}[1+x]^{-v}.
+\]
+Pairs with zero sum contribute zero since $1+v<M$. Modulo two the
+sum selects the coefficient of $X$ in $(1+X)^{M-v}$ by summing
+$X^{-1}(1+X)^{M-v}$ over the nonzero field elements. This coefficient
+is odd. Induction on weight gives $G(j)=G(1)^{w(j)}H_j$ with $H_j$
+a unit, interpreting the recursion first in the 2-adic ring.
+Also $G(1)G(M-1)=q$. Indeed taking the first input to be $t$ times
+the second leaves an inner sum of $\chi((1+t)x)$ over nonzero $x$,
+equal to $M$ at $t=1$ and $-1$ otherwise, weighted by $[t]^{-1}$.
+Hence $G(1)^n H_{M-1}=q$, so $G(1)$ has valuation one and
+$g_1^n H_{M-1}=1$. Euler's theorem for units modulo $P$ proves the
+root formula.
+
+If two lifts agree modulo two, raising both to $T$ gives agreement
+modulo $P$ by repeated squaring. Substitute $x=y^T$ in the Jacobi
+sum and replace $[1+x]$ by $(1+[y])^T$ modulo $P$, using exponent
+$M-v>0$ in place of $-v$. Now $y=1$ can be included, and summation
+over nonzero $y$ gives exactly the stated binomials. For computation
+the odd part $F(u)$ of $u!$ satisfies
+\[
+ F(u)=F(\lfloor u/2\rfloor)\prod_{\substack{i\le u\\i\ \mathrm{odd}}}i,
+ \quad F(0)=1,\qquad \ord_2(u!)=u-w(u).
+\]
+The valuation follows by summing the floors of the successive halves.
+The product modulo $P$ uses complete periods and a prefix table.
+Thus no division by a nonunit occurs. The truncation follows from
+the valuation of each product of Gauss sums.
+\end{proof}
+
+To see the exact common valuation stated in Section~\ref{notation},
+note that $\lambda\le n$ from $j=1$. Divide \eqref{fourier} by
+$2^\lambda$ and reduce modulo two. The minimum monomials have
+distinct exponents between one and $M-1$ because $d$ is a unit.
+A constant term can occur when $\lambda=n$. The resulting nonzero
+polynomial has degree less than $M$, so cannot vanish on all of
+$\F_q^*$. This proves the claim in every dimension, since the unit
+proof itself did not require odd $n$.
+
+\subsection{Trace table and an independent transform}
+At prime $n$, each nonzero index $j<M$ has binary orbit of length
+$n$. For a primitive $\gamma$ sum a complete orbit in
+\eqref{fourier} using
+$T_i=\sum_{r=0}^{n-1}[\gamma]^{i2^r}$ with $i$ modulo $M$.
+For clarity the table can be built without finding a primitive
+lift in a polynomial quotient. Start with a monic binary primitive
+polynomial $p$ of degree $n$, with coefficients read as integers.
+Repeat $b-1$ times the operation
+\[
+        p_{\rm new}(Z^2)=(-1)^n p(Z)p(-Z).
+\]
+This squares all roots. The initial simple roots lift by Hensel's
+lemma, and after these squarings they agree modulo $P$ with the
+Teichm\"uller roots in some order. Compute their power sums by
+Newton's identities and the polynomial recurrence. Explicitly for
+$p=\sum c_j X^j$ after the iterations, $T_0=n$ and
+\[
+ T_r=-r c_{n-r}-\sum_{i=1}^{r-1}c_{n-i}T_{r-i}\quad(1\le r<n),
+ \qquad
+ T_r=-\sum_{i=1}^{n}c_{n-i}T_{r-i}\quad(r\ge n).
+\]
+These follow by expanding the logarithmic derivative at infinity.
+Consequently at $a=\gamma^s$ each orbit with representative $j$
+contributes $2^{\ell_j-\lambda}g_j g_{e_j} T_{s e_j}$ to
+$M W(a)/2^\lambda$ modulo $P$.
+
+The verifier certifies the primitive polynomial by a complete cycle of
+multiplication by its residue $X$. It also evaluates the ordinary
+binary Walsh--Hadamard transform on the polynomial basis, using trace
+bits from direct field squaring. The transform index corresponding to
+$\gamma^s$ has bit $i$ equal to $\Tr(\gamma^{s+i})$. Comparing one
+entry per binary orbit suffices since $W(a^2)=W(a)$. This second
+calculation uses neither Jacobi sums nor the lifted trace table.
+
+\section{A sharp two-moment test on residue classes}\label{envelope}
+Let $n=2k+1$ and $\lambda\le k$. Write $B=2^{k-\lambda}$,
+$z_a=W(a)/2^\lambda$. Under APN, Section~\ref{notation} gives
+\[
+        S=\sum_a z_a^2=2qB^2,\qquad T=\sum_a z_a^4=8qB^4.
+\]
+Fix $P=2^b$. Omit $a=0$, where $z_0=0$, and combine opposite residue
+classes into bins $0\le r\le P/2$ of size $c_r$. Discard empty bins before taking any minima. Let
+$\mathcal Y_r$ consist of $(r+iP)^2$ for $i\in\Z$ with
+$|r+iP|\le q/2^\lambda$.
+
+\begin{proposition}\label{lp}
+For any real $A$ a necessary APN condition is
+\[
+       L(A):=AS-T+\sum_r c_r\min_{y\in\mathcal Y_r} y(y-A)\le0.
+\]
+Allow each bin to be split into arbitrary nonnegative real masses
+on its possible squares, preserving the mass in each bin.
+If $S$ is attainable, the largest $L(A)$ is exactly the minimum
+possible fourth moment minus $T$ in this relaxation.
+\end{proposition}
+\begin{proof}
+Each actual entry contributes at least the indicated minimum, proving
+the inequality. For the optimization, start each bin at its smallest
+square. Moving all its mass across adjacent squares $x<y$ gains
+$c_r(y-x)$ in second moment and costs $x+y$ per unit gain in fourth
+moment. Slopes increase strictly within the bin. Fill the required
+gain in order of increasing slope, splitting the last step as needed.
+This is feasible since every earlier step in a given bin is already
+complete. If $A$ is the last slope, every square used minimizes
+$y(y-A)$ in its bin by the signs of its successive differences.
+One can take $A=0$ when no gain is needed. The constructed value
+therefore achieves the lower bound, proving both optimality claims.
+\end{proof}
+
+\subsection{Exact exclusions at four and five bits}
+In the four rows below $P=4B$. The column $R$ counts the binary
+orbits needed in the Jacobi sum. The two gaps are the optimal
+$L(A)$ at precision $P/2$ and $P$, respectively. The displayed
+slope is for $P$.
+\[
+\begin{array}{rrrrrrrr}
+\toprule
+ n&d&\lambda&b&R& A &\text{Coarse gap}&\text{Fine gap}\\
+\midrule
+ 17&10959&6&4&39&146&-101936832&55644672\\
+ 17&13035&5&5&38&562&-1647856512&869751552\\
+ 19&44445&7&4&76&146&-406741632&215730560\\
+ 19&44885&6&5&79&562&-6592410624&3429980928\\
+\bottomrule
+\end{array}
+\]
+These are finite computer-assisted exclusions of APN. The complete
+signed residue counts, including $a=0$, are in \texttt{histograms.csv}.
+The file \texttt{layers.csv} records both slopes and gaps and also
+the gap at $A=10B^2$, corresponding to the score of \cite{walsh}.
+That fixed score also rejects all four at the finer precision.
+
+The comparison at one fewer bit has a precise meaning. Both moment
+equalities are feasible with real splitting there. Indeed $P/2=2B$
+and $r\le B$ for the coarse classes. The initial sum of squares
+$S_0\le qB^2$ can also be increased to $S$ by interpolating all
+entries toward $(r+4B)^2$, within the allowed range. These latter
+squares sum to more than $S$, and the cost in fourth moment at $S$
+is at least $16B^2(S-S_0)>T$. Interpolate between this allocation
+and the minimizing one, whose gap is negative. This argument leaves
+integrality, odd moments and orbit counts unconstrained.
+
+For both precisions the primal computation can restrict to the
+five representatives $r+iP'$ with $-2\le i\le2$, where $P'$ denotes
+the chosen modulus. The verifier checks that all are in range, that
+$\max_r r^2\le A\le10B^2$ at the final slope, and that the greedy
+value equals the dual bound. Omitted representatives have absolute
+value at least $5B$ and positive dual cost, while $i=0$ gives
+nonpositive cost. Thus this truncation certifies the optimum for
+the full relaxation. Every computation uses integers.
+
+\section{High-weight applications and the scope of the checks}
+
+\subsection{Units above a failed row}
+If $n_0\mid n$ and $d\equiv d_0\bmod(2^{n_0}-1)$, a failed APN test
+for $d_0$ in dimension $n_0$ excludes $d$ in dimension $n$. Indeed
+restriction to that subfield preserves the failed derivative fiber.
+
+For a template of order $\ell$ with polynomials $P_1,Q_1$ use
+$s=\max(\deg P_1,\deg Q_1)$, $H=\max(\|P_1\|_1,\|Q_1\|_1)$ and
+$L=s+\ell\log_2 H$ as in \cite{templates}. Assume
+$\gcd(\ell,n)=1$ and a unit denominator upon evaluation at
+$\rho=2^{[\ell^{-1}]_n}$ modulo $M$.
+A signed weight counts the fewest terms $\pm2^i$ representing a
+residue. In all the following tests powers are taken up to rotation
+and inversion.
+
+\begin{proposition}\label{lifts}
+Each row below fails APN by the indicated calculation of
+Section~\ref{envelope}. Each has no representation as a ratio of
+signed sums with at most six terms in total, and none by any
+template satisfying $4(L+\ell)\le n$. The last four columns give
+the ordinary and signed weights of $d$ and its inverse.
+\[
+\begin{array}{rrrrrrrr}
+\toprule
+ n_0 &d_0&n&d&w&w'&w_\pm&w'_\pm\\
+\midrule
+17&10959&51&1888342043167513&28&25&19&19\\
+17&13035&51&1617549738192986&26&27&19&18\\
+19&44445&57&113857291179462431&28&29&17&20\\
+19&44885&57&113857291179462871&26&29&18&20\\
+\bottomrule
+\end{array}
+\]
+\end{proposition}
+\begin{proof}
+The finite verifier checks the residue conditions and the following
+three exhaustive tests. For signed weight, cancel opposite digits and
+carry repeated equal digits cyclically until each digit is in
+$\{-1,0,1\}$. This never increases the term count. If $x_i$ are
+the ordinary digits, the signed digits $u_i$ must satisfy
+$u_i-x_i+c_{i-1}=2c_i$ with cyclic carries of absolute value at most
+two, by the carry formula in Theorem~\ref{graphs}. The verifier
+tries each initial carry, propagates the minimum sum of $|u_i|$ for
+each current carry, and enforces return to the initial carry.
+
+For a short ratio, after cancellation and carrying, multiply the
+congruence by a common signed power of two to set one numerator term
+to $+1$. Up to five other terms remain, with at most one chosen sign
+in each of the $n-1$ remaining numerator positions and $n$ denominator
+positions (weighted by $d$). Order these positions. Store the sums of
+up to two terms, keeping the least possible last index for each sum.
+For each ordered suffix of up to three terms, check for a stored
+prefix ending strictly before the suffix that cancels it and the
+constant. This tests every possibility and finds none.
+
+Finally $\rho^\ell=2\bmod M$. Reducing each polynomial modulo
+$X^\ell-2$ gives a coefficient vector of length $\ell$ of norm at most
+$2^{s/\ell}H=2^{L/\ell}$. If $4(L+\ell)\le n$, this norm is an integer
+$u$ with $(2u)^{4\ell}\le 2^n$. The verifier enumerates the entire
+integer ball in the $1$-norm for each $1\le\ell\le n/4$ coprime to $n$,
+keeping only unit values in the resulting set $V$. It tests
+$2^i d y\notin V$ for every $y\in V$ and $0\le i<n$. Swapping the
+two polynomials covers inversion because $d$ is a unit. The test even
+allows even constant coefficients. All four records, including
+inverse values and run counts, are in \texttt{lifts.csv}.
+\end{proof}
+
+There is also a counting statement beyond any fixed support bound.
+\begin{theorem}\label{many}
+Fix one of the four failed rows $(n_0,d_0)$ in
+Section~\ref{envelope}. Along odd multiples $n$ of $n_0$ there are
+$2^{n-o(n)}$ units reducing to $d_0$ that simultaneously
+\begin{enumerate}
+\item have both ordinary weights, for $d$ and $d^{-1}$, between
+$n/3$ and $2n/3$,
+\item admit no ratio of two signed sums with a unit denominator and
+at most $n/6$ terms in total, and
+\item admit no template with $4(L+\ell)\le n$.
+\end{enumerate}
+All such units fail APN.
+\end{theorem}
+\begin{proof}
+The reduction map on units is onto by the Chinese remainder theorem,
+lifting separately at each prime power and imposing one at any
+additional primes. The fiber has size
+$\varphi(M)/\varphi(2^{n_0}-1)=2^{n-o(n)}$ by the divisor bound
+of Theorem~\ref{density}. The exceptional ordinary weights remove at
+most $4(n+1)2^{nH(1/3)}$ entries, including the inverses.
+
+For signed sums combine equal positions as in Proposition~\ref{lifts}.
+There are $2n$ slots between the two masks, each used at most once.
+The number of possibilities is therefore at most
+\[
+ \sum_{i\le n/6}\binom{2n}{i}2^i
+ \ \le\ (2n+1)\,2^{n(2H(1/12)+1/6)}.
+\]
+The exponent coefficient is less than one because $12^{12}<32\cdot11^{11}$.
+Rotations and inversion cost at most an additional $2n$.
+
+For a fixed $\ell\le n/4$ each coefficient after reduction has absolute
+value at most $u=2^{n/(4\ell)-1}\ge1$. Thus the number of pairs of
+reduced vectors is at most
+\[
+ (3u)^{2\ell}=2^{n/2+2\ell\log_2(3/2)}
+              \le 2^{n(\log_2 3)/2}.
+\]
+Summing over orders, rotations and inversions still discards an
+exponentially smaller set. Restriction proves the last claim.
+\end{proof}
+
+The two separation tests have explicit ranges. Unrestricted templates
+can encode a single exponent as a constant polynomial. These
+exclusions use a proper subfield and give no extension to prime
+dimensions by themselves.
+
+\subsection{Sparse certificates in dimensions 31 through 257}
+The file \texttt{masks.csv} gives a separate deterministic experiment.
+For every integer $31\le n\le257$ the input and its inverse have
+weights in $[3n/8,n/2]$ and numbers of cyclic one-runs in $[n/6,n/3]$.
+They are the first qualifying units of a fixed integer stream for
+each dimension. The verified results are
+\[
+\begin{array}{lrrr}
+\toprule
+\min(w(j),w(e_j)) &2&3&4\\
+\midrule
+\text{Number of records}&2&16&209\\
+\bottomrule
+\end{array}
+\qquad
+ \max_{\text{records}}\ell_j/n=31/83 .
+\]
+The maximum occurs at $n=249$. The score at $n=257$ is $94$.
+The evidence consists of the masks themselves, checked in Python
+by one modular product and two weight counts per row. This certifies
+an upper bound on each minimum. There is no assumption of a random
+sample or a global optimality claim. In odd dimensions these masks
+exclude AB. The even dimensions test only the arithmetic.
+
+The C++20 finder searches both orientations using inversion. For masks
+of weight two through four, rotate a smallest circular gap to be the
+first gap $i$, starting at position zero. The
+remaining successive gaps, including the wrap, must be at least $i$.
+This reduces the enumeration to at most cubic size in $n$.
+Precompute the residues of $-d$ times all one- and two-bit masks.
+A weight-four query then adds two such residues $U,V$. For a low
+prefix of $r$ bits the answer is congruent to $U+V$ or $U+V+1$
+modulo $2^r$ according to the end carry, since $M=2^n-1$.
+The minimum of the two prefix weights lower bounds the eventual
+weight. The finder stops extending a prefix as soon as neither
+carry choice can improve the incumbent. It checks every improving
+mask by a separate full modular product. This argument applies to
+nonempty proper masks and unit exponents, which preclude $U+V=M$.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{walsh} F. Slaughter, \emph{Walsh residues and the APN test},
+research draft, \texttt{walsh/walsh.tex} and \texttt{walsh/second.tex}.
+\bibitem{ratios} F. Slaughter, \emph{Scaling Gold ratios by spectral duality}, research draft, \texttt{gold-duality/selfdual.tex}.
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents},
+research draft, \texttt{templates/templates.tex}.
+\end{thebibliography}
+\end{document}
