@@ -1,0 +1,134 @@
+\section{The negative moving term \texorpdfstring{$m-T$}{m minus T}}
+\label{sec:minus}
+
+\begin{theorem}\label{thm:minus}
+For $\ell\ge2$ and odd $m\ge3$, the formula $P=m-T$, $Q=1$ has a shift-stable geometric component of $U_3$ except at $(m,\ell)=(3,2)$. The ordered generic secant degree is $m^\ell-3$.
+\end{theorem}
+
+\begin{proof}
+At the exception $3-\theta=1-\theta+\theta^2$ is Kasami and gives APN powers in every odd dimension. A stable component would contradict the fixed point estimate. We include this case in computing the generic degree.
+
+\subsection*{The derivative cover}
+As $Q=1$, divide the two input lists rowwise by their sum. The lists become $x$ and $x+\mathbf1$, and after dividing the other target by the corresponding monomial of the sum we obtain independent targets
+\[
+ a_i=\frac{x_i^m}{x_{i+1}}+\frac{(x_i+1)^m}{x_{i+1}+1}
+     =\frac{x_i^m+x_{i+1} h_m(x_i)}{x_{i+1}(x_{i+1}+1)},
+ \quad h_j(Z)=Z^j+(Z+1)^j,
+\]
+where $0\le i\le L=\ell-1$ and $x_{L+1}=x_0^2$. The unused sum parameters are purely transcendental. Independence and separability also follow from the triangular derivative Jacobian with nonzero generic diagonal.
+
+Over $M=k(a_0,\ldots,a_{L-1})$ put $X=x_0$, $Z=x_L$. The first $L$ rows give a tower of quadratic equations
+\begin{equation}\label{eq:minus-quads}
+ a_i x_{i+1}^2+(a_i+h_m(x_i))x_{i+1}+x_i^m=0,\qquad i<L.
+\end{equation}
+On the resulting curve the last target is
+\[
+ t=a_L=\Phi=\frac{Z^m+X^2 h_m(Z)}{X^2(X+1)^2}.
+\]
+Here the function field is $k(x_0,\ldots,x_L)$ viewed over $M$. The tower has degree $2^L$ over $M(X)$. Indeed at each step adjoining $x_{i+1}$ in place of its independent parameter $a_i$ has degree two by the rational function of $x_{i+1}$ defining that parameter. Later parameters are independent transcendental elements and do not change the degree. Alternatively the graph on the open where all coordinates avoid $0,1$ is irreducible and all generic solutions of the tower lie there. The involution $\iota$ simultaneously adds one to every coordinate. Its quotient gives the unordered cover.
+
+
+No two distinct unordered generic sheets share any coordinate. Indeed by cyclic shift and interchange it suffices to consider a second list $y$ with $y_0=X$. The preceding rows make $y_i$ algebraic over $k(x_0,\ldots,x_i)$ for $i<L$. Over the algebraic closure of $k(x_0,\ldots,x_{L-1})$, both $x_L$ and $y_L$ are transcendental. The shared target $a_{L-1}$ is rational of degree two in each, while $a_L$ is polynomial of odd degree $m$ in each. Their coprime degrees imply that these two targets generate both rational function fields. The linear fractional change between $x_L,y_L$ therefore fixes infinity and preserves the pole set $\{0,1\}$ of $a_{L-1}$. Translation by one does not preserve the last polynomial, so $y_L=x_L$. Comparing both residues in the preceding row gives equality of the $m$th powers of $x_{L-1},y_{L-1}$ and of their translates. This forces equality since the coordinates are transcendental over $k$. Repeating backwards proves the assertion.
+
+\subsection*{Pole count}
+For the local calculations we may extend coefficients to $K=\overline M$. Above $X=0$ the tower is unramified. At a step with $x_i=0$, $x_{i+1}$ either stays zero with local degree $m$ as a function of $x_i$, or switches to $1+1/a_i$. After a switch all further coordinates are nonbinary and each step has two distinct choices by independence of the next parameter. More explicitly, for a nonbinary input value $z$ algebraic over the preceding parameters, either root $w$ for the new coordinate is transcendental over these parameters and $a_i+h_m(z)\ne0$. The derivative
+\begin{equation}\label{eq:minus-derivative}
+ \frac{dw}{dz}=\frac{z^{m-1}+w h_{m-1}(z)}{a_i+h_m(z)}
+\end{equation}
+is then nonzero. The same derivative is nonzero at the switch itself. These assertions follow by implicit differentiation of~\eqref{eq:minus-quads}.
+
+There are $2^L-1$ switched branches, each a pole of order two of $\Phi$, and one all-zero branch, not a pole. Translation gives the same count over $X=1$. No other finite input gives a pole since the recursion is monic up to parameter factors.
+
+At infinity of each input $z=x_i$, the two choices $w=x_{i+1}$ have leading terms
+\[
+ w\sim z,\qquad w\sim z^{m-1}/a_i.
+\]
+Indeed putting $w=zV$ and dividing by $z^m$ gives a simple root $V=1$ in the limit. The second solution follows by the sum of roots. All $2^L$ branches are unramified over $X=\infty$ and defined over $M$, and each is preserved by translation since the choices are distinguished by growth. For a branch using the second choice at the set $J$ of indices put $D=(m-1)^{|J|}$. Then $Z\sim C X^D$ for a nonzero $C\in M$. The pole order in $\Phi$ is
+\[
+ n_J=
+ \begin{cases}
+ m-3,&J=\varnothing,\\
+ mD-4,&J\ne\varnothing .
+ \end{cases}
+\]
+Zero means no pole. Indeed the two numerator degrees are $mD$ and $2+(m-1)D$, equal only for $m=3$ and one second choice, where $C=1/a_i$ and $C^3+C^2\ne0$. On the quotient these orders are halved, since the completed invariant field is $M((1/(X^2+X)))$.
+
+The ordered degree is therefore
+\[
+ 4(2^L-1)+(m-3)+\sum_{j=1}^L\binom Lj\big(m(m-1)^j-4\big)=m^\ell-3 .
+\]
+
+
+\subsection*{Separating a quadratic extension}
+Choose a branch above $X=0$ that switches immediately, and write $Z=z+z' X+O(X^2)$ there. Both $z,z'$ are nonzero. The Laurent expansion of the target has principal part
+\[
+ t=\alpha X^{-2}+\beta X^{-1}+O(1),\qquad
+ \alpha=z^m,\quad\beta=z^{m-1}z'.
+\]
+Its local quadratic extension over $K((1/t))$ has Artin--Schreier equation
+\[
+ V^2+V=\lambda t,\qquad
+ \lambda=\alpha/\beta^2=1/(z^{m-2}(z')^2).
+\]
+Indeed substitute $V=\alpha/(\beta X)$ and correct the regular remainder by Hensel's lemma over the algebraically closed residue field. The simple pole forces degree two.
+
+The values of $\lambda$ for different immediately switching branches are distinct. They are calculated in a common finite separable extension of $M$. Write $z_i$ for the residue of $x_i$ along such a branch. Since $m-2$ is odd, $d\log\lambda=dz_L/z_L$. This logarithmic derivative is nonzero in every parameter direction $a_i$. In fact, at step $i$ the derivative of $z_{i+1}$ with respect to $a_i$ is
+\[
+ \frac{z_{i+1}(z_{i+1}+1)}{a_i+h_m(z_i)},
+\]
+and later derivatives propagate by the nonzero factors~\eqref{eq:minus-derivative}. In particular $\lambda$ is transcendental over $k$.
+
+If two such branches $z_i,w_i$ have equal invariants, differentiation in the last parameter $a=a_{L-1}$ gives
+\[
+ \eta=\frac{w_L+1}{z_L+1}
+      =\frac{a+h_m(w_{L-1})}{a+h_m(z_{L-1})}.
+\]
+Writing~\eqref{eq:minus-quads} with both coordinates translated by one therefore gives
+\[
+ (w_{L-1}+1)^m=\eta^2(z_{L-1}+1)^m.
+\]
+For $L=1$ there is only one branch in question. Otherwise the penultimate coordinates are independent of $a$, forcing $\eta=1$ by the displayed linear fractions. Thus $w_L=z_L$, and the same backward comparison of residues as above gives identical branches. At any branch switching later $z'=0$, so the principal part of $t$ consists just of a nonzero multiple of $X^{-2}$. The element $\lambda t$ cannot be an Artin--Schreier difference there, since reduction of the double pole leaves a nonzero simple pole. At another immediately switching branch the same conclusion follows by distinctness of the invariant. Translation handles the poles over one.
+
+
+We next show that $\lambda t$ is not an Artin--Schreier difference at any pole over infinity, apart from the excluded Kasami case. An odd exponent in the polar part larger than half the pole order suffices, since no such term occurs in $V^2+V$.
+
+First suppose $D>1$. Put $e=2^{v_2(m-1)}$. Formula~\eqref{eq:minus-derivative} shows that each first choice has derivative with leading term one, while the derivative in each second choice has leading degree $m-1-e\ge0$ in $z$. If $m-1=e$ its leading coefficient is $1+1/a_i\ne0$. Thus $Z'$ has some leading degree $D'\ge0$ in $X$. As
+\[
+ \frac{dt}{dX}=
+ \frac{(Z^{m-1}+X^2h_{m-1}(Z))Z'}{X^2(X+1)^2},
+\]
+and $eD>2$, the highest odd exponent of the polar part is $(m-1)D+D'-3$. This exceeds $(mD-4)/2$ except possibly for $m=3$, $D=2$.
+
+In that case exactly one second choice occurs, at index $i$. Then
+\[
+ Z=X^2/a_i+(1+1/a_i)X+O(1)
+\]
+by the sum of the two roots at that step and $w=z+O(1)$ at the others. Both the quadratic and linear coefficients of $t$ are $C=(1+1/a_i)/a_i^2$. Thus $\lambda t$ would split only for $\lambda=1/C$. This is impossible when $L\ge2$ because $\lambda$ has nonzero logarithmic derivative in every parameter. When $L=1$ we are in the stated exception.
+
+If $D=1$, every step satisfies
+\[
+ w=\frac{z^m}{h_m(z)}+O(z^{3-m})
+\]
+by~\eqref{eq:minus-quads}. For $m=3$ there is no pole. Otherwise all intermediate variables have leading term $X$, and replacing every step by $z^m/h_m(z)=z+O(1)$ changes $Z$ by $O(X^{3-m})$. Substitution into $t$ shows that the polar part is unchanged and hence belongs to $k[X]$. It is nonzero since $m>3$. No nonzero polynomial polar part over $k$ multiplied by the transcendental $\lambda$ can be an Artin--Schreier difference. Indeed successively replacing $C X^{2j}$ by $\sqrt C X^j$ leaves at some odd degree a nonzero sum of distinct powers $\lambda^{1/2^i}$ with coefficients in $k$.
+
+
+\subsection*{An isolated transposition}
+The preceding calculation shows that on the four sheets over the chosen pole and its translate the simultaneous product of the two local transpositions can be realized while fixing any specified sheet outside those four. Indeed, pass to the local field of that additional sheet. The displayed Artin--Schreier equation remains irreducible there, so one can interchange its two roots while fixing that field, and the action on the translated sheets follows by commutation with translation. All these permutations are available in the full generic group $G$ by restriction.
+
+Enlarge $G$ to the group preserving the double cover and preserving each $G$-orbit on ordered pairs of sheets. This group has the same ordered-pair orbits and is normalized by every cover-preserving normalizer of $G$. It contains the indicated product of transpositions supported on just four sheets: its effect on any ordered pair meeting those four is realized by one of the preceding permutations, and on every other ordered pair by the identity. Thus the enlarged base action has a transposition with a supported lift.
+
+\subsection*{Excluding blocks of two}
+The subgroup generated by all transpositions in the enlarged base action has equal orbit sizes at least two. If they were two, the partition would be preserved by the original base action over $M(t)$. This would give a degree-two intermediate extension and hence a nontrivial $M(t)$-involution $\kappa$ of the unordered function field.
+
+First the unordered degree $(m^\ell-3)/2$ would have to be even. Thus $m\equiv3\bmod4$ and $\ell$ is odd, so $L\ge2$. For $m\ge7$ consider the $L$ unordered poles over infinity with exactly one second choice, of order
+\[
+ E=\frac{m(m-1)-4}{2}>2 .
+\]
+This order is odd, and no other poles have this order. At the pole indexed by $i$ the leading coefficient in the rational local parameter $1/(X^2+X)$ is $a_i^{-m}$. The poles are rational over $M$. Two could be exchanged by $\kappa$ only if their leading coefficients had ratio an $E$th power in $M$, by comparing the first terms of the parameter change. This is impossible since $\gcd(E,m)=1$. Nor can such a pole be fixed, since a fixed rational pole has index divisible by two in the quotient by $\kappa$.
+
+For $m=3$ use the poles with exactly two second choices $i<j$. They are precisely the unordered poles of order four, with leading coefficients $a_i^{-6}a_j^{-3}$. Distinct such monomials have ratios that are not fourth powers in $M$, so each pole must be fixed. In the local parameter $v=1/(X^2+X)$ the polar part begins $A v^{-4}+B v^{-3}$ with $AB\ne0$. Indeed here $D=4$ and $D'=0$ in the derivative calculation, giving leading degree four for $dt/dX$. Since $d(X^2+X)/dX=1$, this requires the cubic term on the quotient. No nontrivial involution of $M((v))$ over $M$ can preserve this series. Such an involution has $v\mapsto v+C v^j+\cdots$ with $j\ge2$ and $C\ne0$. The fourth-order term changes first in degree $4j-8$, the third-order term in degree $j-4$, strictly earlier. All lower pole terms change later, a contradiction.
+
+
+Thus the transposition subgroup has orbit size at least three. Apply the orbit and lifting argument in the proof of Theorem~1 of~\cite{neighbors}, as recalled above, to the enlarged group. Its ordered-pair orbits are unchanged and the original shift normalizer still acts on them. The resulting invariant orbit gives a shift-stable component because generic distinct unordered secants have no common entry in either list, as proved above.
+\end{proof}
+

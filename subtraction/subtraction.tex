@@ -1,0 +1,73 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Subtracting a moving power of two}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Subtracting a moving power of two}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Subtracting a moving power of two\par}
+\vspace{5pt}
+{\large\color{teal} Secant covers for both directions of the shift\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+For an odd integer $m\ge3$ and $0\le b<n$, consider the power $m-2^b$ modulo $2^n-1$, always extending by zero at zero. A power is APN when every derivative in nonzero direction takes each value at most twice. We prove that for
+\[
+           \gcd(n,210)=1,\qquad n>32\log_2(2m+16)
+\]
+every APN power of this form is inverse, Gold or Kasami up to rotation. Corollary~\ref{cor:minus-all} gives a necessary and sufficient test. These exponents include differences with long blocks of ones in their binary representations.
+
+The main steps are geometric. Both $m-T^u$ and $mT^u-1$ give towers of quadratic equations. In the first direction one needs to separate certain local field extensions at the poles of the last row. In the opposite direction a critical image has a unique ramified unordered point when there are at least three rows. For two rows a large orbit suffices. The last step balances the denominator of a fractional shift against the number of auxiliary squarings in the point estimate.
+
+\section{Conventions and the lifting argument}
+Write $k=\overline{\F}_2$. In $\ell$ rows use $x_{i+\ell}=x_i^2$ and shift all lists by one position under $D$. For a polynomial $P=\sum p_j T^j$ define $P_i(x)=\prod_j x_{i+j}^{p_j}$ and $F(x)=(P_i(x),x_i)_{0\le i<\ell}$ on the torus. The second coordinate represents the constant polynomial $Q=1$. The space $U_3$ of~\cite{templates} is the normalized secant equation
+\[
+ F(x)+F(y)=F(z)+F(\mathbf1)
+\]
+with the entries $x_i,y_i,z_i,1$ distinct and $P_i(x)y_i+P_i(y)x_i\ne0$ in each row. A stable component is a geometric irreducible component preserved by $D$.
+
+The generic ordered sheets of $(x,y)\mapsto F(x)+F(y)$ form a transitive permutation set under geometric monodromy $G$ over the independent target coordinates. The two orderings of each secant are partners in a double cover of the unordered letters. A $G$-orbit on ordered pairs of sheets with distinct letters gives a component of the fiber square. If it is preserved by all cover-preserving normalizers of $G$ and the four input entries in every row are generically distinct, it yields a stable component of $U_3$. Indeed extend the shift on the target to an automorphism $\gamma$ of the algebraic closure of the target field fixing $k$, possible because the shifted subfield has finite purely inseparable index. Then $\gamma^{-1}D$ normalizes $G$ and preserves the double cover. The invariant orbit gives a shift-stable component, and division by the fourth input identifies the relevant open with $U_3$ times a free torus as in~\cite{secants}. The determinant conditions hold generically by the nonzero Jacobian.
+
+We recall the transposition argument of~\cite{neighbors}. Assume the unordered group contains a transposition with a lift fixing every sheet outside its two letters. The graph of all transpositions has components of equal size, with the full symmetric group on each. If this size exceeds two, ordered pairs and ordered triples of distinct letters in a common component each form one orbit. Each transposition in such a component has a supported lift by conjugation. The subgroup fixing two given letters projects onto both flips on their sheets. Indeed a permutation flipping the first fiber can be corrected to fix the second letter by a supported transposition avoiding the first, and conversely. The orbit on pairs thus lifts either to one orbit or to two orbits whose colors are exchanged by changing either sheet. In the latter case the sum of the three edge colors modulo two on a cyclic triple is independent of lifts and constant by triple transitivity. Exchanging the orbits would reverse this sum. Consequently each orbit is preserved by every normalizer respecting the cover. This argument also works after enlarging the group to preserve all its ordered-pair orbits individually and the double cover, since the original normalizer still normalizes the enlargement.
+
+\input{minus}
+\input{minus-power}
+\input{reverse}
+\input{closed}
+\input{allpositions}
+
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, \texttt{templates/templates.tex}.
+\bibitem{secants} F. Slaughter, \emph{Small fields and stable components}, \texttt{secants/secants.tex}.
+\bibitem{neighbors} F. Slaughter, \emph{A shared fractional shift}, \texttt{neighbors/neighbors.tex}.
+\bibitem{signed} F. Slaughter, \emph{Signed shifts and stable components}, \texttt{signed/signed.tex}.
+\bibitem{fraction} F. Slaughter, \emph{Report III}, signed fraction bound, \texttt{report-III/source/geometry.tex}.
+\bibitem{moore} F. Slaughter, \emph{Moore triples in prime dimension}, \texttt{moore-triples/triples.tex}.
+\bibitem{wan} D. Wan and D. Zhang, \emph{Betti number bounds for varieties and exponential sums}, \href{https://arxiv.org/abs/2501.12623v1}{arXiv:2501.12623v1}, Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}

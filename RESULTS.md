@@ -43,6 +43,7 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Periods of secant components](periods/) lowers the sufficient product of distinct odd prime degrees with regular collisions to half the ordered secant degree. The image torus removes common factors. One integer at most 2^(4L+2ℓ) controls eventual bad dimensions by gcd. A stable component exists exactly when the shift coset on the image torus contains a permutation fixing at least four ordered sheets.
 * [A sharp cutoff for standard powers](cutoff/) proves exact recognition above 4(L+ℓ) with unit denominator and gives a sharper bound from weighted coefficients. The leading constant 4 is optimal already in prime dimension. If a nonstandard formula has no stable component, some prime in (4t,8t] gives a new APN power for every integer t ≥ ⌈L+ℓ⌉.
 * [Prime interval searches](intervals/) certify all 3,318 nonstandard reduced signed fractions in the stated range through height 127. All interval primes were checked for 1,662 of them. Six separate negative-shift cases give explicit collisions at primes from 1,543 through 2,741.
+* [Subtracting a moving power of two](subtraction/) gives exact APN tests for m − 2^b in every position for odd m ≥ 3, gcd(n,210) = 1 and n > 32 log₂(2m+16). All APN occurrences there are inverse, Gold or Kasami up to rotation. With gcd(n,30) = 1 or gcd(n,6) = 1 the respective sufficient constants are 36 and 69.
 
 ## Two gaps in a general proof
 
