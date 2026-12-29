@@ -1,6 +1,22 @@
 # Dobbertin research notes for review
 
-The main [two-block draft](two-blocks.pdf) addresses the interval near $t=n/2$ left in the [local test](../../poles/). Two shorter notes cover composite odd degrees and the rank question raised in the CypherStack discussion. The arguments use Slaughter's research drafts through revision 1f71b95. The general Dobbertin conjecture remains open.
+The general Dobbertin conjecture remains open. The new work uses the repository through revision `7e480dd` and the unfinished Mythos experiments. The original two-block and rank notes below use the earlier revision `1f71b95`.
+
+## One moving bit
+
+[Eleven plus one moving bit](moving-bit/eleven.pdf) · [General odd coefficients](moving-bit/all-degrees.pdf) · [Proofs and verification](moving-bit/)
+
+**Proposed classification for $11+2^t$.** For $n\ge12$ and $0\le t<n$, the power is APN precisely for $t=0$, or $t=1$ in odd dimension. The paper lists the ten additional positions in smaller dimensions. This rules out any weight-four APN support containing a cyclic translate of $\{0,1,3\}$ once $n\ge12$.
+
+The proof accounts for all 125,249 positions in dimensions 2 through 500 with exact tests and 349 individual derivative collisions, then treats larger dimensions analytically. A small table of 42 polynomials over $\mathbb F_{128}$ proves the needed component statement for any number of rows and any signed twist. Appendix A and the [standalone checker](moving-bit/check_chain.py) give the argument without the general monodromy calculation.
+
+**Proposed uniform extension.** For every odd $m\ge3$ and $n>72\log_2(2m+4)$ the three tests in [Every position of one moving bit](../../positions/) should classify $m+2^t$ for every position, including even and composite dimensions. This improves the earlier [odd-degree note](odd-degrees.md). The main points for review are the [unreduced twists](closing/chain.md) and [the exact half](closing/half.md). This proof uses the monodromy arguments in Slaughter's drafts.
+
+## Finishing the two-term experiment
+
+[Guide to the closing polynomial](closing/) · [Welch factors](closing/welch.md) · [Finite certificates](closing/survey.md) · [Direct spectra](closing/spectra.md)
+
+The closing polynomial at $(a,j,\ell)=(9,3,2)$ really does have an unusually high mean root count over $\mathbb F_{4096}$. Two independent counts agreed on the total. The [group calculation](closing/chain.md) gives geometric group $\mathrm{PGL}_2(8)$ and explains why the limiting mean is still one. A separate [cubic argument](closing/single-runs.md) treats the single-run endpoint and inverse Gold. The computations include 1,819 polynomial specializations in 602 groups, plus full derivative histograms for all positions and odd coefficients from $-15$ to $15$ in dimensions 3 through 19.
 
 ## Two positive blocks at every position
 
@@ -21,7 +37,7 @@ The main review questions are whether the passage from one local action to an in
 
 ## Reproduction
 
-From this directory, with Python 3.10 or newer and assertions enabled, run
+For the moving-bit and closing-polynomial results use [these checks](moving-bit/README.md) and [these experiments](closing/README.md). For the earlier work, from this directory with Python 3.10 or newer and assertions enabled, run
 
 ```sh
 sha256sum -c SHA256SUMS
@@ -37,7 +53,7 @@ python3 -B ../../blocks/verify.py
 python3 -B ../../poles/verify.py
 ```
 
-Rebuild the main paper with
+Rebuild the two-block paper with
 
 ```sh
 mkdir -p build
