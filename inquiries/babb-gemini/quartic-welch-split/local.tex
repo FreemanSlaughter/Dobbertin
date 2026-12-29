@@ -1,0 +1,180 @@
+\section{A local test at an additional critical site}
+
+Work at a point of $\Lambda$ with precisely $q$ and $r$
+critical, with $S\ne-S$. We will use one of the following
+sets of hypotheses.
+\begin{enumerate}
+\item[(X)] $r=x_t$ lies outside $I$ and
+$N(q)\setminus(I\cup\{r\})$ is nonempty.
+\item[(Y)] $r=y_t$, $0\in S$ and $t\notin S-S$.
+\end{enumerate}
+In either case retain the variable $v=W_r$ and omit the
+row $E_r$ temporarily. The remaining rows give a smooth
+scheme by the same elimination as in Lemma~\ref{lem:axis}.
+We work in its completed local ring. It is a formal power
+series ring in the free parameters, which we now specify.
+
+Eliminate the $W$ outside $I\cup\{q,r\}$ and the $Z$ on
+$I$ and one more site in $N(q)\setminus(I\cup\{r\})$.
+In addition to $v$, free parameters include the three
+variables $A_i=W_i$ for $i\in I$ and the deviation of $Z_r$
+from its value at the point. Put
+\[
+ \begin{split}
+    u&=\prod_{j\in N(r)}(1+W_j)+\prod_{j\in N(r)}(Z_j+W_j),\\
+    f&=P_r+\prod_{j\in N(r)}(Z_j+W_j),\qquad
+    g=1+\prod_{j\in N(r)}(1+W_j).
+ \end{split}
+\]
+We may also take $u$ as a parameter.
+With all $A_i$ and $v$ zero the eliminated $W$ vanish
+identically by uniqueness in the implicit function theorem.
+Hence $u=1+P_r$ on that subspace. In case (X) we can replace
+one free $Z_j$ on $N(r)$ by $u$. In case (Y) do this with
+$Z_{x_t}$, since $x_t\in N(r)$ and $x_t\notin I\cup N(q)$.
+In both cases $v,A_i$ and the deviation of $Z_r$ remain
+free. The one equation left is exactly
+\begin{equation}\label{eq:remaining}
+                 E_r=v u^{e_r}+Z_r f^{e_r}+g^{e_r}.
+\end{equation}
+
+\subsection{A calculation along shortest paths}
+
+Draw a directed edge from $i$ to each $j\in N(i)$.
+For a vertex $i$ outside $I\cup\{q,r\}$ define scalars,
+evaluated at the point,
+\[
+               b_{ij}=\frac{1+Z_i(P_i/Z_j)^{e_i}}
+                                {1+P_i^{e_i}},\qquad j\in N(i).
+\]
+To calculate the leading signal from the three free
+parameters $A_i$, fix three values $a_i\in K$.
+Compute graph distances $d_i$ to $I$, stopping upon first
+arrival. In this computation $q,r$ may be used only as
+the initial vertex $r$. An unavailable distance is infinite.
+Set $H_i=a_i$ on $I$. At all other finite distances
+except $r$, use increasing distance and put
+\[
+              H_i=\sum_{j\in N(i),\, d_j=d_i-1}
+                              b_{ij}H_j^{e_i}.
+\]
+Require $d_r<\infty$ and use the scalar
+\begin{equation}\label{eq:test}
+      \Delta_r=
+        \sum_{j\in N(r),\, d_j=d_r-1}
+                           (1+Z_r/Z_j^{e_r})H_j^{e_r}.
+\end{equation}
+
+\begin{lemma}\label{lem:local}
+Suppose $\Delta_r\ne0$ for some values $a_i$.
+In case (X) suppose also that no directed return walk
+from $r$ to itself of positive length is shorter than $d_r$.
+Then the incidence has only one geometric component
+through the stated point of $\Lambda$.
+\end{lemma}
+\begin{proof}
+First we justify the leading terms measured by the test.
+For $i$ outside $I\cup\{q,r\}$ the equation at $i$
+solves for $W_i$ as a sum beginning with
+\[
+            W_i=\sum_{j\in N(i)}(b_{ij}+\epsilon_{ij})W_j^{e_i}
+                +\text{terms at least quadratic in the } W_j^{e_i},
+\]
+where each $\epsilon_{ij}$ has positive order in the
+completed local ring. This follows directly from
+\eqref{eq:row} by dividing by the unit coefficient of $W_i$.
+There is no term independent of the neighboring $W$.
+For the initial vertex, $f$ and $g$ have analogous expansions
+in $W_j$ with linear coefficients $1/Z_j$ and $1$ at
+the point, since $P_r=1$.
+
+Iterate the substitutions until reaching $I$ or $r$.
+A path cannot reach $q$ without first reaching $I$.
+A product of exponents along any two consecutive edges
+is two. Thus substitutions along arbitrarily long paths
+have arbitrarily high order and the iteration computes
+every bounded order after finitely many steps.
+At a fixed start and fixed path length the exponent
+product is independent of the path. In the expansions
+of $f,g$ the first edge has exponent one.
+For a shortest path to $I$, a positive-order coefficient
+correction or use of a product of two neighboring terms
+raises the order. Indeed each branch of such a product
+must still reach an endpoint or have arbitrarily high order.
+With $v=0$, the least possible order from a shortest path
+to $I$ is therefore $2^{k-1}$ for $d_r=2k$ in case (X),
+and $2^k$ for $d_r=2k+1$ in case (Y).
+Only shortest paths contribute at this bound.
+Their sum is computed by the recursion for $H_i$
+after evaluating the homogeneous terms at $A_i=a_i$.
+In particular~\eqref{eq:test} measures the corresponding
+part of $Z_r f^{e_r}+g^{e_r}$. The argument applies
+after the parameter change to $u$ because all the
+coefficients at the point stay unchanged.
+
+\subsection*{Case (X)}
+
+Write $d_r=2k$ and $a=2^{k-1}$. Allowing $v$ again,
+$f$ and $g$ have order at least $a$ by the return-walk
+hypothesis. Their degree-$a$ parts $f_a,g_a$ use only $A_i,v$.
+Writing $\gamma$ for the value of $Z_r$ at the point, we
+have
+\[
+                 \left.(\gamma f_a^2+g_a^2)\right|_{v=0}\ne0
+\]
+by~\eqref{eq:test}.
+
+If $k=1$, the quadratic part of~\eqref{eq:remaining} is
+the square of a linear form in $A_i,v$ which uses some $A_i$.
+A nontrivial factorization in the power series ring would
+force the cubic part to be divisible by this linear form,
+since both factors would start with multiples of it.
+But with $z=Z_r-\gamma$ the cubic part is
+\[
+                            v u^2+z f_1^2,
+\]
+whose coefficient of $u^2$ is $v$. This is impossible.
+
+If $k\ge2$ the initial form is $v u^2$.
+A factorization requires an order-one factor starting with
+$u$ or $v$ up to scalar. In the first case solve the factor
+formally for $u$. On this graph~\eqref{eq:remaining} gives
+a linear dependence with square coefficients among
+$1,v,Z_r$. These are independent over squares, since
+$v,z$ are separate parameters in the graph ring and one
+can group the monomials by their exponent parities.
+Hence $u,f,g$ would vanish there identically, impossible
+by the displayed degree-$a$ test at $v=0$.
+In the second case solve for $v$ as a series of order
+at least two and then set $u=0$. The degree-$2a$ part
+of the remaining equation is the same nonzero test at
+$v=0$, again impossible.
+
+\subsection*{Case (Y)}
+
+Here $d_r=2k+1$. At $v=0$ the expression $Z_r f+g$
+has order $b=2^k$ with a nonzero initial form $B(A)$
+depending only on the three $A_i$. Moreover the implicit
+equations determining the eliminated variables depend
+on $v$ only through $v^2$, since only the omitted row
+uses $W_r$ as a central variable and all other occurrences
+are squared. The same holds for the parameter change
+to $u$. Thus the remaining equation has the form
+\[
+         v u+B(A)+\text{higher-order terms at }v=0
+                                      +v^2 C
+\]
+for a series $C$. If $b=1$ the point is smooth.
+Otherwise give $v$ weight $b-1$ and all other free
+parameters weight one. The initial form is
+$vu+B(A)$, with a possible additional constant multiple
+of $v^2$ if $b=2$. This polynomial is irreducible,
+being linear in $u$ with relatively prime coefficients.
+Weighted initial forms multiply, so the formal equation
+is irreducible here as well.
+
+In both cases the completed local ring is a domain,
+since a power series ring over a field is factorial.
+The local ring injects into its completion, proving
+the assertion.
+\end{proof}

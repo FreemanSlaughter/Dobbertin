@@ -1,0 +1,102 @@
+\section{The two layers}
+
+Set $K=\kk$. The first input has coordinates $(X_i,Y_i)_{i\in J}$
+in $\A^{2p}$, and we use tildes for the second input.
+For an ordered tuple $B$ write $L(B)=\prod B+\prod(1+B)$.
+Use the $2p$ rows
+\[
+     F_i=L\bigl(X_i,(Y_{i+s}^2)_{s\in S}\bigr),\qquad
+     G_i=L\bigl(Y_i,(X_{i+s})_{s\in S}\bigr).
+\]
+The incidence $V$ equates each row with its tilde version.
+On both inputs let $T$ be the left shift in $J$ and
+$D(X,Y)=(Y^2,X)$, acting on lists.
+These commute and preserve $V$, as
+$F_i\circ D=G_i^2,\ G_i\circ D=F_i$. We have
+$D^2=\Fr_1$ with $\Fr_r$ the $2^r$-power map.
+On geometric points both maps are homeomorphisms.
+
+Write $J_{F,i}=\partial F_i/\partial X_i$ and
+$J_{G,i}=\partial G_i/\partial Y_i$.
+They are the diagonal entries of the triangular Jacobian
+with respect to the first input. At a generic point we
+will require all of them to be nonzero.
+
+\begin{proposition}\label{prop:count}
+Suppose $V$ has a geometric component preserved by $T,D$,
+contained in neither of the sections where the inputs
+coincide or differ by $\one$. Suppose at least one
+$J_{F,i}$ or $J_{G,i}$ is not identically zero on it.
+If $m\ge33p$, the power fails APN.
+\end{proposition}
+\begin{proof}
+All the diagonal entries are then generically nonzero.
+Indeed $J_{F,i}\circ D=J_{G,i}^2$ and
+$J_{G,i}\circ D=J_{F,i}$, and $T$ cycles the indices.
+
+We give the details of the application of
+\cite[Proposition~3 and its proof]{pairs}.
+Invert all the diagonal entries. This gives a smooth affine
+scheme of dimension $N=2p$, \'etale over the second input.
+The two sections are closed and also open there, by
+\'etaleness over the open where the corresponding diagonal
+entries for the second input are nonzero. Remove both
+sections to obtain $V'$. All these conditions are invariant
+in both directions under $T,D$.
+
+Take $R=T^{-h}D^m$. Then $R^2=T^{-1}\Fr_m$ and
+$R^{2p}=\Fr_n$. Thus $V'$ has at least
+\begin{equation}\label{eq:count}
+                 2^n-B_c(V')\,2^{n-m/2}
+\end{equation}
+fixed points of $R$, where $B_c$ denotes the sum of
+compactly supported Betti numbers at any odd prime.
+Indeed the trace proof in~\cite{pairs} uses a contracting
+extension and the indicated power relations, here with
+two layers. In this case $T,D$ extend on the closure
+in a product of projective lines and preserve the boundary
+in both directions. Each positive power of $R$ includes
+a full squaring since $m>2$. Fixed points are finite by
+the power relation, so the contracting local terms are
+one on the open and zero at the boundary.
+Top cohomology contributes at least $2^n$ by the
+assumed component. For each positive power $R^a$, the degree
+on any component it fixes is $2^{na}$, by taking its
+$2p$th power in dimension $N$. Thus all lower signed
+power sums are integers. As in~\cite{pairs}, the signed
+multiplicities are Galois invariant by Vandermonde, and
+an eigenvalue in the lower degrees and its conjugates
+have modulus $\rho=2^{m j/4}$ for an integer weight $j<2N$.
+If the sum of the conjugates is nonzero, then $\rho^2$
+is rational since it equals their sum divided by the sum
+of their inverses. Hence $j$ is even because $m$ is odd,
+giving $j\le2N-2$ and~\eqref{eq:count}.
+
+Use $2p$ auxiliary squares for $Y,\widetilde Y$, giving
+$2p$ quadratic equations. The $2p$ row equations are then
+at most cubic due to top cancellation. The $2p$ equations
+inverting the diagonal entries are also at most cubic.
+This gives a complete intersection with its two sections
+retained. As the sections are open and closed, the shifted
+Betti estimate in~\cite[proof of Proposition~3]{pairs} at
+$z=1/8$ gives
+\[
+    B_c(V')\le 8^{2p} 4^{4p}(16/7)^{2p}
+             =2^{14p}(16/7)^{2p}<2^{33p/2},
+\]
+since $16^4<2^5\,7^4$. In particular~\eqref{eq:count}
+is positive.
+
+At an $R$-fixed point both lists lie in $\F_{2^n}$, with
+$T=\Fr_m$ there. Furthermore $D^m=T^h=\Fr_{mh}$ and
+$D^{m-1}=\Fr_{(m-1)/2}$. Thus at the point $D$ acts as
+$\Fr_{(n+1)/2}$. In each input all coordinates are
+determined by $X_0$, with $Y_0^2=X_0^{2^{(n+1)/2}}$.
+Row $F_0$ therefore gives the required collision.
+\end{proof}
+
+Multiplying $S$ by a unit of $J$ relabels the rows and
+coordinates, conjugating $T$ to a generating power and
+commuting with $D$. We may use this normalization for
+the geometric test without asserting equivalence of the
+corresponding powers on $\F_{2^n}$.

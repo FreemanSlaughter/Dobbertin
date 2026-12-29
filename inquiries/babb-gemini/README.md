@@ -57,6 +57,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Three positions over one subfield residue and the fourth over its successor | [PDF](quartic-triple-rise/triple.pdf) | [Proof and checks](quartic-triple-rise/) | 159,240 certificates and 318,480 Jacobian tests through index 113,401 |
 | The small-index exceptions for three coincident positions | [PDF](quartic-lift-triples/triples.pdf) | [Proof and checks](quartic-lift-triples/) | 30 line factorizations, 810 determinants and 1,228 relabelings |
 | A uniform short-relation theorem for lifts of Gold powers | [PDF](quartic-approximation/approx.pdf) | [Proof and checks](quartic-approximation/) | 3 exhaustive sieve bounds, 1,500 endpoint checks and 18,633 lattice tests |
+| Splitting the middle Welch bit in odd prime index through 151 | [PDF](quartic-welch-split/welch.pdf) | [Proof and checks](quartic-welch-split/) | 41,290 certificates, 79,132 endpoints, 4,878 Betti coefficients |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -137,5 +138,7 @@ For three coincident residues with the last position one step ahead, two smooth 
 The small-index calculation handles all 17 omitted orbits in the previous two-site theorem. Together the two papers exclude every threefold lift over one residue with the fourth bit over its successor when the extension index is an odd prime at most 151 and the base degree exceeds eight times the index. They also cover the specified prime-power and two-prime lifts.
 
 For odd index p between 3 and 127 and subfield degree m ≥ 1,920,000,000, the short-relation theorem excludes the two-pair lift with unit differences. In the adjacent case the remaining position must have additive order at most 5p modulo m. The proof allows even m and common factors of p and m.
+
+The remaining Welch splitting is excluded for odd base degree m ≥ 33p over odd primes p ≤ 151, including primes dividing m. The proof treats singular endpoints by local irreducibility. With the earlier paired-position result this accounts for every splitting of the Welch support in this prime range for m > 63p.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

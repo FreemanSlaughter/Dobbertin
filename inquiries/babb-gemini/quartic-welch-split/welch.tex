@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Splitting the middle Welch bit}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Splitting the middle Welch bit}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\den}{\operatorname{den}}
+\begin{document}
+{\huge\bfseries\color{ink} Splitting the middle Welch bit\par}
+\vspace{5pt}
+{\large\color{teal} Mixed-site collision components over odd-index extensions\par}
+
+\section{Statement}
+
+For an odd prime $p$ and an odd integer $m\ge5$ put
+$n=pm$, $J=\Z/p$, $Q=2^m$ and $h=(p+1)/2$.
+Use positions in $\Z/n$, represented from $0$ to $n-1$.
+A power $x^d$ on $\F_{2^n}$ is almost perfect nonlinear
+(APN) when $x^d+(x+1)^d$ is injective on the pairs
+$\{x,x+1\}$. Scaling reduces any nonzero input difference to one.
+
+\begin{theorem}\label{thm:main}
+Let $p\le151$ and let $0,a,b$ be distinct in $J$, with $c\in J$
+arbitrary. The power with support
+\[
+                  \{0,am,bm,(m-1)/2+cm\}
+\]
+fails APN if $m\ge33p$. This includes $p\mid m$.
+At $p=3$ it fails APN for all odd $m\ge5$.
+\end{theorem}
+
+On the base field the three positions congruent to zero
+combine to give exponent $3$, so the restriction has
+Welch exponent $3+2^{(m-1)/2}$.
+When $p=3$, the power on the extension is $N(x)$ times
+a Frobenius power of $x$, where $N$ denotes the norm
+to $\F_Q$. There are $Q^2+Q$ values of $x$ satisfying
+$N(x)=N(1+x)$ since $x/(1+x)$ runs over the norm kernel
+of order $Q^2+Q+1$ with $1$ removed. The derivative
+on these inputs belongs to $\F_Q$, so APN is impossible.
+
+For $p\ge5$, translate the support by $(m+1)/2-(c+1)m$.
+This applies a Frobenius power to the output.
+Writing $S=\{0,a,b\}-c-h\subset J$, the new exponent is
+\[
+              1+2^{(n+1)/2}\sum_{s\in S} Q^s\pmod{2^n-1}.
+\]
+The proof will treat every three-element $S$.
+The geometric argument gives a test using one or two
+nonzero coordinate differences between the two inputs.
+The final step is a finite certificate that the test works
+for every $S$ in the specified prime range.
+
+\input{count}
+\input{chart}
+\input{local}
+\input{connections}
+\input{finite}
+\begin{thebibliography}{9}\raggedright
+\bibitem{pairs}
+\emph{Paired positions over a subfield}, companion draft in
+\path{inquiries/babb-gemini/quartic-lift-pairs/}.
+\bibitem{rise}
+\emph{Three coincident positions over a subfield}, companion draft in
+\path{inquiries/babb-gemini/quartic-triple-rise/}.
+\end{thebibliography}
+\end{document}
