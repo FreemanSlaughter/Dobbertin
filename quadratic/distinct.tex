@@ -1,0 +1,78 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{The signed criterion and its exceptional set}
+
+\begin{theorem}\label{distinct}
+Suppose $P/Q>0$ and none of
+\[
+                     A-E,\qquad E-C,\qquad 2\Delta
+\]
+is zero. If their signed odd parts are pairwise distinct then
+the ratio is stable.
+\end{theorem}
+\begin{proof}
+Dividing by $h$ divides the signed odd parts by its odd part, so
+the condition is precisely that of Theorem~\ref{signedtest}.
+In the single-pair case the local and group arguments there
+give stability unless some nonidentity deck transformation fixes
+$C_1$ pointwise. In the two multiple-pair cases the same alternative
+holds by Theorems~\ref{goldlocal} and~\ref{affinelocal}.
+Theorem~\ref{nodeck} excludes the deck transformation in all
+three cases.
+\end{proof}
+
+\begin{corollary}\label{finer}
+For every $\epsilon>0$, the number of irrational ratio classes of
+height at most $B$ without a stable component is
+$O_\epsilon(B^{1+\epsilon})$. In coefficient boxes of radius $B$,
+the number of presentations without a stable component is
+$O_\epsilon(B^{2+\epsilon})$, including nonprimitive pairs.
+These bounds hold for either sign.
+\end{corollary}
+\begin{proof}
+For negative ratios the argument in~\cite{negative} gives stability
+pointwise. For positive ones we count all exceptions to
+Theorem~\ref{distinct}, even if already certified by other tests.
+Simultaneously multiplying $P,Q$ by a common integral factor scales
+$A,C,E,\Delta$ by its norm, preserving the exceptional conditions.
+It preserves stability by the isogeny argument of
+Theorem~\ref{quant} below.
+
+For the height count use primitive representatives, and put $X=B$.
+For coefficient boxes take all pairs and put $X=3B^2$. In both
+counts $|E|,|\Delta|\le X$ and $|A|,|C|\le 3X^2$ by
+$AC=E^2-2\Delta^2$. Fix $0<|\Delta|\le X$. Each possible equality
+of two signed odd parts gives a ratio $u/v$ where one of $u,v$
+is one and the other a power of two of size $O(X^2)$. Thus there
+are $O(\log(2X))$ choices for such a ratio. We show that at most
+$O_\epsilon(X^\epsilon)$ values of $E$ can arise.
+\begin{itemize}
+\item If $E=C$, then $C\mid 2\Delta^2$. The case $E=A$ uses $A$.
+\item If $v(E-C)=u\Delta$, then
+\[
+                       C\mid (u^2-2v^2)\Delta^2.
+\]
+The right side is nonzero and each possible $C$ fixes $E$.
+The same reasoning with $A$ handles $v(A-E)=u\Delta$.
+The extra factor two in $2\Delta$ is absorbed in the dyadic ratio.
+\item If $v(A-E)=u(E-C)$ then
+\[
+                    (E-C)(vE-uC)=2v\Delta^2 .
+\]
+Here $u\ne v$ since $A+C-2E$ is the nonzero norm of $P-Q$.
+The two signed factors therefore determine $E,C$ uniquely.
+\end{itemize}
+All integers being factored are nonzero of polynomial size in $X$,
+so the divisor bound with arbitrarily small exponent proves the claim.
+
+Finally $P\overline Q=E-\theta\Delta$. Each possible denominator
+ideal after conjugation divides the principal ideal on the right.
+Its number of choices is $O_\epsilon(X^\epsilon)$, by applying
+the integer divisor bound to the absolute norm and using at most
+two prime ideals over each prime. For each ideal the solutions
+differ by simultaneous multiplication of $P,Q$ by a unit, which
+does not change the ratio. Within a coefficient box this contributes
+at most $O(\log(2X))$ presentations, since the two absolute
+embeddings are bounded above by $O(B)$ and below by $\gg 1/B$
+and units have geometrically spaced absolute values. Summing over
+$\Delta$ proves both bounds, adjusting $\epsilon$ throughout.
+\end{proof}

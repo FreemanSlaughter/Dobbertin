@@ -1,0 +1,143 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Local invariants in the affine exception}
+\label{sec:affine}
+
+We finish the second exception of Theorem~\ref{signedtest}. Retain the
+original order of the indices. Write $M_i=|m_i|=1+D_i$, where one
+$D_i$ is zero and the others are distinct positive powers of
+$q=2^g$, $g>1$, as in condition~\ref{affine}. Keep $s$ as in that
+condition, so the number of rows of Section~\ref{sec:goldlocal}
+is $qs$. The argument below uses $s$ only for this integer.
+
+\begin{theorem}\label{affinelocal}
+Under condition~\ref{affine} the conclusions of
+Theorem~\ref{goldlocal} hold.
+\end{theorem}
+
+\begin{proof}
+Use $w=v$ and set $y=v/(1+v)$. The parameter
+$Z_0=T_g(y^2+y)=y^q+y$ from Theorem~\ref{signedtest}
+shows that the rows correspond to
+\[
+            y\longmapsto\lambda y+c,\qquad
+        \lambda\in\mathbb F_q^*,\quad \lambda^s=1,\quad
+                             c^q+c=1+\lambda.
+\]
+Indeed the induced maps on $Z_0$ are all the automorphisms over $L$
+in the degree calculation there, with $q$ lifts each. Reversal is
+$y\mapsto y+1$. For any row besides the original and its reversal,
+$c\ne0,1$ and the corresponding substitution for $v$ has value
+$e=c/(1+c)$ at zero, with local degree one. Then $e^{M_i}\ne1$
+for each $i$. To see this, each
+$P_{M_i}(x)=y^{M_i}+(1+y)^{M_i}$ is either constant one or scaled
+by $\lambda$ under the substitution, so it stays nonzero at zero.
+Here $x=y^2+y$. If $s=1$, then $e\in\mathbb F_q\setminus\{0,1\}$.
+
+In fact $s=1$ unless $M_3=1$. For example, if $M_1=1$, any odd prime
+dividing both entries of $l_1$ divides $c,d$ in the original coefficient
+notation, and is therefore prime to $h$. Such a prime divides $n_2,n_3$
+and thus $M_2,M_3$. But these last integers are congruent to two
+modulo $q-1$. Hence it cannot divide $s$. The argument for $M_2=1$
+is the same with $P,Q$ exchanged.
+
+We compare the orders of the invariant $I$ at zero and at $e$ as in
+Section~\ref{sec:goldlocal}. Retain $t_i=[n_i]_2$, $m=\min(U,2J^2)$.
+For $t_1=t_2=T$ put $D=[M_1-M_2]_2$. This is the smaller nonzero
+power among $D_1,D_2$ if both are nonzero, or the sole nonzero
+one otherwise. Thus $D\ge q$. The calculation of that section still
+gives $m=U<2J^2$, with $m=D$ or $m=2T^2D$.
+As $Y=p(v^{t_3M_3})$ is finite and outside $\{0,1\}$ at $e$,
+the two orders can agree only if $D_3=m$. This requires
+$m=2T^2D>q$ and $s=1$, so Lemma~\ref{rowcount} suffices.
+
+For $t_i>t_j=T$ with $\{i,j\}=\{1,2\}$, we still have
+$t_3=1$, $J=T$, $m=2T^2\le U$ and
+\[
+      \alpha=(t_i/T)M_i,\qquad \beta=M_j,\qquad \chi=M_3 .
+\]
+Put $z=\min(\alpha,\beta)$ and let $d_e$ be the order of
+$v^\beta+v^\chi$ at $e$. Now $d_e\ge0$ and $z\ge1$.
+The unequal two-part expression for $I$ in
+Section~\ref{sec:goldlocal} gives
+\begin{align*}
+ \ord_e I &=m d_e+(m+1)\delta-m\eta,\qquad \delta,\eta\in\{0,1\},\\
+ \ord_0 I &=
+ \begin{cases}
+ \chi+m(\min(\beta,\chi)-z),&\chi<m\alpha,\\
+ m((m+1)\alpha-\chi+\min(\beta,\chi)-z),&\chi>m\alpha.
+ \end{cases}
+\end{align*}
+Here $\delta$ and $\eta$ indicate the vanishing of
+$v^\chi+v^{m\alpha}$ and $v^\alpha+v^\beta$ respectively.
+In particular equality of orders forces $\delta=1$ in the first
+case and $\delta=0$ in the second, by parity.
+
+If $\chi=1$, then $z\ge2$ and the order at zero is negative,
+whereas the order at $e$ would be at least one. Otherwise $s=1$
+and $e\in\mathbb F_q\setminus\{0,1\}$. Then
+\[
+                         d_e=\min(\beta,\chi)-1.
+\]
+Indeed for $\beta=1$ we have $e^\chi=e^2\ne e$, and for $\beta>1$
+both powers at $e$ equal $e^2$, with multiplicity
+$[\beta-\chi]_2=\min(D_j,D_3)$ in their sum. Thus equality of
+orders requires
+\[
+    D_3=\begin{cases}
+          m(z-\eta),&\chi<m\alpha,\\
+          (m+1)\alpha-z+\eta,&\chi>m\alpha.
+          \end{cases}
+\]
+
+If $\beta=1$, then $z=1$ and the first line gives $D_3=m$.
+The second line is impossible, since evenness would give $\eta=1$
+and then $m+1>1$ divides a power of two. If $\beta>1$, the remaining
+possibility has $M_i=1$, so $\alpha$ itself is a power of two.
+For the second line $m\alpha\le D_3<2m\alpha$, forcing
+$D_3=m\alpha$ and $z=\alpha+\eta$. This requires $z=\alpha$
+and $\eta=0$. But then $\chi=m\alpha+1$ and $\delta=0$,
+so we must still exclude this equality.
+
+Write $B_0=\beta-1\ge\alpha$ and $D_0=D_3=m\alpha$.
+If $B_0=\alpha$, then $m=D_0/B_0$. Otherwise use the full rational
+function. Set $F_d(y)=1+y+y^d$ for powers $d$ of two. We have
+\[
+   Y=y^{D_0+1}/F_{D_0}(y),\quad
+   A_1=y^\alpha,\quad A_2=y^{B_0+1}/F_{B_0}(y).
+\]
+Substitution in the formula for $I$ gives
+\[
+ I=\frac{(y^{D_0}+y^{B_0})^m}
+         {F_{D_0}(y)G(y)^m},\qquad
+ G(y)=\frac{y^\alpha F_{B_0}(y)+y^{B_0+1}}
+                  {(y(1+y))^\alpha}.
+\]
+For example $Y+A_1^m=(y(1+y))^{D_0}/F_{D_0}(y)$, while
+$A_2+Y=y(1+y)(y^{D_0}+y^{B_0})/(F_{B_0}(y)F_{D_0}(y))$.
+The numerator of $G$ vanishes to order at least $\alpha$ at zero
+and is invariant under $y\mapsto y+1$. Thus $G$ is polynomial,
+of degree $B_0-\alpha$ since $\alpha>1$.
+The companion is a translation $y\mapsto y+c$ with
+$c\in\mathbb F_q\setminus\{0,1\}$. This preserves $F_{D_0}$
+and $y^{D_0}+y^{B_0}$. Equality of invariants would force
+$G(y+c)=G(y)$, giving on subtracting the two numerators
+\[
+ (c+c^2)^\alpha G(y)=c^\alpha+c^2+(c^\alpha+c)(y^{B_0}+y).
+\]
+For $B_0>\alpha$ this is impossible by the degree on the left,
+strictly between zero and $B_0$.
+
+Finally in the first line with $\beta>1$, if $z=\alpha$ then
+$\chi<m\alpha$ requires $\eta=1$ and $D_3=m(\alpha-1)$,
+so $\alpha=2$ and $D_3=m$. If $z=\beta$, then
+$D_3=m(\beta-\eta)$ gives $\eta=1$ by oddness of $\beta>1$,
+so $m=D_3/D_j$.
+
+In every remaining possible equality we have either $m=D_3$ or
+$m=D_3/D_j$ with $D_j>0$. Hence $m$ is a positive power of $q$,
+and since $m=2T^2$, $g$ is odd and $q\ge8$. There are only $q$
+rows, so Lemma~\ref{rowcount} applies. In the cases of distinct
+invariants up to reversal we use the same lemma with two rows of
+the chosen invariant for $m>2$, and the supported transposition
+argument after that lemma for $m=2$. This proves the theorem.
+\end{proof}

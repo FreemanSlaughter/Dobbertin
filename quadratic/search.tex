@@ -87,3 +87,55 @@ so stability follows. The largest unordered degree was
 $1\,068\,213\,534$. In the chosen search order seventeen classes
 still needed a witness after dimension $31$, all supplied at $37$.
 These comparisons use the available witnesses only.
+
+\subsection{Signed test by stratum}
+The \texttt{--signed} mode of \texttt{test.cpp} records the
+following disjoint counts in \texttt{signed.csv}. Exclude the
+standard ratios as in~\cite{projective}. At $H\le1024$ the
+negative theorem of~\cite{negative} accounts for $1\,761\,518$
+classes and Theorem~\ref{distinct} for $1\,752\,697$ positive
+classes. The $8\,805$ remaining positive classes split as follows.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Condition & Count\\
+\midrule
+Some $n_i=0$ & 1\,635\\
+$m_1=m_2\ne m_3$, common magnitude one & 281\\
+$m_1=m_2\ne m_3$, common magnitude above one & 928\\
+Exactly one of $m_1,m_2$ equals $m_3$, $|m_3|=1$ & 208\\
+Exactly one of $m_1,m_2$ equals $m_3$, $|m_3|>1$ & 5\,729\\
+All equal & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here all rows after the first require $n_1n_2n_3\ne0$.
+Theorem~\ref{repeat} covers the row with $928$ classes.
+These are counts for a specific structural test. The independent
+finite certificates of~\cite{projective} already cover this
+whole height range.
+
+\subsection{Independent checks of the final family}
+For Theorem~\ref{grid} we also looked for counterexamples by
+the finite test of~\cite{periods}. Write $e=U^k$ with $k$ odd,
+$U=2^u$, $q=(e-1)/(U-1)$, $T=2^{(uk-1)/2}$.
+The data in \texttt{grid.csv} cover every odd $u\ge3$, odd
+$k\ge1$ with $uk\le27$ and
+\[
+             D_*=\frac{(q-U)^2+U^{k+2}-1}{2}<10^{15}.
+\]
+This is the upper bound on the unordered degree of~\cite{projective},
+since after primitive cancellation $E=q-U$ and $\Delta=-TU$
+up to simultaneous sign. The raw denominator $q$ is required to
+be a unit at each witness.
+
+Each of the $123$ records lists $n,u,k,d,x,y$, with $d$ the exponent
+and $x,y$ the first entries of the two derivative pairs in
+direction one. The program \texttt{gridcheck.py} independently
+checks the field moduli, exponents, regular collisions and products
+of distinct prime factors of the prime-power dimensions used.
+The products reach $D_*$ for all $15$ classes. The largest $D_*$
+is $183\,824\,531\,790\,400$, at $(u,k)=(3,9)$, where the product
+is $311\,494\,317\,420\,715$. The largest witness dimension is
+$43$. These checks use only the product criterion, independently
+of the argument at the critical intersection.

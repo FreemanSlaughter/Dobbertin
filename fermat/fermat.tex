@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Fractional coefficients on the moving term}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Fractional coefficients on the moving term}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Fractional coefficients on the moving term\par}
+\vspace{5pt}
+{\large\color{teal} A Fermat curve and a distinguished critical orbit\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{Statement}
+Let $\theta=\sqrt 2$ and use the shift on quadratic secants
+of~\cite{periods,quadratic}. When one of $A-E,E-C$ in the
+critical-curve test of~\cite{quadratic} vanishes, the ratio or
+its inverse has rational part one. The identity component of one
+critical locus then misses the open torus of sums. We prove
+stability for every positive fractional coefficient with odd denominator
+$q>1$. For odd numerator $p>1$ we use a nonidentity component, and
+for $p=1$ we use a four-point curve (Theorem~\ref{paired}).
+Theorems~\ref{negativecoeff} and~\ref{reciprocal} cover the negative
+coefficients giving a positive ratio. Together these results and
+the negative-ratio theorem of~\cite{negative} yield the following.
+
+\begin{corollary}\label{allfrac}
+Let $b$ be any nonzero integer and $q>1$ an odd integer prime
+to $b$. The ratio $1+(b/q)\theta$ has a shift-stable regular
+collision component. Consequently for all sufficiently large odd
+$n$ with $\gcd(q,2^n-1)=1$, the exponent
+$1+b2^{(n+1)/2}/q$ modulo $2^n-1$ is not APN.
+\end{corollary}
+\begin{proof}
+Write $b=\pm2^j s$ with $s$ positive odd. For a positive ratio
+apply the indicated theorem according to the sign of $b$ and
+whether $s=1$. For a negative ratio use~\cite{negative} with
+$P=q+b\theta,Q=q$, a primitive pair by coprimality. The
+field assertion follows from~\cite{templates}.
+\end{proof}
+
+\begin{theorem}\label{main}
+Let $p,q>1$ be relatively prime odd integers and $j\ge0$. Then
+\[
+              1+\frac{2^j p}{q}\theta
+\]
+has a shift-stable regular collision component. In particular in
+all sufficiently large odd dimensions $n$ with $\gcd(q,2^n-1)=1$,
+the power with exponent
+$1+p2^{j+(n+1)/2}/q$ modulo $2^n-1$ is not APN.
+\end{theorem}
+
+The integral case $q=1$ is treated in~\cite{positions} and includes
+the Welch exception. We do not need that theorem as a classification,
+but use its local invariant and separation principle. We do not
+assume primality of either $p$ or $q$.
+
+\section{A line on the target}
+Set $e=2^{2j+1}$, $k=\overline{\F}_2$. The parameter characters
+are $P=q+2^jp\theta$, $Q=q$ and their multiples by $\theta$.
+The ideal $(P,Q)$ is the unit ideal since $q$ is odd and prime to
+$p$. Thus the parameter torus maps isomorphically onto the image
+torus. For a secant normalize the two $Q$ sums to one, an
+\'etale target change since $q$ is odd. Write the two points as
+$(x,y_0),(u,v_0)$ and put $y=y_0^{2^j}$ and $v=v_0^{2^j}$.
+With $X=x^q$, $Y=y^q$ the resulting equations are
+\[
+ \begin{split}
+       x^q+u^q&=1,\qquad y^q+v^q=1,\\
+       c&=X y^p+(1+X)v^p,\qquad
+       M=Y x^{ep}+(1+Y)u^{ep}.
+ \end{split}
+\]
+Here $c$ is the $P$ sum and $M$ is the $\theta P$ sum raised to
+$2^j$. These purely inseparable coordinate changes preserve
+geometric sheets and the permutation action, via the unique
+roots of powers of two. The generic group after normalization
+is a subgroup of the original geometric group, as in~\cite{quadratic}.
+Interchanging the two points induces the reversal $\tau$.
+
+Fix $c$ transcendental and work over $\overline{k(c)}$. The first
+sum solves for $X$ as
+\[
+               X=(c+v^p)/(y^p+v^p).
+\]
+Use the smooth models of the resulting curves, allowing separate
+components. All dominate the Fermat curve in $y,v$ since the
+extractions of $x,u$ are finite and \'etale off finitely many points.
+The function $M$ is separable there, as
+$dM=(x^p+u^p)^e dY$ and $X$ is nonconstant.
+
+\begin{lemma}\label{finite}
+Over a value $M\in k^*$ all points have $x,u,y,v$ finite and
+nonzero. The ramified points over such values are exactly those
+with $x^p=u^p$.
+\end{lemma}
+\begin{proof}
+At $y=0$ we have $v^q=1$ and $c=u^qv^p$, giving $M=u^{ep}$
+transcendental. At $x=0$ we have $u^q=1$ and $c=v^p$, so
+$M=v^qu^{ep}$ is transcendental. Interchange the points for the
+other two cases.
+
+If $y,v$ are finite and $x,u$ have poles, then $y^p=v^p$.
+The ratio $y/v$ specializes to a nonidentity $p$th root of unity,
+whereas $x/u$ specializes to a $q$th root of unity. Cancellation
+of the pole in $M$ would give $(y/v)^q(x/u)^{ep}=1$ in the residue
+field. This is impossible by coprimality.
+
+At a pole of $y,v$ their ratio tends to a $q$th root $\lambda$.
+If $\lambda\ne1$, $X$ tends to $1/(1+\lambda^p)$ and $x,u$
+tend to nonzero finite values. Then $x^p+u^p$ cannot vanish,
+since $(x/u)^q$ tends to $\lambda^{-p}$. Thus $M$ has a pole.
+If $\lambda=1$, use orders normalized by $\ord v=-1$.
+Then $y/v-1$ has order $q$, so $y^p+v^p$ has order $q-p$,
+$X$ has order $-q$ and $x,u$ have order $-1$.
+If $x/u$ tends to one then $x^p+u^p$ has order $q-p$,
+and otherwise it has order $-p$. In either case
+$Y(x^p+u^p)^e$ has order different from $-ep$, so its sum
+with $u^{ep}$ has a pole.
+On the remaining open, $Y$ is a local coordinate, and the
+differential gives the assertion.
+\end{proof}
+
+\section{Separating the local invariants}
+Put $z=X$ at a ramified point. The possibilities are indexed by
+\[
+        \eta=\frac{z}{1+z}\in\mu_p\setminus\{1\},\qquad
+        \beta=x^p=u^p,\qquad M=\beta^e.
+\]
+Here $x/u$ is determined by $\eta$, since raising to $q$ permutes
+$\mu_p$. The $q$ possible scales give distinct $\beta$, and
+$z$ and $\beta$ together specify $x,u$ uniquely. Use
+\[
+ F_z=z y^p+(1+z)v^p,\qquad H=y^p+v^p,\qquad
+ F_z'=z y^{p-q}+(1+z)v^{p-q},
+\]
+where the prime denotes differentiation with respect to $Y$.
+At the point $F_z=c$. The function $F_z'$ is not identically zero
+since $p\ne q$, and $F_z',H$ and $Y+z^e$ are nonzero there by
+transcendence. With $T$ the increment in $Y$, the linear coefficient
+of $X-z$ is $F_z'/H$. Consequently the expansion of $M-\beta^e$
+has initial terms
+\[
+    D_z\big((Y+z^e)T^e+T^{e+1}\big),\qquad
+    D_z=\left(\frac{\beta F_z'}{z(1+z)H}\right)^e.
+\]
+Indeed the two $p$th powers in $x,u$ have initial derivatives
+$\beta/z,\beta/(1+z)$ with respect to $X$, and higher terms
+after taking $e$th powers start in degree at least $2e$.
+The invariant of~\cite{positions} is
+\[
+               I_z=D_z(Y+z^e)^{e+1}.
+\]
+
+\begin{lemma}\label{field}
+Take $\eta$ of exact order $p$. With $t=y/v$, put
+\[
+ R_z(t)=F_z^q=\frac{(zt^p+1+z)^q}{(1+t^q)^p},
+ \qquad K_z(t)=\frac{H^e}{F_z^e(Y+z^e)}
+ =\left(\frac{1+t^p}{zt^p+1+z}\right)^e
+   \frac{1+t^q}{(1+z^e)t^q+z^e}.
+\]
+Then $k(R_z,K_z)=k(t)$.
+\end{lemma}
+\begin{proof}
+Write $D$ for the degree of the induced map from the $t$-line
+to the normalization of the image. It is separable since $K_z$
+has nonzero derivative. The poles of $R_z$ are exactly $\mu_q$,
+of order $p$. Indeed $t^q=1$ and $t^p=\eta^{-1}$ are incompatible.
+Among these poles $K_z$ has order $e+1$ at one and order one
+elsewhere. Hence $t=1$ is alone over its image by comparing
+the ratios of the two orders, and
+\[
+                         D\mid\gcd(p,e+1).
+\]
+In particular we can assume $D>1$, hence $p\nmid e-1$.
+
+Let $t_c\in\mu_p$ be given by $t_c^q=\eta$ and $t_0=t_c^e$.
+They are distinct and different from one. The zeros of $K_z$
+with $R_z$ finite and nonzero are precisely
+$\mu_p\setminus\{1\}$, with orders $e$ except for $e-1$ at $t_0$.
+At these points $R_z'$ vanishes only at $t_c$, since its vanishing
+is equivalent there to $zt^{p-1}+(1+z)t^{q-1}=0$.
+Thus $t_0$ is unramified. If $e>2$ no other point can lie over
+its image since $e-1$ does not divide $e$, contradicting $D>1$.
+
+It remains to exclude $e=2,D=3$. The fiber containing $t_0$
+must consist of $t_0$ and $t_c$, the latter of index two.
+A generator for $k(R_z,K_z)$ with a zero at their common image
+and a pole at the image of one is, up to a constant,
+\[
+                      B(t)=\frac{(t+t_c)^2(t+t_c^2)}{(t+1)^3}.
+\]
+Indeed the image is rational by L\"uroth's theorem. At $t=1$,
+$R_z$ and $K_z$ have orders $-p,3$, so in their expansions after
+dividing out leading monomials their linear coefficients coincide.
+Both are powers of the normalized unit part of $B$ to odd
+exponents, up to terms of order at least three. Direct expansion
+in $t+1$ gives these two coefficients as
+\[
+                   z+(q-1)/2,\qquad 1+z^2+(q-1)/2
+\]
+in $k$. Hence $z^2+z=1$ and $\eta$ has order three, forcing $p=3$.
+
+Finally use $U=1/(1+t)$. The polynomial
+$h(U)=U^q+(U+1)^q$ is nonconstant since $q>1$. Its roots are
+the points $t\in\mu_q\setminus\{1\}$, all simple.
+They form full fibers of $B$ since these are the other poles of
+$R_z$. All are unramified for $B$, by the order one of $K_z$.
+As $B$ is polynomial in $U$, it follows by taking the product
+of the corresponding linear factors in $B$ that $h\in k[B]$.
+But $t_c^2=t_c^{-1}$ now, so the $U$-coordinates of $t_c,t_c^2$
+differ by one. The changes in $h$ at these two points have equal
+orders by translation invariance, whereas their orders for $B$
+are two and one above the same value. This contradiction proves
+the lemma.
+\end{proof}
+
+\begin{lemma}\label{distinguish}
+At a ramified point with $\eta$ of exact order $p$, the value of
+$I_z$ distinguishes the point up to reversal among all the
+ramified points above its value of $M$.
+\end{lemma}
+\begin{proof}
+All the quantities at such points are in a common finite separable
+extension of $k(c)$ since $F_z'$ is generically nonzero. Taking
+logarithmic differentials in this field gives
+\[
+          \frac{dI_z}{I_z}=\frac{dY}{Y+z^e}
+                   =\frac{dc}{F_z'(Y+z^e)} .
+\]
+Thus equality of the invariants implies equality of $F_z'(Y+z^e)$.
+Substitution in $I_z$ shows that the two values of $K_z$
+agree up to a nonzero constant, since
+\[
+    I_z=\left(\frac{\beta}{z(1+z)}\right)^e
+            \frac{(F_z'(Y+z^e))^e}{c^e K_z(t)}.
+\]
+Let $\tilde z,\tilde t$ be the data of the other point, so also
+$R_z(t)=R_{\tilde z}(\tilde t)$. By Lemma~\ref{field},
+$k(t)\subseteq k(\tilde t)$. The degrees of both functions $R$
+are $pq$, including for $\tilde\eta$ of smaller order, by their
+poles. Hence the fields agree and $\tilde t$ is a fractional
+linear function of $t$ fixing one by the order comparison above.
+
+The differential $dK_z/K_z=dY/(Y+z^e)$ on the $t$-line has zeros
+exactly at zero and infinity, both of order $q-1$. Indeed
+$Y=t^q/(1+t^q)$ and $q>1$ is odd. Thus $\tilde t=t$ or $1/t$.
+After reversal if necessary take $\tilde t=t$. Equality of the
+logarithmic differentials gives $\tilde z=z$. Then $v$ is
+determined by $v^q=1/(1+t^q)$ and $v^p=c/(zt^p+1+z)$.
+This determines $y$ as well, while $z,\beta$ determine $x,u$.
+\end{proof}
+
+\section{Excluding a matching of pairs}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose any $\eta$ of order $p$, a compatible $x,u$ and a point
+$F_z=c$, which exists since the function is nonconstant. By
+Lemmas~\ref{finite} and~\ref{distinguish} the local criterion
+of~\cite[Section 2]{positive} applies. We recall its implications.
+The geometric group $G$ acts on ordered sheets. Its two-closure
+consists of permutations preserving each $G$-orbit on ordered
+pairs of sheets. In the two-closure we have a subgroup supported
+on the $e$ sheets at the chosen point and their reversals, doubly
+transitive on the former. In fact after a tame base change of
+degree $e-1$ the local extensions are additive with simple-pole
+coefficients whose $(e-1)$st powers are the invariants.
+Distinct invariants give pairwise disjoint extensions, allowing
+the supported action on every pair of sheets. This is the local
+calculation of~\cite{positions}. Only the line group is needed for
+these actions, so possible disconnectedness on the line poses
+no problem.
+
+By the overlapping-support argument of~\cite{positive}, failure
+of stability requires $e=2$ with blocks of two reversal pairs.
+In this case the two ordered sheets at our point are on different
+letters of one block. The relation from a sheet to the two sheets
+of the other letter in its block must split into two matchings
+exchanged by the shift. As in~\cite{quadratic}, these are the
+graphs of deck transformations $f,\tau f$ of the quotient torus
+map $\Phi$, with
+\[
+                  D f=\tau fD,\quad
+                  D(t_0,t_1)=(t_1,t_0^2),\quad \tau(t)=t^{-1}.
+\]
+Here $t=(x/u,y_0/v_0)$ on the original torus. This use of deck
+transformations is over the original target. The splitting of
+the target torus by the relations of $P,Q$ identifies generic
+sheets with those of $\Phi$ after adjoining independent variables.
+
+Now $j=0$. On the selected pair of local sheets one matching
+takes the first sheet to the second. Specializing at the
+ramification point shows that the corresponding $f$ fixes
+pointwise the curve $t_0=\alpha$ where $\alpha=x/u$ has
+order $p$. Indeed $y/v$ is transcendental there, and both
+specializations give exactly the same torus point.
+For precision use the normalization of the quotient target in
+the source function field. The quasi-finite locus of $\Phi$
+embeds into this normalization by Zariski's main theorem, and
+deck transformations act regularly on the normalization.
+
+To check the needed quasi-finiteness, the critical curves on the
+open are $t_0^p=1$ and $t_1^p=1$, by the two slopes. Each nonempty
+component is nonconstant under $\Phi$. For example on
+$t_0=\alpha$ the first coordinate is
+\[
+ \left(\frac{1+\alpha^q t_1^p}{1+\alpha^q}\right)^q
+                 (1+t_1^q)^{-p},
+\]
+which has a pole at $t_1=1$. The shift handles the other curves.
+A contracted curve in the open would be critical, so none exists.
+
+The shift relation now gives $f(t)=t^{-1}$ on $t_1=\alpha^2$.
+But $t=(\alpha,\alpha^2)$ and its inverse are in the open,
+since the two $Q$ characters there are nontrivial and agree
+with the corresponding $P$ characters. By separatedness the
+two identities for $f$ hold at this intersection, a contradiction
+since $\alpha$ has odd order greater than one. This proves stability.
+The field assertion follows from~\cite{templates}.
+\end{proof}
+
+\input{pair}
+\input{minus}
+\input{reciprocal}
+\begin{thebibliography}{9}
+\bibitem{positions} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/positions}{Every position of one moving bit}.
+\bibitem{positive} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/positive}{The middle interval for two moving blocks}.
+\bibitem{quadratic} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/quadratic}{Stability for almost all quadratic ratios}.
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
+\bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}.
+\bibitem{projective} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/projective}{Quadratic ratios and secant degrees}.
+\bibitem{negative} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/negative}{Negative quadratic ratios}.
+\end{thebibliography}
+\end{document}

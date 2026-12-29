@@ -1,0 +1,249 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A negative coefficient with numerator a power of two}
+\label{sec:reciprocal}
+
+\begin{theorem}\label{reciprocal}
+Let $r=2^j$ with $j\ge0$, $e=2r^2$ and $q$ odd with $q^2>e$.
+Then $1-r\theta/q$ has a shift-stable regular collision component.
+\end{theorem}
+
+Put $N=q^2-e$ and $h=N-qe$. Use $k=\overline{\F}_2$ and let
+$\alpha,\beta\in\mu_q\setminus\{1\}$. Here the four-point construction
+uses the rational functions
+\[
+ F(w)=w^{-q}+(w+1)^{-q},\qquad
+ G_\alpha(w)=w^{-q}+\alpha^{-e}(w+1)^{-q},\qquad
+ R_\alpha(w)=F(w)^N/G_\alpha(w)^{q^2}.
+\]
+Indeed take $y=y_0^{-r}$ so the four equations become
+\[
+   \sum x_i^q=\sum y_i^{-q}=\sum x_i^q y_i
+          =\sum y_i^{-q} x_i^{-e}=0 .
+\]
+The shift is $(x,y)\mapsto(y^{-1/r},x^{-2r})$. For
+\[
+       x=(1,\alpha,t,\beta t),\qquad
+       y=(w,w+1,z/t^q,(z+1)/t^q)
+\]
+the first and third equations hold, and the others read
+\begin{equation}\label{negpaircurve}
+ F(z)=t^{-q^2}F(w),\qquad G_\beta(z)=t^{-N}G_\alpha(w).
+\end{equation}
+Away from zeros and poles this is equivalent to
+$R_\alpha(w)=R_\beta(z)$, with $t$ recovered rationally by
+$\gcd(q^2,N)=1$. We give two irreducibility arguments according
+as the index at infinity is nontrivial or trivial.
+
+\subsection{A cycle in the two-closure}
+The finite poles of $R_\alpha$ are $q$ points of index $q^2$.
+The finite zeros are the $q-1$ roots of $F$, each of index $N$,
+and $0,1$, each of index $qe$. Indeed
+\[
+ R_\alpha(w)=[w(w+1)]^{qe}
+ \frac{((w+1)^q+w^q)^N}{((w+1)^q+\alpha^{-e}w^q)^{q^2}}.
+\]
+The two parenthesized polynomials have simple disjoint roots by
+oddness of $q$ and $\alpha\ne1$. At infinity the order is
+$h=q^2-(q+1)e$, which is odd. The cover is separable.
+The numbers $|h|,N,qe$ are pairwise coprime.
+
+\begin{lemma}\label{negprimitive}
+The geometric monodromy of $R_\alpha$ is primitive.
+If $q\ne e+1$ it is doubly transitive.
+\end{lemma}
+\begin{proof}
+As in Lemma~\ref{doublepair}, consider a decomposition $A\circ B$
+of degrees $a,b>1$. If $h<0$ the degree is $d=q^3+|h|$.
+If infinity is alone above its $B$-image then $b$ divides $|h|$
+and $d$, impossible. Otherwise the outer map is unramified at
+this image by coprimality, so $b=|h|+s q^2$ with $s\ge1$.
+Then $a<q$ and $a\equiv1\bmod q^2$, a contradiction.
+
+Suppose $h>0$, so $q\ge e+1$ and $d=q^3$.
+Again infinity cannot be alone. Its $B$-fiber gives
+\[
+           b=h+sN+tqe=(s+1)N+(t-1)qe
+\]
+where $s,t$ count the roots of $F$ and the points from $\{0,1\}$
+in that fiber. Here $s+t>0$, and $N>qe$ implies $b\ge N>q$.
+A fiber of $B$ consisting solely of roots of $F$ would be
+unramified for $B$, since its common inner index divides $b$ and
+$N$, which are coprime. It would have $b>q$ points.
+Any other fiber containing a root of $F$ thus gives
+$b=s'N+t'qe$ with $s',t'>0$. Since $0\le s,s'\le q-1$ and
+$qe>q$, comparison gives $s'=s+1$ and $t'=t-1$, impossible
+since $t+t'\le2$. Consequently all $q-1$ roots of $F$ are in
+the first fiber. Now $b\ge q^3-2qe>q^3/3$, impossible since
+$a>1$ divides $q^3$ and is odd. This proves primitivity.
+
+For $h<0$ we have $|h|>1$ since $h\equiv1\bmod(q+1)$.
+Tame inertia at the pole value raised to $q^2$ gives a single
+$|h|$-cycle with fixed points. For $h>1$ consider inertia $I$
+at zero. On the $h$ letters of the point at infinity it acts
+through a cyclic group of order $h$. The stabilizer in $I$ of
+any one letter outside these $h$ has index $N$ or $qe$, so it
+still surjects onto that cyclic group. Thus an $h$-cycle generating
+this action, extended by the identity on all other letters, lies
+in the two-closure. Indeed its effect on any ordered pair is
+realized by an element of $I$. The two-closure is primitive
+and has the same orbits on pairs. The cycle argument in
+Lemma~\ref{doublepair} gives double transitivity in both cases.
+Only $h=1$, equivalently $q=e+1$, remains.
+\end{proof}
+
+\subsection{Distinguishing two covers when the index is one}
+\begin{lemma}\label{negdifferent}
+Suppose $q=e+1>3$, and $\beta\notin\{\alpha,\alpha^{-1}\}$.
+The curve $R_\alpha(w)=R_\beta(z)$ is irreducible.
+\end{lemma}
+\begin{proof}
+It suffices to show that the two Galois closures over the
+common target $k(T)$ differ. Indeed at least one of them is
+then not contained in the other. In the group of the compositum,
+the kernel of restriction to the latter acts on the sheets of
+the former by a nontrivial normal subgroup. This subgroup is
+transitive by primitivity, since its orbits are blocks.
+Thus the group is transitive on the product of the two sets of
+sheets, proving the assertion.
+
+Compare the splitting fields locally at $T=0$ after the tame
+extension to $K=k((v))$, where $T=v^{q(e-1)N}$. Equality of
+global Galois closures would imply equality here. The roots
+specializing to infinity and the roots of $F$ are already
+defined over $K$, by their indices $1,N$. Consider those
+specializing to $w=0$, with $s=w/(1+w)$. Take a $q$th root
+of the equation $T=R_\alpha(w)$ and write
+\[
+ u=\omega v^{(e-1)N}
+   =\left(\frac{s}{1+s}\right)^e
+       \frac{(1+s^q)^{N/q}}{(1+\alpha s^q)^q},
+       \qquad \omega\in\mu_q .
+\]
+Here $\alpha^{-e}=\alpha$ and the power of the unit has
+constant coefficient one. Its product with $(1+\alpha s^q)^{-q}$
+starts with $1+C s^q+O(s^{2q})$, $C=1+\alpha$. Thus
+\[
+ s^e=\frac{u}{1+u}+C u^2s+O(s^{3e+1}).
+\]
+Indeed the correction before simplification is
+$C s^{e+q}/(1+u)$, and $s^{e+q}=(s^e)^2s$ with
+$s^e=u+O(s^{2e})$.
+
+Put $s=\gamma v^{2N}Y$, where $\gamma^{e-1}=C\omega^2$.
+Dividing by $\gamma^e v^{2eN}$ gives
+\[
+ Y^e+Y=\frac{\lambda v^{-qN}}{1+\omega v^{(e-1)N}}
+            +\text{terms of positive valuation},\qquad
+ \lambda=\omega/\gamma^e,\qquad \lambda^{e-1}=C^{-e}.
+\]
+In fact $\ord_v s=(e-1)N/e$ and
+$(3e+1)(e-1)/e-2e>0$ since $e\ge8$.
+By Hensel's lemma we can correct $Y$ by an element of positive
+valuation in $K(s)$ to obtain $Y_0$ satisfying the exact additive
+equation with right side
+$B_{\omega,\alpha}=\lambda v^{-qN}/(1+\omega v^{(e-1)N})$.
+Now $K(s)/K$ has degree at most $e$, from the local index $e$
+of the power series $u(s)$ above. Since
+$\ord_v Y_0=-qN/e$ with $qN$ odd, it has degree exactly $e$
+and is generated by $Y_0$. The extension is Galois by the
+translations of $Y_0$ by $\F_e$. This accounts for all $e$
+roots for each $\omega$. At $w=1$ the same calculation applies
+with $\alpha^{-1}$ because $R_\alpha(w+1)=R_{\alpha^{-1}}(w)$.
+
+We compare quadratic subfields via Artin--Schreier classes in
+$K/\{a^2+a:a\in K\}$. For each additive extension the classes
+are $\zeta B_{\omega,\alpha}$, $\zeta\in\F_e$, including the
+zero class. This follows by summing the successive Frobenius
+powers of $\zeta Y_0$ up to exponent $e/2$ and using the
+nondegenerate trace pairing on $\F_e$. For the splitting field
+the classes are the sums of these classes for all $\omega$ and
+both $\alpha,\alpha^{-1}$. Indeed its Galois group embeds in
+the product of the additive groups, and each binary linear
+functional on the subgroup extends to the product.
+
+All representatives just described have pole order at most $qN$.
+The coefficient of $v^{-qN}$ is well defined among such
+representatives of a given class since $qN$ is odd and a
+coboundary with a pole has even pole order. The space of these
+coefficients for the splitting field is
+\[
+        \lambda_\alpha\F_e+\lambda_{\alpha^{-1}}\F_e
+                   =\lambda_\alpha\F_{e^2},
+  \qquad \lambda_\alpha^{e-1}=(1+\alpha)^{-e}.
+\]
+In fact varying $\omega$ changes $\lambda$ only by a factor in
+$\F_e^*$, while $(\lambda_{\alpha^{-1}}/\lambda_\alpha)^{e-1}
+=\alpha^e$ is a nonidentity member of $\mu_{e+1}$.
+The quotient therefore lies in $\F_{e^2}\setminus\F_e$.
+If the coefficient spaces for $\alpha,\beta$ coincided,
+$\lambda_\alpha/\lambda_\beta$ would lie in $\F_{e^2}^*$,
+forcing $(1+\alpha)/(1+\beta)\in\mu_{e+1}$ upon taking
+$(e-1)$st powers. Taking norms to $\F_e$ gives
+$\alpha+\alpha^{-1}=\beta+\beta^{-1}$, contrary to the choice
+of $\beta$. This distinguishes the fields.
+\end{proof}
+
+\subsection{Two points on the curve}
+\begin{proof}[Proof of Theorem~\ref{reciprocal}]
+Assume first $q>3$. Then $N>1$, since
+$(q-1)(q+1)$ can be a power of two only for $q=3$.
+When $h\ne1$ take $\beta=\alpha$ and use the off-diagonal
+curve of Lemma~\ref{negprimitive}. When $h=1$ choose
+$\beta\notin\{1,\alpha,\alpha^{-1}\}$ and use
+Lemma~\ref{negdifferent}. In either case we get an irreducible
+curve in~\eqref{negpaircurve} away from zeros and poles.
+
+Consider arbitrary roots $w,z$ of $F$ and
+$t^N=G_\alpha(w)/G_\beta(z)$. As in Theorem~\ref{paired},
+the point lies on the closure of the chosen curve, provided
+$t\notin\mu_q$. In detail, the Jacobian in $z,t$ in
+\eqref{negpaircurve} is invertible by simplicity of the roots,
+nonvanishing of $G_\beta(z)$ and oddness of $N$. Thus $w$ is
+a local parameter and both $F$ values are generically nonzero.
+If $\alpha=\beta$ and $w=z$ we also have $dz/dw=t^{-q^2}$.
+In this case $t^N=1$, so the derivative differs from one and
+the branch is generically off the diagonal.
+
+Choose now
+\[
+ w=\frac{1}{1+\alpha^{-r}},\qquad z=\frac{1}{1+\beta^{-r}},
+ \qquad t^N=(z/w)^{q+2r},\qquad (t')^r=w t^q/z .
+\]
+These $w,z$ are roots of $F$ with
+$G_\alpha(w)=w^{-q-2r}$ and $G_\beta(z)=z^{-q-2r}$.
+We can choose $t,t'\notin\mu_q$, since at most one of the $N$
+choices is excluded by each condition, by $\gcd(q,N)=1$, and
+$N\ge3$. In the two lists
+\[
+    x=(1,\alpha,t,\beta t),\qquad
+    y=w(1,\alpha^{-r},(t')^{-r},\beta^{-r}(t')^{-r})
+\]
+the entries in each are pairwise distinct. The two rows of slopes
+are $y$ and $x^{-2r}$, so this is a point of the smooth collision
+open after dividing by the fourth point.
+
+Under the shift and rescaling the lists we obtain parameters
+$w'=w^2$, $z'=z^2$ and $t'$ with the same $\alpha,\beta$.
+Indeed the first list becomes $(1,\alpha,t',\beta t')$, and
+the second becomes $w^2(1,\alpha^{-2r},t^{-2r},\beta^{-2r}t^{-2r})$.
+Here $(t')^q t^{-2r}=(z/w)^2$ by the formula for $t^N$.
+As $w',z'$ are again roots of $F$, this shifted point lies on
+the same irreducible curve closure. By uniqueness of the component
+at a smooth point and invariance under rescaling, we obtain stability.
+
+For $q=3$ the possible $r$ are $1,2$. In the encoding of
+Theorem~\ref{paired}, the following are regular collisions for
+$d=(3-r2^{(n+1)/2})/3\bmod (2^n-1)$.
+\[
+ \begin{array}{c|c|c|r|rr|r}
+ r & n&f&d&x&y&\text{value}\\\hline
+ 1 &11&X^2+1&662&20&56&61\\
+ 1 &13&X^4+X^3+X+1&5419&18&120&3444\\
+ 2 &11&X^2+1&1323&40&74&188\\
+ 2 &13&X^4+X^3+X+1&2646&128&190&3638
+ \end{array}
+\]
+Indeed $\gcd(d-1,2^n-1)=1$ in all four cases, and
+$143>(9^2+2(3r)^2-1)/2$ for both $r$. As before,
+\cite{projective,periods} give stability.
+\end{proof}
