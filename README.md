@@ -39,6 +39,14 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [A sharp cutoff for standard powers](cutoff/cutoff.pdf) | Optimal leading constant 4 and a conditional search in (4t,8t] | [Files](cutoff/) |
 | [Two searches for nonstandard APN powers](intervals/intervals.pdf) | Every prime dimension for signed fractions through height 127, and six further collisions in dimensions 1,543 to 2,741 | [Files](intervals/) |
 | [Subtracting a moving power of two](subtraction/subtraction.pdf) | All positions for m − 2^b with odd m ≥ 3, including prime n > 32 log₂(2m+16) | [Proof and calculator](subtraction/) |
+| [Derivative densities from secants](density/density.pdf) | The complete histogram for fixed formulas and a Poisson limit for two moving blocks | [Files](density/) |
+| [The middle interval for two moving blocks](positive/positive.pdf) | All positions for positive odd a,b ≥ 3 when gcd(n,210) = 1 and n > 100 log₂(2a+2b+2) | [Files](positive/) |
+| [Quadratic ratios and secant degrees](projective/projective.pdf) | Exact degree for irrational quadratic ratios and stability certificates through height 1,024 | [Files](projective/) |
+| [Symmetry of the secant test](orbitals/orbitals.pdf) | Conference matrix obstruction and a density theorem for cycles of components in every fixed order | [Files](orbitals/) |
+| [Walsh residues and the APN test](walsh/walsh.pdf) | Formal code distributions, a low-bit inequality and 4,895 exclusions in two valuation ranges | [Files](walsh/) |
+| [Negative quadratic ratios](negative/negative.pdf) | Pointwise stability for every negative irrational quadratic ratio with odd constant coefficients | [Files](negative/) |
+| [Higher fractional shifts](higher/higher.pdf) | 1,452,955 nonstandard classes in orders three through seven | [Files](higher/) |
+| [Stability for almost all quadratic ratios](quadratic/quadratic.pdf) | Density one for both signs and an integer criterion allowing arbitrarily many orbits | [Files](quadratic/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

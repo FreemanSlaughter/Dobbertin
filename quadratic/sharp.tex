@@ -1,0 +1,88 @@
+\section{A stronger test using sums of roots}
+\begin{theorem}\label{sharp}
+Keep conditions 1 and 3 of Theorem~\ref{test}. Replace condition 2
+by the requirement that the three $|m_i|$ be distinct and greater
+than one. Replace condition 4 as follows.
+\begin{itemize}
+\item For mixed signs no further condition is needed.
+\item For a common sign order the absolute values as $a_1<a_2<a_3$.
+Require that the three numbers
+\[
+        \frac{1+[a_j-a_i]_2}{a_i}\qquad (1\le i<j\le 3)
+\]
+are not all equal to the same positive integer.
+\end{itemize}
+Then the ratio is stable.
+\end{theorem}
+\begin{proof}
+We strengthen Lemma~\ref{separation}. The seven subset directions
+remain distinct by the same argument. At a primitive $|m_i|$th
+root the subset consists of the indices whose absolute odd parts
+are multiples of $|m_i|$. The three subsets are distinct by mutual
+divisibility, and none is full since $\gcd(m_1,m_2,m_3)=1$.
+With the full subset at one this still gives four directions.
+The boundary argument of Lemma~\ref{boundary} is therefore unchanged.
+
+Use the separable extension $k(s)/L$ of Lemma~\ref{separation}.
+It remains to show $s=\infty$ is alone above its image. For mixed
+signs the vector of orders at $w=0$ before taking roots is a
+\emph{negative} multiple of $l_i$ for the index $i$ of the lone
+sign. Only the singleton $i$ could give a parallel vector at
+a nonzero finite point, and it gives a positive multiple. The sign
+is preserved by ramification, so this proves the claim in that case.
+
+For the rest reverse $w$ if necessary and take all $m_i$ positive.
+Use $x=1/s=w/(1+w)^2$. Since $s=0$ has no companion over its
+image, L\"uroth's theorem gives $L=k(F(x))$ with $F$ a separable
+polynomial. We claim
+\[
+                              F'(0)\ne0 .
+\]
+Indeed the set of $s$-values for $w^{m_i}=1$, $w\ne1$, is a union
+of full fibers in the $x$-line, recognized by the subset directions.
+Neither $x=0$ nor $x=\infty$ is in any of these fibers. In each
+fiber the order vectors at its points are identical, since the
+direction determines the subset and $w\mapsto x$ is unramified
+there. Thus all points of the fiber have equal multiplicity. This
+multiplicity is odd, since otherwise $F(x)-y$ for the fiber value
+$y$ would be a square. The sum of the $s$-values in that fiber is
+therefore $F'(0)/(F(0)-y)$ by logarithmic differentiation. If
+$F'(0)$ vanished, the sum over the whole set would be zero, though
+it is one by pairing inverse roots. This proves the claim.
+
+Suppose $x_0\ne0$ also lies over $F(0)$, with ramification index
+$r$. Choose a lift $w_0$ of $x_0$. This point is finite, nonzero
+and different from one, and none of the three binomials vanishes
+there since the order vector is zero. For any pair of exponents
+$u<v$ let $g=\gcd(u,v)$ and put
+\[
+        Z(w)=\frac{(1+w^u)^{v/g}}{(1+w^v)^{u/g}}.
+\]
+Some odd power of $Z$ belongs to $L$. In fact applying a nonzero
+integral linear form annihilating the third vector $l_i$ to the two
+coordinates of $\Psi$ gives a nonzero power by their relation.
+Any two-part of this power can be removed since $Z$ is invariant
+under inversion and $k(s)/L$ is separable.
+
+The change of $Z$ from its value at zero has order $u$. The same
+holds for that odd power. Since $F'(0)\ne0$, its change at $w_0$
+must have order $ru$, and the same is true of $Z$ there since its
+value is nonzero. As $u>1$, logarithmic differentiation gives
+\[
+  \frac{Z'}{Z}=\frac{w^u+w^v}{w(1+w^u)(1+w^v)},\qquad
+               w_0^u=w_0^v .
+\]
+Thus the derivative has order $d=[v-u]_2$ at $w_0$. The change has
+order at most $d+1$ and at least $d$. Indeed the two factors
+$1+w^u,1+w^v$ agree modulo $(w-w_0)^d$ and the difference of
+their exponents $v/g,u/g$ is divisible by $d$. Their quotient
+with these powers is therefore constant modulo $(w-w_0)^d$.
+The possibility $ru=d$ is excluded by odd $u>1$. Consequently
+$r=(1+d)/u$ for every pair, contrary to hypothesis.
+
+Now $s=\infty$ is alone above its image. The final scaling argument
+in Lemma~\ref{separation} proves degree one after taking roots.
+Lemmas~\ref{boundary} and~\ref{inertia} and the group and intersection
+argument apply unchanged, since distinct absolute odd parts exclude
+the Frobenius identifications used there.
+\end{proof}

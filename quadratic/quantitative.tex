@@ -1,0 +1,114 @@
+\section{Power savings for the exceptions}
+\begin{theorem}\label{quant}
+For each $\epsilon>0$, at most $O_\epsilon(B^{3/2+\epsilon})$
+classes of height $H\le B$ lack a stable component. In coefficient
+boxes the bound is $O_\epsilon(B^{3+\epsilon})$, for presentations
+or distinct ratios and allowing nonprimitive inputs.
+\end{theorem}
+\begin{lemma}\label{box}
+For $X\ge Y\ge1$, the number of primitive inputs
+$|a|,|b|\le X$, $|c|,|d|\le Y$ failing the hypotheses of
+Theorem~\ref{sharp} is $O_\epsilon(X^{1+\epsilon}Y^2)$.
+\end{lemma}
+\begin{proof}
+Fix $c,d$ with $c$ odd. Write
+\[
+              f_1=A-E,\quad f_2=E-C,\quad f_3=2\Delta .
+\]
+These are nonconstant polynomials of degree at most two in $a,b$
+and linearly independent over the rationals. The first has degree
+two and the gradients of the last two have determinant $-2C$.
+Each nonzero polynomial equation of degree at most two costs $O(X)$
+pairs by slicing in one variable, with at most two exceptional slices.
+This treats zero $f_i$. Equal absolute odd parts give an equation
+$f_i=\pm2^t f_j$ for an integer $|t|\ll\log(2X)$, also covered.
+
+The special case $N_*=1$ requires
+\[
+            (a-c)^2-2(b-d)^2\in\{\pm h_0^2,\pm2h_0^2\}.
+\]
+For any fixed $h_0\le 2X$ use the variables
+$(a-c)/h_0,(b-d)/h_0$. They are integers of size $O(X/h_0)$,
+so this costs $O(1+X/h_0)$ pairs. Summing gives $O(X\log(2X))$.
+
+A failure at the odd-part size or at the last test forces
+$|m_i|\mid 1+2^t$ for some $i$ and some $0\le t\ll\log(2X)$.
+Indeed one of the odd parts is one, or the first of the three
+fractions is integral. There are $O_\epsilon(X^\epsilon)$ possible
+absolute values, by the divisor bound $\tau(n)\ll_\eta n^\eta$
+with arbitrarily small $\eta>0$. This bound follows by comparing
+$v+1$ to $p^{\eta v}$ at each prime and allowing a constant factor
+for each of the finitely many small primes. Fix one such value.
+For fixed $h_0$, $h$ is either $h_0$ or $2h_0$, and
+\[
+                       f_i=\pm h\,2^j |m_i|
+                 \qquad (0\le j\ll\log(2X)).
+\]
+For each choice this is still a nonconstant equation after the
+same change of variables as for $N_*$. Thus the total cost is
+$O_\epsilon(X^{1+\epsilon})$ after summing $1+X/h_0$ and absorbing
+logarithms in an arbitrarily small power.
+
+\paragraph{Direction condition.}
+Fix $(x,y,z)=([n_1]_2,[n_2]_2,[n_3]_2)$. They are
+$O(X^2)$ and there are $O(\log^3(2X))$ choices. Write
+\[
+        V(x,y,z)=xR_1+yR_2+zR_3,\qquad W=V(x,y,z).
+\]
+As an affine map of $a,b$ the latter has linear part
+\[
+             M=\begin{pmatrix}-y&-z\\-z&-2y\end{pmatrix},
+          \qquad D=|\det M|=|2y^2-z^2|\ne0 .
+\]
+For a nonempty subset set the omitted coefficients to zero, giving
+$x',y',z'$. If $\det(W,\mathcal T V(x',y',z'))$ vanished identically,
+the second vector as a function of $W$ would be an affine map
+preserving every line through zero. It would therefore be a constant
+scalar multiple of $W$. For $y'=z'=0$ this is impossible since
+the second vector is constant and nonzero. Otherwise the linear part
+\[
+                \begin{pmatrix}-z'&-2y'\\-2y'&-2z'\end{pmatrix}
+\]
+would be a nonzero multiple of $M$, forcing $y'=y,z'=z$ and
+$z^2=2y^2$, impossible. Thus each of the seven equations costs
+$O(X)$ pairs per fixed triple, proving the required estimate for condition 3.
+
+This proves the lemma upon summing over $c,d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{density} and~\ref{quant}]
+In the height count, \cite{projective} chooses the orientation and
+unit with $C>0$, $|2d|<c$, $C\le |A|$ and $C\le B$.
+For $R\le C<2R$ one can take $Y\asymp\sqrt R$ and
+$X\asymp B/\sqrt R$ as box bounds by
+$Ca=cE-2d\Delta$, $Cb=dE-c\Delta$. Hence $X\gg\sqrt B$, $X^2Y^2\ll B^2$ and the lemma over
+$O(\log B)$ dyadic ranges proves the stated estimate, using a
+smaller $\epsilon$ in the lemma. The total is $\asymp B^2\log B$,
+half of either sign, by~\cite{projective}.
+
+For primitive boxes use $X=Y=B$. To include arbitrary pairs, take
+their common ideal of norm $M\ll B^2$. Its generator can be chosen
+with both absolute embeddings comparable to $\sqrt M$, using norm
+Euclideanity and multiplication by powers of $1+\theta$. Division
+gives a primitive pair in a box of size $O(B/\sqrt M)$ with odd
+constant coefficients. The image torus with its shift is unchanged
+by this cancellation, since the common factor acts on the parameter
+torus by a surjective isogeny commuting with the shift. For each
+fixed ideal the division is injective. Summing the bound of the
+lemma works because
+\[
+             \sum_{\mathfrak a\ne0}
+             (\mathrm N\mathfrak a)^{-(3+\epsilon)/2}<\infty
+\]
+over integral ideals, as is also seen by counting the balanced
+generators of norm at most $M$ in a box of side $O(\sqrt M)$.
+Distinct ratios have no more exceptions than presentations.
+The number of distinct ratios is $\gg B^4$ even using only
+primitive pairs, by~\cite{orbitals}. Inversion changes this bound
+by at most a factor two, and negating the numerator exchanges
+the signs. These facts prove both theorems.
+\end{proof}
+
+The estimates are for a fixed quadratic order as the height grows.
+They do not allow the field degree to vary with the formula without
+a separate check of the point-count threshold.

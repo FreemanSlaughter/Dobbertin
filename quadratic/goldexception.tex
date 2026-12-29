@@ -1,0 +1,202 @@
+\section{Exactly when the critical parametrization has extra sheets}
+The integer alternative in Theorem~\ref{sharp} can be narrowed to
+three Gold exponents with a common divisor. This describes failure
+of the separation argument on $C_1$. A stable component may still
+exist in those cases.
+
+\begin{theorem}\label{goldexception}
+Keep conditions 1 and 3 of Theorem~\ref{test} and assume that
+the three $|m_i|$ are distinct and greater than one. Put them in
+increasing order $a_1<a_2<a_3$. The generic geometric fiber of
+$\Phi$ restricted to $C_1$ consists of one inverse pair except
+precisely when the $m_i$ all have the same sign and there are
+positive integers $r,b_1,b_2,b_3$ with
+\[
+       r a_i=1+2^{b_i}\quad(1\le i\le3),\qquad
+       g=\gcd(b_1,b_2,b_3)>1 .
+\]
+In this exception the number of inverse pairs in the generic
+fiber is
+\[
+                       1+r(2^{g-1}-1).
+\]
+In every case outside this exception the ratio is stable.
+\end{theorem}
+
+\begin{proof}
+The mixed signs are settled in Theorem~\ref{sharp}. Otherwise use
+positive exponents by reversing $w$ if needed and relabel the vectors
+$l_i$ in the same order as the $a_i$. Write $x(w)=w/(1+w)^2$.
+As in that proof, the number of generic inverse pairs equals
+$[k(x):L]$ with $L=k(F(x))$, $F$ a separable polynomial with
+$F'(0)\ne0$. The purely inseparable powers removed in defining
+$\Psi$ do not change this geometric count. If the degree exceeds
+one, there must be a companion $x(w_0)\ne0$ above $F(0)$.
+
+\paragraph{The first two powers.}
+Let $r$ be the ramification index at this companion. From the
+pair calculations in Theorem~\ref{sharp} we have
+\[
+  w_0^{a_1}=w_0^{a_2}=w_0^{a_3}=z\ne0,1,\qquad
+  r a_i=1+[a_j-a_i]_2\quad(i<j).
+\]
+In particular $r$ is odd. Set $D=[a_2-a_1]_2$ and
+$D'=[a_3-a_2]_2$. Thus $r a_1=D+1$, $r a_2=D'+1$ and $D'>D$.
+Since $r(a_3-a_2)$ is an odd multiple of $D'$, also
+$r a_3\equiv1\bmod 2D'$.
+
+For $i<j$ put $u=a_i$, $v=a_j$, $h'=\gcd(u,v)$, $d'=[v-u]_2$ and
+\[
+       Z_{ij}(w)=(1+w^u)^{v/h'}/(1+w^v)^{u/h'} .
+\]
+We need one further coefficient at $w=w_0(1+t)$.
+With $\rho=z/(1+z)$ it is
+\[
+          Z_{ij}(w)/Z_{ij}(w_0)
+                 =1+(\rho^{d'}+\rho)t^{d'}+O(t^{d'+1}).
+\]
+Indeed the normalized factor $(1+w^u)/(1+z)$ starts with
+$1+\rho t$. Its exponent difference $(v-u)/h'$ contributes
+$\rho^{d'}$, and the quotient $(1+w^u)/(1+w^v)$ contributes
+$\rho$ since $u/h'$ is odd. The change has order $r u=d'+1$,
+so $\rho^{d'}=\rho$. Consequently $z$ lies in
+$K=\mathbb F_D\cap\mathbb F_{D'}$. So does $w_0$, since
+$\gcd(a_1,a_2,a_3)=1$. Choose $v_0\in K$ with $v_0^r=w_0$,
+possible because $r\mid D+1$ is coprime to $D-1$. Then
+$z=v_0^{D+1}=v_0^2$, and $v_0$ is neither zero nor one.
+
+\paragraph{Forcing the third power.}
+Introduce the local parameter $y$ at the companion by
+\[
+       v=\frac{v_0+y}{1+v_0y},\qquad w=v^r,\qquad
+       H_i(y)=(1+v_0y)^{r a_i}+(v_0+y)^{r a_i}.
+\]
+The change to $w$ is unramified at $y=0$ since $r$ is odd and
+$v_0^2\ne1$. For $i=1,2$, expansion using $v_0^D=v_0^{D'}=v_0$
+gives the exact identity
+\[
+             H_i(y)=(1+z)(1+y^{r a_i}).
+\]
+For $i=3$ we have $H_3(y)=1+z+O(y^{2D'})$ since
+$r a_3\equiv1\bmod 2D'$ and $v_0^{r a_3}=v_0^2$.
+
+Because $F'(0)\ne0$ and $x'(0)=1$, there is a unique series
+$t=t(y)$ with constant term zero satisfying $F(x(t))=F(x(w))$.
+It has order $r$. Each $Z_{ij}$ has an odd power in $L$ by the
+proof of Theorem~\ref{sharp}. Taking that power and normalizing
+at $y=0$ therefore gives
+\[
+          Z_{ij}(t)=\frac{Z_{ij}(w)}{Z_{ij}(w_0)}
+          =\frac{(H_i(y)/(1+z))^{a_j/h'}}
+                 {(H_j(y)/(1+z))^{a_i/h'}} .
+\]
+Indeed the factor $1+v_0 y$ cancels, and raising to an odd power
+is injective on series with constant term one. For $i,j=1,2$
+the last expression is $Z_{12}(y^r)$ exactly. For $i,j=2,3$ it
+starts with $1+y^{D'+1}$ since $2D'>D'+1$.
+Write $t=\omega y^r+O(y^{r+1})$. Since
+$Z_{ij}(t)=1+t^{a_i}+O(t^{a_i+1})$, the two comparisons give
+$\omega^{a_1}=\omega^{a_2}=1$.
+
+In fact $t=\omega y^r$. This monomial solves the first identity,
+and there is only one solution with that leading term. To see this,
+write $Z_{12}(t)-1$ as the $a_1$st power of a series starting
+with $t$, by taking the unique odd root of its unit factor.
+This new series is an invertible local coordinate. Its $a_1$st
+power and its leading term determine it uniquely. Substitution
+in the identity for $i,j=1,3$ now gives
+\[
+       (1+v_0y)^{r a_3}+(v_0+y)^{r a_3}
+              =(1+z)(1+\omega^{a_3}y^{r a_3}).
+\]
+For every positive proper binary submask $j$ of $r a_3$, the
+binomial coefficient at $j$ is odd. Comparing coefficients forces
+$v_0^{2j}=v_0^{r a_3}=v_0^2$, hence $v_0^{j-1}=1$.
+If $r a_3$ had at least three nonzero bits, both $2^i$ and
+$1+2^i$ would be proper submasks for some $i>0$, forcing $v_0=1$.
+Thus $r a_3=1+2^{b_3}$. Together with $D=2^{b_1}$ and $D'=2^{b_2}$
+this gives the three required powers. Moreover $v_0^{2^{b_i}}=v_0$
+for every $i$, so $v_0\in\mathbb F_{2^g}\setminus\{0,1\}$ and $g>1$.
+
+\paragraph{Converse and degree.}
+Suppose the displayed conditions on $r,b_i$ hold. They force
+$r=(1+[a_2-a_1]_2)/a_1$, since $r$ is odd. For every
+$v_0\in\mathbb F_{2^g}\setminus\{0,1\}$ take $v$ as above.
+Now all three identities for $H_i$ hold exactly with $z=v_0^2$.
+We obtain $\Psi(v^r)=\Psi(y^r)$. Indeed the exponents of
+$1+v_0y$ sum to zero by $\sum_i a_i l_i=0$, and the constant
+factor is $(1+z)^{W/e}$, where $e$ is the common two-part removed
+in $\Psi$. Each entry of $W/e$ is divisible by $2^g-1$ by reducing
+$\sum_i (1+2^{b_i})l_i/e=0$ modulo that odd number. Hence
+$F(x(v^r))=F(x(y^r))$ identically and at $y=0$. Thus every
+$x(v_0^r)$ is a companion. The necessity argument shows these
+are all the companions, each of ramification index $r$.
+Raising to $r$ permutes $\mathbb F_{2^g}^*$ and the map $x$
+identifies just the two elements of each inverse pair outside one.
+There are $2^{g-1}-1$ companions. Adding the unramified point at
+zero gives the asserted degree. When there is only one inverse
+pair the remainder of the argument in Theorem~\ref{sharp} gives
+stability.
+\end{proof}
+
+\subsection{Two exceptions to separation}
+First take
+\[
+                  P=9-\theta,\qquad Q=-27+71\theta .
+\]
+Here $(A,C,E,\Delta)=(79,-9353,-101,612)$, $h_0=h=36$,
+$N_*=7$, $(n_i)=(5,257,34)$ and $(m_i)=(5,257,17)$.
+In particular no odd part divides another. The three determinants
+$\det(W,\mathcal T l_i)$ are $72$ times $-223,-29,504$, so no
+nonempty subset sum vanishes. Nevertheless $r=1$ and
+$(b_1,b_2,b_3)=(2,4,8)$ give two generic inverse pairs. Concretely,
+with $x=w/(1+w)^2$,
+\[
+      \frac{1+w^{1+2^b}}{(1+w)^{1+2^b}}
+                        =1+\sum_{j=0}^{b-1}x^{2^j}
+\]
+by writing $x=t+t^2$ for $t=w/(1+w)$. For even $b$ this is
+unchanged by $x\mapsto x+1$. Thus dropping condition 4 alone
+from the separation lemma would be false. The ratio is stable
+by~\cite{projective}, since $H=612\sqrt2<1024$ and both primitive
+absolute norms exceed one.
+
+For an example with nontrivial ramification take
+\[
+             P=53-86\theta,\qquad Q=1867-2807\theta .
+\]
+Here $(A,C,E,\Delta)=(-11983,-12272809,-383853,11791)$,
+$h_0=907$, $h=1814$, $N_*=7$, $(n_i)=(205,6554,13)$ and
+$(m_i)=(205,3277,13)$. The three determinants are $384$ times
+$-59861,3626,29931$. Both displayed pairs are primitive by checking
+$\gcd(A,C,E,\Delta)=1$. Now $r=5$ and $(b_1,b_2,b_3)=(6,10,14)$,
+giving six generic inverse pairs. This ratio too is stable. Here are
+regular collision certificates with the conventions of~\cite{projective}.
+In the field with modulus $X^n+f(X)$ the coefficient vector of $f$ has
+integer encoding $t$ with the constant term in the low bit. The last
+two columns give the first inputs in the two derivative pairs at one.
+\[
+\begin{array}{rrrr}
+\toprule n&t&x&y\\\midrule
+7&3&96&38\\
+9&3&2&4\\
+11&5&256&22\\
+13&27&1933&5833\\
+17&9&74732&106382\\
+19&39&331534&115300\\
+23&33&2975508&754\\
+25&9&20981624&17161440\\
+29&5&26776572&16751816\\
+31&9&34482394&23404\\
+\bottomrule
+\end{array}
+\]
+For each row reduce $P/Q$ at $\theta=2^{(n+1)/2}$ modulo $2^n-1$
+to the positive exponent $d_n$. The denominator is a unit, the four
+inputs $x,x+1,y,y+1$ are distinct and nonzero, their $d_n$th powers
+sum to zero and their $(d_n-1)$st powers are not all equal.
+The product of the ten distinct underlying primes is
+$100\,280\,245\,065$, above the upper bound
+$(E^2+2\Delta^2-1)/2=73\,810\,590\,485$ on the unordered degree
+from~\cite{projective}. The product test of~\cite{periods} applies.
+The script \texttt{goldexception.py} checks both examples and the ten field witnesses.

@@ -1,0 +1,179 @@
+\section{From ordered sheets to unordered secants}
+\label{sec:projectionrules}
+
+We use the image torus $Y$ and the notation of~\cite[Sections 3--4]{periods}. Put $X=\mathbb G_m^\ell$ and $F(x)=(P_i(x),Q_i(x))_i$, where $R_i(x)=\prod_j x_{i+j}^{r_j}$ for $R=\sum_j r_jT^j$, using $x_{i+\ell}=x_i^2$. Thus $Y=F(X)$ and $(Dx)_i=x_{i+1}$. Work over $k=\overline{\mathbb F}_2$. The generic ordered sheets $\Omega$ of $(u,v)\mapsto u+v$ on $Y^2$ come in partner pairs under $\iota(u,v)=(v,u)$. Let $\Lambda$ consist of those pairs, called letters, and put $m=|\Lambda|=d_Y/2$. Write $G$ for the geometric monodromy on $\Omega$ and $\sigma$ for the permutation realizing the one-step shift $D$. Both commute with $\iota$, and $\sigma$ normalizes $G$. Bars denote projection to $\Lambda$. We call a $G$-orbit on ordered pairs of sheets over distinct letters a lifted orbital. A base orbital is a $\overline G$-orbit on ordered pairs of distinct letters. By~\cite{periods} the lifted orbitals are the geometric components of the normalized collision open on $Y$, compatibly with the shift. A stable component exists exactly when an element of $G\sigma$ fixes at least four sheets.
+
+\begin{proposition}\label{prop:projection-period}
+Above a base orbital of period $s$ under $\overline\sigma$, the lifted periods are all equal to $s$ or all equal to $2s$. In particular, if the base is doubly transitive and a regular collision exists in even one odd admissible dimension with unit denominator, there is a stable component.
+\end{proposition}
+\begin{proof}
+Choose a pair of letters $(i,j)$ in the orbital. The subgroup of $G$ fixing both letters acts on their four ordered lift choices by a subgroup $U\le\mathbb F_2^2$ of flips. The lifted orbitals correspond to the elements of $\mathbb F_2^2/U$. Multiply $\sigma^s$ on the left by a member of $G$ to fix the two letters individually. Its action on the lifts is again a translation, hence so is the induced action on the quotient. This gives the periods. In the stated odd dimension $n$ the regular point gives a component fixed by $D^n$ on the image torus by smoothness and the lifting proposition in~\cite{periods}. If $s=1$, its period divides both $2$ and $n$.
+\end{proof}
+
+\begin{proposition}\label{prop:kernel-moment}
+Assume the kernel $K$ of $G\to\overline G$ is nontrivial. In the absence of a stable component exactly one of the following holds.
+\begin{enumerate}
+\item Every element of $\overline G\overline\sigma$ fixes one letter. No base orbital is shift-stable.
+\item Half the elements of $\overline G\overline\sigma$ fix two letters and half fix none. Exactly one base orbital is shift-stable. Its two letters have identical flip characters on $K$.
+\end{enumerate}
+In particular, if $\overline G$ is primitive and $K$ contains a flip other than the identity and $\iota$, only the first case can occur.
+\end{proposition}
+\begin{proof}
+Each coordinate of $K\le\mathbb F_2^m$ projects onto $\mathbb F_2$ by transitivity. Above a base permutation with $F$ fixed letters, the average number of fixed ordered sheets is $F$, since each of those letters contributes either two or zero with equal frequency. Thus failure forces $F\le2$. The average of $F$ on the base coset is one. The average of $F(F-1)$ is the integer counting fixed base orbitals by orbit-stabilizer, and is at most one. Equality forces $F\in\{0,2\}$ and an average of zero forces $F=1$ throughout. Two fixed letters with different flip characters could both be made pointwise fixed by translating by $K$, since two different nonzero binary characters are independent. Equality of characters is an invariant equivalence relation on the letters. Under primitivity either they all agree, in which case $K=\langle\iota\rangle$, or all are distinct.
+\end{proof}
+
+The exceptional alternative with exactly one fixed letter is a genuine obstruction in permutation groups. On $\mathbb F_q\times\mathbb F_2$ take all translations as $G$ and let $\sigma(x,i)=(ax,i)$ with $a\in\mathbb F_q^*\setminus\{1\}$. Every base coset member has one fixed letter, and the full coset splits equally between two and zero fixed sheets. This example concerns abstract groups only.
+
+
+\section{A four-point symmetry}
+\label{sec:four-point-symmetry}
+Represent a lifted orbital generically by $(u,v,w,z)$ with $u+v=w+z$ and the four points distinct. For $y\in Y$ use the slope $s_i(y)=y_i^P/y_i^Q$. On this generic quadruple the slopes of $u,v$ differ in every row and likewise those of $w,z$. Call the orbital regular under re-pairing if in each row all four slopes are distinct.
+
+\begin{lemma}\label{lem:fourpoint}
+The symmetric group $S_4$ acts on the set of lifted orbitals regular under re-pairing, and its action commutes with the shift.
+\end{lemma}
+\begin{proof}
+Inside $Y^4$ take the open in the zero-sum locus where all four slopes differ in every row. This open is unchanged under permuting the four entries, and the shift on lists commutes with those permutations. For the original pairing it is an open of the fiber square of the sum map. Each component dominates the target. Indeed projection to the last two points is \'etale by the Jacobian for the first two, so its image is dense, and the last pair sums dominantly. Thus the components of this open correspond precisely to the indicated lifted orbitals by restriction to the generic fiber. The permutations act here on components. They need not preserve the original sum parameter.
+\end{proof}
+
+\begin{lemma}\label{lem:alternating-coincidence}
+Suppose the action of the shift on every lifted orbital is the simultaneous reversal $(12)(34)$. If some lifted orbital is not regular under re-pairing, then $\ell$ is even and
+\[
+       P(\theta)/Q(\theta)=\frac{1+\theta^a}{1+\theta^b}
+\]
+for two odd integers $a,b$, possibly negative, where $\theta=2^{1/\ell}$, or one of the two binomials in this quotient can be replaced by $1$.
+\end{lemma}
+\begin{proof}
+After exchanging the order in either pair as needed, suppose that $s_i(u)=s_i(w)$ on the component. Applying $D$ and using its prescribed effect, we obtain $s_{i+1}(v)=s_{i+1}(z)$ on the original component. Repeating, these equalities alternate. They cannot hold simultaneously in any row. Indeed then they propagate simultaneously around all rows. In each row two distinct slopes and the known sum determine the two row points, so $u=w$ and $v=z$, impossible. Hence $\ell$ is even. By choosing orders we may suppose $s_i(u)=s_i(w)$ on the even rows, $s_i(v)=s_i(z)$ on the odd rows.
+
+Set $W=w/u$, $Z=z/v$ entrywise in $Y$. Each is constrained by $\ell/2$ slope coordinates equal to one. The slope map $Y\to\mathbb G_m^\ell$ is an isogeny by the nonzero norm of $P-Q$. Consequently $W$ and $Z$ belong to translates of subtori of dimension $\ell/2$. None of their ambient coordinates is identically one. Otherwise the corresponding coordinates of both are one by the zero-sum equation. The slope equality in that row forces both entries of one of the row ratios to be one and then forces the same for the other, contrary to nonsimultaneity. We therefore have
+\[
+                       \frac{v}{u}=\frac{\mathbf1+W}{\mathbf1+Z}.
+\]
+The left side is generic in $Y$ since $u,v$ vary dominantly in $Y^2$. Thus $(W,Z)$ is generic in the product of the two indicated translates. In particular $\mathbf1+W$ lies in a fixed translate of $Y$ by holding $Z$ fixed at a general point. The even slopes of $\mathbf1+W$ are one, so $\mathbf1+W$ actually lies in a translate of the connected subtorus $H$ cut out in $Y$ by setting the even slopes to one and taking the identity component with its reduced structure. Here $W$ itself varies in a translate of $H$.
+
+Identify the rational character space of $Y$ with $\mathbb Q(\theta)$ using the pullback to the original torus and dividing by $P(\theta)-Q(\theta)$. Thus the slopes correspond to $\theta^i$, the denominator entries to $\theta^i B$ and the numerator entries to $\theta^i(1+B)$ with
+\[
+ B=\frac{Q(\theta)}{P(\theta)-Q(\theta)}=B_0+\theta B_1,
+ \qquad B_0,B_1\in E=\mathbb Q(\theta^2).
+\]
+Restriction to the rational character space of $H$ is projection along $E$ onto $\theta E$. If $B_1=0$, then the even and odd row sets are independent. Indeed the two groups of characters lie in the complementary spaces $E$ and $\theta E$, so the defining monomial relations of $Y$ separate and $Y$ is the product of its two projections. Now $H$ projects onto the entire odd factor. Since $\mathbf1+W$ lies in a translate of $H$, adding one to a generic point of the odd factor puts it in a fixed translate of that factor. Thus the sum of two generic points of that factor lies in the same translate, by factoring out the first point. This contradicts dominance of the original secant map.
+
+For $B_1\ne0$ the even denominator entries restrict to a rational basis of characters of $H$ with vectors $\theta^{2j+1}B_1$, $0\le j<\ell/2$. We claim that every nonzero restricted ambient character is a positive dyadic power-of-two multiple of a basis vector. Indeed write $Nv=\sum a_j v_j$ for a nonzero such character, in terms of this basis, with $N$ a positive integer and $a_j$ integers. Both $W$ and $\mathbf1+W$ lie in translates of $H$. Parametrizing the first translate by $s\in H$, the relation for the second reads
+\[
+ (1+c s^v)^N=c'\prod_j(1+c_j s^{v_j})^{a_j}
+\]
+for nonzero constants. In the Laurent polynomial ring of $H$, a binomial of this form factors into binomials in the primitive lattice direction of its exponent. The number of distinct irreducible factors is the odd part of the absolute exponent along that primitive direction, by factoring a univariate polynomial over $k$. Distinct directions up to sign share no factor, since primitive characters can be carried to coordinate characters by a lattice basis change. Thus $v$ is collinear with exactly one $v_j$, all other coefficients vanish, and $a_j>0$. Equality of the numbers of distinct factors proves the claim.
+
+Apply the claim to row $1$. Its two restricted characters are $\theta B_0$ and $\theta(B_0+1)$. Hence each of $B_0/B_1$ and $(B_0+1)/B_1$ is either zero or of the form $2^t\theta^{2j}$ with $t\in\mathbb Z$. Dividing $1+B$ and $B$ by $\theta B_1$ gives the stated ratio, as $\ell$ is even.
+\end{proof}
+
+\begin{theorem}\label{thm:coset-trivial-projection}
+For a nonstandard ratio with $m\ge3$, if $\overline\sigma\in\overline G$ then a shift-stable component exists.
+\end{theorem}
+\begin{proof}
+Choose $\sigma$ in its coset fixing every letter. In the absence of stability, Proposition~\ref{prop:kernel-moment} implies $K=1$. The commutator of $\sigma$ with each member of $G$ belongs to $K$, so $\sigma$ commutes with the transitive group $G$. It therefore either fixes every sheet or is the simultaneous partner swap $\iota$. Only the latter is possible under failure.
+
+If some orbital is not regular under re-pairing, Lemma~\ref{lem:alternating-coincidence} applies. At all sufficiently large odd primes the denominators specialize to units and all the expressions in the lemma specialize to Gold powers, their inverses, or ratios of Gold powers up to rotation. In the last case any APN occurrence is standard by~\cite[Corollary 2]{gold}. This contradicts the nonstandard APN specializations forced by~\cite{cutoff} in the absence of a stable component.
+
+Otherwise $S_4$ acts on all lifted orbitals. The shift there acts as $(12)(34)$, but also commutes with every permutation in $S_4$. Hence all three double transpositions have the same action by conjugacy. Since the product of two distinct ones is the third, this common action is trivial. There is at least one lifted orbital as $m>1$, giving the desired contradiction.
+\end{proof}
+
+
+\section{Doubly transitive unordered monodromy}
+\label{sec:conference}
+Recall that a symmetric conference matrix is a real symmetric $m\times m$ matrix $S$ with zero diagonal, entries $\pm1$ off the diagonal and $S^2=(m-1)I$.
+
+\begin{theorem}\label{thm:conference}
+Suppose the ratio is nonstandard, $m\ge3$, and $\overline G$ is doubly transitive. If there is no stable component, all of the following hold.
+\begin{enumerate}
+\item $m\equiv2\bmod4$. There are exactly two lifted orbitals, interchanged by the shift.
+\item In the signed permutation action obtained by labeling the two sheets at each letter by $+1,-1$, $G$ preserves a symmetric conference matrix $S$, while every element of $G\sigma$ takes $S$ to $-S$ by conjugation.
+\item As permutations on $2m$ sheets, the members of $G$ are even and those of $G\sigma$ are odd.
+\item Every member of $\overline G\overline\sigma$ has either zero or two fixed letters, with equal frequency. All other cycles have even length. When there are two fixed letters, all remaining cycle lengths are divisible by four.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For $m=3$ we have $\overline G=S_3$, so Theorem~\ref{thm:coset-trivial-projection} applies. Take $m\ge4$.
+
+\paragraph{All re-pairings are regular.}
+Fix one row. Partition the ordered sheets by equality of the slope of their first entries in that row. Each class has the same size $r$ by transitivity, contains no two partners and projects to $r$ letters. Each letter occurs in two classes. By double transitivity any two distinct letters occur together in the same number $\lambda$ of classes. Counting incidences from a single letter gives $2(r-1)=\lambda(m-1)$. For $\lambda=1$ the number of classes would be $4m/(m+1)$, impossible for $m\ge4$. For $\lambda=2$ we have $r=m$, giving just two slope values in that row. The shift transports this partition to each successive row, so there would be just two values in every row. But then the action of $G$ injects into a product of groups of order two. Indeed the slopes in each row of a sheet and its partner determine the two row points from their fixed sum. This contradicts double transitivity on $m>2$ letters. Thus $\lambda=0$ and every slope class is a singleton.
+
+\paragraph{Permuting the four entries.}
+By Lemma~\ref{lem:fourpoint}, $S_4$ acts on all lifted orbitals. Their number is $1,2$ or $4$ by Proposition~\ref{prop:projection-period} and its proof. The first case already gives stability. With four orbitals the two transpositions $(12)$ and $(34)$ would act as independent translations on $\mathbb F_2^2$, both double transpositions of the four orbitals. Since transpositions are conjugate and generate $S_4$, the whole image would lie in the abelian Klein group of double transpositions and the identity. The two transpositions would then have equal images, impossible. Thus there are two orbitals and the action is the sign character, since reversing the two sheets independently acts transitively on the choices. The shift must exchange the two orbitals.
+
+\paragraph{The matrix.}
+Choose reference sheets labeled $+1$ and give their partners the label $-1$. Color the two lifted orbitals by signs and let $S_{ij}$ be the color of the ordered pair of reference sheets at distinct letters $i,j$. Set $S_{ii}=0$. As $(13)(24)$ is even, $S$ is symmetric. Flipping either reference changes the color. For an element $t$ of $G$ or $G\sigma$ write $\epsilon_i$ for the sign of its change of label at letter $i$, and $\eta=1$ or $-1$ according as $t\in G$ or $t\in G\sigma$. Then
+\[
+                    S_{ti,tj}=\eta\epsilon_i\epsilon_j S_{ij}.
+\]
+In particular $\sum_{k\ne i,j}S_{ij}S_{jk}S_{ki}$ is constant by double transitivity and is negated by $\sigma$. It is zero, giving $S^2=(m-1)I$. This also makes $m$ even. Relabel so that the first row is positive off the diagonal. After deleting its row and column, all row sums are zero by orthogonality. For $i\ne j$ with $S_{ij}=1$ in the remaining matrix the number of common positive neighbors there is
+\[
+       \frac14\sum_{k\notin\{1,i,j\}}(1+S_{ik})(1+S_{jk})=\frac{m-6}4 .
+\]
+Indeed each linear sum and the product sum contribute $-1$. Such an edge exists since $m>2$, and this proves the congruence.
+
+\paragraph{Cycle constraints.}
+For a projected cycle $C$ put $\epsilon(C)=\prod_{i\in C}\epsilon_i$. If its length is $2h$, apply the matrix identity $h$ times to opposite letters on the cycle. Symmetry gives $\epsilon(C)=\eta^h$. For two odd cycles, applying the identity a number of times equal to the product of their lengths gives $\epsilon(C)\epsilon(C')=\eta$. The number of odd cycles is even. Hence when $\eta=1$ the product of all cycle signs is $+1$. This product is the sign on ordered sheets, since permuting whole letters is even.
+
+When $\eta=-1$ there can be at most two odd cycles, and each must have length one. Otherwise an odd power would still negate the matrix but would fix three or more letters, whose pairwise label signs cannot all be opposite. When there are two fixed letters they have opposite signs. Comparing one with a letter on an even cycle and iterating for the entire length shows $\epsilon(C)=1$ there, forcing $4\mid |C|$. Thus the product of all cycle signs is $-1$ if there are two fixed letters and $(-1)^{m/2}=-1$ if there are none. The two cases have equal frequency by the mean fixed-letter count.
+\end{proof}
+
+\begin{corollary}\label{cor:conference-support}
+Under the failure hypotheses of Theorem~\ref{thm:conference}, each nonidentity member of $\overline G$ moves at least $(m+2)/2$ letters. More precisely, if it has a cycle of length $c>1$ and fixes $f$ letters then $cf\le m-1$. Moreover $m-1$ is a sum of two squares.
+\end{corollary}
+\begin{proof}
+If $f>0$, take a lift in $G$. The signs at the fixed letters are all equal by the matrix identity. Thus the rows of $S$ with indices on the given cycle have identical restrictions to the fixed columns after multiplying individual rows by signs. The sum of these signed rows has squared norm $c(m-1)$ by orthogonality, of which the fixed columns contribute $c^2 f$. This proves the inequality. Since $m$ is even, $f\le (m-2)/2$.
+
+Suppose an odd prime $p\equiv3\bmod4$ occurs to an odd power $e$ in $m-1$. Take the Smith exponents $a_1\le\cdots\le a_m$ of $S$ over $\mathbb Z_{(p)}$. Since $S^{-1}=S/(m-1)$, we have $a_i+a_{m+1-i}=e$. Choose a basis $v_i$ over that ring such that $p^{-a_i}Sv_i$ also form a basis. The first $m/2$ of these latter vectors span a totally isotropic space modulo $p$ for the standard dot product, because
+\[
+ (p^{-a_i}Sv_i)^{\mathsf T}(p^{-a_j}Sv_j)
+       =p^{-a_i-a_j}(m-1)v_i^{\mathsf T}v_j
+\]
+and $a_i,a_j<e/2$. Extending these vectors to a basis gives a Gram matrix with zero top left block of size $m/2$, so its determinant is $(-1)^{m/2}$ times a nonzero square. This is impossible since $m/2$ is odd and the determinant must be a square. The sum of two squares criterion now applies.
+\end{proof}
+
+\paragraph{An abstract obstruction.}
+The matrix alternative occurs in permutation groups. For any prime power $q\equiv1\bmod4$, use the nonzero vectors of $\mathbb F_q^2$ modulo multiplication by nonzero squares as sheets. The letters are the $m=q+1$ lines, with partner swap given by multiplication by a nonsquare. Take the group induced by $\mathrm{SL}_2(q)$ and let $\sigma$ be induced by a matrix of nonsquare determinant. The group is transitive on sheets and doubly transitive on letters. On ordered sheets above distinct letters the quadratic character of the determinant of the two vectors is well defined. It gives exactly two orbits, since a square rescaling can make equal-character determinants equal, after which a determinant-one matrix sends one pair to the other. This color is symmetric since $-1$ is a square. The entire coset negates the color, hence no coset member fixes sheets over two distinct letters. This example gives no realization by a secant map.
+
+\section{Twisted collisions on small torsion subgroups}
+\label{sec:torsion}
+We give tests in arbitrary dimensions, including dimensions not coprime to $\ell$. Throughout this section suppose that the ratio is nonstandard, $m\ge3$ and $\overline G$ is doubly transitive. As in the proof of Theorem~\ref{thm:conference}, when $m\ge4$ the nonstandard hypothesis can be dropped.
+
+\begin{proposition}\label{prop:twist}
+Let $X=(x_1,x_2,x_3,x_4)$ be four distinct points of $Y$ summing to zero. Assume that $x_1,x_2$ have different slopes in each row, and likewise $x_3,x_4$. If
+\[
+        D^n X = y\cdot\pi X,\qquad
+        y\in Y,\quad \pi\in S_4,\quad
+        \operatorname{sgn}(\pi)\ne(-1)^n
+\]
+for some positive integer $n$, there is a shift-stable component. Here $y$ multiplies each point coordinatewise.
+\end{proposition}
+\begin{proof}
+In the absence of stability the two lifted orbitals carry the sign action of $S_4$ and the shift interchanges them. To use this at a special point, take the open in the zero-sum locus of $Y^4$ where the four points are distinct and both specified pairs are regular. It is smooth and all components dominate the sum target by the projection argument of Lemma~\ref{lem:fourpoint}. Hence it has two disjoint components, both generically regular under every re-pairing. Multiplication by $y$ preserves the components since $Y$ is connected. The given identity ensures $\pi X$ is in the open as well. The effect of $\pi$ on its component agrees with the generic action, by restricting to the intersection of the open and its inverse image under $\pi$. Thus the two sides would be on different components.
+\end{proof}
+
+\begin{corollary}\label{cor:fifteen}
+Let $r^4+r=1$ in $\mathbb F_{16}$ and $E=\{0,1,2,4,8\}\subset\mathbb Z/15$. Suppose $u\in Y$ has each entry in $\{r^e:e\in E\}$ and the two entries in each row are different. Then a stable component exists. If $\ell$ is even we may enlarge $E$ by $5,10$, provided at least one entry of $u$ has order fifteen.
+\end{corollary}
+\begin{proof}
+The root $r$ has order fifteen. Its four conjugates $z$ satisfy $z+z^4=1$ and $z^5=z^2+z$, so $(z^5)^2+z^5=1$. In particular $1+z^5=z^{-4}+z^{-1}$, an identity that also holds for $z=1$. Take
+\[
+                X=(\mathbf1,u^{-4},u^5,u^{-1}).
+\]
+These points are distinct since some entry is primitive. The exponents in $E$ are distinct modulo five, so every slope of $u$ has order divisible by five. Thus the two pairs, with exponent differences $4,6$, are regular. Now $D^{2\ell}$ is fourth powering, which interchanges the second and fourth points while fixing the other two. Apply Proposition~\ref{prop:twist}.
+
+For the enlargement, every allowed entry has trace zero to $\mathbb F_2$, since the added entries belong to $\mathbb F_4$. Use $(u,u^2,u^4,u^8)$. The two pairs are regular by the inequality in each row, and $D^\ell$ acts by a four-cycle.
+\end{proof}
+
+In the notation of~\cite{periods}, express the $2\ell$ coordinate characters of $Y$ as the rows of a matrix $V$ in an integral basis of the row lattice of $U$. This tests the corollary by looking for $Vz$ modulo fifteen, with $z\in(\mathbb Z/15)^\ell$. For a sufficient test one can simply use $U$ itself, by working on the parameter torus. For instance, reduce $P,Q$ modulo $T^\ell-2$. If in each position their two coefficients are distinct members of $E$ modulo fifteen, the first column of $U$ works because its entries are the corresponding coefficients multiplied by $1$ or $2$. This includes $Q=1$ and $P=17+T+\cdots+T^{\ell-1}$, with arbitrary changes of the coefficients by multiples of thirty.
+
+\begin{corollary}\label{cor:rectangle}
+Suppose $\ell$ is odd. Partition the $2\ell$ coordinates into $S,S^c$, each meeting every row once. Suppose $A,B\in Y$ have respective nonempty supports $S$ and a subset of $S^c$, where support means the set of entries different from one. If for some odd $t$ each of $A^{2^t},B^{2^t}$ equals its original point or its inverse, a stable component exists.
+\end{corollary}
+\begin{proof}
+Take $(\mathbf1,A,B,AB)$. The sum is zero by disjointness, and both pairs are regular by the support of $A$. Raising to $2^t$ acts up to common scaling by a product of double transpositions. Indeed inverting $A$ gives $(12)(34)$ followed by scaling by $A^{-1}$, and inverting $B$ gives $(13)(24)$ followed by scaling by $B^{-1}$. Now $n=t\ell$ is odd.
+\end{proof}
+
+For example, it suffices to have odd primes $p,p'$ with $4\nmid\operatorname{ord}_p(2)$ and $4\nmid\operatorname{ord}_{p'}(2)$, and vectors $v\in\mathbb F_p^\ell$, $v'\in\mathbb F_{p'}^\ell$ such that $Vv$ has support exactly $S$ and $Vv'$ has nonempty support contained in $S^c$. Use primitive roots of orders $p,p'$ and a common odd multiple of the odd parts of the two orders of $2$. The second condition is just $p'\mid\det V_S$. For the first, if $p\ge\ell$, it suffices that no row in $S$ is in the span of the rows of $V_{S^c}$ modulo $p$. Indeed at most $p$ proper linear hyperplanes cannot cover a nonzero vector space over $\mathbb F_p$, by counting their points and the shared origin.

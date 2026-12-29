@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Derivative densities from secants}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Derivative densities from secants}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Derivative densities from secants\par}
+\vspace{5pt}
+{\large\color{teal} A coset law and a Poisson limit for two moving blocks\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+For any fixed rational formula in a fractional Frobenius, the entire
+derivative histogram has a periodic main term. Its law is that of half the
+number of fixed sheets in one permutation coset. This gives a quantitative
+form of the stable component test. For two positive moving blocks in the
+range of~\cite{blocks} we deduce a Poisson limit as the secant degree grows,
+and an upper bound below the limiting rank density of $-5$ even at fixed
+degree.
+
+\paragraph{Sources.}
+The two supplied CypherStack research drafts~\cite{gemini,astra} suggested
+working with the whole histogram and then using a fixed number of moments
+for uniform estimates. They give respectively a detailed calculation for
+$m+T$ and a growing-degree argument for signed integers. The results below
+use the secant construction of~\cite{periods} and apply those counting
+ideas to its image torus. The value $77/240$ for $-5$ was already obtained
+in~\cite{four}. In particular the Poisson value is not a universal upper
+bound.
+
+\section{A law for arbitrary normalized formulas}
+Fix $\ell\ge1$, $\theta=2^{1/\ell}$ and $P,Q\in\mathbb Z[T]$
+with odd constant terms and $P(\theta)\ne Q(\theta)$. Write
+$s=\max(\deg P,\deg Q)$ and $H=\max(\|P\|_1,\|Q\|_1)$.
+For $n\ge\max(2,\ell)$ coprime to $\ell$, put $q=2^n$,
+$\rho=2^{[\ell^{-1}]_n}$ and assume $Q(\rho)$ is a unit modulo $q-1$.
+Use the representative $1\le d\le q-1$ of $P(\rho)/Q(\rho)$.
+For $b\in\F_q$, write $r_b$ for the number of unordered pairs
+$\{x,x+1\}$ with $x^d+(x+1)^d=b$. Write $W(d)$ for the number of $b$
+with odd $r_b$, the binary rank in~\cite{four}.
+
+We recall the permutation data from~\cite{periods}. Over $\overline{\F}_2$
+take $X=\mathbb G_m^\ell$, $x_{i+\ell}=x_i^2$, $(Dx)_i=x_{i+1}$
+and $R_i(x)=\prod_j x_{i+j}^{r_j}$ for $R=\sum_j r_j T^j$.
+Let $Y$ be the image of
+$F:X\to\mathbb G_m^{2\ell}$ with rows $(P_i,Q_i)$. This is an
+$\ell$-torus. The map to $Y$ is a finite \'etale isogeny of odd degree
+$g$ since the $Q$ rows have odd determinant. Use the shift $D$ on both
+lists. The sum map
+\[
+ \pi:Y^2\longrightarrow\mathbb A^{2\ell},\qquad (u,v)\mapsto u+v
+\]
+is \'etale exactly where all $J_i(u,v)=u^P_i v^Q_i+v^P_i u^Q_i$
+are nonzero, by the triangular Jacobian after pullback.
+Let $\Omega$ be the $2N$ ordered sheets over an independent generic
+target $a$, and $G$ their geometric monodromy group. Reversal partitions
+them into $N$ letters. Extend $a\mapsto Da$ to an automorphism $\gamma$ of
+the algebraic closure of the target function field fixing the constants.
+Then $\sigma=\gamma^{-1}D$ on $\Omega$ normalizes $G$, commutes with
+reversal and is well defined up to $G$. Let $f$ be the number of fixed
+sheets of a uniformly chosen element of $G\sigma^n$, and put
+\[
+ L_n=f/2,\qquad a_j(n)=2^j\mathbb E (L_n)_j,\qquad
+ (z)_j=z(z-1)\cdots(z-j+1).
+\]
+Thus $a_1=1$ by transitivity and $a_2=\mathbb E f(f-2)$.
+
+Delete the pair containing zero and every nonzero pair with
+$x^{d-1}=(x+1)^{d-1}$, obtaining counts $r_b^*$. The number deleted is
+\[
+ e_n=\frac{1+\gcd(d-1,q-1)}2\le
+ \frac{1+|\operatorname{Norm}_{\mathbb Q(\theta)/\mathbb Q}
+ ((P-Q)(\theta))|/g}2 .
+\]
+Indeed $x/(x+1)$ ranges over the nonzero elements other than one on
+the nonzero ordered pairs. The gcd divides the norm divided by $g$ by
+the kernel calculation of~\cite{periods}, or by injecting the parameter
+subgroup into the kernel of the coordinate quotient $Y\to X$.
+
+\begin{theorem}\label{law}
+One has $r_b^*\le N$. Put $A=2H+1$ and for $j\ge1$ set
+\[
+ B_j=\ell+1+(2A)^\ell\,3^{(2j-1)(\ell+2s)}
+ (2H)^{2\ell(j-1)}(2A)^{j\ell}.
+\]
+For all $j\ge1$,
+\[
+ \left|2^j\sum_{b\in\F_q}(r_b^*)_j-q a_j(n)\right|
+ \le B_j\sqrt q .
+\]
+For every integer $t\ge0$, with empty sums interpreted as zero,
+\begin{align*}
+ \left|\#\{b:r_b=t\}-q\Pr(L_n=t)\right|
+ &\le e_n+\sqrt q\sum_{j=\max(1,t)}^N
+       \binom jt\frac{B_j}{2^j j!},\\
+ \left|W(d)-q\Pr(L_n\text{ odd})\right|
+ &\le e_n+\frac{\sqrt q}{2}\sum_{j=1}^N\frac{B_j}{j!}.
+\end{align*}
+The law of $L_n$ depends only on $\gcd(n,h)$ where
+$h=[\langle G,\sigma\rangle:G]\le 2\max(1,N-1)$.
+\end{theorem}
+
+\begin{proof}
+Over the target take the $j$-fold fiber product of the \'etale open of
+$\pi$. Keep the ordered pairs in their specified order and remove
+repetitions up to reversal. These deletions remove open and closed
+subspaces, by separatedness and \'etaleness of the diagonal. Divide
+every entry coordinatewise by the last entry, leaving a space $Z_j$
+of normalized lists with last entry $\mathbf1$. Multiplication by a
+free last entry recovers the fiber product with the deletions as
+$Z_j\times Y$. The projection of $Z_j$ to the other entry of its last
+pair is \'etale by base change. Thus $Z_j$ is smooth of pure dimension
+$\ell$ if nonempty. Every geometric component after multiplication
+dominates the target.
+
+Consequently the components correspond to the $G$-orbits on ordered
+lists of $j$ sheets on distinct letters. The shift acts on these orbits
+by $\sigma$ as in~\cite{periods}. Its $n$th power fixes precisely
+$a_j(n)$ orbits, since the coset average of the fixed list count is
+one on each preserved orbit and zero elsewhere. Hence $a_j(n)$ is an
+integer depending only on $\gcd(n,h)$. The bound on $h$ is the cyclic
+quotient bound of~\cite{periods} applied to the letters, followed by
+a kernel of exponent at most two. For $N=1$ the bound is immediate.
+
+On $D^n$-fixed points the initial $Q$ coordinate identifies $Y^{D^n}$
+with $\F_q^*$. Indeed $X^{D^n}$ has lists $x_i=x_0^{\rho^i}$ and
+$Q_0=x_0^{Q(\rho)}$ is bijective there. Every fixed image lifts to a
+fixed list since $D^n-1$ on $\ker F$ has trivial kernel and is therefore
+bijective. The initial $P$ coordinate is the $d$th power of the initial
+$Q$ coordinate. The common $Q$ sum in row zero of a fixed list is
+nonzero, since a pair with equal inputs has $J_0=0$. Multiplying the
+list by the unique fixed element making this sum one is inverse to
+normalizing by the last entry. All the other rows are conjugates.
+Nonvanishing of the determinants is exactly the regularity condition
+on the retained pairs. We get the exact identity
+\[
+                 \# Z_j^{D^n}=2^j\sum_b(r_b^*)_j .
+\]
+For $j>N$ the generic list is empty, hence so is $Z_j$. This gives the cap.
+
+For the compactly supported Betti bound, pull back the $2j-1$ entries
+through $F$. The original cohomology injects by the finite \'etale trace
+with characteristic-zero coefficients. We can restore repeated pairs
+before bounding Betti numbers because the deleted locus is open and
+closed even after pullback. For each free list introduce its entries
+and inverses through index $\ell+s-1$, with $\ell$ initial inverse
+equations and $2s$ squaring equations. Use $2\ell(j-1)$ sum equations
+of degree at most $H$ and $j\ell$ new variables inverting the individual
+determinants by equations of degree at most $A$. The resulting smooth
+affine complete intersection has dimension $\ell$ by the preceding
+projection and the equation count. For degrees $b_i$ the bound
+of~\cite{wan} in the form used in~\cite{templates} is
+\[
+ \ell+1+x^{-\ell}\prod_i\frac{b_i}{1-(b_i-1)x}.
+\]
+Taking $x=1/(2A)$ gives $B_j$.
+
+The fixed point estimate of~\cite{templates} applies to $Z_j$. Indeed
+the shift is a finite universal homeomorphism with $\ell$th power
+squaring and all the conditions are preserved. As there, the contracting
+trace formula applies for $n\ge\ell$ and to all positive multiples of
+$n$. The top trace is $q$ per preserved component. Below top degree
+the signed multiplicities of the eigenvalues are Galois invariant by
+the integral power traces. For weight $w$ their conjugates have absolute
+value $R=2^{nw/(2\ell)}$. If $p$ is the monic minimal polynomial, then
+$X^{\deg p}p(R^2/X)=p(0)p(X)$ by complex conjugation. Nonzero coefficients
+at exponents $\deg p$ and $\deg p-1$ would force $R^2$ rational, hence
+$\ell\mid w$. Thus only weights at most $\ell$ can contribute below
+weight $2\ell$, by the cancellation of~\cite{cheng}. This gives the
+moment estimate. Binomial inversion and
+$1_{r\ {\rm odd}}=(1-(-1)^r)/2$ give the two remaining estimates,
+since restoring each deleted pair can change each statistic by at most one.
+The moments through $N$ determine the law.
+\end{proof}
+
+
+\section{Rank deficit and a finite truncation}
+Let $p_n=\Pr(L_n\text{ odd})$. Since $\mathbb E L_n=1/2$,
+\[
+ \frac12-p_n=\mathbb E\big[2\lfloor L_n/2\rfloor\big]
+ \ \ge\ \frac{\mathbb E L_n(L_n-1)}{N}
+ =\frac{a_2(n)}{4N}.
+\]
+For even $N\ge2$ the denominator $4N$ can be replaced by $4(N-1)$,
+by checking the largest even and odd possible values separately.
+Thus $p_n=1/2$ exactly when $a_2(n)=0$. In particular along sufficiently
+large prime dimensions with unit denominator, $p_n=p_1$ and a shift-stable
+component exists if and only if $p_1<1/2$, by~\cite{periods}.
+The positive gap is at least $1/(4N)$.
+
+Full inversion is expensive for large $N$. For any odd $u\ge1$,
+\begin{equation}\label{truncate}
+ W(d)\le e_n+\frac q2\sum_{j=1}^u
+ \frac{(-1)^{j-1}a_j(n)}{j!}
+ +\frac{\sqrt q}{2}\sum_{j=1}^u\frac{B_j}{j!}.
+\end{equation}
+For even $u\ge2$ this is a lower bound with both error signs reversed.
+To check the sign, the truncated polynomial at a nonnegative integer
+$r$ is $\sum_{j=1}^u(-2)^{j-1}\binom rj$. When $r>u$, the integrated
+Taylor remainder of $(1-x)^r$ at $x=2$ has sign $(-1)^{u+1}$:
+the integral is a positive factor times
+$\int_0^2(2-x)^u(1-x)^{r-u-1}\,dx\ge0$, by pairing $x$ with $2-x$.
+The same truncations apply without errors to $p_n$.
+In particular $3a_2-a_3\ge1$ gives $p_n\le5/12$.
+
+For a sequence of formulas put $L=s+\ell\log_2(2H)$. Suppose $L=o(n)$
+and for each fixed $j$ the value $a_j(n)$ eventually equals one. Then
+the empirical distribution of $r_b$ tends to Poisson of mean $1/2$ and
+\[
+             \frac{W(d)}q\ \longrightarrow\ \frac{1-e^{-1}}2 .
+\]
+Indeed $\log_2 B_j=O_j(L)$ and $e_n\le(1+2^L)/2$ by evaluating at
+all conjugates of $\theta$. The regular factorial moments converge to
+$2^{-j}$, which determine the Poisson law by the method of moments
+(the limiting distribution has finite exponential moments). Restoring
+the deletions changes the distribution in total variation by $o(1)$.
+Alternatively the parity limit follows from~\eqref{truncate}.
+
+\section{Large permutation groups from small supports}
+\begin{lemma}\label{alternating}
+Let $B$ act doubly transitively on $N\ge5$ letters, and suppose it has
+a nonidentity permutation of support size at most $c$. Either of
+\[
+               N>1+(c-1)^2,\qquad N>4c+15
+\]
+implies $B\supseteq A_N$.
+\end{lemma}
+\begin{proof}
+Take an element $b$ of smallest nonzero support size $t\le c$, with
+support $S$ containing $x$. For a uniformly random conjugate with
+support $T$ conditioned on $x\in T$, double transitivity gives
+$\mathbb E|S\cap T|=1+(t-1)^2/(N-1)$. The first inequality thus gives
+some intersection of size one. Permutations with supports meeting in
+one point have commutator a three-cycle.
+
+For the second inequality assume $t\ge4$. Condition further on
+$bx\notin T$, an event of conditional probability $(N-t)/(N-1)$.
+The expected intersection is then at most $1+(t-1)^2/(N-t)$.
+The two elements cannot commute since $b$ does not preserve $T$.
+Their commutator has support at most three times the intersection size:
+the products in opposite orders can differ only on the intersection and
+its two inverse images under the factors. Hence
+\[
+ t\le3+3(t-1)^2/(N-t),\qquad
+ N\le4t+3+12/(t-3)\le4c+15,
+\]
+a contradiction. Thus we have a transposition or three-cycle.
+A transposition gives all transpositions. In the three-cycle case
+the triples of conjugate supports are connected by primitivity. The
+three-cycles on the triples of a connected family generate the alternating
+group on the union. Indeed starting with a triple, an overlapping triple
+adding one point supplies the cycles with that point and any two old
+points by conjugation and inversion. A triple adding two points first
+gives, via conjugation by the old group and taking a product with an
+inverse, a triple adding just one.
+\end{proof}
+
+\begin{lemma}\label{flips}
+Suppose $G$ on $2N$ sheets, $N\ge5$, commutes with reversal, is
+transitive on ordered pairs of sheets over distinct letters and induces
+at least $A_N$ on letters. Then its kernel on letters contains all
+even flips. Consequently $a_j(n)=1$ for $1\le j\le N-2$ in every coset,
+and $a_{N-1}(n)\le2$, $a_N(n)\le4$.
+\end{lemma}
+\begin{proof}
+Identify the kernel with a binary subspace of $\F_2^N$. A nonconstant
+vector added to a three-cycle translate on a nonconstant triple has
+weight two, and its translates span the even subspace. Otherwise every
+kernel vector is constant. The sum of the two flip bits on a fixed
+pair of distinct letters then descends to a binary character of their
+pointwise stabilizer in the letter group. It is nonzero by transitivity
+on the lifted choices. The alternating stabilizer is generated by
+three-cycles, so the letter group must be $S_N$ and this character
+must be sign. Lift a transposition disjoint from three specified letters.
+Each of their three pair sums must be one, impossible in $\F_2$.
+
+For $j\le N-2$ the alternating group is transitive on ordered lists
+of $j$ distinct letters, and any assignment of flips on those letters
+extends to an even vector. Thus there is a single orbit of lifted lists.
+For $N-1$ or $N$ there are at most two letter orbits, with at most
+one or two lifted orbits each, respectively. Counting preserved orbits
+gives the assertions.
+\end{proof}
+
+There is an exact correction in the last two moments. Write $B$ for
+the induced letter group. Put $\delta=0$ if the projected coset
+misses the identity, and $\delta=[S_N:B]$ otherwise. Then
+\[
+ a_{N-1}(n)=\delta,\qquad a_N(n)=\delta\tau.
+\]
+Here $\tau=1$ if the kernel contains all flips. When $\delta>0$ and
+the kernel consists of the even flips alone, take $\tau=2$ if the
+lifts of the identity in the coset are even flips and $\tau=0$ otherwise.
+Indeed a permutation fixing $N-1$ letters fixes all letters. The
+probability of this event is $\delta/N!$. Conditional on it, the flip
+bits on any $N-1$ letters are uniform and all $N$ vanish with
+probability $\tau/2^N$. This proves the formulas by the list count.
+
+\section{Two moving blocks}
+\begin{theorem}\label{blocks}
+Take $P=a+bT^k$, $Q=1$, with odd $a,b\ge3$, $k\ge1$ and
+$\gcd(k,\ell)=1$. Assume $\ell\ge3$, or $\ell=2$ with the additional
+hypotheses of Theorem 1 of~\cite{blocks}. For every admissible $n$,
+\[
+ a_j(n)=1\quad (1\le j\le N-2),\qquad
+ p_n\le \frac{19}{60}<\frac{77}{240}.
+\]
+In fact
+\[
+ \left|p_n-\frac{1-e^{-1}}2\right|
+ \le\frac{1}{2(N-1)!}+\frac{3}{2N!}+\frac1{2(N+1)!}.
+\]
+For $k+\ell\log_2(a+b)=o(n)$ and $N\to\infty$ the full Poisson limit
+above holds. For fixed parameters or varying ones in this growth range
+one has $W(d)<W(-5)$ for all sufficiently large admissible $n$.
+\end{theorem}
+\begin{proof}
+Write $c=\min(2^k,2^{v_2(a-1)})$. We specify the inputs from
+\cite{blocks}. The generic derivative has ordered degree $2N$. After
+the purely inseparable reordering of variables its generic line cover
+has the same sheets, with reversal given by translation by one. Its
+geometric group acts transitively on ordered sheets in distinct pairs,
+and selected finite inertia groups have support $c$ on letters.
+These groups act inside the group used here. Indeed for $Q=1$ a generic
+nonzero input sum can be scaled to the all-ones list by a unique
+element of $Y$. This identifies the generic secant problem with the
+derivative problem after adjoining independent scale parameters.
+Extending constants to the algebraic closure of the first $\ell-1$
+target parameters only restricts the group, and purely inseparable
+base changes preserve the separable sheet action.
+
+For $\ell\ge3$, the pole formula in~\cite{blocks} gives $2N\ge a^\ell$.
+Explicitly, with $h=\gcd(a,b)-1$, $T_0=T_1=1$ and
+$T_j=T_{j-1}+hT_{j-2}$,
+\[
+             2N=a^\ell+2^kb^\ell-T_{\ell-1}-2hT_{\ell-2}.
+\]
+The subtracted terms sum to at most $3b^{\ell-2}$ since
+$T_j\le b^{j-1}$ for $j\ge1$. Thus $N>1+(c-1)^2$ and $N\ge 7$.
+For $\ell=2$ the hypotheses give $2N=a^2+2^kb^2-1$,
+so $N\ge(c^2+11c)/2$. For $c=2,4$ this gives the first
+inequality of Lemma~\ref{alternating}, and for $c\ge8$ the second.
+Therefore Lemmas~\ref{alternating} and~\ref{flips} apply.
+
+Taking $u=5$ gives the stated upper bound. Comparing the full parity
+series with the alternating exponential series, only its last two
+coefficients and the tail need the errors displayed. The growth
+condition bounds the errors in the first five moments by $o(q)$ in
+\eqref{truncate}, whereas $W(-5)/q\to77/240$ by~\cite{four}. This
+gives the comparison, and the Poisson assertion follows from the
+growing moment argument.
+\end{proof}
+
+The argument uses the strong transitivity assertion from~\cite{blocks}.
+The existence of just one stable component, including any extension of
+that existence statement to other parameters, does not give this input.
+
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}, image torus and coset test.
+\bibitem{four} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-IV}{Report IV}, negative sign for Sidon subgroups.
+\bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fixed formulas}, complete intersections and shift point estimate.
+\bibitem{blocks} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/blocks}{Two moving blocks}, Theorem 1 and proof.
+\bibitem{gemini} CypherStack, branch \texttt{babb-gemini}, \emph{An odd offset and a fractional Frobenius}, \texttt{inquiries/offset-all-odd/offset.tex}, supplied research draft.
+\bibitem{astra} CypherStack, branch \texttt{babb-astra}, \emph{When the derivative multiplicities have a Poisson limit}, \texttt{inquiries/rank.md}, supplied research draft.
+
+\bibitem{cheng} K. Cheng and J. Hu, \href{https://arxiv.org/abs/2612.01066v1}{On the APN property of $x^{2^t-1}$ over $\mathbb F_{2^n}$}, arXiv:2612.01066v1 (2026).
+\bibitem{wan} D. Wan and D. Zhang, \href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums}, arXiv:2501.12623v1 (2025), Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}
