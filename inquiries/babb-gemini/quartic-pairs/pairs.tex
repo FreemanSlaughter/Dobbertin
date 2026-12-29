@@ -1,0 +1,682 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Two pairs of powers in binary dimension}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Two pairs of powers in binary dimension}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Two pairs of powers in binary dimension\par}
+\vspace{5pt}
+{\large\color{teal} A uniform bound on the possible shifts\par}
+\vspace{8pt}
+
+For positive odd integers $m,v\ge3$ consider
+\[
+ f_t(x)=x^m(x^{2^t})^v\qquad(x\in\F_{2^n}).
+\]
+Take $t$ modulo $n$ using nonnegative representatives. A function
+is almost perfect nonlinear (APN) if each derivative in a nonzero
+direction has fibers of size at most two. For powers this is
+equivalent, by scaling, to
+\[
+ f_t(x)+f_t(x+1)=f_t(y)+f_t(y+1)\quad\Longrightarrow\quad
+ y\in\{x,x+1\}.
+\]
+Exchanging $m,v$ and negating $t$ preserves this property by
+composition with a Frobenius. It passes to every subfield.
+
+Write $w$ for the sum of the numbers of ones in the binary
+expansions of $m,v$, and $b=\lfloor\log_2\max(m,v)\rfloor$.
+Use any positive integer $C$ satisfying
+\begin{equation}\label{eq:C}
+ C\ge 5b+2\log_2\!\left(
+ \frac{100(w-1)(w-2)}{21}
+ \right).
+\end{equation}
+For $w=4$ we may take $C=10+5b$.
+
+\begin{theorem}\label{thm:finite}
+Fix $m,v$. In every dimension $n>30C$ any APN shift satisfies
+at least one of the following conditions.
+\begin{enumerate}
+\item Its additive order in $\Z/n$ is at most $24C$.
+\item There are integers $1\le a<3C$, $1\le g\mid a$ and
+$1\le j\le3$ such that
+\[
+ gj t\equiv \pm a\pmod n,\qquad g\mid n.
+\]
+\end{enumerate}
+In prime degree this gives only $t=0$ and
+$jt\equiv\pm a\bmod n$ with $j\le3$, $a<3C$.
+In particular the number of possible shifts is bounded
+independently of the dimension, including composite degrees.
+\end{theorem}
+
+In the weight-four application $m=1+2^r$ and $v=1+2^s$,
+$r,s\ge1$, so $b=\max(r,s)$. We do not require the positions
+$0,r,t,t+s$ to stay distinct modulo $n$. The theorem bounds
+the candidates for each fixed pair of gaps. It leaves the APN
+decision on the short relations open in general.
+Section~\ref{sec:unequal} eliminates the denominator three for
+unequal Gold exponents. For $r=s\ge2$, Theorem~\ref{thm:product}
+gives an exact classification for $n>25(10+5r)$ in all dimensions.
+
+The main geometric result is an exclusion for every primitive
+relation of length at least four. To pass to arbitrary dimensions
+one must also handle the case where the short residue is zero.
+
+\begin{proposition}\label{prop:exclude}
+Suppose $\ell t\equiv a\bmod n$, with $\ell\ge4$, $a>0$,
+$\gcd(\ell,a)=1$ and
+\[
+ C\ell+5a<n.
+\]
+Then $f_t$ is not APN. If $t$ has additive order $\ell\ge7$,
+the same conclusion holds for $n>C\ell^2$.
+\end{proposition}
+
+\section{Incidence cycles}
+
+Work over $k=\overline{\F}_2$. For $a\ge0$ set $R=2^a$,
+and use lists $X,Y$ of length $\ell$ with
+$X_{i+\ell}=X_i^R$, $Y_{i+\ell}=Y_i^R$. Put
+\[
+ E(x,z)=x^mz^v+(x+1)^m(z+1)^v.
+\]
+Our affine scheme $W$ is given by
+\begin{equation}\label{eq:rows}
+ E(X_i,X_{i+1})=E(Y_i,Y_{i+1})
+ \qquad(0\le i<\ell).
+\end{equation}
+Let $T$ shift the lists to the left and append their first
+coordinates raised to $R$. Let $F$ square all coordinates.
+The two maps commute and $T^\ell=F^a$, so they are universal
+homeomorphisms. We discuss components on the underlying reduced
+scheme. In arguments using rotation we transport the components
+by $T$ and check smoothness in the chosen ordering only.
+
+\begin{lemma}\label{lem:pure}
+If $a>0$, or if $a=0$ and $\ell\ge7$, the scheme $W$ is
+of pure dimension $\ell$.
+\end{lemma}
+\begin{proof}
+Consider $H\colon\A^\ell\to\A^\ell$ given by the $\ell$
+left sides. Each fiber has dimension at most one, since fixing
+$X_{\ell-1}$ leaves successively finitely many choices for
+$X_{\ell-2},\ldots,X_0$. For every fixed $z$ the degree of
+$E(x,z)$ in $x$ is $m$, or $m-1$ when $z^v=(z+1)^v$.
+In the latter case its degree-$m-1$ coefficient is nonzero by
+oddness of $m$.
+
+The generic Jacobian of $H$ is invertible. Its diagonal entries
+are the nonzero polynomials
+\[
+ P(x,z)=x^{m-1}z^v+(x+1)^{m-1}(z+1)^v.
+\]
+The only other possible entries are
+\[
+ G(x,z)=x^mz^{v-1}+(x+1)^m(z+1)^{v-1}
+\]
+in the next column. For $R>1$ the wrap derivative vanishes.
+For $R=1$ the determinant is the sum of the two cyclic products.
+To see these differ, use $u_i=X_i/(1+X_i)$. After removing
+common factors the products become
+\[
+ \prod_i(1+u_i^{m-1}u_{i+1}^v),\qquad
+ \prod_i(1+u_i^mu_{i+1}^{v-1}).
+\]
+Setting all but two consecutive $u_i$ equal to zero separates
+the products. Thus $H$ is dominant and generically finite.
+
+The target locus of one-dimensional fibers has dimension
+at most $\ell-2$. Indeed its inverse image is contained in
+the proper closed locus of points lying on positive-dimensional
+fiber components, apart from possible isolated points in those
+fibers. Applying the fiber dimension theorem to the
+positive-dimensional components gives the bound. More explicitly,
+the latter closed locus has dimension at most $\ell-1$, and
+over every point of its image the restricted fiber contains
+a curve. Hence the fiber square has dimension at most $\ell$,
+both over this image and elsewhere. Each of its components has
+dimension at least $\ell$ by the $\ell$ equations.
+\end{proof}
+
+The planes $Y=X$ and $Y=X+\one$ are distinct irreducible
+components preserved by $T$ and $F$. We prove the following.
+\begin{proposition}\label{prop:third}
+For $R>1$ and $\ell\ge4$, or $R=1$ and $\ell\ge7$,
+there is a third geometric irreducible component of $W$
+preserved by $T$ and $F$.
+\end{proposition}
+
+\subsection{Translated vertices and choices at a boundary}
+
+Put
+\[
+ \rho(x)=\frac{x}{x+1},\quad
+ \Delta_d(x)=x^d+(x+1)^d,\quad
+ Z_d=\{x:\Delta_d(x)=0\}.
+\]
+For odd $d\ge3$, $\rho$ takes $Z_d$ bijectively to the
+nonidentity $d$th roots of unity. In particular $Z_d$ has
+$d-1$ distinct elements outside $\{0,1\}$ and
+$\Delta_{d-1}$ does not vanish on $Z_d$.
+
+For a nonconstant cyclic word $\delta$ in zeros and ones impose
+$Y_i=X_i+\delta_i$. An edge with equal letters satisfies its
+row identically. At a boundary, an edge with different letters,
+the equation becomes
+\[
+ \Delta_m(X_i)\Delta_v(X_{i+1})=0.
+\]
+We may therefore fix a left root $X_i\in Z_m$ or a right root
+$X_{i+1}\in Z_v$ at each boundary. At a wrap, taking the unique
+$R$th root preserves these sets. Choosing the side and a
+particular root at each of two boundaries gives an affine
+family, provided the fixed sites differ. We will identify
+components by intersecting such families at smooth points.
+Every irreducible family lies on a component, and if it meets the
+smooth locus its component is unique. These statements hold as
+well for families over extensions, by taking their closures over $k$.
+
+Write $P_i(X),G_i(X)$ for $P,G$ on edge $i$ before the chain
+rule at a wrap. For translated vertices both agree with their
+$Y$ counterparts on equal-letter edges. At a boundary,
+\begin{equation}\label{eq:diff}
+ \begin{aligned}
+ P_i(X)+P_i(Y)&=\Delta_{m-1}(X_i)\Delta_v(X_{i+1}),\\
+ G_i(X)+G_i(Y)&=\Delta_m(X_i)\Delta_{v-1}(X_{i+1}).
+ \end{aligned}
+\end{equation}
+Thus a boundary with both roots fixed has $P_i(X),G_i(X)\ne0$.
+With at least one independent free vertex both entries are
+generically nonzero by their displayed formulas. A row dependence
+with coefficients $\lambda_i$ gives
+\begin{equation}\label{eq:dep}
+ \lambda_i P_i(X)+\lambda_{i-1}G_{i-1}(X)=0
+\end{equation}
+and the same equation for $Y$. At $i=0$ omit the second term
+when $R>1$. Full row rank proves smoothness. For $R>1$ it
+suffices that each pair $(P_i(X),P_i(Y))$ be nonzero.
+
+\subsection{Two short runs with a twist}
+
+First take one run of length one and its complement of length
+at least three. Call the singleton $c$ and its two neighbors
+$l,r$, ordered $l,c,r$ along the cycle. We claim that all
+the following families lie on a common component, independent
+of the roots chosen:
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Sides at $l\to c$, $c\to r$ & First condition & Second condition \\
+\midrule
+left, left & $X_l\in Z_m$ & $X_c\in Z_m$ \\
+left, right & $X_l\in Z_m$ & $X_r\in Z_v$ \\
+right, right & $X_c\in Z_v$ & $X_r\in Z_v$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Choose the cut so that $l,c,r$ are the first three sites.
+At the intersection of the first two families, imposing
+both conditions on the outgoing boundary gives nonzero $P_c(X)$.
+On the incoming boundary $P_l(X),P_l(Y)$ cannot both vanish:
+use \eqref{eq:diff} if $X_c\notin Z_v$ and the double-root
+calculation otherwise. All other edges have a free vertex.
+At the intersection of the last two families $P_l(X)$ is
+nonzero. If $P_c(X)$ vanishes, then $X_c\notin Z_m$,
+so $G_c(X)+G_c(Y)\ne0$. Since edge $r$ has equal letters,
+subtracting the two equations \eqref{eq:dep} at $r$ forces
+$\lambda_c=0$. The remaining rows are independent by their
+diagonal entries. Both intersections are therefore generically
+smooth. Passing through the first family changes the root
+at $r$ arbitrarily in the middle family, and passing through
+the last changes the root at $l$. This proves the claim.
+Denote the component by $C_\delta$.
+
+Now let one run have length two and the other length at least
+two. At the two boundaries, taking two left roots gives a
+family with no adjacent fixed sites. All these families lie
+on one component $C_\delta$. To see this, switch the first
+boundary to a right root, keeping the second left root. Cut
+the cycle at the first boundary's left site. If the new right
+root $B\in Z_v$ immediately precedes the remaining left root
+$A\in Z_m$, require
+\begin{equation}\label{eq:allowed}
+ \rho(B)^{m-1}\rho(A)^v\ne1.
+\end{equation}
+This ensures a nonzero diagonal entry between them. Such $B$
+exists for each $A$. Otherwise every nonidentity $v$th root
+would have the same $(m-1)$st power, necessarily one by inversion.
+Then $v\mid m-1$, so $\gcd(m,v)=1$, whereas $\rho(A)^v=1$
+and $A\in Z_m$ would require a nontrivial common root.
+There is no condition for separated sites. At the intersection
+of the old and new families the switched boundary has both roots
+and all other diagonal entries are nonzero generically, by
+\eqref{eq:allowed} when needed. The return switch changes the
+first left root arbitrarily. Interchanging the two boundaries
+proves independence of both left roots. This also puts the
+switched families satisfying the stated condition on $C_\delta$.
+
+\subsection{Longer runs without a twist}
+
+For $R=1$ use two runs of lengths at least three. Either
+choice of side and any root may be used at each boundary.
+All these families lie on one component $C_\delta$. Indeed
+switching a boundary imposes both roots at its intersection,
+and all $P_i(X)$ are generically nonzero there. On the other
+boundary exactly one root is imposed and its opposite site
+is free. For a left root subtract the two relations
+\eqref{eq:dep} at the left site, using the equal letters
+on the preceding edge and \eqref{eq:diff}. This kills the
+coefficient of the boundary row. For a right root subtract
+at the right site using the equal letters on the following
+edge. In each case all coefficients vanish by propagation
+around the cycle. The intersections are generically smooth
+and the switches connect all choices.
+
+In either construction $C_\delta$ is preserved by $F$ and is
+carried by $T$ to the component for the rotated word. This
+follows from the independence of root choices, using the
+two-left families when both runs have length at least two.
+In particular $C_\delta$ differs from both global translation
+planes.
+
+\section{Changing a single letter}
+
+Keep the letters except at site $0$, whose neighbors
+$L=\ell-1$ and $1$ have different letters. Suppose the
+other boundary is $j\to j+1$, so sites $1,\ldots,j$ have
+one letter and $j+1,\ldots,L$ the other. We will use the
+following choices.
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+Twist & $j$ & Fixed root at the other boundary \\
+\midrule
+$R>1$ & $1$ & $X_2\in Z_v$ \\
+$R>1$ & $\ell-2$ & $X_{\ell-2}\in Z_m$ \\
+$R=1$ & $3\le j\le\ell-4$ & $X_{j+1}\in Z_v$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+For each line we prove that the two components just constructed
+for the two choices of $\delta_0$ coincide.
+
+\subsection{An irreducible family}
+
+Keep $Y_i=X_i+\delta_i$ for $i\ne0$ and impose the one
+fixed root in the table. Write $x=X_0$, $y=Y_0$ and let
+these vary independently. For odd $d\ge3$ put
+\[
+ \Phi_d(x,z)=
+ \frac{((x+1)^d+(z+1)^d)/(x+z)}
+      {(x^d+z^d)/(x+z)}.
+\]
+We use the two polynomials after division, including on
+$x=z$. Impose
+\begin{equation}\label{eq:kummer}
+ \rho(X_L)^m=\Phi_v(x,y+\delta_L)^R,\qquad
+ \rho(X_1)^v=\Phi_m(x,y+\delta_1).
+\end{equation}
+These equations imply rows $L$ and $0$, respectively, by
+multiplication and the identity $(1+x)^R=1+x^R$. All remaining
+rows hold already.
+
+Here is an irreducibility check which allows $\gcd(m,v)>1$.
+For $\Phi_d(x,y+\delta)$ the numerator and denominator factors,
+one of each for every nonidentity $d$th root $\zeta$, are
+\[
+ x+\zeta y+\zeta\delta+1+\zeta,\qquad
+ x+\zeta y+\zeta\delta.
+\]
+All are simple. Even with shared roots of unity the two lists
+of factors for the two sides of \eqref{eq:kummer} are disjoint,
+because for each common slope the four constants are
+$0,1,\zeta,1+\zeta$. Each equation defines a Kummer extension
+of the indicated degree over $k(x,y)$. Indeed at a numerator
+line its valuation is one or $R$, coprime to that degree,
+forcing full ramification by the valuation of a root.
+At a numerator line of the second function the first extension
+is unramified, since an odd root of a unit is \'etale.
+The second equation therefore still has degree $v$ after
+adjoining the first root. Their combined degree is $mv$.
+
+On the plane open where the four divided polynomials are units,
+the two monic equations in the ratios give a finite free algebra
+which embeds into its generic fiber, a field by the calculation.
+Remove ratio one in both coordinates to pass back to affine
+$X_L,X_1$ and leave every unspecified vertex free. We have an
+irreducible family. Its two specializations $y=x+\delta_L$
+and $y=x+\delta_1$ are legitimate for transcendental $x$.
+Indeed
+\[
+ \Phi_d(x,x)=\rho(x)^{1-d},\qquad
+ \Phi_d(x,x+1)=1
+\]
+by differentiation and direct substitution. We may choose
+any nonidentity root of unity when the right side of an equation
+is one.
+
+\subsection{The two overlaps}
+
+Put $z=\rho(x)$. At the left match $y=x+\delta_L$ one has
+\begin{equation}\label{eq:left}
+ \rho(X_L)^m=z^{(1-v)R},\qquad X_1\in Z_v .
+\end{equation}
+At the right match $y=x+\delta_1$ one has
+\begin{equation}\label{eq:right}
+ X_L\in Z_m,\qquad \rho(X_1)^v=z^{1-m}.
+\end{equation}
+For $R>1$, $j=1$, the left match belongs to the singleton
+family with two right roots and the right match to a
+length-two family with a left and a right root. For
+$R>1$, $j=\ell-2$, the left match belongs to a length-two
+family with a right and a left root and the right match
+to the singleton family with two left roots. If $\ell=4$
+choose the adjacent roots in the length-two family to satisfy
+\eqref{eq:allowed}. This is possible before choosing the
+other specialization, since we can choose the fixed root
+in the table as well. For $R=1$ the run lengths are at least
+three at both matches.
+
+We check smoothness in the full scheme $W$, since on a singular
+point different components could meet. At the left match,
+$P_L(X)$ cannot vanish: otherwise
+$\rho(X_L)^{m-1}z^{vR}=1$, and \eqref{eq:left} would give
+$\rho(X_L)=z^R$ and then $z^{R(m+v-1)}=1$.
+All other diagonal entries are nonzero at the generic point
+of this specialization, with one possible exception.
+Indeed $P_0(X)$ is nonzero because $X_1\in Z_v$ and $x$
+is transcendental. The new $X_L$ is itself transcendental,
+and other edges have a free coordinate or satisfy
+\eqref{eq:allowed}, except that $j=1$ gives two consecutive
+right roots at $1,2$. If $P_1(X)$ vanishes there, then
+$X_1\notin Z_m$, so comparing the two relations at site
+two forces $\lambda_1=0$ as for the singleton above.
+Thus for $R>1$ the left match is smooth. For $R=1$ subtract
+the relations at $j+1$, where the other boundary has only its
+right root and $X_j$ is free. This kills $\lambda_j$ and hence
+all coefficients.
+
+At the right match $P_0(X)=P_0(Y)=0$. But $G_0(X)\ne0$,
+since otherwise $z^m\rho(X_1)^{v-1}=1$ and \eqref{eq:right}
+would imply $\rho(X_1)=z$ and $z^{m+v-1}=1$.
+If the other boundary has a right root, its left site is
+either free or the transcendental $X_1$. Thus
+$G_j(X)+G_j(Y)\ne0$, and comparison at $j+1$ kills
+$\lambda_j$. Propagating backwards by \eqref{eq:dep} kills
+$\lambda_{j-1},\ldots,\lambda_0$, since the intervening
+$G_i(X)$ are nonzero. Propagating forwards kills
+$\lambda_{j+1},\ldots,\lambda_L$, using the nonzero
+$P_i(X)$, including \eqref{eq:allowed} if $\ell=4$.
+Here $X_L$ is fixed but $x$ is transcendental.
+
+It remains to check $R>1$, $j=\ell-2$ at the right match.
+Both $X_j$ and $X_L$ are left roots. Thus $G_j(X)=G_j(Y)$,
+and the pair $P_L(X),P_L(Y)$ has nonzero sum since $x$ is
+transcendental. Subtraction at $L$ gives $\lambda_L=0$.
+If $X_L\in Z_v$, then $G_j(X)\ne0$ and $\lambda_j=0$.
+Otherwise $P_j(X)+P_j(Y)\ne0$ and subtraction at $j$
+gives the same conclusion. Propagate backwards to $0$.
+The intervening $G_i(X)$ are again nonzero, since $X_1$
+is transcendental and all other interior sites are free.
+This proves full rank at both matches in every line of the table.
+
+\begin{proof}[Proof of Proposition~\ref{prop:third}]
+The irreducible family through the two smooth points forces
+the corresponding $C_\delta$ to coincide. For $R>1$, start
+with a single one, extend to two adjacent ones and then remove
+the original one. After rotation these two changes are exactly
+the cases $j=1$ and $j=\ell-2$. For $R=1$ start with three
+consecutive ones, extend to four and remove the original end.
+The other run has length at least three throughout. In either
+case one obtains the one-step rotation of the original word.
+Thus $T$ preserves the component, as does $F$.
+\end{proof}
+
+\input{triangle}
+\input{equal}
+
+\section{The numerical exclusion}
+
+\subsection{A common degree list}
+
+For $a>0$ and $\gcd(\ell,a)=1$, take lists $x,y$ with
+$x_{i+\ell}=x_i^2$, $y_{i+\ell}=y_i^2$. Let $D$ shift them
+one step to the left with this wrap. Define $V$ by
+\begin{equation}\label{eq:ordinary}
+ E(x_i,x_{i+a})=E(y_i,y_{i+a})\qquad (0\le i<\ell).
+\end{equation}
+The map $X_i=x_{ia}$, $Y_i=y_{ia}$ to $W$ is a universal
+homeomorphism on reductions. Indeed the indices permute modulo
+$\ell$, each coordinate is raised to a power of two and the
+equations pull back to powers of the permuted equations.
+Also $D^a$ induces $T$ and $D^\ell$ induces $F$. Since
+$\gcd(\ell,a)=1$, by Proposition~\ref{prop:third} at least
+three components are preserved by $D$.
+For $a=0$ use $V=W$ directly.
+
+Set $u=b\ell+a$. In either case an affine presentation has
+$2u$ quadratics and $\ell$ equations of degree at most $w-1$.
+Indeed for $a>0$ append $u$ further sites per list by successive
+squaring equations. In \eqref{eq:ordinary} each factor
+$x_j^{2^h}$ with $h\le b$ becomes $x_{j+h\ell}$, present in
+the extended list. The top terms cancel when the translated
+products are added. For $a=0$ simply make $b$ successive
+squares per site in $W$ and use the same cancellation. These
+presentations are complete intersections by Lemma~\ref{lem:pure}.
+
+For an odd coefficient prime write $B_c$ for the total
+compactly supported geometric Betti number. The bound of
+Wan and Zhang~\cite[Theorem~4.2.1(ii)]{wan} gives
+\begin{equation}\label{eq:betti}
+ B_c(V)\le B=[\ell\text{ odd}]+4^u(w-1)^\ell
+ \sum_{\substack{0\le i\le \ell\\i\equiv\ell\bmod2}}
+ [z^i](1-z)^{-2u}(1-(w-2)z)^{-\ell}.
+\end{equation}
+Indeed for degree bounds $d_i$ and codimension $c$, the bound
+in degree $2\ell-j$, $0\le j\le\ell$, is
+\[
+ \left(\prod_i d_i\right)[z^j](1-z)^{c+j}
+ \prod_i(1-d_i z)^{-1}-[j>0](-1)^j .
+\]
+Extract $1-z$ in the denominators and expand in $z/(1-z)$.
+This gives the alternating sum through degree $j$ of the
+coefficients of $\prod_i(1-(d_i-1)z)^{-1}$, with positive
+sign at degree $j$. Summing over $j$ gives the displayed parity.
+Evaluating the positive series at $z=3/(10(w-2))\le3/20$
+gives
+\begin{equation}\label{eq:coarse}
+ B-3<
+ \left(\frac{100(w-1)(w-2)}{21}\right)^\ell
+ \left(\frac{1600}{289}\right)^u
+ <2^{(C\ell+5a)/2}
+\end{equation}
+since $(1600/289)^2<32$. For $w=4$, $(200/7)^2<2^{10}$.
+
+\subsection{Counting with a fractional Frobenius}
+
+We give the trace details to allow singularities and intersections
+of components. Use the graph compactification and weight argument
+of~\cite{templates,cheng,product}. For $a>0$ set $\Psi=D^n$ on
+$V$ and $q=2^n$. There are at least three $\Psi$-stable components
+and $\Psi^\ell=F^n$. For $a=0$, let $n=\ell h$, $t=dh$,
+$\gcd(d,\ell)=1$, and choose $e$ with $ed\equiv-1\bmod\ell$.
+Set $\Psi=T^e F^h$ on $W$, taking $e\ge0$. The same assertions
+hold since $T^\ell=1$.
+
+In both cases and for every $j\ge1$ the fixed point count for
+$\Psi^j$ is its alternating compactly supported trace. For $a>0$
+close the graph of $(1,D,\ldots,D^{\ell-1})$ on the reduction
+in a product of projective compactifications over $\F_2$.
+The cyclic shift appending $F$ of the first coordinate extends
+$D$ and its $\ell$th power is $F$. For $a=0$ use the same
+construction with $T$ and ordinary cyclic rotation.
+The open and its complement are preserved in both directions
+in each case, by the iterate identities. Fixed points are finite
+since $(\Psi^j)^\ell=F^{nj}$, and $\Psi^j$ contains a factor
+$F$ because $n>\ell$. At each fixed point the maximal ideal
+therefore maps into its square. The contracting local term
+theorem~\cite[Theorem~2.1.3]{varsh}, applied to the constant
+sheaf extended by zero, gives contribution one in the open
+and zero on the boundary.
+
+In degree $2\ell$ the trace of $\Psi^j$ is $q^j$ times the
+number of components it fixes. Indeed on the reductions remove
+intersections and singular loci, then intersect this dense smooth
+open with its preimages under $\Psi^i$ for $1\le i<\ell$.
+The open so obtained is preserved in both directions, and its
+complement has dimension less than $\ell$. The top component
+lines are permuted with factors the generic degrees. On a
+fixed component the degree of $\Psi^j$ is $q^j$ by its
+$\ell$th power relation.
+
+Below top degree every eigenvalue of $\Psi$ in degree $i$
+has conjugates of modulus $\rho=2^{nH/(2\ell)}$ with an
+integer $0\le H\le i$, by applying the weight theorem
+of~\cite{deligne} to its $\ell$th power. This already gives
+for $a=0$
+\[
+ \#\Fix(\Psi)\ge 3q-(B-3)q^{1-1/(2\ell)} .
+\]
+For $a>0$ we have $\gcd(\ell,n)=1$ by the congruence.
+The lower signed power sums are all integers by the trace
+identities. The Vandermonde matrix of the distinct nonzero
+eigenvalues shows their signed multiplicities are invariant
+under Galois conjugation. For a monic minimal polynomial
+$P(Z)=\sum_{i=0}^d p_i Z^i$ of such an eigenvalue,
+complex conjugation implies
+\[
+ Z^d P(\rho^2/Z)=p_0 P(Z).
+\]
+Thus $p_i\ne0$ implies $\rho^{2i}\in\Q$, or $\ell\mid nHi$.
+Using $i=d,d-1$ shows the sum of the conjugates vanishes
+unless $\ell\mid H$. The surviving lower weights are at most
+$\ell$, giving
+\[
+ \#\Fix(\Psi)\ge3q-(B-3)\sqrt q .
+\]
+The subtraction of three uses the three top component lines
+in both bounds.
+
+\begin{proof}[Proof of Proposition~\ref{prop:exclude}]
+In each case \eqref{eq:coarse} and the numerical hypothesis
+give more than $2q$ fixed points. Every coordinate of a fixed
+point is in $\F_q$ by $\Psi^\ell=F^n$. For $a>0$ choose
+$k\ell\equiv1\bmod n$. At a fixed point $D$ acts by $F^k$
+since $D^\ell=F$, so $D^a$ acts by $F^t$. For $a=0$
+the identity $T^e=F^{-h}$ on fixed points gives
+$T=F^{dh}=F^t$ there. In either case the initial pair
+determines the entire point. The two translation planes
+contain only $2q$ possible initial pairs altogether.
+Any remaining point yields a nontrivial derivative collision
+in row zero.
+\end{proof}
+
+\section{Common divisors and the finite list}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+Let $L=\lfloor n/(3C)\rfloor$. Among
+$0,t,\ldots,Lt\bmod n$ two are equal or a pair has circular
+spacing at most $n/(L+1)<3C$. Taking the positive difference of
+their indices gives $1\le l\le L$ and
+\[
+ lt\equiv \pm a\bmod n,\qquad 0\le a<3C,\qquad Cl+5a<n.
+\]
+We first explain how to use any such inequality with $a>0$,
+without the restrictions $l\le L$, $a<3C$. Exchange the
+coefficients if needed so that $lt=a+kn$. Divide $l,a,k$
+by their common divisor. For the resulting triple let
+$g=\gcd(l,a)$. Then $g$ is coprime to $k$ and divides $n$.
+Over the subfield of degree $n/g$ we have
+\[
+ (l/g)t\equiv a/g\pmod{n/g},\qquad
+ C(l/g)+5(a/g)<n/g .
+\]
+If $l/g\ge4$ then Proposition~\ref{prop:exclude} contradicts
+APN on the subfield. Consequently $l/g\le3$, and in the
+initial nonzero case this is precisely the second alternative
+in the theorem. In particular the ratio of the original $l$
+to $\gcd(l,a)$ must be at most three, since it is unchanged
+by dividing the triple.
+
+Now suppose $a=0$. Let $d$ be the additive order of $t$
+modulo $n$, and $h=n/d$. Then $d\le L$ and $h\ge3C$.
+We may assume $d>10$. Choose $1\le j\le d/2$ with
+$j(t/h)\equiv\pm1\bmod d$. Both indices $l=d-j,d+j$
+satisfy $lt\equiv\pm h\bmod n$ and
+\[
+ Cl+5h\le\tfrac32 Cd+5h\le n/2+5n/d<n .
+\]
+Thus $d\pm j\le3\gcd(d\pm j,h)$ by the preceding reduction.
+Since $\gcd(d-j,d+j)\le2$, the product of these two gcds
+divides $2h$. It follows that
+\[
+ 3d^2/4\le(d-j)(d+j)\le18h .
+\]
+The zero-twist case of Proposition~\ref{prop:exclude} requires
+$h\le Cd$ for an APN shift. Hence $d\le24C$.
+
+For each fixed order $d$ there are at most $d$ residues of that
+order, and each congruence with multiplier $gj$ has at most $gj$
+solutions. Both lists are finite in terms of $C$ only. For prime
+$n>30C$ the first alternative requires $t=0$ and the second
+requires $g=1$.
+\end{proof}
+
+\input{products}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{hm} F. Hernando and G. McGuire,
+\href{https://arxiv.org/abs/0903.2016}{Proof of a conjecture on the sequence
+of exceptional numbers, classifying cyclic codes and APN functions},
+\emph{Journal of Algebra} 343 (2011).
+\bibitem{templates} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}
+{Fractional Frobenius exponents}, research draft.
+\bibitem{product} \emph{A weight-four product of two Gold exponents},
+companion draft in \path{inquiries/babb-gemini/weight-four-structured/}.
+\bibitem{cheng} K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}{On the APN property of
+$x^{2^t-1}$ over $\F_{2^n}$}, arXiv:2612.01066v1 (2026).
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for
+varieties and exponential sums}, arXiv:2501.12623v1 (2025).
+\bibitem{varsh} Y. Varshavsky,
+\href{https://arxiv.org/abs/math/0505564}{Lefschetz--Verdier trace formula
+and a generalization of a theorem of Fujiwara},
+\emph{Geometric and Functional Analysis} 17 (2007).
+\bibitem{deligne} P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\end{thebibliography}
+\end{document}

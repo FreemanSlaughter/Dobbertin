@@ -1,0 +1,89 @@
+\section{Consequences for weight four}
+
+For $m=1+2^r$, $v=1+2^s$, $r,s\ge1$, set
+$C=10+5\max(r,s)$. If $m\ne v$, the positive-twist part
+of Proposition~\ref{prop:exclude} now includes $\ell=3$
+by Proposition~\ref{prop:unequal}. If $m=v$ and $r\ge2$,
+it includes $\ell=2,3$ by Proposition~\ref{prop:equal},
+and the zero-twist part includes $\ell\ge3$. All dimension,
+degree and counting arguments are unchanged: in Lemma~\ref{lem:pure}
+the two consecutive variables used for the untwisted determinant
+test still isolate one edge for every $\ell\ge3$.
+
+For unequal gaps in Theorem~\ref{thm:finite} we may therefore
+take $j\le2$ and replace the order bound by $11C$.
+Indeed $d\pm j\le2\gcd(d\pm j,h)$ in the zero-residue step,
+with the notation of that proof, gives $3d^2/4\le8h\le8Cd$.
+In particular the prime-degree list of parameters is contained in
+\[
+ \{0\}\cup\{\pm a,\ \pm a/2: 1\le a<3C\}.
+\]
+This leaves fixed integer and half-integer shifts.
+
+\begin{theorem}\label{thm:product}
+For $r\ge2$, $n>25(10+5r)$ and all $t$,
+the power $x^{(1+2^r)(1+2^t)}$ is APN over $\F_{2^n}$
+if and only if $t=0\bmod n$ and $\gcd(r,n)=1$.
+\end{theorem}
+For $r=1$ the complete classification is in~\cite{product}.
+In particular the nonzero residues $t=\pm1$ can give
+Gold powers in that case.
+
+\begin{proof}
+Put $C=10+5r$. At $t=0$ the function is a square of
+$x^{1+2^r}$, whose derivative has linear part $x^{2^r}+x$
+with kernel $\F_{2^{\gcd(r,n)}}$. Assume $t\ne0$.
+
+First treat a length-one relation in degree $h$ with
+$t\equiv\pm a\bmod h$, $a>0$, $C+5a<h$. By symmetry use
+the integer exponent $D=(1+2^r)(1+2^a)$. It is neither Gold
+nor Kasami. For $a=r$ its three binary positions are
+$0,r+1,2r$, different from the positions $0,2,3$ of the
+only weight-three Kasami integer. Otherwise it has weight four
+and the two pairs of equal gaps preclude positions $0,3,4,5$,
+the only weight-four Kasami integer. These assertions follow
+from the expansion $1+2^i(2^i-1)$ of the Kasami integers.
+
+By Hernando and McGuire~\cite{hm} there is an absolutely
+irreducible factor over $\F_2$ of
+\[
+ \frac{x^D+(x+1)^D+y^D+(y+1)^D}{(x+y)(x+y+1)} .
+\]
+Neither removed line remains as a factor, by the nonzero
+derivative of $x^D+(x+1)^D$. Put $b'=D-3$, an upper bound
+for the degree. The projective normalization of the factor
+has twice its genus at most $(b'-1)(b'-2)$, and at most
+$3b'$ geometric points over infinity and the two lines,
+by the degrees of the pulled-back linear forms. Hasse--Weil
+therefore gives a nontrivial collision since
+\[
+ 2^h+1-(b'-1)(b'-2)2^{h/2}-3b'>0 .
+\]
+Indeed $D<2^{r+a+2}$ and $h>10+5(r+a)$ give $2^{h/2}>4D^2$.
+Combining this with the positive-twist exclusion and the
+subfield reduction in Theorem~\ref{thm:finite}, any relation
+\[
+ lt\equiv\pm a\bmod n,\qquad l,a>0,\qquad Cl+5a<n
+\]
+excludes APN, without coprimality assumptions.
+
+The lattice $lt\equiv a\bmod n$ has determinant $n$.
+The open diamond $C|l|+5|a|<n$ has area $2n^2/(5C)>4n$,
+so Minkowski gives a nonzero lattice point in it. We have
+$l\ne0$ by the bound on $|a|$, and a nonzero $a$ settles
+the matter. Otherwise the additive order $d$ of $t$ satisfies
+$2\le d<n/C$. Put $h=n/d>C$. If $d=2$, the factor
+$1+2^h$ in the exponent makes the derivative zero at
+$1/(1+\zeta)$ for every nonidentity $(1+2^h)$th root of
+unity in $\F_{2^n}$. There are $2^h>2$ such inputs.
+If $3\le d\le5$, then $n>Cd^2$ and the zero-twist
+exclusion applies.
+
+Finally choose $1\le j\le d/2$ with $jt\equiv\pm h\bmod n$.
+For $d\ge10$ we have $Cj+5h<n$ since $h>C$. For
+$6\le d\le9$ use $C<n/25$, so
+\[
+ \frac{Cj+5h}{n}<\frac{d}{50}+\frac5d<1.
+\]
+This excludes all remaining orders.
+\end{proof}
