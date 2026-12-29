@@ -1,0 +1,115 @@
+\section{The two strict estimates}
+
+\begin{proposition}\label{strict}
+One has $W_0>\max(\one,2\wild)$.
+\end{proposition}
+\begin{proof}
+We give the two comparisons separately.
+
+\subsection*{The value one}
+
+Suppose first $V\ne dA$. Then $AZ\ge K_1$ by~\eqref{k1}
+and the bound following it, since
+$A-1-(g-1)/A>1$ and $g(A-B)_+\le D$.
+Also $K_0\le P$. Equations~\eqref{one} and~\eqref{W}
+give
+\[
+ W_0-\one\ge B(P-2G_0)+(B-1)U^{L-1}-4G_0>0
+\]
+since $P\ge4G_0$ and $B\ge3$.
+
+Now let $V=dA$, so $A\le B$, $B\ge5$ and $g=1$.
+Use~\eqref{k0} with $S\ge U^{L-1}$ and~\eqref{k1}
+with $K_1\le\min(Z,dX)$. We get
+\[
+ W_0-\one\ge (B+1-1/B-2d)P-2BG_0+R(Z),
+\]
+where
+\[
+ R(Z)=(A-2)Z+\min(Z,dX)+4\min(Z,dG_0)-2h-2h_+ .
+\]
+We have $R(Z)\ge BG_0$. Indeed, up to $Z=BG_0/A$
+it equals $(3-A)Z+2BG_0$. Between this point and
+$Z=dG_0$ it decreases linearly to
+$((A+3)d-4)G_0\ge BG_0$. Thereafter it is increasing.
+Since $d\le(B+1)/3$ we conclude
+\[
+ W_0-\one\ge\left((B+1)/3-1/B-B/4\right)P>0 .
+\]
+
+\subsection*{The wild excess}
+
+Use the abbreviation
+\[
+ \Gamma=B(P-2G_0)+P+(B-1)U^{L-1}-2G_0-3K_0 .
+\]
+By Lemma~\ref{sums},
+\begin{equation}\label{gamma}
+ W_0-2\wild \ge
+             \Gamma+AZ-3K_1+2T_1-E_1.
+\end{equation}
+
+\paragraph{When $A>B$.}
+Here $K_0=E_1=0$. We have $A\ge B+g$ by divisibility
+of $A-B$. Use $d\le V$ and~\eqref{k1} to see that
+\[
+ AZ-3K_1+2T_1\ge
+   2(A^{L+1}-3g(A-B))-(3B+1)(B+g)V^{L-1}.
+\]
+Indeed $A^{L+1}-3g(A-B)>0$, and $q\ge2$.
+Adding $\Gamma$ gives a positive number.
+For fixed $A,B,g$, each positive term grows with $L$
+at least as fast as each subtracted term. At $L=2$ the
+expression $A^3-3g(A-B)$ is increasing for $A\ge B+g$.
+Substituting $A=B+g$ there gives a total lower bound
+\[
+ B^3-3B+(3B^2-4B-1)g+6(B-1)g^2+2g^3>0 .
+\]
+
+\paragraph{When $A\le B$.}
+The key estimate from~\eqref{k0} is
+\begin{align}
+ \Gamma &\ge (B-2/B)P-2(B+1)G_0
+               +3D+3(B-1)A U^{L-2}, \label{gamma0}
+\end{align}
+using $S\ge U^{L-1}+A U^{L-2}$.
+In particular
+\begin{equation}\label{gamma1}
+                             \Gamma>4BY.
+\end{equation}
+For $B\ge5$ discard the last two positive terms in
+\eqref{gamma0}. At $L=2$ the difference from $4BY$
+is $2B(B^2-3B-6)>0$ and the first term grows fastest.
+For $B=3$ the first two terms give $288>192$ at $L=3$
+and suffice thereafter. At $B=3,L=2$ the whole bound
+is $57>48$.
+
+Suppose $V\ne dA$ and put $s=Z/(A Y)$,
+$t=\min(s,d)$. By~\eqref{k1},
+\[
+ AZ-3K_1+2T_1\ \ge\
+ Y\big((A(A-3)-3(g-1)+2)t+2(g-1)\min(s,1)\big).
+\]
+Indeed subtract at most $3Z$ for the full infinity
+brackets and use $\min(Z,X)=Y\min(As,V)\ge Yt$.
+The coefficient of $t$ is at least $(A-1)(A-5)$.
+For $A=3$ the only possible negative coefficient is
+$-4$ at $g=3$, and then the parentheses are
+$-4t+4\min(s,1)\ge -4B$ since $d\le B+1$.
+This proves positivity in~\eqref{gamma} by~\eqref{gamma1}.
+
+Finally let $V=dA$. Then $g=1$, $K_1\le \min(Z,dX)$,
+and~\eqref{one} implies
+\[
+ AZ-3K_1+2T_1-E_1\ge (A-1)Z-2\min(Z,dX)-dP\ge-dP .
+\]
+We have $\Gamma>dP$. In fact the first two terms in
+\eqref{gamma0} suffice for $B\ge7$, since
+\[
+ B-2/B-(B+1)/2-d\ge (B-5)/6-2/B>0 .
+\]
+For $B=5$ we have $A=3,d=2$.
+At $L=2$ the whole bound is $223>200$.
+For $L\ge3$ already $5-2/5-12/8>2$.
+This proves the second strict estimate.
+\end{proof}

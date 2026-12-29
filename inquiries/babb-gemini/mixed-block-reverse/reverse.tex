@@ -1,0 +1,139 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Monodromy with a negative initial block}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Monodromy with a negative initial block}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Monodromy with a negative initial block\par}
+\vspace{5pt}
+{\large\color{teal} Wild ramification, connectedness and the Poisson limit\par}
+\vspace{7pt}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\wild}{\mathcal X}
+\newcommand{\one}{\mathcal D}
+\newcommand{\G}{\mathcal G}
+
+For a negative integer plus a positive moving block we
+show that the inertia groups selected in~\cite{mixed}
+generate a group transitive on the entire set of sheets.
+The key estimate counts the wild excess separately from
+the different at the third possible exceptional value.
+The resulting permutation group determines every derivative
+factorial moment except the last two up to its explicit
+square-root error.
+
+\section{The result}
+
+Take odd $A,B\ge3$, integers $\ell\ge3$, $u\ge1$ with
+$\gcd(\ell,u)=1$, and put $L=\ell-1$, $q=2^u$.
+Over $\overline{\F}_2$ consider the ordered derivative
+system for $-B+A T^u$, in the reordered variables
+of~\cite{signed}. Its rows are
+\[
+ H_i=x_i^{-B}x_{i+1}^{A}+
+          (x_i+1)^{-B}(x_{i+1}+1)^A,\qquad
+ 0\le i\le L,\qquad x_{L+1}=x_0^q .
+\]
+The sheets are the solutions at the geometric generic
+target. Translation $\tau$ by one in all slots pairs them
+into $N$ letters. Put $U=2B$, $V=B+1$ and
+$r_+=\max(r,0)$ for a real number $r$.
+
+\begin{theorem}\label{main}
+The ordered degree is
+\[
+  2N=U(U^L-B^L)+2(B^\ell-q A^\ell)_+
+                      +(qA^\ell-V^\ell)_+ .
+\]
+The geometric group acts transitively on ordered pairs of
+sheets over different letters. It induces at least $A_N$
+on the letters and contains every even combination of
+flips within letters.
+\end{theorem}
+
+For $n\ge\ell$ coprime to $\ell$, put $Q=2^n$ and
+take $0\le t<n$ with $\ell t\equiv u\bmod n$. Use the
+representative $1\le d_n\le Q-1$ of $-B+A2^t$ modulo
+$Q-1$. For $v\in\F_Q$ let $r_v$ count unordered
+$\{x,x+1\}$ with $x^{d_n}+(x+1)^{d_n}=v$ and let
+$W(d_n)=\#\{v:r_v\text{ odd}\}$.
+
+\begin{corollary}\label{density}
+With $a_j(n)$ and $p_n$ the normalized factorial moments
+and rank density in~\cite[Sections~1--2]{density},
+\[
+ a_j(n)=1\quad(1\le j\le N-2),\qquad
+ p_n\le\frac{28673}{90720},
+\]
+\[
+ \left|p_n-\frac{1-e^{-1}}2\right|
+   \le\frac1{2(N-1)!}+\frac3{2N!}+\frac1{2(N+1)!}.
+\]
+If $u+\ell\log_2(A+B)=o(n)$, then
+$W(d_n)/Q\le28673/90720+o(1)$.
+If also $N\to\infty$, the empirical law of $r_v$ tends
+to Poisson of mean $1/2$ and
+$W(d_n)/Q\to(1-e^{-1})/2$.
+\end{corollary}
+
+For an explicit sufficient threshold put $H=A+B$,
+$R=2H+1$ and
+\[
+ \Lambda_j=\ell+1+(2R)^{(j+1)\ell}
+         3^{(2j-1)(\ell+2u)}(2H)^{2\ell(j-1)}.
+\]
+Put $T_j=1+V^\ell+qA^\ell+\sum_{i=1}^j\Lambda_i$.
+Then
+\begin{equation}\label{explicit}
+ \begin{aligned}
+ Q>(9T_3)^2&\quad\Longrightarrow\quad W(d_n)<0.39\,Q,\\
+ Q>(1500T_5)^2&\quad\Longrightarrow\quad W(d_n)<0.317\,Q,\\
+ Q>(10^6 T_9)^2&\quad\Longrightarrow\quad W(d_n)<0.316061\,Q .
+ \end{aligned}
+\end{equation}
+
+\input{path}
+\input{estimates}
+\input{outer}
+\input{checks}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{mixed} \emph{Inertia for two blocks of opposite signs},
+\path{inquiries/babb-gemini/mixed-block-density/}.
+\bibitem{signed} \emph{Signed blocks at higher fractional orders},
+\path{inquiries/babb-gemini/signed-blocks/}.
+\bibitem{blocks} F. Slaughter, \emph{Two moving blocks},
+\path{blocks/}.
+\bibitem{density} F. Slaughter, \emph{Derivative densities from secants},
+\path{density/}.
+\end{thebibliography}
+\end{document}
