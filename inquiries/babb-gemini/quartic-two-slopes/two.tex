@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Two slopes in weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Two slopes in weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Two slopes in weight four\par}
+\vspace{5pt}
+{\large\color{teal} Rational gaps, paired products and a finite list of templates in prime degree\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\section{Two groups of positions}
+
+For a support $S\subset\Z/n$ set $d=\sum_{i\in S}2^i$, with
+representatives in $[0,n-1]$. Call the support APN if $x^d$ on
+$\F_{2^n}$ is almost perfect nonlinear. Equivalently
+$x^d+(1+x)^d$ is injective on the pairs $\{x,1+x\}$, by scaling
+a nonzero difference to one. Translation of the support composes
+the output with a Frobenius.
+
+\begin{theorem}\label{thm:two}
+Let $D,f,g$ be positive integers, $H=\max(4,D,f,g)$.
+For a prime $n>2048H$ consider supports of size four given by
+one of the following lists, with division in $\Z/n$.
+\begin{align}
+ &\{0,t,t+f/D,t+g/D\},\qquad f<g,\label{eq:triple}\\
+ &\{0,f/D,t,t+g/D\}.\label{eq:pairs}
+\end{align}
+If the support is APN then
+\[
+              p+qDt=0\bmod n,\qquad
+                   |p|\le2048H,\qquad 1\le q\le2048H
+\]
+for some integers $p,q$.
+\end{theorem}
+
+We use a construction on the derivative incidence with equal
+inputs outside selected classes of positions, as in~\cite{lines}.
+For~\eqref{eq:pairs} the new obstruction is a system of monomial
+equations over a rational function field. It need not be irreducible
+if the two gaps agree. In that case we specify a component explicitly.
+We also allow the two occurrences of a pair to involve the same
+variable with different powers of Frobenius.
+
+\section{Lifting the positions}
+
+Suppose that $p,q$ as in the theorem do not exist. Put $N=17$.
+Use the two-dimensional approximation in~\cite{lines} with
+$m=2048H$ and parameter $Dt$ in place of $t$. Namely
+$(k/n,kDt/n)\bmod1$, for $k\in\Z$, meets every open square of
+radius $1/m$ in the maximum norm. The only possible extra
+obstruction with $q=0$ is excluded by $n>m$.
+Choose an integer $J$ with $Jn\equiv-1\bmod N$ and approximate
+$(2/m,2/m+J/N)$. Thus for some integers $k,s$,
+\[
+       \frac1m<\alpha=\frac{k}{n}<\frac3m,\qquad
+       \frac1m<\beta=\frac{kDt}{n}-s-\frac JN<\frac3m .
+\]
+Set $L=Nk$, $\ell=DL$, $F=fL$, $G=gL$ and
+$U=NkDt-(Ns+J)n$. Then $U\equiv1\bmod N$, $U>0$, and
+the offsets
+\[
+ \mathcal U=\begin{cases}
+    \{0,U,U+F,U+G\}&\text{in~\eqref{eq:triple}},\\
+    \{0,F,U,U+G\}&\text{in~\eqref{eq:pairs}}
+ \end{cases}
+\]
+are the required lifts of $\ell S$ modulo $n$.
+With $s_0=\max\mathcal U$ we have
+\[
+      (14\ell+6s_0)/n
+          <(14D+6H+6)\frac{3N}{m}<1 .
+\]
+In particular $1\le\ell<n$, and every site modulo $\ell$ has
+a well-defined label modulo $17$.
+
+\subsection{The equations and the size criterion}
+
+Work over $k_0=\overline{\F}_2$. A list of length $\ell$ has the
+convention $Z_{i+\ell}=Z_i^2$, at negative indices using unique
+roots on geometric points. On two lists write
+\[
+             P_i=(1,Z_i,1+W_i,Z_i+W_i).
+\]
+Use the same convention for $W$. The shift by one is denoted by
+$\cD$, so $\cD^\ell=\Fr_1$. Let $\cV\subset\A^{2\ell}$ be given by
+\begin{equation}\label{eq:row}
+           \sum_{j=1}^4\prod_{a\in\mathcal U}P_{i+a,j}=0
+                    \qquad(0\le i<\ell).
+\end{equation}
+We will construct a geometric component stable under $\cD$,
+not contained in $W=0$ or $W=\one+Z$, on which the functions
+\[
+        1+Z_i,\qquad H_i=1+\prod_{a\in\mathcal U\setminus\{0\}}Z_{i+a}
+\]
+are generically nonzero. By stability it suffices that each type
+of function is nonzero somewhere.
+
+This implies the desired exclusion. Indeed dividing $P_i$ by
+$1+Z_i$ gives $(x_i,1+x_i,y_i,1+y_i)$ with $x_i\ne0$.
+This identifies the corresponding open of~\eqref{eq:row} with
+the incidence for two lists with equal derivative. The two
+excluded sections are $y=x$ and $y=x+\one$, and nonvanishing
+of $H_i$ gives the Jacobian open in the size test
+of~\cite{lines,prime}. That test applies since
+$14\ell+6s_0<n$ and $\gcd(n,\ell)=1$. It gives a fixed point
+of $\cD^n$ off both sections and hence a derivative collision for
+$S$. Recall that in the size test the total compactly supported
+Betti number minus one is bounded by
+$(243/2)^\ell(144/25)^{s_0}$ on the open before removing the
+two sections. The proof and twisted trace calculation are in
+\cite{prime}.
+
+\section{Families on separated classes}
+
+Choose a set $\cA$ of one or two labels. If there are two use
+circular distance at least seven. The remaining arguments will
+only need distances seven or eight.
+Call a site active if its label belongs to $\cA$.
+Set $W_i=0$ at inactive sites, require all $Z_i\ne0$, and take
+$Z_i,W_i$ for active sites as independent variables.
+We describe irreducible families $\cS_\cA$ in $\cV$ projecting
+dominantly onto these active variables. Only the classes adjacent
+to active classes will require additional conditions.
+
+For a finite set of offsets $E$ containing zero write
+\[
+  A_E(u)=\frac{1+\prod_{e\in E}(1+W_{u+e})}
+                    {\prod_{e\in E}Z_{u+e}
+                       +\prod_{e\in E}(Z_{u+e}+W_{u+e})}.
+\]
+For the chosen $E$ these offsets stay within a label class.
+At an active $u$ the numerator and denominator are generically
+nonzero, as is also seen by setting all active $Z$ equal to zero
+in the denominator. We restrict to the nonvanishing open.
+Use $A_F,A_G$ to mean $A_{\{0,F\}},A_{\{0,G\}}$.
+
+\subsection{A singleton and a triple}
+
+For~\eqref{eq:triple} impose, for every active $u$,
+\begin{equation}\label{eq:S3}
+       Z_{u+U}=1,\qquad Z_{u-U}=A_{\{0,F,G\}}(u).
+\end{equation}
+In a row centered at $u$, all three variables at the other
+positions equal one in their $Z$ coordinates, since this holds
+on the entire following class. Thus the row holds. In the row
+centered at $u-U$, equation~\eqref{eq:row} gives exactly the
+second condition. The other rows contain no active sites and
+hold identically. These choices give an irreducible family, up
+to Frobenius powers on the coordinates. Although some $Z_i$
+are now identically one, the component containing the family
+will meet the required open.
+
+\subsection{Two pairs}
+
+For~\eqref{eq:pairs} use coordinates
+\[
+                 R_u=Z_{u+U},\qquad T_u=Z_{u-U}
+\]
+at each active $u$, with the same wrap convention.
+The two rows involving this class are equivalent to
+\begin{equation}\label{eq:S2}
+              R_u R_{u+G}=A_F(u),\qquad
+              T_u T_{u+F}=A_G(u).
+\end{equation}
+When $F=G$ also impose $R_u=T_u$ for every $u$.
+All changes involving powers or inverse powers of Frobenius
+give homeomorphisms on geometric spaces, by clearing any negative
+powers. Thus irreducibility can be checked in these coordinates.
+
+\begin{lemma}\label{lem:K}
+For each active class the selected equations~\eqref{eq:S2}
+over the nonvanishing open give an irreducible variety.
+\end{lemma}
+\begin{proof}
+For a positive multiple $E$ of $N$ consider the monomial map
+$(x_u)\mapsto(x_u x_{u+E})$ on one class.
+In a cycle of the permutation $u\mapsto u+E\bmod\ell$ of
+length $d$ the exponent matrix has determinant
+$1-(-1)^d2^{dE/\ell}$, by expansion along the cycle.
+This is nonzero and odd, including for $d=1$.
+The map is therefore a finite \'etale isogeny of tori, by Smith
+normal form and separability of odd powers.
+
+Write $K$ for the rational function field of the active variables
+over $k_0$. We show that the right sides retained in~\eqref{eq:S2},
+using only one list for $F=G$, are independent modulo $K^{\times m'}$
+for every odd $m'\ge1$. Here independence means that any product
+which is an $m'$-th power has every exponent divisible by $m'$.
+Indeed put $X_u=1/W_u$, $Y_u=Z_u/W_u$. Then
+\[
+              A_E(u)=\frac{1+X_u+X_{u+E}}{1+Y_u+Y_{u+E}}
+                   \quad (E=F,G).
+\]
+For $u+E=h+d\ell$ with $0\le h<\ell$ and $h\ne u$,
+the denominator $1+Y_u+Y_h^{2^d}$ is irreducible since it is
+linear in $Y_u$. No other retained denominator gives this factor.
+Indeed the only possible ambiguity interchanges the two variables
+when both displayed powers are first powers. Both displacements
+cannot then be positive without wrapping. None of the numerators
+uses any $Y$.
+
+For $h=u$ the factors are distinct linear polynomials in $Y_u$
+since the derivative of $1+Y_u+Y_u^{2^d}$ is one and $d>0$.
+If two such polynomials occur in the same variable, the larger
+degree gives a root absent from the smaller polynomial. Taking
+orders there first, then at a root of the smaller polynomial,
+proves divisibility of both exponents. In every other case
+a single order at a denominator factor suffices. This proves
+the asserted independence without a coprimality assumption on
+the two gaps.
+
+For completeness apply Smith normal form to the combined
+monomial map. Its equations reduce to $y_i^{d_i}=b_i$ with
+all $d_i$ positive and odd. The $b_i$ are obtained by a unimodular
+monomial change of the right sides, preserving the independence
+just proved. The field generated by a choice of roots is Galois
+over $K$ since all roots of unity of these orders are in $k_0$.
+Its Galois group is a subgroup of $\prod_i\mu_{d_i}$.
+A proper subgroup is killed by a nontrivial character of this
+product, so $\prod_i y_i^{e_i}$ would belong to $K$ with some
+$e_i$ nonzero modulo $d_i$. Raising to $m'=\operatorname{lcm}d_i$
+would make $\prod_i b_i^{m'e_i/d_i}$ an $m'$-th power in $K$,
+a contradiction. This proves irreducibility of the generic
+fiber over $K$. The finite \'etale pullback over the irreducible
+smooth open has no vertical component, since each component
+is open and its map is open. Thus the selected variety is
+irreducible.
+\end{proof}
+
+For both types of support, use the families just constructed on
+each active class and its two neighbours, taking all other $Z$
+free and nonzero. These sets of sites are disjoint for different
+active labels. The resulting $\cS_\cA$ is irreducible over $k_0$
+and $\cD$ carries it to the family for the labels reduced by one.
+Indeed even the extra equations for equal gaps commute with the
+shift.
+
+
+\section{Intersections and Jacobians}
+
+Use two labels $v,w$ and give the classes coordinates relative to $v$
+so $v=0$ and $w=8$ or $9$.
+We construct a point of
+$\overline{\cS_{\{v,w\}}}\cap\cS_{\{w\}}$ that belongs to just
+one geometric component. Throughout, points with independent
+parameters can equivalently be taken over an algebraically closed
+extension. Irreducibility over $k_0$ is geometric, and components
+do not merge or split on such an extension.
+
+\subsection{Turning off a class}
+
+At the sites $u$ of class $v$ keep $Z_u$ independent and put
+\[
+              W_u=\epsilon^{\ell+u}\qquad(0\le u<\ell)
+\]
+for a local parameter $\epsilon$. For any integer $E>0$ the
+order of $W_{u+E}$ is strictly larger than that of $W_u$.
+Indeed either there is no wrap and the exponent increases, or
+a wrap gives order at least $2\ell$.
+In the numerators and denominators defining $A_E$ the unique
+lowest-order term comes from $W_u$ alone, with the remaining
+factors $Z$ in the denominator. Consequently at $\epsilon=0$
+we have the limiting equations
+\begin{align}
+ &Z_{u+U}=1,\qquad Z_{u-U}Z_{u+F}Z_{u+G}=1
+                  &&\text{in~\eqref{eq:triple}},\label{eq:limit3}\\
+ &Z_{u+U}Z_{u+U+G}Z_{u+F}=1,\qquad
+   Z_{u-U}Z_{u-U+F}Z_{u+G}=1
+                  &&\text{in~\eqref{eq:pairs}}.\label{eq:limit2}
+\end{align}
+Here and below in the equal-gap case we still impose
+$Z_{u+U}=Z_{u-U}$.
+
+These limits are attained. In~\eqref{eq:S2}, over an algebraic
+closure of the Laurent series field, take roots in Smith normal
+form. Each is a unit since its specified power is a unit, so all
+the coordinates specialize to nonzero values in the residue field.
+The same holds through all Frobenius coordinate changes. For
+\eqref{eq:S3} it is immediate. The variables in class $w$ and
+its neighbouring classes are independent of this process, and
+can still be taken at a generic point of their family. This gives
+the desired intersection point. For a nonvanishing check below we
+can in turn specialize the second class in exactly the same manner.
+
+\subsection{Nonzero derivative entries}
+
+Set $r=w-1$ and let $s$ denote a label relative to $v$ in
+$0,\ldots,16$. In a row not meeting the still active class $w$,
+all $W$'s are zero. The derivative with respect to the $W$ entry
+of a slot, treating the four slots provisionally as independent,
+is one plus the product of the other three $Z$ entries. All
+$Z$ derivatives there vanish. We claim that at the intersection
+point the following entries are generically nonzero:
+\begin{enumerate}
+\item at offset zero, for $s\notin\{0,r,w\}$,
+\item at offset $U$, for $0\le s<r$.
+\end{enumerate}
+
+It suffices to test after specializing also class $w$. For
+\eqref{eq:triple}, the product for offset zero uses three variables
+of the following class. That class is either free or determined
+by the second equation of~\eqref{eq:limit3} from free variables
+in an adjacent class. In either case the product is a nonconstant
+monomial, since the exponents have the same sign. The product
+for offset $U$ is $Z_i Z_{i+U+F}Z_{i+U+G}$.
+At $s=0$ the last two factors are one and the first is free.
+At $s=1$ the last two factors are free of the first and their
+product is nonconstant. For $2\le s<r$ the first factor is free
+and independent of the other two.
+
+For~\eqref{eq:pairs} use a linear functional on the rational
+space of monomial exponents. Assign to $Z_i$ the weight
+$2^{i/\ell}d_s$, where $d_s$ depends only on its label.
+Writing $A=2^{F/\ell}$, $B=2^{G/\ell}$, $C=2^{U/\ell}$,
+choose, for $j=0,w$,
+\[
+     d_j=1,\qquad d_{j+1}=-\frac{A}{C(1+B)},\qquad
+     d_{j-1}=-\frac{CB}{1+A}.
+\]
+All other $d_s$ can be chosen independently. The weight of each
+left side of~\eqref{eq:limit2} is zero. For $A=B$ this is also
+true of the ratio $Z_{u+U}/Z_{u-U}$. Any monomial of nonzero
+weight is nonconstant here. Indeed the classes $0,w$ and the
+unconstrained classes have independent variables. The neighbouring
+classes are determined up to finitely many choices by the
+invertible rational exponent matrices in Lemma~\ref{lem:K}.
+On clearing denominators, a positive power of any monomial is
+therefore a monomial in the independent variables, with weight
+multiplied by the same power. A nonzero weight rules out a
+constant for every choice of the roots.
+
+After removing the common factor $2^{i/\ell}$, the two product
+weights for offsets zero and $U$ are respectively
+\[
+      A d_s+C(1+B)d_{s+1},\qquad (1+A)d_s+CBd_{s+1}.
+\]
+Whenever one of the two parameters is free the corresponding
+weight can be made nonzero. For the required central entries the
+remaining case is $s=j-1$, giving $C(1+B/(1+A))$.
+For the required offset-$U$ entries the remaining case is $s=0$,
+giving $1+A/(1+B)$. Both are positive, proving the claims.
+
+For the rows that meet the still active class, use the original
+point before specializing $w$. At label $r$ the derivative in
+the central $Z$ slot is the nonzero denominator of the corresponding
+$A_E$, times the other central-class $Z$ factor if present.
+At label $w$ in~\eqref{eq:triple}, the derivative at the
+offset-$U$ slot in $Z$ is the central $W$ times the two other
+neighbouring $Z$ factors. In~\eqref{eq:pairs} the central $Z$
+derivative is $W_{i+F}Z_{i+U}Z_{i+U+G}$. These expressions
+are nonzero.
+
+\subsection{Making the indicated slots contribute}
+
+We give the Frobenius step explicitly, since a positive wrapped
+exponent can otherwise kill a derivative. Set $\alpha=U/\ell$
+and choose heights $\ph_i$ at label $s$ as follows:
+\[
+ \ph_i=
+ \begin{cases}
+      (r-s)\alpha & 0\le s\le r,\\
+      \alpha &s=w\text{ in~\eqref{eq:triple}},\\
+      0 &\text{otherwise}.
+ \end{cases}
+\]
+For $a\in\mathcal U$ we have
+$\ph_i\le a/\ell+\ph_{i+a}$. Besides the central slots the
+only equalities are at offset $U$ for $0\le s<r$ and, in
+\eqref{eq:triple}, at offset $U$ for $s=w$. Indeed $F,G$
+are positive and do not change labels.
+
+For $0\le i<\ell$ set $p_i=\lfloor i/\ell+\ph_i\rfloor$.
+Replace the variables at site $i$ by $2^{p_i}$-th powers and
+take the $2^{p_i}$-th root of equation $i$.
+For $i+a=h+j\ell$, $0\le h<\ell$, the resulting exponent
+of Frobenius is $p_h+j-p_i\ge0$. Equality in the height inequality
+makes this exponent zero. By the tight-occurrence lemma
+of~\cite{lines} it suffices to keep just those equalities in the
+Jacobian. Indeed any other exponent-zero slot has a strictly larger
+fractional part of $h/\ell+\ph_h$ than the row's fractional part.
+In a minor with a matching of equalities the column and row sums
+of the fractional parts agree, so no other slot can contribute
+to its determinant. At a retained slot the expressions calculated
+above merely undergo the common inverse Frobenius of that row.
+This argument also handles different slots involving the same site.
+
+The rows at $r,w$ use the indicated $Z$ columns, which are
+distinct. For the rows of labels $0,\ldots,r-1$ use the
+$W$ column at offset $U$. This gives a triangular block since
+each step adds one to the label, carries each class bijectively
+to the next and leaves only the central entry as a possible
+additional term. Other rows use the central $W$ columns.
+This proves full row rank for the transformed equations.
+
+The transformed point is therefore smooth. Coordinate Frobenius
+powers are universal homeomorphisms, and extracting the common
+row powers leaves the underlying closed sets unchanged. Thus the
+original intersection point is on just one geometric component.
+No assertion of smoothness before these operations is needed.
+
+\section{Stability}
+
+Use labels $0,8$. We proved uniqueness at a point joining the
+two-label family to the singleton $8$ and, by taking $8$ as the
+new relative origin, also to the singleton $0$.
+Since each family is irreducible, all three are contained in the
+same unique component. The shift $\cD$ carries the component for
+one singleton to that for the preceding label. Since $8$ generates
+$\Z/17$, the common component is $\cD$-stable.
+On a singleton family there are free sites away from the three
+specified classes, including whole rows of free $Z$'s.
+Thus the functions $1+Z_i$ and $H_i$ are each nonzero somewhere,
+and a free active $W$ excludes both trivial sections.
+The size criterion proves Theorem~\ref{thm:two}. \hfill$\square$
+
+
+\section{A finite decision theorem in prime degrees}
+
+We combine Theorem~\ref{thm:two} with three companion results.
+A template below specifies a support, and it is counted only up
+to translation.
+
+\begin{theorem}\label{thm:finite}
+For prime $n>2^{235}$ every weight-four APN support is a translate of
+\begin{equation}\label{eq:template}
+        \{0,u_1/e,u_2/e,u_3/e\}\bmod n,\qquad
+        1\le e\le2^{264},\qquad
+        0<u_1<u_2<u_3\le2^{266},\qquad n\nmid e .
+\end{equation}
+For every prime
+\[
+                             n>2^{2^{271}}
+\]
+the list of APN templates in~\eqref{eq:template} is the same,
+and hence the number of weight-four APN supports up to translation
+is constant. This list is effectively computable by testing at
+one prime beyond the displayed bound.
+\end{theorem}
+
+\begin{proof}
+By the short relation theorem of~\cite{prime} and Cramer's rule
+we can translate and order the support to give positions
+$(c_i+b_i t)/D$, where $1\le D\le2^{29}$ and
+$|c_i|,|b_i|\le2^{29}$. One of the positions is zero with
+$c_i=b_i=0$ and another is $t$ with $c_i=0,\ b_i=D$.
+The bound on $n$ exceeds the required minor bound $2^{29}$.
+
+For four distinct slopes use~\cite[Theorem 1 and final section]{lines}
+and for three use~\cite{three}. With
+\[
+       H_0=\max(4,D,\max c_i-\min c_i,\max b_i-\min b_i)
+                         \le 2^{30}
+\]
+these results force $p+qt=0\bmod n$ with
+$|p|,q\le2^{25}H_0^7\le2^{235}$ and $q>0$.
+For two slopes choose as origin the singleton if there is one.
+In each group of equal slopes order by increasing constant.
+Use the lowest constant of the origin group as origin, and call
+the lowest position of the other group $t'=(c+bt)/D$ in these
+translated coordinates. Here $b\ne0$, $|b|,|c|\le H_0$.
+We obtain~\eqref{eq:triple} or~\eqref{eq:pairs} with positive
+gap numerators at most $H_0$. Theorem~\ref{thm:two} gives
+$p'+q'(c+bt)=0\bmod n$ with $|p'|,q'\le2048H_0$,
+$q'>0$. This gives the same conclusion for $t$, since
+$2048H_0(1+H_0)<2^{235}$. One slope is impossible as $0$ and
+$D$ both occur.
+
+Substitute $t=-p/q$. The new numerators $q c_i-p b_i$ have
+absolute value at most $2^{265}$ and the denominator $Dq$
+is at most $2^{264}$ and invertible. Subtracting the smallest
+numerator and ordering the rest proves~\eqref{eq:template}.
+
+We now use Slaughter's decision theorem~\cite[Theorem 1]{templates}
+on a fixed template. Its two polynomials are
+\[
+             P(X)=1+X^{u_1}+X^{u_2}+X^{u_3},\qquad Q(X)=1
+\]
+and its Frobenius order is $e$. They have odd constant coefficients
+and distinct nonzero values at $2^{1/e}$. Evaluating at
+$2^{e^{-1}\bmod n}$ modulo $2^n-1$ gives precisely the support
+in~\eqref{eq:template}. For $s=u_3$ the obstruction lengths and
+starting degree in~\cite{templates} are bounded by the maximum of
+\[
+ \begin{split}
+    B_*&=e+1+3^{6s+3e}8^{2e}30^{2e},\\
+    R_*&=|\operatorname{Res}(X^e-2,P-1)|,\qquad
+    N_*=\max(2,e,1+\lfloor\log_2 B_*^2\rfloor).
+ \end{split}
+\]
+The other resultant is one. We have
+$\log_2 B_*<12s+22e+1<2^{271}$ and
+$R_*\le 3^e 2^s$ by evaluating $P-1$ at the $e$ complex roots
+of $X^e-2$. These bounds put all three quantities below
+$2^{2^{271}}$. Thus only an obstruction of length one can divide
+any prime above that threshold, which gives the asserted
+constancy. Testing at a prime above the bound is a finite algorithm.
+Equivalently one can test each formula for a shift-stable geometric
+component on the normalized collision space of~\cite{templates}.
+
+For such primes all templates have distinct positions internally.
+If two are translates modulo $n$, match their four positions by a
+permutation and subtract corresponding first positions. Clearing
+the two denominators gives integer differences of absolute value
+at most $2^{531}$, so modular equality forces rational equality.
+The converse is immediate. Hence the identification up to
+translation is independent of the prime as well.
+\end{proof}
+
+Theorem~\ref{thm:finite} is a finite reduction. The size of the
+bounds precludes direct enumeration in the indicated degree.
+It remains to determine whether the only surviving rational
+template up to translation is $\{0,3,4,5\}$, and to settle the
+remaining smaller degrees.
+
+\begin{thebibliography}{9}
+\bibitem{prime}
+\emph{Short relations for weight-four APN powers}, companion
+draft in \texttt{quartic-prime}.
+\bibitem{lines}
+\emph{Weight four with four distinct slopes}, companion draft in
+\texttt{quartic-lines}.
+\bibitem{three}
+\emph{Three slopes and a fixed rational gap}, companion draft in
+\texttt{quartic-three-slopes}.
+\bibitem{templates}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}
+{Fractional Frobenius exponents}, research draft, Theorem 1
+and its explicit decision algorithm.
+\end{thebibliography}
+\end{document}
