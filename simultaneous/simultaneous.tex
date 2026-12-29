@@ -1,0 +1,234 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Simultaneous failures for cubic ratios}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Simultaneous failures for cubic ratios}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} Simultaneous failures for cubic ratios\par}
+\vspace{5pt}
+{\large\color{teal} A divided difference at the intersection of two critical divisors\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{Statement}
+Let $\theta^3=2$, take $d$ positive with $3\nmid d$, and put
+$S=\theta^d$, $m=S^3=2^d$. Let $A=N/J$ in lowest terms with
+$N,J$ odd and $J>0$. Assume $A\ne-1$, and set
+$t=[A+1]=2^{v_2(A+1)}$. Consider
+\[
+                 R=\frac{A+S^2}{A+S}.
+\]
+We use stability in the sense of~\cite{periods}, meaning the
+existence of a geometric component of the regular collision
+space preserved by the one-step shift. This excludes APN
+specializations in all sufficiently large dimensions coprime
+to three with unit denominator by~\cite{paths}.
+\begin{theorem}
+The ratio $R$ is stable if $A+m\ne(A+1)/t$ or if $J>1$.
+\end{theorem}
+The reciprocal of the slope difference is
+\[
+ (R-1)^{-1}=r(1+S)+(r+1)S^2/m,\qquad r=\frac{A+1}{m-1}.
+\]
+Here the indirect link at the identity intersection loses both
+its leading coefficients. We use two functions of the sums
+as source coordinates and study the remaining one-variable map.
+
+\section{Coordinates on the ordered secant map}
+Work over $\overline{\mathbb F}_2$. Write $x_{i+3}=x_i^m$ and
+take the three rows
+\[
+ P_i=x_i^N x_{i+2}^J,\qquad Q_i=x_i^N x_{i+1}^J,\qquad
+                     0\le i<3.
+\]
+These are the rows of the usual presentation $N+JS^2,N+JS$
+at indices $0,d,2d$, in source coordinates at the same indices.
+The change on both lists and on the source is a permutation
+followed by powers of two, hence a universal homeomorphism.
+It respects the sums and the ordering of the pair. In these
+coordinates the one-row shift is the original $D^d$.
+We work on the image torus, the image of $x\mapsto(P_i,Q_i)_i$.
+Indeed $Q$ on the parameter torus has odd determinant $N^3+mJ^3$,
+so the parametrization is finite \'etale onto its image.
+Pair completions at chosen lifts are unchanged.
+
+The ordered secant map adds two such points. As in~\cite{periods},
+a component of its fiber square dominating the target, distinct
+from the diagonal and reversal, suffices if preserved by $D$.
+We shall obtain one preserved by $D^d$ and squaring. Since $D^3$
+is squaring and $3\nmid d$, it is preserved by $D$.
+
+Use $(a,b,c)$ for the ratio of summands on the parameter torus.
+The first two reduced identity critical divisors are
+$C_0:\ b=c$ and $C_1:\ c=a^m$.
+Their general intersection is $(a,a^m,a^m)$, with $a$
+transcendental. There is no third critical divisor there.
+Denote the sums by $p_i,q_i$. All are nonzero at this center.
+Use the following three functions of the sums, invariant under
+common scaling by the image torus,
+\[
+ 1+U=\left(\frac{p_1}{q_2}\right)^J
+          \left(\frac{p_0}{q_0}\right)^N,\qquad
+ 1+V=\left(\frac{p_2}{q_0^m}\right)^J
+          \left(\frac{p_1}{q_1}\right)^N,\qquad
+ H=\left(\frac{p_0}{q_1}\right)^{mJ}
+          \left(\frac{p_2}{q_2}\right)^N .
+\]
+With the $q_i$ these are \'etale coordinates on the target,
+since in logarithmic differentials the three rows on the $p_i$
+are upper triangular with diagonal one in characteristic two.
+Split off the $q_i$ as carried parameters. To compute $U,V,H$
+one may take the second summand to be $\mathbf1$.
+
+On the source $U$ and $V$ are local equations for $C_0$ and
+$C_1$ respectively. Indeed each vanishes on the indicated
+divisor, and for $L(z)=z/(1+z)$ their derivatives in $b/c$
+at fixed $a,c$ and in $c/a^m$ at fixed $a,b$ at the center
+are respectively
+\[
+ L(a^{m(N+J)})+L(a^{N+mJ}),\qquad
+ L(a^{m(N+mJ)})+L(a^{m(N+J)}).
+\]
+Both are nonzero. Use $U,V,a$ on the source, with $a$ expanded
+at its central value. The remaining map is one function
+$H(U,V,a)$ with
+\[
+                      H_a=\text{unit}\cdot UV.
+\]
+This follows from the triangular Jacobian of the ordered sums,
+whose first two diagonal block determinants have simple zeros
+there and whose third is a unit.
+
+\section{The divided difference}
+First suppose $A+m\ne(A+1)/t$. On $C_0$ direct cancellation
+gives
+\[
+ (1+V)H=\frac{(1+b^{N+mJ})^{N+J}}{(1+b^{N+J})^{N+mJ}},
+\quad
+ 1+V=\left(\frac{1+b^{N+mJ}}{(1+a^N b^J)^m}\right)^J
+      \left(\frac{1+b^N a^{mJ}}{1+b^{N+J}}\right)^N .
+\]
+Here $b$ is a series in $V,a^m$ locally, since the second
+equation has nonzero derivative in $b$ along $C_0$.
+At $V=0$ it equals $a^m$. The first expression is a $t$th
+power of
+\[
+ \frac{(1+b^{N+mJ})^{(N+J)/t}}
+      {(1+b^{(N+J)/t})^{N+mJ}},
+\]
+whose logarithmic derivative $b\,d\log(\cdot)/db$ is
+$L(b^{N+mJ})+L(b^{(N+J)/t})\ne0$ at the center.
+It follows that at $U=0$, keeping $V$ fixed,
+\[
+ H(0,V,a+\tau)-H(0,V,a)=\tau^{mt}\cdot\text{unit}.
+\]
+In particular this order does not jump at $V=0$.
+
+The completed pair space has equation $\tau F=0$ where
+\[
+ F=\frac{H(U,V,a+\tau)-H(U,V,a)}{\tau}.
+\]
+The map is finite locally by Weierstrass division.
+The series $F$ is irreducible. Indeed modulo $U$ it is a unit
+times $\tau^{mt-1}$, so in any proper factorization both factors
+are divisible by $\tau$ modulo $U$. Their product at $\tau=0$
+would be divisible by $U^2$, contradicting $H_a=\text{unit}\cdot UV$.
+The off-diagonal factor dominates the source, again by
+Weierstrass division, and it is separate from reversal since
+the two summands at the center are distinct. It meets the
+diagonal over both $C_0$ and $C_1$. Thus one geometric pair
+component coalesces generically on both, and it is the only
+one on either. Indeed the closure of any such component
+contains the diagonal over the intersection and gives a
+non-diagonal branch in this completion. The shift sends $C_1$
+to $C_0$, and squaring preserves each, proving the claim.
+
+\section{Nonintegral coefficients}
+For completeness suppose $J>1$. Use instead the translated
+critical divisors $b=\lambda c$, $c=\mu a^m$ with
+$\lambda,\mu$ arbitrary nontrivial $J$th roots of unity.
+At the ratio $(a,\lambda\mu a^m,\mu a^m)$ write $Q_i,P_i$
+for the characters evaluated on the ratio. The sums are again
+nonzero. The coefficients of $1,S,S^2$ in $R-1$ are
+\[
+       \frac{1}{A^3+m}\big(-m(A+1),\ m-A^2,\ A(A+1)\big).
+\]
+Their respective weights are $mt,1,t$. Thus in the row order
+$0,1,2$ the direct link $0\to1$ has weight one, and the
+unique shortest link $1\to0$ goes through $2$ with weights
+$1,m$. The shortest return has weight $m$. The needed comparisons
+for these links are
+\[
+ Q_0\ne Q_1,\qquad P_2\ne Q_0^m,\qquad Q_1\ne Q_2.
+\]
+Indeed $Q_0=a^{N+mJ}$ and
+$Q_1=(\lambda\mu)^N a^{m(N+J)}$, while $P_2/Q_0^m=\mu^N$
+and $Q_1/Q_2=\lambda^N$.
+To see the comparison directly, put $X_i=L(Q_i)$,
+$Z_2=L(P_2)$. Eliminating row two in the normalized sums
+gives the two direct coefficients $1,X_0+X_1$ in the slope
+and the first sum. In the reverse direction the coefficients
+at weight $m$ are respectively
+\[
+       \frac{Z_2+X_0^m}{Z_2+X_2},\qquad
+       (X_1+X_2)\frac{Z_2+X_0^m}{Z_2+X_2}.
+\]
+These follow by solving the linear equation of row two
+at weight $m$. Its right hand side has coefficient
+$Z_2+X_0^m$, and neither the direct reverse edge nor a
+loop contributes at this weight. The full-return case of
+the local comparison lemma of~\cite{paths} now applies, with
+link weights $1,m$. In particular the same unique pair
+component coalesces on both translated divisors.
+Since all choices of nontrivial labels work, the component
+is independent of both labels. The shift takes the second
+family of translates to the first and squaring permutes
+the labels. This proves the assertion in this case too.
+
+In the omitted integral case $A=-(mt-1)/(t-1)$,
+the formula on $C_0$ gives $(1+V)H=1$ identically. Thus
+$C_0$ is contracted into codimension at least two, as are
+its shifts. This is a genuine obstruction to the preceding
+coalescence argument.
+For comparison with boundary methods, writing $t=2^l$ and
+cancelling $S-1$ gives
+\[
+ R^{-1}=\frac{1+tS^2+tS}{1+tS^2+S}
+       =\frac{1+\theta^{2d+3l}+2^l\theta^d}
+              {1+\theta^{2d+3l}+\theta^d}.
+\]
+Thus the omitted case has the boundary parameters $s=2d+3l$,
+second index $d$, and multiplier $2^l$.
+
+The accompanying \texttt{check.py} recognizes the theorem in
+either orientation. For $u=(r,y,x)$, the coefficients of
+$(R-1)^{-1}$, inversion replaces $u$ by $(-1-r,-y,-x)$.
+With $d=3k+h$ and $h=1,2$ one needs $u_h=2^kr$ and
+$2^{k+1}u_{3-h}=r+1$, indexing the constant term by zero.
+These recover $d$ and $A=r(m-1)-1$. The script verifies the
+original ratio by cross multiplication and applies the stated
+hypotheses. The label \emph{contracted} is excluded from the
+count proved here.
+
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components},
+research draft, \texttt{periods/periods.tex}.
+\bibitem{paths} F. Slaughter, \emph{Local intersections for
+fractional Frobenius powers}, research draft, \texttt{paths/paths.tex}.
+\end{thebibliography}
+\end{document}

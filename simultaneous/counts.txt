@@ -1,0 +1,6 @@
+resid.csv
+zero V          4  contracted
+zero V         40  divided difference
+Covered 40
+resid2.csv
+Covered 0

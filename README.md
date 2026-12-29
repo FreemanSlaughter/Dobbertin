@@ -52,6 +52,10 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Cyclic grids](grids/grids.pdf) | Two simultaneous specialization tests in every fixed order, including a cubic congruence test | [Files](grids/) |
 | [Local intersections](paths/paths.pdf) | Density one for shift stability in every fixed order at least three, with explicit cubic tests | [Files](paths/) |
 | [Cubic ratios at a short return](short/short.pdf) | Repeated ramification invariants, including 340 double failures in the earlier box | [Files](short/) |
+| [Four equal odd parts](equal/equal.pdf) | Deformations and boundary permutations, including the last seven double failures | [Files](equal/) |
+| [Zero sums](zeros/zeros.pdf) | Classification for cubic ratios when at least one critical weight vanishes | [Files](zeros/) |
+| [Full return](full/full.pdf) | A failed sum comparison with nonzero link, including 321 residual classes | [Three series checks](full/) |
+| [Simultaneous failures](simultaneous/simultaneous.pdf) | A divided difference at two critical divisors | [Files](simultaneous/) |
 | [Residual cubic search](residuals/) | 16,686 additional stable ratios including 2,638 double failures | [96,204 records and verifier](residuals/verify.py) |
 | [Critical surfaces](tropical/tropical.pdf) | Second proof of cubic density one by specializing to a binomial divisor | [Files](tropical/) |
 | [Cubic exceptions to the local test](cubic-search/) | 2,879 further stable classes beyond the earlier box | [17,040 records and verifier](cubic-search/check.py) |

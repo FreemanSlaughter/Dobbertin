@@ -59,6 +59,9 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Critical surfaces](tropical/) gives a second cubic density argument via valuations and a description of the generic critical fiber of the quotient map.
 * [Cubic exceptions to the local test](cubic-search/) certifies 2,879 further classes outside the earlier cubic box by 17,040 regular collision records in prime dimensions through 41.
 * [Cubic ratios at a short return](short/) replaces both comparison conditions by a count of equal ramification invariants when $m<eh$, $xy\ne0$ and the nonzero weights have different signed odd parts among them. This covers 603 of the earlier 2,819 residual cases, including 340 double failures.
+* [Four equal odd parts](equal/) treats a contracted intersection when all four weights have the same signed odd part. The exception is the Kasami expression up to inversion. This accounts for the other seven double failures.
+* [Zero sums](zeros/) treats every vanishing-weight case for irrational cubic ratios with odd constant terms, with the Gold expressions and their inverses as exceptions. This includes 1,586 classes in the earlier residual box and 11,842 in the additional sample.
+* [Full return](full/) handles the failed sum comparison with nonzero link at a full return. [Simultaneous failures](simultaneous/) uses a divided difference and translated critical points when the link vanishes as well.
 * [Residual cubic search](residuals/) targets a further 16,686 classes outside both earlier samples. All 16,686 have prime product certificates. The short return theorem independently covers 3,451 of them.
 
 ## Two gaps in a general proof

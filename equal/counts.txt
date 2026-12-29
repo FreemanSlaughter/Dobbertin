@@ -1,0 +1,11 @@
+resid.csv
+both bad        7  s < 2t
+zero V          9  s < 2t
+zero V          4  s = 2t
+zero V          4  s = 2t + 3l
+zero V          3  s > 2t
+Total covered: 27
+resid2.csv
+both bad        4  s < 2t
+zero V          4  s < 2t
+Total covered: 8

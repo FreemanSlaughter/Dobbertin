@@ -1,0 +1,40 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Scope of the classification}
+Theorem~\ref{zero:classification} covers all $1{,}586$ cases
+with a zero weight among the residual classes of~\cite{paths}
+and all $11{,}842$ such cases in the additional sample
+of~\cite{sample}. The following counts refer to the steps
+used after orienting each ratio as in the proof.
+\[
+\begin{array}{lrr}
+\toprule
+ &\text{Original}&\text{Additional}\\
+\midrule
+\text{Proposition~\ref{zero:short}, short return at a zero critical weight}
+   &767&8{,}691\\
+\text{Proposition~\ref{zero:full}, full local action at the identity}
+   &552&2{,}581\\
+\text{Theorem~\ref{zero:pure}, two vanishing weights}
+   &68&111\\
+\text{Theorem~\ref{zero:adjacent}, common odd multiplier}
+   &22&44\\
+\text{Theorem~\ref{zero:adjacent}, second shift}
+   &20&41\\
+\text{Theorem~\ref{zero:boundary}, boundary analysis}
+   &10&5\\
+\text{Proposition~\ref{zero:contract}, deformation}
+   &22&19\\
+\text{Short return with unequal odd parts~\cite{short}}
+   &125&350\\
+\midrule
+\text{Total}&1{,}586&11{,}842\\
+\bottomrule
+\end{array}
+\]
+The script \texttt{check.py} takes the residual file produced
+by \texttt{paths/extra.py} and enumerates the second sample
+using \texttt{residuals/sample.py}. It verifies the comparisons
+in both presentations of each class and checks that no Gold
+exception occurs. No translated rational multiplier is needed
+beyond the two-zero proof in these samples. The counts measure
+coverage and are independent of the proof of the general result.
