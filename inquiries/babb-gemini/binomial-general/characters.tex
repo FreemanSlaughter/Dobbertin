@@ -1,0 +1,138 @@
+\section{Interior characters for negative first coefficient}\label{sec:characters}
+
+Suppose $a=-r$ and write $b=\eta m$ for $\eta=\pm1$. Retain
+$t=(r+1)/2$, $g=\gcd(t,m)$ and put
+\[
+ P=t/g,\quad R=m/g,\quad Q=2^{v_2(P)},\quad p=P/Q,\qquad
+ \delta=\eta(mR-rP).
+\]
+In particular $R,p$ are odd and $\gcd(R,P)=1$. We use the
+following parametrizations on $\cc_0$ and its image under $D$.
+\begin{equation}\label{eq:param}
+ u=w^R,\qquad v=cw^{2\eta P},\qquad c^m=1,\quad C^Q=c,\quad T=w^2,
+ \qquad Y_0=u^{2b}v^a=c^{-r}T^\delta.
+\end{equation}
+These are birational parameters $w$ on $\cc_0$ and $T$ on
+$\cc_1$ with ratios $(v,u^2)$. Indeed the two exponents on
+each line are coprime. The labels $c$ are taken modulo $\mu_R$
+by scaling, giving $g$ classes, and translation is inversion of
+both $c,w$. In the identity class we always use $c=1$. Write
+\begin{equation}\label{eq:images}
+ L_c=\frac{(1+C T^{\eta p})^R}{(1+T^R)^{\eta p}},\qquad
+ A_0=L_c^{-\eta Qg},\qquad
+ B_0=(1+Y_0)(1+T^R)^{-\eta m}(1+cT^{\eta P})^r .
+\end{equation}
+The two images under $\HH$ are $(A_0,B_0)$ and $(B_0,A_0^2)$.
+
+We choose a class with $A_0$ nonconstant and $B_0'(T)\ne0$.
+No $\cc_0$ image can coincide with its $\cc_1$ image, or with
+the latter image from another such choice. More precisely,
+on every $\cc_0$ image with both coordinates nonconstant,
+the differential of the second coordinate on the normalization
+is nonzero. For $Q=1$ logarithmic differentiation gives
+$B_0'/B_0=A_0'/A_0\ne0$. For $Q>1$ the oddness of $\delta$
+shows that $B_0'$ vanishes identically only when
+$\delta=R,\ c^{-r}=1$. Then $B_0^R=L_c^{rQ}$, so the two
+coordinates are monomials in $L_c$ with exponents whose ratio
+has odd numerator and denominator in lowest terms.
+The second differential is therefore nonzero on the image.
+On the chosen $\cc_1$ image it vanishes, since $B_0$ is
+separating in $T$ and the second coordinate is a square.
+Constant coordinates cannot give the chosen image.
+
+\subsection{The local coefficient}
+
+On $\cc_1$ at a point of the chosen class with $A=\alpha$,
+the level meets the reduced critical curve transversely since
+$B_0'(T)\ne0$. We have $A_x\ne0$ and $B_z$ is a unit times
+the square of the reduced critical equation, by the oddness
+of $b$. Using $z$ as local coordinate, the derivative is $B_z$.
+Thus the different exponent is two. We now compute the index
+and the quadratic coefficient from Section~\ref{sec:boundary}'s
+generic level. This computation also applies for positive $a$
+where used in the preceding section, with the same symbols
+$u,v,Y_0=u^{2b}v^a$ on $\cc_0$ and
+$Q=2^{v_2((a-1)/2)}$.
+
+Let $u'=v$, $v'=u^2$ be the two ratios at the corresponding
+point of $\cc_1$. Increments $h=\Delta x/(x+1)$ and
+$l=\Delta z/(z+1)$ on the level satisfy $h=\lambda l+O(l^2)$,
+where
+\[
+ \lambda=\frac{1+(u')^a(v')^{b-1}}{1+(u')^{a-1}(v')^b}.
+\]
+Dividing the expansion of $B$ by $(x+1)^{2b}(z+1)^a$ gives
+constant term $1+v'$, zero linear term and coefficients
+\[
+ b_2=\epsilon(1+1/v')+(1+v'/(u')^2)\lambda^2,\qquad
+ b_3=\epsilon(1+1/(v')^2)+(1+1/(u')^2)\lambda^2
+\]
+at degrees two and three. Here $\epsilon=1$ if $Q=1$ and
+zero otherwise. Indeed the two binomial coefficients of $a$
+at degrees two and three reduce to $\epsilon$ even for negative
+$a$, by expansion modulo the fourth power. Only even powers of
+$h$ enter, and $b_3\ne0$ by the different calculation.
+On substituting the ratios and clearing denominators we obtain
+\begin{equation}\label{eq:character}
+ \mathcal K^2=\frac{b_2^3}{(1+v')b_3^2},\qquad
+ \mathcal K=
+ \begin{cases}
+ \displaystyle\frac{u(1+u^2/v)(1+Y_0/u)^3}
+ {(1+u)(1+Y_0/v)(1+Y_0)^2} & Q=1,\\[8pt]
+ \displaystyle\frac{(1+u/v)^3(1+Y_0/u^2)}
+ {(1+u)(1+1/v)^2(1+Y_0/v)} & Q>1 .
+ \end{cases}
+\end{equation}
+For instance when $\epsilon=1$, with denominator
+$(u')^2v'(1+(u')^{a-1}(v')^b)^2$ for $b_2$ and $v'$ times
+this denominator for $b_3$, the numerators are respectively
+$(u'+v')^2(1+(u')^{2a}(v')^{2b-1})$ and
+$(u'+v')^2(1+(u')^a(v')^b)^2$.
+The expressions are nonzero in the chosen classes. For $Q=1$
+the factor $1+Y_0/u$ has odd parameter exponent, and $v=u^2$
+identically would force $A_0$ constant. For $Q>1$ the only
+possible identically vanishing numerator factor is $1+Y_0/u^2$,
+excluded by $B_0'\ne0$. Thus $b_2\ne0$ and the index is two.
+The Artin--Schreier coefficient relative to the target parameter
+$B-B(\text{point})$ is $B(\text{point})\mathcal K^2$.
+In particular $\mathcal K$ is invariant under simultaneous
+inversion of $c,w$. The function $\mathcal K$ is separating,
+since its logarithmic derivative multiplied by $w$ equals
+\[
+ \frac{1+Y_0}{(1+Y_0/u)(1+u)}\quad(Q=1),\qquad
+ \frac{u(v+1)}{(u+v)(1+u)}\quad(Q>1).
+\]
+
+\subsection{Required separation on a parameter line}
+
+It suffices to find one chosen class for which the generic geometric
+fiber of $(A_0,B_0,\mathcal K)$ across the parameter lines is a
+single translation pair. In making this test we can omit lines
+with a constant image coordinate. We can also omit lines with
+$B_0'=0$ and both coordinates nonconstant whenever their
+$\cc_1$ image differs from the chosen one. We will check the
+latter point explicitly where needed. Indeed the generic point
+of a chosen image is the only one seen by a transcendental
+first coordinate. In the fiber of $B$ there can be no other
+boundary contribution to its inertia, all boundary values having
+been shown to lie in $\{0,1,\infty\}$.
+The square in the image $(B_0,A_0^2)$, the use of $w$ rather
+than $T$, and the square in~\eqref{eq:character} preserve
+equality on geometric points. Distinct coefficients distinguish
+quadratic characters. Thus separation gives precisely the two
+copies in Lemma~\ref{lem:edge}.
+
+On any chosen line use the fields
+\[
+ F_c=k(A_0,B_0,\mathcal K)\subset
+ E_c=k(L_c,B_0,\mathcal K)\subset k(w).
+\]
+The top extension over $F_c$ is separable by the derivative of
+$\mathcal K$. Hence all purely inseparable roots in $k(w)$
+of elements of $F_c$ already belong to $F_c$, and similarly for
+$E_c$. In particular $\sqrt{L_c}\in E_c$, $L_c^g\in F_c$
+and $E_c/F_c$ is cyclic of odd degree dividing $g$.
+For $c=1$ the field $E_c$ lies in $k(w+1/w)$.
+Our goals will be $F_1=k(w+1/w)$ in the identity class,
+or $F_c=k(w)$ for a chosen nonidentity class, and to exclude
+any other class giving the same triple image apart from inversion.

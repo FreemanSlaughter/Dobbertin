@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Signed binomials in the square root of Frobenius}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Signed binomials in the square root of Frobenius}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\begin{document}
+{\huge\bfseries\color{ink} Signed binomials in the square root of Frobenius\par}
+\vspace{5pt}
+{\large\color{teal} Stable collision components for odd coefficients of absolute value at least three\par}
+
+\section{Statement and proof outline}
+
+For odd $n\ge3$ put $q=2^n$, $\sigma=2^{(n+1)/2}$ and
+$d_n=a+b\sigma$. Take the positive representative modulo $q-1$
+and map zero to zero. A map $f$ on $\F_q$ is almost perfect
+nonlinear (APN) if for every $h\ne0$ the fibers of $f(x)+f(x+h)$
+have size at most two. For powers, scaling reduces the test to $h=1$.
+
+Write $j_-=\max(0,-j)$ for an integer $j$ and set
+\[
+ D_1=|a|+|b|-1+2a_-+2b_-,\quad
+ D_2=|a|+2|b|-1+2a_-+4b_-,\quad D_3=13,
+\]
+\[
+ \mathcal B=13D_1D_2\left(1+\sum_{1\le i\le j\le3}(D_i-1)(D_j-1)\right),
+ \qquad N_0=1+\lfloor\log_2((\mathcal B-1)^2)\rfloor.
+\]
+\begin{theorem}\label{thm:main}
+Let $a,b$ be odd integers with $|a|,|b|\ge3$ and at least one
+negative coefficient. Then $x^{d_n}$ is not APN whenever $n\ge N_0$.
+The normalized collision surface $U_3$ for $P(T)=a+bT$,
+$Q(T)=1$, $\ell=2$ in~\cite{templates} has a geometric component
+stable under the shift $D$.
+\end{theorem}
+
+\begin{corollary}\label{cor:all}
+For any fixed odd integers $a,b$, the power is APN in unbounded
+odd dimensions precisely for
+\[
+ 1+T,\qquad 1+3T,\qquad -1+T,\qquad 3-T
+ \quad (T=\sigma).
+\]
+Each of these works in every odd dimension under consideration.
+\end{corollary}
+\begin{proof}
+The four cases are Gold, Welch up to output rotation,
+inverse Gold and Kasami. Indeed $\sigma^2\equiv2\bmod(q-1)$
+and $\gcd((n+1)/2,n)=1$. See~\cite{standard} and~\cite{half}.
+The other positive binomials are excluded by~\cite{offset,half,positive}
+and those with a negative coefficient of either sign pattern and
+$\min(|a|,|b|)=1$ by~\cite{signed}. Theorem~\ref{thm:main} covers
+the remainder.
+\end{proof}
+
+The proof starts with an orbit criterion on the generic sheets
+of a map of surfaces. It requires a single isolated quadratic
+character of local inertia. Boundary expansions supply this input
+for $a>0$ except in a family of Gold ratios treated separately.
+For $a<0$ we separate the characters on the interior critical
+curves using their functions on a parameter line, except at
+$(-3,3)$ where a degree-ten quotient gives the result directly.
+The final count allows singular fibers and contracted curves.
+
+\input{orbits}
+\input{boundary}
+\input{first-sign}
+\input{characters}
+\input{negative}
+\input{mixed}
+\input{exception}
+\input{count}
+\input{finite}
+
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents},
+research draft, Section 2.
+\bibitem{gold} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/gold-duality}{Scaling Gold ratios by spectral duality},
+research draft, Corollary 2.
+\bibitem{offset} \emph{An odd offset and a fractional Frobenius},
+companion draft at \path{inquiries/babb-gemini/offset-all-odd/}.
+\bibitem{half} \emph{Half-Frobenius powers in odd dimension},
+companion draft at \path{inquiries/babb-gemini/half-frobenius/}.
+\bibitem{positive} \emph{Positive binomials in the square root of Frobenius},
+companion draft at \path{inquiries/babb-gemini/binomial-families/}.
+\bibitem{signed} \emph{Signed binomials with a unit coefficient},
+companion draft at \path{inquiries/babb-gemini/binomial-signed/}.
+\bibitem{standard} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and
+N. Kaleyski, \href{https://doi.org/10.1109/TIT.2022.3147060}{On Two
+Fundamental Problems on APN Power Functions},
+\emph{IEEE Transactions on Information Theory} (2022).
+\bibitem{moore} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/moore-triples}{Moore triples in prime dimension},
+research draft, Section 3.
+\bibitem{varsh} Y. Varshavsky, Lefschetz--Verdier trace formula and
+a generalization of a theorem of Fujiwara, \emph{Geometric and Functional
+Analysis} 17 (2007), 271--319.
+\bibitem{deligne} P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980), 137--252.
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025), Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}
