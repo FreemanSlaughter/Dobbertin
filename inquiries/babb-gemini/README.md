@@ -52,6 +52,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Classification of all weight-four supports in large prime degrees, rough composite degrees and their doublings | [PDF](quartic-classification/classification.pdf) | [Proof and checks](quartic-classification/) | 652,050 projections, 672 torsion checks and a 25-package audit |
 | Kasami 57 over extensions of arbitrary index p ≥ 2 | [PDF](quartic-kasami-lifts/lifts.pdf) | [Proof and checks](quartic-kasami-lifts/) | 255 exact cutoffs, 89,976 configurations and 150,544 colorings |
 | A local branch for paired positions and three of the six splittings of cubic powers | [PDF](quartic-lift-pairs/liftpairs.pdf) | [Proof and checks](quartic-lift-pairs/) | 165 Betti comparisons, 80,036 shifts and 1,800 initial forms |
+| A positive and negative approximation test for an adjacent carry over a subfield | [PDF](quartic-lift-single/single.pdf) | [Proof and checks](quartic-lift-single/) | 144 Betti checks, 2,475 initial forms, 7,461 cycles and 5,268 differentials |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -122,5 +123,7 @@ The classification uses auxiliary primes to prove that every fixed reduced ratio
 A lift of the four distinct Kasami positions modulo m in degree pm is APN for m ≥ 24p only when the original support was already Kasami up to translation and 3 does not divide pm. The sharper table uses a plane curve after projection, including m ≥ 117 at index five and m ≥ 164 at index seven.
 
 For odd extension index p, the paired-position theorem gives a signed test for two pairs and treats three specific lifts of three-bit powers. It allows nonunit approximating multipliers. At index three the sufficient strict bounds on the subfield degree for these three lifts are 97, 138 and 152.
+
+For four positions 0, Am, 1 + Bm and t in degree pm with odd p and A coprime to p, either sign of a short relation lt ≡ ±r modulo m now gives an exclusion with explicit costs. The negative orientation uses a chart at infinity and checks the missing differentials after taking purely inseparable roots.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
