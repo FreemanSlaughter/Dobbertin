@@ -1,6 +1,7 @@
 """Build the review PDF from the same seven proof notes and the verified CSVs."""
 from collections import defaultdict
 from pathlib import Path
+import os
 import csv
 import re
 import subprocess
@@ -46,6 +47,7 @@ def main():
         subprocess.run(["pandoc", "-f", "markdown", "-t", "latex", "--no-highlight",
                         "--columns=120", "-o", str(BUILD / (topic + ".tex"))],
                        text=True, input=note, check=True)
+    os.environ.update(SOURCE_DATE_EPOCH="1704067200", FORCE_SOURCE_DATE="1")
     for _ in range(2):
         subprocess.run(["pdflatex", "-halt-on-error", "-interaction=nonstopmode",
                         "-output-directory=build", "progressions.tex"], cwd=ROOT, check=True)

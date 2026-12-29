@@ -64,12 +64,12 @@ n,t,methods
 79,23,flags
 79,24,open
 79,29,gemini
-79,30,open
+79,30,algebra
 79,33,algebra
 79,35,flags
 79,36,algebra
 83,7,short
-83,8,open
+83,8,short
 83,9,newton
 83,10,newton
 83,11,open
@@ -106,7 +106,7 @@ n,t,methods
 97,10,vertical
 97,11,flags
 97,13,open
-97,15,open
+97,15,algebra
 97,17,flags
 97,18,open
 97,21,open

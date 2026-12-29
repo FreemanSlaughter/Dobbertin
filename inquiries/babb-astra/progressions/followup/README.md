@@ -78,12 +78,21 @@ The [Gemini rows](gemini.csv) are copied from Babb and Gemini's
 ongoing work on extra progression witnesses. We select rows in the
 75-pair list and independently verify each with binary polynomial
 arithmetic. These include all ten remaining cases in each of
-dimensions 71 and 73, as well as $(79,29)$. Six more [algebraic search results](algebra.csv)
-from their working table cover $(79,9),(79,33),(79,36),(83,15)$,
-$(89,16),(89,37)$. Two fixed differences in Section 5 independently
-settle $(79,8)$. These certificates do not depend on
+dimensions 71 and 73, as well as $(79,29)$. Eight more [algebraic search results](algebra.csv)
+from their working table cover $(79,9),(79,30),(79,33),(79,36),(83,15)$,
+$(89,16),(89,37),(97,15)$. Two fixed differences each in Section 5
+settle $(79,8)$ and $(83,8)$. These certificates do not depend on
 the analytic proof. The separate [parallel generator](../orbits/parallel.md)
 is an optional experiment.
+
+We repeated the algebraic search for $(97,15)$ with $(\ell,s)=(13,1)$.
+The Gemini certificate has difference 10. Differences 12 and 14 gave
+[two more certificates](repeats.csv). We check all three against the
+original derivative and count the pair once. For $(83,32)$, the same
+relation and differences 2, 6, 14 gave no witness. For $(79,30)$ at
+$(8,3)$ the original run reached its monomial limit. Raising the
+staircase threshold from 2000 to 2300 yielded no witness at
+differences 8, 10, 14. Gemini found a collision with difference 24 for this last pair. A failed trial alone has no mathematical implication.
 
 For each of the 75 pairs we also minimized the projective coefficient
 $A+2B$ over every admissible $\ell$ from $2$ to $n-1$.
@@ -120,3 +129,8 @@ in the working tree. These were uncommitted search outputs at the
 time of collection. The five columns here are complete certificates
 and require no access to that directory. The second source is `quartic-prog-algebra/witnesses.csv` in the same inquiry, projected onto the five witness columns. The original 75-pair table
 and the 229-pair input are both pinned by SHA-256 in the verifier.
+
+The additional trials used a snapshot of the same package's `search.cpp`
+with SHA-256 `324b774dacd73983af29f0e0684447df9fe97b239a2e83b00799fbc790cd4ea5`.
+For the two successful trials compile with `-DDEG=97 -DTAIL=65`
+and run with arguments `13 12 1` and `13 14 1`.

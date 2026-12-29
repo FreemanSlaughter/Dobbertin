@@ -98,7 +98,8 @@ def verify():
             x, y = (int(s, 16) for s in row[3:])
             check(n, t, tail, x, y, job[2])
     check(79, 8, 29, 0x25c31b4aea338888f95b, 0x25c31b4aea33888bf95e, 196613)
-    print(f'{len(jobs)} distinct pairs and one extra collision verified.')
+    check(83, 8, 149, 0x4660348954239b13ed5c0, 0x4660348954239b13ed552, 146)
+    print(f'{len(jobs)} distinct pairs and two extra collisions verified.')
 
 
 if __name__ == '__main__':

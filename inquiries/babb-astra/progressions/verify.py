@@ -67,6 +67,15 @@ def field(n, tail):
     return power
 
 
+def check_collision(n, t, tail, u, v):
+    power = field(n, tail)
+    x, y = int(u, 16), int(v, 16)
+    assert 0 <= x < 1 << n and 0 <= y < 1 << n and x ^ y > 1
+    d = sum(1 << (j*t % n) for j in range(4))
+    assert power(x, d) ^ power(x ^ 1, d) == power(y, d) ^ power(y ^ 1, d)
+    return x ^ y
+
+
 def output(name, header, rows, write):
     data = io.StringIO()
     writer = csv.writer(data, lineterminator="\n")
@@ -87,6 +96,7 @@ def main(write):
         assert n >= 5 and all(n % j for j in range(2, isqrt(n) + 1))
         assert 1 <= t <= n//2
 
+    increments = {}
     direct = set()
     for name, path in (("short", "short/witnesses.csv"),
                        ("orbits", "orbits/witnesses.csv"),
@@ -96,15 +106,19 @@ def main(write):
             n, t, tail = int(a), int(b), int(c)
             pair = (n, t)
             assert pair in methods and pair not in direct
-            power = field(n, tail)
-            x, y = int(u, 16), int(v, 16)
-            assert 0 <= x < 1 << n and 0 <= y < 1 << n and x ^ y > 1
-            d = sum(1 << (j*t % n) for j in range(4))
-            assert power(x, d) ^ power(x ^ 1, d) == power(y, d) ^ power(y ^ 1, d)
+            increments[pair] = {check_collision(n, t, tail, u, v)}
             methods[pair].append(name)
             direct.add(pair)
-    assert all(p in direct for p in source if p[0] == 67 or p[1] <= 7)
+    assert all(p in direct for p in source if p[0] == 67 or p[1] <= 8)
     print(f"Verified {len(direct)} explicit derivative collisions.")
+
+    for a, b, c, u, v in records("followup/repeats.csv", "n,t,tail,x,y"):
+        pair = int(a), int(b)
+        assert pair in direct
+        step = check_collision(*pair, int(c), u, v)
+        assert step not in increments[pair]
+        increments[pair].add(step)
+    assert increments[97, 15] == {10, 12, 14}
 
     # These checks audit the use of each bound. The companion programs
     # in geometry/ and newton/ independently recompute the coefficients.

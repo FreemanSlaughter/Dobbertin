@@ -14,7 +14,7 @@ A shorter argument covers prime dimensions from 4831 on and composite odd parts 
 
 [Read the paper](progressions/progressions.pdf) · [Proofs and verification](progressions/) · [Coverage](progressions/coverage.csv) · [Open cases](progressions/remaining.csv)
 
-**Proposed reduction from 229 to 42 pairs.** For positions $0,t,2t,3t$, the [uniform proof](progressions/geometry/cutoff.md) and [vertical-cut extension](progressions/followup/) exclude all steps in every dimension above 113. The table records 53 pairs with direct witnesses, including 27 independently checked from Babb and Gemini. All unresolved pairs have prime dimensions from 79 to 113. See the [referee note](review/geometry.md) for the geometric comparison, [new carry quotient](progressions/parity/quotient.md) for the parity method and [parallel generator](progressions/orbits/parallel.md) for optional searches.
+**Proposed reduction from 229 to 39 pairs.** For positions $0,t,2t,3t$, the [uniform proof](progressions/geometry/cutoff.md) and [vertical-cut extension](progressions/followup/) exclude all steps in every dimension above 113. The table records 56 pairs with direct witnesses, including 29 independently checked from Babb and Gemini. Every step through eight is settled. All unresolved pairs have prime dimensions from 79 to 113. See the [referee note](review/geometry.md) for the geometric comparison, [new carry quotient](progressions/parity/quotient.md) for the parity method and [parallel generator](progressions/orbits/parallel.md) for optional searches.
 
 ## Positive quadratic ratios
 

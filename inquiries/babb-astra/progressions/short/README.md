@@ -17,17 +17,16 @@ The two reported inputs $x,y$ satisfy $D(x)=D(y)$ and $x+y\notin\{0,1\}$.
 | 73 | 7 | 104729 | `118e9c6533bed99603a` |
 | 73 | 8 | 2 | `1ac73e2c5d701d439bb` |
 | 79 | 7 | 14 | `c151ffb40c8c927922b` |
-| 79 | 8 | 10007 | @@4ce5a65bc2a30b96c990@@ |
+| 79 | 8 | 10007 | `4ce5a65bc2a30b96c990` |
 | 83 | 7 | 14 | `67d53509da539cf55ea0e` |
+| 83 | 8 | 122 | `6d2a9685552000967d410` |
 | 89 | 8 | 2 | `11cc00a4f672e2ab206b3be` |
 
-The rows with $t\le7$ and the [orbit search](../orbits/) witness for $(67,7)$
-exhaust the table for smaller shifts through seven. Thus, using the
+The rows with $t\le8$ and the [orbit search](../orbits/) witness for $(67,7)$
+exhaust the table for smaller shifts through eight. Thus, using the
 earlier classification outside that table, for $n\ge4$ and
-$\min(t\bmod n,(-t)\bmod n)\le7$ the progression is APN exactly when
+$\min(t\bmod n,(-t)\bmod n)\le8$ the progression is APN exactly when
 $n\in\{5,7\}$ and $\gcd(n,t)=1$.
-
-Among the input pairs with $t=8$, only $(83,8)$ remains unresolved.
 
 The field modulus is $Z^n+\mathrm{tail}(Z)$ with low polynomial
 coefficients encoded as the bits of a decimal integer. The inputs are
@@ -144,8 +143,14 @@ as the step-seven rows.
 Four more masks $10007,123457,65537,196613$ gave degrees $(3,0,2,1)$
 at 79 and $(0,0,3,1)$ at 83. Two choices at 79 succeeded. In addition
 to the table entry, the last mask gives the independent inputs
-@@25c31b4aea338888f95b@@ and @@25c31b4aea33888bf95e@@ in hexadecimal.
-A failed lift has no implication for APN.
+`25c31b4aea338888f95b` and `25c31b4aea33888bf95e` in hexadecimal.
+
+At 83 the eleven further masks
+$34,58,82,122,146,194,346,842,1601,4999,99991$ gave degrees
+$(0,1,1,4,4,1,0,0,2,2,0)$. Masks 122 and 146 each produced a
+collision. The second has hexadecimal inputs `4660348954239b13ed5c0`
+and `4660348954239b13ed552`. The verifier checks both successful
+masks in both dimensions. A failed lift has no implication for APN.
 
 The current generator supports $t\le8$ and the six listed field
 dimensions through 89. At $t=9,10$ the quotient degrees would be
