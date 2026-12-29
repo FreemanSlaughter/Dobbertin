@@ -49,6 +49,7 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Quadratic ratios and secant degrees](projective/) counts irrational quadratic ratios up to inversion, proves exact degree formulas for both signs and verifies stability for all 3,523,020 nonstandard classes through the stated height. A separate test checks the first prime of the short interval for 391 ratios.
 * [Symmetry of the secant test](orbitals/) uses four-point symmetry and twisted collisions. In a proportion tending to one, either a stable component exists or the shift has arbitrarily many pairwise coprime nontrivial cycle lengths, with the requested number and prime cutoff fixed before the height grows. No limit for stability alone is asserted.
 * [Walsh residues and the APN test](walsh/) uses ordinary code feasibility to construct impostors in every prime dimension from 17 on. An extra Walsh bit rules out the profile of d = 41 at n = 17. The paper gives general second-layer conditions.
+* [Negative quadratic ratios](negative/) bounds the number of base orbits by twice the square of the product of the coefficient contents minus one. This forces stability when both contents are one and gives an independent density-one proof for negative ratios.
 
 ## Two gaps in a general proof
 
