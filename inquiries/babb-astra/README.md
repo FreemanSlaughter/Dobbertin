@@ -4,11 +4,11 @@ The general Dobbertin conjecture remains open. The updated notes use the reposit
 
 ## Weight four in large dimensions
 
-[Read the paper](compression/weight-four.pdf) · [Circle cover](compression/) · [Descent](compression/descent.md) · [Lift inputs](compression/inputs.md) · [244 remaining triples](compression/remaining.csv)
+[Read the paper](compression/weight-four.pdf) · [Circle cover](compression/) · [Final estimate](compression/projection.md) · [Descent](compression/descent.md) · [Lift inputs](compression/inputs.md) · [244 exceptions to one size test](compression/remaining.csv)
 
-**Conditional on the cited geometric results**, for every $n\ge10\,000\,000\,000$ the only APN powers of weight four are translates of the Kasami exponent 57 when $3\nmid n$. There are none when $3\mid n$. The [subfield restriction](compression/subfield.md) removes all prime factors other than the lift index from the approximation cost. The bound uses work by Babb and Gemini on four distinct residues, fiber squares and lifts. This is a research draft.
+**Conditional on the cited geometric results**, for every $n\ge20\,620\,000$ the only APN powers of weight four are translates of the Kasami exponent 57 when $3\nmid n$. There are none when $3\mid n$. The [subfield restriction](compression/subfield.md) removes all prime factors other than the lift index from the approximation cost. The [final estimate](compression/projection.md) combines the 98-multiplier cover with Babb and Gemini's large-index projection argument and a sharper estimate for index 19. This is a research draft.
 
-A shorter argument covers prime dimensions from 4831 on and composite odd parts with least prime factor at least 113. It also applies after successive doublings. Two exact subdivision programs certify the circle cover in different coordinates. Across the 71 primes from 4500 through 5099, the compression test leaves 244 triples in 30 dimensions, up to translation and reflection.
+A shorter argument covers prime dimensions from 4831 on and composite odd parts with least prime factor at least 113. It also applies after successive doublings. Two exact subdivision programs certify the circle cover in different coordinates. Across the 71 primes from 4500 through 5099, the compression test leaves 244 triples in 30 dimensions, up to translation and reflection. Babb and Gemini’s separate [weighted-degree theorem](https://git.cypherstack.com/math-research/dobbertin/src/commit/dc4ff1a95b6e03e513d6f7a3508508544b71f34d/inquiries/babb-gemini/quartic-prime-bound/prime.tex) covers all those triples and extends the prime range down to 3989.
 
 ## Four-term progressions
 

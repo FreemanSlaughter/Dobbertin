@@ -79,7 +79,7 @@ ongoing work on extra progression witnesses. We select rows in the
 75-pair list and independently verify each with binary polynomial
 arithmetic. These include all ten remaining cases in each of
 dimensions 71 and 73, as well as $(79,29)$. Eight more [algebraic search results](algebra.csv)
-from their working table cover $(79,9),(79,30),(79,33),(79,36),(83,15)$,
+from their [certificate table](https://git.cypherstack.com/math-research/dobbertin/src/commit/efef9c3f3cff0a6fa5eee7a6ed52d1598f79d992/inquiries/babb-gemini/quartic-prog-algebra/witnesses.csv) cover $(79,9),(79,30),(79,33),(79,36),(83,15)$,
 $(89,16),(89,37),(97,15)$. Two fixed differences each in Section 5
 settle $(79,8)$ and $(83,8)$. These certificates do not depend on
 the analytic proof. The separate [parallel generator](../orbits/parallel.md)
@@ -110,6 +110,35 @@ $(79,36),(83,38),(107,49)$ above threshold. Repeated sites require a
 weighted projection of the four slot indicators. Dividing by the
 combined width of a repeated site can cut away actual support points.
 
+## Testing all weighted compressions of the remaining pairs
+
+Babb and Gemini's [weighted-degree criterion](https://git.cypherstack.com/math-research/dobbertin/src/commit/dc4ff1a95b6e03e513d6f7a3508508544b71f34d/inquiries/babb-gemini/quartic-prime-bound/prime.tex),
+Theorem 2, requires $R=C_e^2 D_U^{4e}/2^n<1$. Here
+$\theta=2^{1/e}$, $U=\{0,a,b,s\}$ is the normalized set of
+multiplied positions, $D_U=\theta^a+\theta^b+\theta^s$, and
+$$
+ C_e=2^{-(e-1)/2}\prod_{i=1}^e
+         \frac{2\theta^{i-1}-1}{\theta^i-1}.
+$$
+All 13,445 primitive presentations of the 39 remaining pairs give
+$R\ge16$. Only three give $R<64$.
+
+| $n$ | $t$ | $e$ | $U$ | $\lfloor\log_2 R\rfloor$ |
+|---:|---:|---:|---|---:|
+| 83 | 38 | 2 | $0,7,14,21$ | 5 |
+| 103 | 9 | 1 | $0,9,18,27$ | 5 |
+| 107 | 49 | 2 | $0,9,18,27$ | 4 |
+
+The [checker](weighted.py) tries every unit $1\le e<n$ and all four
+choices of origin, retaining $\gcd(e,a,b,s)=1$. We take the least residues.
+Any other nonnegative lifts have span at least $n$. Since the complete homogeneous polynomial
+in the numerator of $C_e$ contains the product of all $e$ variables,
+$C_e\ge1$. Therefore $4s\ge n+6$ already implies $R\ge64$.
+For the other 412 presentations we enclose $\theta$ between consecutive
+multiples of $2^{-64}$ by integer powers. We round the products and
+quotients outward, using $\theta^e=2$ exactly. Integer bit lengths then
+give the stated bounds. This rules out only this sufficient test.
+
 ## Reproduction
 
 Run from the progression directory with Python 3.10 or newer. The
@@ -119,6 +148,7 @@ vertical calculation is the slowest. The last row uses several GiB.
 python3 -B verify.py
 python3 -B followup/cutoff.py
 python3 -B followup/relations.py
+python3 -B followup/weighted.py
 python3 -B followup/clip.py --raw
 python3 -B followup/vertical.py
 ~~~
@@ -127,7 +157,7 @@ The source of the selected Gemini witnesses is a snapshot of
 `inquiries/babb-gemini/quartic-progressions-extra/build/witness/`
 in the working tree. These were uncommitted search outputs at the
 time of collection. The five columns here are complete certificates
-and require no access to that directory. The second source is `quartic-prog-algebra/witnesses.csv` in the same inquiry, projected onto the five witness columns. The original 75-pair table
+and require no access to that directory. The second source is the linked algebraic table at `efef9c3`, projected onto the five witness columns after omitting three overlaps. The original 75-pair table
 and the 229-pair input are both pinned by SHA-256 in the verifier.
 
 The additional trials used a snapshot of the same package's `search.cpp`

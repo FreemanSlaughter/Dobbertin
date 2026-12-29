@@ -1,12 +1,13 @@
 # Short coprime multipliers for four points on a circle
 
-[Read the paper](weight-four.pdf) · [All large dimensions](descent.md) · [Subfield restriction](subfield.md) · [Lift inputs](inputs.md)
+[Read the paper](weight-four.pdf) · [All large dimensions](projection.md) · [Descent](descent.md) · [Subfield restriction](subfield.md) · [Lift inputs](inputs.md)
 
-The [separate descent](descent.md) uses the last row of the circle
-cover and additional geometric results on lifts. It proposes the
-classification for **every** $n\ge10\,000\,000\,000$, including
-degrees with small prime factors. In that wider statement there are
-no APN supports of weight four when $3\mid n$.
+**Proposed classification for every $n\ge20\,620\,000$.** Assuming
+the [cited inputs](inputs.md), a four-position support is APN exactly
+when $3\nmid n$ and it is a translate of $\{0,3,4,5\}$. The
+[final estimate](projection.md) combines the circle cover with Babb
+and Gemini's large-index projection theorem. The [earlier descent](descent.md)
+gives $n\ge10\,000\,000\,000$ without the large-index estimate.
 
 **Proposed consequence for weight four.** Write $n=2^j m$, $m$ odd.
 In any of the ranges below the only APN supports of four binary
@@ -33,6 +34,12 @@ and their [fiber-square estimate](https://git.cypherstack.com/math-research/dobb
 Their original prime threshold is $7687$, with $157$ sufficient for
 the least prime factor of an arbitrary composite odd part. The
 geometric inputs remain subject to review.
+
+A separate [weighted-degree result](https://git.cypherstack.com/math-research/dobbertin/src/commit/dc4ff1a95b6e03e513d6f7a3508508544b71f34d/inquiries/babb-gemini/quartic-prime-bound/prime.tex)
+of Babb and Gemini now covers every prime from 3989. In particular,
+all 244 triples below are accounted for by that theorem. We retain
+the list to document the limits of the original size criterion and
+to test the two cover programs.
 
 ## 1. The compression criterion
 
@@ -227,6 +234,7 @@ g++ -std=c++17 -Wall -Wextra -O3 circle.cpp -o build/circle
 python3 -B verify.py
 python3 -B descent.py
 python3 -B subfield.py
+python3 -B projection.py
 ~~~
 
 For a second verification use Bash with pipeline failure detection.

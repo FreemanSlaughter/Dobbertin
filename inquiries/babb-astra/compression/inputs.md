@@ -50,6 +50,27 @@ the endpoint checks alone cannot establish the local irreducibility
 or the connection between components. The all-degree result is
 conditional on that argument as well as the other cited inputs.
 
+## Newer results on projection and weighted degrees
+
+For the cutoff $20\,620\,000$ use Babb and Gemini's
+[projection paper](https://git.cypherstack.com/math-research/dobbertin/src/commit/124dadba15a8af67e312d4ac3400ccb0a9c82824/inquiries/babb-gemini/quartic-projection/projection.tex),
+Theorem 2 for $23\le p\le89$. Its proof compresses a support with two
+pairs or an adjacent carry by choosing the multiplier in a prescribed
+residue class. The same paper gives the subfield restriction for signed
+relations and the ordering of the lifts. It gives $33\,000\,000$ with
+its own estimates. We reran the checks of 1,643 ratios, 795,924
+multiplier windows, 360,000 subfield examples and 320 prime steps.
+Our [calculation](projection.py) checks the different constants used
+here, including ordered lifts with multiplier at most 98. Without this
+large-index theorem the earlier [ten-billion argument](descent.md)
+still applies.
+
+Babb and Gemini's [weighted-degree bound](https://git.cypherstack.com/math-research/dobbertin/src/commit/dc4ff1a95b6e03e513d6f7a3508508544b71f34d/inquiries/babb-gemini/quartic-prime-bound/prime.tex)
+gives the current comparison for primes, including every entry of
+our residual list. We reran its 400 coefficient checks, 96 chamber
+and symmetric-polynomial checks, and volume estimates. The uniform
+cutoff here does not depend on the weighted-degree theorem.
+
 ## Verification record
 
 The local review included the verification scripts for the four-residue,
