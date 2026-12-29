@@ -39,6 +39,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Two residue classes and character independence for four distinct residues | [PDF](quartic-nonsidon/windows.pdf) | [Proof and checks](quartic-nonsidon/) | 4,006,980 support selections, 9,544 character matrices and 2,352 Jacobians |
 | Shortest paths with four Sidon residues | [PDF](quartic-paths/paths.pdf) | [Proof and checks](quartic-paths/) | 5,984 chain bounds, 460,303 grid cases, 15,607 directions and 112 determinants |
 | Four distinct residues through denominator 128 and reduction to three multiples | [PDF](quartic-four-residue/four.pdf) | [Proof and checks](quartic-four-residue/) | 601,811 gap pairs, 2,899 candidates, 562 torus paths and 15,184 schedules |
+| Exclusion of all remaining large denominators in weight four | [PDF](quartic-double-step/double.pdf) | [Proof and checks](quartic-double-step/) | 302,475 triples of parameters, 17,919,169 directions and 987 Jacobians |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -99,5 +100,7 @@ The two-class theorem excludes any normalized template occupying exactly two cla
 If all twelve ordered differences of the four numerators are distinct modulo e, an APN support requires e ≤ 352 whenever gcd(e,n) = 1 and n > 14e + 6u₃. The proof includes the cases where different paths tie and where one positive numerator is a sum of smaller ones.
 
 The four-residue sweep excludes every normalized denominator from 2 through 128 when gcd(e,n) = 1 and n > 14e + 6u₃. At larger denominators, APN would require gcd(e,u₁) = 1 and u₂ equal to 2u₁, 3u₁ or 4u₁. This uses the additive chart to compare components as sets of active ratios change.
+
+The unit-step theorem and the finite four-residue sweep together exclude every normalized rational template with e ≥ 2, gcd(n,e) = 1 and n > 14e + 6u₃. The two- and three-residue arguments supply the repeated cases. For four distinct residues, the new argument excludes e > 72, overlapping the finite result through 128.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

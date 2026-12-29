@@ -1,0 +1,534 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A unit first step in weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A unit first step in weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} A unit first step in weight four\par}
+\vspace{5pt}
+{\large\color{teal} Multiple steps and repeated differences on a cyclic group\par}
+\vspace{8pt}
+
+\begin{theorem}\label{thm:main}
+Let $e>72$, $0<a<b<c$, $\gcd(e,a,b,c)=1$ and suppose
+$0,a,b,c$ are distinct modulo $e$. For
+\begin{equation}\label{eq:size}
+                 n>14e+6c,\qquad \gcd(n,e)=1
+\end{equation}
+take the least nonnegative positions $0,a/e,b/e,c/e$ modulo
+$n$, and let $d$ be the sum of the four corresponding powers
+of two. If $x\mapsto x^d$ is almost perfect nonlinear (APN)
+over $\F_{2^n}$, then $a$ is a divisor of $e$ with $a>1$.
+In particular there is no such power with $\gcd(a,e)=1$.
+\end{theorem}
+
+The proof accommodates all coincidences between ordered
+differences of distinct residues. The main case has $b=m a$
+and $c=h a+q e$ with arbitrary numbers of turns around the
+circle. For instance $m=2$ makes the first three terms an
+arithmetic progression even when the fourth is unrestricted.
+We use the character theorem of~\cite{windows} and the
+shortest-path method of~\cite{paths}. The distinction
+between a slot with zero differential and a slot absent
+from a characteristic-two equation will be important.
+
+\section{Reduction to lifted multiples}
+
+Suppose the asserted conclusion fails and the power is APN.
+As in~\cite[Theorem~1]{four}, the exposed-entry test of
+\cite[Theorem~1]{infinity} forces
+\begin{equation}\label{eq:form}
+ \gcd(a,e)=1,\qquad b=m_0 a,\qquad c=h_0 a+q_0 e,
+  \qquad m_0,h_0>0,\quad q_0\ge0
+\end{equation}
+for integers $m_0,h_0,q_0$. Here are the details.
+For $a=1$ these assertions are immediate. Otherwise $a\nmid e$.
+In the list $b-a,c-a,b,c$, the least entry $b-a$ is
+nonzero modulo $e$, and it has no other expression of the
+same residue and at most its cost as a sum of list entries.
+The test forces $a\mid b$. If $a\nmid c$, the occurrence
+$c-a$ cannot have this uniqueness property. Since it is
+nonzero modulo $e$ and smaller than $c$, it has the form
+$i(b-a)+j b+q_0 e$ with $i,j,q_0\ge0$. This gives the form
+of $c$, also immediate when $a\mid c$. The common divisor
+condition now gives $\gcd(a,e)=1$.
+
+We argue more generally with
+\[
+          \{u_0,u_1,u_2,u_3\}=\{0,a,b,c\},\qquad
+         u_2=m a+p e,\quad u_3=H a+q e
+\]
+where $u_0=0$, $u_1=a$, $2\le m,H<e$, $m\ne H$ and
+$p,q$ are arbitrary nonnegative integers. Reducing the
+multipliers in~\eqref{eq:form} modulo $e$ gives this situation.
+Order the last two entries so that $p=0$ if either lift
+vanishes and $m<H$ if both vanish. A genuine arithmetic
+progression of the four integers already fails APN by
+\cite{prog}, since the step $a/e$ has four distinct
+multiples in the progression and $n>300$. We exclude
+this case henceforth.
+
+Use the group $G=\Z/e$. In units of $a$ the set of
+steps including zero is $B=\{0,1,m,H\}$. Put
+$D=B-B$, $E=D+D$. In particular $|E|\le55$, from the
+formal differences of unordered pairs. Indeed there is
+one zero vector, twelve single differences, and disjoint
+positive and negative multisets of size two each give
+$12+24+6$ vectors according as both, one, or neither
+multiset is doubled.
+
+\section{Separated directions}
+
+Let $s<t$ denote $m,H$ in increasing order. Use the
+following symmetric set $\mathcal K$ of residues, written
+as integers in $[0,e-1]$. First require
+\[
+             4\le k\le e-4,\qquad k\notin E.
+\]
+If $s=2$ or $t\in\{s+1,2s\}$ impose in addition
+\begin{equation}\label{eq:interval}
+                      e/3<k<2e/3 .
+\end{equation}
+
+\begin{lemma}\label{lem:directions}
+The set $\mathcal K$ generates $G$.
+\end{lemma}
+\begin{proof}
+For $e\ge340$ the interval~\eqref{eq:interval} contains
+more than $111$ consecutive integers. Deleting at most
+$55$ leaves two consecutive representatives. If
+\eqref{eq:interval} is not imposed, at most $57$ positions
+are lost since $0,\pm1,\pm2$ already lie in $E$. This
+also suffices for $e>114$ by the size of a proper subgroup.
+
+For the remaining finite check use $73\le e\le339$,
+$2\le s<t<e$, skipping the cases $e>114$ where the
+additional interval is absent. The following algorithm
+returns no failures. An implementation and independent
+set calculations are included in \path{verify.py}.
+\begin{quote}
+Set $B=\{0,1,s,t\}$. Form $D$ by reducing each difference
+of two elements of $B$ modulo $e$. Form $E$ by reducing
+each sum of two elements of $D$ modulo $e$. For each
+$4\le k\le e-4$ outside $E$ satisfying the applicable
+interval condition test whether $k+1$ is also retained.
+Report a failure if no such consecutive pair exists.
+\end{quote}
+This checks $302{,}475$ triples $(e,s,t)$, including
+$134{,}902$ subject to~\eqref{eq:interval}. The total
+number of retained directions is $17{,}919{,}169$,
+with minimum $10$ across all triples.
+\end{proof}
+
+\section{The incidence and its two families}
+
+Work over $\overline{\F}_2$ on two lists $Z,W$ of length
+$e$, with $Z_{x+e}=Z_x^2$ and $W_{x+e}=W_x^2$ for
+integer indices, using unique roots at negative indices
+on geometric points. Set $P_x=(1,Z_x,1+W_x,Z_x+W_x)$
+and use the affine incidence
+\begin{equation}\label{eq:rows}
+       \sum_{j=1}^4\prod_{i=0}^3 P_{x+u_i,j}=0
+                               \qquad (0\le x<e).
+\end{equation}
+Let $\D$ shift both lists left, appending squares of their
+first entries. By~\cite[Proposition~2]{rep}, as applied
+in~\cite[Section~1]{windows}, it suffices to find a
+$\D$-stable geometric component off the two sections
+$W=0$ and $W=\one+Z$ on which
+\begin{equation}\label{eq:open}
+             1+Z_x,\qquad 1+\prod_{i=1}^3 Z_{x+u_i}
+\end{equation}
+are generically nonzero at every site. The point count
+uses $\gcd(n,e)=1$ and the Betti estimate
+$(243/2)^e(144/25)^c<2^{n/2}$ from~\eqref{eq:size}.
+Here $c=\max_i u_i$ regardless of the order of the last
+two slots. Composite $n$ are allowed.
+
+Take a site $v$ and $w=v+k a$ modulo $e$, $k\in\mathcal K$.
+For $A=\{v\},\{w\}$ or $\{v,w\}$ use the identity component
+$T_A$ of the reduced torus equations
+\begin{equation}\label{eq:torus}
+          C_{z,i}:=\prod_{j\ne i}Z_{z+u_j-u_i}=1
+                            \qquad(z\in A,\ 0\le i\le3).
+\end{equation}
+Use $Z$ on this torus, free $W$ entries at the active sites
+$A$, and $W=0$ elsewhere, giving an irreducible family
+$\Sfam_A$. The windows $z+aD$ are disjoint since $k\notin E$.
+A row of~\eqref{eq:rows} sees at most one active site.
+If there is one, its equation reduces to its active
+$W$ slot times $1+C_{z,i}$, up to Frobenius changes.
+The other rows hold automatically.
+
+Theorem~2 of~\cite{windows} applies. Indeed $e>72$, the
+four residues are distinct, and the two-class obstruction
+of that paper already excludes APN by its Theorem~1.
+Consequently the defining characters in~\eqref{eq:torus}
+are rationally independent, no $Z$ coordinate is constant,
+two at a nonzero difference in $aD$ satisfy no nontrivial
+monomial relation, and no $C_{z,i}$ at $z\notin A$
+is identically one. These statements persist under separate
+powers or roots of Frobenius in each coordinate, converting
+the equations accordingly.
+
+\subsection{Ordering the rows}
+
+Number the sites by $j=0,\dots,e-1$ with
+$x_j=v+j a\bmod e$ represented between $0$ and $e-1$.
+Write $[j]$ for reduction to these labels. Choose
+$L\ge(e-1)a$, $L+v\equiv0\bmod e$, and set
+\[
+    l_j=(x_j+L-ja)/e,\qquad
+    Z_{x_j}=X_j^{2^{l_j}},\qquad W_{x_j}=Y_j^{2^{l_j}} .
+\]
+Take the $2^{l_j}$-th root of row $x_j$ in these variables.
+Indeed the slot corresponding to $d\in B$ now uses
+\[
+       X_{[j+d]}^{\,2^{\nu(j,d)}},\quad
+       Y_{[j+d]}^{\,2^{\nu(j,d)}},\qquad
+       \nu(j,d)=p_d+a\lfloor(j+d)/e\rfloor
+\]
+where $p_0=p_1=0$, $p_m=p$, $p_H=q$. This follows by
+subtracting $l_j$ from $\lfloor(x_j+d a+p_d e)/e\rfloor+
+l_{[j+d]}$. All exponents are integral and the changes
+preserve the underlying spaces by universal homeomorphisms.
+A slot is tight when $\nu(j,d)=0$. Only tight slots
+contribute to differentials. Positive tight moves are
+strict increases of label.
+
+\subsection{The active rows}
+
+We use the same labels and Frobenius changes for all three
+families. For an active label $z\in\{0,k\}$ its row block
+is $R_z=z-B$ modulo $e$. The logarithmic differentials
+of the torus equations at $z$ have one in each tight slot
+other than $z$ and zero elsewhere. At a generic point of
+$\Sfam_A$ the $X$ derivatives in these rows give this same
+matrix after nonzero row and column scalings. Indeed the
+product of the three other $X$ slots is one, the active
+$Y$ slot is nonzero, and differentiating the product in
+a tight slot divides by its coordinate. The active $X$
+slot cancels out of the equation.
+
+This four-row matrix has rank four. Select the columns
+$R_z\setminus\{z\}$ and one exit $j$ outside $R_z$. A
+matching follows a path of tight moves from $z$ to $j$
+inside the block until its final move, and otherwise uses
+central slots. There are no cycles of positive moves.
+We choose $j$ so that exactly one path exists.
+\begin{itemize}
+\item If $z+1\notin R_z$, use $z+1$.
+\item If $z+1,z+2\in R_z$, then
+$\{m,H\}=\{e-1,e-2\}$. Use $z+3$ by three unit moves.
+\item Otherwise $z+1\in R_z$, $z+2\notin R_z$. If a
+tight move of length two is absent, use $z+2$ by two unit
+moves. If present, $m=2$, $p=0$, $H=e-1$.
+Use $z+3$ by moves of lengths one and two. A first move of
+length two already exits the block.
+\end{itemize}
+These exits fit since $z\le e-4$. The two windows are
+disjoint, so the same rank calculation works simultaneously
+for both blocks. In particular the transformed torus
+equations are smooth at the identity component. We can use
+ordinary derivations on its function field, prescribing
+coordinate derivatives subject to the displayed
+logarithmic equations. No perfect closure is taken.
+
+Outside the active blocks all $X$ derivatives vanish and
+the central $Y$ derivative is generically nonzero by the
+character test at that inactive center. The $Y$ matrix
+on these rows and the corresponding columns is upper
+triangular. This proves full row rank. The Jacobian criterion
+therefore gives a unique geometric component $V_A$ containing
+$\Sfam_A$. The calculation at a singleton can be made
+with its label zero.
+
+\section{The comparison determinant}
+
+In $\Sfam_{\{v,w\}}$ set $W_v=0$, keeping $W_w$ free.
+This gives a family also in $\Sfam_{\{w\}}$, since the
+identity component for the pair lies in that for $w$.
+We show that at its generic point the transformed Jacobian
+still has full rank, giving
+\begin{equation}\label{eq:cmp}
+                          V_{\{v,w\}}=V_{\{w\}} .
+\end{equation}
+The $X$ block for $k$ still has rank four. Outside $R_k$
+all $X$ derivatives vanish. To evaluate $Y$ derivatives
+there put
+\[
+  P(j)=\prod_{d\in B\setminus\{0\}}
+                        X_{[j+d]}^{2^{\nu(j,d)}}.
+\]
+On the transformed torus for the pair, the central $Y$
+entry is $1+P(j)$. This is generically nonzero except at
+$j=0$, where $P(0)=1$. For a positive tight move to $j+d$
+the entry is
+\[
+                      1+X_j P(j)/X_{j+d}.
+\]
+It is generically nonzero, since the target is neither
+$0$ nor $k$ and the corresponding product is one of
+the characters at the target, up to Frobenius.
+
+Let $r=\min R_k$ in the chosen labels. Since $k\notin E$,
+$r>0$ and $r\notin B$. Also $r\le k-1$.
+On the rows outside $R_k$ use the columns of the same
+labels with $r$ replacing zero. Exactly as in the block
+calculation, the determinant is a sum over paths, now from
+$0$ to $r$. Every tight path to $r$ stays outside $R_k$
+until arrival. Unit moves are always available up to $r$.
+
+Write $I_j=\{d\in B:d>0,\ p_d=0,\ j+d\le r\}$.
+Put $F_r=1$ and recursively set
+\begin{align}
+ (1+P(j))F_j&=\sum_{d\in I_j}
+             (1+X_j P(j)/X_{j+d})F_{j+d}
+                                 &&(0<j<r),\label{eq:rec}\\
+ F_0&=\sum_{d\in I_0}(1+X_0/X_d)F_d .\label{eq:first}
+\end{align}
+The determinant divided by its nonzero central entries
+is $F_0$ by the path expansion in characteristic two.
+Thus it suffices to prove $F_0\ne0$.
+
+\subsection{Two sums from a zero}
+
+If $F_j=0$ and $I_j$ has one member, its successor value
+vanishes by the nonzero entry above. More generally, suppose
+there is a derivation sending $X_j$ to one and killing
+$X_i$ at all labels $i>j$. It kills $P(j)$ and all successor
+values, since any dependence on labels at most $j$ in the
+later rows is through proper Frobenius powers. Applying
+this derivation to the zero right hand side and using the
+original equation gives
+\begin{equation}\label{eq:sums}
+              \sum_{d\in I_j}F_{j+d}=0,\qquad
+              \sum_{d\in I_j}F_{j+d}/X_{j+d}=0 .
+\end{equation}
+With two successors both values vanish, since their
+coordinates are distinct by the character test. At the
+source these two sums always follow from $F_0=0$, as $X_0$
+is a free variable. With only one move at the source every
+move is a unit step and $F_0\ne0$ follows immediately.
+We consider the other two cases.
+
+\section{Two first moves}
+
+Suppose $I_0=\{1,m\}$. In particular $p=0$,
+$m<r\le k-m$ and $r<e-m$. The move of length $H$ is
+absent from every $I_j$. Its slot in $P(j)$ is retained,
+including when $q>0$.
+
+If $F_0=0$ we have $F_m=0$. Starting at $m$ we will
+propagate vanishing to $F_r=1$. At $m\le j<r$ varying
+$X_j$ does not affect any equation at $k$ to first
+order, because its rows have labels at least $r$.
+The noncentral rows at $0$ have labels $e-1,e-m,e-H$.
+
+\subsection{The case \texorpdfstring{$H\ne e-1$}{H different from e minus one}}
+
+First take $j\ne e-H$. We may vary $X_j$ and correct
+any affected noncentral row at its own central coordinate.
+A correction is needed only in an earlier row with a
+tight move reaching $j$. In fact the only possible such
+row is $e-H$, since $e-m>r$. The correction there cannot
+affect the other two noncentral rows. Finally adjust
+$X_1$ to correct the central equation at zero. This slot
+is tight and its only possible earlier tight occurrence
+is in row zero. It is not a noncentral pivot since
+$H\ne e-1$ and $m<e/2$. All adjustments are within
+the source window. This proves the required derivative
+assertion even when $e-H=m$ and the central equation
+picks up the first correction.
+
+At $j=e-H$ use the free variable $X_0$ instead. In row
+$j$ it occurs in $P(j)$ to exponent $2^{q+a}$. It occurs
+nowhere in the later transfer rows, since $e-m,e-1>r$
+and there is just one return by $H$. The other factors
+and $X_j$ are independent of $X_0$. In a vanishing right
+hand side of~\eqref{eq:rec} comparing the constant term
+and the coefficient of $X_0^{2^{q+a}}$ gives~\eqref{eq:sums}
+again. This includes the possible start $j=m$.
+Thus vanishing propagates along the unit moves from $m$
+to $r$, a contradiction.
+
+\subsection{The case \texorpdfstring{$H=e-1$}{H equal to e minus one}}
+
+Here $1$ is itself a noncentral pivot. With $L_i$ denoting
+the assigned logarithmic derivative of $X_i$, the equations
+at rows zero and one are
+\begin{equation}\label{eq:one}
+            L_1+L_m+\mathbf 1_{q=0}L_{e-1}=0,\qquad
+            L_1+L_2+L_{m+1}=0.
+\end{equation}
+In the other two noncentral rows all tight slots have
+labels at least $e-m>r$. If $m>2$, varying any $X_j$,
+$m\le j<r$, we can first solve for $L_1$, then $L_2$.
+These earlier corrections prove~\eqref{eq:sums}, hence
+propagation to $r$ by unit moves as before.
+
+For $m=2$ variation at $j=2$ works with $L_1=L_2$.
+All $j\ge4$ below $r$ work without corrections. If
+$r=3$ the unit move completes the path. For $r\ge4$
+take the move of length two from $2$ to $4$, and unit
+moves thereafter. Thus the pivot restriction at $3$
+never prevents propagation. This finishes the proof for
+two first moves.
+
+\section{Three first moves}
+
+Now $p=q=0$, $m<H$, and $H<r=k-H$.
+In particular $2H<k$. In every transfer row $j<r$
+the three positive slots have labels
+$j+1,j+m,j+H$ without wrap, all below $k$.
+Put
+\[
+                   U=X_1,\quad V=X_m,\quad T=X_H,
+                   \qquad UVT=1 .
+\]
+
+\begin{lemma}\label{lem:free}
+Over the field $K$ generated over $\overline{\F}_2$ by
+$X_j$ with $0\le j\le k$ and $j\notin\{1,m,H\}$,
+the pair $V,T$ is algebraically independent.
+\end{lemma}
+\begin{proof}
+The equations at $k$ use none of $U,V,T$ because the
+windows are disjoint. If $k+H<e$, the three noncentral
+rows at zero have centers $e-1,e-m,e-H$ all above $k$.
+Each equation involves its central coordinate to exponent
+one. All its other slots are either higher labels or
+wrapped labels below $H$. Solve in descending order of
+centers. This imposes no constraint on the coordinates
+up to $k$ and none of these centers occurs in an
+equation at $k$. The torus after elimination splits as
+the free pair $V,T$ with $U=1/(VT)$ and the remaining
+torus equations on disjoint coordinates. This product
+description persists on the identity component.
+
+If $k+H\ge e$, then $m>2$ and $H\notin\{m+1,2m\}$.
+Indeed otherwise~\eqref{eq:interval} and $2H<k$ would
+give $k+H<e$. In the noncentral rows at zero every
+unwrapped slot has label at least $e-H>H$. The wrapped
+slots other than zero have labels $m-1,H-1,H-m$, none
+of which is $1,m,H$. Thus also here the three coordinates
+occur only in the one equation $UVT=1$, giving the
+claimed independence.
+\end{proof}
+
+Assume $F_0=0$. Eliminating $F_1$ in~\eqref{eq:sums}
+and multiplying by $V$ gives
+\[
+                 (V^2T+1)F_m+(V^2T+V/T)F_H=0 .
+\]
+Now $F_H\in K(T)$ and $F_m=A+V B'$ with
+$A,B'\in K(T)$. Indeed the positive slots in each
+transfer row have larger labels, so denominators and
+successors at $m$ are independent of $V$ and involve
+no $U$. Comparing the cubic and constant terms in $V$
+gives $B'=A=0$ and consequently $F_H=0$.
+
+For $H\le j<r$, vary $X_j$ to first order with all
+higher labels fixed. Only the equation $UVT=1$ can
+need a correction, at $j=H$, for which we adjust $U$.
+Indeed the noncentral rows at zero have centers at
+least $e-H>r$, and the rows at $k$ have centers at
+least $r$. All their occurrences of lower labels are
+proper powers.
+
+Thus if $F_j=0$, the two sums~\eqref{eq:sums} apply.
+With three successors we can differentiate both sums
+once more, now varying $X_{j+1}$ and fixing the higher
+labels. This is allowed since $j+1<r$ at a three-way
+branch. It kills both other successor values and their
+coordinates. The first sum therefore gives
+$\partial F_{j+1}=0$ and the second gives
+$F_{j+1}/X_{j+1}^2=0$. With one or two successors we
+already know $F_{j+1}=0$. Vanishing propagates from $H$
+by unit moves to $r$, contradicting $F_r=1$.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+In all cases $F_0\ne0$, giving~\eqref{eq:cmp}. The
+reverse comparison holds with $e-k\in\mathcal K$ and
+the labels based at $w$. Thus the two singleton components
+agree. By Lemma~\ref{lem:directions} and $\gcd(a,e)=1$,
+all singleton components agree. The shift $\D$ permutes
+their families, hence preserves this common component.
+Each singleton has free $W$ at its active site, excluding
+both sections. The two nonvanishings in~\eqref{eq:open}
+hold at every inactive site of that family by the
+character test. Varying the singleton gives both
+nonvanishings on the component at every site. The
+incidence estimate excludes APN.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+Under the numerical hypotheses of Theorem~\ref{thm:main}
+the power fails APN.
+\end{corollary}
+\begin{proof}
+Corollary~6 of~\cite{four} forces $\gcd(a,e)=1$ under
+APN for $e\ge25$. Apply Theorem~\ref{thm:main}.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{paths}
+\emph{Minimal generators and shortest paths},
+companion draft in \path{quartic-paths/}.
+\bibitem{rep}
+\emph{Repeated residues in weight four},
+companion draft in \path{quartic-repeated/}.
+\bibitem{windows}
+\emph{Local characters in weight four},
+companion draft in \path{quartic-nonsidon/}.
+\bibitem{infinity}
+\emph{Weight four at infinity},
+companion draft in \path{quartic-infinity/}.
+\bibitem{four}
+\emph{Four distinct residues in weight four},
+companion draft in \path{quartic-four-residue/}.
+\bibitem{prog}
+\emph{Four-term progressions in binary APN powers},
+companion draft in \path{quartic-progressions/}.
+\end{thebibliography}
+\end{document}
