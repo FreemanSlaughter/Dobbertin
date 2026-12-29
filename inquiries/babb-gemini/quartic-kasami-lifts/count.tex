@@ -1,0 +1,121 @@
+\section{Descent on the conjugate coordinates}
+
+Take $0<a<b<c<m$ and put
+\[
+      (L_0,L_a,L_b,L_c)=(0,A,B,C),\quad I=\{0,a,b,c\},
+      \qquad S_I=\{s+mL_s:s\in I\}\subset\Z/n .
+\]
+For $i\in J$ and a list of $p$ coordinates $x$ over $K=\kk$
+write $x[i,s]=x_{i+L_s}^{2^s}$. Use the $p$ equations
+\[
+   F_i(x)=F_i(y),\qquad
+   F_i(x)=\prod_{s\in I} x[i,s]+\prod_{s\in I}(1+x[i,s]).
+\]
+Let $T$ shift each list one site left with cyclic wrap.
+These equations are defined over $\F_2$ and have degree at
+most $D=2^a+2^b+2^c$ since their leading products cancel.
+The degree bound holds with repeated coordinates as the
+expansion is first made in four formal slots.
+
+\begin{lemma}\label{lem:count}
+Suppose the incidence has a geometric irreducible component
+of dimension $p$ preserved by $T$ and coordinatewise squaring,
+contained in neither $y=x$ nor $y=x+\one$.
+Put $Q=2^m$ and $M=D^p$. If
+\begin{equation}\label{eq:count}
+                       Q>\tfrac32 M^4,
+\end{equation}
+then $S_I$ fails APN.
+\end{lemma}
+\begin{proof}
+The component has degree $\delta\le M$ by affine B\'ezout
+applied successively to the $p$ equations. In this bound
+a component already contained in the next hypersurface
+simply retains its degree.
+
+We recall the descent in~\cite{grid}. For an $\F_Q$-basis
+$\beta_j$ of $\F_{Q^p}$ use the invertible change in both lists
+\[
+                       x_i=\sum_{j\in J}\beta_j^{Q^i} X_j
+                         \qquad (0\le i<p).
+\]
+A row dependence would give a nonzero $Q$-linearized polynomial
+of degree at most $Q^{p-1}$ vanishing on the whole field
+$\F_{Q^p}$. Under this change raising $X$ to the $Q$th power
+becomes $x\mapsto T^{-1}(x^Q)$. Hence the inverse image $V$
+of the component is preserved by this Frobenius and is defined
+over $\F_Q$. For instance its ideal in each bounded degree
+has a reduced row echelon basis fixed by Frobenius.
+The change preserves absolute irreducibility and degree.
+
+We adapt the proof of~\cite[Corollary~7.4]{cafure} to avoid
+two affine subspaces. Under our linear change the two excluded
+loci become $\F_Q$-affine $p$-planes. Indeed their equations
+on the original lists are $y=x$ and $y=x+\one$, and $\one$
+corresponds to the basis expansion of $1$.
+
+We have $Q>2(p+1)\delta^2$ since $M^2\ge2(p+1)$.
+By the linear projection of~\cite[Propositions~6.1, 6.3 and
+Corollary~6.2]{cafure}, there is an affine linear map over
+$\F_Q$ from the ambient space to $\A^{p+1}$ taking $V$ onto
+an absolutely irreducible hypersurface $H$ of degree
+$d\le\delta$. For its defining polynomial $f$, the derivative
+$G=\partial f/\partial Y_{p+1}$ is nonzero, and the projection
+is an isomorphism over $H\setminus\{G=0\}$. The projection
+theorem supplies separability in this coordinate.
+The degree bound also follows by intersecting $H$ with a
+generic line and pulling the linear equations back to $V$.
+If $d=1$, the isomorphism covers the whole hypersurface.
+Thus $V$ has $Q^p$ points and each excluded plane meets it
+in at most $\delta Q^{p-1}$ of them. Indeed use a defining
+linear equation not identically zero on $V$ and B\'ezout.
+The elementary bound of $d' Q^s$ for an affine set of
+dimension at most $s$ and total component degree $d'$ follows
+by summing over geometric components and slicing each
+positive-dimensional one by the $Q$ levels of a nonconstant
+coordinate. This settles $d=1$ since $Q>2\delta$.
+
+Let $d\ge2$. The images of the two excluded planes lie
+in two hyperplanes with nonconstant affine equations $L_1,L_2$
+in $\A^{p+1}$ over $\F_Q$. With $N=p+1$ consider the planes
+\[
+             Y=v+(1,w)\,u+(0,z)\,t,\qquad
+ v\in\F_Q^N,\quad w,z\in\F_Q^{N-1}.
+\]
+By~\cite[Corollary~3.2]{cafure}, at most
+\[
+               (3d^4/2-2d^3+5d^2/2)Q^{3N-3}
+\]
+of the $Q^{3N-2}$ parameter choices fail absolute
+irreducibility of the restriction of $f$ in $u,t$.
+Also require
+\[
+              G(v)L_1(v)L_2(v)\,f_d(1,w)z_1\ne0
+\]
+where $f_d$ is the top form. This polynomial is nonzero
+since $f_d$ is nonzero and homogeneous. Its degree is at
+most $2d+2$. Thus at most $(2d+2)Q^{3N-3}$ further choices
+are lost by the polynomial zero bound. The combined coefficient
+is at most $3d^4/2$ since $2d^3\ge5d^2/2+2d+2$ for $d\ge2$.
+A choice remains by~\eqref{eq:count}.
+
+The resulting plane curve has degree $d$ and is absolutely
+irreducible. Its projective normalization has genus at most
+$(d-1)(d-2)/2$ by the plane genus formula. On the normalization
+we discard the points at infinity and above the zeros of
+$G,L_1,L_2$. None of these restrictions contains the curve
+because each restricted polynomial is nonzero of degree
+less than $d$, and the curve has affine points over $K$.
+The pullback of the line bundle of a line has degree $d$,
+so at most $d(1+(d-1)+2)=d^2+2d$ geometric points are lost.
+By Hasse--Weil the remaining number of rational points is at least
+\[
+             Q+1-(d-1)(d-2)\sqrt Q-d^2-2d>0 .
+\]
+Indeed as a function of $\sqrt Q$ this is increasing above
+$d^2$, with value $3d^3-3d^2-2d+1>0$ at $d^2$.
+The chosen point thus lifts to an $\F_Q$-point of $V$
+avoiding both excluded planes. Its two original lists are
+the conjugates of $x_0,y_0$ in $\F_{Q^p}$. The zeroth row
+gives a derivative collision for $S_I$ with $y_0\ne x_0,x_0+1$.
+\end{proof}

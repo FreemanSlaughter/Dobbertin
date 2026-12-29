@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Lifts of the Kasami support 57}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Lifts of the Kasami support 57}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\den}{\operatorname{den}}
+\begin{document}
+{\huge\bfseries\color{ink} Lifts of the Kasami support 57\par}
+\vspace{5pt}
+{\large\color{teal} An exclusion over extensions of arbitrary index\par}
+
+\section{The result}
+
+For integers $p\ge2$ and $m>5$ put $n=pm$ and $J=\Z/p$.
+Use letters $A,B,C\in J$ and consider
+\[
+              S=\{0,3+Am,4+Bm,5+Cm\}\subset\Z/n .
+\]
+With positions represented between zero and $n-1$, write
+$d_S=\sum_{s\in S}2^s$. This power on $\F_{2^n}$ restricts
+to $x^{57}$ on $\F_{2^m}$. By scaling, it is almost perfect
+nonlinear (APN) if and only if $x^{d_S}+(1+x)^{d_S}$ is
+injective on the unordered pairs $\{x,1+x\}$.
+
+\begin{theorem}\label{thm:main}
+Suppose at least one of $A,B,C$ is nonzero.
+For $p\ge2$ and $m\ge24p$ the power $d_S$ fails APN.
+The following cutoffs also suffice.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ p&2&3&4&5&6&7&8&9&10&11\\
+\hline
+ m\ \text{at least}&48&71&94&117&140&164&187&210&233&257
+\end{array}
+\]
+There is no coprimality condition on $p$ and $m$.
+\end{theorem}
+
+In particular, in these ranges an APN lift of the four
+distinct positions must be the original support, up to
+translation if the restriction was specified up to translation.
+The proof includes even and composite extension indices.
+For $p=2$ a stronger result already follows
+from~\cite[Theorem~1]{quadratic} for $m\ge14$.
+Indeed the three consecutive sites distinguish the translation
+of the reduced support, so the only translation preserving it
+modulo $m$ is zero. Among its lifts by multiples of $m$,
+only the original support contains zero.
+
+\begin{corollary}\label{cor:gcd}
+For a nontrivial lift put $h=\gcd(p,A,B,C)$ using
+integer representatives, and take any prime $r\mid p/h$.
+The same exclusion holds if $hm$ reaches a stated cutoff for index $r$.
+\end{corollary}
+\begin{proof}
+Restrict to the subfield of degree $rhm$.
+Use base degree $hm$ with the three coefficients divided
+by $h$ and reduced modulo $r$. They cannot all vanish by
+the definition of $h$. A collision in this subfield persists.
+\end{proof}
+
+We give a more general criterion for lifts of four distinct
+offsets. A single moving ratio connects points on a collision
+variety at infinity. The argument works even when the first
+positive offset does not move, and when its step partitions
+the conjugates into several cycles.
+
+\input{count}
+\input{axis}
+\input{bounds}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{cafure}
+A. Cafure and G. Matera,
+\href{https://arxiv.org/html/math/0405302v1}{Improved explicit
+estimates on the number of solutions of equations over a finite field},
+Finite Fields Appl.\ 12 (2006), 155--185, Sections~3, 6 and~7.
+\bibitem{grid}
+\emph{Two coprime shifts in weight four}, companion draft in
+\path{inquiries/babb-gemini/quartic-grid/}.
+\bibitem{infinity}
+\emph{Weight four at infinity}, companion draft in
+\path{inquiries/babb-gemini/quartic-infinity/}.
+\bibitem{quadratic}
+\emph{Quadratic lifts of weight-four APN powers}, companion draft in
+\path{inquiries/babb-gemini/weight-four-reduction/}.
+\end{thebibliography}
+\end{document}
