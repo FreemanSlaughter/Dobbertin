@@ -36,9 +36,7 @@ Both files use decimal rows `n,k,x,y` with no header. Binary coefficients start 
 
 ```sh
 g++ -O3 -std=c++20 -march=native ../intervals/hunt.cpp -o hunt
-python3 interval.py
-python3 exact.py
-python3 exact.py 3 1 1 0 --jobs | ./hunt > regenerated.csv
+python3 interval.py --jobs | ./hunt > regenerated.csv
 cmp interval.csv regenerated.csv
 ```
 
