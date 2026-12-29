@@ -15,7 +15,7 @@ The file \texttt{short.csv} gives decimal certificates $(a,b,n,x,y)$. The verifi
  x,y,x+y\notin\{0,1\},\qquad
  x^d+(x+1)^d=y^d+(y+1)^d
 \]
-and checks that the four slopes are not all equal. These are the fixed-point certificates of~\cite{secants}. The complete interval check covers $1662$ fractions and $11348$ samples. For the other $1656$ fractions the interval sample is $n=37$. We also use $3310$ auxiliary samples in degrees $31$ and $29$, below those intervals. For each fraction the product of the distinct prime samples is at least $K/2$, with the secant degree bound $K=a|b|$ for $b>0$ and $K=2a|b|$ for $b<0$. The cyclic quotient criterion of~\cite{periods} therefore proves the component assertion. This does not settle the unchecked individual primes for $a>63$, $|b|>31$.
+and checks that the four slopes are not all equal. These are the fixed-point certificates of~\cite{secants}. The complete interval check covers $1662$ fractions and $11348$ samples. For the other $1656$ fractions the interval sample is $n=37$. We also use $3310$ auxiliary samples in degrees $31$ and $29$, below those intervals. For each fraction the product of the distinct prime samples is at least $K/2$, with the secant degree bound $K=a|b|$ for $b>0$ and $K=2a|b|$ for $b<0$. The cyclic quotient criterion of~\cite{periods} therefore proves the component assertion. The next section treats the remaining individual primes.
 \end{proof}
 
 The search used direct derivative collisions through degree $37$. For larger primes it used the polynomials $H_0=0$, $H_1=1$, $H_j=H_{j-1}+T H_{j-2}$, so $H_j(z(z+1))=z^j+(z+1)^j$. For $c=|b|$ form

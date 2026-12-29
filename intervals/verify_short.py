@@ -75,9 +75,9 @@ def power(x,d,mod):
     return v
 
 
-def check(a,b,n,x,y,standard):
+def check(a,b,n,x,y,standard,fields=FIELDS):
     mask=(1<<n)-1
-    mod=(1<<n)+FIELDS[n]
+    mod=(1<<n)+fields[n]
     assert gcd(a*b,mask)==1
     d = a*pow(b,-1,mask) % mask
     assert d not in standard[n]
