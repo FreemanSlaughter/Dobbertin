@@ -1,0 +1,559 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={The middle interval for two moving blocks}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}The middle interval for two moving blocks}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} The middle interval for two moving blocks\par}
+\vspace{5pt}
+{\large\color{teal} An alternative proof using critical curves and local inertia\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+\section{Two positive blocks with denominator two}
+\label{sec:crit-two}
+
+The theorem and its all-position consequence were proposed in the supplied
+\texttt{babb-astra} draft \emph{Two binary blocks at every position}
+(\texttt{two-blocks.tex} and \texttt{negative-tie.tex}, based on
+revision \texttt{1f71b95}). We use its deck transformation argument,
+its reduction to one local action and its local coefficients. We give
+a different separation proof using the branch fixed by translation,
+two fractional linear identities and comparisons of orders at poles.
+In particular a single branch suffices even in the negative monomial
+case, and the positive monomial case needs no inversion of power series.
+The conclusion concerns existence of a component. Geometric
+integrality in this generality remains open.
+
+\begin{theorem}\label{thm:crit-two}
+Take odd $a,b\ge3$ and odd $k\ge1$. For $\ell=2$, $P=a+bT^k$ and
+$Q=1$, the open collision space $U_3$ of
+\texttt{templates/templates.tex} has a geometric component preserved
+by the shift $D$. Write $H=a+b$ and
+\[
+ C_*=8(H-1)(H+1)^2,\qquad B_*=3+C_*^2(20/9)^{2k}.
+\]
+For odd $n\ge3$, $2t\equiv k\bmod n$ and $0\le t<n$, the power
+$X^{a+b2^t}$ fails to be APN over $\mathbb F_{2^n}$ if $2^n>B_*^2$.
+\end{theorem}
+
+\section{A sufficient local test}
+Let $K_0=\overline{\mathbb F}_2$, $q=2^k$, and set
+\[
+ F(X,Y)=X^aY^b+(X+1)^a(Y+1)^b,\qquad
+ c=F(X,Y),\qquad M=F(Y,X^q).
+\]
+As in \texttt{poles/poles.tex}, the original derivative coordinates
+may be replaced by those at indices $0,k$ since this is a purely
+inseparable change on both sides. It preserves geometric sheets.
+Over $K=\overline{K_0(c)}$ for transcendental $c$, the first equation
+defines a smooth integral curve of bidegree $(a,b)$ in
+$(\mathbb P^1)^2$. The second function is separable and its poles
+are exactly the boundary points. At the double infinity the pole
+order is $a+qb-1$. At points with only $X$ infinite the possible
+orders are $qb,qb-1$, and with only $Y$ infinite they are $a,a-1$.
+A drop by one requires $\gcd(a,b)>1$. Both coordinate pole divisors
+are reduced. These facts follow from the two-row calculation in
+\texttt{poles/poles.tex}.
+
+Translation $\tau(X,Y)=(X+1,Y+1)$ and the identity exhaust the
+automorphisms of this curve over $K(M)$. Indeed the largest pole is
+unique and the two remaining lists of orders are disjoint. An overlap
+would need $a=qb\pm1$ and a drop, which are incompatible. Thus both
+coordinate pole divisors are preserved. The sections of each are
+spanned by $1$ and the respective coordinate, by restriction from
+$(\mathbb P^1)^2$ and the vanishing of $H^0,H^1$ for
+$\mathcal O(1-a,-b)$ and $\mathcal O(-a,1-b)$. Hence an automorphism
+acts by separate affine substitutions $X'=uX+v$, $Y'=wY+z_0$.
+The bidegree forces
+\[
+ F(X',Y')=\lambda F(X,Y)+(1-\lambda)c,\qquad\lambda\ne0.
+\]
+As a tensor in the two polynomial variables, the left side has rank
+at most two. Since $1,X^a,(X+1)^a$ are linearly independent and
+likewise for $Y,b$, this forces $\lambda=1$. Thus $(X')^a$ and
+$(X'+1)^a$ belong to the span of $X^a,(X+1)^a$. Equality of
+the constant and linear coefficients in each gives
+$v,v+1\in\{0,u\}$. The same argument for $Y$ leaves only
+translations. Translating one variable alone adds
+$(X^a+(X+1)^a)(Y^b+(Y+1)^b)\ne0$.
+
+Let $G$ be the geometric group of the two-variable map over
+$K_0(c,M)$. It contains the action over $K(M)$, so is transitive
+and its centralizer on sheets is $\{1,\tau\}$, by the usual
+identification of the centralizer of the action on embeddings with
+the deck group. The shift acts on $G$-orbits of ordered sheets by
+a permutation $\sigma$ normalizing $G$ and commuting with $\tau$.
+Indeed, in the original indices compose $D$ on sheets with the
+inverse of an extension of the target shift to the algebraic closure
+fixing $K_0$. Such an extension exists since the shift has purely
+inseparable image of finite index.
+
+We will select a finite value of $M$ over which all ramified points
+have expansions in local parameters $t$ of the form
+\[
+ M(t)-M(0)=C_1t^m+C_2t^{m+1}+O(t^{m+2}),\qquad
+ m\ge2\text{ a fixed power of two},\qquad C_1C_2\ne0 .
+\]
+Suppose one point is distinguished up to $\tau$ by the invariant
+$I=C_1^{m+1}/C_2^m$. This suffices to produce a $\sigma$-invariant
+$G$-orbit on ordered sheets from different translation pairs, as
+we now verify.
+
+By the local inertia calculation in \texttt{positions/reverse.tex},
+inertia is doubly transitive on the $m$ sheets at the selected
+point. Moreover the stabilizer of any sheet outside these $m$
+sheets and their translates remains transitive on the selected
+set. Indeed after a tame base change of degree $m-1$ the local
+extensions take the form $y^m+y=\lambda/\rho$ with
+$\lambda^{m-1}=I$, where $\rho$ is a new parameter. Different
+$I$ give disjoint elementary abelian extensions, since a common
+quadratic subextension would give two equal simple-pole coefficients
+$\alpha\lambda$ with $\alpha\in\mathbb F_m^*$. Only pairwise
+disjointness is needed here.
+
+Let $L$ be the group of permutations preserving each $G$-orbit on
+ordered sheets. Thus $L$ commutes with $\tau$ and is normalized by
+$\sigma$. The inertia action on the selected sheets and their
+translates, extended by the identity elsewhere, lies in $L$.
+For two sheets inside the support use inertia itself, and for one
+inside and one outside use the stabilizer just described.
+Let $J_*$ be generated by the conjugates of this supported subgroup
+under $\langle L,\sigma\rangle$. On translation pairs join any two
+lying in a common support. The connected blocks have common size
+$h\ge m$ by transitivity, and $J_*$ acts doubly transitively on
+each block. To see this, start with a support and enlarge its union
+one intersecting support at a time. A point of the old union outside
+the new support exists since the support sizes agree. Its stabilizer
+is transitive on the remainder of the enlarged union by overlap,
+and the generated action is transitive there including that point.
+
+If $h=2$, the relation of lying over different pairs of the same
+block has outdegree two. A splitting into $G$-orbits would produce
+an orbit of outdegree one, hence the graph of a permutation
+centralizing $G$, contrary to the deck calculation. For $h\ge3$,
+if the block stabilizer in $L$ is transitive on ordered sheets in
+distinct pairs of the block the relation again gives the desired
+orbit. Otherwise label the two sheets at each pair by $\mathbb F_2$.
+The stabilizer of two pairs individually induces a proper subgroup
+of $\mathbb F_2^2$ on their labels, invariant under swapping the
+two factors. Thus it acts by simultaneous flips or the identity.
+The sum $s_{ij}$ of sheet labels in one fixed orbit above ordered
+pairs $i\ne j$ is therefore well defined. An element taking $i,j$
+to $i',j'$ changes $s_{ij}$ by the sum of its two label changes.
+
+Choose labels on one support so its supported subgroup preserves
+them. Then $s_{ij}$ is constant inside, and $s_{it}$ for $t$
+outside is independent of $i$ inside. Consequently $s_{ij}=s_{ji}$
+and $s_{it}+s_{jt}$ is independent of the third pair $t$, first
+for $i,j$ inside the support and then for all $i,j$ by double
+transitivity and the transformation rule. Every triangle thus has
+the same sum $d$ by changing one vertex at a time. Fixing a vertex
+$i_0$ and adding $s_{i_0 i}+d$ to labels at $i\ne i_0$ makes all
+entries equal to $d$. Every element of the block stabilizer now
+flips all labels or none. Each generator of $J_*$ preserves them,
+since proper supports fix some sheets and a full support admits
+its own invariant labeling with constant entries. Two such
+constant-entry labelings differ by a global flip or agree when
+$h\ge3$. It follows that $J_*$ has two orbits of sheets over each
+block, each mapping bijectively to its pairs. Belonging to the
+same $J_*$-orbit in distinct pairs gives one $L$-orbit by
+transitivity on sheets and double transitivity within each
+$J_*$-orbit. This is a $G$-orbit and is preserved by $\sigma$
+because $\sigma$ normalizes $J_*$.
+
+\section{Critical curves and coefficients}
+Put
+\[
+ E=2^{v_2(a-1)},\quad g=\min(E,q),\quad r=\gcd(a-1,b),
+ U=\frac{a-1}{rE},\quad B=\frac br,
+\]
+\[
+ P_0=EU/g,\quad Q_0=qB/g,\quad \Delta=qb^2-a(a-1).
+\]
+Write $p(x)=x/(1+x)$, $V=p(X)$, $W=p(Y)$, $Z=V^aW^b$, $z=p(Z)$.
+The triangular Jacobian gives the two critical curves
+$V^{a-1}W^b=1$ and $W^{a-1}V^{qb}=1$ on the open torus.
+No binary coordinate line is a critical component, so the removed
+loci cause no finite ramification for transcendental $c$.
+On the second curve the reduced branches are
+\[
+ V=v^{P_0},\qquad W=\xi v^{-Q_0},\qquad
+ \xi^{P_0}=\zeta\in\mu_r.
+\]
+Here $\gcd(P_0,Q_0)=1$, so $\zeta$ determines the branch. On it
+\[
+ Z=\xi^b v^{-\Delta/(rg)},\qquad
+ c=\frac{1+Z}{(1+V)^a(1+W)^b},\qquad
+ M=\frac1{(1+W)^{a-1}(1+V)^{qb}}.
+\]
+Omit any branch with $Z=1$ identically. The only zeros of $M$
+are $0,\infty$ of order $qbP_0$ each, and $c$ has order
+$\min(aP_0,bQ_0)$ at both. Thus every place over the target origin
+has the same ratio $\rho$ of orders of $M$ and $c$. This ratio
+survives passage to the normalized image. The shift by $k$ places
+takes the second critical curve onto the first and sends
+$(c,M)$ to $(M,c^q)$. Hence the ratio for the first is $q/\rho$.
+These ratios differ since $q$ is nonsquare, so the two critical
+curves have no common image component with both coordinates
+nonconstant.
+
+Use $t$ for the increment of $Y$ on the fixed curve $F=c$.
+Differentiating gives
+\[
+ X(X+1)F_X=c(X+z),\qquad Y(Y+1)F_Y=c(Y+z),\qquad
+ L_0=\frac{dX/dY}{X(X+1)}=\frac{Y+z}{(X+z)Y(Y+1)} .
+\]
+Indeed $X=z$ identically would imply $(a-1)^2=qb^2$, so $t$
+is a local parameter. In degrees $g,g+1$ the coefficients are
+\begin{align*}
+ C_1/M&=[E=g]\frac{Y+Y^E}{(Y(Y+1))^E}
+              +[q=g](Y+X^q)L_0^q,\\
+ C_2/M&=[E=g]\frac1{(Y(Y+1))^E}+[q=g]L_0^q.
+\end{align*}
+The brackets denote indicators. These expansions follow from
+$Y^{a-1}X^{qb}=(Y+1)^{a-1}(X+1)^{qb}=M$ and the first terms
+$1+t+t^E+t^{E+1}$ of $(1+t)^a$. Dependence on $X$ contributes
+first via the $q$th power of its linear change. For $E=q$ one gets
+\[
+ C_2/M=\left(\frac{X+Y}{(X+z)Y(Y+1)}\right)^q,\qquad
+ C_1/C_2=Y+z^q.
+\]
+The two coefficients are nonzero here since $X\ne Y$ and $W$
+has odd exponent. They are also nonzero for $E<q$. For $E>q$
+they are nonzero unless $z=Y$, since $W$ and $V^q$ have opposite
+exponents. The latter exception requires $\Delta=qb$ and
+$\xi^{b-1}=1$, hence $\zeta=1$ since $r\mid b$. It will be
+treated below.
+
+\section{Separation by the two coordinates}
+Assume $\Delta\ne0$ and put $J=2^{v_2(|\Delta|)}$.
+Choose first the branch $\xi=1$, where translation acts by
+$v\mapsto1/v$. Define
+\[
+ A=(1+v^{-B})^U(1+v^U)^B,\qquad s=v+1/v .
+\]
+Then $M=A^{-rEq/g}$ and $A,c\in K_0(s)$. On this branch the
+pole of $M$ at $v=1$ has the following ratio of signed pole
+orders of $c$ to $M$, scaled by $rEq$, given by
+\[
+ \frac{aE+qb-J}{U+B}.
+\]
+Indeed the orders before taking the ratio are $(aE+qb-J)/g$
+and $rEq(U+B)/g$. This is the unique point on all branches with
+$V=W=1$ because $\gcd(P_0,Q_0)=1$. At any other pole of $M$,
+exactly one of $V,W$ equals one. The four possibilities for the
+scaled ratio are
+\[
+ \frac{aE}{B},\quad\frac{aE-J}{B},\quad
+ \frac{qb}{U},\quad\frac{qb-J}{U}.
+\]
+A drop comes from a zero of $1+Z$, always of order $J/g$.
+Equality with the distinguished ratio requires
+\[
+ \Delta=bJ\qquad\text{or}\qquad \Delta=-rUJ .
+ \tag{*}
+\]
+
+Outside $(*)$ no other branch has the same image. Write
+$L_1=K_0(c,M)$. The places $s=0,\infty$ are each alone over
+their images in $L_1$, by the ratio test and the zero divisor of
+$M$. This also holds over $K_0(c,A)$. Hence
+$[K_0(s):K_0(c,A)]$ divides the order $(U+B)/2$ of the zero
+of $A$ at $s=0$ and the order $UB$ of its pole at infinity.
+These orders are coprime, giving $K_0(s)=K_0(c,A)$.
+Along a branch one has
+\[
+ d\log c=\big(P_0(X+z)+Q_0(Y+z)\big)d\log v.
+\]
+This is nonzero by the coefficient exclusions above, since
+$E>q$ and $z=Y$ would force $\Delta=qb=bJ$.
+Thus $K_0(s)/L_1$ is separable, and $A^r\in L_1$ since a
+power of two of $A^r$ is there. The extension is Galois of odd
+degree dividing $r$, and each automorphism fixes $0,\infty$,
+so is a scaling of $s$.
+
+For any odd $j>1$, the set
+\[
+ S_j=\{v+1/v\mid v^j=1,\ v\ne1\}
+\]
+has sum one, by pairing inverse roots and summing all nonidentity
+roots. The nonzero finite poles of $M$ are $S_U,S_B$ (an index
+one means the empty set), distinguished by multiplicity when
+$U\ne B$. A scaling preserving any nonempty such set is trivial.
+If $U=B=1$, the nonzero finite zeros of $c$ on the $s$-line
+are $S_{|\Delta|/(rJ)}$, nonempty outside $(*)$. Thus
+$L_1=K_0(s)$ and the generic critical fiber contains just a
+translation pair.
+
+We next treat the two equalities in $(*)$ whenever a nonconstant
+fractional linear expression is available. If $\Delta=bJ$ then
+$B\mid a$ by $\gcd(B,U)=1$. Set $h=a/B$, so $qb=hEU+J$.
+Choose a primitive $\zeta\in\mu_r$ if $r>1$. Then
+\[
+ \frac{c^{qr}}{M^h}
+ =\left(\frac{(1+Z)^q}{(1+W)^J}\right)^r
+ =\left(\frac{1+\alpha W}{1+W}\right)^{rJ},
+ \qquad \alpha^J=\zeta^{hg}\ne1 .
+\]
+Indeed $Z^q/W^J=\xi^{qb-J}$ and $\gcd(h,r)=1$.
+If $\Delta=-rUJ$, then $U\mid r$ since $U\mid qrB^2$.
+For $U>1$ choose a primitive $\zeta\in\mu_r$. Now
+\[
+ \frac{c^{EU}}{M^B}
+ =\left(\frac{(1+Z)^E}{(1+V)^J}\right)^U
+ =\left(\frac{1+\alpha V}{1+V}\right)^{UJ},
+ \qquad \alpha^J=\zeta^{gb/U}\ne1 ,
+\]
+where the last root of unity has order $U$.
+
+In either situation let $x$ denote $W$ or $V$ respectively.
+A second generic point with the same $(c,M)$ has a nonconstant
+expression of the same type. Taking roots in the equality makes
+$x'$ a fractional linear function of $x$ fixing $1$. On the
+normalization of any curve of such coincidences the zeros of $M$
+are precisely the places where $x$ is zero or infinite, and the
+same holds for $x'$. Thus the fractional linear function permutes
+$\{0,\infty\}$, so is $x$ or $1/x$. After possible translation,
+$x'=x$. The critical equation makes the other coordinates in
+$V,W$ differ by a constant multiplier, and equality of $M$
+forces that multiplier to be one. Our selected branch is
+nonidentity, so the coefficient exception $E>q$, $z=Y$ is
+absent. This establishes the local test in all cases considered
+in this subsection.
+
+\section{The negative equality with U equal to one}
+Suppose $\Delta=-rJ$, $U=1$. Here $a=Er+1$ and
+$J=aE-qrB^2$. If $E<q$, then $J=E$ and $E^2=qB^2$,
+impossible. Thus $g=q$. Put $s_0=E/q$, $j=J/q$.
+One of $s_0,j$ is one and the other is a power of two $d>1$,
+by parity in $j=as_0-rB^2$. On every branch
+\[
+ V=v^{s_0},\quad W=\xi v^{-B},\quad \xi^r=1,\quad Z=v^j,
+ \qquad c=\big((1+v)^B(1+W)\big)^{-b}.
+\]
+Let $u=p(v)$ and $w=u^d$. If $s_0=1$ then $(X,z)=(u,w)$,
+and otherwise $(z,X)=(u,w)$. In both cases the coefficients give
+$m=q$ and
+\[
+ \mathcal Q=\frac IM
+ =(Y+w^q)^{q+1}\left(\frac{Y+u}{(u+w)Y(Y+1)}\right)^q.
+\]
+Use the logarithmic derivative from \texttt{negative-tie.tex}.
+Since $d\log c=(u+Y)d\log v$ and $dY=Y(Y+1)d\log v$, we obtain
+\[
+ T=\mathcal Q\left(\frac{d\log\mathcal Q}{d\log c}\right)^q
+   =\frac{Y+w^q}{(u+w)^q}\in L_2=K_0(c,M,I).
+\]
+The derivative here is intrinsic to $L_2$ since $K_0(v)/K_0(c)$
+is separable. The only zeros of $c$ are $0,\infty$, of order
+$bB$ each. At both $T$ has pole order $q$, so both points
+are unramified over $L_2$. On $\xi=1$ inversion preserves the
+three functions. Hence $[K_0(v):L_2]=2$ on this branch by the
+degree formula over the image of zero.
+
+To separate it from all other branches, among the poles of $c$
+consider those where $T$ is regular. On every branch only $v=1$
+qualifies, since at any other pole $Y$ has a pole and $u,w$ are
+regular. At $1$ the function
+\[
+ T-1=\frac{Y+u^q}{(u+w)^q}
+\]
+has order $q(d-1)$, independent of $\xi$, since $Y$ has at most
+a simple pole. But the pole order of $c$ is $b(B+1)$ for
+$\xi=1$ and $bB$ otherwise. The distinct ratios rule out a
+common image under $(c,M,I)$. Thus the selected branch supplies
+the pair required by the local test.
+
+\section{The positive equality with r equal to one}
+Suppose $\Delta=bJ$, $r=1$. There is one branch. Write $a=bh$
+so $qb=h(a-1)+J$, and $\gcd(b,h)=1$ since every common divisor
+divides $J$. The formula for $c$ becomes
+\[
+ c=\frac{v^{aP_0}}{(1+v^{P_0})^a(1+v^b)^{hP_0}},
+ \qquad P_0=(a-1)/g,\qquad \gcd(P_0,b)=1.
+\]
+The zeros of $c$ are $0,\infty$ and inversion identifies them
+over $L_2=K_0(c,M,I)$. The following argument treats the three
+coefficient regimes in parallel. In each we exhibit a function
+$T\in L_2$ such that
+\begin{enumerate}
+\item the orders of $T,c$ at zero have greatest common divisor
+dividing $b$,
+\item the pole $v=1$ of $c$ lies alone above its image in $L_2$.
+\end{enumerate}
+If $e$ denotes the index of ramification at zero, then $e\mid b$
+and $[K_0(v):L_2]=2e$. At $1$ the full degree divides the pole
+order $aP_{\rm pow}+hP_0$, where $P_{\rm pow}=2^{v_2(P_0)}$.
+This order is coprime to $b$, so $e=1$. It remains to verify
+the two properties.
+
+\paragraph{Case $E<q$.}
+Here $P_0$ is odd and $Q_0=qb/E$. Use
+\[
+ T=\frac IM=\frac{(Y+Y^E)^{E+1}}{(Y(Y+1))^E},
+ \qquad Y=\frac1{1+v^{Q_0}} .
+\]
+Its order at zero is $Q_0$, and $\gcd(Q_0,aP_0)=b$. At every
+$v^b=1$ the pole order of $T$ is $(q/E)E(E-1)$, while $T$ is
+regular at the other poles of $c$. The pole order of $c$ is
+larger at $1$ than at the other $b$th roots. Hence the ratio of
+orders characterizes $1$.
+
+\paragraph{Case $E=q$.}
+Here $P_0$ is odd, $Q_0=b$, $J/q\ge2$ and
+$z=1/(1+v^{bJ/q})$. From the coefficients and
+$d\log c=(X+Y)d\log v$, the same logarithmic derivative as in
+the negative case gives
+\[
+ T=\frac{Y+z^q}{(X+z)^q}\in L_2.
+\]
+At zero $T$ has order $b$. At $v^b=1$ the function
+$T-1=(Y+X^q)/(X+z)^q$ has order $J-q$ for $v=1$ and $J-1$
+otherwise. At the remaining poles of $c$, where $V=1$ and
+$W\ne1$, $T-1$ is a unit. Thus the ratio of zero order of
+$T-1$ to pole order of $c$ is strictly positive and uniquely
+smallest among the positive ratios at $1$.
+
+\paragraph{Case $E>q$.}
+Now $J=q$, $z=Y$, $P_0=(a-1)/q$ and $Q_0=b$.
+Write $s_0=E/q$. The relation $q(b-1)=h(a-1)$ shows
+$2^{v_2(b-1)}=s_0$. Since $F_Y=0$ along the branch, the
+first change in $X$ on $F=c$ is
+\[
+ \frac{X(X+1)}{X+Y}\frac{Y^{s_0}+Y}{(Y(Y+1))^{s_0}}\,t^{s_0}.
+\]
+This follows by taking the degree $s_0$ coefficient of
+$F(X,Y+t)$ and dividing by $F_X$. Its $q$th power contributes
+in degree $E$. Expanding $F(Y+t,X(t)^q)$ in degrees $E,E+1$
+now gives
+\[
+ \frac{C_2}{M}=\frac1{(Y(Y+1))^E}
+    \left(\frac{X+Y^{s_0}}{X+Y}\right)^q,\qquad
+ \frac{C_1}{C_2}=Y+Y^q .
+\]
+Indeed the terms in $C_1/M$ have common denominator
+$(Y(Y+1))^E(X^q+Y^q)$ and numerator
+$(Y+Y^E)(X^q+Y^q)+(Y+X^q)(Y^q+Y^E)
+=(Y+Y^q)(X^q+Y^E)$.
+Thus $m=E$ and both coefficients are nonzero. Take
+\[
+ T=\frac IM=\frac{(Y+Y^q)^{E+1}}{(Y(Y+1))^E}
+    \left(\frac{X+Y^{s_0}}{X+Y}\right)^q.
+\]
+Its order at zero is $b$. Put $A_0=q(E+1)-2E>0$. At a
+nonidentity $b$th root, $Y$ has a simple pole and $X$ is
+regular, so $T$ has pole order $A_0+q(s_0-1)$. At $1$, put $R_0=2^{v_2(U+b)}$.
+Here $X$ has pole order $s_0$, and
+\[
+ X+Y^{s_0}
+ =\left(\frac{1+v^{U+b}}{(1+v^U)(1+v^b)}\right)^{s_0}
+\]
+has order $s_0(R_0-2)$. Hence the signed pole orders of $T,c$
+at $1$ are respectively
+\[
+ (q-1-R_0)E+q,\qquad hs_0(b+U).
+\]
+The first is nonzero, with exact power of two divisor $q$,
+and is at most $A_0$. Thus the ratio there differs from those at
+nonidentity $b$th roots. At any remaining pole of $c$, namely
+$v^U=1$ away from $1$, only $X$ has a pole, so the signed pole
+order of $T$ is $0$ or $-(E+1)$ according as $Y+Y^q$ is a unit
+or has a simple zero. The pole order of $c$ there is $bhs_0$.
+Equality of nonzero ratios would force $R_0=q$ by comparing
+$2$-adic valuations. But in that case
+\[
+ \frac{E-q}{hs_0(b+U)}<\frac{E+1}{bhs_0}.
+\]
+This distinguishes $1$ and completes the positive case.
+
+\section{Zero difference and conclusion}
+When $\Delta=0$, coprimality gives $a=d^2$, $a-1=qr^2$,
+$b=dr$ with $d,r$ odd coprime. If $r=1$, the product
+$(d-1)(d+1)=q$ forces $d=3$, $q=8$. The triple $(a,b,k)=(9,3,3)$
+is covered by the certified finite theorem in
+\texttt{poles/poles.tex}.
+
+For $r>1$ choose $\zeta\ne1$. Here $V=v^r$, $W=\xi v^{-d}$,
+$\xi^r=\zeta$ and $Z=\zeta^d\ne1$ is constant. The identity
+branch has $c=0$. As in the positive case with $E=q$, the
+logarithmic derivative gives $T=(Y+z^q)/(X+z)^q\in L_2$.
+At $0,\infty$ the two values of $T$ are $Z^{-q},Z^q$.
+These are distinct, and there are no further zeros of $c$.
+Thus $0,\infty$ are each totally ramified over $L_2$. Its field
+index divides $rd^2$, their common order as zeros of $c$, so
+is odd. By L\"uroth's theorem and the two singleton fibers,
+a generator of $L_2$ can be chosen with its only zero at $0$
+and only pole at infinity. It is a constant times a power of
+$v$. Yet no nontrivial scaling preserves $c$, since the two
+disjoint pole sets $v^r=1$ and $v^d=\xi$ have distinct
+multiplicities $d^2,rd$. Thus the index is one. The unordered
+pair of values of $T$ at the two zeros determines $\zeta$ up
+to inversion, since $\gcd(dq,r)=1$. This proves separation
+up to translation.
+
+In every case where the local test was used we now have a
+shift-invariant orbit on ordered sheets in different translation
+pairs. The generic fiber correspondence gives a dominating
+component of the derivative collision preserved by $D$. On that
+component equality of two entries from different pairs in one
+row would propagate to every row by the shift, giving one of
+the excluded relations. The two lists are generic, so entries are
+also nonzero and the first partial derivative in each row is nonzero.
+Normalization by the last of the four columns
+$u,u+\mathbf1,v,v+\mathbf1$ now gives a shift-stable component
+of $U_3$ by the end of \texttt{blocks/blocks.tex}. The inverse
+recovers the divisor from the sum of the first two normalized
+columns. The bound in Theorem~\ref{thm:crit-two} follows from
+the smooth open and fixed point calculation there for $\ell=2$,
+as explained in \texttt{poles/poles.tex}. \hfill$\square$
+
+\begin{corollary}\label{cor:crit-all}
+Let $a,b\ge3$ be odd, $0\le t<n$, $\gcd(n,210)=1$ and
+$n>100\log_2(2a+2b+2)$. Then $X^{a+b2^t}$ is APN exactly in the
+following two cases.
+\begin{enumerate}
+\item $9t\le n$ and the odd part of $a+b2^t$ is Gold or Kasami.
+\item $9(n-t)\le n$ and $b+a2^{n-t}$ is Gold or Kasami.
+\end{enumerate}
+Here the two forms are $2^i+1$ and $2^{2i}-2^i+1$, with $i\ge1$
+coprime to $n$.
+\end{corollary}
+\begin{proof}
+Apply the final corollary proof of \texttt{poles/poles.tex}.
+At either end rotation and removal of powers of two give the
+integer test there since the odd part is below $2^{n/8}$.
+In the interior the circle argument produces $2\le j\le8$,
+$0<u\le n/9$ with $jt\equiv\pm u\bmod n$ and $\gcd(j,u)=1$.
+Rotate and interchange $a,b$ for the negative sign. Use the
+theorem of \texttt{blocks/blocks.tex} for $j\ge3$ and
+Theorem~\ref{thm:crit-two} for $j=2$. With $A=\log_2(2a+2b+2)$
+the logarithm of the squared bound to base two is less than
+$2+48A+4.62n/9<n$, as required.
+\end{proof}
+\end{document}
