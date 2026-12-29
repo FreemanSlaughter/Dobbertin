@@ -1,0 +1,195 @@
+\section{An index-two supplement}\label{sec:small}
+
+It remains to treat $Q=1$, $J=2$. We seek at least
+five letters. In two short lengths the same differential
+calculation suffices. In longer lengths the support of a
+small block would give a low-degree function on a shorter
+path.
+
+\subsection{Two or three edges}
+
+For $L=2,3$ we prove $W>16$. The two calculations for
+$A\ge U+3$ above still apply, since an exceptional case
+there has $c\ge4$ and the arguments use no lower bound on
+$q$ beyond $q\ge2$. They give $W>4A$ or $W\ge P+D$.
+
+For $A\le U-1$ the earlier estimate works with $q=2$
+as a lower bound. Write
+\[
+ S_-=\sum_{l=0}^{L-1}(U-1)^l U^{L-1-l},\qquad
+ W_-=2\big(B(P-2G_0)-2B V^{L-1}-B(B-1)\big)
+                       +P-(4B-2)S_- .
+\]
+Then $W\ge W_-$. If $L=2$ and $B=3$ use~\eqref{lb}
+itself instead. At $A=3$ this gives at least $22$,
+with the smallest right side at $q=2$. At $A=5$ the
+condition $J=2$ forces $q=2$ and gives $52$.
+
+For $A=U+1$ we have $c=2$, $r=B$. In~\eqref{lb} save
+a further $P$ by using the subtraction of $s_0$ in
+$\eta_l\le2s_l-s_0$ from~\eqref{eta}. Over the partial
+segments this saves $P-V^L$ and over the full segments
+it saves $V^L$. Also
+$\Delta_1\le 2D+qP-4G_0$. Indeed on the two full binary
+segments the sum $z_L^2+z_0^q$ vanishes with order at
+least $2s_0$.
+Again the coefficient $B(P-2G_0)-V^L-P$ is positive,
+and the correction is used only for $q=2$. We obtain
+\begin{align*}
+ W\ge W_+={}&2\big(B(P-2G_0)-V^L-P\big)
+      +(A-5)D+2P-(4B-2)S\\
+     &\quad -2(B-1)A^{L-1}-2B(B+1)+4G_0 .
+\end{align*}
+
+For clarity these four polynomials in $B$ have the
+following coefficients on $\binom{B-B_0}{i}$, in order
+starting with $i=0$. They can be checked by successive
+differences. The first column of coefficients exceeds $16$
+and all remaining ones are nonnegative.
+\[
+\begin{array}{ccccrrrr}
+\toprule
+ L&\text{bound}& B_0&i=0&1&2&3&4\\\midrule
+ 2&W_-&5&98&176&108&24&0\\
+ 2&W_+&3&28&234&232&72&0\\
+ 3&W_-&3&74&720&1348&1032&288\\
+ 3&W_+&3&148&2282&3856&2652&672\\\bottomrule
+\end{array}
+\]
+
+\subsection{A gonality obstruction}
+
+\begin{lemma}\label{gon}
+For the generic path $C_j$ of $j$ edges
+$f(z_i,z_{i+1})=c_i$ in positive-first order, the
+geometric gonality is at least
+\[
+      \min\big\{A^j,\ \tfrac{B-1}{2}\min(A,U)^{j-1}\big\}
+                   \qquad(j\ge1).
+\]
+\end{lemma}
+\begin{proof}
+Forget the first slot $z$ and call its successor $w$.
+The projection to $C_{j-1}$ has degree $A$. We show
+that it has no nontrivial intermediate field.
+First leave the first prescribed value $T$ transcendental
+over the function field of the shorter path. The polynomial
+$f(z,w)$ in $z$ is indecomposable even over the algebraic
+closure of that function field. Its finite critical points
+have $p(z)^{A-1}=p(w)^B$ and indices $c$ by the local
+expansion in Lemma~\ref{inertia}. Their values
+$(1+z)^{A-1}(1+w)^{-B}$ are distinct. Indeed equality
+would give equality of the $(A-1)$st powers both of $z$
+and of $1+z$ at two different points, impossible since
+the ratios would be constant roots of unity and $z$ is
+transcendental over $k$.
+Any rational decomposition with both degrees nontrivial
+can be made polynomial by the unique pole. The outer
+polynomial, of odd degree greater than one, has a finite
+critical point. Over that input to the outer polynomial
+there could be only one point of the inner polynomial.
+Its odd index greater than one cannot divide $c$.
+This proves indecomposability, hence primitivity of the
+arithmetic monodromy by L\"uroth.
+
+After adjoining the algebraic closure of the constants
+including $T$, the geometric group is normal in this
+arithmetic group. This is a constant extension, with purely
+inseparable extensions immaterial to the actions.
+The projection now has interior different degree at least
+\[
+ U^{j-1}\big((A-1)B-\min(A-1,cB)\big)
+                     \ \ge\ U^{j-1}(A-1)(B-1).
+\]
+Indeed for one edge the bracket is the intersection count
+of $f_z=0$ with the generic level, including multiplicities,
+by~\cite[Section~2]{signed}. On this level $f_w$ is a
+unit at these points, so the count is the sum of the
+orders of $dw$. The shorter path has degree $U^{j-1}$
+over $w$ and is unramified at the indicated values of $w$.
+They are transcendental over its original coefficient
+field since $T$ is independent. This proves the bound.
+In particular there is inertia in the geometric group
+supported on $c$ points and doubly transitive on them.
+To check this, the other points over that $w$ are simple,
+by the distinct critical values and the nonzero leading
+coefficient of the polynomial. The map to $w$ at the
+critical point has index and different $c$ by the same
+fixed-output calculation as in Lemma~\ref{inertia}.
+The exceptional identity would give $T=1$. The same
+Newton polygon proves double transitivity.
+
+The normal closure of this inertia under the arithmetic
+group is transitive by primitivity, and lies in the
+geometric group. Its supports are connected and all have
+size $c$. A union of overlapping supports built by adding
+one enlarging support at a time carries a doubly transitive
+group generated by the groups so far, fixing the complement.
+Indeed take an old point outside the new support. Its
+stabilizer is transitive on the remaining old points and
+the group on the new support joins these to all new ones.
+The whole union is transitive as well. Consequently the
+geometric group is primitive, as claimed.
+
+Now a nonconstant function of degree $h$ on $C_j$ either
+descends to $C_{j-1}$ or, with the shorter path field,
+generates the full field. In the first case use induction
+and multiply the lower bound by $A$, starting at gonality
+one for $C_0$. In the second case the Castelnuovo--Severi
+inequality gives
+\[
+ g(C_j)-A g(C_{j-1})\le(A-1)(h-1).
+\]
+Equivalently, the image in $C_{j-1}\times\PP^1$ has
+bidegrees $A,h$ and the right genus bound by adjunction,
+since the map is birational onto its image. Comparing
+with Riemann--Hurwitz for the projection of degree $A$
+and the preceding different bound gives
+$h\ge (B-1)U^{j-1}/2$. This proves the induction.
+\end{proof}
+\begin{proof}[Completion of Theorem~\ref{main}]
+Suppose $L\ge4$ and a connected component has at most four
+letters. All have the same size by transitivity of $G$,
+and this size is at least two by Lemma~\ref{inertia}.
+Choose a generic sheet $x$ and a sheet $y$ on another
+letter of its component. The point stabilizer of $x$
+has orbit length at most six on $y$, so
+$[k(x,y):k(x)]\le6$.
+
+Extend constants to $K'=\overline{k(x_0,\ldots,x_{L-1})}$
+and put $Z=x_L$. We get a curve with field $K'(Z,y)$ of
+degree at most six over $K'(Z)$. The coordinates
+$y_0,\ldots,y_{L-1}$ map it to the shorter path of
+$L-1$ edges, with independent prescribed values
+$H_0(x),\ldots,H_{L-2}(x)$.
+This map is nonconstant. Otherwise the pairs of rational
+functions of $Z$ and of $y_L$ in the last two equations
+each generate their own rational field, as in
+\cite[Lemma~6]{signed}. For recall, a proper common
+generator would be polynomial up to a fractional linear
+change by the unique pole of the degree-$A$ polynomial.
+Its degree would be odd, and the two equal poles of the
+other function could not have the same image, since they
+would form one fiber with equal indices. Distinct images
+give three totally ramified points including infinity,
+impossible. Thus $y_L$ would be a fractional linear
+change of $Z$ preserving infinity and $\{0,1\}$,
+so $Z$ or $Z+1$. This forces equality or translation
+of the entire lists by~\cite[Lemma~6]{signed}.
+
+A nonconstant map of curves cannot increase gonality
+from source to target. Indeed, norm $Z-\lambda$ to
+the shorter path field for $\lambda\in K'$. The pole
+divisor has degree at most six by pushforward. Some
+such norm is nonconstant, since otherwise the coefficients
+of the norm polynomial would be constant by interpolation,
+forcing $Z$ algebraic over $K'$. But Lemma~\ref{gon} with
+$j=L-1\ge3$ gives gonality at least nine. Gonality over
+algebraically closed fields is unchanged by enlarging
+the constants, as a rational function of bounded degree
+over an extension specializes to one of the same degree
+on an open set of a finite type parameter space. This also
+follows by spreading out its graph and preserving the finite
+map degree on an open set. We have a contradiction,
+completing the proof.
+\end{proof}

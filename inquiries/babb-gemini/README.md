@@ -70,6 +70,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Joint powers in a cyclic trace bound | [PDF](quartic-progression-powers/powers.pdf) | [Proof and checks](quartic-progression-powers/) | 5 analytic exclusions and 2,249,174 nonzero minors |
 | Fourth moments for four positions | [PDF](quartic-dyadic/dyadic.pdf) | [Proof and checks](quartic-dyadic/) | 11,336,395 boxes, 1,318,911 exact tests and 1,997 witnesses |
 | Short projections of four positions | [PDF](quartic-short-projection/short.pdf) | [Proof and checks](quartic-short-projection/) | 1,929,089 dyadic boxes, 1,969 grid minima and 288 signed slopes |
+| Inertia for two blocks of opposite signs | [PDF](mixed-block-density/mixed.pdf) | [Proof and checks](mixed-block-density/) | 4 polynomial certificates, 12,150 signed settings and 916 local checks |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -172,5 +173,7 @@ Keeping the common power of both lower terms excludes the progression steps 18 a
 The fourth-moment estimate lowers the prime threshold to 1,471 and gives two smaller coefficients, 9.4375 and 10.726, in the lift estimates. The final six supports in the covering argument use weighted contractions verified entirely with integers.
 
 Using a multiplier at most 98 and treating the remaining prime indices individually proves the weight-four classification for every degree at least 6,400,000. The largest product in the last lifting estimate is 6,385,729 at index 19.
+
+For opposite signs and odd absolute coefficients at least three, in fractional order at least three with coprime positive shift, every connected component of the inertia supports contains at least five translation pairs and exceeds the local index by at least two. A gonality argument handles long paths for index two.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

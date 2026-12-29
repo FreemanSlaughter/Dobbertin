@@ -1,0 +1,26 @@
+\section{Arithmetic checks}
+
+The certificate \path{bounds.csv} records the four coefficient
+vectors in Section~\ref{sec:small}. The optional program
+\path{generate.py} takes integer differences. The separate
+standard-library verifier \path{verify.py} checks the table
+in the source against the certificate and evaluates both
+sides of each identity at five distinct rational points.
+All polynomials have degree at most four, so these are
+exact checks.
+
+As additional tests, the verifier accumulates the local
+orders by the pattern of infinity steps and the binary
+prefix length for all odd $3\le A,B\le31$, $2\le L\le9$,
+$1\le u\le5$ with $\gcd(u,L+1)=1$, in both orders.
+There are $12\,150$ settings, including $3\,030$ using
+the gonality comparison.
+Over $\F_2[X]/(X^6+X+1)$ it tests $376$ critical
+expansions and $540$ comparisons of the tied derivative
+brackets. In the latter comparisons it changes the last
+equal-step prescribed value by one and checks the first
+change in the root of the bracket in degree $A-B$.
+At a partial transition it divides the limiting ratio
+out first. These finite tests are independent checks on
+the computations in the proof. The general bounds use
+the preceding symbolic arguments.

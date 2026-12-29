@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Inertia for two blocks of opposite signs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Inertia for two blocks of opposite signs}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Inertia for two blocks of opposite signs\par}
+\vspace{5pt}
+{\large\color{teal} Generic paths and the wild different at their boundary\par}
+\vspace{7pt}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+
+For two blocks of opposite signs the map in a derivative
+calculation has both zeros and poles along the boundary.
+We work on a generic path of the system, counting the
+different at a zero and at a pole together through the
+divisor of a differential. This bounds the size of a
+connected set of letters moved by wild inertia.
+
+\section{The permutation statement}
+
+Let $k=\overline{\F}_2$, $\ell\ge3$, $L=\ell-1$,
+$u\ge1$, $\gcd(\ell,u)=1$ and $q=2^u$.
+Let $a,b$ be odd integers of opposite signs, with
+$|a|,|b|\ge3$. Write
+\[
+ F(z,w)=z^a w^b+(z+1)^a(w+1)^b,\qquad
+ E=2^{v_2(a-1)},\qquad J=\min(E,q).
+\]
+For the moving power $a+b2^t$ with $\ell t\equiv u\bmod n$,
+the reordered system of~\cite{signed} has rows
+\[
+ H_i=F(x_i,x_{i+1}),\qquad 0\le i\le L,
+ \qquad x_{L+1}=x_0^q .
+\]
+Each variable lies in the open $\PP^1\setminus\{0,1,\infty\}$.
+The simultaneous translation $\tau$ adds one in every slot.
+The map $\HH$ of all rows is generically finite separable
+by its triangular Jacobian with nonzero generic diagonal.
+
+Take $G$ to be the monodromy over the function field of the
+target over $k$. Call a geometric generic solution a sheet,
+and an unordered pair of sheets exchanged by $\tau$ a letter.
+Take conjugates in $G$ of a family of subgroups below. Their
+supports on letters define a hypergraph, in which two letters
+in the same support are joined. Including further supports
+can only increase the sizes of its connected components.
+
+\begin{theorem}\label{main}
+There are inertia subgroups of $G$ with two nontrivial
+orbits of sheets $T,\tau T$, each of size $J$. Each subgroup
+acts doubly transitively on its $J$ letters and contains
+a $(J-1)$-cycle there when $J>2$.
+For the family in Lemma~\ref{inertia} and all its $G$-conjugates,
+every connected component on letters has size at least
+\[
+                      \max\{5,J+2\}.
+\]
+The assertion persists on adjoining conjugates by a
+normalizer of $G$ commuting with $\tau$, including the
+action induced by the shift on the generic target.
+\end{theorem}
+
+The shift acts here after undoing its action on the target
+by a field automorphism, as in~\cite[proof of Theorem~1]{signed}.
+Only the size of a connected component is asserted.
+The argument will use a separable map of one curve and,
+for certain cases of index two, the gonality of a shorter
+path.
+
+\input{path}
+\input{boundary}
+\input{sum}
+\input{small}
+\input{checks}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{signed} \emph{Signed blocks at higher fractional orders},
+\path{inquiries/babb-gemini/signed-blocks/}.
+\bibitem{blocks} F. Slaughter, \emph{Two moving blocks},
+\path{blocks/}.
+\end{thebibliography}
+\end{document}

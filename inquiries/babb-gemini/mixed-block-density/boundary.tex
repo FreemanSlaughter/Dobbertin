@@ -1,0 +1,254 @@
+\section{Differentials and boundary points}\label{boundary}
+
+Put the positive exponent first, writing $A$ for it and
+$-B$ for the other exponent. For $a<0$ reverse the path
+and its prescribed values. Denote the new coordinates by
+$z_0,\ldots,z_L$. Then
+\[
+ f(z,w)=z^A w^{-B}+(z+1)^A(w+1)^{-B},\qquad
+ \Phi=f(z_L^Q,z_0^R),
+ \qquad (Q,R)=
+ \begin{cases}(1,q)&a>0,\\(q,1)&a<0.\end{cases}
+\]
+All consecutive path rows use $f$ in that order. Use
+\[
+\begin{gathered}
+ U=2B,\quad V=B+1,\quad c=2^{v_2(A-1)},\quad d=2^{v_2(B+1)},\\
+ P=U^L,\qquad D=A^L,\qquad G_0=B^L,\qquad
+ S=\sum_{l=0}^{L-1} A^l U^{L-1-l}=\frac{P-D}{U-A},\\
+                     r=\gcd(A-1,B),\qquad g=\gcd(A,B).
+\end{gathered}
+\]
+The projections to $z_0,z_L$ have degrees $P,D$ respectively
+by successive solution on the open. The use of $c$ here
+is distinct from the indexed prescribed values $c_i$.
+
+Write $\partial C$ for the boundary and $\Delta_1$ for
+the exceptional open contribution in Lemma~\ref{inertia}.
+All poles lie on the boundary and no boundary point is
+in a selected fiber. At a pole of order $e$ the different
+exponent is $\ord(d\Phi)+2e$, by differentiation of
+$1/\Phi$. At all other points it is $\ord(d\Phi)$. Hence
+\begin{equation}\label{diff}
+          2M-\Delta=-\sum_{\partial C}\ord(d\Phi)-\Delta_1.
+\end{equation}
+In particular a finite nonzero boundary value needs no
+classification as a branch value.
+
+If a negative slot approaches a binary value $\beta=0,1$,
+the preceding slot must approach $\beta$ to avoid a pole.
+If a negative slot approaches infinity the preceding one
+must approach infinity to avoid zero. Thus the boundary
+is a nonempty initial segment $z_0,\ldots,z_l$ all at
+the same binary value, or all at infinity, with the
+remaining slots open. Call the segment partial if $l<L$.
+At a place write $s_i>0$ for the order in the local
+coordinate of a boundary slot.
+
+\subsection{Binary segments}
+
+Each of the first $l$ rows gives $A s_i=B s_{i+1}$,
+since one term tends to one and the other must be a unit.
+For each fixed continuation the sums of $s_0,s_l$
+are $B^l,A^l$, respectively, and the number of places
+is $g^l$. Indeed the leading relation is
+$Z_i^A=(1+c_i) Z_{i+1}^B$ in the translated binary
+coordinates $Z_i$, with the coefficient a nonzero constant
+in the local field. Solving forward uses a tame
+$B$th-root extension and solving backward a tame $A$th-root
+extension. More precisely the leading exponent ratio
+in lowest terms is $A/g$ over $B/g$ and the lifted roots
+are simple after that substitution. Iterating, the
+ramification index over $Z_0$ is exactly $(B/g)^l$,
+since a denominator this large is needed for $Z_l$ and
+the substitutions suffice. In particular $s_0,s_l$ are odd.
+
+For a partial segment the first open coordinate has
+$B$ choices by the transition row, all separable. Both
+partials of this row are nonzero. Each subsequent edge has
+$U$ choices, with nonzero partials by independence of its
+prescribed value. Indeed each new value is transcendental
+over the preceding transition and open data.
+Thus $\ord(dz_L)=s_l-1$. Differentiating $\Phi$ gives
+\[
+ \ord(d\Phi)+1=-BRs_0+
+ \begin{cases} s_l&Q=1,\\0&R=1.\end{cases}
+\]
+For the full binary segments differentiation gives, for
+the two cases respectively, the lower bound on the sum
+of $-\ord(d\Phi)$
+\[
+          2(g^L-D)\quad(Q=1),\qquad
+          2(g^L-G_0)\quad(R=1).
+\]
+In fact at a place on a full segment
+\[
+ \ord(d\Phi)+1
+     =\min\{A Qs_L-B R s_0,\ s_*\},\qquad
+ s_*=\begin{cases}s_L&Q=1,\\s_0&R=1.\end{cases}
+\]
+There is no cancellation at equal orders. In the leading
+coefficients $\gamma_i$ of the binary coordinates,
+$\gamma_L^{B^L}/\gamma_0^{A^L}$ is a nonconstant
+monomial in the independent $1+c_i$. Equality of orders
+and cancellation would impose a second relation
+$\gamma_L^{(A-1)}/\gamma_0^{B R}=1$ or
+$\gamma_L^{A Q}/\gamma_0^{B+1}=1$, respectively.
+Its exponents would be proportional to those in the first
+relation, since both have zero order. This is impossible.
+
+\subsection{Infinity segments}
+
+Here write $Z_i=1/z_i$ and $\eta_i=1+\ord(dZ_i)$.
+In two consecutive boundary slots with local coordinates
+$X,Y$ the equation is
+\[
+         Y^B\big((1+Y)^B+(1+X)^A\big)=c_i X^A(1+Y)^B.
+\]
+For $A>B$ either the orders are equal with $Y\sim X$,
+or $s_{i+1}/s_i=(A-1)/B>1$. For $A\le B$ the only
+possibility is $s_{i+1}/s_i=A/(B+1)<1$.
+These alternatives follow by comparing the linear terms
+and using that $A-B$ is even.
+For an increasing step the leading relation is
+$Y^B\sim c_i X^{A-1}$, and for a decreasing step it is
+$Y^{B+1}\sim c_i X^A$. For fixed continuation the
+sums of $s_0,s_l$ over the segment are
+\begin{equation}\label{total}
+                     V^l,\qquad A^l .
+\end{equation}
+Indeed if $A>B$, solve forward. The equal step has
+one simple lift after division by $X$ in the bracket.
+The increasing step has $B$ simple lifts over a tame
+$B$th-root field. Thus $s_0$ is odd, and for a specified
+pattern with $j$ increases the sums are $B^j,(A-1)^j$.
+If $A\le B$, solve backward with $A$ simple lifts over
+a tame $A$th-root field, so $s_l$ is odd.
+These counts can also be read as numbers of embeddings over
+the chosen endpoint local field, each place counted with
+its ramification index. All implicit lifts here and at
+the binary points are in the open generically, so describe
+branches on the normalization.
+
+For two successive infinite coordinates with orders $s,t$
+the orders of $f_z,f_w$ are respectively
+\begin{equation}\label{partials}
+ -(A-1)s+B t+\min(c s,t),\qquad
+ -A s+(B+1)t+\min(s,d t).
+\end{equation}
+Indeed the two derivative brackets have first terms
+$X^c+Y$ and $X+Y^d$. A tie would require an increasing
+or decreasing step, and then cancellation contradicts
+its leading relation with the independent $c_i$.
+By implicit differentiation,
+\[
+ (\eta_{i+1}-t)-(\eta_i-s)=\min(c s,t)-\min(s,d t).
+\]
+Starting at the tame end, this gives
+\begin{equation}\label{eta}
+\begin{array}{rll}
+ A>B:&\eta_0=s_0,&0\le\eta_l-s_l\le s_l-s_0,\\
+ A\le B:&\eta_l=s_l,&0\le\eta_0-s_0\le s_0-s_l.
+\end{array}
+\end{equation}
+
+For a partial segment the next coordinate $w=z_{l+1}$
+has $B-1$ possible limits, with $p(w)$ tending to a root
+$\alpha\ne1$ of $\alpha^B=1$. The transition equation
+\[
+         (1+Z_l)^A p(w)^B=1+c_l Z_l^A w^B
+\]
+gives a unique simple lift for each, with
+$\ord(w-w(0))=s_l$ and $\ord(dw)=\eta_l-1$.
+Each subsequent step has $U$ choices with both partials
+nonzero by independence. Thus $\ord(dz_L)=\eta_l-1$.
+Direct differentiation gives
+\begin{equation}\label{part}
+ \ord(d\Phi)+1=BRs_0+
+ \begin{cases}
+     \eta_l+\lambda&Q=1,\\
+     \eta_0-s_0+\lambda&R=1 .
+ \end{cases}
+\end{equation}
+Here $\lambda$ vanishes unless $l=L-1$ and respectively
+$\alpha^{A-1}=1$ or $\alpha^A=1$, so at most $r-1$ or
+$g-1$ of the limits contribute. It is the order of one of
+the brackets
+\[
+      1+p(z_L)^{A-1}(1+Z_0)^{BR},\qquad
+      1+p(z_L)^{AQ}(1+Z_0)^{B+1}.
+\]
+For the contributing limits it equals
+$\min(c s_l,R s_0)$ or $\min(Q s_l,d s_0)$, respectively,
+subject to the correction below.
+
+For a full infinity segment, the same calculation gives
+\begin{equation}\label{full}
+ \ord(d\Phi)+1=BRs_0-AQ s_L+
+ \begin{cases}
+    \eta_L-s_L+\lambda&Q=1,\\
+    \eta_0-s_0+\lambda&R=1.
+ \end{cases}
+\end{equation}
+Here $\lambda$ is always the order of the corresponding
+bracket, with the same minimum formula for $l=L$ subject
+to the same correction.
+
+\paragraph{The correction at equal orders.}
+A tie in either minimum with at least one unequal step
+cannot cancel. Indeed the leading coefficient of $Z_l$
+raised to the product of the denominators in the unequal
+steps is the corresponding power of the leading coefficient
+of $Z_0$ times a nonconstant monomial in the independent
+$c_i$. This follows by the leading relations above, using
+the denominators $B$ or $B+1$ without reduction. At the
+partial transition $p(w)/\alpha=1+Z_l+\cdots$ in the
+variable $Z_l$, giving the same leading comparison as for
+an infinite endpoint.
+As in the binary calculation a cancellation at a tie would
+annul a nonzero power of the resulting monomial minus one.
+
+Thus the only possible correction is at $A>B$ when all
+$l$ steps are equal and $q=c$ or $q=d$, respectively.
+Such a segment has a single place per continuation,
+$s_0=1$, and $l\ge1$ in either use. There
+\[
+                         \lambda\le q(A-B).
+\]
+To see this, take the $q$th root of the bracket. Its
+exponent of $p(z_L)$ is odd. The last equality step
+determines $Z_l$ by
+\[
+ (1+Z_l)^B=(1+Z_{l-1})^A
+         + c_{l-1} Z_{l-1}^A Z_l^{-B}(1+Z_l)^B .
+\]
+Consequently the first dependence on $c_{l-1}$ in $Z_l$
+in parameter $Z_0$ is a nonzero linear term in degree
+$A-B$, since $Z_l\sim Z_{l-1}\sim Z_0$.
+The partial transition, if present, has nonzero linear
+coefficient, and $c_l$ is new. Thus the $q$th root has
+a nonzero coefficient in degree $A-B$ if it did not
+already have a lower nonzero term. This proves the
+bound. We allow the entire $q(A-B)$ as an addition to
+the estimates using the minimum.
+
+\subsection{The exceptional open points}
+
+By Lemma~\ref{inertia}, when $Q=1$ the exceptional case is
+$A-1=cB$ and its equation is $z_L^c=z_0^q$. When $R=1$
+it is $B+1=dA$ and its equation is $z_L^q=z_0^d$.
+Each exceptional point has different exponent $J$ and
+contributes at least $J$ to the zero divisor of the sum of
+the two sides of the corresponding equation. The two sides
+are distinct rational functions by their degrees, since
+$D/P=(A/(2B))^L$ is not a power of two unless $A=B$,
+which is impossible in either exceptional case.
+The degrees of their pole divisors therefore give
+\begin{equation}\label{exception}
+  \Delta_1\le
+  \begin{cases}
+     cD+qP& Q=1,\quad A-1=cB,\\
+     qD+dP& R=1,\quad B+1=dA,\\
+     0&\text{otherwise}.
+  \end{cases}
+\end{equation}

@@ -1,0 +1,116 @@
+\section{Summing the different}
+
+Set $W=2M-\Delta$ and $t_+=\max(t,0)$ for real $t$.
+For partial binary segments with endpoint $l$ the number
+of continuations including both binary values is $U^{L-l}$.
+For partial infinity segments it is
+$(B-1)U^{L-1-l}$. Thus the terms proportional to $BRs_0$
+in the sum of $-\ord(d\Phi)$, taking the full infinity
+segments too, contribute in total
+\[
+ UR(P-G_0)-BR(P-V^L)-BR V^L=BR(P-2G_0).
+\]
+The full binary segments are counted separately.
+In changing from $\ord(d\Phi)+1$ to $\ord(d\Phi)$,
+keep only $P$ of the places, namely those with partial
+binary segments of length one.
+
+\subsection{Negative coefficient first}
+
+Here $R=1$. The error from $\eta_0-s_0$ for partial
+infinity segments is at most $P-V^L$ by~\eqref{eta}.
+In~\eqref{full} the two error terms sum to at most
+$V^L+qD$ before the correction. The partial bracket
+costs at most $(g-1)q A^{L-1}$, and we add at most
+$gq(A-B)_+$ for all corrections. The full binary
+segments contribute at least $-2G_0$.
+Keeping the saved $P$ gives the convenient estimate
+\[
+ W\ge BP-2(B+1)G_0+
+ q\big((A-1)D-(g-1)A^{L-1}-g(A-B)_+\big)-\Delta_1.
+\]
+In the ordinary case $\Delta_1=0$, the first two terms
+have nonnegative sum since $L\ge2$, $B\ge3$.
+For $A\le B$ the parentheses are at least
+$(A-1)(1-1/A)D$. For $A>B$ they are at least
+$(A-3)D$ since $g\le A$ and $L\ge2$, and then $A\ge5$.
+In the exceptional case $B+1=dA$ we have
+$g=1$, $B\ge5$, $d\le(B+1)/3$.
+Thus $(B-d)P\ge2(B+1)G_0$, and~\eqref{exception}
+leaves at least $q(A-2)D$. In all cases
+\[
+               W\ge 9q>4\max\{4,J+1\}.
+\]
+This proves the required bound for this order by~\eqref{goal}.
+
+\subsection{Positive coefficient first, index at least four}
+
+Here $Q=1$, $q,c\ge4$ and $A\equiv1\bmod4$.
+The partial binary error is $U S$. For partial infinities
+the terms in $\eta_l$ cost at most $2(B-1)S$ by
+\eqref{eta}, and their bracket terms before correction
+at most $(r-1)\min(c A^{L-1},q V^{L-1})$.
+The two errors in~\eqref{full} cost at most $D+qV^L$
+before correction. There are at most $r$ corrections,
+and the full binary loss is at most $2D$.
+The resulting lower bound, valid also if $J=2$, is
+\begin{align}
+ W\ \ge\
+ &Bq(P-2G_0)+(A-3)D-qV^L+P-(4B-2)S-\Delta_1
+ \label{lb}\\
+ &\quad-(r-1)\min(c A^{L-1},q V^{L-1})
+       -\ind_{\{q=c\}}\,qr(A-B)_+ .\notag
+\end{align}
+
+\paragraph{Case $A\le U-1$.}
+Here $\Delta_1=0$ and
+$S\le P-(U-1)^L$ by the sum defining $S$.
+Use $r\le B$ and discard $(A-3)D$. This gives
+\[
+ W\ge q\big(B(P-2G_0)-2B V^{L-1}-B(B-1)\big)
+                   +P-(4B-2)\big(P-(U-1)^L\big).
+\]
+The coefficient of $q$ exceeds four already at $L=2$
+and increases with $L$, since the positive term grows
+faster than each subtracted term. To obtain $W>4(q+1)$
+it suffices to put $q=4$ and prove
+\[
+ 3P+(4B-2)(U-1)^L >
+      8B G_0+8B V^{L-1}+4B(B-1)+20.
+\]
+Both bases on the left exceed those on the right.
+At $L=2$ the difference is
+$8B^2(B-3)+8B-22>0$.
+
+\paragraph{Case $A\ge U+3$, ordinary.}
+There is no intermediate case by the congruence of $A$.
+Now $S\le D/3$ and
+$B(P-2G_0)-2B V^{L-1}>0$ as above.
+For a correction use $q=c\le A-1$.
+The remaining lower bound for $W$ is at least
+\[
+          P+\left(A-3-\frac{4B-2}{3}\right)D-AB(A-B).
+\]
+Put $A=2B+3+t$. Since
+\[
+  \left(t+\frac{2B+2}{3}\right)A-B(A-B)
+    \ \ge\ (B^2+B+6)/3>4
+\]
+by expansion in $t\ge0$, this exceeds $4A\ge4(J+1)$.
+
+\paragraph{Case $A=cB+1$.}
+Use the first argument of the minimum in~\eqref{lb}.
+Even after~\eqref{exception} the coefficient of $q$ away
+from the correction is positive, since
+$B(P-2G_0)-V^L-P>0$ already at $L=2$ and the term
+$(B-1)P$ grows fastest.
+The bracket term costs at most $(B-1)D/B$
+and the correction costs at most $cB(A-B)\le D$.
+Hence
+\[
+ W\ge P+\left(A-3-\frac{4B-2}{3}-c-\frac{B-1}{B}-1\right)D.
+\]
+The coefficient of $D$ is at least one, since its
+minimum at $c=4$, $B=3$ is one. This again gives
+$W>4(J+1)$. Thus~\eqref{goal} proves the bound for all
+$J\ge4$.

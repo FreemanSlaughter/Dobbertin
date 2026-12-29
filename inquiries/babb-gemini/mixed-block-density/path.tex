@@ -1,0 +1,204 @@
+\section{A generic path and the chosen inertia groups}
+
+Let $c_0,\ldots,c_{L-1}$ be independent indeterminates over $k$.
+Work over $K=\overline{k(c_0,\ldots,c_{L-1})}$ and set
+$H_i=c_i$ for $0\le i<L$.
+Denote the smooth projective model by $C$ and put
+$\Phi=H_L$.
+
+\begin{lemma}\label{path}
+The path of the first $L$ equations is geometrically integral
+and smooth on the open. Each coordinate is a separable
+function on $C$.
+\end{lemma}
+\begin{proof}
+We induct on the number of edges. Start with a single variable
+$z$ on $\PP^1$. At any stage let $z$ be the terminal coordinate
+on the current curve $C_0$ over the algebraic closure of the
+earlier coefficient field. To adjoin the next edge, use the
+rational function $F(z,w)$ on $C_0\times\PP^1_w$. The extension
+over that function is separably generated since $F_w\ne0$.
+If its relative algebraic closure is nontrivial, the associated
+curve is dominated by a rational curve by restricting to a
+general fiber in $w$. By L\"uroth we obtain $F=f(G_0)$ for
+a separable rational function $f$ of degree greater than one.
+
+Over each ramified input to $f$, take a component of its fiber
+under $G_0$ dominating $C_0$. Such a component exists by
+restricting to the generic $\PP^1_w$. It must have multiplicity
+greater than one in the corresponding fiber of $F$. It cannot
+lie on the open, since $dz\ne0$ there generically along this
+component and the two partials of $F$ vanish simultaneously
+only at constant pairs. Indeed, with $p(z)=z/(z+1)$,
+the two equations are
+\[
+ p(z)^{a-1}p(w)^b=p(z)^a p(w)^{b-1}=1.
+\]
+They imply $p(z)=p(w)$ of order dividing $|a+b-1|\ne0$.
+The contracted boundary sections in $w$ have odd orders
+and values zero or infinity, by direct inspection.
+Consequently $f$ is tame and branched only over zero and
+infinity. Riemann--Hurwitz forces total ramification over
+both, contradicting a reduced horizontal divisor of
+$1+p(z)^a p(w)^b=0$ in the zero fiber of $F$.
+This proves integrality of the new geometric generic level.
+Its earlier coordinates remain separable by the nonzero
+partial $F_w$, and the new one is separable by $F_z\,dz\ne0$
+on the original surface at the generic point.
+
+For smoothness, among the $2L$ partials of the consecutive
+rows at most one can vanish at an open point. Two equations
+from the same edge have codimension two by the preceding
+calculation. Equations from distinct edges have no common
+divisor, since neither has a single-variable factor in the
+open. Codimension two contradicts the $L$ independent
+values of the rows. The bidiagonal Jacobian then has full
+row rank. These arguments apply at every stage.
+\end{proof}
+
+\begin{lemma}\label{inertia}
+Select the values of $\Phi$ where an open point lies on
+a branch of $F_z(x_j,x_{j+1})=0$ on which $H_j$ is
+nonconstant. Each inertia group at a selected value has
+the orbit and cycle properties in Theorem~\ref{main}.
+Every ramified point outside these fibers is either a
+boundary point or an open point in the last row with
+\[
+            a-1=-Eb,\qquad x_0^q=x_L^E,\qquad\Phi=1 .
+\]
+At such an open point the different exponent is $J$.
+\end{lemma}
+\begin{proof}
+Ramification on the open is equivalent to the vanishing of
+the full Jacobian determinant, hence of one of the displayed
+partials. An open point where one vanishes is generic over
+$k$ on its branch by transcendence degree. The parametrization
+in~\cite[Section~2]{signed} gives the critical value as
+\[
+ (1+v^R)^{1-a}(1+\lambda v^{E P_0})^{-b},
+ \qquad r=\gcd(a-1,|b|),\quad R=|b|/r,\quad
+ P_0=|a-1|/(Er),\quad \lambda^{|b|}=1 ,
+\]
+with $p(z)=v^R$ and $p(w)=\lambda v^{E P_0}$.
+Here $\gcd(R,E P_0)=1$ and the distinguished class
+$\lambda^R=1$ can be represented by $\lambda=1$.
+Cancellation to a constant requires equal zero sets of the
+two bases, so $R=P_0=1$ and $\lambda=1$.
+This gives precisely the exceptional condition in the
+statement, impossible for $j<L$.
+
+For every branch with nonconstant critical value the
+generic target on its image has just two critical points
+in the open, exchanged by $\tau$. We detail why
+\cite[Lemmas~6--9]{signed} apply to all these branches.
+Rational recovery on the same row is Lemma~6 there.
+Lemma~7 separates each nondistinguished image from every
+other row. Among the distinguished branches only images
+in different rows could still coincide. Such a coincidence
+would fix a hypersurface under $S^h$ for $0<h<\ell$,
+where $S$ shifts the list with the $q$th power at the wrap.
+Iterating the pullback of its reduced equation would give
+an integer $d$ with $d^\ell=q^h$, impossible.
+Dominance on omitting any target row uses only the
+nonconstant critical value in Lemma~8 there, by solving
+outwards on the broken cycle. All other hypotheses for
+the boundary exclusion in Lemma~9 there therefore hold.
+In particular there is no boundary point in a selected
+fiber, even when the projection of the critical image to
+the first $L$ rows is inseparable. The final row has
+a nonconstant critical branch, since
+$|a-1||b|-\min(|a-1|,E|b|)>0$.
+For a final-row critical point the transversality calculation
+of~\cite[Lemma~8]{signed} gives index and different $J$.
+It holds also for the constant critical value, since it
+uses only the free intermediate slot and the two partials
+on the adjacent edges. Specifically, the product of
+$R_i=F_z/F_w$ on the first $L$ rows varies with an
+intermediate ratio coordinate. The two factors involving
+that slot have, up to constants in it, the product
+\[
+ \frac{(1+P^{a-1}V^b)(1+V^{a-1}W^b)}
+ {(1+P^a V^{b-1})(1+V^a W^{b-1})}
+\]
+in consecutive ratio coordinates $P,V,W$, of order $1$
+or $-1$ at $V=0$. In particular the reduced equation of the
+critical branch is transverse to the path also in this case.
+
+For $j<L$ we give the local argument as in~\cite{blocks}.
+Use the increment $T$ of $x_0$ as parameter, all partials
+except the specified one being units. Put $z=x_j$,
+$w=x_{j+1}$ and
+\[
+ Z=\frac{w(w+1)(z^E+z)}{(z+w)(z(z+1))^E}.
+\]
+Solving the critical edge at fixed output gives a leading
+increment in $w$ of $Z$ times the $E$th power of the
+increment in $z$. Indeed the coefficient of degree $E$
+in $F(z+T,w)-F(z,w)$ is
+$z^{a-1}w^b(z^E+z)/(z(z+1))^E$, using
+$(1+X)^a=(1+X)(1+X^E)^{(a-1)/E}$ for either sign.
+The ordinary transfers multiply leading coefficients by
+$R_i$. The index at the final output is therefore
+$J$, since when $E=q$ cancellation would require
+\[
+               Z\prod_{i>j} R_i\prod_{i<j}R_i^q=1,
+\]
+excluded by the same free-slot variation around the
+noncritical path with the indicated Frobenius powers.
+The different exponent is $E$. Indeed on the critical
+edge the first possible coefficient of the increment of
+$p(z)^{a-1}p(w)^b$ occurs in degree $E$ and equals
+\[
+ \frac1{(z(z+1))^E}+\frac{Z}{w(w+1)}
+      =\frac{w+z^E}{(z+w)(z(z+1))^E}\ne0.
+\]
+An identity $w=z^E$ would be the constant branch.
+Implicit differentiation of the remaining rows proves the
+different assertion.
+
+Write $\delta$ for the different exponent at a selected
+point. We can arrange that through degree $\delta$ the
+nonconstant terms of the local map $f(T)$ have only
+powers of two as degrees. This is immediate if $\delta=J$.
+Otherwise $j<L$ and $q<E$. With the last two inputs
+frozen at the point, replace $T$ by the $q$th root of
+$F(x_L,x_0^q+T^q)-F(x_L,x_0^q)$, a parameter since
+$F_w\ne0$. The displacement of $x_L$ begins in degree
+$E$, proving the assertion.
+
+The local field of one sheet has $J-1$ other local sheets
+given by the positive-valuation roots of
+$(f(T+W)-f(T))/W$. The endpoint coefficients have
+valuations $\delta,0$ in degrees $0,J-1$. In degree
+$i-1$ for $1<i<J$ the valuation is at least
+$\delta+1-i$, strictly above their segment.
+All these roots thus have valuation $\delta/(J-1)$,
+of denominator $J-1$. They form one orbit under the point
+stabilizer, and generate a tame extension of degree $J-1$
+on adjoining any one root. This extension is cyclic since
+the residue field is algebraically closed.
+The two ramified points are translates and are defined over
+the algebraically closed coefficient field. This proves
+the asserted orbit and cycle properties. Finally the
+monodromy over $K(\Phi)$ acts on the full set of sheets
+as a subgroup of $G$, by extension of constants. Boundary
+points cannot appear over a transcendental final value
+since they form a finite set over $K$.
+\end{proof}
+
+Let $M=\deg\Phi$, and let $\Delta$ be the sum of the different
+exponents over the unselected values, including the
+exceptional open points. Let $m$ be the size of an orbit
+of the normal subgroup of the path monodromy generated by
+the selected inertia groups. The orbits all have the same
+size by Lemma~\ref{path}. Their intermediate cover has outer
+degree $M/m$ and is unramified over the selected values.
+Riemann--Hurwitz and transitivity of the different give
+\begin{equation}\label{goal}
+             2M-\Delta\le 2m.
+\end{equation}
+An orbit meets at least $m/2$ letters. Each step by an
+inertia generator moves a letter only within its own
+support. Thus $2M-\Delta>4h$ implies components of more
+than $h$ letters, already using the path monodromy for
+conjugation.
