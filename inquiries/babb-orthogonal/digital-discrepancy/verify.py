@@ -601,6 +601,8 @@ def main():
     write = len(sys.argv) == 2
     check_masks()
     check_profiles()
+    import minimum
+    minimum.verify()
     first_counterexample()
     rows, bins = layer_records()
     compare("layers.csv", "n d f lambda bits terms coarse_slope coarse_gap slope gap fixed_gap",

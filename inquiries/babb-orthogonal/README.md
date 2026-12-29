@@ -60,7 +60,13 @@ every dimension from 31 through 257. Theorem 9 and Proposition 10 yield
 [four fourth- or fifth-bit obstructions](digital-discrepancy/layers.csv).
 Proposition 11 and Theorem 12 apply proper subfields to high-weight
 units, including four explicit examples in dimensions 51 and 57.
-Detecting small valuation alone does not settle the APN question.
+[Proposition 13 and Theorem 14](digital-discrepancy/minimum.tex) use
+triple sums of minimizing masks. The powers $13/3$, $3\cdot2^{k-1}-1$
+and $2^{2u+1}-2^{u+1}+1$ with $u=\lfloor n/4\rfloor$ have
+$\lambda=k+1$ in every odd degree from five on. Each is APN exactly
+at five and seven in this range. The [finite graph proof](digital-discrepancy/minimum.py)
+checks matrix recurrences for all lengths. Detecting small valuation
+alone does not settle the APN question.
 
 ## Trace correlations and formal Walsh spectra
 

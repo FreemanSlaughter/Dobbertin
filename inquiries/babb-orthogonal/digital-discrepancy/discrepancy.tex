@@ -43,7 +43,9 @@ small directed graphs with independently reproducible integer certificates.
 A higher-precision Jacobi calculation gives four APN exclusions, with
 four high-weight applications by restriction. All statements about almost
 bent powers keep a necessary distinction. Divisibility of the Walsh spectrum
-alone can admit powers that fail APN.
+alone can admit powers that fail APN. In Section~\ref{minimum}
+we use triples of minimum masks to prove this for three families
+in every odd degree from nine on.
 
 \section{The digital test and its limits}\label{notation}
 Put $q=2^n$, $M=q-1$ with $n\ge3$. Throughout $d$ is a unit modulo $M$.
@@ -925,11 +927,19 @@ carry choice can improve the incumbent. It checks every improving
 mask by a separate full modular product. This argument applies to
 nonempty proper masks and unit exponents, which preclude $U+V=M$.
 
+\input{minimum}
+
 \begin{thebibliography}{9}\raggedright
 \bibitem{walsh} F. Slaughter, \emph{Walsh residues and the APN test},
 research draft, \texttt{walsh/walsh.tex} and \texttt{walsh/second.tex}.
 \bibitem{ratios} F. Slaughter, \emph{Scaling Gold ratios by spectral duality}, research draft, \texttt{gold-duality/selfdual.tex}.
 \bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents},
 research draft, \texttt{templates/templates.tex}.
+\bibitem{ll} G. Leander and P. Langevin,
+\href{https://www.researchgate.net/publication/355683005_ON_EXPONENTS_WITH_HIGHLY_DIVISIBLE_FOURIER_COEFFICIENTS_AND_CONJECTURES_OF_NIHO_AND_DOBBERTIN}{\emph{On exponents with highly divisible Fourier coefficients and conjectures of Niho and Dobbertin}},
+SAGA, Papeete, 2007, Conjecture~2 and Theorem~1.
+\bibitem{llslides} G. Leander and P. Langevin,
+\href{https://langevin.univ-tln.fr/recherche/slides/dobbconj.pdf}{\emph{On Dobbertin's conjecture}},
+SAGA, Papeete, May 2007, slide~26.
 \end{thebibliography}
 \end{document}
