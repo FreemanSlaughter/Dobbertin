@@ -1,0 +1,1463 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Derivative densities for two negative blocks}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Derivative densities for two negative blocks}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Derivative densities for two negative blocks\par}
+\vspace{5pt}
+{\large\color{teal} A boundary calculation, both permutation signs and exact leading terms\par}
+\vspace{7pt}
+
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\AS}{\wp}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\OO}{\mathcal O}
+
+For two negative odd coefficients we determine the permutation
+group governing derivative fibers. A single congruence test
+determines the remaining sign in each degree. We give sharp
+upper and lower bounds on the leading proportions for odd
+fibers and exact double fibers respectively. We include the case of equal
+coefficients and the two single bits with negative signs. In one
+of those cases two boundary points have larger different than the
+general formula gives.
+
+\section{The distribution}
+
+Let $\ell\ge3$, $u\ge1$, $\gcd(u,\ell)=1$, and let $A,B$
+be positive odd integers. For $n\ge\ell$ prime to $\ell$, take
+\[
+  Q=2^n,\qquad 0\le t<n,\quad \ell t\equiv u\bmod n,\qquad
+  d_n\equiv-A-B2^t\bmod (Q-1),\quad 1\le d_n\le Q-1 .
+\]
+Write $r_b$ for the number of pairs $\{x,x+1\}$ on $\F_Q$
+with $x^{d_n}+(x+1)^{d_n}=b$, and $W$ for the number of
+$b$ having $r_b$ odd. This is the binary rank of~\cite{rank}.
+Put
+\[
+\begin{gathered}
+ q=2^u,\quad L=\ell-1,\quad E=2^{v_2(A+1)},\quad J=\min(E,q),\\
+ M=\max(A^\ell,qB^\ell),\quad m=\min(A^\ell,qB^\ell),\qquad
+ N=2^L M+(-1)^L m,\qquad C=M+(-1)^L m.
+\end{gathered}
+\]
+On lists of length $\ell$, use $z_{i+\ell}=z_i^2$,
+$Dz=(z_1,\ldots,z_\ell)$ and $k=\kk$. Let $\mu_A\subset k$
+be the group of $A$th roots of unity. In $(k^\times)^\ell$
+take the odd order group
+\[
+     \Lambda=\{z:z_i^A z_{i+u}^B=1,\ 0\le i<\ell\}.
+\]
+It has order $C$ by the determinant of the exponent matrix.
+Indeed the only contributing permutations use either all
+diagonal or all shifted entries, the latter with shift
+product $q$. Write $\sgn(D|U)$ for the sign of the
+permutation of the elements of a finite $D$-invariant group $U$.
+Define
+\begin{equation}\label{eq:sign}
+ \epsilon=\sgn(D|\Lambda)
+ \begin{cases}
+    \sgn(D|\mu_A^\ell),&A^\ell>qB^\ell,\\
+    (-1)^{[u=2]},&A^\ell<qB^\ell .
+ \end{cases}
+\end{equation}
+The bracket is one for a true condition and zero otherwise.
+Only $J\ge4$ will use this sign. In that range we will show
+\begin{equation}\label{eq:simple}
+ \epsilon=-1\quad\Longleftrightarrow\quad
+ \begin{cases}
+      u=2,& A^\ell>qB^\ell,\\
+      A\equiv3\bmod8,& A^\ell<qB^\ell .
+ \end{cases}
+\end{equation}
+In particular $J\ge8$ always gives $\epsilon=1$.
+
+\begin{theorem}\label{th:main}
+Choose a uniform permutation $\pi$ of $N$ letters, with no
+restriction when $J=2$, and subject to $\sgn\pi=\epsilon^n$
+when $J\ge4$. Independently mark a uniformly chosen even subset.
+Let $Y$ count the fixed letters of $\pi$ outside that subset.
+For fixed $A,B,\ell,u$ and each $r\ge0$,
+\[
+ \#\{b:r_b=r\}=Q\Pr(Y=r)+O(\sqrt Q),\qquad
+ W=Q\Pr(Y\ {\rm odd})+O(\sqrt Q).
+\]
+Equivalently, set $\delta=1$ for $J=2$ and $\delta=1+\epsilon^n$
+otherwise. With $(x)_j=x(x-1)\cdots(x-j+1)$,
+\[
+  a_j=2^j\mathbb E (Y)_j=
+  \begin{cases}
+    1 & 0\le j\le N-2,\\
+    \delta & j=N-1,\\
+    2\delta & j=N,\\
+    0 & j>N.
+  \end{cases}
+  \qquad
+  \Pr(Y\ {\rm odd})=\frac12\sum_{j=1}^N\frac{(-1)^{j-1}a_j}{j!}.
+\]
+\end{theorem}
+
+For explicit bounds put $H=A+B$, $K=2H+1$,
+\[
+ \mathcal B_j=\ell+1+(2K)^\ell
+     3^{(2j-1)(\ell+2u)}(2H)^{2\ell(j-1)}(2K)^{j\ell}.
+\]
+
+\begin{corollary}\label{cor:rank}
+For all parameters above,
+\[
+ \Pr(Y\ {\rm odd})\le\frac{45877}{145152},\qquad
+ \Pr(Y=2)\ge\frac{10869}{143360}.
+\]
+Both equalities hold precisely at $\ell=3,u=1,A=B=1$.
+If $\sqrt Q>64\mathcal B_3$ then
+\[
+                W<0.35Q,\qquad \#\{b:r_b=2\}>Q/20 .
+\]
+For varying parameters with $u+\ell\log_2 H=o(n)$,
+the same sharp bounds apply respectively to the upper limit
+of $W/Q$ and the lower limit of the exact double proportion.
+If also $N\to\infty$, the histogram tends to the
+Poisson distribution of mean $1/2$ and
+$W/Q\to(1-\exp(-1))/2$.
+\end{corollary}
+
+\section{The geometric problem}
+
+Take independent target coordinates over $k$. Consider the map
+whose $i$th output on a list $z$ is
+$F(z_i,z_{i+u})$, where
+\[
+ F(x,y)=x^{-A}y^{-B}+(1+x)^{-A}(1+y)^{-B}.
+\]
+Use the open where each entry avoids $0,1,\infty$.
+Reorder both lists by $x_i=z_{iu}$ for $0\le i\le L$,
+applying the extension rule above. This is a permutation
+followed by powers of Frobenius, hence preserves the separable
+sheet action. We obtain
+\[
+ H_i(x)=F(x_i,x_{i+1})=c_i,\quad x_\ell=x_0^q,\quad
+ Sx=(x_1,\ldots,x_L,x_0^q).
+\]
+Write $\HH$ for the map with these rows. Its Jacobian is
+upper triangular with nonzero generic diagonal, so it is
+dominant and generically finite separable. The shift $S$
+corresponds to $D^u$. Simultaneous translation by one is
+denoted by $\tau$.
+
+Use $G$ for the geometric monodromy on the sheets, namely
+the Galois action over the rational target field over $k$.
+It commutes with $\tau$. A letter is an unordered pair of
+sheets exchanged by $\tau$. Choose a representative per
+letter. A permutation commuting with $\tau$ acts on letters,
+with a flip on each letter whose representative is taken
+to the other choice. Its sign on sheets is the parity sign
+of its flips.
+
+Extend the shift of the original target coordinates to an
+automorphism $\gamma$ fixing $k$ on an algebraic closure,
+possible since the shifted field has purely inseparable
+index. The permutation $\sigma=\gamma^{-1}D$ of the generic
+sheets normalizes $G$, and its coset modulo $G$ is independent
+of choices. We prove the following description.
+
+\begin{theorem}\label{th:group}
+There are $N$ letters. The group $G$ consists of all
+permutations of the letters for $J=2$, or all even permutations
+for $J\ge4$, in either case with arbitrary even sets of
+flips. The shift $\sigma$ is even on sheets. For $J\ge4$
+it has sign $\epsilon$ on letters.
+\end{theorem}
+
+We first work on a geometric line with the first $L$ outputs
+fixed. Put $K_0=\overline{k(c_0,\ldots,c_{L-1})}$. Let $X$
+be the smooth projective model of the open path of $L$ edges
+over $K_0$, and put $\Phi=F(x_L,x_0^q)$ on $X$.
+
+\begin{lemma}\label{lem:path}
+The path is integral and smooth on the open. Its two endpoint
+projections and $\Phi$ are separable and nonconstant.
+\end{lemma}
+\begin{proof}
+For the first edge use the geometric generic level argument of
+\cite[Lemma 4]{signed}. We give the induction including its
+initial case.
+
+Over the algebraic closure of the preceding coefficient field
+take the preceding smooth projective model $X'$ with a
+nonconstant separable last coordinate $x$, starting with
+the projective line. Adjoin the new variable $y$ on
+$\PP^1$. The rational function $F(x,y)$ on $X'\times\PP^1$
+is separable in $y$. The relative algebraic closure of the
+field generated by $F$ in the function field of the surface
+is rational. Indeed the corresponding curve is dominated
+by restriction to a general $y$-line with $x$ fixed, and
+L\"uroth applies. Thus failure of relative closure would give
+$F=f(g)$ with $f$ separable of degree greater than one.
+Over the generic point of $X'$ the function $g$ in $y$ is
+nonconstant. For every ramified input of $f$, the inverse
+image by $g$ therefore has a divisor dominating $X'$.
+Its multiplicity in the corresponding fiber of $F$ is
+divisible by the ramification index.
+
+There is no such multiple divisor away from $y=0,1,\infty$.
+Indeed both derivatives would vanish generically there, since
+the map to the $x$-line is generically \'etale. Writing
+$p(z)=z/(z+1)$, this requires
+\[
+       p(x)^{A+1}p(y)^B=p(x)^A p(y)^{B+1}=1,
+\]
+so $p(x)=p(y)$ has finite order, impossible. The boundary
+orders in $y$ are $-B,-B,B$. Thus $f$ is tamely ramified
+only over zero and infinity. Riemann--Hurwitz forces total
+ramification over both. But $p(x)^A p(y)^B=1$ gives a
+simple zero over the generic point, a contradiction.
+Relative closure and separable generation give geometric
+integrality of the generic level in the open.
+
+At each step either partial is nonzero generically, giving
+separability of both projections by the chain rule. No component
+in the open can lie over a fixed preceding point because $F$
+has poles in $y$. For smoothness on the full open, at most
+one of the edge partials can vanish at any point. The two
+partial conditions on an edge have no common divisor by
+the displayed equations. Conditions on different edges have
+no common divisor since each involves both variables with
+nonzero exponents in ratio coordinates. Two conditions would
+therefore give transcendence degree at most $\ell-2$ over
+$k$, whereas the $L$ prescribed values are independent.
+The bidiagonal Jacobian has full row rank. At the generic
+point the entire list is independent over $k$, so the
+triangular Jacobian of $\HH$ gives separability of $\Phi$.
+\end{proof}
+
+The sheets of $\Phi$ give the same geometric generic solutions
+after extending the coefficient field, so their monodromy
+group embeds in $G$ by restriction. We use the normalization
+at the boundary throughout.
+
+\section{The boundary of the path}
+
+Put
+\[
+ g=\gcd(A,B),\quad a=A/g,\quad b=B/g,\quad
+ s=a^L,\quad t_*=qb^L,\quad R=As,\quad T=Bt_* .
+\]
+Here $t_*$ is a local order, unrelated to the position $t$.
+At a boundary point, an entry tending to $0,1,\infty$ forces
+both neighbors along the path into the same three-element
+set. Indeed with an open neighbor the edge tends to a pole
+or to zero. Two adjacent boundary labels must be different,
+as otherwise their edge tends to a pole or zero. We refer
+to $0,1$ as the binary labels.
+
+\begin{lemma}\label{lem:branch}
+Each allowed string gives $g^L$ points of $X$. In the
+coordinate $Z_i$ equal to $x_i$, $x_i+1$ or $1/x_i$
+according to the label $0,1$ or $\infty$, the order is
+$a^i b^{L-i}$. Write
+\[
+            U=\frac{2^L+2(-1)^L}{3},\qquad
+            V=\frac{2^L-(-1)^L}{3}.
+\]
+For prescribed endpoints the number of strings is $U$ if
+the endpoints agree and $V$ otherwise.
+\end{lemma}
+\begin{proof}
+At every step $A\ord Z_i=B\ord Z_{i+1}$, either by cancellation
+of two poles at different binary labels or by a single term
+being a unit at a mixed edge. Set $Z_0=z^{b^L}$ and look for
+series with leading terms $\gamma_i z^{a^i b^{L-i}}$,
+$\gamma_0=1$. Their equations are
+\[
+   \gamma_{i+1}^B=\gamma_i^A
+   \begin{cases}
+    1 &\text{two binary labels},\\
+    c_i &\text{binary followed by infinity},\\
+    c_i^{-1}&\text{infinity followed by binary}.
+   \end{cases}
+\]
+Each of the $B^L$ choices lifts uniquely. Indeed after taking
+out the indicated powers of $z$ and clearing unit denominators
+the reduced equations on units are the displayed ones, up to
+units. Their Jacobian in successive new entries is triangular
+with nonzero diagonal since $B$ is odd. This is ordinary Hensel
+lifting.
+
+For fixed initial label this gives $(2B)^L$ solutions, all
+sheets over $x_0$ since each successive edge has degree $2B$
+in its new variable. Under $z\mapsto\xi z$, $\xi^{b^L}=1$,
+each orbit has size $b^L$ by the last order $a^L$ coprime
+to $b^L$. Thus the local field of each branch is $K_0((z))$,
+and the number over one string is $B^L/b^L=g^L$. The
+two counts of strings follow by powering the three by three
+matrix with zeros on the diagonal and ones elsewhere,
+or by $U_{j+1}=2V_j$, $V_{j+1}=U_j+V_j$, starting at
+$(U_0,V_0)=(1,0)$.
+\end{proof}
+
+For a local separable map of index $e$ and different exponent
+$d$, put $\omega=d-e+1$. This is nonnegative, and vanishes
+in the tame case. Write
+\[
+\begin{gathered}
+    P=\max(R,T),\qquad p_*=\min(R,T),\\
+    \nu=\min(s,t_*),\quad \mu=\min(Es,t_*),\quad
+    \beta=\min(s,\max(T-R,0)).
+\end{gathered}
+\]
+Notice $s,R$ are odd and $t_*,T$ even.
+
+\begin{lemma}\label{lem:diff}
+The following table gives the order of $\Phi$ and the excess
+$\omega$ at the boundary, with endpoints in the indicated order.
+\[
+\begin{array}{llrr}
+\toprule
+x_L& x_0 &\ord\Phi&\omega\\
+\midrule
+\text{binary}&\text{same}&-R-T&0\\
+\text{binary}&\text{other binary}&-P&\beta\\
+\infty&\text{binary}&R-T&0\\
+\text{binary}&\infty&T-R&0\\
+\infty&\infty&R+T+\nu&\mu-\nu\\
+\bottomrule
+\end{array}
+\]
+In the second row, if $T=R+s$ and the entire string alternates
+between binary labels, replace the value by the bounds
+$\beta\le\omega\le\beta+2R$. This case requires $L$ odd
+and $q=2$. For $A=B=1$ the upper bound is attained.
+\end{lemma}
+\begin{proof}
+The first and mixed rows have a unique leading term of
+the stated odd order. At opposite binary endpoints the
+pole orders are $R$ and $T$. At two infinities the expression
+is
+\[
+ Z_L^A Z_0^{qB}
+     \left(1+(1+Z_L)^{-A}(1+Z_0^q)^{-B}\right),
+\]
+and the bracket starts with $Z_L+Z_0^q$. This proves all orders.
+
+Use a uniformizer $z$ and differentiate $\Phi$. Its derivative
+is $F_x(x_L,x_0^q) dx_L/dz$ since $q$ is even. The different
+exponent for a zero is its order, and for a pole one adds twice
+the pole order, by differentiation of the reciprocal.
+At opposite binary endpoints the two derivative terms have
+orders $-R-1$ and $-T+s-1$, giving the second row in the
+absence of cancellation.
+
+A tie requires $T=R+s$, or
+\[
+                   qg b^\ell=(ga+1)a^L .
+\]
+Since $a,b$ are odd and coprime, $a^L\mid g$.
+Writing $g=k_1a^L$ gives $k_1(qb^\ell-a^\ell)=1$.
+Thus $g=a^L$, $qb^\ell=a^\ell+1$ and $B\le A$.
+If the string contains an infinity, the leading coefficient
+$\gamma_L$ with $\gamma_0=1$ depends on a free edge value
+by the recurrence in Lemma~\ref{lem:branch}. In fact
+$\gamma_L^{B^L}$ is a monomial with a nonzero exponent at
+each transition involving infinity. The two leading terms
+cannot cancel, as this would require $\gamma_L^{A+1}=1$.
+
+In the remaining case $L$ is odd, hence $\ell$ even,
+$a^\ell+1\equiv2\bmod 8$, $q=2$ and $(A+1)/2=b^\ell$ is odd.
+Factor the two derivative terms. Their ratio, up to inversion,
+is the square of the unit
+\[
+                 U_0=\frac{p(Z_L)^{(A+1)/2}}{p(Z_0)^B}.
+\]
+The extra order from cancellation is $2\ord(1+U_0)$.
+In the series construction of Lemma~\ref{lem:branch} the
+coefficients for an alternating path are in the rational
+field of the $c_i$ over $k$. Indeed all leading coefficients
+are in $k$ and each lifting step involves an invertible linear
+system. Differentiate coefficientwise in $c_{L-1}$, keeping
+$z$ fixed. All entries through $Z_{L-1}$ are unchanged.
+The derivative of the last path edge in $Z_L$ has order
+$-Bs-s$ by its unique lowest term. Thus the derivative
+of $Z_L$ in $c_{L-1}$ has order $Bs+s$ and that of $U_0$
+has order $Bs$. Coefficientwise differentiation cannot lower
+order, so the extra order is at most $2Bs\le2R$.
+
+When $A=B=1$ let $h(z)=z(z+1)$. The alternating equations give
+\[
+ Z_{i+1}+Z_i=c_i h(Z_i)h(Z_{i+1}),\qquad
+ Z_L=z+\left(\sum_{i<L}c_i\right)z^2+O(z^3)
+\]
+with $Z_0=z$. Thus $\ord(1+U_0)=1$ and $\omega=3$.
+
+Finally at two infinities the derivative has order
+$R+T-1$ plus the order of
+\[
+                1+(1+Z_L)^{-A-1}(1+Z_0^q)^{-B}.
+\]
+The first possible terms are $Z_L^E$ and $Z_0^q$.
+Even if their orders agree, cancellation is impossible
+by dependence of $\gamma_L$ on a free edge value.
+This proves the last row.
+\end{proof}
+
+\begin{proposition}\label{prop:outer}
+The degree of $\Phi$ is $2N$. No intermediate cover of
+the target line of degree greater than one is unramified
+away from zero and infinity.
+\end{proposition}
+\begin{proof}
+Only boundary points can be poles. Counting them gives
+\[
+  H_0'=\deg\Phi=2g^L\big(U(R+T)+V(2P-p_*)\big)=2N,
+\]
+using $U+2V=2^L$, $U-V=(-1)^L$ and
+$(g^LR,g^LT)=(A^\ell,qB^\ell)$.
+
+An interior critical point on the path must have
+$F_x(x_i,x_{i+1})=0$ on some row $i$, by the triangular
+Jacobian. Each such point is generic over $k$ on an
+irreducible branch of this condition since the prescribed
+first $L$ rows are independent. If $i<L$, the last row
+contains at least one free variable and is nonconstant there.
+If $i=L$, with $(x,y)=(x_L,x_0^q)$, the critical value is
+$x^{-A-1}y^{-B}$ by $F_x=0$, hence nonzero. Thus all
+interior zeros are simple.
+
+Let $Z$ be the number of interior zeros and $\Omega$ the sum of
+the excesses over $0,\infty$. By the table,
+\[
+ \begin{split}
+ Z/g^L&=U(R+T-\nu)+2VP,\\
+ \Omega/g^L&\le U(\mu-\nu)+2V\beta+\Delta,
+ \end{split}
+\]
+where $\Delta=4R$ if $L$ is odd and $T=R+s$ and zero
+otherwise. Indeed at most $2g^L$ points need correction.
+Since $\mu\le t_*\le T$ and $\beta\le P-p_*$, we obtain
+\[
+ (Z-\Omega)/g^L\ge UR+2Vp_*-\Delta,\qquad
+ (N-\Omega)/g^L\ge UR+Vp_*-\Delta.
+\]
+Both lower bounds are positive. When $\Delta\ne0$, we have
+$p_*=R$ and $U+V\ge5$ for odd $L\ge3$.
+
+Suppose $X\to Y\to\PP^1$ is such a tower of smooth
+projective curves, with outer degree $h>1$ and inner degree
+$e_0=2N/h$. For the outer map write $z_0,z_\infty$ for
+the numbers of geometric points above zero and infinity,
+and $\Omega_Y$ for its total excess. Excesses compose as
+$\omega_{\rm in}+e_{\rm in}\omega_{\rm out}$ by transitivity
+of differents. Hence $\Omega_Y\le\Omega/e_0$.
+Riemann--Hurwitz gives
+\[
+                z_0+z_\infty-2\le\Omega_Y .
+\]
+
+If there is ramification over zero, the simple zeros upstairs
+require $z_0\ge1+Z/e_0$. Thus $\Omega_Y\ge Z/e_0$,
+impossible. Otherwise $z_0=h$, giving
+$\Omega_Y\ge h-1\ge h/2$, whereas $\Omega/e_0<h/2$.
+\end{proof}
+
+\section{The remaining inertia groups}
+
+We detail how the critical-image argument for signed blocks
+applies to \emph{every} interior branch. This is needed
+because the preceding degree argument uses all inertia away
+from zero and infinity.
+
+\begin{lemma}\label{lem:interior}
+Every branch value of $\Phi$ outside $\{0,\infty\}$ has
+exactly two ramified points, exchanged by $\tau$. At each
+the index is $J$ and its inertia group acts doubly
+transitively on the $J$ local sheets.
+\end{lemma}
+\begin{proof}
+Use the reduced critical divisors in the several rows, given by
+\[
+            p(x_i)^{A+1}p(x_{i+1})^B=1 .
+\]
+Their branches in a given row are indexed by the roots of
+unity of order dividing $r=\gcd(A+1,B)$. At the wrap remove
+a common power $J$ of Frobenius before indexing.
+Call the branch indexed by one distinguished. All critical
+row values are nonconstant. For example with $v$ a parameter,
+$p(x)=v^{B/r}$, $p(y)=\xi v^{-(A+1)/r}$, $\xi^B=1$,
+the critical value $(1+p(x))^{A+1}(1+p(y))^B$ has poles at
+zero and infinity. The wrap is obtained by a purely
+inseparable change.
+
+Each image closure is a hypersurface, since starting with
+the critical row value one can solve for the two entries
+up to finitely many choices, and then follow $\ell-2$
+more rows with independent new variables. Lemma 6 of~\cite{signed}
+gives exactly two critical points in the same row over its
+generic image, by recovering a free variable using the adjacent
+two rational functions. It applies after moving that row to
+the first by $S$. Lemma 7 there separates every
+nondistinguished image from every other row. For the remaining
+distinguished images we apply the same argument as for
+$r=1$, since they form a single orbit under $S$, and no hypersurface is
+fixed by $S^j$ with $0<j<\ell$. Indeed a reduced irreducible
+equation $f$ would have $f\circ S^j=c f^d$ by unique
+factorization and the universal homeomorphism property.
+Iteration gives $d^\ell=q^j$ by total degree, impossible.
+This proves separation and the two-point assertion, as all
+critical points here are generic on their divisors by
+independence of the first $L$ outputs. The boundary has
+already been accounted for.
+
+Suppose the critical row is $j$. All other partials on the
+path and the last row are nonzero by the free entries and the
+two distinct partial conditions on the critical edge. Use
+the increment $z$ of $x_0$ as parameter. Put
+$R_i'=F_x/F_y$ at the noncritical rows. Write $(x,y)$ for
+the critical entries, and set
+\[
+             Z_*=\frac{y(y+1)(x^E+x)}{(x+y)(x(x+1))^E}.
+\]
+Then $F(x+h,y)-F(x,y)$ starts in degree $E$ with
+coefficient $Z_*F_y(x,y)$. This follows by expanding with
+$-A=1+E((-A-1)/E)$ and using the critical equation.
+
+In row $i< L$ the first variation in the next variable
+is $R_i'$ times the preceding variation, except at a
+critical step where it is $Z_*$ times its $E$th power.
+The final second argument varies by $z^q$. Thus the index
+is $J$ unless $E=q$ and
+\[
+                 Z_*\prod_{j<i\le L}R_i'\prod_{i<j}(R_i')^q=1 .
+\]
+This includes $j=L$ with the first product empty.
+The product is nonconstant with the critical entries fixed.
+Indeed follow the noncritical path after row $j$, raising
+coordinates after wrapping to the $q$th power. At a free
+intermediate vertex use consecutive ratio coordinates
+$P_1,V_1,W_1$ under $p$. Up to factors independent of
+$V_1$, the two incident ratios multiply to
+\[
+ \frac{(1+P_1^{-A-1}V_1^{-B})(1+V_1^{-A-1}W_1^{-B})}
+ {(1+P_1^{-A}V_1^{-B-1})(1+V_1^{-A}W_1^{-B-1})}.
+\]
+If $A\ne B$ the lowest positive powers of $1/V_1$ differ.
+If $A=B$ their coefficients are $P_1^{-A-1}$ and
+$W_1^{-B-1}$. The neighbors are independent or related by
+opposite powers of one parameter, so these coefficients
+differ. This proves the index assertion.
+
+The order $d_0$ of the derivative is $E$ for $j<L$.
+Indeed in the critical condition, using the increment of
+$x$ as parameter on the path, the relative coefficient
+in degree $E$ of $p(x)^{A+1}p(y)^B$ is
+\[
+  \frac{1}{(x(x+1))^E}+\frac{Z_*}{y(y+1)}
+       =\frac{y+x^E}{(x+y)(x(x+1))^E}\ne0 .
+\]
+The critical ratio coordinates are opposite powers, ruling
+out $y=x^E$. All other derivative factors are units.
+For $j=L$, $d_0=J$ since $F_x$ is a unit times the $J$th
+power of the reduced critical equation locally and the curve
+is transverse. If $E\ne q$ the reduced equation has one
+odd exponent and both endpoints have nonzero differential.
+If $E=q$, tangency would express $\prod_{i<L}R_i'$ in terms
+of the endpoints alone, already ruled out.
+
+With a suitable parameter the terms of the map through
+degree $d_0$, apart from its constant, have degrees powers
+of two. This is automatic when $J=d_0$. If $q<E$ and
+$j<L$, change to the parameter $\tilde z$ given by
+\[
+ \tilde z^q=F(x_L,x_0^q+z^q)-F(x_L,x_0^q)
+\]
+using the fixed initial values on the right. This is valid
+by perfection of the constants and $F_y\ne0$. The changing
+first entry in that row contributes first in degree $E$.
+This is the parameter change of~\cite[Lemma 7]{blocks}.
+
+For the resulting series $f(z)$, the other $J-1$ local
+sheets give the positive-valuation roots of
+$(f(z+w)-f(z))/w$. The constant term has valuation $d_0$,
+the coefficient of $w^{J-1}$ is a unit, and the coefficient
+of $w^{i-1}$ has valuation at least $d_0+1-i$ for $1<i<J$.
+The intermediate points lie strictly above the joining
+segment. Thus every such root has valuation $d_0/(J-1)$
+in units of $z$. The denominator is $J-1$ in lowest terms,
+so the inertia stabilizer of one sheet is transitive on
+the other local sheets. This proves double transitivity.
+\end{proof}
+
+\begin{proposition}\label{prop:large}
+The letter action of $G$ contains $A_N$, and the kernel
+on letters contains the full space of even flips.
+\end{proposition}
+\begin{proof}
+In the line monodromy group take the normal subgroup generated
+by inertia away from $0,\infty$. It must be transitive on sheets,
+since failure of transitivity would give a nontrivial intermediate
+cover unramified there, contrary to
+Proposition~\ref{prop:outer}. Here one uses the action on
+cosets in the Galois closure. Normality makes the orbits
+a block system, and inertia on the quotient is trivial.
+
+Each generating subgroup has two orbits of size $J$, interchanged
+by $\tau$, fixing all other sheets. On its $J$ letters
+it is doubly transitive. These supports are proper, since
+$N\ge(2^L-1)M$ and $J\le A+1$. In fact $N\ge9$ and
+$N>1+(J-1)^2$. For $A\ge3$ use $N\ge3A^3$, and for
+$A=1$ use $M\ge2$ and $N=4M+1$ when $L=2$.
+
+The lifting argument of~\cite[Lemma 8]{blocks} therefore
+gives transitivity on ordered pairs of sheets from distinct
+letters. Indeed the hypotheses used there are transitivity
+on sheets, proper supports connected by overlaps and
+double transitivity on each support, fixing exterior sheets.
+Connectedness follows from transitivity. Now apply
+\cite[Lemmas 2 and 3]{density} with a nonidentity permutation
+of at most $J$ letters and the numerical bounds just proved.
+\end{proof}
+
+\section{Signs over the geometric target}
+
+\begin{lemma}\label{lem:even}
+Let $f(z)$ be a separable local map over an algebraically
+closed field of characteristic two, with zero constant term
+and index $e$ divisible by four. If the first term of degree
+not divisible by four has odd degree, local inertia acts
+evenly on the $e$ sheets.
+\end{lemma}
+\begin{proof}
+Use a completed splitting field and give $z$ valuation one.
+For another local root $z+w$ above $f(z)$, one has
+$\ord w\ge1$. Some roots satisfy $\ord w>1$ since
+the initial reduction at scale $z$ is given by the $e$th
+roots of unity with multiplicity equal to the two-part
+of $e$. This follows by substituting $z'=zZ$ in
+$f(z')=f(z)$ and applying Weierstrass preparation and
+Hensel factorization.
+
+Let $h>1$ be the largest valuation of a nonzero such
+difference. By transitivity it is the same for each root.
+Equality or difference of valuation $h$ partitions the roots
+into classes. To count a class, use $w=\varpi Z$ with
+$\ord\varpi=h$ and reduce $f(z+w)-f(z)$ after dividing
+by a coefficient of least valuation.
+
+If the first exceptional degree is $r$, the linear term
+has valuation $r-1+h$, and all terms from degrees at least
+$r$ with powers $w^i$, $i>1$, have strictly higher valuation.
+Smaller degrees contribute only powers of $w^4$. The linear
+term survives in the reduction, since its vanishing would
+give a multiple root at zero and another root of strictly
+higher difference valuation. More explicitly, factor the
+original local series in $w$ as a unit times the product
+over all root differences. At this scale the closer class
+contributes one linear factor per root and all exterior roots
+give units. Zero is simple by maximality. Since the class
+has more than one element, the degree of the reduction,
+hence the class size, is divisible by four.
+
+The stabilizer of a class acts on its distinct scaled
+residues by affine transformations, since changing the base root
+gives translation, and changing the scale gives multiplication.
+Inertia is trivial on residues of constants. Every finite
+subgroup of these affine transformations acts evenly, since
+its multiplicative quotient has odd order and every nontrivial
+translation pairs all the elements of the class, with an even
+number of pairs. On a cycle of classes the permutation sign
+is that of the return map on one class, since their sizes
+are even. This proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:geosign}
+Every element of $G$ is even on sheets. On letters the group
+is $S_N$ for $J=2$ and $A_N$ for $J\ge4$.
+\end{proposition}
+\begin{proof}
+On the line, all local actions on sheets are even. Indeed
+each point and its translate are distinct. In the open this
+is immediate, and at the boundary every allowed string
+has a binary label. Thus the inertia orbits occur in pairs
+with identical actions. On letters there is one copy of the
+local action per such pair.
+
+For $J=2$ inertia at a branch value outside $0,\infty$
+gives a transposition on letters. Such values exist by
+Proposition~\ref{prop:large} and its proof. Suppose $J\ge4$.
+At an interior ramified point the parameter in
+Lemma~\ref{lem:interior} gives only terms of degrees divisible
+by four through $d_0$, and a nonzero term in odd degree
+$d_0+1$. Thus Lemma~\ref{lem:even} applies.
+
+At the boundary tame inertia has odd order. In a wild case
+choose a uniformizer with $Z_L=z^s$, possible since $s$
+is odd. At opposite binary endpoints $T>R$ and
+$\Phi$ is the sum, up to ordering, of
+\[
+           Z_0^{-qB}(1+Z_L)^{-A},\qquad
+           Z_L^{-A}(1+Z_0^q)^{-B}.
+\]
+Before order $-T+\beta$ only fourth powers occur.
+At that order there is a nonzero term of odd degree, by the
+calculation in Lemma~\ref{lem:diff}. For a tie with cancellation
+the path would have $q=2$. Hence $1/\Phi$ has index $T$
+divisible by four and first non-fourth degree $T+\beta$ odd.
+
+At two infinities a wild index requires $s<t_*$. Put
+$H_*=(1+Z_L)^{-A-1}(1+Z_0^q)^{-B}$, a fourth power.
+The expression for $\Phi$ has bracket $1+H_*+Z_L H_*$.
+The last term after multiplication gives a fourth power,
+the other part starts in odd degree $R+T+\mu$.
+Its coefficient is nonzero by the same boundary lemma.
+The index $(A+1)s+T$ is divisible by four. Thus in both
+wild cases Lemma~\ref{lem:even} again gives even sign.
+
+A sign trivial at every inertia group over the geometric
+line is trivial on its monodromy, since $\PP^1$ admits no
+nontrivial connected \'etale cover. This applies also to
+each other coordinate line with all remaining coordinates
+generic and their field algebraically closed, by cycling
+with $S$. The resulting changes of variables may be purely
+inseparable. They preserve the Galois action on sheets,
+and the shifts identify the two permutation signs.
+
+We spell out the descent. A sign character on the full target
+has an Artin--Schreier class $[f]$ over $k(c_0,\ldots,c_L)$,
+where $\AS h=h^2+h$. With $t'$ any one coordinate and $K'$
+the rational field in the others, write $f=\AS h$ over
+$\overline{K'}(t')$ by the preceding line argument. Choose
+$\alpha\in k$ away from poles. Every automorphism of
+$\overline{K'}$ over $K'$ changes $h$ by a constant in
+$\F_2$, hence fixes $h+h(\alpha)$. This sum is in the
+rational field over the perfect closure of $K'$ and is
+separable over $K'(t')$, so belongs to $K'(t')$. Thus
+$[f]$ has a representative independent of $t'$.
+
+Having such a representative for each coordinate implies
+the class is constant. Indeed, if two representatives
+omit sets of variables $I$ and $I'$ respectively, specialize
+the variables in $I$ in their Artin--Schreier difference
+at constants in $k$ avoiding poles. This leaves the first
+unchanged and gives a representative omitting $I\cup I'$.
+Iterate and use that $k$ is algebraically closed. The
+claim follows with Proposition~\ref{prop:large}.
+\end{proof}
+
+\section{A valuation preserved up to scale by the shift}
+
+Let $\theta=2^{1/\ell}$, $\lambda=\theta^u$, $\kappa=B\lambda/A$.
+Then $\kappa\ne1$. Put the monomial valuation
+\[
+                         v(c_i)=-\lambda^i
+\]
+on the reordered rational target, trivial on $k$.
+The weights are rationally independent since
+$\QQ(\lambda)=\QQ(\theta)$ by coprimality, and $X^\ell-2$
+is Eisenstein. Thus distinct monomials have distinct values,
+and the residue field is $k$. Extend the valuation to the
+algebraic closure, still with residue field $k$.
+
+Take $1\le j_0<\ell$ inverse to $u$ modulo $\ell$, and put
+$\eta=(u j_0-1)/\ell$. On perfected lists the original $D$
+is represented by
+\[
+                \mathcal D=\Fr_1^{-\eta}S^{j_0},
+\]
+where $\Fr_1$ squares each entry. Thus on the perfected
+target the automorphism inducing $\mathcal D$ and fixing $k$
+multiplies the valuation by $\theta$. It has an extension
+$\gamma$ to the algebraic closure with the same property,
+since for any extension the two induced extensions of the
+valuation after rescaling are conjugate over the perfected
+field. Use this choice, so that $\sigma$ acts on sheets by
+$\gamma^{-1}\mathcal D$. In particular $\gamma$ fixes residues.
+
+\begin{lemma}\label{lem:colors}
+The sheets have binary residue strings $e=(e_0,\ldots,e_L)$.
+Each constant string occurs $C$ times, and each nonconstant
+string $M$ times.
+\end{lemma}
+\begin{proof}
+For a prescribed string write $z_i=x_i+e_i$, with
+$e_\ell=e_0$, $z_\ell=z_0^q$. Seek sheets with
+$v(z_i)>0$. Prescribe the numbers $s_i=A v(z_i)/\lambda^i$
+cyclically as follows.
+
+\begin{itemize}
+\item On an edge of equal labels put $s_i+\kappa s_{i+1}=1$.
+\item On an edge of opposite labels put $s_i=1$ if $\kappa<1$,
+and $\kappa s_{i+1}=1$ if $\kappa>1$.
+\end{itemize}
+For a constant string take $s_i=1/(1+\kappa)$.
+For a nonconstant string solve backwards from each opposite edge
+if $\kappa<1$. This gives $0<s_i\le1$ and
+$\kappa s_{i+1}<1$ at every opposite edge. For $\kappa>1$
+solve forwards, obtaining $0<s_i\le1/\kappa$ and $s_i<1$
+at every opposite edge. These prescribed valuations are in the
+divisible value group by the linear equations in $v(z_i)$.
+
+Choose scalars $a_i'$ of those values, with
+$a_\ell'=(a_0')^q$, and use unit variables $Z_i=z_i/a_i'$.
+In $F/c_i=1$ clear unit denominators after the substitution.
+At equal labels the only term of value zero on the left
+comes from $z_i^{-A} z_{i+1}^{-B}$. At opposite labels the
+two terms are
+\[
+           z_i^{-A}(1+z_{i+1})^{-B}/c_i,\qquad
+           (1+z_i)^{-A}z_{i+1}^{-B}/c_i .
+\]
+Precisely one survives by the strict inequalities above.
+Consequently the initial equations on units are, for
+constants $b_i'\in k^\times$,
+\[
+ \begin{array}{ll}
+ Z_i^A Z_{i+1}^B=b_i'&\text{equal labels},\\
+ Z_i^A=b_i' &\text{opposite},\quad\kappa<1,\\
+ Z_{i+1}^B=b_i' &\text{opposite},\quad\kappa>1,
+ \end{array}
+ \qquad Z_\ell=Z_0^q .
+\]
+
+This gives length $C$ in the constant case by the determinant
+above. In the nonconstant case the determinant has absolute
+value $A^\ell$ for $\kappa<1$ and $qB^\ell$ for $\kappa>1$,
+as the opposite edge breaks the cycle and only one permutation
+contributes. These are both $M$ in their respective ranges.
+By Smith normal form each special solution has length one
+except in the last case, where there are $B^\ell$ solutions
+each of length $q$.
+
+For clarity, these lengths count lifts even though the
+valuation need not be discrete. Treat the coefficients of
+the normalized polynomial equations as independent parameters
+over $k$, and localize the parameter ring at their residue
+tuple. On the unit torus the special fiber is a finite
+complete intersection, since it has dimension zero with
+$\ell$ equations. At each special point the universal family
+is flat over the parameter ring by the local flatness criterion
+for a fiberwise regular sequence
+\href{https://stacks.math.columbia.edu/tag/00MG}{(Stacks, Tag 00MG)},
+and is quasi-finite there.
+Over the henselization each point therefore lies in a finite
+flat part, disjoint from the others, of rank its local
+length. Here one uses the henselian decomposition of a
+finite type algebra at its isolated special points
+\href{https://stacks.math.columbia.edu/tag/04GH}{(Stacks, Tag 04GH)}.
+Specifically the part meeting the closed fiber is a disjoint
+union of finite local schemes, and flatness at each closed point
+gives flatness of its finite local algebra.
+
+The valuation ring of the algebraic closure is henselian.
+The actual coefficients define a local homomorphism from
+the parameter ring to it, extending to the henselization.
+After this base change the finite flat parts give the stated
+numbers of distinct generic solutions specializing to these
+unit points. Indeed the cleared denominators are units at
+the special points, and the generic equations are \'etale
+there over the fraction field by the original independent
+target. The counts exhaust the sheets since
+\[
+                       2C+(2^\ell-2)M=2N .
+\]
+\end{proof}
+
+Choose the representatives of the letters by requiring $e_0=0$.
+The shift cycles labels by $j_0$ positions, so exactly the
+sheets with $e_0=0,e_{j_0}=1$ among these representatives
+incur a flip. There are $2^{\ell-2}M$, even. This determines
+the sign of $\sigma$ on sheets.
+
+\section{The shift on letters}
+
+Assume $J\ge4$. Work with the labels
+$\mathcal V=\F_2^\ell/\langle\mathbf 1\rangle$, identifying a
+string with its complement. Under $\tau$ the small entries
+$z_i=x_i+e_i$ are unchanged. Thus within each label we can
+work directly with the small entries. The action of $\sigma$
+on labels has odd order for $\ell=3$, hence is even. For
+$\ell\ge4$ every invertible linear map on $\mathcal V$ is
+even. In dimension at least three over $\F_2$, transvections
+generate and each acts by an even number of transpositions.
+
+The initial solutions at the zero label form a torsor of
+odd cardinality $C$ for $\Lambda$ in reordered coordinates.
+All lifts are simple. On ratios of solutions the action
+is $\mathcal D$, since scalings and the action of $\gamma$
+on the residue field disappear. Thus on the torsor the shift
+has sign $\sgn(D|\Lambda)$, since translations of an odd
+order group are even.
+
+\begin{lemma}\label{lem:odd}
+For $\kappa<1$, the sign on the letters of all nonzero
+labels together is $\sgn(D|\mu_A^\ell)$.
+\end{lemma}
+\begin{proof}
+Consider a cycle of $r$ nonzero labels. All lifts are simple.
+On one label the return acts on the torsor of the initial
+solutions, with linear part $\mathcal D^r$ on their ratios.
+We compute its sign.
+
+For each coordinate $i$ use the smallest $h\ge0$ such that
+the edge starting at $i+h$ has opposite labels, with indices
+cyclic. This level is preserved by the return, since the
+string recurs up to complementation. In the group of ratios,
+projection to levels at most $h$ is surjective onto the
+solution group for those levels, since each next coordinate is
+obtained by taking an $A$th root, independently of all
+others of the same level. The kernel at a new level is
+one $\mu_A$ for each new coordinate.
+
+In a group extension of odd orders, the sign of a compatible
+automorphism is the product of its signs on the kernel and
+quotient. In fact the induced bijections of fibers are copies
+of the kernel map followed by translations for any choices of
+base points. Translations are even and both sizes are odd.
+Here the combined actions on all the successive kernels give
+$\mathcal D^r$ on $\mu_A^\ell$ in reordered coordinates.
+Thus the return sign, also on the torsor, is
+$\sgn(D|\mu_A^\ell)^r$.
+
+The signs of the cycles of labels themselves multiply to
+one even after repeating them $M$ times. The cycle lengths
+sum to $2^{\ell-1}-1$, odd. Multiplying the return signs
+proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:evenreturn}
+For $\kappa>1$, the sign on the letters of all nonzero
+labels together is $(-1)^{[u=2]}$.
+\end{lemma}
+\begin{proof}
+There are $B^\ell$ initial solutions in each nonzero label.
+For one such solution consider its $q$ lifts. Given distinct
+lifts with small entries $z_i,z_i'$, put
+\[
+            h_i=z_i'/z_i-1,\qquad h_\ell=h_0^q .
+\]
+All differences have positive valuation when nonzero.
+We detail their first terms to account for the action inside
+each set of $q$ lifts.
+
+Subtract the two equations normalized by $c_i$.
+For equal labels the only terms that can have least
+valuation are $h_i,h_{i+1}$ with unit coefficients.
+For opposite labels they are, up to units,
+\[
+               h_{i+1},\qquad z_i h_i,\qquad
+                    c_i^{-1}z_i^{-A} h_i .
+\]
+Indeed the term dominant on that edge has the factors
+$(1+z_i)^{-A}z_{i+1}^{-B}$, and its relative change starts
+with $z_i h_i/(1+z_i)+h_{i+1}$. The other term has
+relative change starting with $h_i+z_{i+1}h_{i+1}/(1+z_{i+1})$.
+These expansions use oddness of $A,B$. All higher products
+have strictly higher valuation than the minimum in question.
+
+The last two displayed terms cannot tie if $h_i\ne0$.
+Equality would give $s_i=A/(A+1)$ in
+Lemma~\ref{lem:colors}. Yet on each nonconstant string,
+with $\alpha=1/\kappa$,
+\[
+                  s_i=\alpha-\alpha^2+\cdots+
+                        (-1)^{m_i-1}\alpha^{m_i},
+                 \qquad 1\le m_i\le\ell .
+\]
+This follows by starting just after the preceding opposite
+edge. It is irrational, since $\alpha$ has degree $\ell$,
+$\alpha^\ell$ is rational and the coefficient of $\alpha$
+in this basis is one.
+
+Thus all $h_i$ are nonzero, since vanishing propagates
+around the cycle. Write $\delta_i=v(h_i)$. We have
+\[
+ \delta_{i+1}=\delta_i+d_i,\qquad
+ d_i=
+ \begin{cases}
+ 0 &\text{equal labels},\\
+ \min(v(z_i),v(c_i^{-1}z_i^{-A}))&\text{opposite labels}.
+ \end{cases}
+\]
+It follows that $\delta_0=\sum_i d_i/(q-1)>0$, independent
+of the two lifts. Choose scalars $b_i''$ of values
+$\delta_i$, with $b_\ell''=(b_0'')^q$. The leading residues
+$H_i'$ of $h_i/b_i''$ satisfy $H_{i+1}'=w_i H_i'$ for
+fixed $w_i\ne0$, independent of which two lifts were used since
+the coefficients at the two least terms depend only on the
+common initial solution. Consequently
+\[
+                         (H_0')^q=\left(\prod_i w_i\right)H_0'.
+\]
+After including zero for identical lifts, these residues from
+a fixed base lift are distinct and form a scalar multiple
+of $\F_q$. They are additive as differences, since multiplying
+$1+h_i$ gives addition to first order.
+
+Now take a cycle of $r$ initial solutions, including their
+nonzero labels. The shift permutes these sets of lifts since
+it cycles the entries with powers of Frobenius, and $\gamma$
+rescales valuations. Under the return map differences in the
+first slot transform by a scalar followed by a Frobenius
+power, using the relations among the $H_i'$. Indeed
+$\mathcal D^r=\Fr_1^{-r\eta}S^{r j_0}$, the wraps contribute
+only $q$th powers and $\gamma$ fixes all residue constants.
+
+Choosing the origin and a scale in this set of lifts,
+its return map therefore has the form
+$z\mapsto a' z^{2^h}+b'$ on $\F_q$ with
+$h\equiv-r\eta\bmod u$ and $a'\ne0$. Translations are
+even since $q\ge4$, and scalar multiplications have odd order.
+Frobenius is even for $u\ge3$ by the linear group argument
+above. For $u=2$ it is a transposition, and $\eta$ is odd
+since $u j_0-1=\eta\ell$ is odd. Thus the return sign
+is $(-1)^r$ for $u=2$ and one otherwise. Since $q$ is even,
+there is no contribution from cycling these sets of lifts.
+The lengths $r$ sum to $(2^{\ell-1}-1)B^\ell$, odd.
+This proves the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:jacobi}
+For $J\ge4$ the sign \eqref{eq:sign} is given by
+\eqref{eq:simple}.
+\end{lemma}
+\begin{proof}
+Use Jacobi symbols with value one at denominator one.
+For odd $v$,
+\[
+ s(v)=\sgn(D|\mu_v^\ell)
+  =\left(\frac{-1}{v}\right)^{\ell-1}\left(\frac{2}{v}\right).
+\]
+Indeed a coordinate swap on the product of odd alphabets has
+sign $(-1)^{(v-1)/2}$, and squaring one coordinate has the
+sign of multiplication by two modulo $v$, by Zolotarev's lemma.
+The Jacobi version follows also by multiplicativity of signs
+over odd group extensions and the prime case.
+
+Use $g,a,b$ from Lemma~\ref{lem:branch}. Applying the monomial
+rows with coefficients $a,b$ maps $\Lambda$ onto $\mu_g^\ell$,
+since this isogeny on the torus is surjective. Its kernel
+$\Lambda'$ has odd order $C'=|a^\ell-(-1)^\ell q b^\ell|$.
+It is cyclic. Indeed $\gcd(ab,C')=1$ and $D^u$ acts by the
+scalar $-a/b$ in multiplicative notation, while $D^\ell$ acts
+by two. Thus $D$ acts by a scalar, so projection to the first
+coordinate is injective.
+
+If $\ell$ is odd, the sign on $\Lambda'$ equals the sign
+of $D^\ell$, thus
+\[
+      \left(\frac{2}{C'}\right)
+            =\left(\frac{2}{a}\right)(-1)^{[u=2]}
+\]
+by reduction modulo eight. After multiplication by $s(g)$
+the sign on $\Lambda$ is $(2/A)(-1)^{[u=2]}$, using
+$(2/A)$ here for the Jacobi symbol.
+
+If $\ell$ is even, $u\ge3$ is odd. Write
+$\xi=\sgn(a^\ell-qb^\ell)$, so $C'\equiv\xi\bmod8$.
+The sign of $D$ on $\Lambda'$ equals that of $D^u$, namely
+\[
+ \left(\frac{-ab}{C'}\right)
+  =\xi\left(\frac{-1}{ab}\right)^{[\xi=-1]}
+       \left(\frac{-2\xi}{a}\right)\left(\frac{\xi}{b}\right)
+  =\xi\left(\frac{-2}{a}\right).
+\]
+Here quadratic reciprocity and
+$C'\equiv-\xi q b^\ell\bmod a$,
+$C'\equiv\xi a^\ell\bmod b$ give the first equality.
+Multiplication by $s(g)$ gives $\xi(-2/A)$ in this case.
+Since $A\equiv3\bmod4$ when $J\ge4$, inserting these signs
+in~\eqref{eq:sign} gives $(-1)^{[u=2]}$ if $A^\ell>qB^\ell$
+and $(2/A)$ if $A^\ell<qB^\ell$, as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:group}]
+Lemmas~\ref{lem:odd} and~\ref{lem:evenreturn} together with
+the zero label give \eqref{eq:sign}, simplified by
+Lemma~\ref{lem:jacobi}. The sign on sheets was computed after
+Lemma~\ref{lem:colors}. Propositions~\ref{prop:large}
+and~\ref{prop:geosign} determine $G$: each allowed
+permutation of the letters has a lift with even flips,
+and multiplying by the kernel gives every even choice.
+\end{proof}
+
+\section{From the group to the rank}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Apply the distribution theorem of~\cite[Theorem 1]{density}
+to $P=-A-BT^u$ with denominator one. To identify the
+geometric group used there, a generic sum in the input
+coordinates has nonzero entries. Scale each input coordinate
+by its inverse and each output coordinate by the associated
+monomial of the scale. This makes the input sum the list
+of ones, so the two input lists are $x,x+\mathbf1$.
+
+The remaining target is independent of the scaling data,
+which give a purely transcendental extension. The scaling
+commutes with $D$, and reversal is translation. Thus
+Theorem~\ref{th:group} applies to the same coset action.
+In $G\sigma^n$ the letter permutation and even flip subset
+have exactly the stated joint law. A fixed letter contributes
+two fixed sheets if unflipped and none otherwise.
+
+For $j\le N-2$, the number of ordered lists of $j$ distinct
+letters times their probability of being fixed is one,
+since both signs are equally frequent on the remaining
+letters. Their flip bits are independent and uniform.
+To fix $N-1$ letters the permutation must be the identity,
+which has probability $\delta/N!$. The flip bits on $N-1$
+letters are uniform and determine the last one. This gives
+the remaining moments. Evaluating the binomial expansion of
+$(1-2)^Y$ proves the parity formula.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rank}]
+The least $N$ is nine, attained just at the stated parameters.
+For $\ell=3$ we have $N=4M+m$, and $M=2$ forces
+$u=1,A=B=1$. For $\ell\ge4$, $N\ge7M$. Thus in every
+other case $N\ge11$. By the ninth upper truncation
+of \cite[Section 2]{density} and the ninth lower truncation
+for exact doubles we have
+\[
+ \Pr(Y\ {\rm odd})\le \sum_{j=1}^9\frac{(-1)^{j-1}a_j}{2j!},
+ \qquad
+ \Pr(Y=2)\ge\sum_{j=2}^9\frac{(-1)^{j-2}a_j}{2^{j+1}(j-2)!}.
+\]
+For the second inequality expand
+$\binom r2\sum_{i=0}^7(-1)^i\binom{r-2}{i}\le\ind_{r=2}$
+at $r\ge2$ and take expectations, using zero at $r<2$.
+At $N=9$ these are exact, with $a_9=2$ and $a_j=1$ for
+$j<9$, giving the two stated fractions. For every other case
+$a_9=1$ as well, improving both bounds strictly.
+
+Let $e_n$ be the number of deleted pairs in~\cite{density}.
+By its norm estimate
+\[
+ e_n\le\frac{1+(A+1+B\theta^u)^\ell}{2}
+             \le\frac{1+(2H)^\ell 2^u}{2}\le\mathcal B_3 .
+\]
+Each deletion changes $W$ and the number of exact double
+fibers by at most one each. For the undeleted counts the
+moment errors for $2^j$ times the sum of falling factorials
+are at most $\mathcal B_j\sqrt Q$.
+Using the cubic upper truncation and the lower truncation
+$\ind_{r=2}\ge\binom r2-3\binom r3$ gives
+\[
+ \begin{split}
+ W/Q&\le 1/3+(5/6)\mathcal B_3/\sqrt Q+e_n/Q,\\
+ Q^{-1}\#\{b:r_b=2\}&\ge1/16-(3/16)\mathcal B_3/\sqrt Q-e_n/Q .
+ \end{split}
+\]
+Inserting $1/64$ for $\mathcal B_3/\sqrt Q$ and
+$1/4096$ for $e_n/Q$ gives the strict bounds.
+
+In the growth range each $\log_2\mathcal B_j=o(n)$
+for fixed $j$. Thus the two ninth truncations still give
+the claimed limits as inequalities. When $N\to\infty$ every fixed
+factorial moment of the retained histogram tends to
+$2^{-j}$, giving the Poisson law by the method of moments
+since it has a finite moment generating function near zero.
+Restoring the deleted pairs alters a vanishing fraction
+of the counts. The parity assertion also follows by taking
+arbitrarily long even and odd truncations.
+\end{proof}
+
+\section{The largest fiber}
+
+There is one possible extra pair at output one. It can be
+tested on a single finite scheme independent of $n$.
+Use the original coordinates, and let $\mathcal T$ be the
+set of geometric open solutions of
+\[
+                   F(z_i,z_{i+u})=1\quad (0\le i<\ell).
+\]
+If $|\mathcal T|=2N$, let $h_1$ be the order of the
+permutation $D$ on it. Otherwise put $h_1=0$, with the
+convention that $0$ divides no positive integer.
+
+\begin{theorem}\label{th:max}
+For the parameters of Theorem~\ref{th:main} put
+\[
+ M_n=\begin{cases}
+       N-2 & \delta=0,\\
+       N+[h_1\mid n]&\delta>0 .
+     \end{cases}
+\]
+Then $\max_b r_b\le M_n$, with equality for all sufficiently
+large eligible $n$. Consequently the eventual differential
+uniformity is $2M_n$. For $A=B=1$ one always has
+$M_n=N$. The same holds whenever $J=2$ and precisely one
+of $A,B$ is divisible by three.
+\end{theorem}
+
+\begin{proof}
+Work first in the reordered coordinates, over the target
+torus $c_i\ne0$. The map on its preimage in the open is
+finite flat of degree $2N$. To prove properness, take its
+graph closure with the input in $(\PP^1)^\ell$. If it
+acquired a boundary point, a curve through that point with
+generic point in the open graph would give a discrete
+valuation with all output orders zero. One may take a closed
+point of the boundary and normalize such a curve, obtained
+by general sections through the point.
+
+As in Lemma~\ref{lem:branch}, every entry must be a boundary
+entry with positive local orders $s_i$ satisfying
+$A s_i=B s_{i+1}$ for every edge, including
+$s_\ell=qs_0$. This would imply $A^\ell=qB^\ell$, impossible.
+Thus the map is proper, and it is affine since the input
+open over this torus is a principal open in affine space.
+It is finite. Miracle flatness applies since source and
+target are smooth of the same dimension. The same reasoning
+works in the original coordinates by replacing the local
+orders with those of the reordered entries, and the generic
+degree is unchanged.
+
+If the reordered fiber has a critical point, its length
+there is at least $J$. Take the first critical row $j$.
+Over $k[z]/(z^J)$ replace $x_j$ by $x_j+z$, keep all
+higher entries fixed and solve for the lower entries
+backwards by the unit diagonal derivatives. The wrapped
+entry $x_0^q$ stays fixed. At row $j$ the one-variable
+variation has order at least $E$ by the critical expansion,
+even if its displayed leading coefficient vanishes. Thus
+the fiber algebra surjects onto $k[z]/(z^J)$.
+Since $\tau$ pairs the points, there are at most $N-J+1$
+distinct open letters at such a target. The coordinate
+change is a bijection on geometric points.
+
+For $b\ne0$ use the target with first entry $b$ fixed
+by $D^n$ as a list, the other entries being its prescribed
+Frobenius powers. The ordered solutions in the finite field
+outside $0,1$ are the $D^n$-fixed geometric sheets, by
+$\gcd(n,\ell)=1$. If the fiber is critical this gives
+\[
+                    r_b\le N-J+1+[b=1] .
+\]
+
+Over the open of targets where the geometric fiber has
+$2N$ points, both finite flat maps are \'etale. The open
+is preserved in both directions by $D$ in original coordinates,
+since $D$ gives a bijection of geometric fibers.
+On a fixed target in it the permutation of sheets induced by
+$D^n$ has the signs allowed in $G\sigma^n$. Indeed form the
+finite \'etale cover of all orderings of the sheets respecting
+the translation pairs. Its components are indexed on the
+generic fiber by $G$-orbits of orderings, and are disjoint
+over the open. The shift on the components is induced by
+$\sigma$ since $\gamma$ fixes $k$. Each sign trivial on
+$G$ therefore assigns a constant relative sign to an ordering
+and its $D^n$-image, the same as on the generic components.
+
+For $\delta>0$ the open pairs are always at most $N$, and
+an extra pair can raise this bound only at $b=1$ with
+$|\mathcal T|=2N$ and every point fixed. This is precisely
+$h_1\mid n$. To determine the order, note that all points
+of $\mathcal T$ lie in the field of degree $(2N)!$ over
+$\F_2$, by the permutation action of ordinary Frobenius,
+so even direct finite enumeration suffices in principle.
+
+For $\delta=0$ one has $J\ge4$ and an odd letter
+permutation on every regular fixed target. Thus at most
+$N-2$ open letters can contribute. At $b=1$ equality in this
+last bound would leave exactly four nonfixed sheets.
+We exclude this possibility.
+
+The set $\mathcal T$ admits the group $S_3$ acting
+simultaneously on all entries by translation by one and
+inversion. For inversion, multiply the equation on the
+inverted list by the monomial evaluated on the old list
+to recover the old equation. This group commutes with $D$.
+Its orbits have size six or two, since no transposition
+has a fixed point on the open. The two-point orbits consist
+precisely of lists in $(\F_4\setminus\F_2)^\ell$, as these
+entries are the fixed points of the subgroup of order three.
+
+To have four nonfixed sheets would require two nonfixed
+orbits of size two. Write the entries of such a list as
+powers of a primitive cube root, with exponents $v_i=\pm1$
+modulo three. The successive exponents on extending the list
+satisfy $v_{i+\ell}=-v_i$. Its equations reduce to
+$Av_i+Bv_{i+u}\ne0\bmod3$ for all $i$. If neither coefficient
+is zero modulo three, one choice of $v_0$ forces all others.
+If both are zero there are no such lists. If exactly one
+is zero, all $2^\ell$ such lists occur, and at most two
+are fixed by $D^n$, since $n$ is prime to $\ell$.
+Thus at least six are nonfixed in this last case.
+This proves the assertion for $\delta=0$ and also rules
+out full splitting when precisely one coefficient is divisible
+by three.
+
+For $b=0$ counting nonidentity roots of unity via $x/(x+1)$
+gives $r_0=(\gcd(d_n,Q-1)-1)/2\le(C-1)/2<N-2$,
+since raising $A\equiv-B2^t$ modulo this gcd to the
+$\ell$th power gives a divisor of $C$.
+
+When $A=B=1$, the equation $F(x,y)=1$ on the open is
+equivalent to $y=\rho(x)$ or $\rho^{-1}(x)$ with
+$\rho(x)=1/(1+x)$. Indeed these are the two roots after
+clearing the denominators, with multiplicity if equal.
+In reordered coordinates choose a nonconstant word in
+the two signs with sum $r$ nonzero modulo three.
+Such a choice exists as the number of positive signs may
+be any of $1,\ldots,\ell-1$. Use an initial point satisfying
+$x_0^q=\rho^r(x_0)$ outside $\F_4$. There are $q+1$
+distinct roots on the projective line by the degree of
+the equation and nonzero derivative of the automorphism.
+None lies in $\{0,1,\infty\}$ since $\rho^r$ cycles these
+points, so at most two are in $\F_4$. Iterating the word
+gives a point in $\mathcal T$ with all entries outside
+$\F_4$, hence with a uniquely determined word.
+The shift $D^n$ rotates the word by a unit modulo $\ell$
+since the two choices commute with Frobenius. Thus the
+point is not fixed and full splitting is impossible.
+
+Finally the model in Theorem~\ref{th:main} gives positive
+probability at $N$ if $\delta>0$ by the identity, and at
+$N-2$ if $\delta=0$ by any transposition, in both cases
+without flips. The errors are $o(Q)$ for fixed parameters.
+In the only case where the bound is higher, output one
+already attains it. This proves the theorem.
+\end{proof}
+
+\section{The first full fiber at order three}
+
+\begin{corollary}\label{cor:first}
+Take $A=B=u=1$, $\ell=3$, so that $3t\equiv1\bmod n$.
+The first eligible degree $n\ge3$ with differential uniformity
+$18$ is $28$. Every eligible multiple of $28$ also has
+differential uniformity $18$.
+\end{corollary}
+\begin{proof}
+Here Theorem~\ref{th:max} gives an upper bound of nine pairs
+in every fiber. At $n=28$ use $t=19$ and
+$\F_2[X]/(X^{28}+X+1)$, encoding a polynomial by its binary
+coefficients with constant bit first. The output $34385096$
+is attained by the pairs represented by
+\[
+ \begin{array}{rrr}
+ 23762462&24419676&41876088\\
+ 78100506&83203290&97772026\\
+ 98760782&113104716&119915828 .
+ \end{array}
+\]
+The file \path{nine.csv} records these data and additional
+full fibers. On any eligible multiple the position reduces
+to $19$ modulo $28$, so the derivative restricts to this
+same example.
+
+The following table gives the earlier maxima. For each
+eligible degree the full histogram in \path{histogram.csv}
+is recomputed in \path{finite.py} by the verifier.
+\[
+ \begin{array}{c|rrrrrrrr}
+ n &4&5&7&8&10&11&13&14\\
+ \max r_b &1&1&2&2&6&3&5&7\\ \midrule
+ n &16&17&19&20&22&23&25&26\\
+ \max r_b &6&5&6&7&6&6&6&7
+ \end{array}
+\]
+
+In both files the field is specified by its degree $n$ and
+a tail $f_0$, standing for $f=X^n+f_0(X)$. Check
+$X^{2^n}=X\bmod f$ and $\gcd(X^{2^j}+X,f)=1$ for every
+proper divisor $j$ of $n$. These imply irreducibility as
+the degree of each factor must divide $n$ and cannot be
+a proper divisor. For the full fibers use direct binary
+exponentiation with $d_n=2^n-2-2^t$ and check that no
+two representatives agree after dropping the constant bit.
+
+For the earlier degrees start with the pair of zero, giving
+output one. For a new nonzero pair take $x$ with zero constant
+bit and compute
+\[
+     (xx^{2^t})^{-1}
+       +\big(xx^{2^t}+x+x^{2^t}+1\big)^{-1}
+\]
+by polynomial arithmetic and the Euclidean algorithm.
+Squaring the pair and output gives another valid entry of
+the histogram. Mark each visited pair by the index obtained
+on dropping the constant bit, stopping the orbit at the
+first return. Squaring permutes the pairs, so each is
+counted exactly once. Across the sixteen fields this covers
+$57\,521\,880$ pairs, with $2\,286\,824$ nonzero pair orbits.
+For each count the checker compares all ten histogram
+entries, including the zero frequencies.
+\end{proof}
+
+The C++ generator \path{nine.cpp} instead represents pairs by
+$w=x^2+x$, ranging over the trace-zero subspace. A normal
+basis makes this the even-weight strings, with squaring
+given by rotation. For $w\ne0$ the output is
+\[
+       \frac{1+\sum_{i=0}^{t-1} w^{2^i}}{w w^{2^t}},
+\]
+since the sum telescopes to $x+x^{2^t}$.
+
+It enumerates representatives under rotation, inverts the
+denominators in batches and uses the ratio of orbit lengths
+to count pairs per output. The witness search retains only
+selected output orbits and replays the corresponding inputs.
+No completeness of this search is used.
+
+Additional exact checks in \path{bounds.py} and \path{verify.py}
+test $63\,504$ degree and boundary calculations,
+$2\,430$ coefficient bounds and $101$ instances of
+\eqref{eq:sign}. For $78$ instances the checker also builds
+the leading groups for every binary label by solving linear
+congruences. It represents a cluster of $q$ lifts by a
+normal basis of $\F_q$ with the Frobenius action determined
+above, taking translations and scalings trivial as these
+have even sign. Direct cycle signs on the resulting
+$822\,973$ letters agree with~\eqref{eq:simple}.
+For $N=9$ the checker groups all $9!$ permutations by fixed
+set and applies every even flip subset, verifying the sharp
+constants in Corollary~\ref{cor:rank} by integer counts.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{signed}
+\emph{Signed blocks at higher fractional orders},
+\path{inquiries/babb-gemini/signed-blocks/blocks.tex}.
+\bibitem{blocks}
+F. Slaughter, \emph{Two moving blocks},
+\path{blocks/blocks.tex}.
+\bibitem{density}
+F. Slaughter, \emph{Derivative densities from secants},
+\path{density/density.tex}.
+\bibitem{rank}
+F. Slaughter, \emph{Report IV}, \path{report-IV/source/}.
+\end{thebibliography}
+\end{document}
