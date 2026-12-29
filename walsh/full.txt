@@ -1,0 +1,7 @@
+n=17 d=41 R1=1 t=-15 bins 38200 65536 27336
+n=17 mod=131081 deficit=0 tested=166 single=1 excluded=166 anchored=166
+n=17 mod=131081 deficit=1 tested=1652 single=280 excluded=1652 anchored=1652
+n=17 FWHT comparisons=1818
+n=19 mod=524327 deficit=0 tested=66 single=0 excluded=66 anchored=66
+n=19 mod=524327 deficit=1 tested=2704 single=103 excluded=2704 anchored=2704
+n=19 FWHT comparisons=2770

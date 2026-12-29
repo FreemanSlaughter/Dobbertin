@@ -20,11 +20,14 @@ With a C++17 compiler and Python 3, keep assertions enabled and run from this di
 g++ -Wall -Wextra -std=c++17 -O3 layers.cpp -o /tmp/dob-layers
 /tmp/dob-layers > /tmp/dob-census.txt
 cmp /tmp/dob-census.txt census.txt
+/tmp/dob-layers 17 full > /tmp/dob-full.txt
+/tmp/dob-layers 19 full >> /tmp/dob-full.txt
+cmp /tmp/dob-full.txt full.txt
 python3 impostors.py
 python3 impostors.py --full
 ```
 
-The census takes unit exponents up to rotation and inversion in dimensions 7, 11, 13, 17 and 19 for the two indicated valuation levels. It excludes 4,895 of the 4,896 classes. The inverse survives at dimension seven. The test uses only layers of binary weight sum at most k + 1. The field generator is certified by a full cycle. The default run cross-checks the calculated Walsh residues with independent fast Walsh–Hadamard transforms for all classes through dimension 13 and selected classes thereafter. For a full comparison in a single listed dimension, run e.g. `/tmp/dob-layers 17 full`. The census is a method check in dimensions already covered by earlier finite classifications.
+The census takes unit exponents up to rotation and inversion in dimensions 7, 11, 13, 17 and 19 for the two indicated valuation levels. It excludes 4,895 of the 4,896 classes. The inverse survives at dimension seven. The test uses only layers of binary weight sum at most k + 1. The field generator is certified by a full cycle. The default run cross-checks the calculated Walsh residues with independent fast Walsh–Hadamard transforms for all classes through dimension 13 and selected classes thereafter. The additional [full comparison](full.txt) was run in both remaining dimensions. Together the checks cover the low Walsh residues of all 4,896 classes. The census is a method check in dimensions already covered by earlier finite classifications.
 
 The Python check constructs formal profiles in every prime dimension from 17 to 251. It checks the exact first 64 transformed weights through dimension 31. The full option also checks all transformed weights through 65,535 at n = 17, which suffice by complement symmetry. The parametric proof in the paper covers every weight and every prime dimension from 17 onward.
 
