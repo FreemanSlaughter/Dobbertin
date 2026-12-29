@@ -1,0 +1,66 @@
+\section{What the finite data test}
+The group check exhausts transitive signed subgroups projecting onto
+at least the alternating group through degree four. It enumerates
+binary subspaces $W$, then all lifts of base generators modulo $W$,
+retaining exactly the intended kernel order. Each subgroup arises this
+way by lifting generators and adjoining its kernel. The numbers of
+labelled groups in increasing degree are $1,3,17,45$, with respectively
+$1,2,11,8$ thin normalizer cosets in total.
+
+\paragraph{Frobenius samples.}
+The $112$ rows in \texttt{samples.csv} are deterministic examples,
+with no claim of uniform sampling. On an ordinary fiber over $\F_{2^n}$
+we take $D^{\ell n}$. On a shift fiber fixed by $D^n$ we take $D^n$.
+These permutations belong to the corresponding powers of the
+normalizing coset. Here is one justification of specialization.
+At a fixed target with all generic sheets present and simple, lift
+the sheets uniquely to power series in independent target increments
+by the implicit function theorem. Substitute the same shift power
+on increments, fixing constants. This substitution is an embedding
+with purely inseparable extension to the original fraction field.
+Applying the shift power to the lifted sheets and comparing with the
+substituted series permutes the sheets just as on their constant
+terms, by uniqueness. Extending the substitution to an algebraic
+closure realizes the generic coset as in \cite{periods}.
+
+For Gold, inverse and Kasami we work with an explicit pair of input
+lists preserved or reversed by the chosen power. The ratios of their
+entries avoid $\F_{16}$, the field containing the constant label
+matrices for $j=1,2$ and the additive labels. We check the basis
+determinants for Kasami. The transformed raw sheets remain nonzero,
+and the action on them is free. The resulting full distinct fiber
+is simple: the raw Jacobian factors for the two binomials require
+that the ratios at $i+j$ and $i+3j$ differ. These are precisely
+the shifted basis determinants. For Gold and inverse the normalized
+derivative conditions are automatic. The permutation on labels is
+the chosen power of $D$, followed by the change from the reference
+sheet (identity or reversal). The powers on the labels have periods
+dividing $j, \ell, 2j$ respectively for Gold, inverse and Kasami,
+so the chosen ordinary and shift powers land in $G$ and $G\sigma$.
+
+For the maps of Section~\ref{sec:nine} the projected normalizer
+has index at most two over $P$. It must preserve or interchange the
+two edge orbits and the full rook group is already $P$. The signed
+normalizer quotient thus has exponent dividing four, since the
+remaining kernel is a quotient of a binary flip subgroup. For the
+four-row Welch product the shift exchanges two factors and its
+square acts by the two-row shift on each, so its eighth power belongs
+to the geometric group. We take $n=4$ for ordinary and $n=9$ for
+shift fibers. For a shift target start from $a\in\F_{2^n}$ and use
+the entries $a^{2^{[i/\ell]_n}}$. We check degree, squarefreeness,
+denominators and the ordered quadratic relation on each retained
+fiber. The calculations take place in the nine-dimensional polynomial
+quotient over the finite field. One step of $D$ sends
+$(t,x)$ to $(t+h(x),x+t)$ for Welch, and $(r,x_0)$ to
+$(w_3/w_1,x_0+v_0)$ for Niho. Squarings use $x^2=x+h(x)$.
+For an iterate $(R,x)\mapsto(Y(R),x+Z(R))$ its fixed count is
+twice the degree of the common gcd of the fiber polynomial,
+$Y-R$ and $Z$. Subtract the contributions of proper divisors to
+get exact cycle counts. In the product, an odd power exchanging
+factors is conjugate to $(u,v)\mapsto(v,T(u))$, with $T$ the
+return map on one factor. This follows by identifying the two
+fibers via one of the exchange bijections.
+
+These checks illustrate the distinction between the ordinary and
+shift actions. The group orders and generic fixed point distributions
+above do not depend on extrapolating frequencies from the sample.
