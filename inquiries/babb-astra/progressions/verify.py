@@ -10,6 +10,7 @@ from math import gcd, isqrt
 from pathlib import Path
 
 from parity.verify import CASES
+from campaign.lifts import lifts
 from campaign.relations import DIGEST as CAMPAIGN_DIGEST
 
 ROOT = Path(__file__).resolve().parent
@@ -179,6 +180,13 @@ def main(write):
             raise AssertionError(method)
         methods[n,t].append(method)
         direct.add((n,t))
+    covered_by_lift = set()
+    for n, t, method, bound in lifts():
+        assert (n, t) in prior and (n, t) not in covered_by_lift
+        assert 0 < bound**2 < 1 << n
+        methods[n,t].append(method)
+        covered_by_lift.add((n, t))
+    assert len(covered_by_lift) == 6
     print(f"Verified {len(direct)} explicit derivative collisions.")
     remaining = [p for p in source if not methods[p]]
     print("By method, including overlaps:", dict(Counter(m for ms in methods.values() for m in ms)))

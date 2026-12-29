@@ -4,9 +4,7 @@ We start with the [39 pairs](input.csv) left at
 [451f003](https://git.cypherstack.com/math-research/dobbertin/commit/451f0030caea4dfc3e09dfa3b095758f04dfac38).
 The [direct witnesses](witnesses.csv) have the same five columns as the
 earlier tables. Each is a certificate in the indicated polynomial basis.
-There is no geometric assumption in their verification. The starting
-table is fixed so that the tests of alternative bounds can be reproduced
-even after finding a direct witness.
+There is no geometric assumption in their verification. We retain the original inputs for comparison.
 
 ## Short relations
 
@@ -26,8 +24,7 @@ $(13,1)$. In each case we used the
 of Babb and Gemini. The six increments for the first pair were
 $18,20,24,26,30,44$ and for the second $10,18,24,38,56,68$, as
 decimal polynomial masks. In both lists two increments gave witnesses,
-including $24$ in each. We record just one per pair. These are
-observations about these trials. No success probability is needed.
+including $24$ in each. We record one witness per pair.
 
 ## An orbit search with three field products
 
@@ -59,6 +56,28 @@ The host checks the result with separate field arithmetic before
 writing a row. Failure to find a collision with a finite budget
 gives no APN conclusion.
 
+## Six exclusions by geometric estimates
+
+Two later papers by Babb and Gemini modify the lift before taking vertical cuts.
+
+* [Square coefficients](https://git.cypherstack.com/math-research/dobbertin/src/commit/aa0163de49457cf4965643a90162b28b323824f5/inquiries/babb-gemini/quartic-progression-slices/slices.tex)
+  treats $(97,22)$ with $(\ell,s)=(9,4)$. The three late slots
+  of row two have lengths $2,2,4$ and admit a common square.
+  Starting from the unshortened coefficient, subtracting the two
+  single differences and adding their double difference in the
+  [moment table](slices.csv) gives $387\,692\,311\,118\,271$.
+* [Joint powers](https://git.cypherstack.com/math-research/dobbertin/src/commit/9487efc298f6a1bb3f8af7b8c287e584e572be5c/inquiries/babb-gemini/quartic-progression-powers/powers.tex)
+  treats $(97,18),(97,37),(103,16),(103,19),(107,23)$.
+  At each selected row the first late length divides all three
+  late lengths. Retaining these powers in the characteristic-zero
+  lift changes the Euler calculation. The [five bounds](powers.csv)
+  are the values in that paper.
+
+For each entry the square of the coefficient is strictly below $2^n$.
+We reran both source verifiers, including 30,880 augmented minors for
+the square calculation and 2,085,595 nonzero minors for $(103,19)$.
+The [local check](lifts.py) verifies the arithmetic. Both results use the cited geometry.
+
 ## Reproduction
 
 The independent verification uses Python 3.10 or later. Run from
@@ -67,6 +86,7 @@ the progression directory.
 ~~~sh
 python3 -B verify.py
 python3 -B campaign/relations.py
+python3 -B campaign/lifts.py
 ~~~
 
 For an optional GPU search compile the [host](../orbits/gpu.cpp)
@@ -98,4 +118,21 @@ git -C ../../.. show efef9c3:inquiries/babb-gemini/quartic-prog-algebra/search.c
 g++ -std=c++20 -O3 -march=native -DDEG=83 -DTAIL=149 build/skew/original.cpp -o build/skew/initial83
 build/skew/initial83 11 24 2
 build/skew/initial83 13 24 1
+~~~
+
+To reproduce the longer geometric checks, run the following in the
+progression directory. The extraction uses only its ignored build area.
+
+~~~sh
+set -eo pipefail
+for name in slices powers; do
+    revision=aa0163d
+    if test "$name" = powers; then revision=9487efc; fi
+    package=quartic-progression-$name
+    mkdir -p "build/$package"
+    git -C ../../.. archive "$revision:inquiries/babb-gemini/$package" | tar -x -C "build/$package"
+    (cd "build/$package" && sha256sum -c SHA256SUMS && python3 -B verify.py)
+done
+cmp campaign/slices.csv build/quartic-progression-slices/moments.csv
+cmp campaign/powers.csv build/quartic-progression-powers/cases.csv
 ~~~
