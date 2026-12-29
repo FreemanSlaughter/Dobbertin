@@ -1,0 +1,895 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Binary ranks for signed fractions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Binary ranks for signed fractions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Binary ranks for signed fractions\par}
+\vspace{5pt}
+{\large\color{teal} Reciprocal pairs, transitivity on triples and exact double fibers\par}
+\vspace{7pt}
+
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ee}{\varepsilon}
+\newcommand{\Ntwo}{N_{=2}}
+
+\section{A rank comparison}
+
+Put $q=2^n$, $M=q-1$ with $n\ge2$. For an exponent modulo $M$ use
+the representative in $[1,M]$, so every power vanishes at zero. Let
+$r_v$ count the unordered pairs $\{x,x+1\}$ in $\F_q$ for which
+$x^d+(x+1)^d=v$. We study
+\[
+ W(d)=\sum_{v\in\F_q}(r_v\bmod2),\qquad
+ \Ntwo(d)=\#\{v\in\F_q:r_v=2\}.
+\]
+These are counts in the integers. The first is the binary rank of
+the $q/2$ by $q/2$ Hankel matrix with entries
+$\sum_v r_v v^{i+j}$ in $\F_q$, starting with $i=j=0$, $0^0=1$.
+Indeed squaring fixes all entries and the matrix equals $V^{\mathsf T}V$
+for the Vandermonde matrix with a row per odd fiber. Its at most
+$q/2$ rows are independent, giving the rank assertion.
+By scaling, the power is almost perfect nonlinear (APN) if and only if
+every $r_v\le1$, equivalently $W=q/2$.
+
+\begin{theorem}\label{thm:main}
+Suppose $a>b\ge1$ are coprime odd integers, $\gcd(b,M)=1$ and
+$bd\equiv\ee a\bmod M$. Use one of the following cases.
+\[
+\begin{array}{cll}
+ \toprule
+ \ee &\text{Restrictions}&N\\
+ \midrule
+ -1& b>1\text{ or }a+1\text{ is not a power of two}&ab\\
+ +1& b>1,\quad \gcd(n,v_2(a-1))=1&b(a-1)/2\\
+ \bottomrule
+\end{array}
+\]
+For the positive sign the gcd condition can be dropped when
+$\gcd((a-1)/2,(b-1)/2)=1$. In particular it is automatic for
+prime $n$ with $2^n>a$. Then
+\[
+\begin{split}
+ W(d)&\le q/3+(2N^2+8N^3/3)\sqrt q+(4N+1)N^2,\\
+ \Ntwo(d)&\ge q/16-(N^2+2N^3)\sqrt q-(4N+1)N^2/2.
+\end{split}
+\]
+For $\sqrt q\ge10N^2$ the power is not APN. For
+$\sqrt q\ge64N^3$ one has
+\[
+                  \Ntwo(d)>q/40,\qquad W(d)<0.383q.
+\]
+Under this last size condition, if $n$ is prime then
+$W(d)<0.383q<0.39q<W(15)<q/2$.
+\end{theorem}
+
+This gives a macroscopic comparison for all fixed negative rational
+exponents with unequal sizes outside the indicated runs, and for positive fractions
+with unequal sizes both greater than one in large prime degrees.
+For fixed $a,b$ both are units modulo $M$ in all sufficiently large
+prime degrees. Indeed a prime factor $p$ of $ab$ dividing $M$ would
+require $\ord_p(2)=n$, hence $n<p$. One may exchange the sizes by
+inverting a unit exponent. If $e=d^{-1}\bmod M$, an input pair
+with output difference $v\ne0$ corresponds to the input pair
+$\{x^d/v,(x+1)^d/v\}$ for $e$ with output difference $v^{-e}$.
+This bijection preserves the fiber counts up to reindexing.
+Multiplying $d$ by a power of two has the same invariance.
+The exception $-(2^j-1)$ is a rotation of a run of $n-j$ ones for
+$n>j$. Positive integer exponents are a separate problem, treated
+in part in~\cite{derivatives}.
+
+The proof builds on the signed fractions in Report III~\cite{report}
+and the pair and triple count in~\cite{derivatives}. Here taking the
+ratio of the two inputs on a Fermat curve produces a rational
+function on a line. Its inertia at one value acts transitively on
+a particular collection of sheets and fixes the others. We use
+the intersections of the translates of this collection to prove
+transitivity on triples. All group actions and decompositions below
+are geometric, over $k=\overline{\F}_2$.
+
+\section{An elementary transitivity criterion}\label{sec:groups}
+
+Let a permutation group $G$ act on a set of sheets partitioned
+into $L$ equal blocks. Assume its induced action on the block set
+$\Omega$ is primitive. Suppose that a subgroup acts transitively
+on the sheets in a collection of $c$ blocks and fixes all sheets
+elsewhere. Call this collection and its $G$-translates the edges.
+A subset of blocks is connected here if it is a union of edges
+that can be ordered with each after the first meeting a preceding
+edge. In particular the subgroups for these edges generate a group
+transitive on all sheets in the subset, fixing all other sheets.
+The union of intersecting connected sets is connected.
+
+\begin{lemma}\label{lem:trans}
+Assume $2\le c\le L-2$ and $L\ge2c-1$.
+The group is transitive on ordered lists of two sheets in distinct
+blocks. It is transitive on such lists of three sheets in distinct
+blocks unless $L=2c-1$ and $L+1$ is a power of two.
+For $L\ge2c$ it is transitive on such lists of all lengths
+$j\le L-2c+3$.
+\end{lemma}
+
+\begin{proof}
+The whole set is connected since its connected components give an
+invariant partition with parts larger than one. Take a largest
+proper connected set. Some edge meets it and extends outside it.
+Their union must be all of $\Omega$, so the set has size more
+than $L/2$. Its translates intersect and any two different ones
+have union $\Omega$. Their complements are therefore a partition,
+necessarily into singletons by primitivity. Thus $\Omega\setminus
+\{x\}$ is connected for every $x$. This proves transitivity on
+ordered pairs of sheets in distinct blocks, including transitivity
+on single sheets by connectivity.
+
+Fix $x$ and repeat the argument on the $L-1$ remaining blocks using
+edges avoiding $x$. They form a connected set, and the group fixing
+all sheets in $x$ is transitive on the remaining sheets. The largest proper
+connected subsets have size greater than $(L-1)/2$ and their
+complements partition $\Omega\setminus\{x\}$ into parts of size $d$.
+Indeed there are proper edges since $c\le L-2$, every largest set
+extends by one intersecting edge to the whole remaining set and
+translates of a part cover. This also gives $d<c$. The size $d$ is
+independent of $x$.
+
+For $y\ne x$ take the part containing $y$ and adjoin $x$ to it to
+form a set $B(x,y)$. Its complement is exactly the union of all
+edges avoiding $x,y$. Indeed that complement is connected. Any
+further edge avoiding $x,y$ would meet it since $d<c$, and an edge
+extending it would contradict maximality since the union still
+omits $y$. In particular $B(x,y)=B(y,x)$. If $d=1$ the complement
+of any two blocks is connected and we are done for triples.
+
+Suppose $d\ge2$. The sets $B(x,y)$ now form lines of size $d+1$
+with a unique line through any two distinct blocks. This follows
+from symmetry and the partition at each $x$, since
+$B(x,z)=B(x,y)$ whenever $z\in B(x,y)$ differs from $x$.
+The complement of each edge $E$ is closed under joining any two
+of its members by a line. Take a block $u\in E$. Each block
+outside $E$ gives a different line through $u$, meeting the
+complement in exactly one block. Counting the other blocks in those lines gives
+\[
+                         (d-1)(L-c)\le c-1 .
+\]
+Consequently $d=2$, $L=2c-1$ and equality holds. Every line then
+meets each edge in either zero or two blocks, since the lines just
+counted exhaust the other blocks in $E$ for each $u\in E$.
+
+Associate to each block the binary vector of its edge memberships.
+These vectors are nonzero and distinct by connectivity of single
+complements. The three vectors on each line add to zero. Thus the
+vectors together with zero form a binary vector space, and $L+1$
+is a power of two.
+
+Finally when $L\ge2c$, after fixing all sheets of one block, the
+supported subgroups on edges avoiding it already act transitively
+on pairs in distinct remaining blocks, by the connectivity just
+proved for complements of two. Their induced action on the remaining
+blocks is doubly transitive, hence primitive. One can now take the
+orbit of any remaining edge under this new group and apply the lemma
+again whenever the number of blocks is still at least $2c$. This
+gives the stated lengths by induction.
+\end{proof}
+
+\subsection{Longer lists at the boundary}
+
+The case $L=2c-1$ occurs for all negative integer exponents here.
+A centralizer argument extends the previous result beyond
+triples in this case.
+
+\begin{lemma}\label{lem:overlap}
+In Lemma~\ref{lem:trans} suppose $L=2c-1$ and $L+1$ is not a
+power of two. Suppose the supported subgroup induces on its edge a
+permutation group with a normal Sylow two-subgroup. For every
+integer $k\ge3$ such that
+\[
+            L\ge4k-5,
+\]
+the group is transitive on ordered lists of $k+1$ sheets in
+distinct blocks.
+\end{lemma}
+\begin{proof}
+Put $w=c-1$, so $L=2w+1$. We prove by induction that deleting
+any $k$ blocks leaves a connected set, using the edges avoiding
+the deleted blocks. The base for deletion of two blocks is the
+proof of Lemma~\ref{lem:trans}. At each stage this connectivity
+extends transitivity on lists of $k$ sheets to lists of $k+1$,
+since the supporting subgroups fix all sheets of the deleted
+blocks. The size hypothesis increases with $k$ and implies
+$w>2k-4$ and $w\ge k$.
+
+Fix a set $Q$ of $k-1$ blocks and work on its complement. This
+complement is connected by induction. The edges avoiding $Q$ are
+proper there and have size greater than half the remaining size.
+The complements within $\Omega\setminus Q$ of the largest proper
+connected sets form a partition. Indeed any two distinct largest
+sets intersect and have connected union, necessarily the whole
+remaining set. The pointwise stabilizer of $Q$ on blocks acts
+transitively on the remaining blocks, by list transitivity of
+length $k$. Thus all parts have a common size $d$, independent of
+$Q$, and $d<c$.
+
+If $d=1$ we are done. Otherwise for a $k$-set $T=Q\cup\{y\}$
+let $B(T)$ be $Q$ together with the part containing $y$.
+Its complement is the union of all edges avoiding $T$. Indeed
+that complement is connected, and any further edge avoiding $T$
+meets it since $d<c$. An extension would contradict maximality as
+the enlarged set still omits $y$. This description is independent
+of the choice of $Q\subset T$. Every $k$-subset of $B(T)$
+determines this same set $B(T)$, first by replacing $y$ with any
+other member of its part and then by successive single replacements.
+
+Call a set closed if it contains $B(T)$ for each of its $k$-subsets
+$T$. Edge complements are closed, and intersections of closed sets
+are closed. Given closed $C\subsetneq R$ with $|C|\ge k-1$, fix
+$k-2$ members of $C$ and a member of $R\setminus C$. Adjoining
+each remaining member of $C$ in turn gives $k$-sets $T$. Each
+$B(T)$ adds $d-1$ members of $R\setminus C$ since a further member
+of $C$ would put all of $B(T)$ in $C$. These added sets are
+disjoint since a shared new member would give $k$ common members
+and hence the same $B(T)$. Therefore
+\[
+             (d-1)(|C|-k+2)\le |R|-|C|-1 .
+\]
+Taking $R=\Omega$ and $C$ an edge complement gives $d=2$, since
+$|C|=w>2k-4$.
+
+Fix an edge $E$ and its complement $R$. Let $H$ be the transitive
+group on $E$ induced by its supported subgroup. For every
+$(k-1)$-subset $Q\subset R$ the rule
+\[
+       B(Q\cup\{x\})=Q\cup\{x,\rho_Q(x)\},\qquad x\in E,
+\]
+defines a fixed-point-free involution of $E$, since $R$ is closed
+and each $k$-subset of this set determines the same set.
+The construction is equivariant under $G$, and the supported
+subgroup fixes $R$ pointwise. Therefore $\rho_Q$ commutes with $H$.
+Fixing $k-2$ members of $R$ and varying the last member of $Q$
+gives $w-k+2=c-k+1$ distinct involutions. Indeed if two choices
+give the same partner of $x$, the two sets on the right have
+$k$ members in common and must coincide, which is impossible.
+
+The centralizer $C$ of $H$ in the symmetric group on $E$ acts
+freely since a commuting permutation fixing one point fixes all
+its $H$-translates. Thus $|C|\le c$. Including the identity, at
+least $c-k+2>c/2$ elements of $C$ square to one. As $|C|$
+divides $c$, the action of $C$ is regular. Identifying the edge
+with $C$ acting by left multiplication, its centralizer consists
+of the right multiplications. Thus $H$, which commutes with $C$
+and is transitive, is this entire right action. So $C$ is
+isomorphic to $H$ and has a normal Sylow two-subgroup. Its order
+is at most $c/3$ since $2c=L+1$ is not a power of two.
+This subgroup contains every element squaring to one, a
+contradiction.
+\end{proof}
+
+\section{The rational function}\label{sec:rational}
+
+For odd $m>1$ put $G_m(Y)=X^m+(X+1)^m$ with $Y=X(X+1)$.
+These are polynomials by the recurrence $G_0=0$, $G_1=1$,
+$G_j=G_{j-1}+Y G_{j-2}$.
+The degree is $(m-1)/2$, the constant term is one, and the roots
+are simple. Indeed with $t=X/(X+1)$ the roots correspond to the
+nonidentity $m$-th roots of unity paired by inversion.
+Also $G_m'(0)=1$. Use $G_1=1$ when $b=1$.
+Write $A=(a-1)/2$, $B=(b-1)/2$.
+
+On $\F_q$ the map
+\[
+           X\longmapsto x=\frac{X^b}{X^b+(X+1)^b}
+\]
+is a permutation commuting with translation by one. In ratio
+coordinates it is $t\mapsto t^b$, with $t=1$ omitted and
+$t=\infty$ allowed. Except for the pair $X=0,1$, raising the
+derivative value at $x$ to the $b$-th power gives $E(Y)$ where
+\begin{equation}\label{eq:E}
+\begin{array}{lll}
+\ee=-1& E(Y)=G_a(Y)^b G_b(Y)^a/Y^{ab},& h=(a+b)/2,\\
+\ee=+1& E(Y)=G_a(Y)^b/G_b(Y)^a,& h=(a-b)/2 .
+\end{array}
+\end{equation}
+For example, the common normalization factor in $x,x+1$ contributes
+$G_b(Y)^{-\ee a}$ after raising to the $b$-th power. For negative
+sign the inverse powers contribute the additional denominator
+$Y^{ab}$. The original exceptional pair has derivative one.
+The polynomials $G_a,G_b$ have no common root by coprimality and
+are nonzero at zero. Thus $E$ has degree $N$.
+
+For either sign, infinity in the $Y$-line has index $h$, over
+value zero for negative sign and infinity for positive sign.
+For negative sign the other zeros have indices $a$ or $b$ and
+there is one pole at zero, of odd order $ab$. For positive sign
+all the other poles have index $a$ and all zeros have index $b$.
+These observations give separability. We will use the coprimality
+$\gcd(2h,ab)=1$.
+
+
+\subsection{Possible intermediate covers}
+
+By L\"uroth's theorem a nontrivial block system for the geometric
+monodromy of the separable cover $E$ is equivalent to a decomposition
+$E=F\circ H$ over $k$ with degrees $K=\deg F>1$, $D=\deg H>1$.
+Indeed blocks through one sheet correspond to subgroups containing
+its stabilizer, hence to intermediate fields. Normalize $H$ to
+send infinity to infinity.
+
+\begin{lemma}\label{lem:factor}
+For negative sign $E$ is indecomposable. For positive sign any
+decomposition as above has $H$ a polynomial, $D\mid\gcd(A,B)$ and
+$G_a,G_b\in k[H]$. Moreover $D<h$.
+\end{lemma}
+\begin{proof}
+For negative sign consider the zero at infinity. If its outer index
+exceeds one, no other point can lie above $H(\infty)$ since the
+other zero indices are coprime to $h$. Thus $D\mid h$, impossible
+since $D\mid ab$. So the outer index is one and the fiber over
+$H(\infty)$ gives $D=h+ua+vb$ for nonnegative integers $u,v$.
+Consequently
+\[
+                2ab=K\big((2u+1)a+(2v+1)b\big).
+\]
+After division by $ab$ the two terms on the right are positive
+integers by coprimality. Both must be one, so $K$ divides $a$ and
+$b$, a contradiction.
+
+For positive sign the same argument at the pole at infinity gives
+either $D\mid h$ with no other point over $H(\infty)$, or
+$D=h+ua$ with outer index one. In the latter case
+$KD=bA\equiv h\bmod a$, so $K\equiv1\bmod a$.
+If $u\ge1$ then $1<K<b/2<a$, impossible. Thus in all cases
+$H$ has its sole pole at infinity and $D\mid h$.
+Since $D\mid bA$ and $\gcd(D,b)=1$, we get $D\mid A$ and $D\mid B$.
+
+Above any finite zero of $F$ all points have the same index for
+$H$, dividing $b$. Their indices sum to $D$ and $\gcd(D,b)=1$,
+so their common index is one. The same argument at each finite pole
+of $F$ uses $a$. Therefore both simple root sets of $G_a,G_b$ are
+unions of full unramified fibers of $H$. This proves polynomial
+membership. In particular $H'(0)\ne0$ since $G_a'(0)=1$.
+
+Suppose $D=h>1$. Then $b\ge 2h+1$. At $Y=0$ the index of $E$ is
+$b$, seen from the expression
+\[
+              E=\frac{(1+t^a)^b}{(1+t^b)^a}
+\]
+at $t=0$ with $Y=t/(1+t)^2$. Hence the outer index there is $b$.
+Since $H$ is unramified at zero, some other point in this same
+$H$-fiber has index at least $b$ for $E$.
+At a finite nonzero $Y$ of value one we may use a local coordinate
+$t$ with $t\ne0,1,\infty$. The logarithmic derivative of $E$ in
+this coordinate is
+\[
+                \frac{t^{b-1}(t^{a-b}+1)}{(1+t^a)(1+t^b)} .
+\]
+Write $2h=\pi L'$ with $\pi$ a power of two and $L'$ odd.
+A critical point would need $t^{L'}=1$, forcing $L'>1$.
+The derivative order there is $\pi$, so its index is at most
+$\pi+1< b$. This contradiction excludes $D=h$.
+\end{proof}
+
+Take an indecomposable outer factor $F$, setting $H=Y$ and $D=1$
+when $E$ is indecomposable. For positive sign, if $D>1$ then
+$k(G_a,G_b)=k(H)$ since this intermediate field strictly contains
+$k(E)$ by $\deg G_a=A<N$, and $F$ is indecomposable. We may and
+do normalize $H$ to be monic with $H(0)=0$. The field is invariant
+under squaring constants, and two polynomial generators of the same
+field differ by a linear substitution. Thus this normalized $H$
+and hence $F$ are defined over $\F_2$.
+
+\section{Separation in a polynomial factor}\label{sec:separation}
+
+We require that $H(X^2+X)$ separates the unordered pairs on
+$\F_q$. This is automatic for $D=1$. The even-degree case uses
+the decomposition theorem of~\cite{derivatives}. We give the
+odd-degree companion argument here, including the descent at
+ramification index two.
+
+\begin{proposition}\label{prop:odd}
+For every odd $l>1$ the polynomial $G_{2l+1}$ is indecomposable
+over $k$.
+\end{proposition}
+\begin{proof}
+We argue by strong induction on $l$. Write
+$f_i=X^i+(X+1)^i=G_i(Y)$, $Y=X^2+X$.
+If a decomposition exists write
+\[
+ f_{2l+1}=U(B_*),\quad B_*=V(Y),\quad \deg V=t,\quad\deg U=u,
+ \qquad tu=l,\quad t,u\ge3 ,
+\]
+with monic factors and $V(0)=0$. Both $t,u$ are odd.
+Splitting odd and even powers gives
+\[
+ U(T)=T A_0(T)^2+C(T)^2,\qquad
+ B_*=X H_0^2+J^2,
+\]
+where $H_0$ is monic of degree $t-1$ because $B_*'=V'(Y)$,
+$J$ is monic of degree $t$, and $A_0$ is nonconstant.
+Comparing odd and even parts of
+$f_{2l+1}=X f_l^2+(X+1)^{2l}$ yields
+\begin{equation}\label{eq:odd}
+ f_l=H_0 A_0(B_*),\qquad
+ (X+1)^l=J A_0(B_*)+C(B_*).
+\end{equation}
+The polynomial $f_l$ is square-free by the ratio parametrization.
+At any root $\beta$ of $A_0$ all $2t$ points above $\beta$ are
+simple, and $A_0'(\beta)\ne0$. At such a point $x$,
+$(x+1)^{l-1}=x f_l'(x)$. Differentiating both identities
+in~\eqref{eq:odd}, cancelling $B_*'(x)$ and using this equality
+gives
+\[
+              J(x)+xH_0(x)=C'(\beta)/A_0'(\beta).
+\]
+Since the left polynomial has degree at most $t$, it is constant,
+and its value at zero is zero. Thus
+\begin{equation}\label{eq:B}
+       B_*=YH_0^2,\qquad f_{l+1}=C(B_*).
+\end{equation}
+
+If $l+1$ is a power of two, $Y f_l=X+X^{l+1}$. At each root
+of $H_0$ differentiating $Y H_0 A_0(B_*)=X+X^{l+1}$
+gives $YH_0'=H_0(0)$, since $H_0(0)A_0(0)=1$.
+As $\deg(YH_0')\le t-1$ and $H_0$ is square-free, evaluation
+also at zero gives $YH_0'=H_0+H_0(0)$ identically.
+The same derivative now reads
+\[
+      1=H_0(0)A_0(B_*)+Y H_0^3 A_0'(B_*).
+\]
+Hence $YH_0^3\in k(B_*)\cap k[X]=k[B_*]$.
+Here $A_0$ is square-free and a rational function of a polynomial
+with a finite pole cannot be polynomial. But $3t-1$ is strictly
+between $2t$ and $4t$, a contradiction.
+
+Otherwise write $l+1=cw$ with $c$ a power of two and $w>1$ odd.
+By~\eqref{eq:B}, $f_w^c\in k[B_*]$. Since $B_*'\ne0$, separability
+gives $f_w\in k(B_*)$ and hence $f_w\in k[B_*]$.
+Write $w=sp+1$ with $s$ a power of two and $p$ odd.
+At a root of $H_0$ the derivative of $B_*$ has order two, and
+$B_*$ has index two by~\eqref{eq:B} since $Y\ne0$ there.
+The derivative of $f_w$ is $f_p^s$, so $p>1$ and it has order
+$s$ there. At a root $x$ of $f_p$ the first possible positive
+terms in $f_w(x+z)-f_w(x)$ are in degrees $s,s+1$, with
+coefficient of $z^{s+1}$ equal to
+$x^{s(p-1)}+(x+1)^{s(p-1)}\ne0$. This follows from
+$w=sp+1$ and $x^p=(x+1)^p\ne0$.
+Thus the index is $s$ or $s+1$. It must be even, hence $s$.
+If $s\ge4$ the outer index is $s/2$ even, giving derivative order
+at least $2+2(s/2)>s$ by the chain rule. Therefore $s=2$.
+
+Now $G_w$ has odd degree $p<l$. Induction, or degree one,
+forces $p=t$, $B_*=f_w+1$. Differentiation gives $H_0=f_t$.
+Using $f_w=Yf_t^2+f_{t+1}^2$ shows $f_{t+1}=1$. Hence $r=t+1$
+is a power of two, since for any other exponent the binary binomial
+expansion has a nonzero intermediate term. Also
+$t\mid l= cw-1$ and $w=2t+1$, so $c\equiv1\bmod t$.
+Thus $c$ is a power of $r$ since the order of two modulo $r-1$
+is $\log_2 r$. In particular $X+X^r$ divides $X+X^c$.
+
+Use $Y f_l=X f_{l+1}+X^{l+1}$, $YH_0=X+X^r$ and
+$X^w=X f_w+B_*$ in~\eqref{eq:odd}. They give
+\[
+ A_0(B_*)=\frac{X+X^c}{X+X^r}(1+B_*)^c+B_*^{c-1}H_0.
+\]
+The last term has degree less than $2tc$. It is therefore the
+remainder on division of $A_0(B_*)$ by $(1+B_*)^c$, which belongs
+to $k[B_*]$ by division in a single indeterminate.
+It follows that $H_0\in k[B_*]$, impossible since $0<t-1<2t$.
+\end{proof}
+
+
+\begin{lemma}\label{lem:separate}
+Under the hypotheses of Theorem~\ref{thm:main}, $H(X^2+X)$
+separates the unordered input pairs in $\F_q$.
+\end{lemma}
+\begin{proof}
+Only $D>1$ needs consideration, hence the sign is positive and
+$G_a$ has a proper decomposition with inner polynomial $H$ since
+$D\le B<A$. Proposition~\ref{prop:odd} excludes odd degree.
+Put $e=v_2(a-1)$, $s=2^e$, so $e\ge2$.
+If $a=s+1$, $G_a(X^2+X)$ separates the pairs by the Gold criterion
+$\gcd(n,e)=1$, and so does $H(X^2+X)$.
+
+In the remaining case apply the polynomial decomposition theorem of
+Slaughter~\cite[Section 1]{derivatives}. For precision, the part
+we use says that for $a=sl+1$ with $s\ge4$ and $l\ge3$ odd, in any
+proper decomposition of $G_a$ with monic indecomposable inner factor
+vanishing at zero, that factor is $G_{s^2-s+1}+1$, and the remaining
+outer polynomial is indecomposable. This is the inner factor and
+the final indecomposability assertion of the descent proof there.
+Apply this to a rightmost indecomposable factor of $H$. Since $H$
+is already proper in $G_a$, the outer indecomposability forces $H$
+itself to be this normalized factor. The Kasami theorem~\cite{standard}
+applies since $\gcd(n,e)=1$ and again gives separation.
+\end{proof}
+
+\section{From inertia to lists of lifts}\label{sec:inertia}
+
+Consider the whole map
+\[
+               X\longmapsto Y=X^2+X
+                \longmapsto H(Y)\longmapsto F(H(Y)).
+\]
+Its generic $2N$ sheets are partitioned into $L=N/D$ blocks of
+size $2D$ by their $H$-values. The induced action is primitive
+since $F$ is indecomposable. All maps are separable.
+
+\begin{proposition}\label{prop:lists}
+The geometric group acts transitively on ordered lists of $j=2,3$
+sheets in distinct blocks. When $b>1$ the same holds for
+$1\le j\le L-2c+3$, where $c=h/D$ except for the positive case
+$h=1$, in which $c=b$. For $b=1$ the same holds up to $j=k+1$
+with $k$ as in Lemma~\ref{lem:overlap}.
+\end{proposition}
+\begin{proof}
+The point $X=\infty$ maps to $Y=\infty$ with index two.
+Inertia over its final image has one orbit of size $2h$ and all
+other orbits of sizes dividing $ab$. This follows from the
+indices in~\eqref{eq:E} and the fact that $X^2+X$ is \'etale at
+finite points. We use that over the algebraically closed constant
+field inertia orbits on sheets are precisely the points of the
+fiber, with lengths their ramification indices. This remains true
+at wild points by the local degree formula.
+
+Take the kernel of the action on all orbits other than the one of
+size $2h$. Its index divides $ab$. Indeed the corresponding local
+extensions of $k((z))$, for a target uniformizer $z$, are tame of
+degrees dividing $ab$, so all their conjugates lie in
+$k((z^{1/(ab)}))$. This follows by extracting roots of units of
+odd order by Hensel's lemma. The kernel is transitive on the
+$2h$ sheets since its orbits there have equal sizes and their number
+divides both $2h$ and $ab$. This argument requires no restriction on
+the wild different of the large orbit.
+
+This orbit consists of entire blocks. In fact $H$ is polynomial
+and $H(\infty)=\infty$ has just one point over it. The $h/D$
+branches in the outer generic fiber specializing to that point on
+the intermediate line have all their $2D$ lifts specializing to
+$X=\infty$. Thus we have a supported transitive subgroup as in
+Lemma~\ref{lem:trans} with $c=h/D$.
+For negative sign, $L=ab\ge2c-1$, with equality only for $b=1$.
+In that case $L+1=a+1$ is not a power of two by hypothesis.
+Here $c\ge2$ and $L\ge c+2$. For positive sign with $h>1$,
+Lemma~\ref{lem:factor} gives $c\ge2$ and $L=bA/D\ge3c$.
+
+For positive sign and $h=1$, $D=1$. We have already obtained
+the interchange within a single block fixing the rest, hence such
+interchanges independently in every block by conjugation. At the
+value one of $E$, the only ramified point on the $Y$-line is
+$Y=0$, of index $b$, by the logarithmic derivative calculation
+with $a-b=2$. Inertia acts transitively on those $b$ blocks,
+fixing all sheets outside them since $X^2+X$ is \'etale on this
+fiber. Adjoin the single-block interchanges for these $b$ blocks
+to get the required subgroup. Here $L=b(b+1)/2\ge2b$ as $b\ge3$.
+For negative integers the supported subgroup comes from local
+inertia. Its image on the edge has a normal Sylow two-subgroup.
+Indeed the wild inertia subgroup is a normal two-group with
+odd-order quotient~\cite{st}, a property inherited by subgroups
+and quotients.
+All cases now follow from Lemmas~\ref{lem:trans} and~\ref{lem:overlap}.
+\end{proof}
+
+\section{Counting without a tame hypothesis}\label{sec:counts}
+
+Remove from the target projective line the geometric branch values
+of the entire degree-$2N$ cover and also $0,1,\infty$.
+The set removed is defined over $\F_2$ and has size at most $4N+1$.
+Indeed the separable Riemann--Hurwitz formula with the different
+gives total different degree $4N-2$, and each branch value costs
+at least one. No equality of different with index minus one is used.
+
+For any length $j$ in Proposition~\ref{prop:lists}, take the finite
+\'etale cover of this open parametrizing ordered lists of $j$ sheets
+with distinct $H$-values. The condition is open and closed there
+since the intermediate cover is finite \'etale. The cover is
+geometrically irreducible by transitivity, so there are no extra
+components on the retained open. Its degree is
+\[
+             M_j=(2D)^j L(L-1)\cdots(L-j+1).
+\]
+Let $A_j$ count its rational points and $g_j$ denote the genus of
+its smooth projective completion. Writing a prime on a sum for the
+condition that $v^b$ lies in the open, we have the exact relation
+\begin{equation}\label{eq:counts}
+                A_j=2^j j!\sum_v' \binom{r_v}{j}.
+\end{equation}
+Indeed $v\mapsto v^b$ permutes $\F_q$, the original pair $0,1$
+has derivative one, and Lemma~\ref{lem:separate} guarantees that
+two different rational pairs do not share an $H$-value.
+All excluded input poles and points at infinity map to removed values.
+Hasse--Weil~\cite{st} on the smooth model gives
+\begin{equation}\label{eq:hw}
+ q+1-2g_j\sqrt q-(4N+1)M_j\le A_j\le q+1+2g_j\sqrt q .
+\end{equation}
+Each excluded fiber costs at most the degree, including at singular
+points of any chosen equations for the lists.
+
+For completeness put $g_1=0$, $d_j=2D(L-j+1)$.
+Projection to the first $j-1$ positions and to the last position
+gives a birational map onto a curve in the product of the preceding
+smooth model and $\PP^1$. The coordinates generate the list field.
+The two projection degrees are $d_j$ and $M_j/(2N)$ respectively,
+by the generic degrees. Thus
+\begin{equation}\label{eq:genus}
+       g_j\le d_j g_{j-1}+(d_j-1)(M_j/(2N)-1).
+\end{equation}
+Indeed on a product with a projective line the numerical divisor
+class is determined by intersections with the two fibers, by the
+projective bundle formula. Adjunction~\cite{hart} gives the right side as
+arithmetic genus and normalization can only lower it. In particular
+$g_2<4N^2$ and $g_3<16N^3$.
+
+For integers $r\ge0$ we use
+\[
+ r\bmod 2\le r-2\binom r2+4\binom r3,\qquad
+ [r=2]\ge\binom r2-3\binom r3 .
+\]
+The first is equality through three and its right side increases
+by at least one thereafter. In the second the right side is
+$(3-r)\binom r2$. Use these inequalities on the retained values,
+and the trivial bounds $r$ and zero elsewhere. From
+$\sum_v r_v=q/2$ and~\eqref{eq:counts},
+\[
+       W\le q/2-A_2/4+A_3/12,\qquad
+       \Ntwo\ge A_2/8-A_3/16 .
+\]
+Substitution of~\eqref{eq:hw} gives the two stated estimates.
+Also $A_2>0$ for $\sqrt q\ge10N^2$, since
+$20N^4>4(4N+1)N^2$ for $N\ge5$.
+For $\sqrt q\ge64N^3$ and $N\ge5$, dividing by $q$ gives
+\[
+ \frac Wq\le\frac13+\frac{2/5+8/3}{64}
+             +\frac{4+1/5}{64^2\cdot5^3}<\frac{383}{1000},
+ \qquad
+ \frac{\Ntwo}q\ge\frac1{16}-\frac{1/5+2}{64}
+             -\frac{4+1/5}{2\cdot64^2\cdot5^3}>\frac1{40}.
+\]
+The direct plane curve comparison of~\cite{offset} gives
+\[
+ W(15)\ge 5q/12-(110\sqrt q+1)/12>0.39q,\qquad W(15)<q/2
+\]
+in prime degrees $n\ge17$, which the size condition implies.
+This proves Theorem~\ref{thm:main}. \hfill$\square$
+
+
+\section{When Poisson statistics occur}\label{sec:poisson}
+
+\begin{corollary}\label{cor:poisson}
+Consider any sequence in Theorem~\ref{thm:main} with
+$n\to\infty$, $a\to\infty$ and $\log_2(ab)=o(n)$. For each fixed
+integer $m\ge0$ one has
+\[
+ \frac{\#\{v:r_v=m\}}q\ \longrightarrow\
+        \frac{\exp(-1/2)}{2^m m!},\qquad
+ \frac{W(d)}q\ \longrightarrow\ \frac{1-\exp(-1)}2 .
+\]
+In particular $\Ntwo(d)/q\longrightarrow\exp(-1/2)/8$.
+\end{corollary}
+\begin{proof}
+For $b=1$, necessarily with negative sign, use
+Lemma~\ref{lem:overlap} with $L=a\to\infty$. For negative sign
+and $b>1$ we have $L-2c=ab-a-b\to\infty$. For positive sign
+with $h>1$, $D\le B$ gives
+$L-2c=((b-2)A+2B)/D\ge 2(b-2)A/(b-1)+2$.
+For positive sign with $h=1$ the difference is $b(b-3)/2$ and
+$a=b+2$. Thus every fixed moment length is eventually covered.
+
+From~\eqref{eq:genus} we have $g_j\le(j-1)M_j$ by induction.
+At every finite value, including those removed, $r_v\le N+1$
+by the degree of $E$ and the exceptional input pair. Hence for
+each fixed $j\ge1$ covered by Proposition~\ref{prop:lists},
+\[
+ \frac1q\sum_v\binom{r_v}j=
+ \frac1{2^j j!}
+ +O_j\left(\frac{N^j}{\sqrt q}+\frac{N^{j+1}}q\right).
+\]
+This follows from~\eqref{eq:hw} and~\eqref{eq:counts} and the
+at most $4N+1$ removed values. Both errors tend to zero.
+
+For a nonnegative integer $r$, successive odd and even truncations
+in $j$ of
+\[
+          \sum_{j\ge0}(-1)^j\binom{m+j}m\binom r{m+j}
+\]
+bound $[r=m]$ from below and above, by factoring out $\binom rm$
+when $r\ge m$ and using the partial alternating binomial sums.
+Average and take limits first for each truncation and then in
+its length. The limiting series sums to $\exp(-1/2)/(2^m m!)$.
+The proportion with $r_v>T$ is at most $1/(2T)$ since the first
+moment is $q/2$, so summing the odd probabilities gives the rank
+limit.
+\end{proof}
+
+For fixed $a,b>1$ it is also possible to control the discrepancy
+with only finitely many moments. Put $J=L-2c+3$. Along degrees
+satisfying the hypotheses,
+\[
+ \left|\frac{W(d)}q-\frac{1-\exp(-1)}2\right|
+                   \le\frac1{J!}+O_{a,b}(q^{-1/2}).
+\]
+Indeed the Taylor polynomial of $(1-t)^r$ at zero of order $J-1$
+has error at $t=2$ bounded by $2^J\binom rJ$, by the derivative
+bound on $[0,2]$. Average this for $(1-(-1)^r)/2$ and use the
+first $J$ moments. The remainder contributes at most $1/(2J!)$
+to the main term and the exponential series contributes at most
+the same amount.
+
+\subsection{An exact correction at negative Gold exponents}
+
+\begin{proposition}\label{prop:negativegold}
+For $a=2^k+1$ with $k\ge2$, take $d=-a$. Set $c_j=1$ for $j<a$
+and $c_a=2$. For fixed $a$ as $n\to\infty$,
+\[
+\begin{split}
+ \frac{W(-a)}q&=\frac12\sum_{j=1}^a\frac{(-1)^{j+1}c_j}{j!}
+                      +O_a(q^{-1/2}),\\
+ \frac{\Ntwo(-a)}q&=\frac18\sum_{j=0}^{a-2}
+             \frac{(-1)^j c_{j+2}}{2^j j!}+O_a(q^{-1/2}).
+\end{split}
+\]
+In particular the rank coefficient for $-5$ is $77/240$.
+\end{proposition}
+\begin{proof}
+Put $s=2^k$, $T_i(Y)=\sum_{j=0}^{i-1}Y^{2^j}$. The quotient is
+$E(Y)=(1+T_k(Y))/Y^{s+1}$ since $X^s+X=T_k(X^2+X)$.
+Its derivative is $(1+T_{k-1}(Y))^2/Y^{s+2}$.
+At a nonzero critical point $u$ we have
+$T_{k-1}(u)=1$, so $u^{s/2}=u$ by adding the square.
+The numerator at $u$ is $u$ and the value is $u^{-2}$.
+The finite nonzero critical values are therefore distinct. At $u+w$
+subtract the value at $u$ and clear the denominator. The quadratic
+coefficient is one, since $(u+w)^{s+1}$ has no quadratic term.
+Thus each such point has index two and is the only ramified point
+in its fiber. There is at least one since $1+T_{k-1}$ is nonconstant
+and has no root at zero.
+
+The primitive quotient group contains a transposition by inertia.
+Its conjugate transpositions generate the symmetric group $S_a$,
+since their edge graph is connected by primitivity.
+In the splitting field over $k(v)$ write $Y_i$ for the roots of
+$vY^{s+1}+1+T_k(Y)=0$. Their sum is zero. At a place over $v=0$
+exactly $h=s/2+1$ roots have simple poles and the others are regular.
+Indeed $h$ is odd, the local index at infinity is $h$, and all
+other roots over zero are simple. The local splitting field is
+$k((v^{1/h}))$ since the extension is tame and the residue field
+algebraically closed.
+
+For any nonempty proper subset one may replace it by its
+complement without changing the sum of the corresponding roots.
+It then has size at most $s/2$. By $S_a$-symmetry there is a place
+over zero where exactly one member has a pole. A simple pole
+excludes an Artin--Schreier difference $z^2+z$. Thus the only
+nonzero binary relation in Artin--Schreier classes is the total
+sum. Adjoining the roots $X_i$ of $X_i^2+X_i=Y_i$ therefore
+allows every even set of interchanges $X_i\leftrightarrow X_i+1$.
+Indeed a linear functional annihilates the translation group if
+and only if the indicated sum of the $X_i$ is in the splitting
+field of the $Y_i$, equivalently the sum of the $Y_i$ is an
+Artin--Schreier difference there.
+
+It follows that the ordered list cover has one geometric component
+for $j<a$. At $j=a$ it has two, distinguished by
+$\sum_i X_i=0,1$, each defined over $\F_2$. Hasse--Weil on each
+smooth model gives the moment main term $c_j/(2^j j!)$ with
+error $O_a(q^{-1/2})$ after division by $q$. The removed finite
+values affect any fixed moment by $O_a(1/q)$.
+On the retained values $r_v\le a$. Expand
+$(1-(-1)^{r_v})/2$ and use binomial inversion for $[r_v=2]$
+as in Corollary~\ref{cor:poisson} to obtain both formulas.
+\end{proof}
+
+For prime $n$ sufficiently large the negative Gold examples are units
+outside both the runs and their inverses. More generally for fixed
+odd $a>1$ with $a+1$ not a power of two, let $l=\lfloor\log_2 a\rfloor$
+and $n>2l+1$. The complement of the binary word of $a$ cannot
+be a cyclic run since $a$ has bits at $0,l$, an internal zero and a
+nonempty external gap. If $-a$ were the inverse of a rotated run
+we would have $a\equiv 2^t a+2^i\bmod M$ with $0<t<n$.
+Preserving weight requires exactly one cyclic carry. Thus one bit
+of the shifted support moves one step forward and all others stay.
+At least one bit is unchanged after shifting and before the carry
+in the sense that it lands in the original support and is not moved
+by the carry. Hence $t$ has a signed representative with absolute
+value at most $l$. A positive shift cannot return a bit to zero.
+For a negative shift the bit originally at zero must move back
+across the endpoint, forcing shift $-1$ and consuming the carry.
+Then the top bit $l$ is missing, also impossible.
+
+
+\section{Finite classifications}
+
+\begin{corollary}\label{cor:finite}
+For negative integers $-a$ with $1<a\le127$ odd and $a+1$ not
+a power of two, the complete APN cases in degrees $n\ge2$ are the
+rows marked \texttt{apn} in \texttt{certificates.csv} with $b=1$.
+For either sign and coprime odd $3\le b<a\le31$, the rows with
+$b>1$ give the complete APN cases in prime degrees with
+$\gcd(b,2^n-1)=1$. In all three classes there are no APN cases
+above degree $13$. In degree $13$ the full list is
+\[
+                -125,\qquad -31/7,\quad -31/15,\quad
+                              17/3,\quad 17/9 .
+\]
+\end{corollary}
+
+\begin{proof}
+For each fraction use Theorem~\ref{thm:main} where
+$2^n\ge100N^4$. This implies $2^n>a$ and gives the required gcd
+condition for positive sign in prime degrees. The table covers
+exactly the remaining degrees. For negative integers the theorem
+holds for every degree. The ranges give the following counts.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Class & Fractions & APN & Collisions & Largest $n$ tested\\
+\midrule
+Negative integers & 57 & 167 & 1,447 & 34\\
+Negative, $b>1$ & 91 & 184 & 847 & 43\\
+Positive, $b>1$ & 91 & 178 & 749 & 41\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the CSV the first column is the \emph{signed} numerator. The
+remaining columns give $b,n$, the low part of the modulus,
+the outcome and two field elements for a negative test.
+For each modulus $Z^n+f(Z)$, bit $i$ represents the coefficient of
+$Z^i$, with all columns in decimal. The independent verifier checks
+irreducibility, computes the positive representative of the exponent
+using modular inversion, and checks coverage in order. For each
+collision it checks $x+y\notin\F_2$ and evaluates the four powers.
+For each APN test it checks all $2^{n-1}$ input pairs for distinct
+derivatives. The optional generator has no role in a positive test.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{report}
+F. Slaughter, \emph{Rank defects and Dobbertin's conjecture}, Report III,
+Theorem 3 on signed fractions.
+\bibitem{derivatives}
+F. Slaughter, \emph{Polynomial decomposition of binary power derivatives},
+research note, especially the polynomial decomposition theorem and
+the comparison with the run of length four, repository directory
+\texttt{derivative-note}.
+\bibitem{standard}
+L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski,
+\href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental
+Problems on APN Power Functions}, IEEE Trans.\ Inform.\ Theory (2022).
+\bibitem{offset}
+\emph{An odd offset and a fractional Frobenius}, companion draft,
+subsection on the run of length four, repository directory
+\texttt{inquiries/babb-gemini/offset-all-odd}.
+\bibitem{hart}
+R. Hartshorne, \emph{Algebraic Geometry}, Springer, 1977.
+\bibitem{st}
+H. Stichtenoth, \emph{Algebraic Function Fields and Codes}, 2nd ed.,
+Springer, 2009.
+\end{thebibliography}
+\end{document}

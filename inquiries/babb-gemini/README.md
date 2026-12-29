@@ -10,9 +10,12 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | The weight-four product of two Gold exponents in every dimension | [PDF](weight-four-structured/product.pdf) | [Proof and checks](weight-four-structured/) | 194 collisions and 7 rank-900 matrices |
 | Weight-four powers with a bit added to 7 or 13 in every dimension, plus an effective theorem for general fixed non-Gold offsets | [PDF](moving-offset/moving.pdf) | [Proof and checks](moving-offset/) | 737 collisions through degree 171 |
 | Composite ranks, exact secant formulas and cubic-character classification | [PDF](admissible-ranks/ranks.pdf) | [Proof and checks](admissible-ranks/) | 26,305 orbit rows and 7 collisions |
+| Signed rational exponents, exact double fibers and a Poisson limit for growing coefficients | [PDF](signed-ranks/signed.pdf) | [Proof and checks](signed-ranks/) | 3,043 collisions and 529 APN cases |
 
 The two positive half-Frobenius tables with a unit coefficient run through 31. The signed table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
 The two weight-four papers cover all three proposed structured families. In degrees at least 14 their only APN case is a rotation of 57, attained by adding a bit at position n−3 to 7 when 3 does not divide n. The moving-offset appendix extends the exclusion to every fixed odd non-Gold coefficient greater than one, with an explicit bound and a finite test for surviving signed shifts.
+
+The signed-fraction theorem gives W < 0.383q and more than q/40 exact double fibers when √q ≥ 64N³, with N and the coefficient restrictions in the [paper](signed-ranks/signed.pdf). If the larger coefficient grows and the product has logarithm o(n), the same theorem’s classes have a Poisson limit of mean 1/2.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general binomials remain open.
