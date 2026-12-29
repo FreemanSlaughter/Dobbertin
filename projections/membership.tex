@@ -1,0 +1,105 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A two by two matrix test for Kasami derivative images}
+Let $q=2^m$ with $m\ge 2$. Use an odd positive integer $\ell$ with
+$\gcd(\ell,m)=1$, set $s=2^\ell$, $e=s^2-s+1$, and write
+$D_e(x)=(x+1)^e+x^e$. Put $I_e=D_e(\mathbb F_q)$. The parity
+restriction on $\ell$ costs no extra cases. If $\ell$ is even and
+coprime to $m$, then $m$ is odd, and replacing $\ell$ by $\ell+m$
+gives an odd index and the same exponent modulo $q-1$.
+
+\paragraph{Criterion.}
+Always $1\in I_e$. Also $0\in I_e$ exactly when $m$ is even.
+For every $b\in\mathbb F_q\setminus\{1\}$ put $a=1+b$ and form
+\[
+ A(u)=\begin{pmatrix}u&u\\1&0\end{pmatrix},\qquad
+ P=A(a^{s^{m-1}})\cdots A(a^s)A(a).
+\]
+Then
+\[
+ \boxed{\quad b\in I_e
+ \quad\Longleftrightarrow\quad
+ [\,\operatorname{tr} P=0\text{ and }P\ne I_2\,]=m\bmod 2 .\quad}
+\]
+Here $\operatorname{tr}$ denotes matrix trace and brackets give a bit.
+The determinant is one since it is the norm of $a$.
+The matrix trace lies in $\mathbb F_2$, since raising it to the
+$s$th power cyclically permutes the factors and leaves it unchanged.
+For the product $P_j$ on the first $j$ arguments, one may use
+$P_{j+k}=P_k^{(s^j)}P_j$ where parentheses denote entrywise powers.
+This gives a test using $O(\log m)$ matrix products and $O(\log m)$
+applications of Frobenius powers.
+
+\paragraph{Proof.}
+Since $\gcd(\ell,2m)=1$, the classical Kasami theorem gives APN
+on $\mathbb F_{q^2}$. On each of the two cosets $x^q+x=0,1$
+the derivative belongs to $\mathbb F_q$. The $2q$ inputs form
+$q$ disjoint pairs, so their values taken once per pair exhaust
+$\mathbb F_q$. In particular $D_e(0)=1$ and the two primitive
+cube roots give zero since $3\mid e$. These two lie in
+$\mathbb F_q$ exactly when $m$ is even.
+
+For each $b\ne1$ there is a unique such pair,
+with $x\ne 0,1$. Write $\epsilon=x^q+x\in\mathbb F_2$.
+In particular $b\in I_e$ if and only if $\epsilon=0$.
+Put $t=x^s+x$ and $W=t^s$. Both belong to $\mathbb F_q$.
+The identity
+\[
+ b=1+\frac{t^{s+1}}{(x^2+x)^s}
+\]
+follows on clearing denominators. Thus $t\ne0$. Add the identity
+$t^{s+1}/a=(x^2+x)^s$ to its $s$th power and divide by $t^s$.
+The result is
+\[
+ L(W)=1,\qquad L(y)=\frac{y^{1/s}}a+y+\frac{y^s}{a^s},
+\]
+where $1/s$ denotes the inverse automorphism on $\mathbb F_q$.
+Writing $T$ for the absolute trace from $\mathbb F_q$, we have
+\[
+ T(W)=T(t)=\sum_{i=0}^{\ell-1}(x^q+x)^{2^i}=\epsilon
+\]
+by telescoping and oddness of $\ell$.
+
+The form $B(y,z)=T(yL(z))$ is symmetric over $\mathbb F_2$
+since the outer terms in $L$ are adjoints. In particular
+$B(y,y)=T(y^2)=T(y)=B(y,W)$. Therefore
+$T(W)=B(W,W)=\operatorname{rank}(L)\bmod 2$.
+Indeed the rank of $B$ is the rank of $L$ by nondegeneracy of
+the trace pairing. Modulo the radical of $B$, split off
+orthogonal norm-one lines until the remaining form is alternating.
+Each such line contributes one to the norm of $W$, the component
+of $W$ on the alternating summand is zero by nondegeneracy,
+and the latter summand has even dimension. This proves the parity.
+
+It remains to compute the nullity of $L$. Extend scalars from
+$\mathbb F_2$ to $\mathbb F_q$ in the binary linear equations
+$L(y)=0$, using the conjugate coordinates $y_i=y^{s^i}$.
+These are independent after scalar extension. Their matrix
+on a binary basis is a row permutation of the invertible Moore
+matrix since $\gcd(\ell,m)=1$. Put $a_i=a^{s^i}$. With indices
+modulo $m$ the equations become
+\[
+ \frac{y_{i-1}}{a_i}+y_i+\frac{y_{i+1}}{a_{i+1}}=0,\qquad
+ \binom{y_{i+1}}{y_i/a_{i+1}}=
+ \begin{pmatrix}
+  a_{i+1} & a_{i+1}\\
+  1/a_{i+1} & 0
+ \end{pmatrix}
+ \binom{y_i}{y_{i-1}/a_i}.
+\]
+Hence the nullity is the fixed-space dimension of the product
+over one cycle starting with $i=-1$. Scale each transition by
+$a_{i+1}$. This preserves the product since their scalars
+multiply to one, and gives $A(a_{i+1})^{(2)}$ at each step.
+The product is $P^{(2)}$, whose fixed-space dimension is that
+of $P$. With determinant one the latter dimension is odd
+exactly when $\operatorname{tr}P=0$ and $P\ne I_2$.
+The rank parity already proved now gives the criterion.
+For $b=0$ the product is a power of $A(1)$ of order three,
+so the odd-nullity bit is zero, in agreement with the direct test.
+
+\paragraph{Inverse restrictions.}
+If $m$ is odd and $\gcd(e,q-1)=1$, put $f=e^{-1}\bmod(q-1)$.
+The image of $D_f$ excludes zero and contains $b\ne0$ exactly
+when $b^{-e}\in I_e$. Indeed, for $u=x^f$, $v=(1+x)^f$ and
+$b=u+v$ we have $D_e(u/b)=b^{-e}$. Both images have size $q/2$
+and the change of nonzero output is bijective.
