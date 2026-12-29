@@ -1,0 +1,48 @@
+# Dobbertin research notes for review
+
+The main [two-block draft](two-blocks.pdf) addresses the interval near $t=n/2$ left in the [local test](../../poles/). Two shorter notes cover composite odd degrees and the rank question raised in the CypherStack discussion. The arguments use Slaughter's research drafts through revision 1f71b95. The general Dobbertin conjecture remains open.
+
+## Two positive blocks at every position
+
+[PDF](two-blocks.pdf) · [Main proof](two-blocks.tex) · [Negative difference case](negative-tie.tex) · [Checks](check_blocks.py)
+
+**Proposed extension.** For odd $a,b\ge3$ and odd $k>0$, the formula $a+bT^k$ with $T^2=2$ has a shift-stable geometric component. Combined with [Two moving blocks](../../blocks/) and the argument in [A local test](../../poles/), this gives a classification of $a+b2^t$ at **every** position when $\gcd(n,210)=1$ and $n>100\log_2(2a+2b+2)$. Only the two endpoint tests for Gold or Kasami in Corollary 2 survive. The bound still requires the blocks to be short compared with $n$.
+
+The key step is Lemma 4. One suitable inertia action, together with the calculation of the automorphisms of the line cover, gives an invariant orbit on ordered sheets. A proof of transitivity on all the nontrivial sheet pairs would imply more than is needed here. Sections 4–5 distinguish ordinary branches. Sections 6–8 treat the cases where the critical values alone may lose information.
+
+For a concrete test, [the earlier example](../../blocks/blocks.tex) $5+3\sqrt2$ has six critical points over a generic branch value. Section 6 gives a fiber over $\mathbb F_{256}$ where the local invariant has values 24, 132 and 172, one per translation pair. The script computes them directly by solving the first row as a formal series. It also checks 52 expansions in 13 parameter cases over $\mathbb F_{2^{20}}$ and the degree-13 certificate for $(9,3,3)$.
+
+The main review questions are whether the passage from one local action to an invariant orbit works for each possible block size, and whether the separation arguments account for every branch over the same generic value. The assertion concerns existence of one component. Geometric integrality at denominator two remains open here.
+
+## Other results for discussion
+
+* [One moving bit in every large odd degree](odd-degrees.md) extends the three tests for $m+2^b$ in [Every position of one moving bit](../../positions/) to odd $n>100\log_2(2m+4)$ for odd $m\ge3$. The proof reduces the issue to thirds of the degree, descends to three conjugate rows, and computes a local equation at an exact third. The [checks](check_odd.py) reproduce the rational bounds and compare 992 truncated expansions with the prediction.
+* [When derivative multiplicities have a Poisson limit](rank.md) corrects the proposed asymptotic ceiling in §2.1 of the note on CypherStack branch `babb-gemini/inquiries` at 7277a7c. Already $-5$ has limiting density $77/240>(1-e^{-1})/2$ by [Report IV](../../report-IV/source/negative.tex). The note proves uniform moment estimates in a growing-degree range, including an argument for negative powers beyond the Sidon hypothesis. The [checks](check_rank.py) cover the numerical constants, two local expansions and sampled exclusions of inverse runs.
+
+## Reproduction
+
+From this directory, with Python 3.10 or newer and assertions enabled, run
+
+```sh
+sha256sum -c SHA256SUMS
+python3 -B check_blocks.py
+python3 -B check_odd.py
+python3 -B check_rank.py
+```
+
+For the earlier two-block and pole checks run
+
+```sh
+python3 -B ../../blocks/verify.py
+python3 -B ../../poles/verify.py
+```
+
+Rebuild the main paper with
+
+```sh
+mkdir -p build
+pdflatex -output-directory=build -halt-on-error two-blocks.tex
+pdflatex -output-directory=build -halt-on-error two-blocks.tex
+```
+
+The checks validate finite arithmetic, sample identities and file integrity. The geometric, group-theoretic and asymptotic arguments require independent mathematical review. The earlier papers and the stability checker are unchanged.
