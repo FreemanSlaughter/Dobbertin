@@ -16,6 +16,11 @@ Every minimum lies between 13 and 17. A bound on degree does not bound
 the cost of constructing a useful quotient basis by a particular
 sequence of reductions.
 
+The [parallel solver](../skew/) adds configurable staircases, trial
+processes, pivot replay and independent trace checks. Its completed
+regression campaign produced six directly verified samples. The larger
+remaining trials were stopped before completion at the user's request.
+
 ## Two skew quotients in degree 83
 
 For $(83,30)$ take $(\ell,s)=(11,2)$, and for $(83,32)$ take
