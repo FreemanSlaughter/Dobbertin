@@ -4,7 +4,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 
 ## Main results
 
-* The [all-degree theorem](quartic-all-large/large.pdf) classifies **every dimension n ≥ 250,000,000,000**, including even n. For weight four, the APN orbit is Kasami 57 when 3 does not divide n. There are no weight-four APN powers when 3 divides n. A [proof guide](quartic-all-large/) includes an audit of 34 companion papers.
+* The [projection theorem](quartic-projection/projection.pdf) classifies **every dimension n ≥ 33,000,000**, including even n. For weight four, the APN orbit is Kasami 57 when 3 does not divide n. There are no weight-four APN powers when 3 divides n. A [proof guide](quartic-all-large/) includes an audit of 34 companion papers.
 * The [weighted count](quartic-prime-bound/prime.pdf) and the [large-prime classification](quartic-classification/) prove uniqueness of the Kasami orbit 57 for every prime degree at least 3,989, every composite degree with least prime factor at least 137, every degree at least 40,000 with least prime factor at least 131 and their successive doublings. The [quadratic lift](weight-four-reduction/) also covers all degrees at least 14 with odd part at most 53.
 * The [odd-offset theorem](offset-all-odd/) handles every fractional Frobenius order. The [binomial classification](binomial-valuations/) handles arbitrary nonzero signed integral coefficients at half Frobenius. The [Welch case](half-frobenius/) explains the component exchange.
 * The [rank census](admissible-ranks/) covers all composite degrees from 4 through 24. The [signed-fraction bound](signed-ranks/) and [half-Frobenius moments](half-moments/) give explicit positive proportions of exact double fibers in infinite families.
@@ -61,6 +61,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Splitting the middle Welch bit in odd prime index through 151 | [PDF](quartic-welch-split/welch.pdf) | [Proof and checks](quartic-welch-split/) | 41,290 certificates, 79,132 endpoints, 4,878 Betti coefficients |
 | Weight four in all sufficiently large dimensions, with no restriction on the prime factors | [PDF](quartic-all-large/large.pdf) | [Proof and checks](quartic-all-large/) | 8,590 possible orders and 26,618,744 simultaneous label changes |
 | Weighted degree bound and a smaller prime cutoff | [PDF](quartic-prime-bound/prime.pdf) | [Proof and checks](quartic-prime-bound/) | 400 exact coefficient bounds, 2,048 triangles and 65 unbounded rectangles |
+| Smaller uniform cutoff by subfield projection and simultaneous approximation | [PDF](quartic-projection/projection.pdf) | [Proof and checks](quartic-projection/) | 1,643 ratios, 795,924 multiplier windows, 360,000 signed subfield examples |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -144,8 +145,10 @@ For odd index p between 3 and 127 and subfield degree m ≥ 1,920,000,000, the s
 
 The remaining Welch splitting is excluded for odd base degree m ≥ 33p over odd primes p ≤ 151, including primes dividing m. The proof treats singular endpoints by local irreducibility. With the earlier paired-position result this accounts for every splitting of the Welch support in this prime range for m > 63p.
 
-The uniform weight-four theorem combines the prime-index lift results and the volume argument without any inductive assumption on subfields. For a complete classification in all degrees n ≥ 14 it suffices to check the odd degrees from 55 to 249,999,999,999 outside the proven ranges. The residual test has not been executed.
+The first uniform weight-four theorem combines the prime-index lift results and the volume argument without any inductive assumption on subfields. For a complete classification in all degrees n ≥ 14 it suffices to check the odd degrees from 55 to 249,999,999,999 outside the proven ranges. The residual test has not been executed.
 
 The weighted count on the derivative fiber square sharpens the classification to every prime degree at least 3,989 and every composite degree with least prime divisor at least 137. It also covers degrees at least 40,000 with least prime divisor at least 131. All three results extend to successive doublings.
+
+The projection argument reduces the sufficient cutoff to 33,000,000 with no prime factor restrictions. For a full classification starting at 14, only odd degrees from 55 to 32,999,999 outside the established ranges still need consideration. In particular the remaining prime degrees are below 3,989.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
