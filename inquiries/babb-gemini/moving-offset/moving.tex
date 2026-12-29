@@ -1,0 +1,1133 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Two weight-four families in all dimensions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Two weight-four families in all dimensions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+{\huge\bfseries\color{ink} Two weight-four families in all dimensions\par}
+\vspace{5pt}
+{\large\color{teal} A moving bit added to 7 or 13\par}
+\vspace{8pt}
+
+A function on $\F_{2^n}$ is almost perfect nonlinear (APN) if for
+every $a\ne0$ the map $x\mapsto f(x+a)+f(x)$ takes each value at
+most twice. For powers one may scale to $a=1$. Thus to exclude an
+exponent $d$ it suffices to find
+\[
+ x^d+(x+1)^d=y^d+(y+1)^d,\qquad x+y\notin\F_2 .
+\]
+
+\begin{theorem}[Computer-assisted]\label{thm:main}
+Let $n\ge4$, $m\in\{7,13\}$ and $0\le t<n$. Require $m+2^t$
+to have binary weight four. For $n\ge14$ the power $X^{m+2^t}$
+on $\F_{2^n}$ is APN if and only if
+\[
+ m=7,\qquad t=n-3,\qquad 3\nmid n .
+\]
+For $4\le n\le13$ the complete nonempty lists of APN positions
+are given below. All unlisted cases have no APN position.
+\[
+\begin{array}{rll}
+\toprule
+ n & m=7 & m=13\\
+\midrule
+5&3,4&1,4\\
+7&3,4,5,6&1,4,5,6\\
+8&5&\\
+9&&8\\
+10&7&\\
+11&8&\\
+13&6,10&\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+The positive case for large dimensions is Kasami. Multiplying
+$7+2^{n-3}$ by eight gives $57$ modulo $2^n-1$, and
+$57=2^6-2^3+1$ is APN when $\gcd(n,3)=1$ by the Kasami
+theorem~\cite{kasami}. If $3\mid n$ this power is linear on the
+subfield $\F_8$ and fails there.
+
+The remaining proof uses a relation $\ell t\equiv\pm s\bmod n$.
+The two signs give different rational covers. For one sign, each
+finite branch value has a single ramified point on the quotient by
+translation. For the other, several points ramify simultaneously.
+We distinguish the corresponding local extensions by their
+Artin--Schreier characters. The argument develops the rational
+recurrence of Slaughter~\cite[Theorem~9]{templates} and the two
+companion calculations for a fixed offset and for the half-Frobenius
+power~\cite{offset,half}. We give both signs explicitly. Appendix~\ref{sec:general} treats
+all odd fixed coefficients other than Gold coefficients, with an
+explicit bound on the dimension.
+
+\section{Two covers for a short relation}
+
+Write $k=\overline{\F}_2$. Take $\ell\ge2$, $L=\ell-1$, $s\ge1$
+and $R=2^s$. Use lists $x=(x_0,\ldots,x_L)$ and put
+\[
+ g(X)=(X+1)^m,\quad h(X)=X^m+(X+1)^m,\quad
+ F_c(X)=g(X)+c h(X).
+\]
+For $0\le i<L$ let $H_i(x)=F_{x_{i+1}}(x_i)$. Complete the map
+$\HH=(H_0,\ldots,H_L)$ and define the shift $A$ by one of the
+two rows
+\[
+\begin{array}{ccc}
+\toprule
+\ell t\bmod n & H_L(x)& A x\\
+\midrule
+s & F_{x_0^R}(x_L)&(x_1,\ldots,x_L,x_0^R)\\
+-s & g(x_L)^R+x_0 h(x_L)^R &(x_L^R,x_0,\ldots,x_{L-1})\\
+\bottomrule
+\end{array}
+\]
+We call these the positive and negative twists, respectively.
+In each case $A^\ell=\Fr_s$, the coordinatewise $R$th power.
+The map $\HH$ is invariant under simultaneous translation by one.
+The closed incidence variety
+\[
+ W=\{(x,y)\in\mathbb A^{2\ell}:\HH(x)=\HH(y)\}
+\]
+is preserved by $A$ on both lists. For the positive twist $\HH$
+commutes with $A$. For the negative twist the shifted output is
+$(H_L,H_0,\ldots,H_{L-2},H_{L-1}^R)$.
+
+\begin{proposition}\label{prop:three}
+For either twist and $m\in\{7,13\}$, $W$ has precisely three
+geometric components, all of dimension $\ell$ and preserved by $A$.
+Two are the graphs $y=x$ and $y=x+\one$.
+\end{proposition}
+
+We prove this proposition in Sections~\ref{sec:rec}--\ref{sec:neg}.
+First we record the structure common to both covers.
+
+\subsection{The recurrence}\label{sec:rec}
+
+Let $a_0,\ldots,a_L$ be independent over $k$ and let $K$ be the
+algebraic closure of $k(a_0,\ldots,a_{L-1})$. Put
+\[
+ X=x_0,\quad R_a(Z)=\frac{a+g(Z)}{h(Z)},\quad
+ x_{i+1}=R_{a_i}(x_i)\quad (0\le i<L).
+\]
+The last equation for a point over the generic target is
+$\Phi(X)=a_L$ with $\Phi=H_L(x)$ as above. Both choices of
+$\Phi$ descend to $\phi(T)$ for $T=X^2+X$, since
+$R_a(Z+1)=R_a(Z)+1$.
+
+\begin{lemma}\label{lem:poles}
+The map $\HH$ is quasi-finite. Its generic fiber is the separable
+root set of $\Phi(X)=a_L$. In each case $\Phi$ has $m^L-1$ finite
+poles and one pole at infinity, of the following orders.
+\[
+\begin{array}{lrrr}
+\toprule
+ &\text{finite}&\text{infinite}&N=\deg\phi\\
+\midrule
+\text{positive}&m&m+R-1&(m^\ell+R-1)/2\\
+\text{negative}&Rm&Rm&Rm^\ell/2\\
+\bottomrule
+\end{array}
+\]
+For $\phi$ the finite poles are paired, retaining their orders,
+and the order at infinity is halved.
+\end{lemma}
+\begin{proof}
+For any fixed target, if $h(x_i)=0$ for some $i$, this determines
+$x_i$ up to a finite choice. Solve for the earlier entries backwards
+around the cycle. Each equation is monic in the preceding entry
+of degree $m$ or $Rm$. Otherwise the recurrence is valid. Even
+after specialization and cancellation, each $R_a(Z)$ has expansion
+$Z+O(1)$ at infinity, giving the indicated pole at infinity for
+$\Phi$. Thus every fiber is finite.
+
+At a generic target a zero of some $h(x_i)$ is excluded by
+transcendence degree. The roots of $h$ are simple since they
+correspond to the nonidentity $m$th roots of unity by
+$X\mapsto X/(X+1)$. Each generic $R_a$ has degree $m$ with simple
+poles there and at infinity. Every composition giving $x_i$ has
+only simple poles. Old poles persist with local degree one.
+For a new pole the preceding composition must take a root $c$
+of $h$ as value. At the last step this requires solving
+$F_c(Z)=a_j$ for a fresh parameter. Since $F_c$ is monic of odd
+degree, these roots are simple and transcendental over the earlier
+parameters. They avoid all branch values of the still earlier
+composition, proving the induction.
+
+In particular $x_L$ has $m^L$ simple poles. At a finite one the
+term in $g$ in $H_L$ dominates. At infinity the other term
+dominates for the positive twist and the term in $g$ dominates
+for the negative twist. This proves the table, since
+$X\mapsto X^2+X$ is unramified away from infinity. Separability
+follows from the odd finite pole orders in the positive case
+and from $\Phi'(X)=h(x_L)^R$ in the negative case.
+\end{proof}
+
+By the dimension bound for $\ell$ equations in $2\ell$ variables,
+every component of $W$ has dimension at least $\ell$. Its map to
+the common target is quasi-finite, so each component has dimension
+$\ell$ and dominates. To prove Proposition~\ref{prop:three} it
+therefore suffices to prove that the monodromy over $K(a_L)$
+on the $2N$ sheets is transitive on ordered pairs outside a
+translation pair. Indeed this also implies transitivity over
+$k(a_0,\ldots,a_L)$, as extending the base field can only restrict
+the group. The generic orbits correspond to the dominating
+components. The shift permutes these components since its
+$\ell$th power is Frobenius and it preserves the two graphs.
+
+\section{Local extensions and a permutation criterion}\label{sec:local}
+
+Inertia orbits on the sheets over a given value correspond to
+points above the value, with orbit lengths the ramification indices.
+The residue fields are algebraically closed and decomposition equals
+inertia. We use the local different exponent
+$\dd=\ord_v(dt/dv)$ for uniformizers $t,v$ of the target and source.
+For a composite of separable maps $\phi=f\circ j$ it satisfies
+$\dd_\phi=\dd_j+e_j\dd_f$ at the corresponding points.
+In particular $\dd\ge e-1$ with equality at tame points.
+
+\begin{lemma}\label{lem:additive}
+Suppose a local expansion over algebraically closed constants of
+characteristic two has the form
+\[
+ t=a v^D+b v^{D+1}+O(v^{D+2}),\qquad
+ D=2^d,\quad d\ge1,\quad ab\ne0.
+\]
+The local Galois closure acts as the full affine group
+$\F_D\rtimes\F_D^*$ on the $D$ branches. Over the tame extension
+$z^{D-1}=t$ the characters of its translation group other than the
+trivial one correspond to the quadratic equations
+\[
+ w^2+w=\lambda E/z,\qquad
+ \lambda\in\F_D^*,\qquad E^{D-1}=a^{D+1}/b^D .
+\]
+For two such points over the same value these character sets are
+disjoint if their values of $E^{D-1}$ differ.
+\end{lemma}
+\begin{proof}
+Write the constant field as $K$. The compositum of $K((v))$ and
+$K((z))$ over $K((t))$ has degree $D(D-1)$ by the relatively prime
+degrees. It equals $K((u))$ for $u^{D-1}=v$. Indeed taking a
+$(D-1)$st root of the unit factor by Hensel's lemma gives
+\[
+ z=\alpha u^D(1+(b/a)u^{D-1}+O(u^{2D-2})),\qquad
+ \alpha^{D-1}=a.
+\]
+Choose $\gamma^{D-1}=a/b$ and put $E=\alpha\gamma^D$. Then
+$E/z$ differs from $(\gamma/u)^D+\gamma/u$ by an integral
+series. Since $w\mapsto w^D+w$ is onto the integral series by
+Hensel's lemma, there is $\eta$ with $\eta^D+\eta=E/z$ and a
+simple pole in $u$. Its valuation gives degree $D$ over $K((z))$.
+Translations of $\eta$ by $\F_D$ and the maps
+$(z,\eta)\mapsto(\mu z,\mu^{-1}\eta)$, $\mu\in\F_D^*$, supply
+the full Galois group over $K((t))$. The stabilizer of $K((v))$
+has order $D-1$ and projects isomorphically to $\F_D^*$. Such a
+subgroup is conjugate to a point stabilizer in the affine action,
+as a generator with multiplier different from one fixes a unique
+point. For $D=2$ the subgroup is trivial. This action is faithful
+and doubly transitive, proving the Galois closure assertion.
+
+For $\lambda\ne0$ the sum of $(\lambda\eta)^{2^i}$ over
+$0\le i<d$ yields the displayed quadratic equation. The $D-1$
+nonzero coefficients give distinct quadratic extensions. Indeed
+a nonzero simple pole cannot be an Artin--Schreier difference, and
+if two quadratic extensions coincided the sum of roots would lie
+in the base. These exhaust the nontrivial characters, and different
+values of $E^{D-1}$ give disjoint coefficient sets.
+\end{proof}
+
+\begin{lemma}\label{lem:rep}
+Let $G$ be the monodromy of $\Phi$ on its $2N$ sheets. Suppose
+its induced action on the $N$ translation pairs is primitive and
+there is no invariant partition of the sheets into two classes
+meeting each pair once. Suppose also that at some finite value
+the quotient inertia has a nonsingleton orbit $O$ with doubly
+transitive action, whose complex augmentation representation
+occurs just once in the quotient permutation representation
+restricted to that inertia group. Then $G$ is transitive on
+ordered pairs of sheets outside a translation pair.
+\end{lemma}
+\begin{proof}
+Translation commutes with $G$. Split the complex permutation
+representation into symmetric and antisymmetric parts $M^+,M^-$
+under translation. Use as bases respectively sums and differences
+of the two unit vectors of each pair. Write $M^+_0$ for the
+augmentation subspace of $M^+$. At a finite value, all quotient
+points above it are finite. Locally each splits into two on
+$X^2+X=T$ by Hensel's lemma. Hence on each inertia orbit one may
+label the two lifts compatibly with inertia, and both $M^+$ and
+$M^-$ restrict to the same permutation representation.
+The augmentation of $O$ is irreducible by double transitivity.
+It occurs once in each of $M^+_0$ and $M^-$, supported on $O$ in
+the chosen bases.
+
+Join every two distinct pairs in $O$ by an edge, and add all
+$G$-translates of these edges. The graph is connected by primitivity.
+Thus the translates of this augmentation in $M^+_0$ span $M^+_0$,
+as they contain the edge differences. In $M^-$ a vector orthogonal
+to all translates must have coordinates satisfying $v_i=\pm v_j$
+along each edge, with signs determined by the labeling. The space
+of such vectors has dimension at most one. If nonzero, it is a
+$G$-invariant line and after rescaling its vector has coefficients
+$1,-1$ on the two sheets of each pair. Its level sets give the
+forbidden partition. Thus the translates span $M^-$ too.
+
+By multiplicity one each of $M^+_0,M^-$ is irreducible. In any
+decomposition into irreducible $G$-subspaces the indicated inertia
+constituent must belong to a single summand, which contains its
+entire $G$-span. These representations and the constants have
+distinct dimensions $N-1,N,1$. Schur's lemma therefore gives
+dimension three for the commuting algebra. This counts the orbits
+on ordered pairs of sheets since commuting matrices are constant
+on such orbits. The diagonal and the translated diagonal already
+give two orbits.
+\end{proof}
+
+
+\section{The positive twist}\label{sec:pos}
+
+Here put $x_{L+1}=x_0^R$ and
+\[
+ e=2^{v_2(m-1)},\quad p_i=F'_{x_{i+1}}(x_i),\quad h_i=h(x_i),
+ \qquad D=\min(e,R).
+\]
+Thus $e=2$ for $m=7$ and $e=4$ for $m=13$. The Jacobian of
+$\HH$ is upper triangular with diagonal $p_i$. The reduced critical
+divisors $C_j$ have equations
+\[
+ \begin{aligned}
+  x_{j+1}&=B(x_j),&\qquad B(X)&=\frac{g'(X)}{h'(X)}=b(X^e),\\
+  H_j&=C(x_j),& C(X)&=\frac{(X(X+1))^{m-1}}{h'(X)}=c(X^e).
+ \end{aligned}
+\]
+In this formula $b(Z)=(Z+1)^3/(Z^3+(Z+1)^3)$ and
+$c(Z)=(Z(Z+1))^3/(Z^3+(Z+1)^3)$, since $m-1=3e$.
+Both are separable, as $b+1,c$ have zeros of order three at zero.
+Also $g',h'$ have no common zero.
+
+\begin{lemma}\label{lem:image}
+The $C_j$ are irreducible and their images have distinct
+hypersurface closures. The generic geometric fiber from each $C_j$
+to its image consists of a translated pair.
+\end{lemma}
+\begin{proof}
+For $j<L$ we have a graph. For $j=L$ the reduced equation is
+$x_0^{R/D}=b(x_L^{e/D})$. It is a graph if $R\le e$.
+If $R>e$ it is irreducible since $b(x_L)$ is not a square,
+giving a purely inseparable extension over $k(x_L)$.
+In all cases all entries are nonconstant. For $\ell>2$
+different edges impose distinct equations since at least one
+endpoint is free. For $\ell=2$ the two equations together
+would force $X^R=B(B(X))$, impossible identically by degrees,
+as $(m-1)^2$ is not a power of two.
+
+We distinguish the images by their generic conormal lines.
+For $j<L$ take rational coordinates
+$H_0,\ldots,H_{j-1},X=x_0,x_{j+2},\ldots,x_L$ on the graph.
+The outputs lie in the smaller rational field obtained by replacing
+$X$ with $u=X^D$. In this field
+\[
+ d(x_j^D)=P_j^D\,du,\qquad P_j=\prod_{i<j}p_i/h_i .
+\]
+Indeed in the raised recurrence the earlier $H_i$ enter through
+their $D$th powers. It follows that $dH_j,\ldots,dH_L$ use
+only $du$ and the $dx_i$ for $i\ge j+2$. Holding
+$H_{j+1},\ldots,H_{L-1}$ fixed solves successively for these
+$dx_i$, with pivots $h_{j+1},\ldots,h_{L-1}$. The remaining
+coefficient of $du$ in $dH_L$ is
+\begin{equation}\label{eq:minor}
+ [R=D]h_L+[e=D]p_L
+ \left(\prod_{j<i<L}p_i/h_i\right)b'(x_j^e)P_j^e.
+\end{equation}
+Brackets denote indicators. If $R\ne e$, the sole term is
+generically nonzero by separability of $b$ and distinctness of the
+graphs. For $R=e$ take $x_{j+1}=1$ and all other entries zero.
+Here $p_{j+1}=0$ and every $h_i=1$, so the expression is one.
+
+Thus the $L$ differentials omitting $dH_j$ are independent and
+$dH_j$ is in the span of the later differentials. For $j=L$ we
+have $dH_L=0$. If $R\le e$, use coordinates $x_1,\ldots,x_L$.
+At $x_0=1$ and the other entries zero the first $L$ differential
+rows have a triangular matrix with diagonal one since $p_0=0$.
+If $R>e$, the only differential relation among the $x_i$ on $C_L$
+is $dx_L=0$ by separability of $b$. The first $L$ rows have
+triangular matrix with nonzero generic diagonal $p_0,\ldots,p_{L-1}$.
+In every case the reduced image closure has dimension $L$ and its
+nonzero generic gradient gives the unique differential relation.
+The first nonzero coordinate of the relation is $j$, as claimed.
+
+For the point count on each graph, rotation reduces to $j=0$
+because $A$ is bijective on geometric points and permutes the graphs
+cyclically. If $L\ge2$, let $x$ be generic on $C_0$ and $y$ another
+point on the same graph over the same image. Both are generic by
+dimension. Then $C(y_0)=C(x_0)$ makes $y_0$ algebraic over $k(x_0)$
+and $y_1=B(y_0)$. Rows $1,\ldots,L-1$ successively express $y_{i+1}$
+as an affine function of $x_{i+1}$ with nonzero slope over the
+earlier entries and $y_0$. Hence with $Z=x_L$ transcendental over
+the coefficients we have the polynomial identity
+\[
+ F_v(\lambda Z+\eta)=F_u(Z),\qquad u=x_0^R,\quad v=y_0^R.
+\]
+The leading terms give $\lambda^m=1$. The unique translations
+removing the terms of degree $m-1$ must correspond under the
+affine substitution. In the centered polynomial
+\[
+ F_u(Z+1+u)=(1+u)(Z+u)^m+u(Z+1+u)^m
+\]
+the coefficients in degrees $m-e$ and $m-e-1$ are $u+u^e$ and
+$u+u^2$ since the two binomial coefficients are odd. Thus
+\[
+ v+v^e=\lambda^e(u+u^e),\qquad
+ v+v^2=\lambda^{e+1}(u+u^2).
+\]
+Sum the appropriate successive squares of the second equation to
+obtain its left side as $v+v^e$. Comparing linear terms in the
+transcendental $u+u^2$ gives $\lambda^e=\lambda^{e+1}$. Hence
+$\lambda=1$ and $v=u$ or $u+1$. The recurrence gives the two
+translated lists.
+
+For $L=1$ the map from $C_0$ is
+$X\mapsto(C(X),F_{X^R}(B(X)))$. Both coordinates are $D$th powers
+fixed by translation by one, so belong to $k(V)$ where
+$V=(X^2+X)^D$. On the projective $V$-line the first vanishes
+only at zero, since its zeros in $X$ are $0,1$ and infinity is a
+pole. Replace the second coordinate by its sum with the $m$th power
+of the first. Since $C(X)=(X+1)^{m-1}(B(X)+1)$ this gives
+\[
+ F_{X^R}(B(X))+C(X)^m
+ =(B(X)+1)^m\big(1+(X+1)^{m(m-1)}\big)+X^R h(B(X)).
+\]
+At $X=0$ we have $\ord(B+1)=m-1$ and $h(B(0))=1$.
+The two terms have respective orders $m(m-1)+e$ and $R$.
+They cannot cancel since the former is $44$ or $160$ and $R$
+is a power of two. Thus the two coordinates now have orders
+\[
+ (m-1)/D,\qquad \min\big(m(m-1)+e,R\big)/D
+\]
+at $V=0$. These are coprime. For $R\le e$ the second is one.
+For $R>e$ the first is three and the second is either a power of
+two or $3m+1$. Hence the place below zero in the image field has
+a unique place above it of index one. The degree formula on smooth
+complete curves gives degree one from $k(V)$ to the image,
+including any inseparability. The map from $X$ to $V$ gives just
+the translated pair on geometric points.
+\end{proof}
+
+\begin{lemma}\label{lem:positive-ram}
+Every finite branch value of $\phi$ has one ramified point of index
+$D$. For at least one of these values, inertia on the corresponding
+orbit is doubly transitive.
+\end{lemma}
+\begin{proof}
+At finite non-poles all earlier $h_i$ are nonzero since an intermediate
+pole persists. The derivative is
+\[
+ \Phi'(X)=p_L\prod_{i<L}p_i/h_i .
+\]
+A critical point gives a list on some $C_j$. Its entries generate a
+field containing the $L$ parameters $a_0,\ldots,a_{L-1}$, so the
+list is generic on that graph over $k$. Its image is generic on the
+corresponding image hypersurface. Lemma~\ref{lem:image} now gives
+exactly one ramified point on the quotient above this value.
+
+To compute the index, perturb $X$ by $w$. At row $j$, $x_j$
+changes by $P_j w+O(w^2)$. In the Taylor expansion of
+$F_{B(z)}(z+v)$ at $v=0$ the linear coefficient vanishes and the
+degrees are zero or one modulo $e$. The coefficient of $v^e$ is
+\[
+ q(z)=\frac{(z(z+1))^{m-e}(z^{e-1}+(z+1)^{e-1})}{h'(z)}
+\]
+by substituting $B(z)$ in the binomial expansion. It is nonzero
+generically. For $j<L$ the equation $H_j=a_j$ gives a change
+$(q(x_j)/h_j)P_j^e w^e+O(w^{e+1})$ in $x_{j+1}$. Propagating
+forward and adding the change in the closing $X^R$ gives the
+coefficient of $w^D$ in $\Phi(X+w)$ as
+\[
+ [R=D]h_L+[e=D]\begin{cases}
+ p_L\left(\prod_{j<i<L}p_i/h_i\right)(q(x_j)/h_j)P_j^e,&j<L,\\
+ q(x_L)P_L^e,&j=L .
+ \end{cases}
+\]
+No positive lower term occurs. For $R\ne e$ the surviving term is
+generically nonzero. When $R=e$, the same specializations as for
+\eqref{eq:minor} and the last graph give value one by $p_{j+1}=0$
+or $p_0=0$, respectively. The map $X\mapsto T$ has local degree
+one here, proving the index.
+
+The row $j=0$ gives three such quotient points. Indeed $C(X)=a_0$
+has six distinct roots by separability and degree six of $c$.
+They are transcendental, as are the resulting $x_1=B(X)$.
+The fresh later parameters avoid poles throughout the recurrence.
+At each root $p_0=h'(X)(a_0+C(X))/h(X)$ vanishes to order $e$
+and the other factors of $\Phi'$ are units by genericity on $C_0$.
+If $D=2$, transitivity on the two ramified sheets already implies
+double transitivity. If $D=4$, we have $e=4$ and different
+exponent four at these points. The local expansion therefore has
+nonzero terms of orders four and five. Lemma~\ref{lem:additive}
+gives the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:positive}
+Proposition~\ref{prop:three} holds for the positive twist.
+\end{proposition}
+\begin{proof}
+If the action on the $N$ pairs were imprimitive, a proper block
+system with block size $b>1$ would give a decomposition
+$\phi=f\circ v$ of separable rational maps with $\deg v=b$ and
+$\deg f>1$, by the block stabilizer and L\"uroth's theorem.
+The distinguished inertia orbit of Lemma~\ref{lem:positive-ram}
+has primitive action. Its intersection with the blocks must be
+either one part or singletons. In the latter case any block meeting
+it has a point outside it fixed by this inertia, so is fixed,
+contradicting transitivity on the orbit. Thus $b\ge D$.
+Every finite inertia group moves at most $D$ letters and hence
+acts trivially on blocks, since moving two blocks would require
+at least $2b$ letters.
+
+Consequently $f$ is unramified away from infinity on the value
+line. It must have a wild pole. Otherwise Riemann--Hurwitz would
+require a different sum $2\deg f-2$ but its tame poles contribute
+at most $\deg f-1$. All preimages of a wild pole of $f$ have
+even index for $\phi$. Lemma~\ref{lem:poles} leaves only $T=\infty$,
+forcing $m+R-1$ divisible by four. Sending that intermediate pole
+to infinity makes $v$ a polynomial of degree
+$b\le(m+R-1)/4$.
+
+Every finite critical point of $\phi$ with finite value is then a
+zero of $v'$ with the same multiplicity as in $\phi'$.
+If $R\le e$, the row $j=0$ alone gives three such zeros of
+multiplicity $e$, impossible since $3e=m-1>b-1$.
+If $R>e$, then $h'$ has degree $m-1-e$ and $x_i=X+O(1)$
+at infinity. Thus $\Phi'$ has a pole there of order
+$m+R-1-e$ from the term $X^R h'(x_L)$ in $p_L$.
+Its other poles are precisely the finite poles of $\Phi$,
+of order $m+1$ in the derivative because $m$ is odd. All zeros
+are therefore finite non-poles of $\Phi$. Since
+$\Phi'(X)=\phi'(X^2+X)$, their total order on the quotient is
+at least $(m+R-1-e)/2>b-1$. This proves primitivity.
+
+An invariant partition into two classes meeting each translation
+pair once would have to be preserved class by class by inertia
+at infinity. Indeed one of its orbits has odd size $m$, incompatible
+with an element exchanging the classes. But the orbit over the
+pole $X=\infty$ contains both members of a translation pair, since
+translation fixes that pole and commutes with inertia. This is
+impossible. The inertia constituent of the distinguished finite
+orbit occurs once since all other orbits there are singletons.
+Lemma~\ref{lem:rep} proves the required transitivity.
+\end{proof}
+
+
+\section{The negative twist}\label{sec:neg}
+
+Now $\Phi=g(x_L)^R+Xh(x_L)^R$ and $\Phi'=h(x_L)^R$.
+At a root $c$ of $h$ we have
+\[
+ h'(c)\ne0,\qquad g'(c)=c h'(c)
+\]
+by $c^m=(c+1)^m$. The critical points at finite non-poles are
+precisely $X=r$ with $x_L(r)=c$. For each $c$ there are $m^L$
+such points, all simple in the equation $x_L=c$, by the fresh
+parameter argument of Lemma~\ref{lem:poles}. The value is $g(c)^R$.
+The quotient identifies $(c,r)$ with $(c+1,r+1)$.
+
+For $v=X-r$ and $\gamma=x_L'(r)\ne0$ put
+$B_c(r)=h'(c)^R\gamma^R$. The local expansion is
+\begin{equation}\label{eq:local}
+ \Phi(r+v)+g(c)^R=(r+c^R)B_c(r)v^R+B_c(r)v^{R+1}+O(v^{R+2}).
+\end{equation}
+The first coefficient is nonzero since $r$ is transcendental over
+$k$. Thus the index and different exponent here are both $R$,
+including on the quotient. At a finite pole the derivative of
+$1/\Phi$ has order $2Rm-R(m-1)=R(m+1)$, so this is the different
+exponent there for either cover.
+
+\begin{lemma}\label{lem:separate}
+The numbers
+\[
+ J_c(r)=h'(c)^R(r+c^R)^{R+1}x_L'(r)^R
+\]
+are different for different finite ramified points of the
+quotient over the same finite value.
+\end{lemma}
+\begin{proof}
+They are the quantities $E^{R-1}$ in Lemma~\ref{lem:additive}
+for \eqref{eq:local}. Work over
+$K_0=\overline{k(a_0,\ldots,a_{L-2})}$, with $K_0=k$ for $L=1$.
+Put $M(X)=x_{L-1}$ and define rational functions
+\[
+ f_c(X)=F_c(M(X)),\qquad
+ J_c(X)=h'(c)^R(X+c^R)^{R+1}
+     \left(\frac{f_c'(X)}{h(M(X))}\right)^R .
+\]
+Indeed $f_c(r)=a_{L-1}$ and $x_L'(r)=f_c'(r)/h(M(r))$ by
+differentiating the last step of the recurrence.
+
+We first show $K_0(f_c,J_c)=K_0(X)$. When $L\ge2$, every pole of
+$M$ is simple and $f_c$ has order $m$ as a pole there. The pole
+orders of $J_c$ on these same points are
+\[
+\begin{array}{c|ccc}
+ X & \infty & c^R & \text{all other poles of }M\\
+\hline
+ \text{pole order of }J_c & R+1 & R-1 & 2R .
+\end{array}
+\]
+To see this, $F'_c(Z)/h(Z)$ has limit one at infinity.
+Furthermore $M'$ has a double pole at every finite simple pole,
+and tends to one at infinity. The point $c^R$ is a root of $h$
+and therefore a pole of the first step, persisting through $M$.
+This gives the table. Two points over the same place of the
+intermediate field must have the same ratio of these pole orders
+to those of $f_c$. Thus each of $\infty,c^R$ lies alone over its
+place. The degree of the field extension, including inseparability,
+equals the ramification index there and divides both $R+1$ and
+$R-1$. These numbers are coprime.
+
+For $L=1$, $M(X)=X$ and $f_c$ has prime degree $m$. It suffices
+to show $J_c\notin K_0(f_c)$. Among the $m-1$ simple roots of
+$h$, only $c$ is a zero of $F_c'$ by $g'(\alpha)=\alpha h'(\alpha)$
+at those roots. All finite poles of $J_c$ have order $R$,
+at the roots of $h$ other than $c,c^R$. Their total order is
+$R(m-2-[c^R\ne c])$, which is not divisible by $m$. A rational
+function of the polynomial $f_c$ has finite pole order sum
+divisible by $m$, giving the assertion.
+
+Now suppose that $J_c(r)=J_d(w)$ for another ramified point, with
+$f_d(w)=a_{L-1}=f_c(r)$. Then
+\[
+ K_0(r)=K_0(a_{L-1},J_c(r))=K_0(w).
+\]
+The two generators therefore differ by a fractional linear
+transformation. This gives identities
+$f_c=f_d\circ U$ and $J_c=J_d\circ U$ of rational functions.
+Infinity is distinguished by the pole-order ratio when $L\ge2$
+and by the unique pole of $f_c$ when $L=1$. Hence
+$U(X)=\lambda X+\eta$ is affine.
+
+For $L\ge2$, $\lambda^m=1$ and $\eta\in k$ by comparing the
+coefficients of $X^m,X^{m-1}$ at infinity. In fact each
+$R_a(X)=X+1+(m-1)/2+O(1/X)$ there, with constant term independent
+of $a$. Write $M_i=x_i$. Comparing the coefficients of $a_{L-2}^m$
+in $f_c=f_d\circ U$ gives
+$h(M_{L-2}\circ U)=\zeta h(M_{L-2})$ for a constant root of unity
+$\zeta$. Whenever the index $i$ is positive, comparing coefficients
+of $a_{i-1}^{m-1}$ in the analogous identity for $M_i$ reduces
+the index by one, possibly changing the nonzero constant. Thus
+\[
+ h(\lambda X+\eta)=\lambda^{m-1}h(X).
+\]
+For $m=7$ the coefficient of $X^5$ forces $\lambda=1$.
+For $m=13$,
+$h=X^{12}+X^9+X^8+X^5+X^4+X+1$, and the coefficient of $X^9$
+forces $\lambda^3=1$, hence $\lambda=1$. For $m=7$ the additive
+period group of $h$ contains one and its order divides the six
+simple roots, so it is $\F_2$. For $m=13$ the coefficients of
+$X^8$ and $X^4$ give $\eta^4=\eta$ and $\eta^8=\eta$, again
+forcing $\eta\in\F_2$. Every recurrence step commutes with these
+translations, and the identity of $f_c,f_d\circ U$ gives
+$d=c+\eta$.
+
+It remains to compare the two affine identities for $L=1$.
+Every zero of $F_c'$ has multiplicity $e=2^{v_2(m-1)}$, since
+it is the $e$th power of a linear combination of $(X+1)^3,X^3$
+with nonzero coefficients and distinct roots. For instance the
+substitution $X/(X+1)$ gives a cube equation with nonzero right
+side, and $F'_c$ has degree $m-1$. At $c$ the zero of $J_c$
+has order $R(e-1)$ if $c^R\ne c$, and $Re+1$ otherwise.
+In the first case $c^R$ is a simple zero. All other zeros have
+order $Re$. Comparing orders gives $U(c)=d$. Centering $F_c$
+as in Lemma~\ref{lem:image} gives $U(1+c)=1+d$, forcing
+$\lambda=1$. The centered coefficient in degree $m-e-1$ gives
+$c+c^2=d+d^2$, hence $\eta\in\F_2$. In both cases the points
+coincide on the quotient, proving the lemma.
+\end{proof}
+
+\begin{proposition}\label{prop:negative}
+Proposition~\ref{prop:three} holds for the negative twist.
+\end{proposition}
+\begin{proof}
+Suppose first that $\phi=f\circ v$ is a proper decomposition
+corresponding to a block system, with $a=\deg f>1$, $b=\deg v>1$.
+At a finite ramified point the local action on $R$ branches is
+primitive by Lemma~\ref{lem:additive}. Hence if $f$ ramifies over
+a finite value then at a ramified point of $f$ its index is already
+$R$. Indeed any two nontrivial local steps would give a proper
+intermediate local field. All $b$ preimages under $v$ of this point
+are unramified for $v$ and have identical completed extensions
+over the value line. This contradicts Lemmas~\ref{lem:additive}
+and~\ref{lem:separate}. Thus $f$ is unramified away from infinity
+on the value line.
+
+The $m^L(m-1)/2$ finite ramified points over finite values now
+contribute their entire different to $v$. Riemann--Hurwitz gives
+\[
+ 2b-2\ge Rm^L(m-1)/2=N(m-1)/m .
+\]
+Consequently $a=N/b<2m/(m-1)<3$ and $a=2$.
+A separable quadratic map of projective lines unramified over
+finite values has a single double pole, of different exponent
+two by Riemann--Hurwitz. At a finite pole of $\phi$ the inner
+index would be $Rm/2$, so
+\[
+ R(m+1)=\dd_\phi\ \ge\ Rm/2-1+Rm>R(m+1)
+\]
+as $m\ge7$. This contradiction proves primitivity.
+
+A partition as in Lemma~\ref{lem:rep} would give a degree-two
+outer map for $\Phi$. Inertia at every finite value fixes some
+sheet, since all the ramified points over finite values together
+have index sum $Rm^L(m-1)<Rm^\ell$. Hence no such inertia can
+exchange the classes. The outer map would again be unramified
+over finite values. At a finite pole of $\Phi$ the same index and
+different as for $\phi$ give the same contradiction.
+
+Finally choose one finite ramified point of the quotient over
+a finite value. Its augmentation representation is irreducible
+under inertia because its affine action is doubly transitive.
+It cannot occur on any other inertia orbit. Over the common tame
+extension in Lemma~\ref{lem:additive}, it restricts to the sum of
+the nontrivial characters of the regular translation action.
+The character sets are disjoint for different ramified points by
+Lemma~\ref{lem:separate}. To see this in the full local splitting
+field, each character is inflated from its quadratic subextension
+over the tame base. Equality would give the same quadratic field,
+which the simple-pole calculation excludes. This argument does
+not require joint linear independence of all the character sets.
+The multiplicity is therefore one. Lemma~\ref{lem:rep} finishes
+the proof.
+\end{proof}
+
+\section{Twisted point counts}
+
+Use either sign and set $b=t$ for the positive twist and $b=n-t$
+for the negative one. Suppose
+\begin{equation}\label{eq:relation}
+ \ell b=s+kn,\qquad \gcd(\ell,s,k)=1,\qquad
+ g_0=\gcd(\ell,s),\qquad n\ge\ell .
+\end{equation}
+Here $s>0$. In particular $\gcd(\ell,k)=1$ and
+$g_0=\gcd(\ell,n)$, which can be even. Write $F=\Fr_1$.
+
+\begin{lemma}\label{lem:fixed}
+Let $B_c(W)$ denote the total compactly supported geometric Betti
+number with $\mathbb Q_p$ coefficients for any odd prime $p$.
+With $q=2^n$, the number $N_W$ of points of $W(\F_q)$ satisfying
+$A(x,y)=F^b(x,y)$ obeys
+\[
+ |N_W-3q|\le (B_c(W)-3)\,q^{\,1-1/(2g_0)}.
+\]
+Exactly $2q$ of these points are on the two translation graphs.
+\end{lemma}
+\begin{proof}
+We use a single operator in the trace method of
+Cheng and Hu~\cite{cheng} and Slaughter~\cite{ratios,moore}.
+Choose $j$ with $-kj\equiv1\bmod\ell$ and put
+$u=(n-js)/\ell\in\mathbb Z$. Work first on the perfection,
+where $A$ and $F$ are invertible. The operator $T=A^j F^u$
+satisfies
+\[
+ T^\ell=F^n,\qquad T^{-k}=A F^{-b}
+\]
+by \eqref{eq:relation}. Hence every fixed point of $T$ has the
+stated form. Conversely at such a point $T$ acts by
+$F^{jb+u}$, where $jb+u=(jk+1)n/\ell$ is a multiple of $n$.
+For each list this gives exactly $x_i=x_0^{2^{it}}$ with
+$x_0\in\F_q$, by the chosen direction of the shift and the
+closing congruence. Thus each translation graph contributes
+$q$ points and the graphs are disjoint. The equation $H_0(x)=H_0(y)$
+is a derivative collision if the point lies on neither graph.
+
+We justify the trace identity even when $u<0$ and $W$ is singular.
+Set $B=TF^{-1}$, so $B^\ell=F^{n-\ell}$. Write $D_0$ for the
+reduced coordinate algebra of $W$ over $\F_2$ and let $D_1$
+be the algebra in its perfection generated by the images
+$(B^i)^*D_0$ for $0\le i<\ell$. This is a finite purely
+inseparable enlargement. Indeed it has finitely many generators
+each with a power of two in $D_0$. The resulting finite universal
+homeomorphism preserves geometric components, geometric points
+and compactly supported cohomology. The algebra is stable under
+$B^*$ by the power relation, so $B$ and $T=BF$ are regular there.
+
+In a projective compactification of $\operatorname{Spec}D_1$ over
+$\F_2$ take the closure in its $\ell$-fold product of the graph of
+$(1,B,\ldots,B^{\ell-1})$, where $1$ denotes the identity. The
+graph is open in the closure by closedness over the original
+first factor. The shift appending $F^{n-\ell}$ of the first
+coordinate extends $B$, with $\ell$th power $F^{n-\ell}$.
+It preserves the boundary in both directions. The extended $T$
+has $\ell$th power $F^n$. Every positive iterate $T^a$ has finitely
+many geometric fixed points and contracts at them, since the
+factor $F$ sends maximal ideals into their squares at the indicated
+source and target points. Apply Lefschetz--Verdier to the constant
+sheaf on the open extended by zero. By the contracting local term
+theorem~\cite[Theorem~2.1.3]{varsh}, the local traces are one
+inside and zero on the boundary. This expresses the geometric
+fixed point counts for every $T^a$ as alternating compactly
+supported traces.
+
+The three component lines in top degree $2\ell$ are preserved
+individually by $T$, by Proposition~\ref{prop:three} and the
+definition on the perfection. Each contributes $q$ by the generic
+degree, since $T^\ell=F^n$ has degree $q^\ell$ on an
+$\ell$-dimensional component. The top-degree assertion also follows
+by removing a lower-dimensional closed subset to separate the
+smooth dense parts of the components. The power sums below top
+degree are therefore integers. The signed multiplicities of
+distinct nonzero eigenvalues are Galois invariant, by applying a
+Galois automorphism to these integer power sums and inverting
+the Vandermonde matrix. Each eigenvalue in degree $i<2\ell$ has
+$\ell$th power a Frobenius eigenvalue, so all its conjugates have
+absolute value $\rho=2^{nw/(2\ell)}$ for an integer weight
+$0\le w\le i$ by Deligne~\cite{deligne}.
+
+If $P(X)=\sum_{a=0}^d P_a X^a$ is the monic minimal polynomial
+of such an eigenvalue, inversion of the roots followed by scaling
+by $\rho^2$ is complex conjugation. Thus
+$X^dP(\rho^2/X)=P_0P(X)$. In particular $P_a\ne0$ implies
+$\rho^{2a}\in\mathbb Q$, or $\ell\mid nwa$. Taking $a=d,d-1$
+shows that a nonzero conjugate sum requires $\ell/g_0\mid w$.
+The largest possible surviving weight is $2\ell-\ell/g_0$.
+This gives the stated bound without a parity restriction on $g_0$.
+\end{proof}
+
+\subsection{Complete intersection bounds}
+
+Choose an integer $0\le k'\le s$. For the positive twist form
+$2^{s-k'}$ powers of $x_0,y_0$ by $2(s-k')$ successive squaring
+equations. For the negative twist do so for $x_L,y_L$. Use these
+variables to write the final common-value equation. This realizes
+$W$ by $a=\ell+2(s-k')$ equations in $a+\ell$ variables, with
+degree bounds $\mathbf d$ given by
+\[
+ \underbrace{m,\ldots,m}_{\ell-1},\quad
+ \underbrace{2,\ldots,2}_{2(s-k')},\quad
+ \begin{cases}
+  m-1+2^{k'}&\text{positive},\\
+  m\,2^{k'}&\text{negative}.
+ \end{cases}
+\]
+For a degree list define
+\begin{equation}\label{eq:betti}
+ B(\ell,\mathbf d)=[\ell\text{ odd}]+
+ \Big(\prod d_i\Big)
+ \sum_{\substack{0\le i\le\ell\\i\equiv\ell\bmod2}}
+ [z^i]\prod_j\frac1{1-(d_j-1)z}.
+\end{equation}
+We have $B_c(W)\le B(\ell,\mathbf d)$. Indeed
+Proposition~\ref{prop:three} supplies the required dimension.
+Wan and Zhang~\cite[Theorem~4.2.1(ii)]{wan} give the sum for
+$i=0,\ldots,\ell$ of
+\[
+ M(a+i;\mathbf d)=
+ \Big(\prod d_j\Big)[z^i]\frac{(1-z)^{a+i}}{\prod_j(1-d_j z)}
+ -[i>0](-1)^i
+\]
+as an upper bound. Factoring $1-z$ from each denominator and
+expanding in $z/(1-z)$ gives the alternating sum of the complete
+homogeneous functions in $d_j-1$ through degree $i$, starting
+with the degree-$i$ term positive. Summing over $i$ gives
+\eqref{eq:betti}.
+
+\begin{corollary}\label{cor:exclusion}
+Under \eqref{eq:relation}, $X^{m+2^t}$ fails APN if for any of
+these degree lists
+\[
+ (B(\ell,\mathbf d)-3)^2<2^{n/g_0}.
+\]
+A sufficient condition for either sign is
+$n>g_0(19\ell+5s)$.
+\end{corollary}
+\begin{proof}
+Lemma~\ref{lem:fixed} gives $N_W>2q$ under the first condition.
+For the second take $k'=0$ and bound the nonnegative series in
+\eqref{eq:betti} at $z=1/(2(m-1))<1$. Then
+\[
+ B(\ell,\mathbf d)-3<
+ (4m(m-1))^\ell
+ \left(\frac{4(m-1)}{2m-3}\right)^{2s}
+ \le 624^\ell(24/11)^{2s}.
+\]
+Use $624^2<2^{19}$ and $(24/11)^4<2^5$.
+\end{proof}
+
+\section{Reduction to finitely many fields}
+
+\subsection{One short integer representative}
+
+For an odd integer $a>1$ different from all
+$2^i+1,2^{2i}-2^i+1$, put $D=a-3$ and $G=(D-1)(D-2)$.
+We use the sufficient condition
+\begin{equation}\label{eq:fixed}
+ 2^n+1-G\,2^{n/2}-10D>0
+ \quad\Longrightarrow\quad X^a\text{ fails APN}.
+\end{equation}
+This is the integer case of \cite[Theorem~3]{report}.
+It follows also from the absolutely irreducible factor theorem of
+Hernando and McGuire~\cite[Conjecture~$4'$ of Section~2]{hm}
+for
+\[
+ \frac{X^a+(X+1)^a+Y^a+(Y+1)^a}{(X+Y)(X+Y+1)}.
+\]
+The degree is at most $D$. Neither removed line divides the quotient
+since the derivative of $X^a+(X+1)^a$ is nonzero. The normalization
+of the projective closure of the indicated geometrically irreducible
+factor defined over $\F_2$ has genus at most $G/2$. At most $3D$
+geometric branches lie over infinity or the two removed lines by
+B\'ezout. Hasse--Weil proves even the bound with $3D$ in place
+of $10D$.
+
+In weight four the only excluded integer form is $57$. If $m=7$
+and $t=n-3$ we already settled the answer. Otherwise both integers
+\[
+ a=m+2^t,\qquad a=1+2^{n-t}m
+\]
+have weight four and are different from $57$. They represent the
+same power up to an output Frobenius. In particular, if
+$t\equiv\pm s\bmod n$ with $1\le s<n$ and $n>19+5s$, one of them
+is below $2^{s+4}$. Then $\sqrt q\ge2^{2s+10}$ for $q=2^n$, and
+\eqref{eq:fixed} follows from $G<a^2$ and $q+1-10D>q/2$.
+This handles relations of length one.
+
+\subsection{Induction with tied positions}
+
+To use proper subfields include all $0\le t<n$, allowing a moving
+bit to coincide with a fixed one. For $n\ge17$ we prove the
+following full lists of APN positions by strong induction.
+\[
+\begin{array}{ccl}
+\toprule
+ m&\text{condition}&\text{positions}\\
+\midrule
+7&3\nmid n&1,\ n-3\\
+13&2\nmid n&2\\
+\bottomrule
+\end{array}
+\]
+If the condition in a row fails there are no positions in that row.
+For $m=7$, the tied positions $0,1,2$ give $8,9,11$. For $m=13$,
+the tied positions $0,2,3$ give $14,17,21$. The linear case $8$
+fails and $14$ reduces to $7$ by output squaring. The integers
+$7,11,21$ satisfy \eqref{eq:fixed} already from $n=17$. Finally
+$2^i+1$ is APN exactly when $\gcd(i,n)=1$, since its derivative
+in direction one is $1+X+X^{2^i}$ with kernel size $2^{\gcd(i,n)}$
+for its linear part. This proves the tied cases.
+
+For a proper divisor $h\mid n$, $h\ge2$, a power restricts to
+the same expression with $t$ reduced modulo $h$. Failure on a
+subfield persists. For $2\le h\le16$ we use the direct enumeration
+below, and for $h\ge17$ the displayed list is available by induction.
+
+\subsection{Prime dimensions}
+
+Let $n>190$ be prime. The lattice
+$\{(l,r)\in\mathbb Z^2:l t\equiv r\bmod n\}$ has determinant $n$.
+The open diamond
+\[
+ 19|l|+5|r|<n
+\]
+has area $2n^2/(19\cdot5)>4n$. By Minkowski's theorem it
+contains a nonzero lattice point. Neither coordinate vanishes
+since $0<t<n$ and both absolute values are below $n$. Negate
+to make $l>0$ and divide by the common divisor of the coordinates,
+which is a unit modulo $n$. We now have $\ell=l$,
+$s=|r|$ and $\gcd(\ell,s)=1$. Use the short integer bound if
+$\ell=1$, and Corollary~\ref{cor:exclusion} otherwise.
+
+\subsection{Composite dimensions}
+
+Let $p$ be the smallest prime factor and $h=n/p\ge p$.
+Suppose $h\ge17$. If the power is APN then induction on $h$ gives
+\[
+ t=a h+\epsilon,\qquad
+ \epsilon\in\{1,-3\}\ \text{for }m=7,\qquad
+ \epsilon=2\ \text{for }m=13.
+\]
+The case $p\mid a$ is already settled by the tied and Kasami
+cases, so suppose $p\nmid a$.
+
+For $p\ge23$ choose $1\le l\le(p-1)/2$ with
+$la\equiv\eta\bmod p$, $\eta=\pm1$. Then
+\[
+ l t\equiv r=\eta h+l\epsilon\bmod n .
+\]
+Here $\gcd(l,n)=1$ and $r\ne0$ since $\gcd(l,h)=1$ and
+$h>3$. Also $\gcd(l,r)=1$ and
+\[
+ 19l+5|r|\le34l+5h<17p+5h\le22h<n .
+\]
+Use the corresponding sign with $\ell=l$, $s=|r|$ as before.
+
+For $p\le19$ take $\ell=p$ and $s=p|\epsilon|$. For positive
+$\epsilon$ we have $b=t$, $k=a$ in \eqref{eq:relation}.
+For negative $\epsilon$ take $b=n-t$, $k=p-a$.
+In each case the triple is primitive and $g_0=p$.
+Thus $n>34p^2$ suffices. If $h<17$, necessarily $p\le 13$
+and $n\le34p^2$ already. These arguments leave just the primes
+$n\le190$ and the composites with $p\le19$, $n\le34p^2$.
+
+
+\section{Finite verification}
+
+The standard-library script \texttt{verify.py} first computes the
+complete lists for $2\le n\le16$ and every $0\le t<n$, including
+ties. It checks the derivative on the representatives with constant
+coefficient zero in a polynomial basis, one from each pair. For
+$n=14,15,16$ the lists after removing the ties already agree with
+Theorem~\ref{thm:main}.
+
+For the remaining finite dimensions from $17$ onward the verifier
+enumerates the weight-four candidates, omitting $t=n-3$ for $m=7$.
+It requires the appropriate list on every proper subfield of
+degree at least two, using the preceding induction. It tests
+\eqref{eq:fixed} with both integer representatives. To apply
+Corollary~\ref{cor:exclusion} it tries $2\le\ell\le\min(64,\lfloor
+n/5\rfloor)$, with the signed least residue of $\ell t$ determining
+$s$ and the sign. It skips zero residues and nonprimitive
+relations. It may skip a test when $g_0(5\ell+2s)\ge n$, as all
+unresolved cases go to direct certificates. For the others it
+uses the coarse sufficient bound or the exact integer bound with
+$0\le k'\le\min(8,s)$. The two expressions for the Betti sum are
+checked against each other. The counts after the subfield conditions
+are
+\[
+\begin{array}{rrrr}
+\toprule
+m&\text{integer bound}&\text{twisted bound}&\text{direct witnesses}\\
+\midrule
+7&2{,}282&2{,}610&291\\
+13&1{,}690&1{,}733&446\\
+\bottomrule
+\end{array}
+\]
+
+Each row of \texttt{witnesses.csv} gives $m,n,t,p,x,y$, with
+$p$ in the column labeled \texttt{tail},
+$x,y$ in hexadecimal and the other columns in decimal. Bits give
+polynomial coefficients starting with the constant term. The field
+is $\F_2[Z]/(Z^n+p(Z))$. The verifier checks that $Z^{2^n}=Z$
+in the quotient and that the modulus is coprime to $Z^{2^i}+Z$
+for each proper divisor $i$ of $n$. These conditions exclude every
+proper irreducible factor. It checks that $x+y\notin\F_2$ and
+evaluates all four original powers directly, without using the
+search recurrence.
+
+\subsection{Finding the witnesses}
+
+Here is the elimination used in the optional C++ generator. Put
+$a=x^{m+2^t}+(x+1)^{m+2^t}$ for a trial input $x$. For a possible
+second input $Y$ set $T=Y^2+Y$, and write
+$G_b(T)=(Y+1)^b+Y^b$. Then
+$G_0=0$, $G_1=1$ and $G_{b+2}=G_{b+1}+TG_b$. The derivative
+equation yields $Y^{2^t}=R_a(Y)$ when $h(Y)\ne0$.
+Propagate the rational expression
+\[
+ Y^{2^{it}}=Y+U_i(T)/V_i(T),\qquad U_0=0,\quad V_0=1
+\]
+using
+\[
+ \frac{U_{i+1}}{V_{i+1}}
+ =\frac{U_i}{V_i}+
+ \frac{a^{2^{it}}+G_{m+1}(Z_i)}{G_m(Z_i)},\qquad
+ Z_i=T+\frac{U_i^2+U_iV_i}{V_i^2}.
+\]
+This follows from $R_a(Y)+Y=(a+G_{m+1}(T))/G_m(T)$.
+For $P_s(T)=\sum_{j=0}^{s-1}T^{2^j}$ one has
+$Y^{2^s}+Y=P_s(T)$. Accordingly $\ell t\equiv s$ gives
+$U_\ell+P_sV_\ell=0$ and $\ell t\equiv-s$ gives
+$U_\ell^{2^s}+P_s V_\ell^{2^s}=0$.
+
+Use a short relation for the first polynomial and intersect with
+a second constraint by a polynomial gcd. The latter can use
+another positive relation or the trace equation $P_n(T)=0$.
+Modular squaring, Karatsuba multiplication, an additive Fourier
+transform and the half-gcd algorithm reduce the cost of these computations
+at the largest degrees. Split the resulting small factors
+over $\F_{2^n}$, lift through $Y^2+Y=T$, and accept only directly
+verified collisions. Degenerate trials and any roots lost to
+clearing denominators do not affect the verification.
+
+\appendix
+\input{fixed}
+
+\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{1pt}
+\bibitem{kasami}
+C. Carlet, K. H. Kim and S. Mesnager,
+\href{https://arxiv.org/abs/2002.00050}{A direct proof of APN-ness
+of the Kasami functions}, arXiv:2002.00050 (2020).
+\bibitem{hm}
+F. Hernando and G. McGuire,
+\href{https://arxiv.org/abs/0903.2016}{Proof of a conjecture on the
+sequence of exceptional numbers, classifying cyclic codes and APN
+functions}, \emph{Journal of Algebra} 343 (2011).
+\bibitem{templates}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}
+{Fractional Frobenius exponents}, Theorem~9.
+\bibitem{offset}
+\emph{An odd offset and a fractional Frobenius}, companion draft,
+\texttt{offset-all-odd/offset.tex}.
+\bibitem{half}
+\emph{Half-Frobenius powers in odd dimension}, companion draft,
+\texttt{half-frobenius/half.tex}.
+\bibitem{report}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-III}
+{Report III}, Theorem~3.
+\bibitem{ratios}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cubic-ratios}
+{APN powers with cubic denominator}, twisted cycles and point counts.
+\bibitem{moore}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/moore-triples}
+{Moore triples in prime dimension}, Section~3.
+\bibitem{cheng}
+K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}
+{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$},
+arXiv:2612.01066v1 (2026).
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{varsh}
+Y. Varshavsky,
+\href{https://arxiv.org/abs/math/0505564}
+{Lefschetz--Verdier trace formula and a generalization of a theorem of
+Fujiwara}, \emph{Geometric and Functional Analysis} 17 (2007).
+\bibitem{deligne}
+P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\end{thebibliography}
+\end{document}
