@@ -8,7 +8,7 @@ For a primitive irrational ratio $P/Q=(a+b\sqrt2)/(c+d\sqrt2)$ with odd $a,c$, c
 
 $$H=\max(|ac-2bd|,\sqrt2\,|ad-bc|).$$
 
-The paper computes the exact ordered secant degree for both signs. For negative ratios the mixed volume gives a closed formula. For positive ratios a finite sum uses the intersections of four binomial curves. The only degree-two classes are the Gold ratio 1 + √2 and its reciprocal. All other irrational classes have ordered degree at least six. It also gives an asymptotic count by height. Through $H=1024$, all 3,523,020 nonstandard classes pass the shift-stability test. The other 16 classes are standard. This finite result leaves the unbounded stability question open.
+The paper computes the exact ordered secant degree for both signs. For negative ratios the mixed volume gives a closed formula. For positive ratios a finite sum uses the intersections of four binomial curves. The ordered degree is between two thirds and four times the squared height, with optimal constants. The only degree-two classes are the Gold ratio 1 + √2 and its reciprocal. All other irrational classes have ordered degree at least six. It also gives an asymptotic count by height. Through $H=1024$, all 3,523,020 nonstandard classes pass the shift-stability test. The other 16 classes are standard. This finite result leaves the unbounded stability question open.
 
 ## Reproduce the checks
 
