@@ -45,10 +45,10 @@ $0,a,b$ distinct modulo $p$ fails APN in degree $pm$. We checked the
 cited package `quartic-welch-split` with manifest SHA-256
 `1f2f1359f62af1df26745e9e2242d59a4cc7b84e67e4f2ece56d1098342b9ab2`.
 The endpoint verifier checks 39,066 classes and 79,132 endpoints,
-and the Betti calculation compares 4,878 coefficients. In particular
-the endpoint checks alone cannot establish the local irreducibility
-or the connection between components. The all-degree result is
-conditional on that argument as well as the other cited inputs.
+and the Betti calculation compares 4,878 coefficients. The [referee note](../review/welch-split.md) now checks local
+irreducibility, connection of the components and the trace argument.
+A [separate verifier](../review/check_welch.py) reconstructs the
+certificate and lifts sample jets in the original equations.
 
 ## Newer results on projection and weighted degrees
 

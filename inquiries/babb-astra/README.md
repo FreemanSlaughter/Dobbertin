@@ -4,7 +4,7 @@ The general Dobbertin conjecture remains open. The updated notes use the reposit
 
 ## Weight four in large dimensions
 
-[Read the paper](compression/weight-four.pdf) · [Circle cover](compression/) · [Final estimate](compression/projection.md) · [Descent](compression/descent.md) · [Lift inputs](compression/inputs.md) · [244 exceptions to one size test](compression/remaining.csv)
+[Read the paper](compression/weight-four.pdf) · [Circle cover](compression/) · [Final estimate](compression/projection.md) · [Descent](compression/descent.md) · [Lift inputs](compression/inputs.md) · [Welch split review](review/welch-split.md) · [244 exceptions to one size test](compression/remaining.csv)
 
 **Conditional on the cited geometric results**, for every $n\ge9\,000\,000$ the only APN powers of weight four are translates of the Kasami exponent 57 when $3\nmid n$. There are none when $3\mid n$. The [subfield restriction](compression/subfield.md) removes all prime factors other than the lift index from the approximation cost. The [final estimate](compression/projection.md) combines the 98-multiplier cover with a shorter projection argument, directed lattice rounding and Babb and Gemini’s weighted lift estimates. The [earlier argument](compression/ordered.md) gives $20\,620\,000$ without those weighted estimates. This is a research draft.
 
@@ -62,6 +62,7 @@ For the moving-bit and closing-polynomial results use [these checks](moving-bit/
 ```sh
 sha256sum -c SHA256SUMS
 python3 -B review/moving_check.py
+python3 -B review/check_welch.py
 python3 -B positive-ratios/check.py
 python3 -B check_blocks.py
 python3 -B check_odd.py
