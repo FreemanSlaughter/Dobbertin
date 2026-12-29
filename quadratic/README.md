@@ -10,6 +10,8 @@ For irrational ratios (a + b√2)/(c + d√2) with a,c odd, the proportion admit
 
 Theorem 2 is an explicit sufficient test. [Theorem 6](sharp.tex) strengthens it by using sums of roots to control the ramification at infinity. The proof separates one critical curve by its orders of vanishing and extracts a doubly transitive local action on a set of unordered sheets. If that action is only a transposition, the shift could interchange two matchings within blocks of size two. An intersection of the critical curves prevents this. This argument allows arbitrarily many other orbits. The [negative-ratio theorem](../negative/) gives a separate bound on their number under a sign hypothesis.
 
+The [exception theorem](goldexception.tex) gives the exact generic inverse-pair count under its hypotheses. Extra pairs occur precisely when the three odd parts have a common sign and multiplying their absolute values by one odd number makes all three Gold exponents with a common divisor greater than one in their binary positions. The two examples have two and six inverse pairs. Both are stable. The second, at height 383,853, has ten field witnesses in the paper.
+
 ## Reproduction
 
 From this directory, keep assertions enabled and run
@@ -20,6 +22,7 @@ g++ -std=c++17 -O3 -Wall -Wextra test.cpp -o /tmp/quadratic-test
 /tmp/quadratic-test | cmp - counts.csv
 /tmp/quadratic-test --sharp | cmp - sharp.csv
 python3 -B hunt.py
+python3 -B goldexception.py
 ```
 
 The columns of [counts.csv](counts.csv) give the height bound, real sign, number passing, and counts failing first at conditions 1, 2, 3, 4. This is one pass on the canonical representative up to inversion. The test is sufficient only. It certifies 1,799,596 of the 3,523,020 nonstandard classes through height 1,024. The [stronger test](sharp.csv) certifies 3,225,696 with the same representatives. The code also checks that none of the earlier successes are lost. The [earlier census](../projective/) verifies all those classes by another method.
