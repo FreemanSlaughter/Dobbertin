@@ -28,6 +28,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Denominator restrictions on fixed rational weight-four templates | [PDF](quartic-fixed/fixed.pdf) | [Proof and checks](quartic-fixed/) | 900 Betti series, 2,080 exit graphs, 231 Jacobian checks and 6,084 minors |
 | Classification for two unequal Gold gaps in every sufficiently large degree | [PDF](quartic-unequal/unequal.pdf) | [Proof and checks](quartic-unequal/) | 7,821 conjugate collisions, 196,896 shifts and 1,275 Betti bounds |
 | Distinct numerator residues for rational templates in weight four | [PDF](quartic-distinct/distinct.pdf) | [Proof and checks](quartic-distinct/) | 6,192 character tests, 78,960 exit matrices and 336 Jacobians |
+| A cyclic trace bound for singular intersections and four-term progressions | [PDF](quartic-cycle-bound/cycle.pdf) | [Proof and checks](quartic-cycle-bound/) | 125 exclusions by 605 comparisons of 119 multidegrees |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -43,7 +44,7 @@ In prime degree n, at most O(n) ordered triples of positions can be APN. After t
 
 Combining the five half-Frobenius results gives a dichotomy for all fixed odd signed coefficients a,b. Precisely 1+T, 1+3T, −1+T and 3−T are APN in unbounded odd dimensions. The final signed supplement treats all 108 pairs with both absolute values between 3 and 13 and at least one minus sign.
 
-For a support {0,t,2t,3t}, all composite degrees n ≥ 4 are excluded. Outside [229 remaining pairs](quartic-progressions/remaining.csv), all with n prime between 67 and 173, the only APN cases are unit shifts in degrees 5 and 7. The list records gaps in the proof, with no assertion of APN.
+For a support {0,t,2t,3t}, all composite degrees n ≥ 4 are excluded. Outside the first paper’s [229 remaining pairs](quartic-progressions/remaining.csv), all with n prime between 67 and 173, the only APN cases are unit shifts in degrees 5 and 7. The list records gaps in the proof, with no assertion of APN.
 
 When all four positions move at distinct rates, APN requires the parameter to be a fixed rational from an effectively bounded list. Together with the congruence theorem, this gives at least one bounded rational difference between two positions in every weight-four APN support of sufficiently large prime degree.
 
@@ -66,5 +67,7 @@ For normalized numerators 0 < u₁ < u₂ < u₃ with common denominator e copri
 For unequal positive gaps r,s and n > 36(10+5 max(r,s)), the only APN support with four distinct positions {0,r,t,t+s} is the usual Kasami orbit when 3 does not divide n. The paper also classifies the shifts with overlaps and proves a separate criterion for collisions between conjugates outside the quadratic subfield in the stated ranges.
 
 Under the hypotheses of the denominator theorem, a denominator greater than 2¹⁰⁸ forces an integral difference between two positions. This sharpens the earlier restriction to a difference of denominator at most 64.
+
+The cyclic trace estimate excludes 125 of the 229 progression pairs from the first paper. Its [104 remaining pairs](quartic-cycle-bound/remaining.csv) are in prime degrees 67 to 127. Each exclusion uses a single coefficient in the block degrees. The verifier computes these coefficients independently in a truncated polynomial ring.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

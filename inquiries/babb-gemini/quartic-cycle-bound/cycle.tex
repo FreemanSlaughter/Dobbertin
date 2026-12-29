@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A cyclic trace bound for weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A cyclic trace bound for weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} A cyclic trace bound for weight four\par}
+\vspace{5pt}
+{\large\color{teal} Generic hyperplanes and multidegrees in the progression problem\par}
+\vspace{7pt}
+
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\QQl}{\mathbb Q_{\lambda}}
+\newcommand{\gr}{\operatorname{gr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cH}{\mathcal H}
+Let $q=2^n$, let $k=\overline{\F}_2$ and take coefficients
+$\QQl$ for an odd prime $\lambda$. We bound the error in
+a twisted point count on an affine complete intersection.
+The coordinates occur in blocks of two, cyclically permuted with
+powers of Frobenius. One generic hyperplane in each block gives
+a cohomology group concentrated in a single degree. The other
+terms introduced this way have zero contribution to the error,
+including when the original intersection is singular.
+
+\section{The bound}
+
+Let $1<\ell<n$ and $\gcd(n,\ell)=1$.
+Write $z_i=(x_i,y_i)$ for blocks indexed by $0\le i<\ell$.
+Let $D$ be the shift with last entry $z_0^2$, squaring both
+coordinates. Put $R=D^n$, so that
+\[
+  R(z)_i=z_{\pi(i)}^{\,2^{\gamma_i}},\qquad
+  \pi(i)=i+n\bmod\ell,\qquad
+  \gamma_i=\lfloor(i+n)/\ell\rfloor.
+\]
+Here $\pi$ is an $\ell$-cycle, all $\gamma_i\ge1$ and
+$\sum_i\gamma_i=n$. Let $V$ be defined over $\F_2$, closed in
+$(\A^2)^\ell$ and of pure dimension $\ell$, preserved by $D$.
+Throughout, dimension, components and fixed points are geometric.
+Nilpotents may be discarded in the cohomology and point count.
+
+\begin{theorem}\label{thm:bound}
+Suppose $V$ is cut out set-theoretically by $\ell$ equations
+of respective block degrees bounded by $(d_{ij})_{0\le j<\ell}$
+for $0\le i<\ell$. Write $L_i=\sum_j d_{ij}Z_j$ and put
+\begin{equation}\label{eq:coef}
+ C(\mathbf d)=[Z_0^2\cdots Z_{\ell-1}^2]\,
+ \prod_j(1-Z_j)\prod_i\frac{L_i}{1-L_i}.
+\end{equation}
+If $c$ is the number of irreducible components fixed by $R$, then
+\[
+             \big|\#\Fix(R\mid V)-cq\big|
+                       \le C(\mathbf d)\sqrt q.
+\]
+For computing $C$, one may use equations for a different affine
+model related to $V$ by permutation and coordinatewise Frobenius
+powers, using a common power in the two coordinates of each block.
+It suffices to have a chain of such maps inducing universal
+homeomorphisms. The component and fixed point counts are always
+taken on the original $V$.
+\end{theorem}
+
+We prove the theorem in three steps. The first concerns the weights
+of $R$, the second compares traces after cutting by hyperplanes, and
+the third bounds the resulting dimension.
+
+\section{Filtering the trace}
+
+For a linear endomorphism $A$ over $\QQl$ write $T(A)$ for the
+sum, with multiplicity, of its eigenvalues algebraic over $\QQ$
+all of whose complex conjugates have absolute value at most
+$\sqrt q$. Use compatible embeddings of $\overline{\QQ}$ into
+$\overline{\QQ}_\lambda$ and $\mathbb C$. This sum is additive
+on exact sequences of endomorphisms. For a bounded complex with
+finite-dimensional cohomology use the alternating sum of $T$.
+The selection is invariant under multiplication by roots of unity.
+No algebraicity condition is imposed on the discarded part.
+
+\begin{lemma}\label{lem:filter}
+For pullback by $R$ on $R\Gamma_c(V_k,\QQl)$,
+\[
+        T(R^*)=\#\Fix(R\mid V)-cq.
+\]
+\end{lemma}
+\begin{proof}
+On the reduction, $D$ extends to the closure in $(\PP^2)^\ell$
+by the same rule on homogeneous coordinates. This extension
+preserves the chart and its complement in both directions.
+For every $a\ge1$, $(R^a)^\ell$ is the $q^a$-power map, so
+the fixed point set of $R^a$ is finite. At a fixed point the
+pullback of the maximal ideal is contained in its square since
+every block is raised to at least the second power. The
+contracting trace formula~\cite[Theorem~2.1.3]{varsh} applied to
+extension by zero thus gives the alternating compactly supported
+trace as the fixed point count on $V$, with no boundary terms.
+
+Each top component line is permuted with the corresponding generic
+degree. Indeed one may pass to the disjoint smooth dense opens of
+the reduced components by removing the singular and intersection
+loci and their inverse images under the first $\ell$ powers of $D$.
+These loci are defined in union over $\F_2$, so the remaining
+open is stable in both directions. The complement has dimension
+less than $\ell$, hence has no effect on degree $2\ell$.
+On a component fixed by $R^a$, the generic degree of $R^a$ is
+$q^a$, by taking its $\ell$th power. Thus the top trace is
+$q^a$ times the number of fixed components and all top eigenvalues
+of $R^*$ have absolute value $q$.
+
+Below top degree the signed multiplicities of distinct eigenvalues
+are invariant under Galois conjugation. Indeed the signed power sums of every positive order are integers by the preceding paragraph and
+the eigenvalues are nonzero since the $\ell$th power is Frobenius.
+Apply the Vandermonde determinant to the union of the eigenvalues
+and their conjugates. By Deligne's theorem~\cite{deligne}, for an
+eigenvalue in degree $i<2\ell$ all conjugates have modulus
+$\rho=2^{nh/(2\ell)}$ with integral weight $h\le i$.
+
+For completeness the cancellation of Cheng and Hu~\cite{cheng}
+follows as follows. If $P(X)=\sum_{j=0}^bP_jX^j$ is a monic
+minimal polynomial, then $X^bP(\rho^2/X)=P_0P(X)$ by complex
+conjugation. Hence $P_j\ne0$ implies $\rho^{2j}\in\QQ$ and
+$\ell\mid hj$ by coprimality. If the sum of conjugates is nonzero,
+use $j=b,b-1$ to get $\ell\mid h$. In that case $h\le\ell$,
+as required.
+\end{proof}
+
+\section{Cutting by a cycle of hyperplanes}
+
+Let $K$ be an algebraic closure of $k(t_{i0},t_{i1},t_{i2}\mid
+0\le i<\ell)$ with all coefficients independent. Over $K$ let
+\[
+     H_i=\{t_{i0}+t_{i1}x_i+t_{i2}y_i=0\},\qquad
+     V_I=V_K\cap\bigcap_{i\in I}H_i.
+\]
+We use the same symbols for the projective hyperplanes.
+Write $j$ for the open immersion of the complement of their
+union into $V_K$ and define
+\[
+                       M(V)=R\Gamma_c(V_K,Rj_*\QQl).
+\]
+We will also use this construction for other ground fields and
+other schemes in the affine chart, always taking geometrically
+generic coefficients.
+
+\begin{lemma}\label{lem:generic}
+The cohomology of $M(V)$ is concentrated in degree $\ell$. On
+$V_K$ we have the natural decomposition
+\begin{equation}\label{eq:stalks}
+ R^u j_*\QQl \simeq
+   \bigoplus_{|I|=u}(\QQl)_{V_I}(-u),
+\end{equation}
+where a sheaf supported on a closed subset denotes direct image
+from that subset. The summands use the factors of $I$ in
+increasing order.
+\end{lemma}
+\begin{proof}
+Let $\bar V$ be the projective closure used above, base changed
+to $K$. Consider the square
+\[
+\begin{array}{ccc}
+ V_K\setminus\bigcup H_i &\xrightarrow{\ j\ }& V_K\\
+ {\scriptstyle a}\downarrow &&\downarrow{\scriptstyle b}\\
+ \bar V\setminus\bigcup H_i &\xrightarrow{\ h\ }& \bar V .
+\end{array}
+\]
+All four open immersions are affine. Locally in projective
+coordinates the complement in each is the zero set of a product
+of equations. Both lower left and upper right are affine, being
+closed in products of affine planes. The exchange map
+\begin{equation}\label{eq:exchange}
+                  b_!Rj_*\QQl\longrightarrow Rh_*a_!\QQl
+\end{equation}
+is an isomorphism.
+
+First take the entire affine space of coefficients over $k$.
+In a product of standard projective charts choose one nonzero
+homogeneous coordinate in each factor. Replace the coefficient
+of that coordinate by the corresponding linear form divided by
+the coordinate. This is a change of coordinates over the base
+$\bar V_k$ on that open. The universal hyperplanes are now
+coordinate hyperplanes in independent affine lines, and the
+affine chart condition on $V$ comes entirely from the base.
+The K\"unneth isomorphism for ordinary direct images, or Verdier duality applied to its compactly supported version, gives
+\eqref{eq:exchange} there, since both sides are the external
+product of the extension by zero in the base with the ordinary
+derived direct images from punctured lines and constant factors.
+In particular no smoothness of the base is used. The two direct
+image sheaves for a punctured affine line are the constant sheaf
+in degree zero and the sheaf $\QQl(-1)$ at zero in degree one.
+This yields \eqref{eq:stalks}, canonically using the Kummer
+classes of the hyperplane equations on the affine chart.
+Restriction to the geometric generic parameter gives the asserted
+identities by generic base change for constructible complexes
+\cite{sga}. Equivalently one first restricts to the generic
+point by localization, then extends to a geometric point by
+separable base change and invariance under purely inseparable
+extensions. This argument works as well in any affine family of
+the original schemes. Pullback of the universal $Rj_*\QQl$ to
+a fixed fiber of that family commutes with formation there by
+the same product description, hence also after taking
+geometrically generic hyperplanes.
+
+The shifted constant sheaf $\QQl[\ell]$ on $V_K$ is perverse
+by the set-theoretic complete intersection condition
+\cite[Lemma~2.1.1]{wan}. The affine open immersions have
+perverse exact $Rj_*$ and $a_!$ by Artin vanishing and duality
+\cite{bbd}. Artin vanishing on $V_K$ therefore gives
+$H^iM(V)=0$ for $i<\ell$. By properness and~\eqref{eq:exchange},
+$M(V)$ is also ordinary cohomology of $a_!\QQl$ on
+$\bar V\setminus\bigcup H_i$. Artin vanishing there gives
+$H^iM(V)=0$ for $i>\ell$.
+\end{proof}
+
+\begin{lemma}\label{lem:trace}
+One has
+\[
+         |\#\Fix(R\mid V)-cq|\le \dim H^\ell M(V)\sqrt q.
+\]
+\end{lemma}
+\begin{proof}
+The field automorphism $\tau$ of $K$ used below fixes $k$ and
+sends $t_{ij}$ to $t_{\pi(i)j}^{\,2^{\gamma_i}}$. The indicated
+substitution is an automorphism on the perfect closure and
+extends to the algebraic closure. Use it on constants and the
+formula for $R$ on coordinates to define a semilinear map
+$\widetilde R$ on $V_K$. On the reduction this map is finite
+and a universal homeomorphism, being the composite of the
+change of scalars and the finite universal homeomorphism $R$.
+It induces a $\QQl$-linear pullback on compactly supported
+cohomology, using the proper extension to the projective closure.
+On the cohomology of $V_K$ with constant coefficients this is
+the original $R^*$ by algebraically closed base extension from
+$k$. It also acts on $M(V)$ since the pulled-back equation of
+$H_i$ is the $2^{\gamma_i}$th power of the equation of
+$H_{\pi(i)}$.
+
+Use the spectral sequence of the ordinary cohomology sheaves
+\eqref{eq:stalks} with compact supports. On the summand for $I$
+pullback goes to the summand for $\pi(I)$ with scalar
+\[
+                \pm 2^{\sum_{i\in I}\gamma_i}
+\]
+besides the pullback between the underlying sections. Indeed
+each Kummer class of a power acquires the exponent as scalar,
+$\tau$ fixes all roots of unity of order prime to two, and
+the sign is that for reordering the degree-one classes.
+The filtered alternating trace can be taken on any page by
+additivity. Every proper nonempty $I$ has orbit size $b>1$
+under $\pi$. On the direct sum over this orbit in a given
+bidegree the endomorphism is conjugate to its multiple by a
+primitive $b$th root of unity, by rescaling successive summands.
+Its filtered trace is zero.
+
+For $I$ the full index set the section $V_I$ has dimension
+at most zero. Indeed the universal incidence has the dimension
+of the parameter space, as each block imposes one independent
+linear condition on its coefficients at any affine point.
+The cohomology of this section is just that of a finite set.
+The endomorphism permutes it with common factor $\pm q$, so it
+has no selected eigenvalues. This leaves only $I=\varnothing$.
+Its filtered trace is the desired error by Lemma~\ref{lem:filter}.
+The assertion now follows from Lemma~\ref{lem:generic} and the
+definition of $T$.
+\end{proof}
+
+\section{Bounding the middle group}
+
+\begin{lemma}\label{lem:middle}
+If the equations have the indicated block degree bounds, then
+$\dim H^\ell M(V)\le C(\mathbf d)$.
+\end{lemma}
+\begin{proof}
+Homogenize each equation $f_i$ to the full multidegree of its
+bound. Let $g_i$ be independent generic sections of these same
+line bundles on $(\PP^2)^\ell$. On the original affine chart
+deform the equations to $f_i+u g_i$ over the affine $u$-line.
+Choose the hyperplanes generically over the field containing the
+$g_i$. For the open immersion $J$ removing their union on this
+total affine scheme take
+\[
+                        R J_*\QQl[\ell+1].
+\]
+This complex satisfies the perverse cosupport condition by
+\cite[Lemma~2.1.1]{wan}, since there are $\ell$ equations in
+dimension $2\ell+1$, and by the affine open direct image theorem.
+The projection to the line is affine. By the specialization lemma
+of Wan and Zhang~\cite[Lemma~3.1]{wan}, the dimension of
+compactly supported cohomology in degree $-1$ of its restriction to
+$u=0$ is bounded above by the corresponding geometric generic
+dimension. Both restrictions are the required shifted ordinary
+direct image complexes by the universal product calculation in
+Lemma~\ref{lem:generic}. For the generic restriction one can first
+take the generic point of the line and then the independent
+hyperplane parameters. The resulting field is the algebraic
+closure of the same rational function field. Thus
+\[
+              \dim H^\ell M(V)\le\dim H^\ell M(V_{\rm gen})
+\]
+for a full generic system of the given multidegrees. The generic
+coefficients here are independent because $u\ne0$ and the $g_i$
+are independent.
+
+On any intersection of hyperplanes at infinity and the $H_i$,
+including the empty selection, the generic projective equations
+cut a smooth complete intersection of expected dimension or the
+empty set. We verify this in characteristic two. The ambient
+intersection is a product of linear spaces, possibly with point
+factors. A dependence of gradients would have some nonempty
+support $I$ in the rows. Restrict attention to the factors used
+by at least one of these rows with positive degree, of total
+dimension $r$. For a fixed point in this product and fixed
+projective dependence coefficients nonzero on $I$, vanishing of
+the $|I|$ values and $r$ combined first derivatives imposes
+$|I|+r$ independent linear conditions on the coefficients of the
+equations. In local coordinates each row has independent constant
+and linear monomials on all its positive factors, including after
+restriction to the linear spaces. The point and the dependence
+coefficients have only $r+|I|-1$ parameters. Taking the finite
+union over supports excludes every dependence generically.
+This also proves the assertion when the expected dimension is
+negative. No separability assumption about a restricted linear
+system is needed.
+
+By Lemma~\ref{lem:generic} the dimension in the generic fiber
+is $(-1)^\ell$ times the Euler characteristic of $M(V_{\rm gen})$.
+By~\eqref{eq:stalks} the latter is the alternating sum of compactly
+supported Euler characteristics of the affine hyperplane sections.
+Apply inclusion-exclusion for the chart boundary as well.
+Every term is now a smooth projective complete intersection
+as just proved. Write $Z_i$ for the hyperplane classes in the
+Chow ring $\Z[Z_0,\ldots,Z_{\ell-1}]/(Z_i^3\mid i<\ell)$.
+By the algebraic Gauss--Bonnet formula and the normal bundle
+sequence, the resulting Euler characteristic is the coefficient
+of $\prod_i Z_i^2$ in
+\[
+     \prod_j (1+Z_j)^3
+     \prod_i\frac{L_i}{1+L_i}
+     \prod_j\left(1-\frac{Z_j}{1+Z_j}\right)^2.
+\]
+Indeed each boundary divisor contributes one optional factor,
+and there are two per block. The top coefficient is unchanged
+on replacing every $Z_i$ by $-Z_i$ since the ambient dimension
+is $2\ell$. This yields $(-1)^\ell C(\mathbf d)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+Combine Lemmas~\ref{lem:trace} and~\ref{lem:middle}. For a change
+of affine model as in the statement, the inverse image of a
+generic hyperplane in a block is a power of a generic hyperplane,
+using the unique roots of its coefficients. These coefficients
+remain algebraically independent. Topological invariance of the
+\'etale site under universal homeomorphisms identifies the
+complexes with ordinary direct image from the open, and properness
+of the finite maps identifies their compactly supported cohomology.
+Thus the middle dimension used in Lemma~\ref{lem:trace} is
+unchanged, even if there is no polynomial formula for $R$ on the
+new model.
+\end{proof}
+
+\section{Four-term progressions}
+
+For a unit $t$ modulo $n$ take
+\[
+              f_t(x)=x^{\,\sum_{j=0}^3 2^{jt\bmod n}}
+                         \quad(x\in\F_q).
+\]
+Assume $n\ge5$. Almost perfect nonlinearity (APN) for this
+monomial means that the derivative $f_t(x+1)+f_t(x)$ is
+injective on the pairs $\{x,x+1\}$, since the other nonzero
+directions follow by scaling. Changing $t$ to $-t$ translates
+the support and hence only applies an output Frobenius.
+
+\begin{corollary}\label{cor:prog}
+Let $\ell t\equiv\pm s\bmod n$ with $\ell,s$ coprime positive
+integers, $1<\ell<n$ and $s<n$. Choose any nonnegative integers
+$a_i$ indexed cyclically modulo $\ell$ with sum $s$. Use
+\begin{equation}\label{eq:L}
+ L_i=Z_i+2^{a_i}Z_{i+1}+2^{a_i+a_{i+1}}Z_{i+2}
+                       +2^{a_i+a_{i+1}+a_{i+2}}Z_{i+3}.
+\end{equation}
+If $C(\mathbf d)^2<2^n$ for these linear forms, then $f_t$
+is not APN.
+\end{corollary}
+\begin{proof}
+Use the positive sign after changing $t$ if needed. The
+congruence and coprimality imply $\gcd(n,\ell)=1$.
+With $x_{i+\ell}=x_i^2$ and similarly for $y$, define
+\[
+   P_i(x)=\prod_{j=0}^3x_{i+js}+
+                        \prod_{j=0}^3(1+x_{i+js}).
+\]
+Let $V$ be cut out by $P_i(x)=P_i(y)$ for $0\le i<\ell$.
+We use two geometric results of the progression paper~\cite{prog}.
+Lemma~3 there proves purity
+of dimension $\ell$, allowing all singular strata. Proposition~2 there on its open incidence gives a third
+$D$-stable component by closure, in addition to the two components
+$x=y$ and $x=y+\mathbf 1$. In particular $c\ge3$.
+
+Permute the blocks by $i\mapsto is\bmod\ell$ and put
+$A_i=\sum_{0\le v<i}a_v$ using periodic $a_v$. Replace the $i$th
+block by the coordinates
+\[
+          X_i=x_{is}^{\,2^{B-A_i}},\qquad
+          Y_i=y_{is}^{\,2^{B-A_i}}\qquad(0\le i<\ell)
+\]
+for a common integer $B$ large enough that all exponents used
+are nonnegative powers of two. Extending this formula by
+$A_{i+\ell}=A_i+s$ on perfect points gives periodic $X,Y$.
+In row $is$, raise the equation to the $2^{B-A_i}$th power.
+The four entries become $X_{i+j}^{\,2^{A_{i+j}-A_i}}$, and
+similarly on the other side. These are polynomial equations
+of the indicated block degrees, adding repeated entries in
+\eqref{eq:L} if $\ell=2,3$. The row indices $is$ use all
+residues, possibly after further powers. The map to the new
+model is a finite universal homeomorphism on reductions, since
+each output coordinate determines its input by a unique root
+over algebraically closed fields and the equations pull back
+to powers of the original ones.
+
+Theorem~\ref{thm:bound} now gives more than $2q$ fixed points.
+On $\Fix(R)$, entries are in $\F_q$, and $D$ acts by the
+$2^{\ell^{-1}\bmod n}$th power since $D^\ell$ is squaring.
+Each list is determined by its initial entry. Row zero gives
+equality of derivatives, and the two translation graphs together
+account for at most $2q$ points. This proves the assertion.
+\end{proof}
+
+\subsection{Integer evaluation}
+
+Use $a_i=\lfloor(i+1)s/\ell\rfloor-\lfloor is/\ell\rfloor$.
+Here is a transfer matrix for~\eqref{eq:coef}. Label the rows
+and columns by the $27$ states $(b,c,d)\in\{0,1,2\}^3$.
+Initialize a matrix $U$ at zero. For each input state $(b,c,d)$
+choose nonnegative $r_0,r_1,r_2,r_3$ with $h=\sum r_i>0$,
+\[
+ 1\le b+r_0\le2,\qquad c+r_1\le2,\qquad d+r_2\le2,\qquad r_3\le2.
+\]
+Add $(-1)^{2-b-r_0}h!/\prod r_i!$ to the entry with output
+$(c+r_1,d+r_2,r_3)$. For a nonnegative integer $a$ put
+$E(a)_{bcd,bcd}=2^{a(b+c+d)}$ in a diagonal matrix. Then
+\[
+      C(\mathbf d)=\Tr\big(U E(a_0)U E(a_1)\cdots U E(a_{\ell-1})\big).
+\]
+Indeed $r_j$ copies of the $j$th slot of~\eqref{eq:L}
+are assigned to the site $j$ steps ahead in the cyclic order.
+The state records the pending degrees at the next three sites
+before each row. The sign comes from completing the current
+site with $1-Z_i$. Each pending copy is multiplied by $2^{a_i}$
+when it crosses edge $i$. The trace enforces the cyclic condition.
+For any assignment there is a unique compatible cyclic sequence
+of pending degrees, since each state is determined by the three
+preceding assignments on the periodic extension. This description
+also counts slots correctly when two or more land on the same
+index for $\ell<4$.
+
+\begin{corollary}\label{cor:finite}
+Of the $229$ pairs left in~\cite{prog}, $125$ are excluded by
+Corollary~\ref{cor:prog}. The remaining $104$ lie in prime
+degrees between $67$ and $127$ inclusive.
+\end{corollary}
+\begin{proof}
+For each pair use $2\le\ell\le\lfloor n/5\rfloor$,
+$s=\min(\ell t\bmod n,-\ell t\bmod n)$, $\gcd(\ell,s)=1$,
+and $15\ell+30s<4n$. These limits simply restrict the search.
+They give $605$ comparisons on $119$ distinct $(\ell,s)$.
+The exact results are in \path{bounds.csv} and \path{remaining.csv}.
+For instance at $(n,t)=(173,15)$ one can take $(\ell,s)=(12,7)$
+and obtains $C=10421838429461745220748$ with $C^2<2^{173}$.
+
+The standalone \path{verify.py} checks the partition against
+the original file digest and verifies every comparison. It
+multiplies $L_i+L_i^2+\cdots$ in the ring with all $Z_j^3=0$.
+After row $i\ge3$, no further row contains $Z_i$, so it extracts
+$[Z_i^2]$ after multiplying by $1-Z_i$. Extraction at the first
+three sites, or all sites when $\ell<3$, occurs at the end.
+This gives~\eqref{eq:coef} independently of the matrix algorithm
+in \path{generate.py}.
+\end{proof}
+
+\newpage
+\small
+\begin{thebibliography}{9}
+\bibitem{prog}
+\emph{Four-term progressions in binary APN powers},
+companion draft in \path{quartic-progressions/}.
+\bibitem{bbd}
+A. Beilinson, J. Bernstein and P. Deligne,
+Faisceaux pervers, \emph{Ast\'erisque} 100 (1982).
+\bibitem{sga}
+P. Deligne, Th\'eor\`emes de finitude en cohomologie $\ell$-adique,
+in \emph{Cohomologie \'etale}, SGA $4\frac12$, Lecture Notes
+in Mathematics 569 (1977).
+\bibitem{cheng}
+K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}
+{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$},
+arXiv:2612.01066v1 (2026).
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{varsh}
+Y. Varshavsky,
+\href{https://arxiv.org/abs/math/0505564}
+{Lefschetz--Verdier trace formula and a generalization of a theorem of
+Fujiwara}, \emph{Geometric and Functional Analysis} 17 (2007).
+\bibitem{deligne}
+P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\end{thebibliography}
+\end{document}
