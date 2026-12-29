@@ -39,8 +39,10 @@
 For the quadratic formulas of~\cite{projective}, a single local
 permutation group can force a stable component, irrespective of the
 number of other orbits. We give a test in integers and show that it
-succeeds with density one. Theorem~\ref{quant} bounds the exceptions
-by $O_\epsilon(B^{3/2+\epsilon})$ at quadratic height $B$. The key difficulty is a local transposition
+succeeds with density one. Theorem~\ref{distinct} covers every positive ratio with
+three nonzero exponents of distinct signed odd parts.
+Corollary~\ref{finer} bounds the number of exceptions at height $B$
+by $O_\epsilon(B^{1+\epsilon})$. The key difficulty is a local transposition
 which could generate blocks of size two. In that case two deck
 transformations would have to exchange roles on two intersecting
 critical curves. A common point rules this out.
@@ -465,6 +467,13 @@ open. This proves Theorem~\ref{test}. \hfill$\square$
 \input{sharp}
 \input{goldexception}
 \input{directions}
+\input{noblocks}
+\input{deck}
+\input{small}
+\input{local}
+\input{affine}
+\input{distinct}
+\input{repeated}
 \input{quantitative}
 
 \input{search}
@@ -474,5 +483,6 @@ open. This proves Theorem~\ref{test}. \hfill$\square$
 \bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}, uniform fixed point estimate.
 \bibitem{positive} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/positive}{The middle interval for two moving blocks}, local test and label argument, following the CypherStack \texttt{babb-astra} approach.
 \bibitem{orbitals} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/orbitals}{Symmetry of the secant test}, coefficient box count.
+\bibitem{negative} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/negative}{Negative quadratic ratios}, Sections 6--8.
 \end{thebibliography}
 \end{document}

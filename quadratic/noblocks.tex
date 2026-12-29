@@ -1,0 +1,221 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Removing the intersection hypothesis for positive ratios}
+\label{sec:noblocks}
+
+In this section $P/Q>0$. We keep the row and character notation of
+Section 2. The following obstruction needs neither $N_*>1$ nor
+a bound on the number of orbits.
+
+\begin{theorem}\label{nodeck}
+Set $J=[\Delta]_2$. Suppose
+\[
+           A-E,\ E-C\ \notin\{0,2J\Delta\}.
+\]
+This holds, in particular, if the $n_i$ are nonzero and their
+signed odd parts $m_i$ are pairwise distinct.
+Any birational transformation $f$ of the
+parameter torus satisfying $\Phi f=\Phi$ and fixing $C_1$ pointwise
+at its generic point is the identity.
+\end{theorem}
+
+After possibly interchanging $P,Q$ write
+\[
+                 Q/P=p+b'\theta,\qquad
+                 p=E/A>0,\quad b'=\Delta/A>0 .
+\]
+Indeed under inversion the two coefficients are proportional to
+$E,-\Delta$ instead of $E,\Delta$. Their product changes sign
+and the real ratio stays positive. Interchange replaces the triple
+of odd parts by $(-m_2,-m_1,-m_3)$, and preserves the quotient
+problem up to target inversion. In rational character coordinates
+with basis $u_1,u_2$, all four rows lie in the closed first quadrant.
+The last two rows have strictly positive entries.
+
+\subsection{The four excluded binomials}
+\begin{lemma}\label{excluded}
+A deck transformation of $\Phi$ cannot contract a component $D_i$
+of $1+t^{u_i}=0$ to a point of the parameter torus.
+\end{lemma}
+\begin{proof}
+Use the invariant function
+\[
+       H_i(t)=\prod_{j\ne i}(1+t^{u_j})^{e_j},
+                   \qquad e_j=\det(r_i,r_j).
+\]
+It is a monomial in the two coordinates of $\Phi$. Let $g_i$ be
+the content of $u_i$. On $D_i$ the remaining three characters are
+$\alpha_j w^{d_j}$ for a primitive parameter $w$, nonzero constants
+$\alpha_j$, and $d_j=\det(u_i,u_j)/g_i$. The following table uses
+increasing order of $j\ne i$.
+\[
+\begin{array}{c|c|c}
+i &(e_j)& (g_i d_j)\\ \hline
+1&(C,2\Delta,-E)&(A,\Delta,E)\\
+2&(-C,E,-\Delta)&(-A,-E,-2\Delta)\\
+3&(-2\Delta,-E,A)&(-\Delta,E,C)\\
+4&(E,\Delta,-A)&(-E,2\Delta,-C)
+\end{array}
+\]
+
+At any finite nonzero root of one or more factors, the order
+of $H_i$ is the sum of the corresponding $e_j[d_j]_2$. In each
+row no nonempty subset sums to zero. Two entries are odd, and
+their sum is nonzero by $A\ne E\ne C$. A full sum of zero
+would give $E-C=2J\Delta$ or $A-E=2J\Delta$, each excluded by
+the theorem hypotheses. Consequently every such root contributes
+a zero or pole. For $i=1,2$ one of the $d_j$ has absolute odd part
+at least three. Otherwise $|A|=|E|=g_i$ since $A,E$ are odd,
+contradicting $p>0$ and $A\ne E$. For $i=3,4$ the $d_j$ have
+mixed signs. Since $\sum e_jd_j=0$, the orders at zero and infinity
+are both nonzero, being up to sign a singleton product $e_jd_j$.
+In all four cases $H_i$ has at least three distinct zeros or poles
+on the smooth completion of $D_i$.
+
+We compare this with any divisorial valuation centered at a closed
+point of the torus for which $H_i$ has order zero and nonconstant
+residue. We claim this residue has at most two distinct zeros or
+poles on its smooth projective model. Resolve just the three
+binomials of $H_i$ by point blowups as in~\cite{projective}.
+Each branch is smooth, since $g_j$ is odd. Among the three rows
+the only possible tangent pair is $(2,4)$ for odd $i$ and $(1,3)$
+for even $i$, with contact order $2J$ and $J$ respectively.
+Any other pair is transverse.
+
+The only exceptional divisor meeting three directions of the total
+transform is possible when all three binomials vanish. It is the
+last exceptional divisor separating the designated pair, including
+the first blowup if their contact is one. Its order of $H_i$ in
+the four cases is respectively
+\[
+ 2J(C-E)+2\Delta,\quad J(E-C)-\Delta,\quad
+ 2J(A-E)-2\Delta,\quad J(E-A)+\Delta.
+\]
+Indeed the two meeting branches contribute their orders at each
+successive blowup, and the third contributes only at the first.
+Each displayed order is nonzero by its two-part, since $A,C,E$
+are odd. Every exceptional divisor of order zero therefore has
+residue with at most two zeros or poles, as all such points must
+come from the other components of the total transform.
+
+For completeness, if the valuation still has a closed center
+after resolution, a nonconstant residue of order zero requires
+a crossing with two nonzero opposite-sign orders. In local parameters
+$z_1,z_2$ the function is a monomial times a unit. Blowing up
+while the positive parameter valuations differ subtracts the smaller
+from the larger, until the valuations agree. Then the ratio of the
+parameters has transcendental residue since a nonzero power of it
+times a constant is the residue of $H_i$. The center is the generic
+point of this last exceptional divisor and the residue is a monomial
+in its coordinate times a constant. This proves the claim.
+
+A birational transformation carries the valuation of $D_i$ to
+one with isomorphic residue field, preserving $H_i$. The number of
+distinct zeros or poles on the smooth projective residue curve
+is therefore unchanged. The discrepancy proves the lemma.
+\end{proof}
+
+\subsection{Regularity of rescaled summands}
+Put $t'=f(t)$. There are rational torus points $x,y$ in the
+function field of $t$ such that
+\[
+           x/y=t',\qquad x^{u_i}+y^{u_i}=1+t^{u_i}
+                   \quad(1\le i\le4).
+\]
+Indeed the four values $(1+t^{u_i})/(1+t'^{u_i})$ satisfy the
+two defining relations of the image torus by $\Phi f=\Phi$.
+As the rows span the lattice, these values uniquely determine
+$y$ by Laurent monomials. Set $x=t'y$.
+
+\begin{lemma}\label{polefree}
+The functions $x^{u_i},y^{u_i}$ have no poles at any prime
+divisor in the torus. They also have no poles at any discrete valuation trivial on $k$
+at which all four right sides in the preceding display are units.
+\end{lemma}
+\begin{proof}
+Write $\alpha,\beta$ for the vectors of valuations on $x,y$.
+In either setting all four sums are integral and at least three are
+units, since the binomial curves of distinct rows share no component.
+A negative row evaluation must agree for both vectors. If a pole
+occurs and $\alpha\ne\beta$, then neither vector is zero, and at
+most one row can have a negative evaluation by independence.
+Each unit sum on the other rows needs one evaluation zero, and
+each vector can annihilate just one row. Therefore we have exactly
+one negative row, and two other rows have evaluation pairs
+$(0,s)$ and $(t_*,0)$ for $s,t_*>0$. The negative row would be a
+strictly negative combination of these two, impossible in the
+chosen first quadrant.
+
+Thus a pole forces $\alpha=\beta\ne0$. The point $t'$ has unit
+coordinates, and its residue satisfies $t'^{u_i}=1$ on all rows
+with a negative evaluation. There are at least two such rows since
+three sums are units and at most one row annihilates $\alpha$.
+Hence the residue is a closed torus point. If one sum is not a unit,
+the valuation under consideration comes from a $D_i$, and
+Lemma~\ref{excluded} precludes this center.
+
+It remains to treat the case of four units. Put
+\[
+       L=-u_1\cdot\alpha,\quad M=-u_2\cdot\alpha,\quad
+       K=pL+b'M,\quad N=2b'L+pM .
+\]
+These numbers are the valuations of $1+t'^{u_i}$ in row order.
+They are all nonnegative and $L,M$ are not both zero. If $M=0$,
+use $E Q=C P+\Delta\theta Q$. Since $L,N>0$, the order $K$
+must be the lesser of $L,JN$ unless they agree. Indeed an integer
+power $j\ne0$ of a principal unit multiplies its order of change
+from one by $[j]_2$, and $E,C$ are odd. Here $JN=2Jb'L$
+cannot equal $L$ since $2Jb'$ has positive two-adic valuation.
+Nor can $K=pL$ equal the lesser, since $p\ne1$ is a two-adic unit.
+If $L=0$ use $E\theta Q=C\theta P+2\Delta Q$ to compare $N=pM$
+with $M$ and $2JK=2Jb'M$, with the same contradiction.
+
+Finally $L,M>0$. Using
+$A Q=E P+\Delta\theta P$ and $A\theta Q=2\Delta P+E\theta P$
+gives
+\[
+   K=\min(L,JM),\qquad N=\min(2JL,M),
+\]
+where either equality is required only for unequal arguments.
+For $L=JM$ use $N=M$, and for $M=2JL$ use $K=L$.
+Both give $A-E=2J\Delta$. In the strict middle range
+$L<JM$, $M<2JL$, the two equations force $M^2=2L^2$,
+impossible for positive integer orders. For $L>JM$ we have
+$K=JM,N=M$, and for $M>2JL$ we have $K=L,N=2JL$.
+In either case elimination gives $p-p^2+2(b')^2=2Jb'$,
+equivalently $E-C=2J\Delta$. Both integer equalities were
+excluded by the hypotheses. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{nodeck}]
+The four functions $x^{u_i},y^{u_i}$ for $i=1,2$ are Laurent
+polynomials by regularity at every prime divisor of the torus.
+Take the monomial valuation on $t$ normal to $u_1$ and positive
+on $u_2$. All four right sides are units, since the other two
+rows have positive second coordinates. Thus $x^{u_1},y^{u_1}$
+have nonnegative order. At the opposite valuation, divide both
+summands coordinatewise by $t$. The right sides become
+$1+t^{-u_i}$ and are all units, so the pole argument applies
+unchanged. Since $t^{u_1}$ has order zero, both original functions
+have nonnegative order here too.
+
+The Laurent supports are therefore on the line of $u_1$, giving
+$t'^{u_1}\in k(t^{u_1/g_1})$. Likewise
+$t'^{u_2}\in k(t^{u_2/g_2})$ by the two valuations normal to $u_2$.
+Both primitive parameters restrict nonconstantly to $C_1$, since
+$n_1,n_3\ne0$. The identity there thus yields
+$t'^{u_i}=t^{u_i}$ identically for $i=1,2$. The quotient $t'/t$
+belongs to the constant finite kernel of those two rows, and its
+restriction to $C_1$ makes it the identity.
+\end{proof}
+
+\begin{corollary}\label{nointersection}
+For positive ratios the conclusions of Theorems~\ref{test},
+\ref{sharp}, and~\ref{goldexception} hold with $N_*>1$ omitted.
+In particular Corollary~\ref{finaltest} needs neither of its two
+final inequalities.
+\end{corollary}
+\begin{proof}
+The intersection was used only to rule out a nonidentity
+deck transformation fixing $C_1$ pointwise, precisely the situation
+of Theorem~\ref{nodeck}.
+\end{proof}

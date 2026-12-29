@@ -1,0 +1,110 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{The full deck group}
+\label{sec:alldecks}
+
+\begin{theorem}\label{alldecks}
+Assume the hypotheses of Theorem~\ref{nodeck} and keep its orientation
+$Q/P=p+b'\theta$ with $p,b'>0$. The deck group of $\Phi$ is
+$\{1,\tau\}$ unless
+\[
+                   Q/P=(1+2^k\theta)/(1+2^j)
+                    \qquad(k\ge0,\ j\ge1).
+\]
+In particular the deck group is $\{1,\tau\}$ whenever the $n_i$
+are nonzero and have distinct signed odd parts.
+\end{theorem}
+
+\begin{proof}
+Put $g=\gcd(a,b)$, also the content of $\theta P$ since $a$ is
+odd. In the proof of Theorem~\ref{nodeck}, only the final
+identification used the action on $C_1$. Thus for an arbitrary deck
+map we again have the rescaled summands $x,y$ and can use the
+algebraically independent parameters
+\[
+                   S=t^{P/g},\qquad T=t^{\theta P/g}.
+\]
+Write
+\[
+  x^{P/g}=a_1(S),\quad y^{P/g}=a_2(S),\qquad
+  x^{\theta P/g}=c_1(T),\quad y^{\theta P/g}=c_2(T).
+\]
+These are rational functions in their indicated parameters. Indeed
+this holds for their $g$th powers by the Laurent support argument,
+and each primitive parameter generates a relatively algebraically
+closed subfield since it extends to a monomial coordinate system.
+We have
+\[
+         a_1^g+a_2^g=1+S^g,\qquad c_1^g+c_2^g=1+T^g .
+\]
+
+Choose a common odd positive denominator $L$ with $U=Lgp$ and
+$V=Lgb'$ positive integers. Then $U$ is odd. In an algebraic closure
+choose $L$th roots $s,z,\alpha_i,\gamma_i$ of $S,T,a_i,c_i$,
+respectively. The two remaining sum equations give
+\begin{align*}
+   \xi_1\alpha_1^U\gamma_1^V+\xi_2\alpha_2^U\gamma_2^V
+        &=1+\xi_0 s^U z^V,\\
+   \eta_1\alpha_1^{2V}\gamma_1^U+\eta_2\alpha_2^{2V}\gamma_2^U
+        &=1+\eta_0 s^{2V} z^U,
+\end{align*}
+where the $\xi_i,\eta_i$ are constant $L$th roots of unity.
+These are equalities of tensors over $k$ between functions of $S$
+and functions of $T$, even with the roots adjoined. Indeed the two
+resulting finite extensions of $k(S)$ and $k(T)$ have integral
+tensor product over $k$, as $k$ is algebraically closed. Multiplication
+in the compositum embeds this tensor product: it is integral over
+$k(S)\otimes_k k(T)$, where injectivity follows from algebraic
+independence, so its prime kernel over zero is zero.
+
+Both right sides have tensor rank two. Thus in the first equation
+the two $\alpha_i^U$ span the same space as $1,s^U$, and the two
+$\gamma_i^V$ span that of $1,z^V$. This follows by taking contractions
+against linear functionals on the opposite factor. The second equation
+gives the same statement for the powers $2V$ and $U$, respectively.
+
+Suppose one $a_i$ or $c_i$ is not a Laurent monomial times a scalar.
+Consider the case $a_i$. The two span conditions give
+\[
+         \alpha_i^U=\lambda+\mu s^U,\qquad
+         \alpha_i^{2V}=\lambda'+\mu' s^{2V}
+\]
+with all coefficients nonzero. Raising the first equation to the
+$L$th power gives
+$a_i(s^L)^U=(\lambda+\mu s^U)^L$. Each nonzero root on the right
+has multiplicity $L$ since $U$ is odd, hence $U\mid L$.
+The set of $U$ roots is invariant under $s\mapsto\zeta s$ for
+every $L$th root of unity $\zeta$, so $L\mid U$. Applying the
+same argument to the second equation after taking out the two-part
+of $2V$ in the algebraically closed field gives
+$\operatorname{odd}(V)=L$. For a nonmonomial $c_i$ we obtain the
+same conclusions using the powers $U,V$. It follows that
+$gp=1$ and $gb'=2^k$ for $k\ge0$.
+
+The span conditions at exponent $U=L$ now give two independent
+affine functions in each parameter. For the pair with a nonmonomial
+entry write these as $\lambda+\mu S,\rho+\sigma S$, using $S$
+also for the other parameter if necessary. Since $p\ne1$ we have
+$g>1$. The sum of their $g$th powers is $1+S^g$. Comparing the
+linear coefficients shows all four constants are nonzero. For
+each positive proper binary submask $i$ of $g$ we have
+\[
+           \lambda^g(\mu/\lambda)^i
+                   =\rho^g(\sigma/\rho)^i.
+\]
+If $g$ has at least three nonzero bits, we may take consecutive
+proper submasks $2^d,2^d+1$ for some $d>0$, since $g$ is odd.
+This forces $\mu/\lambda=\sigma/\rho$, contradicting independence.
+Thus $g=1+2^j$ and the exceptional form in the statement holds.
+It implies $(A-E)/(2\Delta)=2^{j-k-1}$, so the first and third
+signed odd parts agree.
+
+Otherwise the span conditions imply that each pair of functions is,
+in some order, a constant and a scalar multiple of the parameter.
+The first tensor equation forces the same order in both pairs,
+by independence of the four products of the two indicated bases.
+After interchanging $x,y$ if necessary, the $P,\theta P$ sums
+therefore give $x^{u_i}=t^{u_i}$ and $y^{u_i}=1$ for $i=1,2$.
+The other two equations give the same identities for $i=3,4$ by
+comparing their constant and nonconstant terms. The rows span the
+lattice, so the original transformation is the identity or reversal.
+\end{proof}

@@ -75,10 +75,23 @@ bool standard(I a,I b,I c,I d,I bound){
     }
     return false;
 }
+// Disjoint strata of the signed criterion, before additional special cases.
+// 0 passes, 1 has a zero, 2-3 repeat rows 1,2, 4-5 repeat row 3,
+// 6 repeats all three. In each pair the first bin has common magnitude one.
+int stratum(I A,I E,I C,I D,bool pos){
+    if(!pos)return 0;
+    if(A==E||E==C)return 1;
+    I u=(A-E)/two(A-E),v=(E-C)/two(E-C),w=D/two(D);
+    if(u==v&&v==w)return 6;
+    if(u==v)return 2+(abs(u)>1);
+    if(u==w||v==w)return 4+(abs(w)>1);
+    return 0;
+}
 int main(int argc,char**argv){
     bool exact=argc==2 && std::string_view(argv[1])=="--exact";
     bool sharp=exact || (argc==2 && std::string_view(argv[1])=="--sharp");
-    if(argc!=1&&!sharp) return 2;
+    bool by_sign=argc==2 && std::string_view(argv[1])=="--signed";
+    if(argc!=1&&!sharp&&!by_sign) return 2;
     assert(test(9,-1,-27,71,true)==4);
     assert(test(9,-1,-27,71,true,true)==4);
     assert(test(53,-86,1867,-2807,true,true)==4);
@@ -87,7 +100,7 @@ int main(int argc,char**argv){
     return 2;
 #endif
     for(I B:{128,256,512,1024}) {
-        I counts[2][5]{},standards=0,total=0;
+        I counts[2][7]{},standards=0,total=0;
         for (I c=1;c*c<2*B;c+=2)for(I d=-c/2;d<=c/2;d++){
             I C=c*c-2*d*d;
             if(C>B)continue;
@@ -106,6 +119,7 @@ int main(int argc,char**argv){
                     ++standards;continue;
                 }
                 bool pos=A>0?a>0:b>0;
+                if(by_sign)answer=stratum(A,E,C,D,pos);
                 ++counts[pos][answer];
                 ++total;
             }
@@ -113,7 +127,7 @@ int main(int argc,char**argv){
         if(B==1024)assert(standards==16&&total==3523020);
         for(int sign=0;sign<=1;++sign){
             std::printf("%ld,%c",long(B),sign?'+':'-');
-            for(I x:counts[sign]) std::printf(",%ld",long(x));
+            for(int i=0;i<(by_sign?7:5);++i) std::printf(",%ld",long(counts[sign][i]));
             std::puts("");
         }
     }

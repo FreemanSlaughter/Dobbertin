@@ -1,0 +1,142 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Equal odd parts on the first two rows}
+\label{sec:repeat}
+
+\begin{theorem}\label{repeat}
+Suppose the $n_i$ are nonzero and $m_1=m_2$ with
+$r=|m_1|>1$. Then the ratio is stable.
+\end{theorem}
+\begin{proof}
+Interchange $P,Q$ if necessary so that $[n_1]_2>[n_2]_2$,
+which is possible since $n_1-n_2\ne0$. Write $[n_2]_2=T$ and
+$[n_1]_2=TW$ for a power $W>1$ of two, using $W$ locally for this
+integer. Here $n_3$ is odd. Indeed if even, then $T=1$ by
+$\gcd(n_1,n_2,n_3)=1$, so $h_0$ is odd by $|n_1-n_2|=h_0N_*$.
+Then $(a-c)/h_0$ is even and $n_3$ odd as in
+Section~\ref{sec:goldlocal}, a contradiction.
+Since
+\[
+ \frac P Q=\frac{n_1+\theta n_3/2}{n_2+\theta n_3/2},
+\]
+we may use the presentation
+\[
+       P_*=b_*+rTW\theta,\quad Q_*=b_*+rT\theta,\qquad
+       b_*=\operatorname{sgn}(m_1)n_3,\quad \gcd(b_*,r)=1.
+\]
+The displayed ratio identity follows by multiplying both entries
+by $\overline{P-Q}$. The primitive pair has $g_P=g_Q=1$, since
+$P_*=LP$, $Q_*=LQ$ with $L\in\OO$ by the unit ideal hypothesis,
+and $P_*,Q_*$ each have relatively prime coefficients.
+
+Use coordinates $x,y$ with $t=((x,y)^L,(x,y)^{\theta L})$.
+This is a surjective isogeny of odd degree since $L$ has odd
+constant coefficient. It commutes with $D$. Form the two functions
+$\Phi_*$ by the same binomial formula as $\Phi$ using $P_*,Q_*$
+and $x,y$. The two new relation columns arise by multiplying
+the original relations by $L$ in the power basis. Thus $\Phi_*$
+is the pullback of $\Phi$ followed by a target isogeny. Equality
+of $\Phi$ implies equality of $\Phi_*$, and distinct image curves
+after this last map suffice for separation.
+
+\paragraph{A translated component.}
+The second critical locus upstairs is $x^{r(W-1)}=1$.
+Take $x=\xi$ with $\xi$ of order $r(W-1)$. Write $C'$ for its
+image in the $t$-torus, $\alpha=\xi^{b_*}$, $\beta=\xi^{2rT}$.
+On this component set
+\[
+             F=1+\alpha y^{rTW},\qquad
+             G=1+\alpha y^{rT},\qquad H=1+\beta y^{b_*}.
+\]
+Then
+\[
+              (\Phi_*)_1=(F/G)^{b_*}H^{-rT(W-1)},\qquad
+              (\Phi_*)_2=(F/G^W)^{2rT}.
+\]
+Here $\alpha^W\ne\alpha$ by $r>1$ and $\gcd(b_*,r)=1$, so
+$F,G$ have disjoint zero sets. Neither shares a nonzero finite
+zero with $H$. For instance a common zero of $F,H$ would give
+$t^P=t^{\theta P}=t^{\theta Q}=1$. The kernel has order $g_P=1$
+by the minors calculation in Theorem~\ref{directions}, so $G$
+would vanish as well. The argument for $G,H$ is identical.
+
+The three directions contributed by $F,G,H$ are respectively
+\[
+             (b_*,2rT),\qquad (-b_*,-2rTW),\qquad(1,0).
+\]
+At zero and infinity any nonzero order vector is horizontal.
+These are therefore exactly the three directions. For any other
+$\xi$ in the second critical locus we either get the same three
+directions or $\alpha^W=\alpha$ and the second coordinate is
+constant. The shift takes the second critical components to the
+first and transforms directions by $\mathcal T$.
+It sends no listed direction to any listed direction. For the
+first two use $b_*^2\ne 2r^2T^2W$ and irrationality of $\sqrt2$,
+and for the third use $b_*\ne0$. This separates all components of
+the first critical locus. The boundary argument of
+Theorem~\ref{signedtest} applies since it requires only
+$n_1n_2n_3\ne0$ and two independent order directions.
+Directions are transformed invertibly by the target isogeny.
+
+\paragraph{Uniqueness up to reversal.}
+Suppose a second point $(\xi',y')$ in the second critical locus
+has the same generic value of $\Phi$. The second coordinate of
+$\Phi_*$ is nonconstant, so $\alpha'^W\ne\alpha'$ as well.
+We have
+\[
+               \frac{F'}{(G')^W}=\zeta\,\frac F{G^W},
+                       \qquad \zeta\in\mu_r,
+\]
+where primes indicate the second point. The two fractions are
+nonconstant fractional linear functions of $(y')^{rTW}$ and
+$y^{rTW}$ respectively. Extracting the $TW$th roots gives
+$k((y')^r)=k(y^r)$ with fractional linear change of variable.
+
+Over $k(y^r)$ the first coordinate of $\Phi_*$ generates $k(y)$.
+Indeed $k(y)/k(y^r)$ is cyclic, and a scaling $y\mapsto\omega y$
+by an $r$th root of unity preserving the first coordinate would
+preserve $H^{rT(W-1)}$. The ratio of the two binomials must be
+constant and then one by comparing the constant terms. Thus
+$\omega^{b_*}=1$, forcing $\omega=1$. The identical argument for
+$y'$ shows $k(y')=k(y)$. Consequently $y'$ is a fractional linear
+function of $y$ preserving the set $\{0,\infty\}$, the ramification
+points of the two presentations of this degree-$r$ cover.
+After reversal if needed take $y'=\lambda y$.
+
+The equality of fractions up to $\zeta$ now gives $\zeta=1$
+at zero. Comparing their zero and pole sets gives
+\[
+       \alpha'\lambda^{rTW}=\alpha,\qquad
+       \alpha'\lambda^{rT}=\alpha .
+\]
+From the first coordinate $\beta'\lambda^{b_*}=\beta$ follows
+as well, again comparing constant terms. Hence all four monomials
+at $(\xi',y')$ and $(\xi,y)$ agree. The two points have the same
+image in the primitive torus since the four primitive rows span
+$\mathbb Z^2$. Thus the only ramified points over the generic
+value are one inverse pair.
+
+\paragraph{Local action and intersection.}
+In the expansion of Lemma~\ref{inertia}, the three parameters
+now satisfy
+\[
+         p(Z)=\alpha y^{rTW},\qquad
+         p(X)=\alpha y^{rT},\qquad p(Y)=\beta y^{b_*}.
+\]
+No two are related by a power of Frobenius since
+$\alpha^W\ne\alpha$ and $\gcd(b_*,r)=1$ with $r>1$.
+The local conclusion therefore holds without change.
+The overlapping-support argument gives stability unless there are
+matchings as in~\eqref{twist}, one of which fixes $C'$ pointwise
+and acts by inversion on $D(C')$.
+
+Take the image $t_*$ of $(\xi,\xi^2)$. This is a point of $C'$
+and of $D(C')$, since the shifted component upstairs is given by
+$y=\xi^2$. All four entries are nontrivial: their exponents on
+$\xi$ are congruent to $b_*$ or $2b_*$ modulo $r$. Thus $t_*$ is
+in the open and distinct from its inverse. The only reduced critical
+curves there are the two in question, both nonconstant under
+$\Phi$. The same holds at the inverse, so the map is quasi-finite
+at both points. The normalization argument of~\eqref{twist}
+now forces the matching to fix and invert $t_*$ simultaneously.
+This contradiction proves the theorem.
+\end{proof}

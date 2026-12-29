@@ -1,0 +1,215 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Signed odd parts and the case of an odd part of size one}
+\label{sec:small}
+
+We can now drop two restrictions from Corollary~\ref{finaltest}.
+The next theorem assumes distinctness of the \emph{signed}
+integers $m_i$, and allows an odd part of size one.
+
+\begin{theorem}\label{signedtest}
+Suppose $n_1n_2n_3\ne0$ and the three $m_i$ are pairwise distinct.
+No other critical or boundary component has the same image curve
+as $C_1$. The generic geometric fiber on $C_1$ consists of exactly
+one inverse pair unless all $m_i$ have the same sign and the ordered
+absolute values $a_1<a_2<a_3$ satisfy one of the following conditions.
+\begin{enumerate}
+\item\label{scaled} There exist positive integers $r,b_1,b_2,b_3$ with
+$r a_i=1+2^{b_i}$ for all three indices and
+$g=\gcd(b_1,b_2,b_3)>1$. There are $1+r(2^{g-1}-1)$ inverse pairs.
+\item\label{affine} $a_1=1$, $a_2=1+2^j$, $a_3=1+2^k$ with
+$g=\gcd(j,k)>1$. There are $2^{g-1}s$ inverse pairs.
+Here $s=1$ unless $j/g,k/g$ are both odd. When both are odd,
+$s$ is the gcd of $2^g-1$ and the two entries of the vector $l_i$
+with $|m_i|=1$.
+\end{enumerate}
+Outside the exceptions the ratio is stable whenever
+\[
+             N_*>1\qquad\text{or}\qquad
+             \min([E-C]_2,2[\Delta]_2^2)>2.
+\]
+\end{theorem}
+
+\subsection{Separating the other curves}
+The seven nonempty subset sums of the $l_i$ are nonzero and have
+distinct directions. Indeed their only potential parallelisms would
+require equal signed coefficients in $\sum_i m_i l_i=0$ or one
+coefficient equal to the sum of two, as in Lemma~\ref{separation}.
+The latter is impossible by oddness. Among the components of
+$t^{\theta(P-Q)}=1$ the direction of $W$ occurs just once, at $w=1$
+on $C_1$, because all four torus characters must be one there. At
+zero and infinity the order vector is $\sum_{m_i<0}m_i l_i$, which
+is a negative multiple of a singleton for mixed signs, and zero for
+equal signs. In either case the image $B=\overline{\Phi(C_1)}$ has
+a singleton direction. For equal signs take a primitive root of
+order $\max_i|m_i|$.
+
+As in Theorem~\ref{directions}, $B$ cannot be its own shift, since
+this would give a self-map of integral degree whose square has degree
+two. The same proof that the third binomial cannot overlap either
+other binomial on a nonidentity component of $t^{\theta(P-Q)}=1$
+uses no size conditions. Thus its image $B'$ has directions among
+\[
+                        l_1,\ l_2,\ l_3,\ l_1+l_2 .
+\]
+If $B=D(B')$, then $\mathcal T$ maps directions of $B$ to those of
+$B'$ since $\mathcal T^2=2I$. But it sends no singleton to a singleton
+by the same determinant calculation. Nor can $\mathcal T R_1$ be
+parallel to $l_1+l_2$. This would give $[n_1]_2 C=[n_2]_2 E$,
+forcing $C=E$ as $C,E$ are odd. Similarly the second singleton would
+force $A=E$.
+
+The singleton on $B$ would therefore have to be $l_3$. As
+$\mathcal T R_3=R_1+R_2$, we would have $[n_1]_2=[n_2]_2=v$. Then
+$\mathcal T W=2vR_3+[n_3]_2(R_1+R_2)$ must be parallel to a singleton.
+It cannot be parallel to $R_3$, and parallelism to $R_1$ or $R_2$
+would force $[n_3]_2^2m_3=2v^2m_2$ or $2v^2m_1$ by the relation on the
+$l_i$. This contradicts the parity of the two-adic valuations.
+This separates every other critical component.
+
+\paragraph{Boundary.}
+In Lemma~\ref{boundary} we can use just two independent directions,
+here given by the singleton and $W$. Indeed on a zero-label toric ray
+the number of rows pairing negatively with the ray is either zero
+or at least three, as any two $r_i$ are independent. By inversion
+one may therefore assume there are none, using $\Phi(t^{-1})=\Phi(t)$.
+Only a perpendicular row can then contribute a nonconstant factor
+on the divisor, giving at most one direction.
+
+No interior exceptional divisor has label zero. To see this, use
+the label calculation of~\cite[exact formula]{projective}.
+At an intersection of two binomial curves this follows from
+independence of the two vectors. At a fourfold point the labels
+are positive combinations of $r_1+r_3$ and $r_2+r_4$, which are
+independent as $r_1+r_3=\mathcal T(r_2+r_4)$. At a triple point
+the label is either $v(r_1+r_3)+r_i$ with $i=2,4$ or
+$v(r_2+r_4)+r_i$ with $i=1,3$, where $v$ is a positive integer.
+Indeed only the pairs $(1,3)$ and $(2,4)$ can share a tangent.
+The first possibility has odd second coordinate. In the second,
+$r_2+r_4=R_3$ is independent of both $R_1$ and $R_2$.
+The corner argument of Lemma~\ref{boundary} now applies unchanged.
+
+\subsection{The degree with signed odd parts}
+Use the separable cover from Lemma~\ref{separation}, writing
+$K=\overline{\mathbb F}_2$, $x=w/(1+w)^2$, and
+$L\subset K(x)$ for the field of the coordinates of $\Psi$.
+The argument proving separability there only needs distinct signed
+odd parts. At least one $|m_i|$ exceeds one, so we can still use
+one nonempty set of nonidentity roots in the scaling argument.
+Thus for mixed signs the proof of Theorem~\ref{sharp} gives degree one.
+For equal signs with no absolute value one, Theorem~\ref{goldexception}
+already gives the assertion.
+
+Take the remaining case and reverse $w$ if necessary. Write
+$(a_1,a_2,a_3)=(1,u,v)$ with $1<u<v$, and temporarily reorder the
+$l_i$ accordingly. Put
+\[
+             P_d(x)=\frac{1+w^d}{(1+w)^d}\qquad(d>0).
+\]
+These are polynomials since for $z=w/(1+w)$ one has $x=z(z+1)$
+and $P_d=z^d+(z+1)^d$. For odd $d>1$ their degree is $(d-1)/2$.
+The relation $l_1+u l_2+v l_3=0$ gives
+\[
+                  \Psi=P_u(x)^{l_2/e}P_v(x)^{l_3/e}.
+\]
+The nonzero determinant of $l_2,l_3$ shows that $L$ contains
+positive powers of $P_u,P_v$, which we can take to be odd by
+separability. Consequently $K(P_u,P_v)/L$ is an abelian Galois
+extension of odd degree. Its automorphisms scale the two polynomials
+by constants.
+
+As in Theorem~\ref{sharp}, $L=K(F(x))$ for a separable polynomial
+$F$ with $F'(0)\ne0$. For the latter assertion use the nonempty
+set of $s=1/x$ values coming from the nonidentity $u$th roots
+in the proof of that theorem. Suppose $\deg F>1$. Choose any
+companion $x(w_0)\ne 0$ above $F(0)$ with ramification index $r$.
+The pair calculation of Theorem~\ref{sharp} for $u,v$ still yields
+\[
+     r u=1+[v-u]_2,\qquad w_0^u=w_0^v\ne 1 .
+\]
+In particular $r$ is odd.
+
+\paragraph{Ramified companion.}
+If $r>1$, the calculations for the pairs $1,u$ and $1,v$ also
+apply. Their changes have order $r>1$, so the derivative vanishes,
+and this order cannot be a power of two by oddness. Thus
+\[
+             r=1+[u-1]_2=1+[v-1]_2,\qquad w_0=w_0^u=w_0^v .
+\]
+The rest of the necessity proof of Theorem~\ref{goldexception}
+uses only these relations and the local change orders $r a_i$
+for $i<j$. In particular taking a first root in the invertible
+local coordinate argument is valid. Hence condition~\ref{scaled}
+holds, and its converse supplies all indicated companions of
+index $r$. No companion of index one can occur in this situation.
+Otherwise $u=1+2^j$ with $j\ge1$ by the pair $u,v$. Then $r=u$,
+while $u^2-1=2^j(2^j+2)$ must be a power of two, forcing $j=1$.
+But then $r=3$ gives $b_1=1$, contrary to $g>1$.
+This proves the degree formula in condition~\ref{scaled}, including
+the converse since the explicit companion construction there works
+also for $a_1=1$.
+
+\paragraph{Unramified companion.}
+Suppose now $r=1$. Write $u=1+2^j$ by the pair $u,v$. Here $j>1$,
+since the coefficient calculation at the start of
+Theorem~\ref{goldexception} for this pair gives
+$w_0^u\in\mathbb F_{2^j}\setminus\{0,1\}$. Put
+\[
+       T_j(X)=\sum_{i=0}^{j-1}X^{2^i}.
+\]
+Then $P_u=1+T_j(x)$, by telescoping at $x=z(z+1)$. Hence
+$K(x)/K(P_u)$ is Galois with translation group $\ker T_j$.
+The intermediate field $K(P_u,P_v)$ must be proper in $K(x)$.
+Otherwise $K(x)/L$ is Galois with a nonidentity automorphism
+scaling both $P_u,P_v$. It preserves the unique pole of $P_u$
+and is affine, say $x\mapsto\lambda x+\mu$. Comparing coefficients
+of $x,x^2$ in $P_u$ gives $\lambda=\lambda^2$, hence $\lambda=1$.
+A nonidentity translation has order two, impossible in a group of
+odd order.
+
+It follows that some nonzero translation $x\mapsto x+c$ preserves
+both polynomials. Choose $d$ with $d^2+d=c$. Then
+$d^{2^j}=d$ and $d\notin\{0,1\}$. Invariance of $P_v$ is the
+polynomial identity
+\[
+          z^v+(z+1)^v+(z+d)^v+(z+d+1)^v=0 .
+\]
+For every positive integer $t$ whose binary digits are a subset of
+those of $v$, the coefficient of $z^{v-t}$ gives
+$1+d^t+(1+d)^t=0$. Taking $t=1+2^i$ where $i>0$ is a bit of $v$
+gives $d^{2^i}=d$. Two such positive bits $i,i'$ would give
+$1+d^3+(1+d)^3=d^2+d=0$ on taking $t=1+2^i+2^{i'}$.
+Thus $v=1+2^k$ and $d$ lies in $\mathbb F_{2^{\gcd(j,k)}}$, proving
+condition~\ref{affine}.
+
+\paragraph{Exact count in condition~\ref{affine}.}
+For $g=\gcd(j,k)>1$ the common translations are precisely $\ker T_g$
+by the preceding argument with $d$, and conversely by telescoping.
+Thus $K(P_u,P_v)=K(Z)$ for $Z=T_g(x)$, of index $2^{g-1}$ in $K(x)$.
+Write $q=2^g$, $a'=j/g$, $b'=k/g$. Then
+\[
+        P_u=1+\sum_{i=0}^{a'-1}Z^{q^i},\qquad
+        P_v=1+\sum_{i=0}^{b'-1}Z^{q^i}.
+\]
+Every automorphism over $L$ of $K(Z)$ acts by $Z\mapsto\lambda Z+\mu$,
+by the unique pole, and scales both polynomials by $\lambda$, by
+their linear terms. Since $b'\ge2$, the $Z^q$ term gives
+$\lambda\in\mathbb F_q^*$. Comparing constant terms we get
+\[
+       \sum_{i=0}^{a'-1}\mu^{q^i}=\lambda+1
+         =\sum_{i=0}^{b'-1}\mu^{q^i}.
+\]
+Adding the $q$th powers shows that $\mu$ is fixed by both the
+$q^{a'}$th and $q^{b'}$th powers, hence belongs to $\mathbb F_q$.
+Thus if either index is even only the identity is possible.
+Otherwise $\mu=\lambda+1$ and preservation of $\Psi$ is exactly
+$\lambda^{(l_2+l_3)/e}=\mathbf1$. By the relation on the three
+vectors and $u,v\equiv 2\bmod(q-1)$, this means
+$\lambda^{l_1}=\mathbf1$. All such transformations are allowed,
+giving exactly the stated factor $s$.
+
+Finally distinct signed $m_i$ exclude the Frobenius identifications
+between $X,Y,Z$ of Lemma~\ref{inertia}, since $w^b=w^{2^j c}$
+implies equal signed odd parts. The separation conclusions above
+therefore allow the same inertia and block argument as in
+Corollary~\ref{finaltest} whenever there is just one inverse pair.
+This proves Theorem~\ref{signedtest}. \hfill$\square$

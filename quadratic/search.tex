@@ -87,3 +87,30 @@ so stability follows. The largest unordered degree was
 $1\,068\,213\,534$. In the chosen search order seventeen classes
 still needed a witness after dimension $31$, all supplied at $37$.
 These comparisons use the available witnesses only.
+
+\subsection{Signed test by stratum}
+The \texttt{--signed} mode of \texttt{test.cpp} records the
+following disjoint counts in \texttt{signed.csv}. Exclude the
+standard ratios as in~\cite{projective}. At $H\le1024$ the
+negative theorem of~\cite{negative} accounts for $1\,761\,518$
+classes and Theorem~\ref{distinct} for $1\,752\,697$ positive
+classes. The $8\,805$ remaining positive classes split as follows.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Condition & Count\\
+\midrule
+Some $n_i=0$ & 1\,635\\
+$m_1=m_2\ne m_3$, common magnitude one & 281\\
+$m_1=m_2\ne m_3$, common magnitude above one & 928\\
+Exactly one of $m_1,m_2$ equals $m_3$, $|m_3|=1$ & 208\\
+Exactly one of $m_1,m_2$ equals $m_3$, $|m_3|>1$ & 5\,729\\
+All equal & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here all rows after the first require $n_1n_2n_3\ne0$.
+Theorem~\ref{repeat} covers the row with $928$ classes.
+These are counts for a specific structural test. The independent
+finite certificates of~\cite{projective} already cover this
+whole height range.
