@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A weight-four product of two Gold exponents}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A weight-four product of two Gold exponents}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\rank}{\operatorname{rank}}
+\begin{document}
+{\huge\bfseries\color{ink} A weight-four product of two Gold exponents\par}
+\vspace{5pt}
+{\large\color{teal} The powers $3(2^t+1)$ in arbitrary binary dimension\par}
+
+\section{Classification}
+Let $K=\F_{2^n}$, $q=2^n$ and $F(x)=x^2$. Write $d_t=3(2^t+1)$, with the subscript taken modulo $n$. A function on $K$ is almost perfect nonlinear (APN) if every nonzero input difference and prescribed output difference give at most two solutions. For a power $f$ it suffices by scaling to use the input difference one. Thus $f$ is APN precisely when
+\[
+ f(x)+f(x+1)=f(y)+f(y+1)\quad\Longrightarrow\quad y\in\{x,x+1\}.
+\]
+Equivalently no four distinct inputs of sum zero have output sum zero. The APN property passes to each subfield. Since $d_{-t}\equiv 2^{-t}d_t\bmod(q-1)$, changing the sign of $t$ preserves it.
+
+\begin{theorem}\label{main}
+For $n\ge4$ and $2\le t\le n-2$ the power $x^{d_t}$ is APN exactly in the following cases, where $t_0=\min(t,n-t)$.
+\[
+\begin{array}{c|ccc}
+ n&5&7&9\\ \hline
+ t_0&2&2,\ 3&3
+\end{array}
+\]
+In particular no exponent with binary support $\{0,1,t,t+1\}$ in this range is APN in any even dimension or in any dimension $n\ge10$.
+\end{theorem}
+
+For the induction include $n=3$ and the remaining residues of $t$. At $t=0$ the exponent is $6$, always APN. At $t=\pm1$ it is $9$ up to a shift, APN precisely when $3\nmid n$. Indeed the derivative of $x^{1+2^a}$ at one is $1+x+x^{2^a}$ and its linear part has kernel $\F_{2^{\gcd(n,a)}}$.
+
+We use twisted cycles as in the Gold-ratio papers~\cite{ratios}. The vertices now lie in a plane. A neighbor is on a plane cubic, and an intermediate path of three edges gives a divisor on a product of two such cubics. Seven exact matrix calculations certify smoothness at the geometric generic points required by all twists. We count on the entire affine cycle scheme. Two diagonal components and a third component each contribute $q$ to the top trace. This permits a count without introducing equations to remove the diagonals or the singular locus.
+
+\section{The incidence correspondence}
+Over $k=\overline{\F}_2$ use the plane and the symmetric form
+\[
+ H=\{P\in\PP^3:\textstyle\sum_{i=0}^3P_i=0\},\qquad
+ E(P,Q)=\sum_{i=0}^3 P_i^3Q_i^3,\qquad C_P=\{Q\in H:E(P,Q)=0\}.
+\]
+The four cubics $Q_i^3$ restricted to $H$ are linearly independent. In the variables $Q_0,Q_1,Q_2$ only the fourth contains mixed terms. Consequently every $C_P$ is a plane cubic, and equality of the defining equations up to a scalar implies equality of the cubed coefficient vectors up to a scalar. Each such vector has only finitely many preimages in $H$.
+
+Let $B\subset H$ be the open where $C_P$ is smooth. A singular point requires all $P_i^3Q_i^2$ equal by the gradient test on $H$. This is also sufficient for singularity since $\sum Q_i=0$. Thus $P\in B$ when it has exactly one zero coordinate, or when no coordinate is zero and $\sum P_i^{-3}\ne0$. These are all possibilities. For at least two zero coordinates one may support $Q$ on a pair of them. Every point of $B$ has four different entries, since one equality would force two equal pairs. The smooth cubics are geometrically integral by B\'ezout.
+
+For integers $\ell\ge2$, $s\ge0$ consider the cycles
+\begin{equation}\label{cyc}
+ E(P_i,P_{i+1})=0\quad(0\le i<\ell),\qquad P_\ell=F^sP_0
+\end{equation}
+with $F$ acting by squaring all coordinates. The rotation
+\[
+ A(P_0,\ldots,P_{\ell-1})=(P_1,\ldots,P_{\ell-1},F^sP_0)
+\]
+preserves the equations and satisfies $A^\ell=F^s$. It acts by a universal homeomorphism since its $\ell$th power does. All assertions about geometric components use the reduced structure.
+
+\begin{lemma}\label{path}
+Ordinary paths of $j\ge0$ edges in $H$ form an irreducible variety of dimension $j+2$. The path with every vertex in $B$ is a dense open. For $j\ge2$ the two endpoints of a generic path are independent generic points of $H$.
+\end{lemma}
+\begin{proof}
+Forget the last point of a path. All fibers have dimension one. Every component of the source has dimension at least $j+2$ by the number of equations, so by induction it dominates the preceding path space. The terminal vertex of that space is generic by reversal and dominance over the initial vertex. The new fiber over the geometric generic point is therefore integral, proving irreducibility. The same argument gives dominance over each vertex, hence the assertion on $B$.
+
+For two edges the source has dimension four. On $B$ the end cubics are integral and their intersection is finite unless they coincide. For each first vertex there are only finitely many last vertices giving coincidence, and then the middle point has dimension one. This locus has dimension at most three. Thus the generic pair of endpoints has dimension four. For longer paths, adding a neighbor to the last of two independent generic points again gives independence of the new endpoints. Indeed the edge correspondence dominates each factor, and the new point is generic over the preceding path on the last cubic.
+\end{proof}
+
+\subsection{Three consecutive edges}
+For $P,R\in B$ consider the divisor
+\[
+ D_{P,R}=\{(U,V)\in C_P\times C_R:E(U,V)=0\}.
+\]
+The equation is nonzero on this surface. Otherwise the equation of $C_U$ would be proportional to that of $C_R$ for every $U\in C_P$, contrary to finiteness of the coefficient fibers. It cuts a nonempty curve since it has positive degree on each factor. Both projections are surjective by restriction to any fiber.
+
+\begin{lemma}\label{bridge}
+The divisor $D_{P,R}$ is smooth and geometrically irreducible for the geometric generic parameters in each of the following families.
+\begin{enumerate}
+\item $P,R$ are independent in $H$.
+\item $P$ is generic in $H$ and $R=F^sP$ for any $s\ge0$.
+\item $(L,P)$ is a generic ordinary edge and $R=F^sL$ for odd $s$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Smoothness is open in these parameters. Explicitly, use triples of independent homogeneous coordinates on each plane, with the fourth coordinate their sum. In addition to
+\[
+ C=E(P,U),\qquad G=E(R,V),\qquad J=E(U,V)
+\]
+impose the three minors of the two-row matrix with rows $\nabla_U C,\nabla_U J$ and the three minors for $\nabla_V G,\nabla_V J$. A singular point is exactly a simultaneous projective zero of these nine forms. Indeed the gradient of $J$ must vanish on the tangent spaces to both cubics. The radial directions cause no extra condition by homogeneity and vanishing of the forms. Projection of this closed locus from the product of the projective planes gives a closed set of parameters.
+
+Here are the specializations and the finite check. Denote the residue of $Z$ by $z$ in the indicated field. Put
+\[
+ L_0=(1,z,0,1+z),\qquad P_*=(1,1+z,z,0).
+\]
+\begin{center}
+\begin{tabular}{llllr}
+\toprule
+Field polynomial & $P$ & $R$ & $j$ & rank in each case\\
+\midrule
+$Z^5+Z^2+1$ & $L_0$ & $F^j L_0$ & $0,1,2,3,4$ & 900\\
+$Z^4+Z+1$ & $P_*$ & $F^j L_0$ & $1,3$ & 900\\
+\bottomrule
+\end{tabular}
+\end{center}
+All the listed endpoints have one zero coordinate. In the second field $E(L_0,P_*)=0$, as checked in the calculation. The first line gives a specialization for every $s$ in the second family, using its residue modulo five, and for the first family. The second line gives one for every odd $s$ in the third family by reduction modulo four. The parameter spaces are irreducible by Lemma~\ref{path}.
+
+For clarity, the rank is computed as follows. Work modulo $C,G$ in bidegree $(10,10)$. Their coefficients at $U_0^3,V_0^3$ are nonzero in every row. Monic division in these variables leaves a basis of products of degree-ten monomials in each triple whose initial exponents are less than three. There are $(11+10+9)^2=900$ such products. For $J$ and the six minors of respective bidegrees $(3,3),(4,3),(3,4)$, multiply by every complementary monomial from the corresponding quotient basis and reduce. The rank of the resulting rows is given in the table. The standard-library program \texttt{bridge.py} constructs the polynomials and performs the seven eliminations over the indicated fields. Full rank makes a common projective zero impossible, since then every form of bidegree $(10,10)$ would vanish there. It remains full after extension of scalars. This proves the smoothness assertion, including at the boundary of every affine chart.
+
+Finally put $S=C_P\times C_R$. The inverse of $\OO_S(D_{P,R})$ is the external product of the two degree $-9$ line bundles $\OO_{C_P}(-3)$, $\OO_{C_R}(-3)$. Its $H^0$ and $H^1$ vanish by K\"unneth and the vanishing of sections on each factor. The divisor sequence gives $H^0(D_{P,R},\OO)=k'$ over the algebraically closed geometric parameter field $k'$. The smooth divisor is therefore connected and irreducible.
+\end{proof}
+
+\subsection{Two consecutive edges}
+\begin{lemma}\label{two}
+For $s>0$ and $P$ generic on $H$, the scheme $C_P\cap C_{F^sP}$ is a single separable closed point of degree nine over $k(H)$. It lies in $B$.
+\end{lemma}
+\begin{proof}
+Specialize $P$ to the generic point $(1,z,1+z,0)$ of the line $P_3=0$. Here $z$ is transcendental over $k$. Write $h=2^s$, $a=z^3$, $b=(1+z)^3$. The first three cubes of an intersection point $Q$ must be in the ratios
+\[
+ (Q_0^3,Q_1^3,Q_2^3)\sim (a b^h+a^h b,\ b+b^h,\ a+a^h)=(v_0,v_1,v_2)
+\]
+by the two independent linear equations on these cubes. None of the $v_i$ is zero. At $z=0$ the valuations of $(v_0,v_1,v_2)$ are $(3,1,3)$, and at $z=1$ they are $(3,3,1)$. Thus $v_1/v_0$ and $v_2/v_0$ are independent modulo cubes. Since $k$ contains the cube roots of unity, Kummer theory gives a separable degree-nine field for $Q_0=1$, $Q_1^3=v_1/v_0$, $Q_2^3=v_2/v_0$. The remaining coordinate is $Q_3=1+Q_1+Q_2$.
+
+This point belongs to $B$. Indeed $Q_3\ne0$ and $Q_3^3\notin k(z)$ by the basis $Q_1^iQ_2^j$ for $0\le i,j\le2$. In the cube expansion, for example, the coefficient of $Q_1$ is one. Hence $\sum Q_i^{-3}\ne0$.
+
+To pass back to the generic fiber, use the discrete valuation ring of $H$ at the generic point of the line. The projective intersection is finite over this ring by properness and quasi-finiteness, since both fibers are intersections of distinct integral cubics. Both have length nine by B\'ezout. The finite module is therefore free by the structure theorem over a discrete valuation ring. Its special fiber is separable, so the algebra is \'etale by flatness and the vanishing of relative differentials on that fiber (Nakayama's lemma). A finite \'etale algebra over a normal discrete valuation ring is normal and is a product of domains. Every nonzero factor has nonempty special fiber, hence there is just one factor. Thus the generic fiber is a field as asserted. Membership in the open $B$ persists at the generic point.
+\end{proof}
+
+\section{Components and degree bounds}
+\begin{proposition}\label{components}
+Assume one of the following conditions.
+\[
+ \ell=2,\ s>0 \qquad\text{or}\qquad
+ \ell=3,\ s\ge0 \qquad\text{or}\qquad
+ \ell=4,\ s\text{ odd}\qquad\text{or}\qquad
+ \ell\ge5,\ s\ge0.
+\]
+On the affine chart $P_i=(x_i,x_i+1,y_i,y_i+1)$ the scheme $X$ in \eqref{cyc} is a complete intersection of pure dimension $\ell$. It has at least three geometric components preserved by both $A$ and $F$.
+\end{proposition}
+\begin{proof}
+On the path of $\ell-1$ edges the closing equation does not vanish identically. For $\ell\ge3$ this follows from independence of the endpoints. For $\ell=2$ use Lemma~\ref{two}. The projective cycle locus therefore has dimension at most $\ell$, and each component has dimension at least $\ell$ by the equations. The affine chart has the indicated complete intersection property. It contains the two distinct affine $\ell$-planes given by $y_i=x_i$ for all $i$, and by $y_i=x_i+1$ for all $i$. These are components and each is preserved by $A$ and $F$.
+
+It suffices to prove that the cycles with all vertices in $B$ form a nonempty irreducible open. Indeed $B$ lies in the chart used, this open misses both planes, and both operations preserve the open in both directions. For $\ell=2$ project onto $P_0$. Over $B$ the fibers are finite except where the two cubics coincide. The latter requires the cubed coefficient vector fixed projectively by $F^s$, a finite set, and there the fibers have dimension at most one. Hence every component dominates $P_0$. Lemma~\ref{two} gives the required generic fiber and nonemptiness.
+
+For $\ell\ge3$ project to the first $\ell-3$ edges in $B$, of dimension $\ell-1$. With $P=P_{\ell-3}$ and $R=F^sP_0$ the fibers are open subsets of $D_{P,R}$ and have dimension at most one. Again every component dominates the base. At its geometric generic point the three cases of Lemma~\ref{bridge} apply respectively to $\ell\ge5$, $\ell=3$ and $\ell=4$, by Lemma~\ref{path}. Both intermediate vertices lie in $B$ on a nonempty open of this integral curve. In fact each projection is surjective, and the generic neighbor of a generic vertex lies in $B$ by Lemma~\ref{path}. This proves the assertion.
+\end{proof}
+
+For an odd coefficient prime let $B_c$ be the total dimension of compactly supported geometric \'etale cohomology over its rational local field. Define
+\begin{equation}\label{betti}
+ H_i=[z^i](1-4z)^{-\ell}(1-z)^{-2s},\qquad
+ B(\ell,s)=5^\ell 4^s\!\!\sum_{\substack{0\le i\le\ell\\ i\equiv\ell\bmod2}}\!\! H_i+[\ell\text{ odd}].
+\end{equation}
+\begin{lemma}\label{bound}
+Under the hypotheses of Proposition~\ref{components},
+\[
+ B_c(X)\le B(\ell,s),\qquad B(\ell,s)^2<2^{13\ell+5s}.
+\]
+\end{lemma}
+\begin{proof}
+On the chart the function $E$ has degree at most five. Indeed $x^3u^3+(x+1)^3(u+1)^3$ loses its degree-six term, and likewise for the other pair. Form $x_0^{2^s},y_0^{2^s}$ by two chains of $s$ quadratics, including no extra variable at $s=0$. This gives $\ell$ equations of degree at most five and $2s$ quadratics in $2\ell+2s$ variables.
+
+For this affine complete intersection the Wan--Zhang bound~\cite[Theorem 4.2.1(ii)]{wan} for degree $2\ell-j$, $0\le j\le\ell$, is
+\[
+ 5^\ell4^s\sum_{i=0}^j(-1)^{j-i}H_i-[j>0](-1)^j.
+\]
+Indeed with codimension $c=\ell+2s$ and degree bounds $d_i$, their coefficient before the correction and the degree product is
+$[z^j](1-z)^{c+j}\prod_i(1-d_i z)^{-1}$. Expand the factors with $z/(1-z)$ to obtain the alternating sum. The total bound is the sum over $j$, giving \eqref{betti}. This application allows singular and reducible schemes. Evaluating the positive series at $1/10$ yields
+\[
+ B(\ell,s)\le 1+(250/3)^\ell(400/81)^s
+ \le (1+250/3)^\ell(400/81)^s .
+\]
+The squares of the two last bases are strictly below $2^{13},2^5$.
+\end{proof}
+
+\section{A rotated count allowing common divisors}
+\begin{proposition}\label{trace}
+Assume the hypotheses of Proposition~\ref{components} and
+\[
+ \ell b=s+kn,\qquad \gcd(\ell,s,k)=1,\qquad g=\gcd(\ell,s),\qquad n\ge\ell,
+\]
+where $b,k$ are integers. If $B(\ell,s)^2<2^{n/g}$ then $x^{d_b}$ fails the APN property in dimension $n$.
+\end{proposition}
+\begin{proof}
+We give the trace calculation since the scheme may be singular and have components meeting along the diagonals. We use the weight cancellation of Cheng and Hu~\cite{cheng}. The congruence implies $\gcd(k,\ell)=1$ and $g=\gcd(\ell,n)$. On the perfection of $X_{\rm red}$ the commuting operations $A,F$ are invertible. Choose $a$ with $ak\equiv-1\bmod\ell$ and put
+\[
+ c=(n-as)/\ell,\qquad T=A^a F^c .
+\]
+The integer $c$ exists since $s\equiv-kn\bmod\ell$. Using $A^\ell=F^s$ gives
+\begin{equation}\label{T}
+ T^\ell=F^n,\qquad T^{-k}=A F^{-b}.
+\end{equation}
+For the second identity use $(1+ak)/\ell=u$, so $b-ck=us$.
+
+Put $r=\ell/g$, $m=n/g$. Choose integers $i,j$ with $im-jr=1$ and set
+\[
+ \tau=T^r F^{-m},\qquad \Theta=T^i F^{-j}.
+\]
+Then $\tau^g=1$, $\Theta^r=\tau^i F$ and $T=\tau^{-j}\Theta^m$. To realize both operations by morphisms, let $D$ be the reduced affine coordinate ring of $X$ over $\F_2$. Inside its perfection adjoin to $D$ the images of its generators under
+$(\tau^u\Theta^v)^*$ for $0\le u<g$, $0\le v<r$. This algebra is stable by both operations, by the displayed identities. It is a finite purely inseparable extension since a sufficiently high square power of every adjoined generator lies in $D$. It is reduced, and the induced finite universal homeomorphism preserves points over algebraically closed fields and compactly supported cohomology with its Frobenius action. On this affine model, Lemmas~2.8--2.9 of~\cite{cheng} give, for every $a'\ge1$,
+\[
+ \#\Fix(T^{a'})=\sum_\nu(-1)^\nu
+          \Tr\big((T^*)^{a'}\mid H_c^\nu\big).
+\]
+Indeed $a'm\ge r$, so the required Frobenius factor is present for every power.
+
+On top cohomology the trace of $T^*$ is at least $3q$. To see this, remove pairwise intersections of different geometric components. Also intersect the open of smooth points on the remaining components with its $T$-preimages of orders $1,\ldots,\ell-1$. This gives a dense open preserved in both directions, since $T^\ell=F^n$ and the original open is defined over $\F_2$. The complement has dimension less than $\ell$, so top cohomology identifies with the direct sum of the component lines. The finite universal homeomorphism $T$ permutes these lines with the generic degrees as factors, by finite pullback on the dense smooth loci~\cite[Lemma 2.8]{cheng}. On a fixed component the degree is $q$, since the $\ell$th iterate $F^n$ has degree $q^\ell$. The three components in Proposition~\ref{components} are fixed because both $A$ and $F$ preserve them. Any additional fixed component contributes positively.
+
+The nonzero eigenvalues of $T^*$ are algebraic by \eqref{T} and the Frobenius weight theorem~\cite{weil}. Their signed multiplicities are constant on Galois orbits over $\mathbb Q$ by the integral power sums and the invertible Vandermonde matrix of distinct nonzero eigenvalues. All conjugates of an eigenvalue in degree $\nu$ have absolute value $\rho=2^{nw/(2\ell)}$ for an integer weight $0\le w\le\nu$. For its monic minimal polynomial $p(Z)=\sum_{i=0}^d p_i Z^i$, complex conjugation gives
+\[
+ Z^d p(\rho^2/Z)=p_0 p(Z).
+\]
+Consequently $p_i\ne0$ implies $\rho^{2i}\in\mathbb Q$, hence $\ell\mid nwi$. Taking $i=d,d-1$ shows that the sum of conjugates vanishes unless $r\mid w$. Below top degree the largest surviving weight is at most $2\ell-r$. The top weight cannot occur below top degree. It follows that
+\[
+ \#\Fix(T)\ \ge\ 3q-B(\ell,s)q^{1-1/(2g)}\ >\ 2q.
+\]
+
+By \eqref{T}, each fixed point gives a point of $X(K)$ where $A=F^b$ on the tuple. Thus the first vertex determines the list, and writing it as $(x,x+1,y,y+1)$, the first edge says
+\[
+ x^{d_b}+(x+1)^{d_b}=y^{d_b}+(y+1)^{d_b}.
+\]
+At most $2q$ ordered pairs have $y=x$ or $y=x+1$. This proves the exclusion.
+\end{proof}
+
+\section{The one-edge case}
+For completeness, we give the short-index argument specialized from the positive integer case of Report III~\cite[Theorem 3]{third}. It uses the two lowest nonzero homogeneous degrees at a singular point.
+\begin{lemma}\label{short}
+For $s\ge2$ set $a=3(2^s+1)$ and $D=a-3$. If
+\[
+ q+1-(D-1)(D-2)\sqrt q-3D>0,
+\]
+then $x^a$ is not APN over $K$. In particular this holds if $n>13+5s$.
+\end{lemma}
+\begin{proof}
+On $H$ consider $\sum X_i^a=0$. It contains the three equal-pair lines. The gradient criterion forces every singular point to have all coordinates nonzero and all $X_i^{a-1}$ equal. This is a finite set projectively, so the curve is reduced. Delete each of the three lines as a divisor and call the residual curve $C$, of degree $D$.
+
+At a singular point put $\alpha_3=1$ and write $X_i=\alpha_i(1+w_i)$ with $w_3=0$ and $\sum\alpha_i w_i=0$. The coefficients satisfy $\alpha_i^{a-1}=1$, and $a\equiv3\bmod4$. The quadratic and cubic terms of the local equation are
+\[
+ L_2=\sum\alpha_i w_i^2,\qquad L_3=\sum\alpha_i w_i^3 .
+\]
+The square $L_2$ of a linear form vanishes identically on the plane exactly when the vectors $(\sqrt{\alpha_i})_{i<3}$ and $(\alpha_i)_{i<3}$ are proportional. Their sums equal one, so this requires all four coordinates to equal one. There $L_3=w_0w_1(w_0+w_1)$ and removing the three lines leaves no residual point. With two equal pairs away from this point the multiplicity is two and only one line is removed, leaving a smooth residual point.
+
+Suppose the four $\alpha_i$ are distinct. On a nonzero vector in the tangent direction $L_2=0$, the cubic $L_3$ cannot vanish. Otherwise $\sum\alpha_i w_i^j=0$ for $j=0,1,2,3$. Grouping equal $w_i$ and using the Vandermonde matrix of the distinct values makes each group's coefficient sum zero. No singleton or pair can have sum zero, while a single group forces every $w_i=0$. This contradiction also shows that two components cannot meet at the point. Indeed they would both have multiplicity one with the same tangent, and their product would have cubic term divisible by that tangent form.
+
+Thus distinct residual components could meet nowhere, which is impossible by B\'ezout. The residual curve is geometrically integral and is defined over $\F_2$. Its normalization has twice the genus at most $(D-1)(D-2)$. At most $3D$ geometric points lie above the three removed lines, by pullback of their linear equations. The Hasse--Weil bound now gives the stated criterion for a rational point with four distinct coordinates. For the final assertion, $D=3\cdot2^s$ and $n>13+5s$ imply $\sqrt q>D^2+3D$.
+\end{proof}
+
+\section{Completing the induction}
+\subsection{Odd dimensions}
+We use strong induction in odd dimension. Dimensions $3,5,7,9$ are checked directly as described below. By the sign symmetry, only $2\le t\le(n-1)/2$ remain for $n\ge11$. Suppose that the power is APN.
+
+For prime $n>130$, use the lattice $\ell t\equiv v\bmod n$ of covolume $n$. The open diamond
+\[
+ 13|\ell|+5|v|<n
+\]
+has area $2n^2/65>4n$, so Minkowski's theorem gives a nonzero lattice point. Neither coordinate vanishes since $t$ is nonzero modulo the prime $n$ and both absolute values are smaller than $n$. Dividing by their common divisor preserves the congruence. Changing signs gives $\ell b=s+kn$ for $b=\pm t$, $\ell,s>0$ coprime, and $13\ell+5s<n$. At $\ell=1$ the representative is $s=t\ge2$ and Lemma~\ref{short} applies. Otherwise Proposition~\ref{trace} applies by Lemma~\ref{bound}, including the oddness of $s$ for $\ell=4$. Both conclusions contradict the assumption.
+
+For composite $n=pm$ where $p$ is the smallest prime divisor, $m\ge p$. If $m\ge11$, restriction to the degree-$m$ subfield and induction give
+\[
+ t=um+\epsilon,\qquad \epsilon\in\{0,1,-1\},\qquad p\nmid u.
+\]
+Indeed $p\mid u$ would give $t\equiv0,\pm1\bmod n$. If $p\ge17$, choose $1\le h\le(p-1)/2$ with $hu\equiv\sigma\bmod p$, $\sigma=\pm1$. Then
+\[
+ ht\equiv \sigma m+h\epsilon\bmod n,\qquad
+ 13h+5|\sigma m+h\epsilon|\le18h+5m<pm .
+\]
+Here $18h\le9(p-1)<(p-5)m$. The right side of the congruence is nonzero as an integer, since $m>h$, and is coprime to $h$ since all prime factors of $m$ are at least $p$. Using $b=\pm t$ gives the same contradiction as in the prime case.
+
+For $p\le13$ and $m>18p$ orient $b=\pm t$ so $\ell=p$, $s=p|\epsilon|$ give $\ell b=s+kn$ with $p\nmid k$. Now $g=p$ and $13\ell+5s\le18p<m=n/g$. This covers $s=0$ as well since $\ell$ is odd and at least three. Proposition~\ref{trace} again contradicts APN.
+
+\subsection{Finite verification}
+The remaining odd dimensions at least eleven are primes at most $130$, and composites with smallest prime factor $p\le13$ and $p\le m\le18p$. For each dimension, keep $2\le t\le(n-1)/2$ only when every proper divisor of $n$ at least three gives one of the positive cases by induction. Test Lemma~\ref{short} first, squaring only after checking $q+1>3D$. Then try $2\le\ell\le\min(n,20)$ in order. Take $s$ the least absolute residue of $\ell t$ in absolute value and choose $b=\pm t$ accordingly. Require the hypotheses of Proposition~\ref{trace}, additionally skipping $4g(\ell+s)\ge n$. This last shortcut just sends any unhandled case to the explicit checks. Compute \eqref{betti} in integers and compare $B(\ell,s)^2$ with $2^{n/g}$.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+First exclusion used & Pairs $(n,t)$\\
+\midrule
+One-edge estimate & 654\\
+Rotated count, $s>0$ & 727\\
+Rotated count, $s=0$ & 3\\
+Direct collision & 194\\
+\midrule
+Total & 1,578\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \texttt{product.csv} contains the $194$ rows $(n,t,p_0,x,y)$ for the final line of exclusions, with $n\le155$. The first three entries are decimal. Field elements are hexadecimal, with bit $i$ the coefficient of $Z^i$, in $\F_2[Z]/(Z^n+p_0(Z))$ using the same bit convention for $p_0$. The independent \texttt{verify.py} checks exact coverage, tests the polynomial by $Z^{2^n}=Z$ and the gcd tests against $Z^{2^j}+Z$ for each proper divisor $j$ of $n$, and verifies distinct pairs and equality of the derivatives by direct powering. It computes all $H_i$ twice, by binomial convolution and by multiplying the individual series. For odd $3\le n\le9$ it tests every $0\le t\le(n-1)/2$ directly by checking injectivity on representatives with constant bit zero. A negative case can stop at the first repetition. This completes the odd-dimensional induction.
+
+\subsection{Even dimensions}
+For even $4\le n\le18$, the same direct check for $2\le t\le n/2$ gives no positive case. Let $n=2m\ge20$ and argue by induction, using the odd-dimensional result as needed. Set $Q=2^m$. Restriction to $\F_Q$ forces $t\equiv0,\pm1\bmod m$. For $t=m$ the exponent is a multiple of $Q+1$, so every $\zeta\ne1$ with $\zeta^{Q+1}=1$ gives a different zero $1/(\zeta+1)$ of the derivative. This excludes it.
+
+The only remaining possibility up to sign is $t=m+1$. On $\F_Q$ the exponent is $9$ modulo $Q-1$, requiring $3\nmid m$. Write $\Tr$ for the absolute trace of $\F_Q$. The derivative on this subfield, $y^8+y+1$, fills exactly the trace class $\Tr(1)$ since the kernel of $y\mapsto y^8+y$ has size two. For $x^Q=x+1$ put $z=x(x+1)$. As $x$ varies, $z$ ranges over the trace-one class. Indeed $X^2+X+z$ for such $z$ is irreducible over $\F_Q$ and its two roots are exchanged by the $Q$th power. The derivative at $x$ is
+\[
+ x^3(x+1)^6+(x+1)^3x^6=z^3(z+1).
+\]
+Its trace is $1+\Tr(z^3)$. Since these pairs are outside the smaller field, APN would force $\Tr(z^3)$ to be constant on the trace-one hyperplane.
+
+The polar form $\Tr(u^2v+uv^2)$ would then vanish on the product of the trace-zero subspace with itself, by taking second differences. A bilinear form vanishing on a codimension-one subspace in this way has rank at most two, by using a basis extending that of the subspace. But the trace pairing is nondegenerate and the radical condition is $u^2+u^{2^{m-1}}=0$, equivalently $u^4=u$. The rank is $m-\gcd(2,m)>2$, a contradiction. This completes the proof of Theorem~\ref{main}.\hfill$\square$
+
+\section{How the finite witnesses were found}
+This section describes only the search. It is unnecessary for verification. The derivative at $Y$ for index $b$ has the form $J(Y,F^bY)$ with
+\[
+ J(Y,V)=Y^3V^3+(Y+1)^3(V+1)^3.
+\]
+Choose $b=\pm t$ and a short relation $\ell b\equiv s\bmod n$, $s\ge0$. For a trial input $x$, put $a=J(x,F^bx)$. Any alternative input $Y$ determines a chain $Y_i=F^{ib}Y$ satisfying
+\[
+ J(Y_i,Y_{i+1})=F^{ib}a,\qquad Y_\ell=F^sY_0 .
+\]
+The generator \texttt{search.cpp} eliminates the internal variables by binary splitting and resultants. A chain of length $e$ gives an endpoint equation with degree at most $3^e$ in each variable, by the degrees of the resultant in the two coefficient lists. Upon closing the chain the degree is at most $3^\ell(1+2^s)$. Translation of all variables by one preserves each equation and the resultants, so the closed polynomial can be represented in $T=Y^2+Y$. For the longest chains the program interpolates directly at distinct values of $T$.
+
+The original derivative for index $t$ equals
+\[
+ (T+1)(T^{2^t}+1)\left(1+\sum_{j=0}^{t-1} T^{2^j}\right)+T+T^{2^t}.
+\]
+This follows by expanding $J$ and using $Y+F^tY=\sum_{j=0}^{t-1} T^{2^j}$. Modular squaring and a gcd isolate possible $T$ values. A further gcd with $T^{2^n}+T$ keeps rational roots. The program splits them by binary traces and uses the half-trace in odd dimension to recover $Y$, checking each candidate directly. Neither possible extra factors in elimination nor unsuccessful trials affect the certificate test.
+
+\begin{thebibliography}{9}
+\bibitem{cheng} K. Cheng and J. Hu, \href{https://arxiv.org/abs/2612.01066v1}{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$}, arXiv:2612.01066v1, 2026, Section 2.
+\bibitem{weil} P. Deligne, La conjecture de Weil II, \emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980), 137--252.
+\bibitem{ratios} F. Slaughter, \emph{APN powers with a cubic denominator in odd degree} and \emph{Gold ratios in large prime degree}, companion research drafts, \texttt{cubic-ratios/}.
+\bibitem{third} F. Slaughter, \emph{Rank defects and Dobbertin's conjecture}, Report III, companion research draft, \texttt{report-III/}.
+\bibitem{wan} D. Wan and D. Zhang, \href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums}, arXiv:2501.12623v1, 2025, Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}
