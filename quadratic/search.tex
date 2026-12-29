@@ -114,3 +114,28 @@ Theorem~\ref{repeat} covers the row with $928$ classes.
 These are counts for a specific structural test. The independent
 finite certificates of~\cite{projective} already cover this
 whole height range.
+
+\subsection{Independent checks of the final family}
+For Theorem~\ref{grid} we also looked for counterexamples by
+the finite test of~\cite{periods}. Write $e=U^k$ with $k$ odd,
+$U=2^u$, $q=(e-1)/(U-1)$, $T=2^{(uk-1)/2}$.
+The data in \texttt{grid.csv} cover every odd $u\ge3$, odd
+$k\ge1$ with $uk\le27$ and
+\[
+             D_*=\frac{(q-U)^2+U^{k+2}-1}{2}<10^{15}.
+\]
+This is the upper bound on the unordered degree of~\cite{projective},
+since after primitive cancellation $E=q-U$ and $\Delta=-TU$
+up to simultaneous sign. The raw denominator $q$ is required to
+be a unit at each witness.
+
+Each of the $123$ records lists $n,u,k,d,x,y$, with $d$ the exponent
+and $x,y$ the first entries of the two derivative pairs in
+direction one. The program \texttt{gridcheck.py} independently
+checks the field moduli, exponents, regular collisions and products
+of distinct prime factors of the prime-power dimensions used.
+The products reach $D_*$ for all $15$ classes. The largest $D_*$
+is $183\,824\,531\,790\,400$, at $(u,k)=(3,9)$, where the product
+is $311\,494\,317\,420\,715$. The largest witness dimension is
+$43$. These checks use only the product criterion, independently
+of the argument at the critical intersection.

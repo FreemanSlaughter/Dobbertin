@@ -1,0 +1,80 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\subsection{Separating a translated component}
+\begin{proposition}\label{translatedone}
+In the exceptional family of Theorem~\ref{onecritical}, put
+$T=2^j$, $e=2T^2$ and $d=(L-1)/U$. If $d\nmid e-1$ the ratio
+is stable. On a suitable translated critical component the generic
+value has just one inverse pair of ramified points.
+\end{proposition}
+\begin{proof}
+Use $q,r$ as in Theorem~\ref{onecritical}. Thus
+$(1-L)/(e-1)=r/q$ in lowest terms and $q\mid e-1$.
+The integer $R=|r|/U=d/\gcd(d,e-1)$ is odd and greater than one.
+In the character lattice put
+\[
+    D_*=(\theta-2T)Q/q,\qquad
+    \theta(P-Q)=rD_*,\qquad P=LQ-rTD_* .
+\]
+The first two identities and $\gcd(q,r)=1$ show $D_*$ integral,
+and $Q,D_*$ form a basis since $|C|=q$. On the second
+critical locus take $t^{D_*}=\xi$ of exact order $R$. Write
+$w=t^Q$, $y=w/(1+w)$. Here
+\[
+           t^P=w^L,\qquad t^{\theta P}=t^{\theta Q}=\xi^q w^{2T}.
+\]
+The three order directions on this image are those of
+$R_1,R_1+R_2,R_3$, respectively at the nonidentity $L$th
+roots, at one, and at the root of $1+\xi^q w^{2T}$.
+The last root has order $R\mid L-1$, hence is separate.
+Zero and infinity contribute nothing since $LR_1+R_2+2TR_3=0$.
+The directions are distinct by this relation and $L>1$.
+
+The same three directions occur for every nonidentity choice
+of $\xi\in\mu_R$, while the identity gives only one direction.
+Since $\mathcal T$ interchanges the directions of $R_3$ and
+$R_1+R_2$ and has no rational eigenline, no image from the
+first critical locus can coincide with ours. The boundary
+argument of Theorem~\ref{signedtest} applies unchanged. Indeed
+$n_1n_2n_3\ne0$ excludes zero labels on interior exceptional
+divisors, and two independent order directions exclude both
+corners and zero-label toric divisors.
+
+Using the same row relation, the map on the chosen component is
+\[
+        \Phi=F_L(y)^{R_1}
+            \big(1+(1+\xi^q)y^{2T}\big)^{R_3},
+       \qquad F_l(y)=y^l+(1+y)^l .
+\]
+Equality at a second generic point $(\xi',y')$ implies equality
+of each scalar factor up to a constant by independence of
+$R_1,R_3$. The second factor forces $y'=ay+c$ for $a,c\in k$,
+$a\ne0$. Differentiating the equality for the first factor and
+using $F_L'=F_d^U$ shows that $F_d(ay+c)$ is proportional to
+$F_d(y)$. But
+\[
+          d=(U^{2i}-1)/(U+1)\equiv-1\bmod 4.
+\]
+Thus the three leading coefficients of $F_d$, in degrees
+$d-1,d-2,d-3$, are all one. The first two give
+$a^{d-1}=a^{d-2}$, so $a=1$. The third gives $c^2+c=0$.
+Reversal changes $y$ to $y+1$ and $\xi$ to $\xi^{-1}$, so
+we may take $y'=y$. Comparing constant and leading coefficients
+of the second factor gives $(\xi')^q=\xi^q$ and hence $\xi'=\xi$.
+This proves uniqueness up to reversal.
+
+Finally $p(X)=w$, $p(Z)=w^L$ and $p(Y)=\xi^q w^{2T}$.
+Thus $X\ne Z$ and $Y$ is transcendental. Both target coordinates
+on the normalized lift are nonconstant by independence of the
+order directions. The calculation of Lemma~\ref{inertia} applies
+to the isolated pair, with $U<2J^2$ so that both initial
+coefficients are nonzero. The resulting supported group on
+$U\ge4$ reversal pairs yields stability by the overlapping
+support argument following that lemma.
+\end{proof}
+
+In particular if $i>1$ then the proposition applies. For even
+$i$ the integer $d$ is divisible by $U^2+1$ and for odd $i>1$
+it is divisible by $(U^i+1)/(U+1)>1$. Either divisor has a prime
+factor modulo which two has even order, so it cannot divide
+$e-1=2^{2j+1}-1$. Thus the remaining case
+has $i=1$ and $U-1\mid e-1$, equivalently $u\mid 2j+1$.

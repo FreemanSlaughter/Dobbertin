@@ -4,15 +4,16 @@
 \usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
 \definecolor{ink}{HTML}{163353}
 \definecolor{teal}{HTML}{006961}
-\usepackage[colorlinks,allcolors=teal,pdftitle={Stability for almost all quadratic ratios}]{hyperref}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Shift stability for quadratic ratios}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
 \fancyhead[R]{\small\color{teal}Research draft}
-\fancyfoot[L]{\small\color{ink}Stability for almost all quadratic ratios}
+\fancyfoot[L]{\small\color{ink}Shift stability for quadratic ratios}
 \fancyfoot[R]{\small\thepage}
 \renewcommand{\headrulewidth}{0.3pt}
 \titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
 \titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{lemma}[theorem]{Lemma}
@@ -29,23 +30,22 @@
 \newcommand{\Fr}{\operatorname{Fr}}
 \newcommand{\Pic}{\operatorname{Pic}}
 \begin{document}
-{\huge\bfseries\color{ink} Stability for almost all quadratic ratios\par}
+{\huge\bfseries\color{ink} Shift stability for quadratic ratios\par}
 \vspace{5pt}
-{\large\color{teal} A critical curve, a local orbit and an intersection of two subtori\par}
+{\large\color{teal} Classification for fixed irrational ratios in the quadratic field\par}
 \vspace{4pt}
 {\large Freeman Slaughter\par}
 {\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
 
-For the quadratic formulas of~\cite{projective}, a single local
-permutation group can force a stable component, irrespective of the
-number of other orbits. We give a test in integers and show that it
-succeeds with density one. Theorem~\ref{distinct} covers every positive ratio with
-three nonzero exponents of distinct signed odd parts.
-Corollary~\ref{finer} bounds the number of exceptions at height $B$
-by $O_\epsilon(B^{1+\epsilon})$. The key difficulty is a local transposition
-which could generate blocks of size two. In that case two deck
-transformations would have to exchange roles on two intersecting
-critical curves. A common point rules this out.
+We classify fixed irrational quadratic ratios by the existence
+of a shift-stable component of their regular collision space.
+A signed odd-part test handles almost all ratios. For the
+remaining infinite families we compare local ramification,
+separate translated critical curves and use two compatible
+specializations of one set of generic sheets. The final
+argument joins two orbits that the shift exchanges.
+This is a research draft. The result concerns fixed formulas,
+and leaves the classification of arbitrary APN powers open.
 
 \section{Statement}
 Let $\theta=\sqrt2$, $\OO=\mathbb Z[\theta]$. Write
@@ -68,6 +68,31 @@ secant sheets. For stable ratios the powers with exponent
 \]
 fail APN for all sufficiently large odd $n$ with unit denominator,
 by~\cite{templates}. The threshold can depend on the ratio.
+
+\begin{mainresult}
+The ratio is stable if and only if neither it nor its inverse
+is one of
+\[
+  1+2^j\theta,\qquad 1+2^{2j+1}-2^j\theta\quad (j\ge0),
+                   \qquad 1+3\theta .
+\]
+These are the Gold, Kasami and Welch entries respectively.
+For a stable ratio put
+\[
+      H_1=\max(|a|+|b|,|c|+|d|),\qquad
+      B_1=3+3^{12}(2H_1)^4(4H_1+14)^4 .
+\]
+For every odd $n\ge3$ with unit denominator and $2^n>B_1^2$
+the indicated power fails APN.
+\end{mainresult}
+
+The proof is assembled in Section~\ref{sec:classification}.
+Theorem~\ref{distinct} settles the distinct signed odd parts,
+Theorems~\ref{repeat} and~\ref{unitrepeat} the first two equal,
+and Sections~\ref{sec:repk}--\ref{sec:opposite} the other repetitions.
+For a vanishing critical exponent see the companion paper~\cite{fermat}.
+The earlier sufficient tests and their counts give the following
+weaker statement independently of the last case analysis.
 
 \begin{theorem}\label{density}
 Among the irrational quadratic ratios above, counted up to inversion
@@ -474,6 +499,13 @@ open. This proves Theorem~\ref{test}. \hfill$\square$
 \input{affine}
 \input{distinct}
 \input{repeated}
+\input{unitrepeat}
+\input{repeatedthird}
+\input{one}
+\input{translatedone}
+\input{grid}
+\input{opposite}
+\input{classification}
 \input{quantitative}
 
 \input{search}
@@ -484,5 +516,8 @@ open. This proves Theorem~\ref{test}. \hfill$\square$
 \bibitem{positive} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/positive}{The middle interval for two moving blocks}, local test and label argument, following the CypherStack \texttt{babb-astra} approach.
 \bibitem{orbitals} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/orbitals}{Symmetry of the secant test}, coefficient box count.
 \bibitem{negative} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/negative}{Negative quadratic ratios}, Sections 6--8.
+\bibitem{gold} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/gold-duality}{Gold ratios}, Corollary 2.
+\bibitem{fermat} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/fermat}{Fractional coefficients on the moving term}. Uses the local and group lemmas above, independently of the classification.
+\bibitem{positions} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/positions}{Every position of one moving bit}.
 \end{thebibliography}
 \end{document}

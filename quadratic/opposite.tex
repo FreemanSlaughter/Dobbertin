@@ -1,0 +1,407 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{The reverse dyadic relation on the last two rows}
+\label{sec:opposite}
+
+\begin{theorem}\label{opposite}
+Suppose $P/Q>0$ and, after possibly interchanging $P,Q$,
+\[
+             E-C=2T\Delta,\qquad T=2^j\ (j\ge0),\qquad A\ne E,\qquad m_1\ne m_2.
+\]
+Then the ratio is stable.
+\end{theorem}
+Here the dominant term in the transverse expansion can cancel
+identically. In that case we change the origin of the $X$
+coordinate along the line and keep the next nonzero pair of
+coefficients. There is also a new boundary contribution.
+
+\subsection{Parameters and local expansions}
+Write $\Delta/C=b_*/q$ in lowest terms with $q>0$ odd. Set
+\[
+ e=2T^2,\quad g=\gcd(q,e-1),\quad B=q/g,\quad
+ \ell=TB+(e-1)b_*/g,\quad J=[b_*]_2,\quad b_0=b_*/J.
+\]
+The raw numerator and denominator are $q+(2T-\theta)b_*$ and
+$q$. As in Section~\ref{sec:repk}, their common ideal has norm
+$g$, by taking the gcd of $q^2,qb_*,q(q+2Tb_*)$ and
+$(q+2Tb_*)^2-2b_*^2$. Taking its generator of positive norm gives
+\[
+     C=qB,\quad E=(q+2Tb_*)B,\quad \Delta=b_* B,\quad
+     A=E+2b_*\ell .
+\]
+The contents are $1,B$ respectively and $\gcd(\ell,B)=1$.
+Also $\ell\ne0$ since $A\ne E$.
+Thus we may take $(n_1,n_2,n_3)=(\ell,TB,B)$, up to a common sign,
+where $B=|m_2|$. Define
+\[
+     f=[\ell]_2,\qquad a_*=\ell/f,\qquad
+     F(w)=\frac{(1+w^{a_*})^B}{(1+w^B)^{a_*}} .
+\]
+Both $a_*$ and $B$ are odd and coprime. By hypothesis $a_*\ne B$ and
+$F$ is separable. On $C_1$ the class is $F(w)^{f r_1/B}$, by
+the relation between the direction vectors. Thus the same
+$H$ as in Section~\ref{sec:repk} is one on $C_1$, and on
+the line with $A'$ fixed we have $F(w)^f=(A')^B$ and
+$s=H-1=(B')^q-1$. Put
+\[
+       U=2TJ,\qquad K=2J^2,\qquad
+       Y=p(w^B),\quad X=Y^T,\quad Z_0=p(w^{a_*}),\quad Z=Z_0^f .
+\]
+Here $X\ne Z$, so we may solve for $X$ with $A'$ fixed
+as in Lemma~\ref{inertia}. Passing from $B'-1$ to $s$ preserves
+the first two coefficients for all indices considered here.
+
+If $J>T$, then $f=T$, the index is $m=U<K$, and
+\[
+          I=\frac{(Y+Y^m)^{m+1}}{(Y(Y+1))^m}.
+\]
+This is $K(w^B)$ in the function notation of
+Lemma~\ref{repk} with $U=m$. For $B>1$ that lemma shows
+each invariant occurs on at most $m$ rows. For $B=1$ use the
+same argument as in Theorem~\ref{onecritical}. For $a_*<0$
+the common field has index one in $k(x)$ for $x=w/(1+w)^2$, and for $a_*>0$
+its index is either one or $U(U-1)/2$, by considering the
+multiplicities over zero of the invariant. The latter index
+would divide $(a_*-1)/2$, the degree of $F$ in $x$.
+But $[a_*-1]_2=J/T<U$, so the index is one in this case too.
+
+For $J<T$ we have $f=J$ and $m=K<U$. Put $\chi=U$.
+Lemma~\ref{inertia} gives
+\begin{equation}\label{eq:opinv}
+     I=\frac{(Y+Y^\chi)^{m+1}(Z_0+Y)^m}
+             {(Y(Y+1))^m(Z_0^m+Y^\chi)}.
+\end{equation}
+All indicated leading coefficients are nonzero since the
+odd parts $a_*,B$ are distinct.
+
+For $J=T$ write $f=Jv$, where $v\ge2$ is a power of two since
+$\ell/J=B+(K-1)b_0/g$ is even. Put $m=Kv$ and $\chi=K$.
+We claim the index is now $m$, with the same
+formula~\eqref{eq:opinv}. To see this let $Y$ change to $Y+u$
+and first put $X=(Y+u)^J$. Along this path the two $P$
+entries change by the unit ratios of the corresponding $Y$
+entries raised to
+\[
+           (JE-\Delta)/C=\ell/B,
+\]
+and the two $\theta P$ entries by those ratios to the first
+power, since $(E-2J\Delta)/C=1$. In particular the second sum
+remains one. The first sum divided by $A'$ has first change
+\[
+                 \frac{Z+Y^f}{(Y(Y+1))^f}\,u^f .
+\]
+To keep it fixed the required correction $\delta$ to $(Y+u)^J$
+therefore satisfies
+\[
+ \frac{\delta}{X(X+1)}
+       = L_*u^f+O(u^{f+1}),\qquad
+ L_*=\frac{Z+Y^f}{(X+Z)(Y(Y+1))^f},
+\]
+where on the left $X$ denotes the initial value.
+In the second sum the correction enters through $2J$th powers,
+with weights $Y+u,1+Y+u$. The first two coefficients are
+therefore $(Y+Y^K)L_*^{2J},L_*^{2J}$ in degrees $m,m+1$.
+Both are nonzero, giving~\eqref{eq:opinv} also in this case.
+
+\subsection{Bounding the number of rows with equal invariant}
+The next argument uses the derivative of the invariant to
+distinguish rows even on an inseparably parametrized critical image.
+
+\begin{lemma}\label{oppcount}
+In both cases of~\eqref{eq:opinv}, with $x=w/(1+w)^2$, we have
+\[
+              2D\le m,\qquad D=[k(x):k(F,I)] .
+\]
+If $m=2$ then $D=1$.
+\end{lemma}
+\begin{proof}
+Both functions are invariant under inversion. The extension is
+separable because $F$ is separable. In $k(F,I)$ we also have
+\[
+ S=\frac{d\log F}{d\log I}
+      =\frac{(Z_0+Y)(Y+Y^\chi)}{Y(1+Y)},\qquad
+ G=I/S^m=\frac{Y+Y^\chi}{Z_0^m+Y^\chi}.
+\]
+Indeed $d\log I=dY/(Y+Y^\chi)$, and the quotient of
+differentials lies in this function field. Use the morphism
+from the $x$-line of degree $D$ to the curve of $k(F,I)$.
+At a given point of the latter curve the orders of any functions
+pull back with the same multiplier, the ramification index.
+Consequently a point alone over its image gives divisibility
+of all its orders by $D$. If a set of points is a union of
+fibers on which some function has constant nonzero order $c$,
+the indices in each fiber are equal, dividing both $D$ and $c$.
+In particular if $\gcd(D,c)=1$ then $D$ divides the size of the set.
+
+For readability write $a=a_*$ locally and $d=[a-B]_2$.
+The following orders are on the $w$-line. Divide by two at $1$
+to obtain those on the $x$-line. At any nonidentity $B$th root
+the orders of $F,G+1$ are $-a,\chi-1$. At any nonidentity
+$|a|$th root the orders of $F,G$ are $B,m$ or $B,m+1$.
+At one the order of $F$ is $B-a$, and
+\[
+\begin{array}{c|cc}
+  &\text{function}&\text{order at one}\\ \hline
+  \chi>m&G+1&\chi-m\\
+  \chi<m&G&m-\chi
+\end{array}
+\qquad
+              \operatorname{ord}_1 S=d-\chi .
+\]
+These follow from the displayed expressions for $G,S$ and
+$G+1=(Y+Z_0^m)/(Z_0^m+Y^\chi)$. In particular $Z_0+Y$
+has order $d-2$ at one.
+
+\paragraph{Negative $a$.}
+At $w=0$ the orders of $F,G$ are $aB,B$. Writing $k_0=-a>0$ gives
+$F=w^{-k_0B}(1+w^{k_0})^B(1+w^B)^{k_0}$.
+Its only poles are zero and infinity, which represent a single
+point on the $x$-line. Hence $D\mid B$, settling $B=1$.
+Among the zeros of $F$, the point $1$ cannot share an image
+with a nonidentity $B$th root. For $\chi<m$ the values of $G$
+differ. At nonidentity $|a|$th roots we always have $G=0$, in
+contrast to $G=1$ at nonidentity $B$th roots. For $\chi>m$ compare the ratios of orders of $G+1$ and
+$F$, using $B-a>-a$ and $\chi-m<\chi-1$. Hence the nonidentity
+$B$th roots modulo inversion are a union of full fibers, so
+$D\mid (B-1)/2$ by $\gcd(D,a)=1$. This gives $D=1$.
+
+\paragraph{Positive $a$ and $\chi<m$.}
+If $a>B$ then $1$ is alone above its image, as $G=0$ there
+and $G=1$ at all other poles of $F$. This gives
+$D\mid (m-\chi)/2$. The same holds if $a<B$ unless $1$ shares
+an image with a nonidentity $a$th root. The order ratios for
+$G,F$ would then force $ma=\chi B$ or $(m+1)a=(\chi+1)B$.
+The first is impossible by parity after division by $\chi$.
+In the second, $B\le m+1$ and $a\mid\chi+1$. The poles of $F$
+are then exactly the nonidentity $B$th roots. Their ramification
+indices divide both $a$ and $\chi-1$ and so equal one. Thus
+$2D\le B-1\le m$.
+
+
+\paragraph{Positive $a$ and $\chi>m$.}
+Put $t_*=\chi/m>1$. At zero the orders of $F-1,S,G$ are
+\[
+       r=\min(a,B),\qquad r,\qquad
+       c=B-m\min(a,t_* B),
+\]
+where $c$ is odd. Suppose a second $x$-point over the same image
+is represented by $w_0$. It is finite nonzero and neither $Y$ nor
+$Z_0$ has a pole there, by $F=1$. The possible orders at $w_0$
+are as follows.
+\[
+\begin{array}{c|c|c}
+ \text{condition}&\operatorname{ord}G&\operatorname{ord}S\\ \hline
+ Z_0=Y^{t_*},\ Y+Y^\chi\ne0 &-m&d\\
+ Z_0=Y^{t_*},\ Y+Y^\chi=0 &1-m&1\ \text{or}\ d+1\\
+ Z_0\ne Y^{t_*},\ Y+Y^\chi=0 &1&1\ \text{or}\ d+1
+\end{array}
+\]
+Indeed the denominator of $G$ is $(Z_0+Y^{t_*})^m$ with
+simple zeros before taking powers. Likewise $Y+Y^\chi$
+has simple zeros, and any zero of $Z_0+Y$ here has order $d$.
+We have used $S=0$ to require $Z_0=Y$ in the first row.
+
+If $a>B$, then $-c/r>m-1$, impossible by the table as $d\ge2$.
+Consequently $D\mid B$, settling $B=1$. At one the order of $F$ on the $x$-line
+is $-(a-B)/2$, coprime to $a$. If one had the same image as
+a nonidentity $B$th root, the index of that root would be a
+multiple of $a$, larger than $D$. Thus, as above, $D\mid(B-1)/2$
+and $D=1$.
+
+Suppose $a<B$. Now $\gcd(r,c)=1$, so if there is no second
+point we are done. The point one is alone over its image since
+$F=0$ and $G=1$ there, while $G=0$ at the other zeros of $F$.
+Consequently
+\[
+               2D\mid B-a,\quad 2D\mid\chi-m,\quad 2D\mid d-\chi .
+\]
+If $c<0$, then $-c/r=m-B/a<m-1$.
+The second row of the table with order $1$ for $S$ is excluded.
+With order $d+1$ in that row we have $Z_0=Y=Y^{t_*}$ and
+$Y=Y^\chi$. This gives $Y^m=Y$ as well.
+In the first row,
+$m-B/a=m/d$ requires $a=1$, since the left denominator in
+lowest terms is odd and the right one a power of two.
+Then $B<m$ and $2D\le B-1$.
+
+For the second row with $\operatorname{ord}S=d+1$ we would have
+\[
+       (ma-B)(d+1)=(m-1)a .
+\]
+Assume henceforth that the first row does not occur.
+The point zero is unramified by $\gcd(r,c)=1$.
+The index at every companion is therefore
+$u=(d+1)/a=(m-1)/(ma-B)$.
+At each companion one also has $Y^d=Y$. Indeed put
+$w=w_0(1+\delta)$ and write
+\[
+ F=\left(\frac{1+w^a}{1+w^B}\right)^B(1+w^B)^{B-a}.
+\]
+As $w_0^a=w_0^B$, the coefficient of $\delta^d$ in $F-1$
+is $Y+Y^d$ evaluated at $w_0$. But the order must be $d+1$
+as for $S$. Thus $Y$ belongs to the intersection of the fields
+of $m$ and $d$ elements. Write $M$ for the size of this
+intersection. The value of $Y$ determines $w_0$ because
+$w_0^a=w_0^B$ and $\gcd(a,B)=1$. Pairing inverse points and
+omitting $Y=0,1$ gives at most $(M-2)/2$ companions.
+Now $M-1$ divides $m-1,d-1$ and hence is coprime to $u\mid d+1$.
+Therefore $u(M-1)\le m-1$ and
+$2D\le 2+u(M-2)\le m$.
+
+If $c>0$, the third row of the table gives $B=ma+1$ and
+$a=1$ or $a=d+1$. For $a=1$ use $2D\mid B-a=m$.
+For $a=d+1$ the identity $d=[B-a]_2=[m(d+1)-d]_2$
+forces $d<m$. Since $2D$ divides both $m-d$ and $m(d+1)-d$,
+it divides $md$. The odd part of $D$ is therefore one and
+$2D\le m$.
+
+\end{proof}
+
+\subsection{Boundary branches}
+The separation of other critical components in
+Section~\ref{sec:repk} applies unchanged. So do the boundary
+arguments there, with two points to check. First, the possible
+toric rays normal to $P$ have different orders. Second,
+$E-C=2J\Delta$ occurs precisely at $T=J$, so opposite labels
+at a corner must now be considered. The other equality
+$A-E=2J\Delta$ is impossible as it would require $\ell=JB$, contrary to $a_*\ne B$.
+
+\paragraph{The toric rays.}
+As before these can contribute only when $E\Delta>0$.
+Put
+\[
+              D_0=2J|\Delta|,\qquad R=\min(|A|,|E|).
+\]
+Here $A/E>0$ since $P/Q>0$ and $E\Delta>0$.
+Thus the candidates for $R$ are distinct. The case
+$R<D_0$ is tame. If $R>D_0$ then
+$|q+2Tb_*|>2J|b_*|$. A negative $b_*$ would imply
+$q<(2T-2J)|b_*|$ as $E\Delta>0$, whereas $P/Q>0$
+gives $q>(2T-\theta)|b_*|$. Thus $b_*>0$, and
+$\ell>TB$, $A>E>0$, $R=E$.
+The same calculation as in Section~\ref{sec:repk} gives
+\[
+     s=u^{D_0}+c_*u^R+O(u^{\min(2D_0,R+1)}),\qquad
+     (1+h_{*0})^B=F(w)^f,
+\]
+in a suitable parameter $u$, with $c_*$ a nonzero constant
+times a rational power of $h_{*0}$.
+
+We verify the absence of a quadratic subextension in the
+same way as before. Here $[D_0]_2=K$, and a cancellation of
+the reduced Artin--Schreier pole requires both
+\[
+       (m-1)(R-D_0)=(K-1)b_0 B,\qquad
+       \lambda^{1/K}=\lambda c_*,\qquad \lambda^{m-1}=I .
+\]
+For $J<T$ this is impossible since $m=K$ and
+$R-D_0=(q+(U-K)b_0)B>b_0B$.
+For $J=T$ the first equality gives
+$(m-1)q=(K-1)b_0$, hence $\ell/J=mB$, impossible since
+$[\ell/J]_2=v<m$. For $J>T$ and $B=1$, we would have
+$q>(K-U)b_0$ since $R>D_0$, impossible as
+$K-U\ge4T^2$ and $q\le 2T^2-1$.
+For $J>T$ and $B>1$ one has $a_*>B$ and $f=T$. The invariant is
+$K(w^B)$ in the notation of Lemma~\ref{repk}. Its orders
+at one and at any nonidentity $B$th root are equal and
+negative. But $F$ has poles there of different orders,
+$a_*-B$ and $a_*$ respectively. Thus no rational power
+of $h_{*0}$ times a constant can equal $\lambda^{1/K-1}$,
+by comparing orders over those two points.
+
+\paragraph{The corner when $J=T$.}
+At an opposite-label corner the two labels must both be
+parallel to $r_1$, or the limiting target cannot be generic
+on $H=1$. By the corner calculation of Section~\ref{sec:repk}
+we need only examine the strict first binomial at a fourfold
+point. This point is the identity since the four characters span
+the lattice. The last exceptional divisor meeting that strict
+transform has label
+\[
+         J(r_1+r_3)+(r_2+r_4)
+                  =(J-\ell/B)r_1 .
+\]
+It is opposite only for $\ell>JB$, equivalently $b_*>0$.
+
+Use local parameters $\alpha=1+t^P,\ \beta=1+t^{\theta P}$
+at the identity. The other two binomials are
+\[
+    \gamma=1+(1+\alpha)^{E/A}(1+\beta)^{\Delta/A},\qquad
+    \eta=1+(1+\alpha)^{2\Delta/A}(1+\beta)^{E/A}.
+\]
+As before all rational powers are the unique formal powers with
+constant term one. At the corner $\alpha/\beta^J$ tends to
+zero, so $\gamma/\beta^J,\eta/\beta$ tend to one. A generic
+target in the torus thus requires the order ratio
+$\operatorname{ord}\alpha/\operatorname{ord}\beta=\ell/B$.
+Write
+\[
+                    \beta=u^B,\qquad \alpha=z_*u^\ell .
+\]
+Adjoining such a root of $\beta$ is harmless since we aim to
+exclude an Artin--Schreier solution even after extension.
+
+With these variables the target is
+\[
+ \Phi=z_*^{r_1}(\gamma/\beta^J)^{r_3}(\eta/\beta)^{r_4},
+ \qquad
+ H=(\gamma/\beta^J)^{2\Delta/B}(\eta/\beta)^{-E/B}.
+\]
+Choose an integral covector $l$ with $l(r_1)=B$.
+Keeping $A'$ fixed amounts to requiring
+\[
+            \Phi^l H^{-l(r_2)/q}= F(w)^f ,
+\]
+using the constant-one root. This equation at $u=0$ becomes
+$z_*^B=F(w)^f$. Since $B$ is odd, each solution lifts uniquely
+to $z_*\in\overline{k(w)}[[u]]$ by the implicit function theorem.
+In particular these series contain all branches at the corner
+after extracting the indicated root.
+
+Set
+\[
+          D_1=K\min((v-1)B,\ell/J-B).
+\]
+The two candidates in the minimum are positive, odd and distinct
+since $\ell/J=v a_*$ and $a_*\ne B$. We claim
+\[
+   \operatorname{ord}_u(H-1)=D_1,\qquad
+   H-1\ \bmod u^{D_1+B}\ \text{has only powers divisible by }K .
+\]
+Indeed $[E/A-1]_2=m$ and $[\Delta/(JA)-1]_2=v$.
+For the latter use
+\[
+        A/B-b_0=(g+K b_0/B)\ell/J
+\]
+with $g$ odd. In $\eta/\beta-1$ the two possible initial
+orders are $(m-1)B$ and $2J\ell-B$, both at least $D_1+B$.
+In $\gamma/\beta^J-1$ they are $J(v-1)B$ and $\ell-JB$,
+with nonzero coefficients. Raising to the power $2\Delta/B$
+with two-part $2J$ gives the asserted initial order.
+For the divisibility of the powers, before solving for $z_*$
+all terms of $\gamma/\beta^J$ involve only powers of $u^J$,
+as $J\mid\ell$ and $[\Delta/A]_2=J$.
+Modulo $u^{D_1+B}$ we can replace $\eta/\beta$ by one.
+The equation determining $z_*$ therefore involves only
+$u^J$ to this precision, so its unique solution does as well.
+Consequently $(\gamma/\beta^J)^{2\Delta/B}$ involves only
+$u^K$ to this precision, proving the claim.
+
+Now put $u=V^{m-1}$ and $s=z^{m-1}$ as before. Since
+$(m-1)B>D_1$, the polar part of $\lambda/z$ has only powers
+of $V$ divisible by $K$. Its leading pole is $D_1$ with
+$D_1/K$ odd. After reduction modulo Artin--Schreier differences
+this gives a nonzero term of pole order $D_1/K$ and every
+other term reduces to smaller pole order. Thus there is no
+quadratic subextension in this case either.
+
+\subsection{Conclusion}
+The same transitivity and coefficient-field argument as in
+Section~\ref{sec:repk} applies. In counting equal invariants
+one may replace $F^f$ by $F$ since the power is purely
+inseparable. Thus for $m>2$, Lemma~\ref{rowcount} gives stability
+by the multiplicity bounds just proved. For $m=2$ we have
+$J<T$, hence $E-C\ne2J\Delta$ and $A-E\ne2J\Delta$. The
+supported transposition with its reversal and
+Theorem~\ref{nodeck} give stability as in
+Section~\ref{sec:repk}. This proves Theorem~\ref{opposite}.
+\hfill$\square$

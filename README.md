@@ -2,7 +2,7 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
+[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Quadratic classification](quadratic/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Walsh residues and the APN test](walsh/walsh.pdf) | Formal code distributions, a low-bit inequality and 4,895 exclusions in two valuation ranges | [Files](walsh/) |
 | [Negative quadratic ratios](negative/negative.pdf) | Pointwise stability for every negative irrational quadratic ratio with odd constant coefficients | [Files](negative/) |
 | [Higher fractional shifts](higher/higher.pdf) | 1,452,955 nonstandard classes in orders three through seven | [Files](higher/) |
-| [Stability for almost all quadratic ratios](quadratic/quadratic.pdf) | Signed odd-part criterion and an exceptional set of size $O_\epsilon(B^{1+\epsilon})$ at height $B$ | [Files](quadratic/) |
+| [Shift stability for quadratic ratios](quadratic/quadratic.pdf) | Classification for fixed irrational quadratic ratios with odd constant terms, including the final repeated cases | [Files](quadratic/) |
 | [Fractional coefficients on the moving term](fermat/fermat.pdf) | Stability for 1 + (b/q)√2 with either sign of b and reduced odd denominator q > 1 | [Files](fermat/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
