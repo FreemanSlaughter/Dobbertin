@@ -52,6 +52,7 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Negative quadratic ratios](negative/) proves stability for every negative irrational quadratic ratio with odd constant coefficients. Two specializations force a single orbit on pairs crossing a partition. The proof excludes the remaining block actions using signs and a polynomial decomposition. It also gives a separate bound on the number of base orbits in terms of coefficient contents.
 * [Higher fractional shifts](higher/) uses a dimension-nine test and derivative witnesses through dimension 41. Every nonstandard irrational ratio in the five stated boxes has a stable component, including 993,908 cubic classes.
 * [Stability for almost all quadratic ratios](quadratic/) gives a proof of density one for stability of irrational quadratic formulas under two height conventions. At quadratic height $B$ the bound on exceptions is $O_\epsilon(B^{3/2+\epsilon})$ for every $\epsilon>0$. The proof isolates a local action and uses intersecting critical curves to handle blocks of size two. All 1,136 larger samples with missing intersection received independent collision certificates.
+* [Fractional coefficients on the moving term](fermat/) treats a missing identity component by using a translated critical curve on a Fermat curve. It proves stability for 1 + 2ʲ(p/q)√2 for all coprime odd p,q > 1 and j ≥ 0.
 
 ## Two gaps in a general proof
 
