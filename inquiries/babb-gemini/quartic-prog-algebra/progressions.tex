@@ -1,0 +1,257 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Second differences of four-term progressions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Second differences of four-term progressions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+{\huge\bfseries\color{ink} Second differences of four-term progressions\par}
+\vspace{5pt}
+{\large\color{teal} An additive quotient with two trace conditions and explicit collision certificates\par}
+\vspace{8pt}
+
+Let $K=\F_{2^n}$, $n\ge4$. For $t\in\mathbb Z/n$ giving four
+distinct positions set
+\[
+        d_t=\sum_{i=0}^3 2^{it\bmod n},\qquad
+        F_t(x)=x^{d_t}+(1+x)^{d_t}.
+\]
+By scaling nonzero differences to one, $x\mapsto x^{d_t}$ is
+almost perfect nonlinear (APN) exactly when $F_t$ is injective on
+pairs $\{x,x+1\}$. A collision outside these pairs is a zero of
+$F_t(x)+F_t(x+z)$ with $z\notin\F_2$. For a given $z$ the latter
+expression is invariant under adding any of $0,1,z,1+z$ to $x$.
+
+We give an exact reduction by this four-element symmetry.
+It applies in both odd and even degree. The search following the
+reduction gives individually checkable examples in degrees
+beyond the range of small-field enumeration.
+
+\section{The quotient equation}
+
+If $g=\gcd(t,n)>1$, then $x^{d_t}=x^4$ on $\F_{2^g}$, so the
+constant derivative there excludes APN. Suppose henceforth $g=1$.
+Choose positive integers $\ell,s$ with $\gcd(\ell,n)=1$ and
+$\ell t\equiv\pm s\bmod n$. Let $\rho$ be the
+$2^{\ell^{-1}\bmod n}$-power automorphism of $K$ and put
+$\sigma=\rho^s$. Thus $\rho^\ell$ is squaring. Both $\rho$ and
+$\sigma$ generate the Galois group over $\F_2$.
+Changing $t$ to $-t$ translates the support by $-3t$, hence only
+applies a field automorphism to the output. We can use
+\[
+    F(x)=\prod_{i=0}^3 \sigma^i(x)+\prod_{i=0}^3(1+\sigma^i(x))
+\]
+for either sign.
+
+Fix $z\in K\setminus\F_2$. Write $z_i=\sigma^i(z)$,
+$Q(x)=F(x)+F(x+z)$ and
+\[
+ (l_0,l_1,l_2)=(z_1+z_2,z_0+z_2,z_0+z_1),\qquad
+ d_i'=\sum_{j\ne i}z_j+\sum_{\substack{j<k\\j,k\ne i}}z_jz_k
+        \quad(0\le i\le3),
+\]
+where sums are over the four slots. In the skew polynomial ring
+$K[T;\rho]$, with $Tb=\rho(b)T$ for $b\in K$, use
+\[
+\begin{aligned}
+ r&=z+\rho(z),\qquad C=l_0 Q(0),\\
+ H&=\rho(r)+(r+\rho(r))T+rT^2,\qquad
+ L=l_0+l_1T^s+l_2T^{2s},\\
+ A&=l_0\sum_{i=0}^3d_i'T^{is}
+    +l_1\sigma(l_0)T^{\ell+s}
+    +l_2\sigma(l_1)T^{\ell+2s}.
+\end{aligned}
+\]
+We evaluate $\sum a_jT^j$ on $x$ as $\sum a_j\rho^j(x)$.
+Products in the ring therefore act by composition, including
+when different formal polynomials induce the same map.
+
+\begin{theorem}\label{main}
+There are unique skew polynomials $P,B$ with $L=PH$ and $A=BH$.
+The equation $Q(x)=0$ has exactly four solutions for each
+$u\in K$ satisfying
+\begin{align}
+ P(u)\sigma(P(u))+B(u)+C&=0,\label{eq:q}\\
+ \operatorname{Tr}\left(\frac{u}{r\rho(r)}\right)
+  =\operatorname{Tr}\left(\frac{\rho(z)u}{r\rho(r)}\right)&=0,
+          \label{eq:trace}
+\end{align}
+where $\operatorname{Tr}$ is the absolute trace. They form one
+coset of $\{0,1,z,1+z\}$, with $H(x)=u$. Every solution is obtained
+this way. Moreover $\deg P=2s-2$, $\deg B\le\max(3s,\ell+2s)-2$,
+with $\deg0=-\infty$. For $s=1$ one has $P=1$.
+\end{theorem}
+
+\begin{proof}
+With $x_i=\sigma^i(x)$, the coefficient of $x_ix_j$ in $Q$,
+$i<j$, is $z_k+z_h$ for the complementary pair $\{k,h\}$,
+and the coefficient of $x_i$ is $d_i'$. This follows by
+first expanding in four formal variables. The product of
+the two linear forms
+\[
+ (l_0x_0+l_1x_1+l_2x_2)
+ (\sigma(l_0)x_1+\sigma(l_1)x_2+\sigma(l_2)x_3)
+\]
+has the same mixed coefficients as $l_0 Q(x)$.
+Indeed $\sigma(l_2)=l_0$ handles the terms involving $x_3$,
+and the coefficient of $x_1x_2$ is
+$l_1\sigma(l_1)+l_2\sigma(l_0)=l_0(z_0+z_3)$.
+The other two follow from $\sigma(l_0)=z_2+z_3$ and
+$\sigma(l_1)=z_1+z_3$. The square terms are precisely
+the last two terms of $A(x)$. Thus
+\[
+              l_0 Q(x)=L(x)\sigma(L(x))+A(x)+C .
+\]
+One has $L(1)=L(z)=0$ by substitution. Since
+$Q(1)=Q(z)=Q(0)$, it follows that $A(1)=A(z)=0$ as well.
+
+Writing $w=(x+\rho(x))/r$ gives
+\[
+              H(x)=r\rho(r)(w+\rho(w)).
+\]
+In particular $H$ kills $1,z$. Right division by $H$ is possible
+since $r\ne0$. To cancel a term $bT^{j+2}$ of highest degree,
+subtract $(b/\rho^j(r))T^j H$. A remainder of degree at most one
+killing $1,z$ is zero, by the determinant $\rho(z)+z\ne0$.
+This proves the divisibilities. Degrees add for nonzero products
+by the automorphism rule, giving uniqueness and the stated degree
+bounds. When $s=1$ the two polynomials $L,H$ coincide.
+Since $l_0\ne0$, this proves the equation for $u=H(x)$.
+
+The image of $x\mapsto x+\rho(x)$ is the trace-zero subspace.
+Indeed the kernel is $\F_2$, the trace vanishes on the image,
+and the trace polynomial is nonzero of degree less than $2^n$.
+Set $b=u/(r\rho(r))$. The first trace in~\eqref{eq:trace}
+is exactly the condition for $w+\rho(w)=b$ to have solutions,
+then two. For either such $w$,
+\[
+ \operatorname{Tr}(rw)=
+ \operatorname{Tr}\bigl(\rho(z)(w+\rho(w))\bigr).
+\]
+Thus the second trace is exactly the condition to lift each
+$w$ to two values of $x$. These four values form one coset
+because $H$ is additive and kills the indicated four elements.
+\end{proof}
+
+\section{The verified pairs}
+
+\begin{corollary}\label{finite}
+For each $(n,t)$ in the table, the power with exponent $d_t$
+fails APN. The same holds for the opposite step and for every
+translate of either support.
+\[
+\begin{array}{rrrrrr}
+\toprule n&t&\ell&s&\text{tail}&z\\\midrule
+79&8&10&1&29&6\\
+79&9&9&2&29&2\\
+79&30&8&3&29&24\\
+79&33&12&1&29&8\\
+79&36&11&1&29&2\\
+83&7&12&1&149&14\\
+83&15&11&1&149&10\\
+89&8&11&1&105&3\\
+89&16&11&2&105&2\\
+89&37&12&1&105&14\\
+97&15&13&1&65&10\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+The accompanying \path{witnesses.csv} gives $x,y$ with $y=x+z$
+in every row. Integers encode binary polynomials, bit $i$
+giving the coefficient of $X^i$. The last two columns of the file
+use hexadecimal. All other entries use decimal. With $p$ the
+binary polynomial encoded by $2^n+\text{tail}$,
+\path{verify.py} checks
+\[
+ X^{2^n}=X\bmod p,\qquad
+ \gcd(X^{2^{n/r}}+X,p)=1\quad\text{for every prime }r\mid n .
+\]
+These tests imply that all irreducible factors have degree
+dividing $n$ and none has degree properly dividing $n$, by
+the characterization of the roots of $X^{2^i}+X$.
+Since $\deg p=n$, the quotient is a field.
+
+The verifier forms $d_t$ from the four positions and uses binary
+exponentiation modulo $p$ for the direct tests below.
+\[
+   x+y=z,\qquad z\notin\{0,1\},\qquad
+      x^{d_t}+(x+1)^{d_t}=y^{d_t}+(y+1)^{d_t}.
+\]
+All rows pass. The first two exclude both trivial choices.
+The support symmetries follow from the output Frobenius
+observation above.
+\end{proof}
+
+\section{Finding witnesses}
+
+We describe the search separately because only positive
+certificates enter Corollary~\ref{finite}. A run producing no
+witness gives no conclusion.
+
+For a trial $z$, write $P=\sum p_j T^j$ and $B=\sum b_j T^j$.
+Introduce $\ell$ variables $U_i$, $0\le i<\ell$, with the
+convention $U_{i+\ell}=U_i^2$. Set $P_i=\sum_j\rho^i(p_j)U_{i+j}$.
+A solution of~\eqref{eq:q} produces a point
+$U_i=\rho^i(u)$ of the polynomial system
+\[
+       P_iP_{i+s}+\sum_j\rho^i(b_j)U_{i+j}+\rho^i(C)=0,
+                              \qquad 0\le i<\ell .
+\]
+Indeed these are the $\rho^i$ conjugates of the equation.
+Other points can occur. For $s=1$, the only mixed term of a row
+is $U_iU_{i+1}$ before the wrap.
+
+We use monic polynomial relations obtained from the rows
+by monomial multiples, cancellations of leading terms and
+ordinary polynomial reduction. We favor small weighted degrees,
+with weights near $2^{i/\ell}$ for $U_i$. We may stop before
+completing a Gr\"obner basis. If the leading monomials
+include a power of every variable, the monomials divisible by
+none of them form a finite list $\mathcal B$. Unless a constant
+relation proves inconsistency, this list contains $1$.
+For $m\in\mathcal B$ reduce $U_0m$ by the relations to
+$\sum_{b\in\mathcal B} M_{mb} b$. Every solution gives
+\[
+        M\,(b(U))_{b\in\mathcal B}
+                =U_0\,(b(U))_{b\in\mathcal B}.
+\]
+This holds for any such reductions because they preserve the
+values at the solution. The vector is nonzero by the entry $1$.
+
+For efficiency the program samples a scalar sequence
+$(M^j v)_1$, with subscript $1$ denoting the constant monomial
+and $v$ a seeded vector. It uses the Berlekamp--Massey recurrence
+as a source of univariate candidates. To extract field roots of
+a candidate polynomial it first takes a gcd with $X^{2^n}+X$.
+Repeated splits using the polynomials $\operatorname{Tr}(aX)$
+for $a$ in a binary basis separate distinct roots, since for
+$w\ne0$ the trace pairing $a\mapsto\operatorname{Tr}(aw)$ is
+nonzero. The program tests~\eqref{eq:q} and solves $H(x)=u$
+by binary elimination. Theorem~\ref{main} identifies when this
+last step succeeds. The sampled recurrence need not detect every
+solution, and the final checks use the original derivative.
+
+\end{document}

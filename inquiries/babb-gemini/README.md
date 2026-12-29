@@ -62,6 +62,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Weight four in all sufficiently large dimensions, with no restriction on the prime factors | [PDF](quartic-all-large/large.pdf) | [Proof and checks](quartic-all-large/) | 8,590 possible orders and 26,618,744 simultaneous label changes |
 | Weighted degree bound and a smaller prime cutoff | [PDF](quartic-prime-bound/prime.pdf) | [Proof and checks](quartic-prime-bound/) | 400 exact coefficient bounds, 2,048 triangles and 65 unbounded rectangles |
 | Smaller uniform cutoff by subfield projection and simultaneous approximation | [PDF](quartic-projection/projection.pdf) | [Proof and checks](quartic-projection/) | 1,643 ratios, 795,924 multiplier windows, 360,000 signed subfield examples |
+| Quotient of the second difference for four-term progressions | [PDF](quartic-prog-algebra/progressions.pdf) | [Proof and checks](quartic-prog-algebra/) | 11 collisions through degree 97 and 12,480 identity checks |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -150,5 +151,7 @@ The first uniform weight-four theorem combines the prime-index lift results and 
 The weighted count on the derivative fiber square sharpens the classification to every prime degree at least 3,989 and every composite degree with least prime divisor at least 137. It also covers degrees at least 40,000 with least prime divisor at least 131. All three results extend to successive doublings.
 
 The projection argument reduces the sufficient cutoff to 33,000,000 with no prime factor restrictions. For a full classification starting at 14, only odd degrees from 55 to 32,999,999 outside the established ranges still need consideration. In particular the remaining prime degrees are below 3,989.
+
+The second-difference calculation gives two trace conditions on a quotient equation for an arithmetic progression in any dimension. Its [11 witnesses](quartic-prog-algebra/witnesses.csv) exclude further pairs on the list after the vertical cuts, including three in degree 89 and one in degree 97.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
