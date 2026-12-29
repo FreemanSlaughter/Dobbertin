@@ -47,6 +47,7 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Derivative densities from secants](density/) gives a periodic coset law with square-root errors for the whole derivative histogram. Under the transitivity hypotheses of Two moving blocks, the rank coefficient is at most 19/60. A growth condition gives a Poisson limit.
 * [The middle interval for two moving blocks](positive/) gives an alternative proof of the extension proposed in the supplied CypherStack babb-astra draft. It removes the middle interval for all odd a,b ≥ 3 under the same dimension condition as the earlier local test.
 * [Quadratic ratios and secant degrees](projective/) counts irrational quadratic ratios up to inversion, proves exact degree formulas for both signs and verifies stability for all 3,523,020 nonstandard classes through the stated height. A separate test checks the first prime of the short interval for 391 ratios.
+* [Symmetry of the secant test](orbitals/) uses four-point symmetry and twisted collisions. In a proportion tending to one, either a stable component exists or the shift has arbitrarily many pairwise coprime nontrivial cycle lengths, with the requested number and prime cutoff fixed before the height grows. No limit for stability alone is asserted.
 
 ## Two gaps in a general proof
 

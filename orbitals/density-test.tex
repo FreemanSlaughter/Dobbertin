@@ -1,0 +1,47 @@
+
+\subsection{Density on coordinate subspaces}
+Keep the hypotheses of Proposition~\ref{prop:twist} on the ratio and the group. Write $\ell=hd$ with $h$ odd and $d$ a power of two, and set $\Phi=D^h$. Take a nonempty subset $S$ of the coordinate positions, using at most one of the two entries in each row. Require $S$ to be preserved by row shift through $h$ places, a vacuous condition for odd $\ell$. Put
+\[
+        K_S=\{u\in Y:u_j=1\ (j\in S)\},\qquad
+        H_S=(K_S)_{\mathrm{red}}^\circ .
+\]
+The rows indexed by $S$ are independent, since their rows in $U$ are independent modulo two by triangularity. Thus $H_S$ has dimension $a=\ell-|S|$. Call a component of $K_S$ regular if no slope character $s_i$ is identically one there. For two permutations of the geometric component group $K_S/H_S$ let the following counts include all regular components in odd length cycles.
+\[
+ c_+\ \text{for}\ W\mapsto\Phi W,\qquad
+ c_-\ \text{for}\ W\mapsto(\Phi W)^{-1}.
+\]
+
+\begin{proposition}\label{prop:coordinate-density}
+If $c_+>2$ or $c_->2$, there is a shift-stable component. In particular suppose no slope character lies in the rational span of the coordinate characters in $S$, and some odd prime $p$ divides every maximal minor of $V_S$. The following are sufficient for stability.
+\begin{enumerate}
+\item $d=1$ and $4\nmid\operatorname{ord}_p(2)$.
+\item $d=2$ and $\operatorname{ord}_p(2)$ is odd.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Assume there is no stable component. Take arbitrarily large odd $t$ divisible by the odd cycle lengths in both counts, and write $Q_*=2^{t/d}$. We first claim that for each sign the number of points $W\in K_S$ with
+\[
+                   \Phi^t W=W^{\pm1},\qquad
+                   s_i(W)\ne1 \quad\text{for every }i
+\]
+is $c_\pm Q_*^a+O(Q_*^{a-1})$.
+
+In fact on the character lattice of $H_S$ the action of $\Phi$ is an integral matrix $M$ with $M^d=2I$. Thus $\Phi^t\mp I$, in additive notation for endomorphisms, is a separable isogeny on $H_S$ with kernel size
+\[
+                |\det(M^t\mp I)|=Q_*^a+O(Q_*^{a-1}).
+\]
+The determinant is odd by nilpotence modulo two. The same calculation with dimension $\ell$ holds on $Y$. On each of the $c_\pm$ components the desired equation has a solution by surjectivity on $H_S$, and all solutions there form a translate of the indicated kernel.
+
+For any nonzero character $v$ on $H_S$, its order on the kernel is at least a positive constant times $Q_*$. Indeed this is its order modulo $(M^t\mp I)\mathbb Z^a$ by Smith normal form. Writing $t=bd+j$ with $0\le j<d$ gives $M^t=2^bM^j$. The finitely many $M^j$ are invertible over $\mathbb R$, so every nonzero vector in the image lattice has length at least a constant times $Q_*$ for large $t$. Therefore each nonconstant slope equality removes at most $O(Q_*^{a-1})$ points. Constant slopes require no deletions on a regular component, proving the claim.
+
+For each such $W$, take the ordered pairs $(u,uW)$, requiring $\Phi^t u=u$ for the plus sign and $\Phi^t u=uW$ for the minus sign. Either way there are $Q_*^\ell+O(Q_*^{\ell-1})$ choices of $u$ by the isogeny calculation. In the first case $\Phi^t$ fixes both points, and in the second case it exchanges them. All sums are fixed by $\Phi^t$ and vanish on $S$. There are just $Q_*^{2\ell-|S|}$ possible target vectors, because each remaining cycle of $d$ positions gives $2^t$ choices by $\gcd(t,d)=1$ and $\Phi^{td}$ acting as $2^t$-powering.
+
+Within either sign two different unordered pairs cannot have the same sum. Otherwise the four distinct points would be a regular quadruple on which $D^{ht}$ acts by the identity or a double transposition, contrary to Proposition~\ref{prop:twist}. Therefore
+\[
+      c_\pm Q_*^{\ell+a}+O(Q_*^{\ell+a-1})
+                \le 2Q_*^{2\ell-|S|}.
+\]
+Letting $t$ tend to infinity proves the bounds.
+
+If no slope lies in the given span then every component is regular. The minor condition gives a nonzero subgroup of elements killed by $p$ in the component group, by Smith normal form. When $d=1$, the first order condition gives an odd $t$ with $2^t=\pm1\bmod p$, so one count is at least $p$. For $d=2$ take $t=\operatorname{ord}_p(2)$. On the subgroup killed by $p$, $(\Phi^t)^2$ acts as the identity. Thus $\Phi^t$ has a nonzero eigenvector with eigenvalue $+1$ or $-1$ over $\mathbb F_p$, again giving at least $p$ components in one count.
+\end{proof}

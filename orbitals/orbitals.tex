@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Symmetry of the secant test}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Symmetry of the secant test}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Symmetry of the secant test\par}
+\vspace{5pt}
+{\large\color{teal} Four-point relations, conference matrices and torsion obstructions\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+We use the permutation test on the image torus, with the normalized
+formula and number-field test of~\cite{cutoff}. Thus $\ell\ge1$,
+$\theta=2^{1/\ell}$, $P,Q\in\mathbb Z[T]$ have odd constant terms
+and $P(\theta)\ne Q(\theta)$. A ratio is nonstandard if neither it
+nor its reciprocal belongs to the fixed-formula list in~\cite{cutoff},
+with its field conditions. This terminology concerns the formula.
+A particular small specialization may still be standard.
+
+The main reductions are Theorems~\ref{thm:coset-trivial-projection}
+and~\ref{thm:conference}. A shift already in the geometric group on
+unordered secants suffices in degree at least three for a nonstandard
+formula. With double transitivity, failure would force a symmetric
+conference matrix and a parity constraint on every twisted collision.
+In the quadratic field, the joint event of double transitivity in
+degree at least three and failure of stability has density zero.
+Theorem~\ref{many} removes the group hypothesis from a density dichotomy in every fixed dimension. It forces either stability or many pairwise coprime periods.
+
+\input{coset}
+\input{density-test}
+\input{projection}
+\input{sieve}
+
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}, the image torus and coset criterion.
+\bibitem{cutoff} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cutoff}{A sharp cutoff for standard powers}, fixed-formula table and prime interval.
+\bibitem{gold} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/gold-duality}{Gold ratios}, Corollary 2.
+\bibitem{projective} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/projective}{Quadratic ratios and secant degrees}, counting by height.
+\end{thebibliography}
+\end{document}
