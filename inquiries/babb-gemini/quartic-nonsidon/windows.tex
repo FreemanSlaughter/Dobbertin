@@ -1,0 +1,538 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Local characters in weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Local characters in weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Local characters in weight four\par}
+\vspace{5pt}
+{\large\color{teal} Two residue classes and the support of a relation\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\B}{\mathcal B}
+\newcommand{\I}{\mathcal I}
+\newcommand{\C}{\mathcal C}
+\newcommand{\D}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+Let $e>1$ and $0=u_0<u_1<u_2<u_3$ be integers with
+$\gcd(e,u_1,u_2,u_3)=1$. For $n$ satisfying
+\begin{equation}\label{eq:size}
+                \gcd(e,n)=1,\qquad n>14e+6u_3
+\end{equation}
+take the four positions $u_i/e\bmod n$, represented in $[0,n-1]$.
+They are distinct. We call the support APN when the power
+with exponent the sum of the four corresponding powers of two
+is almost perfect nonlinear over $\F_{2^n}$. Equivalently its
+derivative in direction one is injective on the pairs
+$\{x,x+1\}$, by scaling.
+
+\begin{theorem}\label{thm:classes}
+If the four numerators occupy just two classes modulo a divisor
+$N\ge9$ of $e$, the support fails APN under~\eqref{eq:size}.
+\end{theorem}
+
+Write $G=\Z/e$, $b_i=u_i\bmod e$, $\B=\{b_i\}$ and
+$D=\B-\B$. For the following result assume all $b_i$ are
+distinct. We allow coincidences between different ordered
+differences, which complicate the character calculation in
+a derivative incidence. In particular, we impose no Sidon
+condition on $\B$.
+
+Work over $k=\overline{\F}_2$. On a list of nonzero coordinates
+$Z$ indexed by $[0,e-1]$ use $Z_{x+e}=Z_x^2$, taking unique
+square roots at negative indices on geometric points. Set
+\[
+     C_{v,i}=\prod_{j\ne i}Z_{v+u_j-u_i}.
+\]
+For $\I\subset G$ with distinct sites at differences outside
+$D+D$, take the identity component $T_\I$ of the reduced
+torus equations $C_{v,i}=1$ for $v\in\I$, $0\le i\le3$.
+Taking powers to clear roots does not change this torus.
+The window of a site $w$ is $w+D$.
+
+\begin{theorem}\label{thm:chars}
+Assume $e>72$, the four $b_i$ are distinct, the integer
+numerators are not in arithmetic progression, and the
+two-class hypothesis of Theorem~\ref{thm:classes} fails.
+Then the following properties hold for every such $\I$.
+\begin{enumerate}
+\item The $4|\I|$ defining characters have independent
+rational exponent vectors.
+\item Every single $Z_x$ is nonconstant on $T_\I$. Two
+coordinates at a nonzero difference in $D$ satisfy no
+nontrivial monomial relation on $T_\I$.
+\item For $v\notin\I$, none of the four $C_{v,i}$ is
+identically one on $T_\I$.
+\end{enumerate}
+\end{theorem}
+
+The arithmetic progression exception is excluded from APN
+under~\eqref{eq:size} for $e>72$ by~\cite{prog}, since $n>300$.
+Thus Theorem~\ref{thm:chars} applies to any candidate APN
+support in this range with four distinct residues. It improves
+the character calculation of~\cite{distinct} by reducing the
+separation required, reducing the lower bound on $e$, and
+controlling relations supported at one or two sites.
+
+\section{Using two residue classes}
+
+We adapt the calculation of~\cite[Sections 3--5]{two}. Here
+the length is the original denominator, the number of classes
+can be composite, and the triple may contain the least numerator.
+
+Let $U>0$ be the least numerator outside class zero modulo $N$.
+Then $\gcd(U,N)=1$. Put
+\[
+         \{u_0,u_1,u_2,u_3\}=J_0\ \sqcup\ (U+J_1)
+\]
+with $J_0,J_1$ sets of nonnegative multiples of $N$ containing
+zero. Give a site $i$ the label $U^{-1}i\bmod N$.
+
+Use a second list $W$ with the same wrap as $Z$. With
+$P_i=(1,Z_i,1+W_i,Z_i+W_i)$ take the affine incidence
+\begin{equation}\label{eq:rows}
+       \sum_{j=1}^4\prod_{h=0}^3P_{i+u_h,j}=0
+                                       \qquad (0\le i<e).
+\end{equation}
+Let $\D$ shift both lists left by one, appending squares.
+This is a universal homeomorphism since $\D^e$ is squaring.
+As in~\cite[Section 2]{two}, it suffices to find a $\D$-stable
+geometric component off $W=0,\one+Z$ on which
+\[
+                 1+Z_i,\qquad 1+\prod_{h=1}^3 Z_{i+u_h}
+\]
+are generically nonzero for every $i$. Indeed, dividing $P_i$
+by $1+Z_i$ gives $(x_i,1+x_i,y_i,1+y_i)$ on this open.
+The other inequality gives the diagonal Jacobian condition
+for the first input. The twisted trace and degree calculation
+in~\cite{prime} applies with~\eqref{eq:size}, since
+$(243/2)^e(144/25)^{u_3}<2^{n/2}$. It gives a fixed point
+of $\D^n$ outside the sections and hence a derivative collision.
+The estimate uses $\gcd(n,e)=1$ and allows composite $n$.
+By stability each type of function need be nonzero only somewhere.
+
+\subsection{The families}
+
+Declare one or two labels active, with circular distance at
+least four in the two-label case. The sites in each active
+class and its two neighbours are disjoint from those for
+any other active class. Put $W_i=0$ at the inactive sites.
+For an active site $u$ use independent $Z_u,W_u$ and put
+\[
+ A_J(u)=
+ \frac{1+\prod_{j\in J}(1+W_{u+j})}
+      {\prod_{j\in J} Z_{u+j}+\prod_{j\in J}(Z_{u+j}+W_{u+j})}.
+\]
+Take the open where all $Z$ entries and the numerators and
+denominators used are nonzero. These polynomials are
+generically nonzero, as seen for the denominator by setting
+its $Z$ entries equal to zero. A singleton $J=\{0\}$ gives
+$A_J=1$. The rows involving the active class are equivalent to
+\begin{equation}\label{eq:family}
+ \prod_{j\in J_1}Z_{u+U+j}=A_{J_0}(u),\qquad
+ \prod_{j\in J_0}Z_{u-U+j}=A_{J_1}(u).
+\end{equation}
+All other rows hold identically.
+
+If one $J$ is a singleton, set every factor in the product
+opposite that singleton equal to one. The other product then
+has just one factor and is determined. This gives an
+irreducible family, allowing Frobenius roots. Unspecified
+$Z$ entries always remain free. For two pairs write
+$J_0=\{0,F\}$, $J_1=\{0,G'\}$. If $F=G'$ impose also
+$Z_{u+U}=Z_{u-U}$. This selected family is again irreducible
+by the monomial calculation of~\cite[Lemma 2]{two}.
+We recall the argument to check that $N$ and the residue of
+$U$ introduce no restrictions.
+
+On a class the map $Z_u\mapsto Z_u Z_{u+f}$ with
+$f=F,G'$ has determinant per cycle of length $d$ equal to
+$1-(-1)^d2^{df/e}$, nonzero and odd. In the two systems
+use the input variables $Z_{u+U}$ and $Z_{u-U}$ to give
+this form. Clearing Frobenius roots amounts to universal
+homeomorphisms. Retain just one system when the gaps agree.
+In independent coordinates $X_u=1/W_u,\ Y_u=Z_u/W_u$ the
+right sides are
+\[
+                     \frac{1+X_u+X_{u+f}}{1+Y_u+Y_{u+f}}.
+\]
+They are independent modulo every odd power in the rational
+function field. Indeed, for two distinct sites the denominator
+is irreducible by linearity in $Y_u$, and a repeated factor from
+interchange would require both displacements to be positive
+without either wrapping. A denominator involving a single site
+is squarefree with derivative one. For two different such
+denominators at one site, use first a root of the larger missing
+from the smaller, then a root of the smaller. Taking orders
+proves the claimed independence.
+
+Smith normal form now gives an irreducible cover. In detail,
+on passing to equations $t_i^{d_i}=f_i$ of odd positive
+degrees, the unimodular change of right sides preserves
+independence. The Galois group on a system of roots lies in
+$\prod_i\mu_{d_i}$. A proper subgroup is killed by a nontrivial
+character, giving a product $\prod_i t_i^{a_i}$ in the base
+field with some $d_i\nmid a_i$. Raising to the least common
+multiple of the $d_i$ contradicts independence at this power.
+This proves generic irreducibility, and the finite \'etale cover
+of the smooth open has no vertical component since its
+components are open and their images are open. In both cases
+the resulting families are taken to each other by $\D$ acting
+on the labels by addition of $-U^{-1}$.
+
+\subsection{Turning off one label}
+
+Give two active labels relative names $0,w$ where
+$4\le w\le N-4$. We join this family to the family with
+only $w$ active. Keep all active $Z$ variables free and at
+sites $u$ of label zero set $W_u=\epsilon^{e+u}$ for
+$0\le u<e$. Every positive offset increases the order of
+this expression, also on wrapping. Hence as $\epsilon$ goes
+to zero the right side $A_J(u)$ has limit
+\[
+                        \prod_{j\in J\setminus\{0\}} Z_{u+j}^{-1},
+\]
+by the unique least-order term $W_u$ in each expansion,
+with the other $Z$ factors in the denominator.
+For pairs the required roots of the monomial equations
+specialize to nonzero values, by taking roots of units over
+an algebraic closure of the Laurent series field in Smith
+coordinates. For a singleton the asserted limits are direct.
+Keeping the variables around $w$ generic gives a point in
+both the closure of the two-label family and the one-label
+family. We prove uniqueness of the geometric component at
+this point, after suitable Frobenius changes of coordinates.
+
+Put $r=w-1$. Except in rows of labels $r,w$, all $W$ entries
+are zero at the point. Thus the $Z$ derivatives vanish, and
+the formal derivative at a $W$ slot, before accounting for
+wraps, is one plus the product of the other three $Z$ entries.
+We need nonzero entries at the following slots in rows of
+relative label $s$:
+\[
+ \begin{array}{ll}
+       \text{offset }0& s\notin\{0,r,w\},\\
+       \text{offset }U& 0\le s<r.
+ \end{array}
+\]
+To test these we may also specialize class $w$ in the same
+way.
+
+One weight test handles all three splittings. Put
+$\theta=2^{1/e}$, $A=\sum_{j\in J_0}\theta^j$,
+$B=\sum_{j\in J_1}\theta^j$ and $C=\theta^U$.
+Give $Z_i$ weight $\theta^i d_s$ at label $s$, with
+\[
+          d_j=1,\qquad
+          d_{j+1}=-\frac{A-1}{CB},\qquad
+          d_{j-1}=-\frac{C(B-1)}A
+                       \quad(j=0,w).
+\]
+Other $d_s$ are free. This annihilates the limiting monomial
+relations in~\eqref{eq:family}, moving all factors to one side.
+It also respects the chosen entries equal to one, and the
+equality of the two neighbouring lists when $A=B$ for equal
+gaps. Thus nonzero weight implies a nonconstant monomial on
+every choice of roots. Indeed a positive power is a monomial
+in the independent entries by rational inversion of the
+exponent maps. This also accounts for inverse powers of
+Frobenius.
+
+After dividing out $\theta^i$, the product weights at the two
+slots are
+\[
+       (A-1)d_s+CBd_{s+1},\qquad A d_s+C(B-1)d_{s+1}.
+\]
+For the first one, $s=j-1$ gives $C(1+(B-1)/A)>0$ and
+$s=j$ is excluded. For the second, $s=j$ gives
+$1+(A-1)/B>0$ and $s=j-1$ is excluded. These exhaust
+consecutive pairs of prescribed labels by the separation.
+If $A,B>1$ an available free weight suffices in both formulas.
+When $A=1$ the first expression can vanish identically only
+at $s=j$, and when $B=1$ the second can do so only at
+$s=j-1$. This proves all the required nonvanishings.
+
+Now return to the point with $w$ still active.
+Use the central $Z$ derivative at label $r$, and the offset
+$U$ derivative in $Z$ at label $w$. Each is the denominator
+of the corresponding $A_J$ times the product of the other
+$Z$ factors in its own class, so is generically nonzero.
+
+Give a site $i$ of relative label $s$ height $h_i=(r-s)U$
+for $0\le s\le r$, height $U$ at $w$, and zero otherwise.
+Then $h_i\le f+h_{i+f}$ at each offset $f$. The tight slots
+are precisely the central ones, and those at $U$ for
+$0\le s<r$ or $s=w$. Indeed positive offsets within the
+same class increase cost, and every other offset is $U$
+plus such a cost. Put $p_i=\lfloor(i+h_i)/e\rfloor$
+for $0\le i<e$. Raise both variables at site $i$ to
+$2^{p_i}$ in the substitution and take the $2^{p_i}$th
+root of row $i$. The slot $i+f=j+ke$, $0\le j<e$,
+now has Frobenius exponent $p_j+k-p_i\ge0$. It is zero
+at a tight slot. Any other slot with exponent zero strictly
+increases the fractional part of $(i+h_i)/e$ from row to
+column. It cannot enter a minor with a tight matching, by
+summing fractional parts. At a tight slot the formal entries
+are simply taken to the indicated Frobenius root.
+Repeated occurrences of a variable therefore cause no
+ambiguity.
+
+The rows at labels $r,w$ use the indicated $Z$ columns in
+classes $r,w+1$. Other rows have zero $Z$ entries. For
+$0\le s<r$ take $W$ columns at offset $U$, giving a
+triangular block since the selected slots advance the class
+bijectively by one. For the remaining rows use the central
+$W$ entries. This proves full rank. The transformed point is
+smooth by the Jacobian criterion. The substitutions preserve
+the underlying spaces up to universal homeomorphism, so the
+original point lies on a unique geometric component.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:classes}]
+Both families through the intersection are irreducible and
+therefore belong to its unique component. Reversing the
+two labels replaces $w$ by $N-w$, still permitted. Hence
+two singleton families have the same unique component for
+each difference in $[4,N-4]$. These include four and five
+and therefore generate the whole cyclic group. The resulting
+component is $\D$-stable. A singleton family has entire rows
+of free $Z$ variables, and its active $W$ variables exclude
+both sections. The size criterion proves the theorem.
+\end{proof}
+
+\section{Positions used just once}
+
+Return to the assumptions of Theorem~\ref{thm:chars}.
+Work first at a single active site, translated to zero.
+The four character supports are
+\[
+           S_i=(\B-b_i)\setminus\{0\}\subset D .
+\]
+Each has size three. For any nonempty selection of the
+four supports call a position private if it occurs in
+exactly one selected support.
+
+\begin{lemma}\label{lem:private}
+Every selection has at least three private positions or has
+two private positions at a difference outside $D$.
+\end{lemma}
+\begin{proof}
+Write $r(d)=|\B\cap(\B+d)|$ for $d\ne0$.
+These are the multiplicities in the four supports together.
+If $r(d)=4$, then $\B$ is a union of cycles of translation
+by $d$. One cycle contradicts generation of $G$ for $e>4$,
+and two give the excluded two-class case modulo $e/2$.
+
+Suppose $r(d)=3$. The directed graph on $\B$ with edges
+$u\to u+d$ consists of one path on four vertices or a
+three-cycle with an isolated vertex. Indeed all cycles
+have length the order of $d$, and for order two the
+edge count is even. The three-cycle gives two classes
+modulo $e/3$. In the path case translate and use $d$ as
+generator of $G$, since all differences generate $G$.
+We now have $\B=\{0,1,2,3\}$ in these coordinates.
+For two or more selected supports let $i<j$ be the least
+and greatest selected centres. The positions $3-i,-j$
+are private and differ by $3+j-i$ outside $D$. A single
+support already has three private positions.
+
+We may now assume $r(d)\le2$ throughout.
+Two different supports meet in at most one site, since
+their intersection has size $r(b_i-b_j)-1$. Thus for $k$
+selected supports the private count is at least
+$3k-2\binom k2=k(4-k)$, sufficient for $k\le3$.
+
+Select all four. If two disjoint pairs have the same
+difference up to sign, translate to
+$\B=\{0,x,y,x+y\}$. The four sides give multiplicity two
+at $\pm x,\pm y$ and these are four different elements
+by the current bound. The two diagonals $x+y,x-y$ cannot
+coincide up to sign, since $2x,2y$ are nonzero.
+Both signs of each diagonal are therefore private unless
+that diagonal has order two. In that case reduce modulo
+the subgroup of order two. The image $\bar x$ generates
+the quotient, the other diagonal maps to $\pm2\bar x$,
+and $D$ projects inside $\{0,\pm\bar x,\pm2\bar x\}$.
+Thus the two signs of the other diagonal have difference
+outside $D$, since $e/2>6$.
+
+Finally suppose there are no disjoint pairs with a common
+difference up to sign. A repeated difference between
+unordered pairs comes from a three-term progression with
+the common vertex in the middle. There is at most one
+pair at the difference of order two. Unless we already
+have two unordered pairs giving four private positions,
+there must be at least two progressions with different
+repeated differences. They use different triples since
+they require four different side pairs. The two triples
+share one pair, which cannot be a side pair for both.
+Translate the first progression to $0,x,2x$ with that pair
+as its extremes. If the fourth vertex is the middle of the
+second progression, it is $x+h$ with $h$ of order two.
+Modulo $\langle h\rangle$ the image of $x$ generates,
+and $D$ projects to $\{0,\pm\bar x,\pm2\bar x\}$. Only
+the pair $0,2x$ gives the last difference up to sign.
+Thus $\pm2x$ are private with difference outside $D$.
+If the fourth vertex is an extreme it is $4x$ or $-2x$.
+Reflecting about $x$ reduces the latter to $4x$. Now $x$
+generates $G$, and $\pm3x,\pm4x$ are four private positions.
+\end{proof}
+
+By Smith normal form a monomial is constant on the reduced
+identity component precisely when its exponent vector is
+in the rational span of the defining rows. This uses no
+separability assumption on the exponent maps. The windows
+are disjoint since the active differences avoid $D+D$.
+In each window where a relation uses some rows with nonzero
+coefficients, all their private positions must occur.
+Thus the lemma proves parts 1 and 2 of Theorem~\ref{thm:chars}.
+It also shows that any proposed relation for $C_{v,j}$,
+whose three positions have pairwise differences in $D$,
+must use a single window. Indeed two windows would
+require at least four positions.
+
+\section{The other three-site characters}
+
+Here we give the short-relation argument in detail to justify
+the new threshold. Set $\mathbf e_0=0$ and take
+$\mathbf e_1,\mathbf e_2,\mathbf e_3$ the unit vectors of
+$\Z^3$. Write $\lambda\colon\Z^3\to G$ for
+$\mathbf e_i\mapsto b_i$. Let $L$ be the rational span
+of the relations in $\ker\lambda$ that are sums of at
+most three vectors $\mathbf e_i-\mathbf e_j$.
+
+Every minor of order $h$ of the short rows has absolute
+value at most $3^h$. Expand by multilinearity.
+Each minor on the individual differences is $0$ or $\pm1$,
+by expansion on a row with at most one entry or, if every
+row has two, by the zero sum of columns.
+Since $\lambda$ is surjective, an independent triple of
+relations would have determinant divisible by $e>72$.
+Thus $\dim L\le2$.
+Choose a basis among the short rows and a nonzero maximal
+minor of absolute value $m\le9$, taking $m=1$ for no rows.
+Then $m(L\cap\Z^3)\subseteq\ker\lambda$ by Cramer's rule.
+
+Choose integers $\beta_i$ with $\beta_0=0$ by evaluating a
+generic rational functional vanishing on $L$ on the four
+vectors $\mathbf e_i$, and clearing denominators. In particular
+$\beta_i=\beta_j$ only when $\mathbf e_i-\mathbf e_j\in L$,
+by avoiding finitely many proper hyperplanes. Equal labels
+give the same residue modulo $e/\gcd(e,m)\ge9$. There must
+be at least three different labels. One residue modulo this
+divisor contradicts generation and two are excluded by
+hypothesis.
+
+Suppose now that $C_{v,j}$ lies in the character span in the
+window at $w$. Give a residue $b_i-b_h$ in $D$ the label
+$\beta_i-\beta_h$, well defined by relations using at most
+two differences. Each
+\[
+               d_i=v-w+b_i-b_j,\qquad i\ne j
+\]
+lies in $D$. Comparing $d_i-d_l=b_i-b_l$ uses just three
+differences, so the labels of the $d_i$ are
+$\eta+\beta_i-\beta_j$ for a common integer $\eta$.
+
+Put $\theta=2^{1/e}$, $a_i=\theta^{u_i}$,
+$p(z)=\sum_i a_i z^{\beta_i}$ and
+$f_i=z^{-\beta_i}p-a_i$.
+Multiply the exponent at site $x$ in $[0,e-1]$ by
+$\theta^x$ and then scale the whole row of $C_{w,i}$
+by $\theta^{u_i-w}$, using the analogous scale for $C_{v,j}$.
+Its three entries are now the three corresponding weights
+$a_l$ since wrapping by $ke$ multiplies by $2^k$.
+Projecting the position $w+d$ to $z$ raised to the label of
+$d$ gives
+\[
+                       z^\eta f_j=\sum_i c_i f_i
+\]
+over $\mathbb R$. The $f_i$ are independent. A dependence
+gives $p$ times a Laurent polynomial equal to a constant.
+Both must vanish since $p$ is a nonunit. Thus coefficients
+sum to zero at each label and their weighted total is zero.
+There is at most one pair of equal labels and its two weights
+are distinct. This proves independence. If $\eta=0$, the
+original scaled rows for $v,j$ and $w,j$ consequently agree.
+Since their three entries have distinct values this forces
+$v=w$.
+
+For completeness we include the Laurent polynomial argument
+of~\cite{fixed,distinct} for $\eta\ne0$. Shift the least label
+to zero, leaving the $f_i$ unchanged, and let $C$ be the
+greatest new label. Reducing modulo $p$ proves that
+$z^\eta$ is scalar there. Since it is a unit, $p$ divides
+$z^{|\eta|}-c$ for some $c\ne0$. Thus $|\eta|>C$, as
+$p$ has at least three terms. All terms of $z^\eta f_j$
+must have degrees in $[-C,C]$. This rules out a repeated
+label at $j$ because $f_j$ then has a nonzero constant term,
+and an interior label because $f_j$ then has terms of both
+signs of degree.
+
+Reflecting the labels if necessary, take $j$ at the least
+label and write $A$ for the next. The extreme terms have
+degrees $\eta+A,\eta+C$, so $|\eta|\le C+A$. Write
+$p_i=[z^i]p$. The quotient of $z^{|\eta|}-c$ by $p$ has
+degree at most $A$ and the coefficients in degrees $1$
+through $A-1$ vanish. Cancellation at $A$ forces the quotient
+to be a nonzero multiple of $1-(p_A/p_0)z^A$. It follows
+successively that all labels form an arithmetic progression
+and their total weights at each label form a geometric
+progression. With four labels this contradicts the hypothesis
+on the integers $u_i$. With three it would give
+$p_0p_{2A}=p_A^2$. Exactly one of the three coefficients
+is a sum of two distinct weights. In the basis
+$1,\theta,\ldots,\theta^{e-1}$ over $\Q$ one side has only
+one nonzero entry and the other has at least two. Indeed the
+two summands have different exponent residues, also giving
+a mixed term distinct from a square term in the square of the
+sum. All terms are positive, and the basis assertion follows
+by Eisenstein at two. This contradiction proves part 3 and
+finishes Theorem~\ref{thm:chars}. \hfill$\square$
+
+\small
+\begin{thebibliography}{9}
+\bibitem{two}
+\emph{Two slopes in weight four}, companion draft in
+\path{quartic-two-slopes/}.
+\bibitem{prime}
+\emph{Short relations for weight-four APN powers}, companion draft in
+\path{quartic-prime/}.
+\bibitem{prog}
+\emph{Four-term progressions in binary APN powers}, companion
+draft in \path{quartic-progressions/}.
+\bibitem{fixed}
+\emph{Rational templates in weight four}, companion
+draft in \path{quartic-fixed/}.
+\bibitem{distinct}
+\emph{Distinct residues in weight four}, companion draft in
+\path{quartic-distinct/}.
+\end{thebibliography}
+\end{document}
