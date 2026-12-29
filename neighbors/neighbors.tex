@@ -1,0 +1,103 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A shared fractional shift}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A shared fractional shift}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} A shared fractional shift\par}
+\vspace{5pt}
+{\large\color{teal} Ratios with a power of two between the constant terms\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+Let $b\ge3$ be odd, let $a-b$ be a positive power of two at least two, and let $u$ be any positive odd integer. For odd $n\ge3$ write $j=[u/2]_n$, where the division is modulo $n$. We prove a stable component theorem for
+\[
+                 d_n=\frac{a+2^j}{b+2^j}\pmod{2^n-1}.
+\]
+In particular whenever the denominator is a unit and
+\[
+  2^n>\big(3+3^{6u+6}(2a+2)^4(4a+18)^4\big)^2 ,
+\]
+the power with exponent $d_n$ fails to be APN. Indeed the theorem below and its extension give the component required by the fixed point estimate in~\cite{templates}, with $s=u$, $H=a+1$, $\ell=2$. The nonunit case is outside the specialization.
+
+\paragraph{Secants.}
+On the two-dimensional torus with $x_{i+2}=x_i^2$ let $F(x)=(x_i^a x_{i+u},x_i^b x_{i+u})_{i=0,1}$ and let $D$ shift lists one step. The ordered secant map is $(x,y)\mapsto F(x)+F(y)$. Its Jacobian is generically invertible by the block calculation of~\cite{secants}. The open $U_3$ is given by $F(x)+F(y)=F(z)+F(\mathbf1)$ with that Jacobian invertible at $(x,y)$ and $x_i,y_i,z_i,1$ pairwise distinct in each row. It suffices to find one suitable orbit on pairs of ordered secants preserved by the shift. We first handle $a-b=2$, where a local transposition might lie in a block of size two. For larger differences a larger inertia group lets us avoid that obstruction.
+
+\section{A common moving term in numerator and denominator}
+\label{sec:neighbors}
+
+\begin{theorem}\label{thm:neighbors}
+Take $\ell=2$, $u\ge1$ odd, $q=2^u$, and odd $b\ge3$. Put $a=b+2$. The formula
+\[
+ P=a+T^u,\qquad Q=b+T^u
+\]
+has a shift-stable geometric component of $U_3$.
+\end{theorem}
+
+
+\subsection{A normalized rational map}
+Work over $k=\overline{\mathbb F}_2$. Reorder each two-entry list by taking indices $0,u$, so the next entry is the $q$th power of the first. This and the same change on the targets are permutations and individual squarings, which preserve the geometric Galois actions by purely inseparable base change. For a generic secant with numerator and denominator targets $P_i^*,Q_i^*$, divide both input lists in row $i$ by $\gamma_i$ with $\gamma_i^2=P_i^*/Q_i^*$, extending the list by $\gamma_2=\gamma_0^q$. The two targets in that row become equal to
+$\tau_i=Q_i^*/(\gamma_i^b\gamma_{i+1})$. The $\gamma_i,\tau_i$ are algebraically independent since they recover the four original targets. We may therefore omit the independent $\gamma_i$ after normalization.
+
+Write $(x,z)$ and $(y,w)$ for the two normalized lists. The equations are
+\[
+ x^a z+y^a w=x^b z+y^b w=\tau_0,\qquad
+ z^a x^q+w^a y^q=z^b x^q+w^b y^q=\tau_1.
+\]
+At a generic secant $x\ne y$, and the first row gives
+\[
+ z=\frac{\tau_0(1+y)^2}{x^b(x+y)^2},\qquad
+ w=\frac{\tau_0(1+x)^2}{y^b(x+y)^2}.
+\]
+Set
+\[
+ p=q-b^2,\quad r=q-ab=p-2b,\quad s=q-a^2=r-2a,
+ \qquad A=\tau_1/\tau_0^b,\quad B=\tau_1/\tau_0^a .
+\]
+The new target parameters again differ only by a purely inseparable change since $A/B=\tau_0^2$. Substitution gives
+\[
+ A=\frac{x^p(1+y)^{2b}+y^p(1+x)^{2b}}{(x+y)^{2b}},
+\qquad
+ B=\frac{x^r(1+y)^{2a}+y^r(1+x)^{2a}}{(x+y)^{2a}}.
+\]
+The coordinates $t=x/y$, $c=(1+x)/(1+y)$ have inverse
+$x=t(1+c)/(t+c)$, $y=(1+c)/(t+c)$. The map becomes
+\begin{equation}\label{eq:neighbor-map}
+ A=(1+c)^r\frac{t^p+c^{2b}}{(t+c)^p},
+ \qquad B=(1+c)^s\frac{t^r+c^{2a}}{(t+c)^r}.
+\end{equation}
+Swapping the lists sends $(t,c)$ to $(1/t,1/c)$.
+
+\input{boundary}
+\input{powers}
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, research draft, \texttt{templates/templates.tex}.
+\bibitem{secants} F. Slaughter, \emph{Small fields and stable components}, research draft, \texttt{secants/secants.tex}.
+\end{thebibliography}
+\end{document}
