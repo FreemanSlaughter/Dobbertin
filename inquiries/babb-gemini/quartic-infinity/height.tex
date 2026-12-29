@@ -1,0 +1,129 @@
+\section{Bounds from the inverse matrix}
+
+For an integer $j>0$ let $m_j$ be the least positive integer
+for which $m_j(T^j-I)G^{-1}$ is integral. It divides $\Delta$.
+When $\Delta>1$ put
+\[
+               B_j=(T^j-I)H_\Delta\bmod\Delta .
+\]
+With uniform $z\in(\Z/\Delta)^e$ and $v=H_\Delta z$,
+the probability that $\ell_{i,j}(v)=0$ is $1/m_j$.
+Indeed every row of $(T^j-I)G^{-1}$ has denominator $m_j$,
+since the rows are obtained one from the preceding by
+multiplication by $T$ and the last wraps to twice the first.
+Thus the image of a row after multiplication by $\Delta$ and
+reduction modulo $\Delta$ has size $m_j$. The further right
+factor $T^{-a}$ is invertible there.
+
+\begin{proposition}\label{prop:two}
+Under the hypotheses on $n$ in Theorem~\ref{thm:main},
+suppose $d$ is exposed in $a,b,c$. Either of the following
+conditions excludes APN.
+\begin{enumerate}
+\item
+$\displaystyle\frac{(2e+1)e}{m_a}+\frac{4e}{m_d}<1$.
+\item With $J=\{a,d\}$ as a set, $m_j>1$ for $j\in J$ and,
+for a fixed column $i$,
+\[
+       2\rho<1,\qquad
+       \rho=\sum_{j\in J}\ \sum_{k:B_j[k,i]\ne0}
+                    \frac{\gcd(B_j[k,i],\Delta)}{\Delta}.
+\]
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Both conditions require $\Delta>1$. We move between labels
+$H_\Delta z$ by changing one entry of $z$ at a time.
+At each label demand $\ell_{i,a}\ne0$ at all sites, to ensure
+uniqueness by Lemma~\ref{lem:unique}. For a change at site
+$i$, demand in addition $\ell_{i,d}\ne0$ at both endpoints.
+Then the components agree by Lemma~\ref{lem:move}.
+
+For the first test choose independent uniform $z,w$ and move
+both $z$ and $Tz$ to $w$, replacing coordinates in order.
+Each intermediate coefficient list is uniform since $T$ is
+invertible. At most $2e+1$ lists require all $e$ tests at
+$a$, and the $2e$ changes require $4e$ endpoint tests at $d$.
+The union bound ensures a choice satisfying all conditions.
+
+For the second test demand every entry of $B_j z$ nonzero
+for every $j\in J$. The value of $\rho$ is independent of the
+column, since the matrices commute with $T$ and multiplication
+by two is a unit. Choose entries of $z$ successively. Enforce
+each condition at the last entry with nonzero coefficient in
+the corresponding row. Every row has such an entry by $m_j>1$.
+At column $i$ a row with nonzero coefficient $B_j[k,i]$
+forbids a fraction at most $\gcd(B_j[k,i],\Delta)/\Delta$
+of the choices by the linear congruence. Hence each choice
+is possible. Starting with the resulting $z$ and with $Tz$,
+which also satisfies every condition, replace one coordinate
+in both by a common new value while retaining all conditions.
+The fraction forbidden is at most $2\rho<1$ each time.
+After $e$ such replacements the two lists agree.
+
+In either case a nonidentity label and its shift are joined.
+The resulting stable component gives the desired exclusion.
+\end{proof}
+
+\subsection{A lower bound on the denominators}
+
+Write $r=b-a,\ s=c-a$. Suppose $\theta^s>4e$.
+For $1\le j\le s+e$ we claim
+\begin{equation}\label{eq:den}
+                 m_j>\frac{\theta^{s/3}}{24e}.
+\end{equation}
+Take the three residues $0,r,s$ modulo $j$, retaining
+multiplicities. By cutting at a largest circular gap, rotate
+all three by some $h\ge0$ so their representatives $t_1,t_2,t_3$
+lie in $[0,2j/3]$. This includes repeated residues and $j=1$.
+Put $G'=\sum_l T^{t_l}$. Then
+\[
+           G'=T^hG+C(T)(T^j-I)
+                   \quad\text{for some } C\in\Z[X].
+\]
+Consequently $m_jG'G^{-1}$ is integral, with nonzero determinant.
+Indeed the characteristic polynomial $X^e-2$ is irreducible
+by Eisenstein at two, and the two polynomials defining $G,G'$
+are positive at its positive root. Taking determinants gives
+\[
+       m_j\ge\frac{\abs{\det G}^{1/e}}{\abs{\det G'}^{1/e}}.
+\]
+For each root $\xi$ of $X^e-2$ one has
+\[
+ |1+\xi^r+\xi^s|\ge\theta^s(1-\theta^{-1})-1
+            \ge\frac{\theta^s}{2e}-1>\frac{\theta^s}{4e}
+\]
+by concavity of $1-2^{-x}$ on $[0,1]$.
+The corresponding eigenvalue of $G'$ has absolute value
+at most $3\theta^{2j/3}\le3\cdot2^{2/3}\theta^{2s/3}$.
+Multiplication proves~\eqref{eq:den}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:size}]
+Suppose APN holds, so the first test of
+Theorem~\ref{thm:main} fails.
+If $a>e$ and $s<a$, then $a/\gcd(a,e)\ge2$.
+The smallest entry not divisible by $e$ among $r,s,b,c$
+exists by normalization, occurs once since $s<a<b$, and
+is exposed. Neither $b$ nor $c$ is divisible by $a$,
+a contradiction. Hence $a\le s+e$ and $c\le2s+e$.
+
+Also $e\mid a$ and $a>e$ are impossible together.
+In that case the smallest entry not divisible by $e$
+among $r,s,b,c$ is either $r$ or $s$. It occurs once,
+since $s=b$ would imply $s\equiv r\bmod e$ and the
+smaller $r$ would already qualify. Its column has heading
+not divisible by $e$, hence not divisible by $a$.
+Again the first test would succeed.
+
+If $e\nmid a$, take $d=a$. Otherwise $a=e$, so take $d$
+to be the least of $b,c$ not divisible by $e$. In both
+cases $d$ is exposed in $a,b,c$ and $d\le s+e$.
+If $c>e+6e(7+3\log_2 e)$ then
+\[
+      s\ge(c-e)/2>3e(7+3\log_2 e),\qquad
+      \theta^{s/3}>128e^3 .
+\]
+By~\eqref{eq:den} both $m_a$ and $m_d$ exceed $5e^2$.
+Since $(2e+1)e+4e<5e^2$ for $e\ge2$,
+Proposition~\ref{prop:two} contradicts APN.
+\end{proof}

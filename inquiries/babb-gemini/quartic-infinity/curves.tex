@@ -1,0 +1,169 @@
+\section{A one-variable certificate for the zero fiber}
+
+Keep~\eqref{eq:torus} and suppose $\gcd(w_j,m)=1$ for all
+$0\le j<e$. The only common root of $A_0,B_0$ is one, of
+multiplicity one in $A_0$. Set $A=A_0/(t+1)$ and
+$B=B_0/(t+1)$. Since $f(1/t)=f(t)$, the polynomial
+\begin{equation}\label{eq:poly}
+       F(X,Y)=\frac{A(X)B(Y)+B(X)A(Y)}{(X+Y)(1+XY)}
+                       \quad\text{belongs to }\F_2[X,Y].
+\end{equation}
+Indeed the two distinct irreducible factors divide the
+numerator separately. The degree in either variable is
+$L=\sum_{s\in I}|w_s|-3$, since
+$\deg A\le\deg B=L+2$ and $A,B$ are not proportional.
+
+Suppose $F$ is geometrically irreducible. Use~\eqref{eq:movetorus}
+with $v=0$ on the two lists, with parameters $X,Y$ in
+$F(X,Y)=0$. This gives one irreducible family on the incidence
+where all coordinates are defined. It contains every pair
+of lists corresponding to parameters in
+$\mu_m\setminus\{1\}$ outside $Y=X$ and $Y=X^{-1}$, since $f$
+vanishes there and both denominators in~\eqref{eq:poly} are
+nonzero. Each such pair is smooth by the derivative test,
+with $y$ different from both $x,x+\one$ since reciprocating
+the multiplicative coordinates gives translation by one.
+In particular if $m>3$ and
+\[
+                Tw=\lambda w\bmod m\quad
+                \text{with }\lambda\in(\Z/m)^*,
+\]
+take parameters $\zeta,\zeta^2$ for $\zeta$ primitive of
+order $m$. Their shifts correspond to $\zeta^\lambda,\zeta^{2\lambda}$.
+This proves stability of the component.
+
+\subsection{Checking irreducibility by specializations}
+
+We include the criterion to specify all the algebra needed
+for the certificates. Choose monic irreducible $P$ over $\F_2$
+of degree $d>1$, with root $\alpha$, such that $B(\alpha)\ne0$
+and $f(\alpha)$ has degree $d$ with minimal polynomial $Q$.
+Let $P^*(t)=t^dP(1/t)$. Require
+\[
+ Z(t)=B(t)^d Q(A(t)/B(t))
+\]
+to be squarefree of full degree $(L+2)d$. Then $P\ne P^*$,
+since inverse roots with the same $f$-value cannot be
+distinct conjugates when that value has degree $d$.
+Both divide $Z$. Let $d d_1,\ldots,d d_l$ be the irreducible
+factor degrees of $Z/(PP^*)$ over $\F_2$, with multiplicities
+of equal degrees retained. They are multiples of $d$ since each
+root maps to a conjugate of $f(\alpha)$ of degree $d$.
+Selecting the roots over $f(\alpha)$ singles out one orbit
+under the $d$th power of Frobenius in each such factor.
+Thus $d_1,\ldots,d_l$ are the factor degrees of $F(\alpha,Y)$
+over $\F_{2^d}$. This specialization is squarefree and has
+full degree $L$.
+
+Across the chosen polynomials $P$, require
+\begin{enumerate}
+ \item the intersection of the sets of subset sums of the
+ lists $(d_1,\ldots,d_l)$ to be $\{0,L\}$,
+ \item the gcd of $L$ and all the numbers $d d_j$ to be one.
+\end{enumerate}
+The first condition gives irreducibility over $\F_2$.
+There is no factor depending on $X$ alone, since a vertical
+fiber of the numerator in~\eqref{eq:poly} would give a common
+root of $A,B$. Every factor preserves its degree in $Y$
+under these full-degree specializations. Its degree must
+therefore be a subset sum for every one.
+
+The geometric factors of this irreducible polynomial form
+one Frobenius orbit, with no repetitions since the base field
+is perfect. Their number divides $L$. A root of any of the
+specializations gives a smooth point on the curve because
+the specialized polynomial is squarefree. It lies on exactly
+one geometric component, which must be preserved by the
+$dd_j$th power of Frobenius for the corresponding factor.
+The orbit length thus divides $dd_j$ as well. The second
+condition proves geometric irreducibility.
+
+\subsection{Two cases with noncyclic groups of labels}
+
+For the following two cases write $C=w\bmod m$ and $C'=TC$.
+Use $p=m$ and labels from the span of $C,C'$, all subject to
+legality. We keep the second list binary. At $Y=0$ the
+parameterization with $v=0$ extends to the binary list $y$
+whose $j$th entry is one exactly for $w_j<0$, by the formula
+$u_j/(1+u_j)$. In each case all rows use all sites and
+$y$ is nonconstant. Thus any nonconstant binary lists can
+be joined with a fixed legal first label. Indeed single-bit
+changes can reduce any such list to a single one, and we can
+move this one by inserting another before removing it.
+Consequently the same arguments may also be used with
+$D$-shifted parameters and their shifted binary lists.
+
+In both cases a label move from $v$ to $v+lC$ outside the
+line spanned by $C$ is possible if
+\begin{equation}\label{eq:mixed}
+                          f_v(X)=f(Y)
+\end{equation}
+is irreducible over $K$ after clearing denominators in
+lowest terms. Indeed use the family through $Y=0$ and the
+parameters $X=1,\zeta^l$. At both points the first list is
+legal and smooth for the derivative test. The second list
+is $y$. There are no vertical or horizontal components of
+the cleared equation since both rational functions are
+nonconstant and expressed in lowest terms.
+
+\paragraph{Length three.}
+For $(a,b,c)=(1,3,5)$ take $m=5,\ w=(1,-2,2)^{\mathsf t}$.
+Outside the line spanned by $C$, changing the parameter by an
+$m$th root of unity gives the initial vector of multiplicative
+coordinates $(1,\beta,\beta^2)$, where
+$\beta\in\mu_5\setminus\{1\}$. This follows by subtracting a
+multiple of $C$ to zero the first entry of $v$.
+Thus the two maps in~\eqref{eq:mixed} are
+\[
+       \frac{X^2(1+X^5)}{(1+X)^3(X^2+\beta)(1+\beta^4 X^4)},
+       \qquad
+       \frac{Y^2(1+Y^5)}{(1+Y)^9}.
+\]
+The first has a simple pole at $X=\beta^3$, after one
+cancellation, and the second has a unique pole of order eight
+at $Y=1$. On every component above the simple pole the
+ramification index over the $X$-line is therefore a multiple
+of eight by the equality of pole orders. Indeed on the
+normalization the valuation of $Y+1$ times eight is this
+index. The total degree over $X$ is eight, proving
+irreducibility, with multiplicity one.
+
+Use the path of labels
+\[
+             (1,1,3)\ \longrightarrow\ (3,4,1)\
+                        \longrightarrow\ (1,3,2).
+\]
+The last label is the shift of the first. The first change
+is $4C'$ outside the line of $C'$, so uses the shifted
+mixed family. The second change is on the line of $C$.
+Here~\eqref{eq:poly} is geometrically irreducible by the
+certificate. At the two first-list parameters $\zeta^3,\zeta$
+and $Y=0$ neither removed factor vanishes. The curve includes
+these points since $f(0)=0$. This realizes the last change.
+
+\paragraph{Length four.}
+For $(a,b,c)=(1,6,7)$ take
+$m=7,\ w=(-3,2,-2,6)^{\mathsf t}$. Here $T^2C=3C$.
+As above an initial vector outside the line of $C$ gives
+$(1,\beta,1,\beta^3)$ after reparameterization, with
+$\beta\in\mu_7\setminus\{1\}$. The first map in~\eqref{eq:mixed} is
+\[
+       \frac{X^7(1+X^7)}
+       {(1+X^3)(1+\beta X^2)(1+X^4)(1+\beta^6 X^{12})}.
+\]
+Its degree is nineteen, since precisely $1,\beta^3$ cancel
+once each among seventh roots. The second map uses $\beta=1$
+and has degree twenty. On every component the equal maps
+to the target have degrees divisible by both nineteen and
+twenty. Thus the degree over $X$ is divisible by twenty,
+the entire degree, proving irreducibility.
+Use the path
+\[
+ (1,1,3,3)\ \longrightarrow\ (5,3,1,2)\
+    \longrightarrow\ (6,2,4,6)\ \longrightarrow\ (1,3,3,2).
+\]
+The successive differences are $C,4C',4C$. Both endpoints
+of each move are outside the line of the difference. Again the final label is
+the shift of the first. In both examples adjust the final
+binary list to the shift of the initial one by the allowed
+single-bit changes. This gives the required stable component.

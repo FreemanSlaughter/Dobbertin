@@ -1,0 +1,156 @@
+\section{The finite calculation for denominators two through seven}
+
+\begin{proof}[Proof of Theorem~\ref{thm:small}]
+Theorem~\ref{thm:size} restricts the triples to
+\[
+          c\le L_e=43e+\lfloor\log_2(e^{18e})\rfloor.
+\]
+For each $e$ use all $1\le a<b<c\le L_e$ with $\gcd(e,a,b,c)=1$.
+In the following table $\mathrm A,\mathrm C$ denote the first and
+third tests of Theorem~\ref{thm:main}, in that order.
+Then for each exposed $d$ in $a,b,c$ in increasing order, test
+the second part of that theorem ($\mathrm B$), the second part of
+Proposition~\ref{prop:two} ($\mathrm G$), and the first part of that
+proposition. The last of these gives no further exclusions
+on this table. Count a triple at the first success. The
+remaining triples are counted under $\mathrm X$.
+
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$e$ & $L_e$ & total & $\mathrm A$ & $\mathrm C$ & $\mathrm B$ &
+$\mathrm G$ & $\mathrm X$\\
+\midrule
+2&122&259\,250&237\,226&7\,258&13\,021&1\,741&4\\
+3&214&1\,553\,409&1\,472\,235&22\,575&54\,066&4\,528&5\\
+4&316&4\,564\,304&4\,388\,812&49\,449&113\,414&12\,616&13\\
+5&423&12\,429\,887&12\,080\,854&88\,827&251\,752&8\,451&3\\
+6&537&21\,666\,339&21\,114\,512&143\,374&338\,065&70\,366&22\\
+7&654&46\,277\,638&45\,435\,382&212\,875&617\,702&11\,679&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here are details of the exact computations in
+\path{grid.csv}, reproducible with \path{verify.py}.
+Use $\Z[X]/(X^e-2)$ and identify a polynomial of degree less
+than $e$ with the first row of its value at $T$.
+For $r=b-a,\ s=c-a$ the verifier finds and checks an integer
+polynomial $W$ and a positive integer $\Delta$ with
+\[
+                  (1+X^r+X^s)W=\Delta,
+           \qquad \gcd(\Delta,\text{coefficients of }W)=1 .
+\]
+These identities suffice to check the least denominator, since
+all rows of $W(T)$ are generated from its first by $T$.
+For $\mathrm C$ strip all powers of three from $\Delta$
+and compare with one.
+
+For $\mathrm B$ with modulus $m\mid\Delta$ it is equivalent to
+require $XW=\lambda W\bmod m$ and $\lambda^a,\lambda^d\ne1$
+modulo $m$. Indeed $H_m$ and $W(T)$ differ by the invertible
+factor $T^{-a}$, and every column of $H_m$ is obtained from
+the first by a power of $T$ and an invertible scalar.
+To find the largest possible modulus for the eigenvector
+condition, take an integral linear functional $l$ on the
+coefficient vectors with $l(W)\equiv1\bmod\Delta$ by B\'ezout.
+Then set
+\[
+      \lambda_0=l(XW),\qquad
+      Q_0=\gcd(\Delta,\text{coefficients of }XW-\lambda_0W).
+\]
+Any successful modulus divides $Q_0$ and its multiplier must
+be $\lambda_0$ modulo that modulus. Conversely if $Q_0>1$,
+then $\lambda_0^e\equiv2\bmod Q_0$, so it is a unit there.
+It suffices to check both inequalities modulo $Q_0$.
+Equivalently $Q_0$ is the gcd of $\Delta$ and all two-row
+minors of the two coefficient vectors. Indeed these minors vanish
+under proportionality, and contracting them with $l$ recovers
+the differences modulo $\Delta$.
+
+For Proposition~\ref{prop:two} the coefficients of $(X^j-1)W$
+give the first row before multiplication by $T^{-a}$.
+This multiplication permutes and scales entries by units.
+The same is true on passing from a first row to any column
+of a polynomial in $T$. Thus the gcd with $\Delta$ of all
+coefficients at once is $\Delta/m_j$, and the individual
+gcds give the sum for $\rho$ after omitting zero residues.
+
+To verify the range independently, \path{verify.py} enumerates
+$r,s$ first. For each pair it is enough to try $a$ dividing
+$e$ or $r$, adding the divisors of $s$ and the single value
+$s-r$ if $e\mid r$. Indeed if $a\nmid e$ and $e\nmid r$ then
+$r$ is exposed, forcing $a\mid r$ to escape $\mathrm A$.
+If $e\mid r$ and $e\mid a$ with $a>e$, the proof of
+Theorem~\ref{thm:size} already gives $\mathrm A$.
+Otherwise for $e\mid r,\ e\nmid a$, the first entry not
+divisible by $e$ among $r,s,b,c$ is $s$ or $b$. Unless
+$s=b$, it occurs once and is exposed, forcing $a\mid s$
+or $a\mid b$, the latter equivalent to $a\mid r$.
+This accounts for the pruning. The total number of normalized
+triples follows by inclusion-exclusion over the primes in $e$.
+
+For $e=2$ set $\sigma=2^{(n+1)/2}$. The four residual
+triples give the following exponents and bounds from
+\cite[Theorem 1]{positive} for the first row and
+\cite[Theorem 1]{valuations} for the others.
+\[
+\begin{array}{ccccr}
+\toprule
+ (a,b,c)&d_n&\text{degrees}&\mathcal B&N_0\\
+\midrule
+(1,3,4)&5+3\sigma&(7,10,5)&86\,800&33\\
+(2,3,4)&7+2\sigma&(8,10,13)&551\,200&39\\
+(2,4,5)&7+4\sigma&(10,14,13)&1\,412\,320&41\\
+(3,5,6)&9+6\sigma&(14,20,13)&4\,753\,840&45\\
+\bottomrule
+\end{array}
+\]
+Indeed $n$ is odd and $N_0=1+\lfloor\log_2((\mathcal B-1)^2)\rfloor$
+with $\mathcal B=(\prod_i d_i)(1+\sum_{i\le j}(d_i-1)(d_j-1))$
+for the listed degrees. The first row has two odd coefficients
+greater than one, and the others have positive constant term
+greater than one and positive even second coefficient. Thus the
+exceptional cases of the cited theorems do not arise, and
+$n>28+6c$ suffices in each row.
+
+For $3\le e\le7$ there are $43$ residual triples.
+The verifier assigns each of them to exactly one of the
+following groups.
+\begin{itemize}
+\item Six satisfy Proposition~\ref{prop:binary}. These have
+$(e,a,r)$ equal to $(3,3,1)$, $(3,3,2)$, $(6,3,1)$,
+$(6,3,2)$, $(6,3,4)$ and $(6,6,1)$.
+\item The $28$ rows of \path{binary.csv} specify $m,w,p$ and
+a proper binary word $y$ for each case. In every row $w$ is
+legal modulo $p$, and $Tw=\lambda w\bmod p$ for a unit
+$\lambda$. Use Lemma~\ref{lem:onebit} with $f$ and
+the two zeros $\zeta,\zeta^\lambda$ to shift the first list.
+The column \texttt{bit} gives the change making just row zero
+monochrome. For $13$ rows marked \texttt{flip}, use part one
+and then change the bits listed in \texttt{steps} in order
+through proper lists to reach $Dy$. For $15$ rows marked
+\texttt{meet}, the single index in \texttt{steps} changes
+$Dy$ to the same monochrome junction. The column
+\texttt{degree} gives the positive degree after the polynomial
+gcd test, so part two applies.
+\item The $21$ specializations in \path{curves.csv} cover
+six supports. For $e=3$ they are $(1,2,3),(1,3,5),(2,4,6)$,
+for $e=4$ they are $(1,3,6),(2,3,5)$ and for $e=6$ the triple
+is $(3,5,8)$. Their polynomials $P,Q$ are encoded by integers
+with the constant coefficient in the lowest bit. The column
+\texttt{degrees} gives the list $(d_j)$ of the specialization
+criterion. The verifier checks the degrees over $\F_2$ by
+taking gcds with $t^{2^k}+t$ at all divisors $k$ of the
+listed degrees $dd_j$. For a squarefree polynomial the gcd
+degree counts the roots whose degrees divide $k$, so induction
+on divisibility checks the multiplicities of each listed
+degree. Their sum exhausts the degree. Both the subset sum and
+orbit length conditions hold. All six use the eigenvector
+condition modulo $m$ in the one-variable argument except
+$(e,a,b,c)=(3,1,3,5)$, which uses the mixed path there.
+\item The three remaining supports are the length-four mixed
+path and the two explicit length-six paths of the zero fiber.
+\end{itemize}
+Each alternative excludes APN, proving the theorem.
+\end{proof}

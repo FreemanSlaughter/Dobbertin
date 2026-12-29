@@ -30,6 +30,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Distinct numerator residues for rational templates in weight four | [PDF](quartic-distinct/distinct.pdf) | [Proof and checks](quartic-distinct/) | 6,192 character tests, 78,960 exit matrices and 336 Jacobians |
 | A cyclic trace bound for singular intersections and four-term progressions | [PDF](quartic-cycle-bound/cycle.pdf) | [Proof and checks](quartic-cycle-bound/) | 125 exclusions by 605 comparisons of 119 multidegrees |
 | Uniform denominator bounds for rational weight-four supports | [PDF](quartic-repeated/repeated.pdf) | [Proof and checks](quartic-repeated/) | 900 Betti lists, 14,989 pairs, 4,267 triples and 255 Jacobians |
+| A numerator bound, all denominators 2 through 7 and the two-residue case | [PDF](quartic-infinity/infinity.pdf) | [Proof and checks](quartic-infinity/) | 86,750,827 normalized triples, 28 path certificates and 21 curve specializations |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -72,5 +73,7 @@ Under the hypotheses of the denominator theorem, a denominator greater than 2¹�
 The cyclic trace estimate excludes 125 of the 229 progression pairs from the first paper. Its [104 remaining pairs](quartic-cycle-bound/remaining.csv) are in prime degrees 67 to 127. Each exclusion uses a single coefficient in the block degrees. The verifier computes these coefficients independently in a truncated polynomial ring.
 
 The repeated-residue paper gives e ≤ 2³⁶ for every normalized APN template with gcd(n,e) = 1 and n > 14e + 6u₃. For one, two or three distinct residues among 0,u₁,u₂,u₃ modulo e the respective bounds are 1, 6 and 98,571.
+
+For e ≥ 2, gcd(n,e) = 1 and n > 14e + 6u₃, the paper on points at infinity proves that an APN support must have u₃ ≤ e + 6e(7 + 3 log₂ e). It excludes every normalized template for e = 2 through 7. Combined with the denominator bounds, it excludes all templates using exactly two numerator residues.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

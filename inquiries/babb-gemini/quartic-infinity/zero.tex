@@ -1,0 +1,150 @@
+\section{The zero fiber and binary lists}
+
+We give a second construction that can be used when the tests
+at infinity are inconclusive. It works on the original common-value
+incidence. A point with every $H_i(x)=\partial L_i(x)/\partial x_i$
+nonzero is smooth by the triangular Jacobian. It belongs to a
+unique geometric component meeting the derivative open. Thus,
+by the same estimate as in Section~2, it suffices to join such a
+point off the two sections to its shift by irreducible families,
+with every junction smooth. We need the indicated derivative
+condition only at the junctions. Dominance over the first list
+is unnecessary for this criterion.
+
+Use multiplicative coordinates
+\[
+     u_i=\frac{x_i}{1+x_i},\qquad
+     L_i(x)=\frac{1+\prod_{s\in I}u_{i+s}}
+                     {\prod_{s\in I}(1+u_{i+s})},\qquad
+     I=\{0,a,b,c\}.
+\]
+We require $u_i\ne0,1$. At a zero of $L_i(x)$ the derivative
+$H_i(x)$ is nonzero since the product omitting $s=0$ is
+$1/u_i\ne1$ in these coordinates. Put $R=I_e+M$ with $I_e$
+the identity matrix. The common zero fiber is given on this
+open by the monomial relations with exponent matrix $R$.
+
+Choose an odd $m>1$ and an integral column $w$ satisfying
+\begin{equation}\label{eq:torus}
+             Rw=m\mathbf e_0.
+\end{equation}
+Extend integer columns by $w_{i+e}=2w_i$. For $p>1$ dividing $m$,
+choose a primitive $p$th root $\zeta$ and let $v\in(\Z/p)^e$
+satisfy $Rv=0$. We call $v$ legal when every entry is nonzero.
+The corresponding list $x(v)$ has $u_i=\zeta^{v_i}$.
+The shift sends $x(v)$ to $x(Tv)$.
+
+On the torus curve
+\begin{equation}\label{eq:movetorus}
+               u_i=\zeta^{v_i}t^{w_i}
+\end{equation}
+only the zeroth row can depart from zero. Its value is
+\[
+           f_v(t)=\frac{1+t^m}
+             {\prod_{s\in I}(1+\zeta^{v_s}t^{w_s})}.
+\]
+We restrict to $t\ne0$ with all coordinates defined and legal
+in the torus. Whenever $v+jw$ is legal, this row has a simple
+zero at $\zeta^j$ since $m$ is odd. We use $f=f_0$ even
+though the zero vector itself is not legal.
+
+For a binary list $y$ call a row mixed if the bits at its sites
+$i+I\bmod e$ are not all equal. Its value $L_i(y)$ is zero
+exactly for mixed rows. Call a binary list proper if all rows
+are mixed. For a fixed $x(v)$ with $v$ legal, proper lists
+differing by one bit give points on the same component. Indeed
+the changing bit can be arbitrary since the remaining sites in
+each affected row must already contain both values. This gives a
+line and the endpoints are smooth by the test on $x$.
+
+\begin{lemma}\label{lem:onebit}
+Suppose $v$ and $v+lw$ are legal, $y$ is proper, and
+changing bit $j$ to its opposite
+makes row zero monochrome, leaving all other rows mixed.
+\begin{enumerate}
+\item The points
+$(x(v),y)$ and $(x(v+lw),y)$ lie on one component.
+\item Let $y^*$ be the binary list after this change.
+Suppose a second proper list $y'$ reaches $y^*$ by one bit
+change. Suppose also there is a parameter in~\eqref{eq:movetorus}
+with $f_v(t)=1$ and $H_0(x)\ne0$ on the torus open.
+Then $(x(v),y)$ and $(x(v+lw),y')$ lie on one component.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write the changing bit as $y_j+z$. Every row except row zero
+remains mixed among the fixed bits whenever it contains the
+changing site. Row zero now has value $z^d$, where
+\[
+              d=\sum_{\substack{s\in I\\s\equiv j\bmod e}}
+                                    2^{\lfloor s/e\rfloor}.
+\]
+This holds whether the fixed color in that row is zero or one.
+Consequently $z^d=f_v(t)$ gives an irreducible curve through
+both points in the first part, by Eisenstein at the simple
+zero $t=1$. The argument includes even $d$ by the same
+valuation. In the second part make the two bit changes on
+their respective curves with the same $x$ parameterization.
+They meet at $z=1$ and the given value of $t$. This junction is
+smooth since all other rows on the torus still have value zero
+and $H_0(x)\ne0$ by assumption. Both curves therefore lie on
+the same component.
+\end{proof}
+
+Here and below to apply the lemma with $f$ and labels $w,lw$
+we simply use the zeros $\zeta,\zeta^l$ in place of
+$1,\zeta^l$. An exact test for a valid junction in this case
+is useful. Set
+\[
+ h=\sum_{s\in I}\max(0,-w_s),\quad
+ A_0(t)=t^h(1+t^m),\qquad B_0(t)=\prod_{s\in I}(1+t^{|w_s|}).
+\]
+Then $f=A_0/B_0$. On the torus $H_0(x)\ne0$ precisely when
+$t^{m-w_0}\ne1$, since the product omitting site zero has
+exponent $m-w_0$. Consequently it suffices that after removing
+all factors shared with
+\[
+             E=t(1+t^{|m-w_0|})\prod_{j=0}^{e-1}(1+t^{|w_j|})
+\]
+the polynomial $A_0+B_0$ has positive degree. We use this
+test only for $E\ne0$. Repeated division by the gcd removes
+all multiplicities.
+
+\subsection{Two explicit paths in length six}
+
+For $e=6$ and $(a,b,c)=(1,3,8)$ take
+\[
+ m=p=11,\quad w=(3,-4,6,0,-2,-2)^{\mathsf t},\quad
+ v=(1,2,9,1,9,5)^{\mathsf t},\quad y=111000 .
+\]
+Equation~\eqref{eq:torus} and $Rv=0\bmod11$ hold. Changing bit
+three makes only row zero monochrome. With coordinates numbered
+from zero, successive changes of bits $1,3,2,1,5,3$ through
+proper lists take $y$ to $Dy$. Thus we can also move among
+the shifts of $y$ while holding any legal torus label fixed.
+Use Lemma~\ref{lem:onebit} at $y$, and then its image under $D^2$
+at $D^2y$, to make the changes
+\[
+                v\ \longrightarrow\ v+w\
+                 \longrightarrow\ v+w+7T^2w=Tv\pmod{11}.
+\]
+Each label is legal. For the second move take inverse images
+under $T^2$ on the labels, possible since $p$ is odd.
+This joins the initial point to its shift.
+
+For $(e,a,b,c)=(6,1,2,3)$ take
+\[
+ m=p=3,\quad w=(-1,2,-2,4,-4,2)^{\mathsf t},\quad
+ w'=(1,-1,2,-2,4,-4)^{\mathsf t}.
+\]
+Now $Rw=3\mathbf e_0,\ Rw'=3\mathbf e_1$ and $Tw=-w'$ modulo
+three. Use $u_j=t^{w_j}z^{w'_j}$, with two independent
+parameters on the torus open. Rows two through five vanish.
+On the second list $y=011100$ let entries zero and four vary.
+Rows two through five still vanish since they retain opposite
+fixed bits, and rows zero and one give the two free entries
+respectively. Solve for them using the two values on the first
+list. This irreducible family contains both $(x(w),y)$ and
+$(x(Tw),y)$, at $(t,z)=(\zeta,1),(1,\zeta^{-1})$.
+Successive changes of bits $2,0,1,2,3,1$ through proper lists
+take $y$ to $Dy$. This completes the second path.
