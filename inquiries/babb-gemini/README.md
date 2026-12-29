@@ -33,6 +33,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | A numerator bound, all denominators 2 through 7 and the two-residue case | [PDF](quartic-infinity/infinity.pdf) | [Proof and checks](quartic-infinity/) | 86,750,827 normalized triples, 28 path certificates and 21 curve specializations |
 | A mixed-volume bound for equations with separate inputs | [PDF](quartic-zonotope/boxes.pdf) | [Proof and checks](quartic-zonotope/) | 6 new progression exclusions and 403,634 nonzero minors |
 | Shortest paths for templates with three numerator residues | [PDF](quartic-geodesics/geodesics.pdf) | [Proof and checks](quartic-geodesics/) | 14 lattice shapes, 134,195 directions and 576 finite-field comparisons |
+| Exclusion of all rational templates with repeated residues and reduced denominator above one | [PDF](quartic-three-residue/three.pdf) | [Proof and checks](quartic-three-residue/) | 6,837,321 candidates, 53 paths, 22 junctions and 18,902 coefficient checks |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -81,5 +82,7 @@ For e ≥ 2, gcd(n,e) = 1 and n > 14e + 6u₃, the paper on points at infinity p
 The mixed-volume calculation removes six further progression pairs from the 104 listed by the cyclic estimate. The steps are 9 and 10 in degree 83, 28 in degree 101, 10 and 47 in degree 107, and 51 in degree 113, together with their negatives.
 
 Under the same size and coprimality hypotheses, the shortest-path argument reduces the upper bound on e in the three-residue case from 98,571 to 24.
+
+The classification of the remaining three-residue templates for e = 8 through 24 completes the repeated-residue argument. Every APN support of normalized rational positions with e ≥ 2, gcd(n,e) = 1 and n > 14e + 6u₃ must have four distinct residues modulo e.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

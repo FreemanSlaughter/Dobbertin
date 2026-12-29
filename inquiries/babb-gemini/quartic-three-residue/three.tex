@@ -1,0 +1,100 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Three residues in weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Three residues in weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\den}{\operatorname{den}}
+\begin{document}
+{\huge\bfseries\color{ink} Three residues in weight four\par}
+\vspace{5pt}
+{\large\color{teal} A denominator sieve and sparse polynomial certificates\par}
+
+\section{The exclusion}
+
+Let $e\ge2$ and $0<a<b<c$ be integers with
+$\gcd(e,a,b,c)=1$. For $\gcd(n,e)=1$ consider
+\[
+             S=\{0,a/e,b/e,c/e\}\subset\Z/n ,
+\]
+with positions represented between zero and $n-1$.
+The exponent $d_S=\sum_{i\in S}2^i$ is APN if the derivative
+$x^{d_S}+(1+x)^{d_S}$ is injective on the unordered pairs
+$\{x,1+x\}$ in $\F_{2^n}$. This is equivalent by scaling
+to almost perfect nonlinearity of the power.
+
+\begin{theorem}\label{thm:main}
+Suppose $\gcd(n,e)=1$ and $n>14e+6c$.
+If $d_S$ is APN then $0,a,b,c$ represent four different
+residues modulo $e$.
+\end{theorem}
+
+These hypotheses allow composite dimensions.
+The case of one residue is impossible by normalization.
+Two residues are excluded by~\cite[Corollary 4]{infinity}.
+For three residues the denominator is at most $24$
+by~\cite[Theorem 1]{geodesics}, and all denominators at
+most seven are excluded by~\cite[Theorem 3]{infinity}.
+We treat the remaining range
+\[
+                     8\le e\le24
+\]
+with exactly three residues. Throughout, the dimension
+hypotheses of Theorem~\ref{thm:main} are in force.
+
+We first bound the two gaps $r=b-a,\ s=c-a$ and limit
+the possible values of $a$ for each pair. A determinant
+test eliminates almost all remaining cases. On the final
+list we join binary words along curves in a collision
+variety. Some of these curves are defined using Laurent
+polynomials of large degree. A bound on roots in finite
+multiplicative groups lets us handle them using only
+a short list of exponents.
+
+\input{sieve}
+\input{junction}
+\input{finite}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{infinity}
+\emph{Weight four at infinity}, companion draft in
+\path{inquiries/babb-gemini/quartic-infinity/}.
+\bibitem{geodesics}
+\emph{Three residues and shortest paths}, companion draft in
+\path{inquiries/babb-gemini/quartic-geodesics/}.
+\end{thebibliography}
+\end{document}
