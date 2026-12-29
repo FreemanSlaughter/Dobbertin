@@ -120,7 +120,7 @@ $$
  C_e=2^{-(e-1)/2}\prod_{i=1}^e
          \frac{2\theta^{i-1}-1}{\theta^i-1}.
 $$
-All 13,445 primitive presentations of the 39 remaining pairs give
+All 13,445 primitive presentations of the [39 pairs at 451f003](../campaign/input.csv) give
 $R\ge16$. Only three give $R<64$.
 
 | $n$ | $t$ | $e$ | $U$ | $\lfloor\log_2 R\rfloor$ |

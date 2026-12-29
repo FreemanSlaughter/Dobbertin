@@ -1,16 +1,16 @@
 # Four-term progressions in binary APN powers
 
-[Read the paper](progressions.pdf) · [All 229 cases](coverage.csv) · [39 cases still open](remaining.csv) · [Verify the arithmetic](verify.py)
+[Read the paper](progressions.pdf) · [All 229 cases](coverage.csv) · [31 cases still open](remaining.csv) · [Verify the arithmetic](verify.py)
 
 For $n\ge4$ put $F_t(x)=\prod_{i=0}^3 x^{2^{it}}$ on $\mathbb F_{2^n}$. The positions are read modulo $n$, including repetitions. An output Frobenius preserves APN, so a common shift of the positions makes no difference. Replacing $t$ by $-t$ is one such shift. The tables use the smaller residue up to sign.
 
-**Proposed reduction.** Of the [229 pairs](geometry/remaining.csv) left by [Babb and Gemini's progression draft at ac0276f](https://git.cypherstack.com/math-research/dobbertin/src/commit/ac0276fb160c259711b9bc7a36237ddfef3334c5/inquiries/babb-gemini/quartic-progressions), this work excludes **190**. The remaining 39 have prime dimensions from 79 to 113. Together with the earlier arguments, this gives the classification outside that table. The only APN cases there are $n=5,7$ with $\gcd(n,t)=1$. The table makes no APN claim about the remaining pairs. The general Dobbertin conjecture remains open.
+**Proposed reduction.** Of the [229 pairs](geometry/remaining.csv) left by [Babb and Gemini's progression draft at ac0276f](https://git.cypherstack.com/math-research/dobbertin/src/commit/ac0276fb160c259711b9bc7a36237ddfef3334c5/inquiries/babb-gemini/quartic-progressions), this work excludes **198**. The remaining 31 have prime dimensions from 83 to 113. Together with the earlier arguments, this gives the classification outside that table. The only APN cases there are $n=5,7$ with $\gcd(n,t)=1$. The table makes no APN claim about the remaining pairs. The general Dobbertin conjecture remains open.
 
 **A separate cutoff.** The [uniform proof](geometry/cutoff.md) excludes every step for every $n>127$ using the [cyclic trace estimate](geometry/flags.md). It gives an argument independent of the 229-pair census. Two small matrices control all lengths via inequalities on words of length five. Minkowski's theorem then covers $n\ge150$. There are just three exceptions to the sufficient lattice test in dimensions 128 through 149, and the exact trace estimate handles all three. This conclusion still uses the earlier dimension and component results.
 
 **Cutoff at 113.** The [follow-up](followup/) extends the independent argument to every $n>113$ with 23 subfield cases and a vertical cut at $(127,11)$. It reproduces all seven of Gemini's vertical coefficients in our own calculation and checks the [75-pair starting list](followup/input.csv) from revision `e70659b`.
 
-## What counts towards the 190
+## What counts towards the 198
 
 | Method | Pairs | New in this order |
 |---|---:|---:|
@@ -21,13 +21,14 @@ For $n\ge4$ put $F_t(x)=\prod_{i=0}^3 x^{2^{it}}$ on $\mathbb F_{2^n}$. The posi
 | [Vertical cuts](followup/vertical.csv) | 7 | 5 |
 | [Gemini orbit witnesses](followup/gemini.csv) | 21 | 21 |
 | [Gemini algebraic witnesses](followup/algebra.csv) | 8 | 8 |
+| [New direct witnesses](campaign/witnesses.csv) | 8 | 8 |
 | [Fourth-moment parity](parity/) | 3 | 0 |
 
-The 56 pairs with explicit collisions include every input-table pair at $n=67$ and every pair with smaller step through eight. They use no point-counting or component arguments. Each witness gives $x+y\notin\{0,1\}$ and $F_t(x+1)+F_t(x)=F_t(y+1)+F_t(y)$. This supplies four distinct inputs with the same derivative. Two such pairs, $(67,14)$ and $(67,19)$, also pass the cyclic estimate. Another two pass the vertical bound. The two Gemini lists are credited in [the follow-up](followup/). Their entries are independently checked here.
+The 64 pairs with explicit collisions include every input-table pair at $n=67$ and every pair with smaller step through eight. They use no point-counting or component arguments. Each witness gives $x+y\notin\{0,1\}$ and $F_t(x+1)+F_t(x)=F_t(y+1)+F_t(y)$. This supplies four distinct inputs with the same derivative. Two such pairs, $(67,14)$ and $(67,19)$, also pass the cyclic estimate. Another two pass the vertical bound. The two Gemini lists are credited in [the follow-up](followup/). Their entries are independently checked here.
 
 The [parity argument](parity/) uses Slaughter's [Walsh expansion](../../../walsh/walsh.tex) to test the number of unordered derivative collisions modulo two. It confirms $(67,19),(71,9),(79,10)$ independently. Even parity is inconclusive. In particular $(67,25)$ has even parity and an explicit collision.
 
-The [short relation search](followup/relations.csv) minimizes the projective estimate over all allowed lengths for each of the 75 original pairs. No further pair passes. The [weighted-degree test](followup/weighted.py) also misses all 13,445 primitive presentations of the 39 remaining pairs. The [clipped polytopes](followup/clip.md), [three-dimensional carry space](parity/quotient.md) and [parallel search](orbits/parallel.md) give three ways to pursue the remaining cases.
+The [short relation search](followup/relations.csv) minimizes the projective estimate over all allowed lengths for each of the 75 original pairs. No further pair passes. The [weighted-degree test](followup/weighted.py) also misses all 13,445 primitive presentations of the [39 pairs at 451f003](campaign/input.csv). The [clipped polytopes](followup/clip.md), [three-dimensional carry space](parity/quotient.md) and [parallel search](orbits/parallel.md) give three ways to pursue the remaining cases.
 
 The [proof review](../review/geometry.md) addresses generic lines, the lift over the Witt ring, and torus strata. The point-counting proofs are drafts for mathematical review. The main issues to check are the semilinear action on the auxiliary cohomology, the comparison of power sums, and the specialization argument for sparse supports. The arithmetic checks verify the calculations, leaving the geometric arguments to the reader.
 
@@ -37,6 +38,7 @@ Run from this directory with Python 3.10 or later and assertions enabled. The qu
 
 ~~~sh
 python3 -B verify.py
+python3 -B campaign/relations.py
 python3 -B short/verify.py
 python3 -B geometry/uniform.py
 python3 -B followup/cutoff.py
@@ -74,7 +76,7 @@ cmp build/upstream/remaining.csv geometry/remaining.csv
 (cd build/upstream && sha256sum -c SHA256SUMS && python3 -B verify.py)
 ~~~
 
-The two witness searches are optional. See [fixed differences](short/) and [Frobenius orbits](orbits/) for their build instructions. To update the combined lists from the evidence files, use the verifier's `--write` option. Rebuild the PDF from the notes, [TeX source](progressions.tex) and tables using Pandoc 3 and TeX Live with pdfLaTeX.
+The witness searches are optional. See [the campaign](campaign/) for the latest run parameters. See [fixed differences](short/) and [Frobenius orbits](orbits/) for their build instructions. To update the combined lists from the evidence files, use the verifier's `--write` option. Rebuild the PDF from the notes, [TeX source](progressions.tex) and tables using Pandoc 3 and TeX Live with pdfLaTeX.
 
 ~~~sh
 python3 -B paper.py

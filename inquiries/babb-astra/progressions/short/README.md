@@ -152,13 +152,14 @@ collision. The second has hexadecimal inputs `4660348954239b13ed5c0`
 and `4660348954239b13ed552`. The verifier checks both successful
 masks in both dimensions. A failed lift has no implication for APN.
 
-The current generator supports $t\le8$ and the six listed field
-dimensions through 89. At $t=9,10$ the quotient degrees would be
-33,619,968 and 268,697,600. At $n=97,103$ the present 192-bit
-spacing in the polynomial multiplication would allow terms from
-different coefficients to overlap. The earlier suggestion to run
-these parameters with the existing binary therefore needs both
-a new field implementation and a larger search.
+The extended generator supports $t\le9$ and adds degree 103 with
+tail 189. For $t=9$ the quotient degree is 33,619,968. We use
+four 64-bit limbs per coefficient at $n=103$, since the unreduced
+product has degree up to 204. The first fold at bit 128 includes
+both upper limbs. In sparse reduction an entire block of high
+coefficients can be processed at once if its length is at most
+the gap between the two highest terms of the modulus. The terms
+produced by that block all lie strictly below it.
 
 ## Optional regeneration
 
@@ -180,10 +181,18 @@ The default build uses Euclidean polynomial division and is slow at
 $t=7,8$. For the full table we used a half-gcd based on the
 [moving-bit search](../../moving-bit/search.cpp) with GF2X for binary
 polynomial products and a 192-bit spacing between
-coefficients. The largest field degree in the generator is 89, so a
+coefficients. For the original six dimensions through 89 a
 product of field representatives has degree at most 176 and the
 coefficients remain disjoint. If GF2X is installed, the build command is
 
 ~~~sh
 g++ -std=c++20 -O3 -march=native -DWITH_GF2X search.cpp -lgf2x -o build/search
+~~~
+
+Compare products and block reductions against polynomial shift-and-add
+arithmetic on five fields, including the new degree 103, with
+
+~~~sh
+g++ -std=c++20 -O3 -march=native -DTEST_ARITHMETIC -DWITH_GF2X search.cpp -lgf2x -o build/test
+build/test
 ~~~

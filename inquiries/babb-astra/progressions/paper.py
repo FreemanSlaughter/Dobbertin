@@ -1,4 +1,4 @@
-"""Build the review PDF from the same seven proof notes and the verified CSVs."""
+"""Build the review PDF from the same proof notes and the verified CSVs."""
 from collections import defaultdict
 from pathlib import Path
 import os
@@ -19,7 +19,7 @@ def main():
     BUILD.mkdir(exist_ok=True)
     cases = read("coverage.csv")
     unresolved = read("remaining.csv")
-    direct = read("short/witnesses.csv") + read("orbits/witnesses.csv") + read("followup/gemini.csv") + read("followup/algebra.csv")
+    direct = read("short/witnesses.csv") + read("orbits/witnesses.csv") + read("followup/gemini.csv") + read("followup/algebra.csv") + read("campaign/witnesses.csv")
     lengths = defaultdict(list)
     for row in unresolved:
         lengths[row["n"]].append(row["t"])
@@ -35,7 +35,7 @@ def main():
         for row in sorted(direct, key=lambda r: (int(r["n"]), int(r["t"]))):
             print(" & ".join(row[field] for field in ("n", "t", "tail", "x", "y")), r"\\", file=out)
         print("}", file=out)
-    for topic in ("geometry", "newton", "cutoff", "parity", "short", "orbits", "followup"):
+    for topic in ("geometry", "newton", "cutoff", "parity", "short", "orbits", "followup", "campaign"):
         names = {"geometry": "geometry/flags.md", "cutoff": "geometry/cutoff.md"}
         path = ROOT / names.get(topic, topic + "/README.md")
         note = path.read_text()

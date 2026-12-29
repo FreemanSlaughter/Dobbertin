@@ -87,7 +87,7 @@ struct alignas(64) Stream {
 
 template<int n, U tail>
 class Progression {
-    static_assert(n >= 31 && n <= 79 && tail < 256);
+    static_assert(n >= 31 && n <= 89 && tail < 256);
     static constexpr W mask = (W(1) << n) - 1;
     static constexpr int bytes = (n + 7) / 8;
     static constexpr int stopbits = n < 50 ? 7 : n < 67 ? 13 : n < 76 ? 16 : 18;
@@ -100,7 +100,7 @@ class Progression {
     const U seed;
 
     static W reduce(Polynomial p) {
-        // n <= 79 and deg(tail) <= 7, so two folds suffice.
+        // n <= 89 and deg(tail) <= 7, so two folds suffice.
         W h = (p.lo >> n) ^ (W(p.hi) << (128 - n));
         W v = (p.lo & mask) ^ small_product(U(h), tail);
         if constexpr (n > 64) v ^= small_product(U(h >> 64), tail) << 64;
@@ -149,9 +149,10 @@ class Progression {
             b ^= r.b;
             c ^= r.c;
         }
-        W p = reduce(product<n>(x, a)), q = reduce(product<n>(b, c));
-        W delta = x ^ a ^ 1, epsilon = b ^ c ^ 1;
-        return reduce(product<n>(p, epsilon) ^ product<n>(q ^ epsilon, delta));
+        // Shift all other slots by x. The derivative is the product
+        // of the three shifted slots plus (x^2+x) times the slot sum.
+        W p = reduce(product<n>(x ^ a ^ 1, x ^ b ^ 1));
+        return reduce(product<n>(p, x ^ c ^ 1) ^ product<n>(square(x) ^ x, x ^ a ^ b ^ c));
     }
 
     inline W orbit(W x) const {
@@ -334,7 +335,7 @@ int main(int argc, char** argv) {
         std::cerr << "usage: parallel n t log2_steps [seed]\n";
         return 2;
     }
-    omp_set_num_threads(std::min(4, omp_get_max_threads()));
+    omp_set_num_threads(std::min(int(streams), omp_get_max_threads()));
     switch (n) {
     case 31: return !Progression<31, 9>(t, salt).run(bits);
     case 43: return !Progression<43, 89>(t, salt).run(bits);
@@ -343,8 +344,10 @@ int main(int argc, char** argv) {
     case 71: return !Progression<71, 43>(t, salt).run(bits);
     case 73: return !Progression<73, 29>(t, salt).run(bits);
     case 79: return !Progression<79, 29>(t, salt).run(bits);
+    case 83: return !Progression<83, 149>(t, salt).run(bits);
+    case 89: return !Progression<89, 105>(t, salt).run(bits);
     default:
-        std::cerr << "supported dimensions: 31 43 61 67 71 73 79\n";
+        std::cerr << "supported dimensions: 31 43 61 67 71 73 79 83 89\n";
         return 2;
     }
 }

@@ -50,7 +50,7 @@ def bits(n, e, U):
 
 
 def run():
-    filename = Path(__file__).resolve().parents[1] / "remaining.csv"
+    filename = Path(__file__).resolve().parents[1] / "campaign" / "input.csv"
     with filename.open() as f:
         rows = [(int(r['n']), int(r['t'])) for r in csv.DictReader(f)]
     count = tested = 0

@@ -52,6 +52,8 @@ factors certify each modulus.
 |71|43|16|
 |73|29|16|
 |79|29|18|
+|83|149|18|
+|89|105|18|
 
 There are 32 independent streams with eight lanes each. Every lane
 uses its own residue class of starting identifiers modulo 256.
@@ -76,8 +78,8 @@ SSSE3 and PCLMULQDQ. Leave assertions enabled. The optional seed
 is an unsigned decimal integer and defaults to zero. The preceding
 three arguments are $n$, $t$ up to sign, and the base-two logarithm
 of the total number of forward steps, from 8 to 40. Replay and
-startup checks are separate. The program caps the OpenMP team at
-four threads. Status 0 means a verified row, 1 means the budget
+startup checks are separate. The OpenMP team can now use all 32 streams. The derivative
+uses the [three-product identity](../campaign/README.md). Status 0 means a verified row, 1 means the budget
 ended, and 2 indicates invalid parameters.
 
 ~~~sh

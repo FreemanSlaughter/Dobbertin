@@ -15,6 +15,7 @@
 #include <ctime>
 #include <immintrin.h>
 #include <vector>
+#include <random>
 
 using U = __uint128_t;
 using W = std::uint64_t;
@@ -33,9 +34,9 @@ void hex(U x) {
 
 template <int N, int P> struct Field {
     static constexpr U mask = (U(1) << N) - 1;
-    // The third product limb has degree at most 2N-130. Fold it
+    // The product above bit 127 has degree at most 2N-130. Fold it
     // at degree 128, then fold the remaining high part at degree N.
-    static_assert(N > 64 && N <= 89 && P < 256 && int(std::bit_width(unsigned(P))) <= 2 * N - 128);
+    static_assert(N > 64 && N <= 113 && P < 256 && int(std::bit_width(unsigned(P))) <= 2 * N - 128);
     static U mul(U x, U y) {
         __m128i a = (__m128i)x, b = (__m128i)y;
         auto ell = _mm_clmulepi64_si128(a, b, 0);
@@ -43,6 +44,8 @@ template <int N, int P> struct Field {
         auto hi = _mm_xor_si128(_mm_clmulepi64_si128(a, b, 17), _mm_srli_si128(mid, 8));
         auto tail = _mm_cvtsi64_si128(P);
         auto h = _mm_clmulepi64_si128(hi, tail, 0);
+        if constexpr (N > 96)
+            h ^= _mm_slli_si128(_mm_clmulepi64_si128(hi, tail, 1), 8);
         auto z = _mm_xor_si128(ell, _mm_slli_si128(mid, 8));
         z = _mm_xor_si128(z, _mm_xor_si128(_mm_slli_epi64(h, 128 - N),
                                            _mm_slli_si128(_mm_srli_epi64(h, N - 64), 8)));
@@ -140,18 +143,59 @@ template <int N, int P> struct Field {
             v = mul(a, v);
         return f;
     }
+    // The next term below the leading monomial leaves a long gap.
+    // Thus the high coefficients in a whole block are final before
+    // reducing the block. Traverse its consecutive entries for each term.
+    static void update(U *dst, const U *src, int width, U factor) {
+        int i = 0;
+#if defined(__VPCLMULQDQ__) && defined(__AVX2__)
+        const auto b = _mm256_broadcastsi128_si256((__m128i)factor);
+        const auto p = _mm256_set1_epi64x(P);
+        const auto m = _mm256_broadcastsi128_si256((__m128i)mask);
+        for (; i + 2 <= width; i += 2) {
+            auto a = _mm256_loadu_si256((const __m256i*)(src+i));
+            auto mid = _mm256_clmulepi64_epi128(a,b,1) ^ _mm256_clmulepi64_epi128(a,b,16);
+            auto lo = _mm256_clmulepi64_epi128(a,b,0) ^ _mm256_slli_si256(mid,8);
+            auto hi = _mm256_clmulepi64_epi128(a,b,17) ^ _mm256_srli_si256(mid,8);
+            auto h = _mm256_clmulepi64_epi128(hi,p,0);
+            if constexpr (N > 96)
+                h ^= _mm256_slli_si256(_mm256_clmulepi64_epi128(hi,p,1),8);
+            auto z = lo ^ _mm256_slli_epi64(h,128-N)
+                        ^ _mm256_slli_si256(_mm256_srli_epi64(h,N-64),8);
+            auto q = _mm256_srli_epi64(_mm256_srli_si256(z,8),N-64);
+            auto v = (z & m) ^ _mm256_clmulepi64_epi128(q,p,0);
+            v ^= _mm256_loadu_si256((const __m256i*)(dst+i));
+            _mm256_storeu_si256((__m256i*)(dst+i),v);
+        }
+#endif
+        for (; i < width; ++i) dst[i] ^= mul(src[i],factor);
+    }
+
     static Poly square_rem(const Poly &a, const Sparse &lower, int deg) {
-        Poly r(2 * deg);
+        if (a.empty()) return {};
+        Poly r(2*a.size()-1);
         for (int i = 0; i < int(a.size()); ++i)
             r[2 * i] = sq(a[i]);
-        for (int i = deg - 2; i >= 0; --i) {
-            U c = r[deg + i];
-            if (!c)
-                continue;
-            for (auto &[j, v] : lower)
-                r[i + j] ^= mul(c, v);
+        int width = lower.empty() ? 1 : std::min(512,deg-lower.back().first);
+        assert(width>0);
+        for (int end = int(r.size())-deg; end>0;) {
+            int count = std::min(end,width);
+            end -= count;
+            const U *hi = r.data()+deg+end;
+            int first = 0;
+            while (first<count && !hi[first]) ++first;
+            if (first==count) continue;
+            if (count-first<10 || !hi[first+1]) {
+                for (int k = first; k<count; ++k)
+                    if (hi[k])
+                        for (auto &[j,v] : lower)
+                            r[end+k+j] ^= mul(hi[k],v);
+            } else {
+                for (auto &[j,v] : lower)
+                    update(r.data()+end+j, hi, count, v);
+            }
         }
-        r.resize(deg);
+        if (int(r.size()) > deg) r.resize(deg);
         trim(r);
         return r;
     }
@@ -173,8 +217,9 @@ template <int N, int P> struct Field {
         return a;
     }
 #ifdef WITH_GF2X
-    // Adapted from ../../moving-bit/search.cpp. Three 64-bit limbs per
-    // coefficient suffice here as the largest product degree is 176.
+    // Adapted from ../../moving-bit/search.cpp. Products have degree
+    // at most 2*N-2. Hence use four limbs for the step-nine field.
+    static constexpr int stride = N > 96 ? 4 : 3;
     static Poly product(const Poly &f, const Poly &g) {
         if (f.empty() || g.empty())
             return {};
@@ -189,10 +234,10 @@ template <int N, int P> struct Field {
             return out;
         }
         auto pack = [](const Poly &p) {
-            std::vector<W> z(3 * p.size());
+            std::vector<W> z(stride * p.size());
             for (int i = 0; i < int(p.size()); ++i) {
-                z[3 * i] = W(p[i]);
-                z[3 * i + 1] = W(p[i] >> 64);
+                z[stride * i] = W(p[i]);
+                z[stride * i + 1] = W(p[i] >> 64);
             }
             return z;
         };
@@ -204,7 +249,9 @@ template <int N, int P> struct Field {
             return U(_mm_clmulepi64_si128(_mm_cvtsi64_si128(v), _mm_cvtsi64_si128(P), 0));
         };
         for (int i = 0; i < int(out.size()); ++i) {
-            U z = U(c[3 * i]) ^ (U(c[3 * i + 1]) << 64) ^ (low_mul(c[3 * i + 2]) << (128 - N));
+            U upper = low_mul(c[stride * i + 2]);
+            if constexpr (stride == 4) upper ^= low_mul(c[stride * i + 3]) << 64;
+            U z = U(c[stride * i]) ^ (U(c[stride * i + 1]) << 64) ^ (upper << (128 - N));
             out[i] = (z & mask) ^ low_mul(W(z >> N));
         }
         return out;
@@ -343,8 +390,11 @@ template <int N, int P> struct Field {
         int deg = f.size() - 1;
         fprintf(stderr, "n=%d t=%d b=%lu deg=%d sparse=%lu\n", N, t, W(b), deg, lower.size());
         Poly r = {0, 1};
-        for (int j = 0; j < N; ++j)
+        for (int j = 0; j < N; ++j) {
             r = square_rem(r, lower, deg);
+            if (t>=9 && j%8==7)
+                fprintf(stderr, "square %d %.2fs\n",j+1,double(std::clock()-start)/CLOCKS_PER_SEC);
+        }
         r.resize(std::max<size_t>(r.size(), 2));
         r[1] ^= 1;
         fprintf(stderr, "squares %.2fs\n", double(std::clock() - start) / CLOCKS_PER_SEC);
@@ -373,10 +423,57 @@ template <int N, int P> struct Field {
         return false;
     }
 };
+#ifdef TEST_ARITHMETIC
+template<int N, int P> void test() {
+    using F = Field<N,P>;
+    std::mt19937_64 gen(23456);
+    auto random = [&](){return ((U(gen())<<64)^gen())&F::mask;};
+    auto slow = [](U x,U y){
+        U r = 0;
+        for (; y; y>>=1) {
+            if (y&1) r ^= x;
+            x <<= 1;
+            if (x>>N) x ^= (U(1)<<N)|P;
+        }
+        return r;
+    };
+    Poly a(510), b(131);
+    for (U &x : a) x = random();
+    for (U &x : b) x = random();
+    auto c = a;
+    F::update(c.data()+1,a.data(), int(a.size())-1,b[0]);
+    for (int i=1;i<int(a.size());++i) {
+        assert(slow(a[i-1],b[0])==F::mul(a[i-1],b[0]));
+        assert(c[i]==(a[i]^slow(a[i-1],b[0])));
+    }
+#ifdef WITH_GF2X
+    Poly prod(a.size()+b.size()-1);
+    for (int i=0;i<int(a.size());++i)
+        for (int j=0;j<int(b.size());++j)
+            prod[i+j] ^= slow(a[i],b[j]);
+    assert(F::product(a,b)==prod);
+    assert(F::fast_gcd(prod,a)==F::gcd(prod,a));
+#endif
+    for (int d : {131,192,456}) {
+        auto terms=F::terms(b);
+        Poly r(2*a.size()-1);
+        for (int i=0;i<int(a.size());i++) r[2*i]=slow(a[i],a[i]);
+        for (int j=int(r.size())-1;j>=d;--j)
+            for (auto [i,v]:terms) r[i+j-d]^=slow(r[j],v);
+        r.resize(d);
+        trim(r);
+        assert(F::square_rem(a,terms,d)==r);
+    }
+    printf("Degree %d passed.\n",N);
+}
+int main() {
+    test<67,39>(); test<79,29>(); test<83,149>(); test<89,105>(); test<103,189>();
+}
+#else
 int main() {
     int n, t, b;
     while (std::scanf("%d%d%d", &n, &t, &b) == 3) {
-        if (t < 1 || t > 8 || b < 2)
+        if (t < 1 || t > 9 || b < 2)
             return 2;
         bool ok = false;
         switch (n) {
@@ -398,6 +495,9 @@ int main() {
         case 83:
             ok = Field<83, 149>::solve(t, b);
             break;
+        case 103:
+            ok = Field<103, 189>::solve(t, b);
+            break;
         default:
             return 2;
         }
@@ -405,3 +505,4 @@ int main() {
             return 1;
     }
 }
+#endif

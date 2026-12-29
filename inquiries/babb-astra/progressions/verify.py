@@ -10,6 +10,7 @@ from math import gcd, isqrt
 from pathlib import Path
 
 from parity.verify import CASES
+from campaign.relations import DIGEST as CAMPAIGN_DIGEST
 
 ROOT = Path(__file__).resolve().parent
 SOURCE = "geometry/remaining.csv"
@@ -110,7 +111,6 @@ def main(write):
             methods[pair].append(name)
             direct.add(pair)
     assert all(p in direct for p in source if p[0] == 67 or p[1] <= 8)
-    print(f"Verified {len(direct)} explicit derivative collisions.")
 
     for a, b, c, u, v in records("followup/repeats.csv", "n,t,tail,x,y"):
         pair = int(a), int(b)
@@ -158,6 +158,28 @@ def main(write):
         assert "vertical" not in methods[n, t]
         methods[n, t].append("vertical")
 
+    prior = [p for p in source if not methods[p]]
+    assert hashlib.sha256((ROOT/'campaign/input.csv').read_bytes()).hexdigest()==CAMPAIGN_DIGEST
+    output("campaign/input.csv","n,t",prior,False)
+    assert len(prior)==39
+    extra = list(records("campaign/witnesses.csv","n,t,tail,x,y"))
+    jobs = list(records("campaign/jobs.csv","method,n,t,a,b,c"))
+    for (a,b,c,u,v), (method,jn,jt,x,y,z) in zip(extra,jobs,strict=True):
+        n,t,tail = int(a),int(b),int(c)
+        step = check_collision(n,t,tail,u,v)
+        assert (n,t) in prior and (n,t) not in direct and (a,b)==(jn,jt)
+        x,y,z = int(x),int(y),int(z)
+        if method=="gpu":
+            assert 24<=x<=47 and 0<=y<1<<64 and z==0
+        elif method=="skew":
+            assert x*t%n in (y,n-y) and gcd(x,n)==gcd(x,y)==1 and step==z
+        elif method=="univariate":
+            assert x==step and y==z==0
+        else:
+            raise AssertionError(method)
+        methods[n,t].append(method)
+        direct.add((n,t))
+    print(f"Verified {len(direct)} explicit derivative collisions.")
     remaining = [p for p in source if not methods[p]]
     print("By method, including overlaps:", dict(Counter(m for ms in methods.values() for m in ms)))
     print("By exact combination:", dict(Counter("+".join(ms) for ms in methods.values() if ms)))
