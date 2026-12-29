@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Counting on a derivative fiber square}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Counting on a derivative fiber square}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Counting on a derivative fiber square\par}
+\vspace{5pt}
+{\large\color{teal} Perverse cohomology and compression of four positions\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\qq}{\mathbb Q_\lambda}
+\newcommand{\pH}{{}^{\mathrm p}\!H}
+\newcommand{\pD}{{}^{\mathrm p}\!D}
+\newcommand{\ordc}{\mathcal O}
+\newcommand{\cT}{\mathcal T}
+A fractional Frobenius count on a derivative collision space
+typically inverts one Jacobian entry per row. We give a bound
+using only the equations for equality of the derivatives and
+the squaring relations. It remains valid if the fiber square
+has components of excess dimension. The key observation is
+that these components can affect only strata permuted in
+nontrivial cycles. A perverse cohomology sheaf gives the
+usual complete-intersection bound on the trace that remains.
+
+\section{Result}
+
+Let $U=\{0=u_0<u_1<\cdots<u_{w-1}=s\}$ consist of $w\ge3$
+integers. Fix a positive length $e$, let $n>e$ with
+$\gcd(n,e)=1$, and put $q=2^n$. Work over $k=\overline{\F}_2$.
+For lists of length $e$ extend $x_{i+e}=x_i^2$ for $i\ge0$.
+Define $f\colon\A^e\to\A^e$ by
+\[
+ f_i(x)=\prod_{u\in U}x_{i+u}+\prod_{u\in U}(1+x_{i+u}),
+ \qquad H_i(x)=\prod_{u\in U\setminus\{0\}}x_{i+u}
+                 +\prod_{u\in U\setminus\{0\}}(1+x_{i+u}).
+\]
+Let $D$ shift lists left by one, using the squared wrap, and
+put $R=D^n$. It acts on the affine fiber square
+\[
+                 V=\{(x,y): f(x)=f(y)\}.
+\]
+Let $c$ count the geometric components of dimension $e$
+fixed by $R$.
+
+\begin{theorem}\label{thm:count}
+For $m=w-1$ put
+\[
+ B=4^s m^e\!\!\!
+   \sum_{\substack{0\le j\le e\\ j\equiv e\bmod2}}
+                 [z^j](1-z)^{-2s}(1-(m-1)z)^{-e}.
+\]
+Then
+\[
+              |\#\Fix(R\mid V)-cq|\le B\sqrt q .
+\]
+If $V$ has a $D$-stable component meeting the open
+$\prod_i H_i(x)\ne0$ off the two graphs $y=x,x+\one$,
+then $c\ge3$. In this case, when $B^2<2^n$, the power
+on $\F_q$ with exponent $\sum_{u\in U}2^{u/e\bmod n}$
+is not almost perfect nonlinear.
+\end{theorem}
+
+Here the representatives in the exponent are nonnegative and
+less than $n$. A fixed list satisfies $D^{ne}x=x$, so has entries
+in $\F_q$. As $D^e$ is squaring, it is the list of successive
+$2^{e^{-1}\bmod n}$th powers starting at $x_0$. Conversely
+every $x_0\in\F_q$ gives one fixed list. Thus row zero tests
+a derivative collision in direction one, and the other rows
+then follow. Almost perfect nonlinearity (APN) would give just
+$2q$ ordered choices. By scaling a nonzero difference to one,
+this is also sufficient for APN.
+
+In weight four, evaluating the series at $t\in(0,1/2)$ gives
+\begin{equation}\label{eq:gauge}
+            B\le \left(\frac3{t(1-2t)}\right)^e
+                       \left(\frac4{(1-t)^2}\right)^s .
+\end{equation}
+For example, this gives a compression satisfying the size
+condition at every prime $n\ge7687$. The last section gives
+the argument and its extension to many composite degrees.
+The existence of the required extra component is a separate
+geometric question.
+
+\section{A bound without a dimension assumption}
+
+Use the middle perversity and $\qq$ coefficients at an odd
+prime $\lambda$. We give the perverse form of the affine
+bound of Wan and Zhang~\cite{wan}. The operators $\pH^i$
+denote perverse cohomology.
+
+\begin{lemma}\label{lem:perv}
+Let $X\subset\A^N$ be given by $r$ equations of positive
+degree bounds $d_1,\ldots,d_r$, $1\le r\le N$. Set
+$l=N-r$, $P=\pH^0({\qq}_X[l])$,
+$D_0=\prod_i d_i$ and
+$H_j=[z^j]\prod_i(1-(d_i-1)z)^{-1}$.
+Then
+\[
+ \sum_i\dim H^i_c(X,P)
+       \le [l\text{ odd}]+D_0
+             \sum_{\substack{0\le j\le l\\j\equiv l\bmod2}}H_j.
+\]
+There is no assumption that the dimension of $X$ equals $l$.
+\end{lemma}
+\begin{proof}
+Put $K={\qq}_X[l]$. First $K\in\pD^{\ge0}$. Start with
+the constant sheaf shifted by $N$ on the smooth ambient
+space and impose the equations successively. For a closed
+immersion $i$ defined by one equation, the functor
+$i^*[-1]$ preserves the perverse cosupport condition.
+Indeed the complementary immersion $j$ is affine. In the
+localization triangle $j_!j^*F\to F\to i_*i^*F$ the first
+two terms have cosupport when $F$ does, by affine vanishing.
+Thus the third term shifted by $-1$ has cosupport as well,
+and $i_*$ is perverse exact and conservative.
+
+For $b$ successive general affine hyperplanes write
+$i_b\colon X_b\hookrightarrow X$ for the resulting section.
+The complex $P_b=i_b^*P[-b]$ is perverse.
+Cosupport follows as above. For support, each ordinary
+cohomology support drops by at least one in dimension at
+each step or becomes empty, giving the required bounds
+after the shift. Since the cone of $P\to K$ lies in
+$\pD^{\ge1}$, its restriction shifted by $-b$ still lies
+in $\pD^{\ge1}$. Compact support Artin vanishing on $X_b$
+therefore gives
+\[
+               H^0_c(X_b,P_b)=H^{l-b}_c(X_b,\qq).
+\]
+
+For $b>0$ successive weak Lefschetz inequalities yield
+\[
+            \dim H^b_c(X,P)\le\dim H^0_c(X_b,P_b).
+\]
+Indeed on each affine section apply Deligne's general
+hyperplane theorem~\cite[Theorem 2.3.2]{wan} to the Verdier
+dual of its perverse sheaf and the immersion in projective
+space. In ordinary cohomology restriction is injective in
+degree $-1$ and an isomorphism below $-1$. Under duality
+the restriction of the dual shifted by $-1$ is the dual
+of the shifted restriction up to Tate twist. To see the
+generic purity used here, take the universal affine hyperplane
+with independent coefficients. Translation of its constant
+coefficient by the linear form in the original coordinates
+makes the universal pair a product with a coordinate
+hyperplane in the parameter space. The purity map for a
+complex from the original space is an isomorphism by
+the product formula. For general parameters this persists
+by generic base change for the ordinary direct image from
+the complementary open, using the localization triangle
+for supports. This proves the displayed inequality also
+for the step from degree two to one.
+
+Consequently the groups vanish for $l<b\le N$. For
+$b>N$ stop after $N$ cuts and use vanishing in positive
+degrees on a finite set. Negative degrees vanish by
+affine Artin vanishing. In the remaining range put $j=l-b$.
+Wan and Zhang~\cite[Theorem 4.2.1(i)]{wan} bound
+$\dim H^j_c(X_b,\qq)$ by
+\[
+   D_0[z^j]\frac{(1-z)^{r+j}}{\prod_i(1-d_i z)}
+                 -[j>0](-1)^j
+     =D_0\sum_{h=0}^j(-1)^{j-h}H_h-[j>0](-1)^j .
+\]
+Here $X_b\subset\A^{N-b}$ has the same degree bounds.
+The equality follows from
+$1-d_i z=(1-z)(1-(d_i-1)z/(1-z))$. Summing over $j$
+proves the lemma.
+\end{proof}
+
+\section{Where the fiber square has expected dimension}
+
+Take the open subset $\ordc\subset V$ where at least one
+of the following holds.
+\begin{enumerate}
+ \item all $H_i(x)$ are nonzero,
+ \item all $H_i(y)$ are nonzero,
+ \item both lists have every entry outside $\F_2$.
+\end{enumerate}
+All three opens are stable in both directions under $D$.
+\begin{lemma}\label{lem:pure}
+The open $\ordc$ is a pure local complete intersection
+of dimension $e$. Every $R$-fixed component of $V$ meets
+$\ordc$, and every $R$-fixed point belongs to $\ordc$.
+\end{lemma}
+\begin{proof}
+The Jacobian of $f$ is upper triangular with diagonal
+entries $H_i$, since every wrapped occurrence has zero
+differential. This proves smoothness of dimension $e$
+on each of the first two opens.
+
+On the third open put $v_i=x_i/(1+x_i)$. Here
+$H_i(x)=0$ is the equation
+$\prod_{u\in U\setminus\{0\}}v_{i+u}=1$. The matrix
+of exponents is $\sum_{u\in U\setminus\{0\}}T^u$, where
+$T$ shifts by one and appends twice the first entry.
+It is invertible over $\Q$. Indeed $T^e=2I$, and the
+polynomial sum is positive at $2^{1/e}$, whose minimal
+polynomial is $X^e-2$ by Eisenstein. Thus $p$ specified
+vanishings impose codimension $p$ when nonempty by Smith
+normal form on the torus, even if the monomial map has
+inseparable degree.
+
+Stratify by the exact vanishing sets on each list. Write
+$p_x,p_y$ for their sizes, and suppose $p_x\ge p_y$
+after interchange. The possible $x$ have dimension at most
+$e-p_x$. For a given $x$ each point of the stratum in
+$f(y)=f(x)$ has tangent dimension at most $p_y$ in that
+fiber, by the triangular submatrix on the nonzero diagonal
+entries. The stratum therefore has dimension at most $e$.
+The opposite lower bound on each component follows from
+the $e$ equations in dimension $2e$. Since $\ordc$ is open,
+this gives the local complete intersection assertion as well.
+
+On $V\setminus\ordc$ record the two sets of indices of
+vanishing $H_i$ and the four index sets with values zero
+or one in each list. Both vanishing sets are nonempty and
+at least one of the latter four is nonempty. Under $R$ the
+sets rotate by $n$, a single cycle on indices. An invariant
+pattern would have both vanishing sets full and one list
+constant zero or one. For that list all $H_i=1$, impossible.
+A fixed point or the generic point of a fixed component in
+the complement would give such a pattern.
+\end{proof}
+
+\section{The selected trace}
+
+Write $P=\pH^0({\qq}_V[e])$. On $\ordc$ it equals
+$\qq[e]$, by Lemma~\ref{lem:pure} and perverse exactness
+of restriction to an open. Indeed the cosupport condition
+in Lemma~\ref{lem:perv} combines with the support bound
+there. The actions of $D$ and $R$ are finite universal
+homeomorphisms since $D^e$ is squaring. Their pullbacks
+preserve the perverse structure by the equivalence of
+\'etale sites preserving dimensions and supports, so $P$
+inherits its equivariant structure from the constant sheaf.
+
+Select the eigenvalues algebraic over $\Q$ all of whose
+complex conjugates have modulus at most $\sqrt q$, and
+let $\cT$ be their trace with alternating signs in cohomology.
+Use fixed embeddings in $\overline{\Q}_\lambda$ and $\mathbb C$.
+This trace is additive on equivariant triangles. Selection is
+unchanged by multiplication by a root of unity.
+
+\begin{lemma}\label{lem:select}
+One has
+\[
+   \cT(R^*\mid R\Gamma_c(V,P))
+               =(-1)^e(\#\Fix(R\mid V)-cq).
+\]
+At least one eigenvalue on the left is discarded.
+\end{lemma}
+\begin{proof}
+First, on the complement of $\ordc$ use the exact patterns
+in the proof of Lemma~\ref{lem:pure}. Filter by the total
+number of recorded equalities, using the closed conditions
+that at least a given number hold. At each level the exact
+patterns give disjoint open and closed pieces. Every orbit
+has length $a>1$. In each degree of the cohomology of such
+an orbit, the action permutes the summands cyclically, so
+is conjugate to its own multiple by a primitive $a$th root
+of unity, by rescaling the summands. Both the full trace
+and the selected trace vanish. Hence both traces on $V$
+are those on $\ordc$ with constant coefficients and the
+shift by $e$.
+
+For clarity, apply the trace argument of~\cite{cycle,cheng}
+to $\ordc$ without the degree shift. For every $h\ge1$ the
+alternating trace of $(R^h)^*$ is the number of its fixed
+points on $\ordc$. Indeed take the closure in a product of
+projective lines. The shift extends to it and preserves
+the open and boundary in both directions. Fixed points are
+finite since $(R^h)^e$ is the $q^h$-power map. At each fixed
+point, pullback takes its maximal ideal into its square,
+since $n>e$ gives at least one squaring in every coordinate.
+The contracting local term theorem~\cite[Theorem 2.1.3]{varsh}
+therefore gives one on the open and zero at the boundary
+for extension by zero.
+
+The top cohomology has a line per geometric component of
+$\ordc$. One may remove intersections and singularities of
+the reduced components and their inverse images under the
+first $e$ iterates of $D$. Their union has smaller dimension
+and, starting with the full union of the bad loci defined
+over $\F_2$, is invariant in both directions. The remaining
+smooth dense opens are permuted. A component fixed by $R^h$
+has generic degree $q^h$ for this map, since the $e$th power
+has degree $q^{eh}$. Thus all top eigenvalues have absolute
+value $q$ and the top power sums are integers. At $h=1$ the
+top trace is $cq$ by Lemma~\ref{lem:pure}, since closure
+identifies the components on the open with the components
+of $V$ meeting it.
+
+Below the top, all signed power sums are therefore integers.
+All eigenvalues are nonzero since the $e$th power is
+Frobenius. In degree $j<2e$ the complex conjugates of an
+eigenvalue have common modulus $\rho=2^{nb/(2e)}$ for an
+integer $b\le j$, by Deligne's theorem~\cite{deligne}.
+Signed multiplicities are Galois invariant by the Vandermonde
+determinant applied to the eigenvalues and their conjugates.
+For the monic minimal polynomial $A(X)$ of degree $d$, complex
+conjugation gives
+\[
+                  X^d A(\rho^2/X)=A(0)A(X).
+\]
+A nonzero coefficient in degree $i$ implies
+$\rho^{2i}\in\Q$, hence $e\mid bi$ by coprimality.
+If the sum of conjugates is nonzero, use $i=d,d-1$ to
+obtain $e\mid b$ and so $b\le e$. All the discarded terms
+below top consequently cancel. At $h=1$ every fixed point
+is in $\ordc$ by Lemma~\ref{lem:pure}, proving the trace
+identity.
+
+Finally $c\ge2$. Both graphs are fixed irreducible closed
+subsets of dimension $e$ and meet the smooth open where
+all $H_i(x)$ are nonzero, for example at $x=0$. Thus they
+are components. Since the difference of the full and
+selected traces on $V$ is $(-1)^e c q\ne0$, some eigenvalue
+on $R\Gamma_c(V,P)$ must have been discarded.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Adjoin $s$ further entries in each list by $2s$ quadratic
+equations for the wrap. This is an isomorphic affine model
+of $V$. Each of the $e$ remaining row equations has degree
+at most $m$ by cancellation of the term of degree $w$.
+Apply Lemma~\ref{lem:perv} with $N=2e+2s$ and $r=e+2s$.
+It bounds the total cohomology dimension for $P$ by
+$B+[e\text{ odd}]$. The selected trace uses at most $B$
+eigenvalues by Lemma~\ref{lem:select}, proving the estimate.
+Any additional $D$-stable component meeting the indicated
+smooth open has dimension $e$, so $c\ge3$ under the stated
+hypothesis. Then $B^2<q$ forces more than $2q$ fixed points,
+as required.
+\end{proof}
+
+
+\section{Short multipliers coprime to the degree}
+
+In this section $w=4$. A support in $\Z/n$ has a compression
+$(e,U)$ if, after translation, its four positions are
+$u/e\bmod n$ for $u\in U$. Require $\gcd(n,e)=1$ and
+$0<u_1<u_2<u_3=s$ as above.
+
+\begin{proposition}\label{prop:geometry}
+For each row of the following table, suppose $n\ge n_0$
+and every prime factor of $n$ is at least $p$. In the
+first row assume instead that $n$ is prime. Every four-element
+support has a compression with
+\[
+ \gcd(e,u_1,u_2,u_3)=1,\qquad
+          A e+L s<n,\qquad B^2<2^n ,
+\]
+using the $A,L$ of the row and $B$ of Theorem~\ref{thm:count}.
+\[
+\begin{array}{rrrrr}
+\toprule
+ p&n_0& 1/t &10^4 A&10^4 L\\
+\midrule
+ n&7687&20&121178&42961\\
+ 157&24649&156&177780&40372\\
+ 151&29359&191&183552&40303\\
+ 149&31910&212&186532&40273\\
+ 139&59796&428&206664&40135\\
+ 137&73379&530&212806&40109\\
+ 131&234984&1804&248071&40032\\
+\bottomrule
+\end{array}
+\]
+In particular the second row covers all composite degrees
+with least prime factor at least $157$.
+\end{proposition}
+
+\begin{proof}
+Each row gives
+\begin{equation}\label{eq:two}
+        \left(\frac{3}{t(1-2t)}\right)^{20000}<2^{10000A},
+   \qquad
+        \left(\frac{4}{(1-t)^2}\right)^{20000}<2^{10000L}.
+\end{equation}
+Thus~\eqref{eq:gauge} applies once the linear inequality
+is proved. We include the volume computation, adapting
+the unrestricted argument of~\cite[Section 6]{reduction}.
+
+Translate the support to $\{0,i,j,k\}$. Put
+$\nu(x,y,z)=\max(0,x,y,z)-\min(0,x,y,z)$.
+This norm is a maximum of linear forms. Its unit ball
+has volume four. Partition according to the minimum and
+subtract it from the other three entries including zero
+when appropriate. Each region becomes a unit cube with
+absolute Jacobian one, up to boundaries.
+For the lattice
+\[
+ \Lambda=\{(h,x,y,z)\in\Z^4:
+         (x,y,z)\equiv h(i,j,k)\bmod n\}
+\]
+of determinant $n^3$, take the open symmetric convex body
+\[
+           A|h|+L\nu(x,y,z)<n,\qquad |h|<p .
+\]
+Its volume is
+\[
+  \frac8{L^3}\int_0^{\min(p,n/A)}(n-Ah)^3\,dh
+    =\frac{2n^4}{A L^3}
+       \left(1-\max(0,1-Ap/n)^4\right).
+\]
+For $p=n$ this exceeds $16n^3$ by $8AL^3<7687$.
+For each other row $n_0>Ap$ and
+\begin{equation}\label{eq:four}
+           n_0\left(1-(1-Ap/n_0)^4\right)>8AL^3 .
+\end{equation}
+The left side is nondecreasing in $n_0$ above $Ap$, by
+writing it as $Ap\sum_{i=0}^3(1-Ap/n_0)^i$.
+Again the volume exceeds $16n^3$.
+
+Minkowski's convex body theorem supplies a nonzero lattice
+point. If $h=0$ all the other entries would be multiples of
+$n$ of absolute value less than $n$. Thus, after negation
+if necessary, $0<h<p$ and $h$ is a unit modulo $n$.
+Ordering $0,x,y,z$ and subtracting the minimum gives the
+required positive numerators, with $s=\nu(x,y,z)$.
+They are distinct because $h$ is a unit. Take denominator
+$h$, then divide it and the numerators by their common
+divisor. This preserves the support up to translation
+and does not increase the cost. The resulting denominator
+$e$ is coprime to $n$ as required.
+
+The inequalities~\eqref{eq:two} and~\eqref{eq:four}
+are comparisons of explicit integers after clearing
+denominators. The accompanying \path{verify.py} checks
+all of them and expands the Betti series independently.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{deligne} P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980), 137--252.
+\bibitem{varsh} Y. Varshavsky, Lefschetz--Verdier trace formula and
+a generalization of a theorem of Fujiwara, \emph{Geometric and Functional
+Analysis} 17 (2007), 271--319.
+\bibitem{cheng} K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}
+{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$},
+arXiv:2612.01066v1 (2026).
+\bibitem{cycle} \emph{A cyclic trace bound for weight four},
+companion draft in \path{quartic-cycle-bound/}.
+\bibitem{reduction} \emph{Quadratic lifts of weight-four APN powers},
+companion draft in \path{weight-four-reduction/}.
+\end{thebibliography}
+\end{document}
