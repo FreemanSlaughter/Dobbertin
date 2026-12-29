@@ -7,7 +7,7 @@ import subprocess
 ROOT = Path(__file__).resolve().parent
 BUILD = ROOT / "build"
 BUILD.mkdir(exist_ok=True)
-for topic in ("README", "descent", "subfield", "projection"):
+for topic in ("README", "descent", "subfield", "ordered", "projection"):
     s = (ROOT / (topic+".md")).read_text()
     s = s.split("## Reproduction")[0].split("## Status of the inputs")[0]
     s = re.sub(r"\[([^\]]+)\]\([a-zA-Z0-9_-]*[./][a-zA-Z0-9./_-]*\)", r"\1", s)

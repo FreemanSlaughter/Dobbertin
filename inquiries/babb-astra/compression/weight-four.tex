@@ -39,7 +39,7 @@ preserving APN.
 Under the geometric inputs in the
 \href{\notesurl/inputs.md}{companion inventory}, for every
 \[
-                \boxed{n\ge20\,620\,000}
+                \boxed{n\ge9\,000\,000}
 \]
 $S$ is APN exactly when $3\nmid n$ and $S$ is a translate of
 $\{0,3,4,5\}$. The exponent of this support is $57$, a Kasami power.
@@ -61,7 +61,11 @@ common divisor in the cost. A shortest lattice vector and a neighboring
 basis vector then suffice.
 \item Section 4 orders the lifts and uses Babb and Gemini's projection
 theorem from index 23 on. For index 19 three short slopes require
-rounding on a specified side. This yields the stated bound.
+rounding on a specified side. This gives the earlier cutoff of
+$20\,620\,000$.
+\item Section 5 shortens the grid argument and applies the weighted
+lift theorem. A directed choice of the companion vector handles
+twelve negative slopes at index 19. This gives the stated cutoff.
 \end{enumerate}
 \subsection*{Scope and verification}
 The result concerns only binary weight four. The
@@ -76,6 +80,8 @@ geometric theorems. The full claim is conditional on the cited drafts.
 \input{build/descent.tex}
 \clearpage
 \input{build/subfield.tex}
+\clearpage
+\input{build/ordered.tex}
 \clearpage
 \input{build/projection.tex}
 \end{document}

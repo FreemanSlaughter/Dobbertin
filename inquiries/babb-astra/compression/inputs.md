@@ -60,7 +60,7 @@ residue class. The same paper gives the subfield restriction for signed
 relations and the ordering of the lifts. It gives $33\,000\,000$ with
 its own estimates. We reran the checks of 1,643 ratios, 795,924
 multiplier windows, 360,000 subfield examples and 320 prime steps.
-Our [calculation](projection.py) checks the different constants used
+Our [earlier calculation](ordered.py) checks the different constants used
 here, including ordered lifts with multiplier at most 98. Without this
 large-index theorem the earlier [ten-billion argument](descent.md)
 still applies.
@@ -68,8 +68,20 @@ still applies.
 Babb and Gemini's [weighted-degree bound](https://git.cypherstack.com/math-research/dobbertin/src/commit/dc4ff1a95b6e03e513d6f7a3508508544b71f34d/inquiries/babb-gemini/quartic-prime-bound/prime.tex)
 gives the current comparison for primes, including every entry of
 our residual list. We reran its 400 coefficient checks, 96 chamber
-and symmetric-polynomial checks, and volume estimates. The uniform
-cutoff here does not depend on the weighted-degree theorem.
+and symmetric-polynomial checks, and volume estimates. The nine-million
+cutoff uses their subsequent [weighted lift paper](https://git.cypherstack.com/math-research/dobbertin/src/commit/28034a2e1da7bc5fefedc0ff8bf58f9e44816608/inquiries/babb-gemini/quartic-weighted-lifts/weighted.tex),
+Theorem 1(1b), (2), (3) and Corollary 2. These results use the
+weighted-degree count, the component constructions for pairs and
+adjacent carries, and the length-one point estimate from the Kasami
+lift paper. In particular the positive sign in (4) is used only for
+an adjacent carry. The two-pair case at index 19 is handled separately.
+We reran the checks of 250,560 matrices over the field of order four,
+1,088 spaces of differentials, 50,362 block transfers, 893,952 count
+patterns, 1,524 integer determinants and 1,728 shift permutations.
+The [signed lift calculation](projection.py) verifies the revised
+constants independently. The new projection argument uses the
+earlier paper's method and gives its own bounds for the prescribed
+multipliers. It does not require the numerical result of its Theorem 2.
 
 ## Verification record
 

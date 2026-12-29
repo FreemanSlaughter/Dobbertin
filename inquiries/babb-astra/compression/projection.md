@@ -1,143 +1,226 @@
-# A cutoff of 20,620,000 by ordering the lifts
+# A cutoff of nine million by signed approximation
 
-**Conditional theorem.** With the geometric inputs of Section 2 and
-the large-index part of Theorem 2 of Babb and Gemini's
-[projection paper](https://git.cypherstack.com/math-research/dobbertin/src/commit/124dadba15a8af67e312d4ac3400ccb0a9c82824/inquiries/babb-gemini/quartic-projection/projection.tex),
-the same classification holds for every
+**Conditional theorem.** Assume the geometric and lifting results of
+Section 2, the compression criterion of Section 1 and Theorem 1 of
+Babb and Gemini's [weighted lift paper](https://git.cypherstack.com/math-research/dobbertin/src/commit/28034a2e1da7bc5fefedc0ff8bf58f9e44816608/inquiries/babb-gemini/quartic-weighted-lifts/weighted.tex).
+For $n\ge9\,000\,000$ the weight-four APN supports are exactly the
+translations of $\{0,3,4,5\}$ when $3\nmid n$. There are none when
+$3\mid n$.
+
+Keep the ordering of Section 4. We prove the needed projection estimate
+here, using the idea of prescribed residues from
+[Babb and Gemini](https://git.cypherstack.com/math-research/dobbertin/src/commit/124dadba15a8af67e312d4ac3400ccb0a9c82824/inquiries/babb-gemini/quartic-projection/projection.tex).
+The numerical bounds of Section 4 are no longer needed. At the first
+exceptional level $pm$, the predecessor $m$ satisfies
+
+| Index $p$ | Sufficient bounds on $m$ |
+|---|---|
+| $3,5,7,11,13$ | $m>1300p^2$, $m>200p^3$ and $m>291p^3$ if $p=3$ |
+| $17$ | $m>1300p^2$ and $m>97p^3$ |
+| $19$ | $m>1300p^2$ and $m>69p^3$ |
+| $23\le p\le89$ | $m\ge1120p$ |
+
+Indeed $n/m\le98$ has least prime divisor $p$, so is at most $93,95,91$
+at $p=3,5,7$ respectively, and equals $p$ for $p\ge11$.
+In particular $69\cdot19^4=8\,992\,149$ and
+$1120\cdot89^2=8\,871\,520$. Section 2 excludes the quadratic step,
+Kasami lifts and all one-bit splits. The two remaining patterns are
 $$
-                          n\ge N=20\,620\,000 .
+ \mathrm{I}:\{0,Am,t,t+Bm\},\qquad
+ \mathrm{II}:\{0,Am,1+Bm,t\}
 $$
-That paper obtains $33\,000\,000$. The two main changes here are
-to start with the 98-multiplier cover, and to choose the side of the
-rounding at three signed slopes of index 19. The projection paper
-also gives the subfield step in Section 3, with the cost $C$.
+with $p\nmid A$ and, in I, $p\nmid B$ and $\gcd(t,m)=1$.
 
-## The index budget
+## Two numerical tests
 
-Repeat Section 2 with the prime factors of $g$ in nondecreasing order,
-as in the projection paper. At the first exceptional level $pm$, the
-integer $r=n/m$ is at most 98 and its least prime divisor is $p$.
-In particular $r=p$ for $p\ge11$. We have $p\le89$, and index two
-is impossible. At every odd index $m\ge H_p$, where
+For $xy\ne0$ and $xt\equiv y\bmod m$ put $D(x)=p^{v_p(\gcd(x,m))}$.
+By the subfield argument of Section 3 and the weighted lift paper,
+either pattern fails APN if
 $$
- H_p=\begin{cases}
- 200\,000 & p=3,5,7,\\
- 200p^3+1 & p=11,13,17,\\
- N/19 & p=19,\\
- 2000p & 23\le p\le89 .
- \end{cases}
+ pD(x) F(x,y)<m,\qquad F(x,y)=12.115|x|+4|y|.                 \tag{3}
 $$
-Indeed $98\cdot200\,000<N$, $17(200\cdot17^3+1)<N$ and
-$2000\cdot89^2<N$. The Kasami and one-carry steps of Section 2
-need only $m>63p$. This leaves the two patterns in that section.
-For $p\ge23$ apply the projection paper's Theorem 2. It uses a
-multiplier in a prescribed nonzero residue class to put both pairs
-in one interval. The rest of this section handles $p\le19$.
-
-## Small orders and the lattice
-
-Use $q=m/\gcd(t,m)$ as before. For $p<19$ we have $m>200p^3$.
-Thus $q\le5p$ implies $m>8pq^2$ and the small-order argument of
-Section 2 applies. In that argument only $q\le5p$ and $M=m/q>8pq$
-are needed. At the larger endpoint $q'=p^2$ can also occur at
-$p=5$, explicitly included in the prime-power input.
-
-At $p=19$ use $q\le22p/5$ instead, since $8p(22p/5)^2<N/p$.
-For $22p/5<q\le5p$ use the signed inverse of Section 3 with
-$z=1/128$. The corresponding bound is
+In II, for $xy>0$ one can instead use
 $$
-                 30p(5p)/m+4.05/4.4<1.
+ F_+(x,y)=|x|\big(4.115+4\log_2(3+2^{|y/x|})\big).           \tag{4}
 $$
-The pair pattern always has $q=m$. We may assume $q>5p$ below.
+To check the substitution put $d=\gcd(x,m)$, $h=d/D(x)$ and
+$m'=m/h$. Both tests imply $m'>5$ and $0<|y|<m$. As in Section 3,
+the restricted labels in degree $pm'$ are distinct or give the
+excluded cubic. The required units modulo $p$ persist. Apply
+Corollary 2 of the weighted lift paper to $(x/h,y/h)$, or its
+Theorem 1(2) to $\ell=|x|/d$ and $u=|y|/d$ with base $M=m/d$
+and divisor $D(x)$. Indeed $\ell t\equiv u\bmod M$ in (4) and
+$\gcd(\ell,M)=1$. These substitutions give (3) and (4).
 
-Take $v=(x,y)$ and $T$ as in Section 3. The ball for this norm
-has area $4\int_0^{T/5}(T-s)\,ds=18T^2/25$. Applying Minkowski
-to its interior gives $T\le\sqrt{50m/9}$. Put $c=192/25$.
-We have $C(v)\le cT$ and $m>2200p^2$. Consequently $x\ne0$,
-and if $y\ne0$ and $D(x)=1$ the test $pC(v)<m$ already suffices.
-Here $D(x)$ denotes the $p$-part of $\gcd(x,m)$.
-
-For $y\ne0$ we may therefore assume $p\mid x,y$. If $p<19$ then
-$T\ge26p$. Indeed, otherwise $D(x)\le|x|<26p/5$, hence
-$D(x)\le5p$. For $p\ge7$ this forces $D(x)=p$ and
-$pD(x)C(v)<26cp^3<200p^3$. For $p=3,5$ even
-$26c\cdot5p^3<200\,000$. Either would give a contradiction.
-
-## Longer vectors
-
-Use the companion point $w_*$ of Section 3. As in the projection
-paper, write $w=w_*+uv$ where $u$ ranges over a real translate of
-the integers. We have $\det(v,w)=m$. Whenever $p\mid x$, every
-choice has first coordinate prime to $p$.
-
-* If $y=0$, then $T\ge25p+5$. Choose between the two adjacent
-  translates as in Section 3 to ensure $|u|\le1$ and first
-  coordinate prime to $p$. The second coordinate stays nonzero.
-  Now $C(v)=24T/5$.
-* If $y\ne0$ and $T<\sqrt{2m}$, take $|u|\le1/2$. This keeps the
-  second coordinate nonzero since $|(w_*)_2|\ge m/T>T/2$.
-* Otherwise, for $y\ne0$ take $|u|\le1$, avoiding the single
-  possible zero of the second coordinate.
-
-In these cases we obtain, respectively,
+For an integer multiplier $h\ne0$ in degree $L$, an arc of integer
+length $s$ is sufficient for compression if
 $$
- \frac{pC(w)}m\le p\left(\frac{24}{T}+\frac{K T}{m}\right),
- \qquad K=24/5,\ c/2,\ c.
+                        24|h|+4.01s<L.                       \tag{5}
 $$
-For $y\ne0$ treat here $T\ge26p$ for $p<19$ and $T\ge25p$ for
-$p=19$. Convexity reduces the comparisons to the following endpoints.
-At $\sqrt{Bm}$ with $B=2,50/9$ even the square of the bound with
-$K=c$ is at most $(576/B+48c+c^2B)/2200<1$. At the lower endpoints
-use $m\ge H_p$. For the horizontal case
+This follows from Section 1 with its series parameter $1024$.
+Reverse the arc for negative $h$, take $f=\gcd(h,L)$ and assume
+the marks are distinct. Dividing the differences and $|h|$ by $f$
+gives a unit denominator in degree $L/f$, where the original labels
+are still distinct. Remove any remaining common factor.
+By Section 1 an APN example restricts to a Kasami translate.
+This is impossible if two labels coincide modulo some divisor
+greater than five of $L/f$.
+
+## Small order at the lower indices
+
+Let $q=m/\gcd(t,m)$. In I we have $q=m$. For II and $p\le19$,
+suppose $q<5p$ and put $M=m/q$. The argument of Section 2 uses
+the prime case for $M>8p$, the prime-power case for
+$M>8p\,p^{v_p(q)}$ if $p\mid q$, and the two-prime case for
+$M>8p r$ with a prime $r\mid q$ if $p\nmid q$ and $q>1$.
+At $p\le13$ these follow from $m>200p^3$. The case $p=5,q=25$
+is absent by strictness.
+
+At $p=17,19$ the first bound holds, the second follows from
+$p^{v_p(q)}=p$ when $p\mid q$, and the third holds for $r\le5$.
+Suppose we need the two-prime case with $r\ge7$. Recall the last
+paragraphs of Section 2. In degree $L=prM$, after translation the
+actual positions are
 $$
- \frac{24p}{25p+5}+\frac{24p(25p+5)}{5H_p}<1
+                   0,\quad 1,\quad uM,\quad vM,
 $$
-by substitution for the seven primes. In the second case put
-$k=26$ for $p<19$ and $k=25$ for $p=19$. Then
-$24/k+ckp^2/(2H_p)<1$. This finishes all but the short nonhorizontal
-vectors at index 19.
-
-## Three directed roundings
-
-Take $p=19$, $T<25p$, $x>0$ after reversing the vector if necessary.
-Set $a=x/p$, $b=|y|/p$. These are positive integers with $a\le4$
-and $a+b\le24$. Thus $D(x)=p$. The following replacements for
-$C_1$ in (2) follow from the degree lists of Section 3. We give
-them for arbitrary nonzero coordinates $X,Y$.
-
-| Sign of $XY$ | $z$ | Cost |
-|---|---:|---|
-| Positive | $1/17$ | $18.89\lvert X\rvert+4.35\max(\lvert X\rvert,\lvert Y\rvert)$ |
-| Negative | $1/17$ | $19.59\lvert X\rvert+4.35\max(\lvert X\rvert,\lvert Y\rvert)$ |
-| Positive | $1/10$ | $18.21\lvert X\rvert+4.61\max(\lvert X\rvert,\lvert Y\rvert)$ |
-
-For the negative sign the cost also bounds that of the two-pair
-pattern after exchange, by the first row. After removing a factor
-$p$, the first two rows give at most $150.12$ for $a\le3$, at most
-$156.66$ for $a=4,b\le18$, and $158.21$ for $(a,b)=(4,19)$
-with positive sign. In each case the test on $v$ holds since
+where $u,v$ have orders $p,r$ modulo $pr$. This uses the carry
+argument in degree $pM$ to force the distinguished label to be $1$.
+Take $h$ coprime to $pr$ with $hu\equiv r$, $hv\equiv p\bmod pr$
+and $|h|\le pr/2$. Indeed the first congruence specifies a unit
+modulo $p$ and the second a unit modulo $r$. If the sign is
+negative, the mark $h$ lies just to the left of zero. Thus the
+span is at most $\max(p,r)M+|h|$.
+Here $M>1000$ and $2M>5pr$ by $m>69p^3$ and $q<5p$.
+The marks are distinct and
 $$
-             158.21\cdot19^4=20\,618\,085.41<N.
+       (24|h|+4.01s)/L\le28.01/(2M)+4.01/7<1.
 $$
+Since $f=\gcd(h,L)\mid M$ and $M/f>5$, the two labels
+$0,uM$ give the contradiction after (5).
 
-For the other three signed slopes, choose the translate on the side
-that reduces the absolute value of the first coordinate. Write
-$y=\epsilon bp$ with $\epsilon=\pm1$, $W=m/T$, and take
+## A grid with a prescribed residue
+
+By the smallest circular gap among the first $5p$ multiples
+of $t/m$, and cancellation of a common factor, choose
 $$
- w_*=(-\epsilon,1)W,\qquad w=w_*+uv,\qquad 0\le\epsilon u<1 .
+ 1\le d<5p,\quad \gcd(d,k)=1,\qquad r=dt-km,\quad |r|\le m/(5p).
+                                                               \tag{6}
 $$
-Then $|w_1|=W-4p|u|>0$ and $w_2=W+bp|u|$. Indeed
-$m>(24p)^2$. This time $D(w_1)=1$.
+Always $q\ge d$. Otherwise the distance of $t/m$ from $k/d$
+is at least $1/(qd)$, contradicting (6).
 
-* For $b=20$ and either sign, $T=24p$. The increase in $C_1$ is
-  at most $(20\cdot4.8-4\cdot18.8)p=20.8p$. Hence
-  $pC_1(w)/m\le23.6/24+20.8p^2/m<1$.
-* For $b=19$ and $\epsilon=-1$, $T=23p$ and both entries of
-  $w$ are positive. The last cost row increases by at most
-  $(19\cdot4.61-4\cdot18.21)p=14.75p$. Thus the ratio is at most
-  $22.82/23+14.75p^2/m<1$.
+We treat both patterns at $p\ge23$, and I also at $p=19$.
+For $p\ge23$ we have $d\ge9$. Indeed $d\le8$ implies $D(d)=1$.
+If $r\ne0$, (3) applies since $12.115\cdot8p+4m/5<m$.
+If $r=0$, then $q=d$ and the small-order argument of Section 2
+applies since $m>8p\cdot8^2$. In I at $p=19$ we have $d\ge20$.
+Here $q=m$, and $d\le19$ would give
+$12.115\cdot19p^2+4m/5<m$ even with $D(d)=p$.
 
-This proves the conditional theorem. The [exact checks](projection.py)
-cover 231 ascending steps, all endpoint and degree estimates, and
-the 172 signed slopes. The argument leaves the smaller dimensions
-outside the ranges of Section 1 for further work.
+Choose $c\ne0\bmod p$ so the centered residues $a,b$ of $cA,cB$
+satisfy
+$$
+ \begin{array}{ll}
+ \mathrm{I}:&\max(|a|,|b|)/p\le R,\qquad
+ R=4/23\ \text{or }4/19\text{ at }p=19,\\
+ \mathrm{II}:&R=\operatorname{span}\{0,a,b\}/p\le5/23 .
+ \end{array}
+$$
+This finite check tries every nonzero $a$ for each $B/A$.
+Use $d$ consecutive integers $j$ with $|j+c/p|\le d/2$
+and put $h=c+pj$. Thus $0<|h|<5p^2/2<m/5$.
+The points
+$$
+      z_j=\frac{ht}{pm}=(j+c/p)\frac{k}{d}
+                         +(j+c/p)\frac{r}{dm}\pmod1
+$$
+differ from a regular grid by at most $1/(10p)$.
+They are distinct by $q\ge d$.
+
+In I choose a grid point nearest to $(a-b)/(2p)$.
+The pairs $(0,a/p)$ and $(z_j,z_j+b/p)$ have midpoint distance
+at most $1/(2d)+1/(10p)$ after lifting. Their total span divided by
+the circumference is at most $R+1/(2d)+1/(10p)$.
+The pairs cannot meet since $q=m>|h|$.
+
+In II use the two grid points nearest the midpoint of
+$\{0,a/p,b/p\}$. At most one choice has $q\mid h$.
+Indeed if $p\mid q$ neither does, and otherwise two choices would
+have indices differing by a multiple of $q$. Thus one $z_j$
+avoids both $0,a/p$. Its distance to the midpoint is at most
+$1/d+1/(10p)$. Move the third mark by $h/(pm)$, so that the
+normalized span is at most
+$$
+          \max(R,R/2+1/d+1/(10p))+|h|/(pm).
+$$
+This shifted mark avoids the first two since $0<|h|<m$.
+A tie with $z_j$ means $t\equiv1+Bm\bmod pm/f$ for
+$f=\gcd(h,m)$, giving the excluded cubic of Section 3.
+
+Both span bounds imply (5) on substituting the indicated lower
+bounds on $d,m$. Since $p\nmid h$, we have $\gcd(h,pm)=f\mid m$
+and $m/f>5$. The labels $0,Am$ give the required tie modulo $m/f$.
+
+## A directed companion at a short rational slope
+
+It remains to handle $p\le17$, and II at $p=19$. With (6) we can
+assume $q\ge5p$ and $r\ne0$. Write $H=m/p^2>1300$.
+If $D(d)=1$, (3) follows from $5\cdot12.115/H+4/5<1$.
+Otherwise $p\mid d,r$ and we have
+$$
+    v=(d,r)=(pa,\epsilon pb),\qquad
+    1\le a\le4,\quad 1\le b\le H/5,\quad \epsilon=\pm1.
+$$
+The relation lattice has basis $(1,t),(0,m)$ and determinant $m$.
+Since the coordinates of $v$ in that basis are $(d,-k)$, it is
+primitive. Choose a lattice vector $w$ with $\det(v,w)=m$.
+Its first coordinate is a unit modulo $p$, by the determinant in
+basis coordinates. All choices differ by integral multiples of $v$.
+
+For $b\ge13$ choose the translate
+$$
+       w=(-\epsilon m/(pb),0)+\epsilon\lambda v,\qquad 0<\lambda\le1.
+$$
+Both coordinates are nonzero because $m/(pb)\ge5p>pa$.
+Now $pF(w)/m\le12.115/b+4b/H<1$. The function is convex on
+$[13,H/5]$ and the strict inequality holds at both ends.
+This proves (3).
+
+Suppose $b\le12$. Then $F(v)<97p$ and $D(d)=p$ except possibly
+$D(d)=9$ at $p=3$. The table proves (3) for $p\le17$.
+At $p=19$ we use only II. We need a coefficient below 69 after
+removing one $p$ from $F(v)$ or $F_+(v)$.
+
+* For positive sign, (4) gives
+  $a(4.115+4\log_2(3+2^{b/a}))<69$ except at $(4,12)$.
+  There $\gcd(d,m)=\gcd(d,r)=4p$ by (6). Restrict by the
+  prime-to-index factor four as in (4). With $\ell=1,u=3$
+  the sharper degree-one bound of the weighted lift paper needs
+  $2^{m/(4p)}>(3/2)11^{4p^2}$. This holds since $m>69p^3$.
+* For negative sign, (3) works whenever $12.115a+4b<69$.
+  For all remaining negative slopes take $w$ with
+  $x=pw_1/m$ in the indicated interval. Then
+  $pw_2/m=(1-bx)/a$.
+
+| $a$ | $b$ | Interval for $x$ |
+|---:|---:|---:|
+| 2 | 12 | $[1/16,1/13]$ |
+| 3 | 9 through 12 | $[1/19,1/18]$ |
+| 4 | 6 through 12 | $[1/32,1/25]$ |
+
+The spacing is $a/H$, less than each corresponding interval length.
+Both coordinates are positive. To apply (4) with $D(w_1)=1$, we need
+$$
+       x\left(4.115+4\log_2(3+2^{(1-bx)/(ax)})\right)<1 .
+$$
+The left side is convex. Indeed $g(u)=\log_2(3+2^u)$ has $g''>0$
+and $xg(1/(ax)-b/a)$ has second derivative $g''(1/(ax)-b/a)/(a^2x^3)$.
+At an endpoint $1/j$ the test is
+$3+2^{(j-b)/a}<2^{(j-4.115)/4}$. All 24 endpoint checks pass.
+This exhausts (6) and proves the conditional theorem.
+
+The [integer verifier](projection.py) checks all 231 ordered steps,
+the small-order inequalities, 1,774 ratios, the coefficient 4.115
+and every signed slope in the final rectangle. It rounds radicals
+up by bisection on integers before clearing denominators.

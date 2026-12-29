@@ -2,11 +2,13 @@
 
 [Read the paper](weight-four.pdf) · [All large dimensions](projection.md) · [Descent](descent.md) · [Subfield restriction](subfield.md) · [Lift inputs](inputs.md)
 
-**Proposed classification for every $n\ge20\,620\,000$.** Assuming
+**Proposed classification for every $n\ge9\,000\,000$.** Assuming
 the [cited inputs](inputs.md), a four-position support is APN exactly
 when $3\nmid n$ and it is a translate of $\{0,3,4,5\}$. The
-[final estimate](projection.md) combines the circle cover with Babb
-and Gemini's large-index projection theorem. The [earlier descent](descent.md)
+[final estimate](projection.md) uses a prescribed multiplier at larger
+indices and directed lattice rounding with weighted lift costs at
+smaller indices. The [previous estimate](ordered.md) gives
+$20\,620\,000$ without the new weighted lift bound. The [earlier descent](descent.md)
 gives $n\ge10\,000\,000\,000$ without the large-index estimate.
 
 **Proposed consequence for weight four.** Write $n=2^j m$, $m$ odd.
@@ -234,6 +236,7 @@ g++ -std=c++17 -Wall -Wextra -O3 circle.cpp -o build/circle
 python3 -B verify.py
 python3 -B descent.py
 python3 -B subfield.py
+python3 -B ordered.py
 python3 -B projection.py
 ~~~
 
