@@ -2,6 +2,24 @@
 
 The general Dobbertin conjecture remains open. The updated notes use the repository through revision `32ce757` and the CypherStack progression draft at `ac0276f`. The moving-bit and closing-polynomial notes use revision `7e480dd` and the unfinished Mythos experiments. The original two-block and rank notes use revision `1f71b95`.
 
+## General Dobbertin conjecture: suborbit criteria and structural obstructions
+
+[Read the synthesis](general/) · [Verification script](general/check_general.py)
+
+For the general conjecture (which remains open), this note proves a
+suborbit obstruction for thin signed-secant cosets with nondiagonal
+flip kernel ($\dim_{\mathbb F_2}W\ge2$): inner shifts ($h\in P$),
+doubly transitive projected groups on $N\ge2$ letters (without local
+valuation restrictions), and groups with any unique subdegree always
+admit a shift-stable collision component. This contrasts
+$\mathrm{AGL}_1(9)$ ($1+8$, no thin coset) with the Welch/Niho
+projected group $S_3\wr S_2$ ($1+4+4$, outer swap gives exact thin
+lifts of flip ranks 8 and 9). It also certifies the exponential
+Weil-window template entropy gap, explicit weight-five circle-cover
+obstructions through prime 401 alongside the measure bound
+$H\ge4^{w-1}/w$, and full moment-rank $W(d)$ censuses in prime degrees
+7, 11 and 13.
+
 ## Weight four in large dimensions
 
 [Read the paper](compression/weight-four.pdf) · [Circle cover](compression/) · [Final estimate](compression/projection.md) · [Descent](compression/descent.md) · [Lift inputs](compression/inputs.md) · [Welch split review](review/welch-split.md) · [Weight-four inputs review](review/weight-four-inputs.md) · [244 exceptions to one size test](compression/remaining.csv)
@@ -61,6 +79,7 @@ For the moving-bit and closing-polynomial results use [these checks](moving-bit/
 
 ```sh
 sha256sum -c SHA256SUMS
+python3 -B general/check_general.py
 python3 -B review/moving_check.py
 python3 -B review/check_welch.py
 python3 -B review/check_vertical.py
