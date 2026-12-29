@@ -1,0 +1,60 @@
+\section{Classification at every moving position}
+\begin{corollary}\label{cor:minus-all}
+Suppose $m\ge3$ is odd, $0\le b<n$, $\gcd(n,210)=1$, and
+\[
+ n>32\log_2(2m+16).
+\]
+Then $X^{m-2^b}$ on $\F_{2^n}$ is APN precisely when at least one of the following holds.
+\begin{enumerate}
+\item The signed odd part of $m-2^b$ is $-1$, $2^j+1$ or $2^{2j}-2^j+1$.
+\item $b=n-1$ and $2m-1$ is $2^j+1$ or $2^{2j}-2^j+1$.
+\item $2b>n$, $m=2^{2b-n}+1$ and $\gcd(b,n)=1$.
+\end{enumerate}
+In the first two tests every index $j$ must be positive and coprime to $n$. The signed odd part is obtained by removing the largest power of two dividing the integer, retaining its sign.
+\end{corollary}
+
+\begin{proof}
+Multiplying an exponent by a power of two preserves APN. Thus the first two tests give standard inverse, Gold or Kasami powers after rotation. In the third test $2^{2b-n}\equiv 2^{2b}\bmod(2^n-1)$, giving a Kasami power directly.
+
+Conversely assume the power is APN. Use $M=m+8$ and $A,\alpha,\beta$ from~\eqref{eq:closed-cost} and consider the lattice
+\[
+ \{(h,hb-kn):h,k\in\mathbb Z\}
+\]
+of covolume $n$. The symmetric convex body
+\[
+ |x|<9,\qquad \alpha|x|+\beta|y|<n
+\]
+has area greater than $4n$. Indeed when $n\le9\alpha$ the area is $2n^2/(\alpha\beta)$ and $n>32A>2\alpha\beta$. For $n>9\alpha$ the area is $4(9n-81\alpha/2)/\beta$, which suffices since $\beta<9/2$. By Minkowski's theorem there is a nonzero lattice point inside. Its first coordinate cannot be zero, as $|y|<n$. Change sign and divide the two integer coefficients by their common divisor. This gives
+\[
+ 1\le\ell\le8,\quad \gcd(\ell,k)=1,\quad u=|\ell b-kn|,\quad
+ \alpha\ell+\beta u<n.
+\]
+Since $\gcd(n,210)=1$ we have $\gcd(n,\ell)=\gcd(u,\ell)=1$.
+
+For $\ell\ge2$ we have $u>0$. A negative sign rotates by $2^{n-b}$ to $m2^{n-b}-1$ with $\ell(n-b)\equiv u\bmod n$, ruled out by Corollary~\ref{cor:minus-estimate}. The positive sign leaves only $\ell=2$, $m=2^u+1$ and $\gcd(b,n)=1$. Since $k$ is odd and $0\le 2b<2n$, $0<u<n$, we must have $2b=n+u$. This is the third test.
+
+For $\ell=1$ either $u=b$ or $u=n-b$. In the former case let $c$ be the signed odd part of $m-2^b$. In the latter case rotate by $2^{n-b}$ and take $c=m2^{n-b}-1$. Since $\beta>4$ we have
+\[
+ |c|\le(m+1)2^u<(M-7)2^{n/4-A+5/M+1/80}<2^{n/4-1+1/80},
+\]
+using $1-7/M<2^{-5/M}$. The exponent one is linear. For $|c|>1$ outside the positive Gold and Kasami forms the signed fraction bound with denominator one~\cite[Theorem 3]{fraction} gives failure. Its constants satisfy $D\le3|c|$ and $G\le2+3|c|^2$, so $2^n+1-G2^{n/2}-10D>0$ since $n>128$ and $3\cdot 2^{-2+1/40}<0.8$. A Gold or Kasami form with $\gcd(j,n)>1$ restricts to a linear power on the subfield of that degree.
+
+In the former case the remaining forms require $2^b\le m+1$, so $b<A<n/9$. In the latter case $c\ge5$, hence $j\ge2$ and $c\equiv1\bmod4$, forcing $n-b=1$. These give the first two tests.
+\end{proof}
+
+\begin{corollary}
+The same classification holds under either of the weaker coprimality conditions in this table with its indicated size threshold.
+\[
+ \begin{array}{cc}
+ \gcd(n,30)=1 & n>36\log_2(2m+16)\\
+ \gcd(n,6)=1 & n>69\log_2(2m+16)
+ \end{array}
+\]
+\end{corollary}
+\begin{proof}
+In the lattice argument replace $9$ by $h=7$ or $h=5$, respectively. The denominators below $h$ are coprime to $n$ in either case. Before truncation the area argument is unchanged. In the truncated case the required inequality is
+\[
+ n>\frac{h^2\alpha}{2(h-\beta)} .
+\]
+Since $\alpha<4A$ and $\beta\le 4+3/11$, the right side is less than $36A$ or $69A$, respectively. No subsequent step needs any larger denominator.
+\end{proof}

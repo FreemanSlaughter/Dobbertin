@@ -1,0 +1,41 @@
+\section{Completing the intervals and all prime dimensions}
+\begin{theorem}\label{thm:height}
+For each of the $3318$ signed fractions above, every prime $n>4t$ gives failure of APN whenever the exponent is defined. More generally let $n$ be any prime and consider any exponent equivalent under rotation and inversion (when defined) to a fraction of two nonzero integers of absolute values at most $127$ with unit denominator modulo $2^n-1$. It is APN exactly when it belongs to the six standard families with their dimension conditions, up to these equivalences.
+\end{theorem}
+\begin{proof}
+We first fill the remaining $9936$ cases of the interval check. For a positive numerator $a$ and signed denominator $b$ as above set $h=|b|$ and $r=1$ for positive $b$, $r=3$ otherwise. For the signed numerator $\operatorname{sgn}(b)a$ and positive denominator $h$ the bound of~\cite[Theorem 3]{fraction} uses
+\[
+ D=rah-3,\qquad G=2+D^2/(rh)+(h+r-5)D.
+\]
+The cases to which we apply this result satisfy its coprimality, sign and size hypotheses, including the exclusions when $b=1$. The power fails APN if
+\[
+                   2^n+1-10D>G\,2^{n/2}.
+\]
+The file \texttt{verify\_extension.py} uses integers, multiplying by $rh$, checking positivity and squaring. Where the estimate does not decide, \texttt{extension.csv} gives further collisions checked directly as in the first batch.
+\[
+\begin{array}{rrrr}
+\toprule
+ n&\text{Cases left}&\text{Signed fraction bound}&\text{New collisions}\\
+\midrule
+41&1656&692&964\\
+43&1656&1189&467\\
+47&1656&1655&1\\
+53&1656&1656&0\\
+59&1656&1656&0\\
+61&1656&1656&0\\
+\midrule
+ &9936&8504&1432\\
+\bottomrule
+\end{array}
+\]
+The last collision needed in degree $47$ is for $127/(-125)$. Together with the initial $13004$ interval witnesses this accounts for all $22940$ cases, with the $3310$ auxiliary witnesses counted separately.
+
+For $n>8t$ we have $2^{n/2}>16a^4$ while $D\le3a^2$ and $G\le2+6a^3$. Substitution gives the same strict inequality throughout this range. This proves the first assertion. The number field test of~\cite{cutoff} also guarantees that no standard occurrence is lost above $4t$ at a prime with unit denominator.
+
+
+To cover all prime dimensions, remove powers of two by rotation and cancel common factors. At $n=2$ only residue zero modulo three gives an APN power, the Gold exponent three, as is seen by evaluating the three powers. In odd prime dimension put $M_n=2^n-1$. An exponent $d$ with $\gcd(d,M_n)>1$ cannot be APN. Indeed three does not divide $M_n$, so the gcd is at least five. Each nonidentity $d$th root of unity $z$ gives a distinct input $1/(1+z)$ with derivative zero. Thus whenever one of the entries is a nonunit, any defined orientation fails APN.
+
+When both are units, use inversion and simultaneous negation to obtain our ordering. Equal magnitudes give only the linear power or the inverse. For the omitted Gold and Kasami integers, an index divisible by the prime dimension gives a linear power, and otherwise gives the usual APN power. It remains to check the $3318$ fractions for odd primes $n\le4t$, necessarily at most $31$.
+
+The program \texttt{verify\_lower.py} regenerates all $31481$ such cases. There are $1702$ nonunit cases as just treated, $6264$ standard occurrences with both entries units and $1938$ linear occurrences. At each prime, standard membership is tested by listing the rotations of the inverse, Gold, Kasami, Welch and Niho representatives and their inverses. The dimension-five Dobbertin exponent $29$ is a rotation of the inverse. For the remaining $21577$ cases choose the least residue among rotations of the exponent and its inverse. The file \texttt{lower.csv} gives one collision for each of the resulting $14153$ distinct dimension and residue pairs. Its rows are $(n,d,x,y)$ in decimal. The program independently checks the field, derivative equality and disjointness for every row. These checks prove the second assertion.
+\end{proof}

@@ -1,0 +1,68 @@
+\section{A uniform fixed-point estimate}
+\label{sec:minus-estimate}
+\begin{corollary}\label{cor:minus-estimate}
+Let $m\ge3$ be odd, $\ell\ge2$, $u\ge1$, $\gcd(u,\ell)=1$. Put
+\[
+ M=m+8,\qquad B=\ell+1+
+ \left(4M^2\frac{M-6}{M+7}\right)^\ell
+ \left(\frac{4M}{2M-1}\right)^{2u}\frac{M+7}{2M-1}.
+\]
+Suppose $n\ge\ell$, $\gcd(n,\ell)=1$, $2^n>B^2$, and $0\le b<n$ satisfies $\ell b\equiv u\bmod n$. Then $X^{m2^b-1}$ is not APN on $\F_{2^n}$. Also $X^{m-2^b}$ is not APN there unless $\ell=2$ and $m=2^u+1$. In that exception it is APN precisely for $\gcd(b,n)=1$.
+
+For $2\le\ell\le8$ we have
+\begin{equation}\label{eq:closed-cost}
+ 2\log_2 B<\alpha\ell+\beta u,\qquad
+ A=\log_2(2M),\quad \alpha=4A-\frac{20}M-\frac1{20},\quad
+ \beta=4+\frac3M,\qquad 2\alpha\beta<32A.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+The exception follows from $m-2^b\equiv 2^{2b}-2^b+1\bmod(2^n-1)$. This is Kasami for $\gcd(b,n)=1$. Otherwise restriction to $\F_{2^{\gcd(b,n)}}$ gives the identity, excluding APN.
+
+Use the original indexing $z_{i+\ell}=z_i^2$. Put $(Z_i,C_i)=(z_i,z_{i+u})$ for $P=m-T^u$ and $(Z_i,C_i)=(z_{i+u},z_i)$ for $P=mT^u-1$. Write
+\[
+ N_i(z)=Z_i^m+C_i h_m(Z_i),\qquad E_i(z)=C_i(C_i+1),\qquad H_i(z)=N_i(z)/E_i(z).
+\]
+For a second list $w$ use the same functions. In $\mathbb A^{2\ell}$ take the entire closed scheme $V$ defined by
+\[
+ N_i(z)E_i(w)=N_i(w)E_i(z)\qquad (0\le i<\ell).
+\]
+This allows the use of a degree bound without any inverse variables.
+
+\subsection*{Dimension and components}
+Fix $w$ with exactly $r$ binary coordinates, so exactly $r$ of the $E_i(w)$ vanish. For every other row, given $C_i$, the equation is monic after scaling in $Z_i$ of degree $m$, since $\deg h_m=m-1$. A coordinate raised to a power of two still has only finitely many choices. The dependencies from $C_i$ to $Z_i$ form a single cycle because $\gcd(u,\ell)=1$. For $r>0$ omit the $r$ rows with $E_i(w)=0$. The cycle breaks into paths with at most $r$ free starting coordinates, giving fiber dimension at most $r$ over a stratum of dimension $\ell-r$.
+
+For $r=0$ omit one row to get fiber dimension at most one. The generic fiber has dimension zero. Indeed any binary $C_i$ forces $Z_i=C_i$ by its row and this propagates around the cycle. Away from binary coordinates the equations are $H(z)=H(w)$, and $H$ is dominant and generically finite by the triangular Jacobian with nonzero generic diagonal. Thus the dimension-one fibers over this stratum lie over a proper closed subset of it, by generic finiteness. This proves $\dim V\le\ell$, and the number of equations gives pure dimension $\ell$.
+
+Six distinct components are the affine linear spaces
+\[
+ z=w,\quad z=w+\mathbf1,\quad z=\mathbf0,\quad z=\mathbf1,
+ \quad w=\mathbf0,\quad w=\mathbf1 .
+\]
+They are preserved by $D$. In the nonexceptional cases Theorems~\ref{thm:minus}, \ref{thm:minus-power} and~\ref{thm:reverse} supply at least one more stable component. Indeed on the open of $V$ with $z_i,z_i+1,w_i,w_i+1$ distinct and nonzero in every row, division of these lists by the last one gives the normalized secant equation. Its inverse divides the four normalized lists by the sum of the first two. Both maps commute with the shift. Imposing the determinant conditions of $U_3$ therefore identifies $U_3$ with an open of $V$ disjoint from the six spaces.
+
+\subsection*{Betti numbers and fixed points}
+Adjoin $2u$ coordinates by squaring to display all indices through $\ell+u-1$ on both lists. This realizes $V$ as an affine complete intersection with $2u$ quadratics and $\ell$ equations of degree at most $m+2$. For these degree bounds $d_j$, the Wan--Zhang estimate~\cite[Theorem 4.2.1(ii)]{wan}, used as in~\cite[Section 3]{templates}, bounds the total compactly supported geometric Betti number by
+\[
+ \ell+1+\left(\prod_j d_j\right)[t^\ell]\,
+ \frac{1}{1-t}\prod_j\frac{1}{1-(d_j-1)t}.
+\]
+Indeed the alternating sums of complete homogeneous symmetric functions in $d_j-1$ are bounded by their leading terms, and $(1-t)^{-1}$ sums the bounds through degree $\ell$. At $x=1/(2M)$ keep one factor $(1-(m+1)t)^{-1}$ separate. Its coefficient of $t^j$ times $x^j$ is at most one. Thus the displayed coefficient is at most $x^{-\ell}$ times the product of all other factors evaluated at $x$. Substitution gives exactly the bound $B$.
+
+The proof of~\cite[Proposition 4]{templates} applies to $V$ even though the components may meet. It gives
+\[
+ \left|\#\operatorname{Fix}(D^n\mid V)-c_n 2^n\right|\le B2^{n/2}
+\]
+where $c_n$ counts components preserved by $D^n$. Indeed $D^\ell$ is squaring and the contracting trace argument of~\cite[Section 3]{moore} applies to the reduced space, with a Frobenius factor since $n\ge\ell$. Its top compactly supported cohomology is the sum of the component lines, as may be seen by deleting the pairwise intersections of dimension less than $\ell$. On each preserved component the pullback degree is $2^n$ by taking the $\ell$th iterate. The weight cancellation on lower cohomology uses only $\gcd(n,\ell)=1$ and the upper weight bound in each degree.
+
+Since $c_n\ge7$ and $2^n>B^2$, there are more than $6\cdot2^n$ fixed points. A fixed list is generated from its first entry in $\F_{2^n}$ by iterating the $2^{\ell^{-1}\bmod n}$ power, as $D^\ell$ is squaring and $D^n$ fixes that list. Hence each of the six affine linear components accounts for $2^n$ fixed points. Outside their union a fixed point has nonbinary first entries $z_0,w_0$ with $z_0+w_0\notin\F_2$. Its first row equates the derivatives at these two entries, proving failure of APN.
+
+\subsection*{Numerical simplification}
+Suppose $2\le\ell\le8$. Replacing $M-6$ by $M-5$ in the product in $B$ absorbs the additive $\ell+1$, since the base increases by $4M^2/(M+7)>1$ the original base exceeds two, and the remaining factors together exceed one. The last factor is at most $6/7<2^{-\ell/40}$. Also
+\[
+ 2\log_2\frac{M+7}{M-5}\ge\frac{24}{(M+7)\ln2}>\frac{20}M,
+ \qquad 4\log_2\frac{2M}{2M-1}<\frac3M .
+\]
+For the second inequality use $-\ln(1-y)\le y+y^2/(2(1-y))$ with $y=1/(2M)\le1/22$. This proves the bound on $2\log_2 B$. Finally $3A<20+M/20$ by the tangent bound $A\le8+(M-128)/(128\ln2)$. Hence $(\beta-4)A<4A-\alpha$, which gives $2\alpha\beta<32A$.
+\end{proof}

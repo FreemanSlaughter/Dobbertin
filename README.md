@@ -2,7 +2,7 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Stability checker](stability/)
+[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |
@@ -37,6 +37,8 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [A shared fractional shift](neighbors/neighbors.pdf) | Stable components for (a + T^u)/(b + T^u) with ℓ = 2, u odd and a power of two between odd constants a > b ≥ 3 | [Files](neighbors/) |
 | [Periods of secant components](periods/periods.pdf) | Cyclic quotient, intrinsic degree bound and an exact fixed-sheet test | [Files](periods/) |
 | [A sharp cutoff for standard powers](cutoff/cutoff.pdf) | Optimal leading constant 4 and a conditional search in (4t,8t] | [Files](cutoff/) |
+| [Two searches for nonstandard APN powers](intervals/intervals.pdf) | Every prime dimension for signed fractions through height 127, and six further collisions in dimensions 1,543 to 2,741 | [Files](intervals/) |
+| [Subtracting a moving power of two](subtraction/subtraction.pdf) | All positions for m − 2^b with odd m ≥ 3, including prime n > 32 log₂(2m+16) | [Proof and calculator](subtraction/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

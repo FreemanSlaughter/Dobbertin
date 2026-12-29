@@ -2,7 +2,7 @@
 from collections import Counter
 from itertools import combinations, product
 from pathlib import Path
-from stability import Template, classify, ROOT
+from stability import Template, classify, ROOT, complementary_bound
 from verify import covers, degree_bound, field, prime_base, witness
 
 
@@ -60,12 +60,28 @@ def regression():
     assert evidence(6,[1,0,20],[1])["binomial"] == dict(a=1,b=5,k=7,ell=3)
     assert evidence(7,[1,0,-7],[1])["source"] == "signed"
     assert evidence(3,[-7,1],[1])["source"] == "signed"
+    assert evidence(3,[3,-1],[1])["source"] == "subtraction"
+    assert evidence(3,[-1,7],[1])["source"] == "subtraction"
+    assert classify(2,[3,-1],[1],0)["status"] == "standard"
+    assert classify(2,[9,-2],[1],0)["status"] == "standard"
+    assert evidence(4,[13,0,16],[5,0,16])["common_shift"] == dict(a=13,b=5,u=9,ell=2)
+    # Cancel the factor 1+T and exchange the numerator and denominator.
+    assert evidence(2,[7,6],[15,14])["common_shift"] == dict(a=13,b=5,u=1,ell=2)
     assert evidence(3,[39,27],[1])["source"] == "blocks"
     assert evidence(2,[5,3],[1])["source"] == "poles"
     assert evidence(2,[15,9<<15],[1])["source"] == "poles"
     assert evidence(2,[9,8],[7,-8])["source"] == "secants"
     assert classify(3,[3,2,-1],[1],0)["status"] == "open"
     assert classify(3,[3,2,-1],[1],23)["evidence"]["passes"]
+    window = classify(3,[3,2,-1],[1],0)["prime_interval_if_no_stable_component"]
+    assert window == {"above":52, "through":104}
+    result = classify(8,[1,-1,1,1,1],[1,1,0,-1],17)
+    proof = result["evidence"]
+    assert result["status"] == "stable" and proof["source"] == "periods"
+    assert proof["K"] == 20155024 and proof["prime_product"] == 15935205
+    assert 2*proof["prime_product"] < proof["bounds"]["affine"]
+    p,q = (1,-1,1,1,1,0,0,0), (1,1,0,-1,0,0,0,0)
+    assert complementary_bound(tuple(3*x for x in p), tuple(3*x for x in q)) == (3**8,proof["K"])
     print("Regression tests passed.")
 
 
