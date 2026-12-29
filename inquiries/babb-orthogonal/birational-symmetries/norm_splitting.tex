@@ -1,0 +1,229 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Relative norms and affine symmetries}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Relative norms and affine symmetries}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheorem{remark}[theorem]{Remark}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink}Relative norms and affine symmetries\par}
+\vspace{5pt}
+{\large\color{teal}Binary powers with one Frobenius twist\par}
+\vspace{6pt}
+{\small Orthogonal inquiries \quad / \quad based on revision \texttt{32ce757}\par}
+
+\section{Classification of the norm twists}
+For $K=\F_q$, $q=2^m$, $L=\F_{q^r}$, let $N=N_{L/K}$ and
+$R=1+q+\dots+q^{r-1}$. Powers on a finite field are always extended
+by zero, even for negative or zero exponents. A function is APN if
+each derivative $F(x+t)+F(x)$ for $t\ne0$ takes each value at most
+twice. For powers the substitution $x=tz$ reduces the test to $t=1$.
+A restriction to any subfield must again be APN.
+
+\begin{theorem}\label{norm}
+For $m\ge2$, $r\ge3$ and $s\ge0$ the two families
+\[
+  N(x)x^{2^s},\qquad N(x)/x^{2^s}
+\]
+are APN precisely in the following case. The sign in the exponent
+$R\pm 2^s$ is negative, $r=5$ and $s\equiv1\bmod m$.
+\end{theorem}
+
+The general exponent $R-2$ and all negative twists in relative
+degree at least six already follow from Slaughter's second report
+\cite{second}. We use that result. The work below concerns the
+remaining twists. The reciprocal equation is parametrized on a
+singular cubic and the norm constraints become three linear equations
+on a polynomial. In relative degree five we use a pencil in that
+linear system. In degree three two infinite cases are settled by
+traces of binary matrices. Their proof uses no estimate for the
+number of points. For the reduction to these cases we use earlier
+classification results and extend the subtraction argument to
+positions tied to a factor three. That reduction retains a
+cohomological estimate, as specified in Section~\ref{tied}.
+
+\begin{proof}[Proof of Theorem~\ref{norm}, given the lemmas below]
+Changing $s$ by $m$ raises the entire output to the $q$th power. Take
+$0\le s<m$ and put $U=2^s$. On $K$ the exponent restricts to
+$r\pm U$. In the positive case choose $z\ne1$ with $N(z)=1$ and
+put $x=z/(z+1)$. There are $R-1$ distinct such inputs by cyclicity,
+since $x/(x+1)=z$. At all of them $N(x)=N(x+1)$ and the derivative
+equals $N(x)\in K^*$. This is impossible since $R-1>2(q-1)$.
+
+For the negative case taking the $U$th root on the output gives
+$N(x)^{1/U}/x$, with $1/U$ taken modulo $q-1$ on the norm. For
+$r\ge6$ this is excluded by \cite[corollary on norms]{second}, as
+$1/U$ is a unit and $q-1>1$. In degree five, $s=1$ is the classical
+Dobbertin theorem \cite{dob}, and $s=0$ restricts to $x^4$ on $K$.
+Proposition~\ref{five} handles all $2\le s<m$.
+
+In even total degree the exponent must be divisible by three. Otherwise
+its restriction to $\F_4$ is linear. This excludes $r=4$ with $m$ odd,
+and $r=3$ with $m$ even, by summing the powers of $q$ modulo three.
+When $r=4$ and $m$ even we need $s$ even. For $m=2$ this leaves
+$s=0$. For $m\ge4$ rotate the exponent on $K$ to $2^t-1$ where
+$t=[2-s]_m$ denotes the least nonnegative residue. The case $t=0$
+is constant on $K^*$ and gives $q-2>2$ zero derivatives.
+For $1\le t<m$ the even-degree one-run theorem \cite{runs} requires
+$t=2$, hence again $s=0$. For this last case let $D$ be the derivative
+in direction one of $x^{q+q^2+q^3}$. Choose
+$b\in\F_{q^2}\setminus K$ and set $a=b^q$. Expanding the three factors gives
+\[
+ D(x+b)+D(x)=(a+b)(x^q+x^{q^3})+a^2+b.
+\]
+This vanishes for some $x$, since $x^q+x^{q^3}$ is the surjective
+relative trace of $x^q$ to $\F_{q^2}$. As $b\notin\{0,1\}$, the
+two pairs are distinct.
+
+It remains to consider $r=3$ with $m$ odd. If $3\mid m$, take
+$m_0=3^{\ord_3(m)}$, and otherwise take any prime divisor $m_0$ of
+$m$. On $\F_{2^{3m_0}}$ the three summands of $R$ reduce to the
+three summands for $m_0$ in some order because $3\nmid m/m_0$.
+Periodicity reduces $s$ modulo $m_0$. Thus we may suppose $m$ is
+an odd prime or a power of three.
+
+For $s=0,1$ the restriction to $K$ is linear. For $s=m-1$ multiply
+the full exponent by $2q^2$ to obtain $2R-1$ modulo $q^3-1$.
+Its three ones have cyclic gaps $m+1,m,m-1$. None is one, whereas
+both weight-three possibilities in \cite[Theorem 1]{three} have
+adjacent ones. Lemma~\ref{table} covers $2\le s\le m-2$ for all the
+remaining $m<143$. In larger prime degree the restriction to $K$
+has exponent $3-2^s$. Apply \cite[Corollary 5]{minus} since
+$m>32\log_2(22)$ and $\gcd(m,210)=1$. For $s\ge2$ the negative
+integer $3-2^s$ is odd, with the inverse occurring at $s=2$.
+The second test there needs $s=m-1$. The last needs $2s=m+1$.
+For powers of three Lemma~\ref{induct} gives the same list.
+Proposition~\ref{automata} excludes $s=2,(m+1)/2$ in the full
+relative cubic extension.
+\end{proof}
+
+\section{Three linear conditions}
+The following criterion works in every relative degree at least three.
+The choice of four constants with zero sum is related to the singular
+cubic in \cite{second}. Here the variables after parametrization are
+polynomial coefficients over $K$.
+
+\begin{lemma}\label{split}
+Take $S,T\in K\setminus\{0,1\}$ with $S\ne T$ and $ST\ne1$.
+Put $W=(S+T)/(1+ST)$ and $j=r-2U$. Suppose a degree-$r$
+irreducible $P\in K[Z]$ with leading coefficient $p_r$ satisfies
+\begin{equation}\label{lin}
+ P(0)=W^j p_r,\qquad P(S)=S^r T^j P(1/S),\qquad
+ P(T)=T^r S^j P(1/T).
+\end{equation}
+Then $x^{R-U}$ on $L$ fails APN.
+\end{lemma}
+\begin{proof}
+Make $P$ monic and take a root $w\in L$, so $P(z)=N(z+w)$ for $z\in K$.
+Put
+\[
+ u^2=ST,\quad v^2=T/S,\quad a=1/(1+u^2),\quad
+ b=1/(1+v^2),\quad c=vb/(ua)=1/W,\quad l=cw.
+\]
+Here $u/v=S$ and $uv=T$. The four elements $a,a+1,b,b+1$
+are nonzero and distinct. Indeed $a=b$ would give $S^2=1$ and
+$a=b+1$ would give $T^2=1$. Write $A=a(a+1)$, $B=b(b+1)$, and set
+$L_{ij}=(a+i)l+b+j$ for binary indices. Define
+\[
+ x=\frac{L_{00}L_{01}}{l(l+1)},\qquad
+ y=\frac{L_{00}L_{10}}{l+1}.
+\]
+All factors are nonzero since $l\notin K$. The numerators of $x+1,y+1$
+are $L_{10}L_{11},L_{01}L_{11}$ over the same denominators.
+Write $X=x+a$, $Y=y+b$. Expansion gives
+\[
+ X=\frac{Al^2+B}{l(l+1)},\qquad Y=lX.
+\]
+Thus $(X+A)(Y^2+Y+B)+(Y+B)(X^2+X+A)=
+ X^2((l^2+l)X+Al^2+B)=0$. With $h(x)=x^2+x$, this reads
+\[
+ \frac{a^2}{x}+\frac{(a+1)^2}{x+1}
+ =\frac{x+a^2}{h(x)}=\frac{y+b^2}{h(y)}
+ =\frac{b^2}{y}+\frac{(b+1)^2}{y+1}.
+\]
+
+The four factors $L_{00},L_{11},L_{01},L_{10}$, divided by their leading
+coefficients as linear forms in $w$, are $w$ plus $S,1/S,T,1/T$
+respectively. By \eqref{lin},
+\[
+ N(l)=c^{2U},\qquad N(L_{00}/L_{11})=u^{-2r}S^rT^j=T^{-2U},
+ \qquad N(L_{01}/L_{10})=S^{-2U}.
+\]
+Consequently the norms of $x,x+1,y,y+1$ are proportional to the
+$2U$th powers of $a,a+1,b,b+1$. The first and second pair ratios
+are $u^{-4U},v^{-4U}$, and $N(x/y)$ equals
+$(W/S)^{2U}=(a/b)^{2U}$. Thus the four inputs are distinct. Taking
+$U$th roots of the four outputs $N(z)/z^U$ gives the displayed
+reciprocal equality up to a common nonzero factor.
+\end{proof}
+
+\begin{lemma}[Finite norm certificates]\label{table}
+The negative twist fails APN in every row of the table. Each shift
+range is inclusive.
+\[
+\begin{array}{lllr}
+\toprule
+ r&m&s&\text{certificates}\\
+\midrule
+3 & 5\le m<143\ \text{prime},\ \text{or }9,27,81 & 2,\ldots,m-2 &2134\\
+5 &3,\ldots,19&2,\ldots,m-1&153\\
+7,11,19&3,\ldots,12&0,\ldots,m-1&225\\
+7,11,19&2&0,1&6\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+The first three rows use \texttt{polynomials.csv}. Each record gives
+$r,m,s$, a binary modulus of degree $m$, $S,T$ and the low-to-high
+coefficients of a monic polynomial up to but excluding its leading
+coefficient. Low bits denote low degrees. The verifier checks exact
+coverage, the modulus, and irreducibility of each $P$. It tests
+$Z^{q^r}\equiv Z\bmod P$ and $\gcd(Z^q+Z,P)=1$ for prime $r$,
+with just the latter test for cubics. These tests suffice since
+$Z^{q^r}+Z$ is the squarefree product of monic irreducibles of
+degrees dividing $r$. The same criterion with a gcd test at every
+maximal proper divisor checks the binary modulus.
+
+The search in \texttt{norms.py} uses \eqref{lin} and a two-by-two
+linear solve. Independently, \texttt{norm\_check} in \texttt{verify.py}
+reconstructs all four norms by
+$N(Dl+E)=(Dc)^r P(E/(Dc))$ for $D\ne0$.
+It verifies their distinctness and checks the reciprocal identity
+after inserting their $U$th roots and clearing denominators, coefficient
+by coefficient in $l$. The last six records use the direct binary
+field test in Section~\ref{direct}. No assumption on the success rate
+of either search is needed.
+\end{proof}
+
+\input{quintic}
+\input{trace_cubic}
+\input{tied}
+\input{affine}
+\input{references}
+\end{document}

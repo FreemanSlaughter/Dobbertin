@@ -1,0 +1,128 @@
+\section{A quintic pencil with a prescribed double root}
+
+\begin{lemma}[An interpolation bound]\label{rr}
+Let $C/\F_q$ be a smooth projective geometrically connected curve of
+genus $g\le121$, with $t=\lfloor\sqrt q\rfloor\ge1024$. Then
+\[
+                   \#C(\F_q)\le q(1+247/t).
+\]
+\end{lemma}
+
+\begin{proof}
+If the set is nonempty take $P\in C(\F_q)$ and put $a=q-1$,
+$b=t+2g+4$. On $C\times C$ take the exterior product of the line
+bundles of $aP$ and $bP$. The space of sections contains the tensor
+product of their section spaces, of dimension at least
+$(q-g)(t+g+5)$ by Riemann--Roch. Imposing vanishing to order $t$
+along the diagonal costs at most
+\[
+ \sum_{i=0}^{t-1}\big(1+a+b+i(2g-2)\big)
+       =t(q+t+2g+4)+(g-1)t(t-1)
+\]
+linear conditions. Indeed after vanishing to order $i$ the next
+restriction takes values in
+$\Omega_C^{\otimes i}((a+b)P)$ since the conormal of the diagonal
+is $\Omega_C$. The degrees are nonnegative, so the elementary
+degree-plus-one bound applies. The dimension surplus is at least
+$5t^2-(2g+5)t-g(g+5)>0$.
+
+Restrict a nonzero section so obtained to the graph of $q$-Frobenius,
+with first coordinate the identity. This restriction is nonzero.
+Choose a rational basis of the first factor with distinct pole
+orders at $P$, by the filtration from $0$ through $a$. Each nonzero
+coefficient in the second factor pulls back to a $q$th power, so
+the nonzero summands have distinct valuations modulo $q$ at $P$.
+The restricted section has degree $a+qb$, and vanishes to order
+at least $t$ at every rational point, including $P$ by local
+trivialization. Division by $t$ proves the claim.
+\end{proof}
+
+\begin{proposition}\label{five}
+When $r=5$ and $2\le s<m$ the negative twist is never APN.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{table} assume $m\ge20$. Take a generator $T$ of $K^*$.
+Here $j=5-2^{s+1}$ avoids $0,1,-1$ modulo $q-1$ because $5,6$ are
+not powers of two and the value $4$ requires $s=1$.
+Set
+\[
+ S=\frac{T+T^j}{1+T^{j+1}},\qquad
+ f(Z)= Z(Z+T)^2(Z+1/T).
+\]
+The denominator is nonzero. Clearing it shows $S$ avoids $0,1,T,1/T$
+using $T^2\ne1$ and $T^j\ne1,T$. Moreover $(S+T)/(1+ST)=T^j$.
+
+View \eqref{lin} on binary quintics, with evaluation at infinity
+given by the coefficient of $Z^5$. Evaluation at the six distinct
+points $0,\infty,S,1/S,T,1/T$ is an isomorphism by interpolation.
+The solution space has dimension three. It contains $f$, with its
+simple zero at infinity, since $f(S)/f(1/S)=S^5(S+T)/(1+ST)$.
+Choose a solution $g$ with values one at infinity and $1/T$, and
+zero at $1/S$. Its values at $0,T$ are nonzero. Thus the pencil
+has no base point. The rational map $f/g$ has degree five and is
+separable since it has a simple zero.
+
+\paragraph{Monodromy and the different.}
+The geometric monodromy is transitive and hence primitive in prime
+degree. Inertia at zero has orbit lengths $2,1,1,1$ on its sheets
+over algebraically closed constants, and supplies a transposition.
+The graph of its conjugates has invariant components, so is connected
+by primitivity. Its edge transpositions generate $S_5$. The arithmetic
+monodromy lies in $S_5$ and contains this group. In particular the
+Galois closure is regular over $K$, with deck group $G=S_5$ and
+all deck maps defined over $K$.
+
+We give the genus bound to allow for wild inertia. Work over the
+algebraic closure at a branch value with inertia $I$ and lower
+groups $I_i$ for $i\ge0$. Hilbert's different formula gives the
+contribution to the different degree of the Galois closure divided
+by $|G|$ as
+\[
+         |I|^{-1}\sum_{i\ge0} (|I_i|-1).
+\]
+For the degree-five map the contribution is
+\[
+         |I|^{-1}\sum_{i\ge0}|I_i|(5-o_i)
+\]
+where $o_i$ counts the orbits of $I_i$ on the five sheets.
+Indeed a point of the degree-five fiber corresponds to an $I$-orbit
+with stabilizer $H$. Its local different exponent is
+$\sum_i (|I_i|-|I_i\cap H|)/|H|$ by the tower formula applied to
+the completed fields, since all residue fields are algebraically
+closed and lower groups restrict to subgroups. Normality in $I$
+gives orbit size $|I_i|/|I_i\cap H|$ throughout $I/H$. Summing over
+these orbits proves the formula.
+The first contribution is at most half the second. If $5-o_i=1$
+the group has order two, and if $5-o_i\ge2$ the estimate is immediate.
+Riemann--Hurwitz gives total different degree eight for the rational
+map. Hence the smooth projective Galois closure $C$ has
+$2g(C)-2\le120(4-2)=240$. At most eight geometric values are branched.
+
+\paragraph{Forcing an irreducible member.}
+For $h\in G$ take the twist of $C$ whose rational points correspond
+to $P$ with $\Fr_q(P)=hP$, writing $\Fr_q$ here for the $q$-power map.
+Explicitly over the constant extension of degree $\ord(h)$ use descent
+by the generator acting on points as $h^{-1}$ followed by the
+$q$-power action. These actions commute and the cocycle relation
+holds by the order of $h$. Equivalently take the fixed subfield of
+the resulting semilinear action on the extended function field and
+its smooth projective model. The fixed field extends back to the
+given function field since the action is faithful already on constants.
+This gives the asserted rational points by Galois descent. All twists
+have the same geometric genus.
+
+Over an unbranched rational value, $G$ acts simply transitively on the
+fiber. If $\Fr_q(P)=uP$ then the corresponding multiplier at $vP$ is
+$vuv^{-1}$. Thus the class of $h$ accounts for at most
+$q(1+247/t)/|C_G(h)|$ such values, by Lemma~\ref{rr} on its twist.
+If no class of five-cycles occurred, the total would be at most
+\[
+       \frac45 q(1+247/1024)<q-7 ,
+\]
+since the $24$ five-cycles have proportion $1/5$. There are at least
+$q+1-8$ unbranched rational values, a contradiction. At the resulting
+value Frobenius is transitive on the five roots. The member of the
+pencil cannot have a rational root at infinity. Dehomogenizing gives
+the required irreducible quintic in \eqref{lin}.
+Lemma~\ref{split} finishes the proof.
+\end{proof}

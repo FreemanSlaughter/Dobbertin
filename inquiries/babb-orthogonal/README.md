@@ -9,7 +9,7 @@ finite verification and questions under investigation.
 | [cfsg-cosets](cfsg-cosets/) | Which lifts of the action on unordered secants can have the [two fixed sheet counts](../../periods/cosets.tex)? | [Paper](cfsg-cosets/cosets.pdf) and 112 fiber checks |
 | [digital-discrepancy](digital-discrepancy/) | Which binary carry patterns and higher Walsh residues obstruct the prescribed spectra? | [Paper](digital-discrepancy/discrepancy.pdf) and 227 masks |
 | [terwilliger-sdp](terwilliger-sdp/) | Which additional correlations distinguish the [formal enumerators](../../walsh/walsh.tex) from power rows? | [Paper](terwilliger-sdp/terwilliger.pdf) and six complete censuses |
-| `birational-symmetries` | What do relative norms and the affine symmetries of monomial graphs force? | Planned |
+| [birational-symmetries](birational-symmetries/) | What do relative norms and the affine symmetries of monomial graphs force? | [Paper](birational-symmetries/norm_splitting.pdf) and 2,035 graph orders |
 | `lean4` | Which algebraic and discrete steps can be checked independently in Lean? | Planned |
 
 The [quadratic classification](../../quadratic/) is the starting point for
@@ -68,3 +68,24 @@ include the degree-17 survivor of the first sieve. Its signed correlation
 is 1,664 and the histogram requires 2,752. The Gram certificate uses the
 power phases. Exclusion by Hamming constraints alone and full exclusion
 at larger primes remain open here.
+
+## Relative norms and graph stabilizers
+
+[Theorem 1](birational-symmetries/norm_splitting.pdf) classifies
+$N_{\mathbb F_{q^r}/\mathbb F_q}(x)\,x^{\pm 2^s}$, extended by zero,
+for $q=2^m$, $m\ge2$, $r\ge3$. The APN cases have the minus sign,
+$r=5$ and $s\equiv1\pmod m$. The argument uses a reciprocal cubic,
+a quintic pencil, two binary transfer matrices and
+[2,512 polynomial certificates](birational-symmetries/polynomials.csv)
+plus [26 direct witnesses](birational-symmetries/collisions.csv).
+The full classification uses earlier results at the base revision and
+a cohomological bound for the tied subfield reduction. The two matrix
+identities use only finite algebra.
+
+[Section 6](birational-symmetries/affine.tex) specializes
+[Dempwolff's classification](https://doi.org/10.1515/jgth-2023-0071)
+and gives separate proofs for translations, quadratic graphs, tensor
+cones and prime degrees. The [finite table](birational-symmetries/affine.csv)
+computes the ambient group for every positive exponent through dimension
+ten, including 297 APN cases and 1,738 controls. The two dimension-five
+examples $7,13$ have inverse-quadratic symmetries and fail the swap test.
