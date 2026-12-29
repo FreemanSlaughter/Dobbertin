@@ -1,0 +1,461 @@
+\section{A redundant step}
+
+We now drop the minimality hypothesis. We retain the Sidon
+condition and all other hypotheses on $u_i,e,n$. For this
+part write $a=u_1$, $b=u_2$, $c=u_3$.
+
+\begin{theorem}\label{thm:all}
+The bound $e\le352$ in Theorem~\ref{thm:main} holds also
+if at least one positive cost is a sum of smaller ones,
+under the arithmetic hypothesis
+\begin{equation}\label{eq:div}
+    a\mid e
+ \quad\text{or}\quad
+   \big(a\mid b,\ c=h a+t e\quad\text{for integers }h>0,\ t\ge0\big).
+\end{equation}
+\end{theorem}
+
+Take $e\ge353$. We use the incidence and Jacobian
+calculations of Sections~1--2. A step is available if
+it is tight at the source. An unavailable step is never
+tight, since translating a cheaper walk replaces the step
+at every site. We continue to use all the original factors
+in the equations. The steps used for the distance function
+can be reduced to two, since a step given by a sum can always
+be replaced preserving cost and displacement. Further
+unavailable steps can be dropped. In particular, as in
+\cite[Lemma 4]{geo} at most two directions from the source
+lack a tight continuation. Indeed a downwards closed set of
+least representatives for two generators has at most two
+maximal points, and for one generator a single maximal point.
+Here only the shape argument of that lemma is used.
+A positive tight step always exits $R_w$ from $w$ by Sidon.
+For the moment assume the direction $w-v$ is usable outside
+$E$.
+
+\subsection{The terminal row}
+
+With an unavailable step keep the original first contact
+$r$ of Section~2. When all steps are available we may instead
+choose $r=w-b_j$ where $u_j$ is the largest cost of a
+letter in any shortest word from $v$ to $w$. Permutations
+preserve shortest words, so $r$ is a tight predecessor
+of $w$. Every shortest path to $r$ extends by this letter
+to a shortest path to $w$. No earlier vertex on that path
+lies in $R_w$. Indeed from any such vertex $w-b_i$ the
+subpath to $w$ must cost $u_i$ since the step is available.
+Replacing the subpath by its single step would make
+$u_i>u_j$ available as a last letter, impossible.
+Thus the determinant expansion of Section~2 holds with
+this terminal row as well. In particular $r\ne v$ and
+$r$ is not a direct successor of $v$, since $w-v\notin E$.
+
+Every step occurring in any representation of $u_j$ as a
+sum of costs is tight at every earlier vertex of every
+path to $r$. Indeed after expanding the final letter the
+step can be permuted back to that position. Consequently
+no such vertex can be $v-b_i$ for any of these steps.
+
+\subsection{Interior differentiation without full minimality}
+
+A cost is called primitive here if it is not a sum of two
+or more of the positive costs. We use the cost itself
+also for the step, so, for example, the target of step $a$
+from $x$ is $x+a$ in $G$.
+
+For the first-contact convention of Section~2, each
+interior site $x$ has $\delta(x)<\delta(r)<\delta(w)$.
+For the new convention these inequalities still hold
+because $r$ is a tight predecessor. An interior site
+cannot occur tightly in the central equation at $w$.
+If varying $X_x$ affects one of the noncentral equations
+at $w$ to first order, correct that equation at its own
+central pivot $p$. This is possible since $x\notin R_w$.
+A correction is needed only if there is a tight step
+$p\to x$, so $\delta(p)<\delta(x)$. This is the only
+change needed for a terminal row other than the first
+contact.
+
+Suppose $x$ is an interior site outside $R_v$.
+The first derivation in Lemma~\ref{lem:d} still works
+if there are two available primitive steps. Indeed the
+only remaining issue after the corrections at noncentral
+pivots is variation of a direct tight slot of the central
+equation at $v$. Correct at a different primitive tight
+slot. It cannot be a descendant of $x$ because a primitive
+step has no longer path of the same cost. Alternatively
+the first derivation works whenever $\delta(x)>a$, since
+the slot of least cost $a$ is then an earlier pivot.
+Thus at a branching $x$ in these situations $F_x=0$
+gives the two equations~\eqref{eq:sums}, hence vanishing
+at both successors when there are just two.
+
+With three successors it suffices that one successor $y$
+by a primitive step lies outside $R_v$. Indeed the second
+derivation in Lemma~\ref{lem:d} sends $X_y$ to one and
+kills all $X_z$ at the other descendants of $x$. To check
+this, $y\ne r$ by primitivity. A noncentral correction at
+either window would use a tight predecessor of $y$ different
+from $x$, hence outside the descendants of $x$.
+If a central correction is needed at $v$, correct at its
+least slot. That slot cannot be $y$ or a descendant of $x$
+since it has least positive distance. The proof by
+differentiating~\eqref{eq:sums} therefore applies.
+At the source $X_v$ is always free, so $F_v=0$ gives
+\eqref{eq:sums} there without any minimality assumption.
+
+\subsection{A specialization at the source}
+
+Suppose all three first steps occur on shortest paths
+to $r$. Write
+\[
+          X=X_{v+a},\qquad Y=X_{v+b},\qquad
+          Z=X_{v+c},\qquad XYZ=1 .
+\]
+The function field is $K(X,Y)$ with $K$ generated by all
+coordinates outside these three, because their only
+constraint is the displayed product. If $F_v=0$, eliminate
+$F_{v+a}$ from~\eqref{eq:sums} and multiply by $Y$ to get
+\begin{equation}\label{eq:pole}
+          (Y^2 Z+1)F_{v+b}+(Y^2 Z+Y/Z)F_{v+c}=0 .
+\end{equation}
+We may set $X=Y$ and $Z=Y^{-2}$ with $Y$ transcendental
+over $K$. Indeed the three positive slots in $P(x)$ for
+$x\ne v$ can meet the source triple in at most one site.
+Two common sites would repeat an ordered difference.
+If there is a common site, its specialized coordinate
+is a nonzero power of $Y$ with exponent of either sign,
+and all other factors lie in $K^*$. Thus $1+P(x)$ remains
+nonzero. Without a common site it is unchanged.
+
+In particular, if
+\begin{equation}\label{eq:noalias}
+ \text{no positive slot of any row used in }F_{v+c}
+       \text{ is at }v+a\text{ or }v+b ,
+\end{equation}
+then $F_{v+c}\in K(Z)$. Indeed all row centers in that
+recursion have distance at least $c$. Restriction to
+$Z=Y^{-2}$ is injective on this field. Equation~\eqref{eq:pole}
+would force $F_{v+c}=0$, since the coefficient specializes
+to $1+Y^3$. The same conclusion follows when just one or
+two first steps occur and one is $c$, directly from
+\eqref{eq:start} or~\eqref{eq:sums}.
+
+\subsection{One or two first letters}
+
+The following path choices will also be used on a suffix
+of a shortest path. With a single available step the
+determinant has just one term. Suppose a step is unavailable
+and the remaining two are primitive. At an interior site
+$v-u_i$ for either of the two, that step cannot occur, so
+there is no branching. The only possible obstruction is the
+site $v-u_j$ for the unavailable step. When a shortest word
+uses both available types, its permutations can avoid this
+one site internally by the adjacent-interchange argument in
+Section~4. If no such word exists, branching can occur only
+at the start. Thus in either case the derivative argument
+would propagate vanishing to $F_r=1$.
+
+It remains in the unavailable case to consider two available
+steps $a,m a$ with $m>1$, and a third unavailable step $d$.
+The first step generates $G$ and $m<e$, since otherwise
+$m a$ is unavailable. In positions $v+i a$, $0\le i<e$,
+the distances are $i a$ by reduction of any word using
+just the available steps. Put $r=v+R a$. If $R<m$ the
+path is unique. Otherwise start with the step of length
+$m$ in this numbering. All later sites permit correction
+of the central equation at $v$ using the earlier slot
+$v+a$. The only potential obstruction at a branching
+site is $v-d$, since $v-a$ and $v-m a$ cannot use both
+steps. Its index cannot equal $m$ by Sidon. If its index
+$k$ satisfies $m<k\le R-m$, take unit steps from index
+$m$ to $k-1$, a step of length $m$ there, and unit steps
+thereafter. Otherwise use unit steps after the first step.
+This avoids the obstruction wherever branching is possible,
+again proving $F_v\ne0$.
+
+For the rest of the paper all three steps are available.
+We always use the new terminal convention.
+
+\subsection{Multiples and mixed sums}
+
+Suppose $a\mid b$ and $c=h a+t e$ with $h>0,\ t\ge0$ and
+$\gcd(a,e)=1$. Availability forces $b=m a$ with $m<e$,
+$t=0$ and $m<h<e$, since otherwise copies of $a$ would
+give a cheaper displacement. Use the same indexing
+$v+i a$, $0\le i<e$, with distances $i a$. If the largest
+cost $c$ occurs along a path to $r$, the terminal step
+to $w$ is $c$. Permuting or expanding this last step shows
+that all three positive slots are tight at every earlier
+site of every path. In particular~\eqref{eq:noalias} holds
+since the slots used in $F_{v+c}$ have distances greater
+than $c$. After starting by $c$ we have the earlier
+correction at $v+a$. There is no subsequent site of $R_v$.
+At a three-way branch use the primitive step $a$ for the
+second derivation. Its target cannot lie in $R_v$, since
+it too is earlier than $r$ and can be followed eventually
+by the final $c$. Thus vanishing propagates from $F_{v+c}$
+to $F_r$. When $c$ does not occur on the way to $r$,
+use the path for steps $a,m a$ above with $d=c$.
+The same argument requires only absence of $c$ among
+successors, since the central correction uses $v+a$.
+This proves the comparison in the multiples case.
+
+Now let $a,b$ be primitive and $c=p a+q b$ with positive
+integers $p,q$. If no letter $c$ occurs en route to $r$,
+use the two-primitive-step argument above with $c$ the
+possible obstruction. Otherwise $c$ is the final step to
+$w$. As before all three slots are tight, hence
+\eqref{eq:noalias} holds, and no site of $R_v$ is met after
+$v$. At a three-way branch the primitive successor by $a$
+lies outside $R_v$ because it is earlier than $r$.
+Vanishing again propagates after first taking $c$,
+proving~\eqref{eq:compare}.
+
+\subsection{A multiple of one primitive step}
+
+It remains to consider primitive steps $H,V$ and a third
+step $M=mH$ with $m\ge3$. Equality $m=2$ would repeat
+a difference. By the multiples case and~\eqref{eq:div}
+we need only consider $a\mid e$, $a>1$.
+
+We first prove the comparison when~\eqref{eq:noalias}
+holds in the case of three first letters. There is no
+extra condition if fewer first letters occur. At any
+three-way branch outside $R_v$ at least one of the two
+primitive successors lies outside $R_v$. Indeed if both
+lie in $R_v$ then $x-v=-H-V$ by Sidon, so a continuation
+using both would return to $v$. But one can combine
+a successor with the final step to $w$ to get just such
+a continuation. The final step must be $V$ or $M$ since
+both letters occur on some shortest path to $w$. In the
+case of $M$ use its expansion into copies of $H$.
+Thus the two derivations again suffice away from $R_v$.
+
+If the final step to $w$ is $M$, no path to $r$ meets
+$v-H$ or $v-M$. At $x=v-V$, should it occur, the variable
+$X_v$ appears in the row as a proper Frobenius power.
+If both other steps give successors, their $F$ values
+are independent of $X_v$, since this free variable occurs
+at no other possible later row. The coefficient $P(x)$
+is the product of this Frobenius power and two factors
+independent of $X_v$. Thus at $F_x=0$ the constant and
+positive-degree coefficients in $X_v$ give
+\eqref{eq:sums}. This proves propagation at the remaining
+possible branch. The root argument and then propagation
+from the corresponding successor give $F_v\ne0$.
+
+If the final step is $V$, no path to $r$ meets $v-V$,
+and at $v-H$ neither $H$ nor $M$ can occur. It suffices
+to avoid branching at $v-M$. If $V$ occurs en route to
+$r$, we can start with $V$. Indeed in the three-way case
+$V=c$ here and we proved that $F_v=0$ would force
+$F_{v+c}=0$. With fewer first letters all successor
+values would vanish. If there is a word to $r$ using
+both $V$ and $M$, place $V$ first and $M$ last. This
+avoids $v-M$ at every interior site. Otherwise after a
+first $V$ the remaining possibilities use only $H,V$.
+A mixed suffix permits the adjacent-interchange argument
+to avoid $v-M$ internally. If all suffixes are pure,
+only the site $v+V$ can branch on such a suffix and it
+differs from $v-M$ by Sidon. With no $V$ en route to $r$
+only $H,M$ occur, so $v-M$ cannot branch. This proves the
+comparison in all these cases.
+
+Finally, if the last step is $H$, no $M$ can occur
+anywhere on the way to $r$. If $V$ occurs, use the
+two-primitive-step argument with $v-M$ the only possible
+obstruction. If it does not, the path is unique.
+This proves the comparison subject only to
+\eqref{eq:noalias} in the three-way case.
+
+\section{The exceptional rows in the multiples case}
+
+Continue with the two primitive steps. Write them in
+increasing order as $a,d$. We have $a\mid e$, $a>1$,
+and $\gcd(a,d)=1$ by normalization. Put $L=e/a$.
+All sites have unique coordinates
+\[
+       (j,k)=v+j d+k a,\qquad 0\le j<a,\quad 0\le k<L .
+\]
+The distance is exactly $jd+ka$. Indeed after expanding
+the multiple into primitive letters, a word to this site
+has $j+ta$ letters $d$ with $t\ge0$. Its remaining letters
+$a$, together with $td$ further units of $a$ in cost,
+give a nonnegative count congruent to $k$ modulo $L$.
+This proves the formula. Along a tight step, $k$ cannot
+decrease. A step $a$ increases $k$ by one. A step $d$
+increases $j$ by one, or when $j=a-1$ sends $j$ to zero
+and increases $k$ by $d$. The expanded steps of a tight
+multiple are all tight.
+
+We locate the only possible violations of~\eqref{eq:noalias}
+when $c$ occurs as a first letter and so is also the
+final letter to $w$. At every row on the path to $r$
+the final step and its expansion are tight. A slot used
+in $F_{v+c}$ that returns to a site of distance below
+$c$ must be nontight. Moreover its row is reached through
+a first $c$. Write $(j_w,k_w)$ for the coordinates of $w$.
+
+\subsection{The middle cost is a multiple of \texorpdfstring{$a$}{a}}
+
+Here $b=ma$, $d=c$. Availability implies $m<L$.
+The step $d$ is tight on the path. Of the other two steps
+only $ma$ can return to one of the earlier two slots
+nontightly. Indeed a positive step cannot return to its
+own initial slot except at the source, and a step $a$
+to $ma$ would start at $(0,m-1)$ and be tight. Thus the
+only possible offending row is $(0,L+1-m)$, by taking
+$ma$ to the first slot. Since the row is reached after
+an initial $d$, the first coordinate must already have
+wrapped, giving
+\[
+             L+1-m\ge d>ma,\qquad k_w\ge L+1-m .
+\]
+We may therefore discard this last range of $k_w$ only
+when $m\le L/(a+1)$.
+
+\subsection{The largest cost is a multiple of \texorpdfstring{$a$}{a}}
+
+Here $c=ma$, $d=b<c$, and again $m<L$. The steps $a,ma$
+are tight along the path, so only a step $d$ to the first
+slot could offend. Its row has coordinates
+\[
+                    (a-1,k),\qquad k\equiv1-d\bmod L .
+\]
+The step there is nontight, so none of the remaining
+letters en route to $w$ can be $d$, by permutation.
+Also $k\ge m$ since we started with $ma$, and another
+$ma$ remains. Since $k\ge L+1-d$ when $1<d<L$ and this
+inequality also holds for $d>L$, we have
+\[
+     j_w=a-1,\qquad
+     k_w\ge T=\max(2m,L+2-(a-1)m)
+              \ \ge\ \frac{2(L+2)}{a+1}.
+\]
+For $d=L$ one has $k=1$, impossible. We discard just
+the indicated range with $j_w=a-1$.
+
+\subsection{The largest cost is a multiple of \texorpdfstring{$d$}{d}}
+
+Here $d=b$ and $c=md$. If $m\ge a$, write $m=ha+q$
+with $0\le q<a$. Then $c=(hd)a+qd$ is a mixed sum if
+$q>0$, and a multiple of $a$ otherwise, both cases
+already treated. Thus take $m<a$. Both $d,md$ remain
+tight. A nontight return can only be through $a$ to
+the site of step $d$, from $(1,L-1)$. To reach that row
+after starting with $md$ the first coordinate must have
+wrapped. Consequently
+\[
+                         L-1\ge d>a,\qquad k_w=L-1.
+\]
+In particular $L\ge20$ by $aL=e\ge353$. We discard this
+last column only when these size conditions hold.
+
+\section{Generating displacements with the additional exclusions}
+
+All throughout the redundant-step proof we can first discard
+$E$ and both signs of the directions without tight exits.
+At most $55+4=59$ directions are lost. Thus without any
+additional exclusions the rest generate $G$, since fewer
+than $e/2$ were lost. In the last grid case of Section~7
+the additional deletion of $k=L-1$ and its negatives
+loses at most $2a=2e/L\le e/10$ further elements, again
+sufficient. We check the first two grid cases, discarding
+the negatives of the additional exclusions as well.
+
+For the grid, a site without a tight exit must be
+$(a-1,L-1)$ since increasing either coordinate within
+the rectangle is tight. At $j=0$ negation sends $k$ to
+$-k\bmod L$. At $j>0$ it sends
+\[
+                   (j,k)\longmapsto(a-j,-d-k\bmod L).
+\]
+The first-coordinate projection of $E$ uses only the
+residues of $-2,-1,0,1,2$ because the four original
+positions use three sites of coordinate zero and one
+of coordinate one. For later use here are upper bounds
+on the numbers of exclusions in lines $j=0,1$.
+\[
+\begin{array}{c|ccc}
+\toprule
+     &a=2&a=3&a\ge4\\
+ \midrule
+ j=0&31&19&19\\
+ j=1&24&18&12\\
+ \bottomrule
+\end{array}
+\]
+Indeed among the $55$ formal vectors counted in Section~5
+the coefficients of the step $d$ take values
+$-2,-1,0,1,2$ with counts $6,12,19,12,6$, respectively.
+Reduce modulo $a$.
+
+First take $a\ge8$. Both lines $j=3,4$ and their negatives
+avoid $E$ and the possible corner. The second grid case
+discards nothing further on them. In the first case the
+only additional exclusions on either line are a common
+set of at most $2(m-1)$ values of $k$, and only when
+$L\ge(a+1)m$. In this event $L>4(m-1)$, so two
+cyclically consecutive choices of $k$ survive on both
+lines. If there is no additional exclusion, the same
+holds since $m<L$. Taking differences gives the generators
+$a,d$.
+
+For $2\le a\le7$ one has $L\ge\lceil353/a\rceil$.
+We first find two consecutive retained $k$ on line $j=0$.
+Without the extra deletion of the first grid case we
+have $L>2\cdot31$ for $a=2$ and $L>2\cdot19$ otherwise,
+which suffices. With that deletion take the interval
+$m\le k\le L-m$ and recall $m\ge3$.
+Five excluded points $0,\pm1,\pm2$ of $E$ on this line
+lie outside the interval. Hence at most $26$ positions
+are forbidden inside for $a=2$, and at most $14$ otherwise.
+The interval length $L-2m+1$ is at least
+$L(a-1)/(a+1)+1$, exceeding twice the respective bound plus one.
+Two consecutive retained points therefore give $a$.
+
+On line $j=1$ the first grid deletion, when used, leaves
+at least $L-2(m-1)\ge L(a-1)/(a+1)+2$ choices before
+$E$ and the two possible signs of the corner.
+This exceeds $24+2$ in every case. For the second grid
+deletion and $a=2$, the requirements $k<T$ in both
+directions leave at least
+\[
+                 \min(L,2T-L)\ge (L+8)/3>24+2
+\]
+choices. For $3\le a\le7$ only the reverse direction
+can meet that deletion or the corner. Before removing
+$E$ and the one possible corner we have at least
+$\min(L,T)\ge 2(L+2)/(a+1)$ choices, more than $18+1$
+for $a=3$, and more than $12+1$ for $4\le a\le7$.
+Thus there is always a retained site on line $j=1$.
+Together with $a$ this gives $d$.
+
+In every case the comparisons~\eqref{eq:compare} hold
+in both directions for a generating set. The same argument
+as for Theorem~\ref{thm:main} now proves
+Theorem~\ref{thm:all}. \hfill$\square$
+
+\begin{corollary}\label{cor:sidon}
+Under the normalization and dimension hypotheses of
+Theorem~\ref{thm:main}, suppose the twelve ordered
+differences $u_i-u_j$ for $i\ne j$ are distinct modulo $e$.
+If the power is APN then $e\le352$.
+\end{corollary}
+\begin{proof}
+We include the relevant divisibility argument
+of~\cite[Theorem 1]{four}. If $a\nmid e$, put
+$r=b-a$ and $s=c-a$. By~\cite[Theorem 1]{infinity},
+under APN every exposed occurrence in $r,s,b,c$ is
+divisible by $a$. Here exposed means that the entry is
+nonzero modulo $e$ and that no other sum of these entries,
+with repetitions allowed, has the same residue and at
+most that cost. The least entry $r$ is exposed, so
+$a\mid r$ and $a\mid b$. If $a\mid s$ then $a\mid c$.
+Otherwise $s$ is not exposed. It is smaller than $c$,
+distinct from $b$ and nonzero modulo $e$, so
+$s=i r+j b+t e$ for nonnegative integers $i,j,t$.
+This gives~\eqref{eq:div} with
+$h=1+(ir+jb)/a$. The two theorems now give the conclusion.
+\end{proof}
