@@ -6,6 +6,8 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 For irrational ratios (a + b√2)/(c + d√2) with a,c odd, the proportion admitting a shift-stable component tends to one. This holds by the [primitive quadratic height](../projective/) up to inversion, separately for each sign, and for the coefficient boxes specified in Theorem 1. The field-size threshold for excluding APN powers depends on the formula. No conclusion on the density of APN exponents in a single field follows from this limit.
 
+[Theorem 6](quantitative.tex) gives quantitative bounds. For every $\epsilon>0$, there are at most $O_\epsilon(B^{19/10+\epsilon})$ classes without a stable component up to height $B$, out of order $B^2\log B$. The corresponding bound for presentations or distinct ratios in coefficient boxes of radius $B$ is $O_\epsilon(B^{19/5+\epsilon})$.
+
 Theorem 2 is an explicit sufficient test. The proof separates one critical curve by its orders of vanishing and extracts a doubly transitive local action on a set of unordered sheets. If that action is only a transposition, the shift could interchange two matchings within blocks of size two. An intersection of the critical curves prevents this. This argument allows arbitrarily many other orbits. The [negative-ratio theorem](../negative/) gives a separate bound on their number under a sign hypothesis.
 
 ## Reproduction

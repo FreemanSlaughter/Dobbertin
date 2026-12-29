@@ -1,0 +1,183 @@
+\section{Power savings for the exceptions}
+We give a quantitative form of Theorem~\ref{density}.
+\begin{theorem}\label{quant}
+For every $\epsilon>0$, the number of classes of height $H\le B$
+without a stable component is
+$O_\epsilon(B^{2-1/10+\epsilon})$.
+In coefficient boxes the number of exceptional presentations is
+$O_\epsilon(B^{4-1/5+\epsilon})$, including nonprimitive presentations.
+The latter bound also holds for the number of distinct exceptional
+ratios in those boxes.
+\end{theorem}
+
+\begin{lemma}\label{box}
+In the rectangular box
+\[
+            |a|,|b|\le X,\qquad |c|,|d|\le Y,\qquad X\ge Y\ge1
+\]
+the number of primitive presentations as in Theorem~\ref{test}
+failing one or more of its four conditions is
+$O_\epsilon(X^{2-1/5+\epsilon}Y^2)$.
+\end{lemma}
+\begin{proof}
+Write $T=X^{1/5}$ and suppose $T$ large. We bound the cost of
+discarding tuples as a fraction of $X^2Y^2$, using the whole box
+for upper bounds. Keep $c$ odd. First discard
+\[
+            h_0>T,\qquad \gcd(a,b)>T,\qquad \gcd(c,d)>T
+\]
+at cost $O(1/T)$. For example for each fixed $c,d$ a divisor $t$
+of $a-c,b-d$ with $T<t\le2X$ occurs at most
+$O((X/t)^2)$ times, and the zero difference is irrelevant.
+The denominator estimate uses $t\le Y$. In particular $h\le2T$.
+
+\paragraph{Sizes and powers of two.}
+For fixed $c,d$ use the three polynomials in $a,b$
+\[
+            f_1=A-E,\qquad f_2=E-C,\qquad f_3=\Delta.
+\]
+Discard any $|f_i|\le 32T^4$ or $|A+C-2E|\le 32T^4$, at cost
+$O(T^4/X)=O(1/T)$. Each level has $O(X)$ points since the
+polynomials are nonconstant of degree at most two. More generally
+this bound for any nonzero polynomial equation of degree at most
+two follows by slicing in one variable, with at most two exceptional
+slices.
+
+We next show
+\[
+     [f_i]_2\le T,\qquad [m_i-m_j]_2\le T\quad(i\ne j)
+\]
+outside a set of cost $O((1+\log^2 T)/T)$, including equality
+$m_i=m_j$ among the exceptions. Each $f_i$ has a partial derivative
+odd everywhere, using $a,a,b$ respectively. A congruence to zero
+modulo a power $M$ of two with $M\ll X$ costs $O(1/M)$ for a
+polynomial with such a partial derivative. Fix the other variable
+and lift the at most two roots modulo two uniquely at each step.
+Use the first power of two above $T$ to handle the $f_i$.
+
+Put $t_i=[f_i]_2$. Then $m_i=(f_i/t_i)/(h/[h]_2)$, also for
+$i=3$ because the factor two cancels. For fixed $t_i,t_j\le T$
+and $t=\max(t_i,t_j)$, a large two-part of $m_i-m_j$ forces
+\[
+                     (t/t_i) f_i-(t/t_j) f_j
+\]
+to vanish modulo the first power of two above $T$. With unequal
+$t_i,t_j$ one summand is even and the other has an odd partial.
+For equal two-parts, differences involving $f_3$ have odd
+$b$-derivative. The last difference is
+\[
+             f_1-f_2=(a-c)^2-2(b-d)^2 .
+\]
+Its valuation is the minimum of $2v_2(a-c)$ and $1+2v_2(b-d)$
+since their parities differ, with the usual convention at zero.
+The two required divisibilities together again cost $O(1/T)$.
+Summing over the possible powers proves the claim.
+
+Now $N_*>1$ and
+\[
+       \min_i|m_i|>16T^2
+\]
+since the odd part of $h$ is at most $2T$. The pairwise gcds
+of the $m_i$ are at most $2T$. Indeed $\gcd(n_1,n_2,n_3)=1$
+and $AC=E^2-2\Delta^2$ give
+\[
+              2E(n_1-n_2)=2h n_1n_2-h n_3^2,
+\]
+so $\gcd(m_1,m_2)$ divides $h$. An odd common divisor of $n_1,n_3$
+divides $E$ by the same identity and thus divides $A,\Delta$ as
+well. By primitivity $\gcd(A,C,E,\Delta)=1$, so the divisor is
+coprime to $C$. It divides $a,b$ by
+$Ca=cE-2d\Delta$ and $Cb=dE-c\Delta$. Interchanging the two
+entries treats $n_2,n_3$. This proves conditions 1 and 2.
+
+\paragraph{Direction and gcd conditions.}
+Fix $x,y,z=[n_1]_2,[n_2]_2,[n_3]_2$ respectively. They are
+at most $2T$ and there are $O(\log^3(2T))$ choices. Write
+\[
+        V(x,y,z)=xR_1+yR_2+zR_3,\qquad W=V(x,y,z).
+\]
+As an affine map of $a,b$ the latter has linear part
+\[
+             M=\begin{pmatrix}-y&-z\\-z&-2y\end{pmatrix},
+          \qquad D=|\det M|=|2y^2-z^2|\ne0 .
+\]
+For a nonempty subset set the omitted coefficients to zero, giving
+$x',y',z'$. If $\det(W,\mathcal T V(x',y',z'))$ vanished identically,
+the second vector as a function of $W$ would be an affine map
+preserving every line through zero. It would therefore be a constant
+scalar multiple of $W$. For $y'=z'=0$ this is impossible since
+the second vector is constant and nonzero. Otherwise the linear part
+\[
+                \begin{pmatrix}-z'&-2y'\\-2y'&-2z'\end{pmatrix}
+\]
+would be a nonzero multiple of $M$, forcing $y'=y,z'=z$ and
+$z^2=2y^2$, impossible. Thus each of the seven equations costs
+$O(1/X)$ per fixed triple, proving the required estimate for condition 3.
+
+It remains to discard $G_*>T$. The simultaneous zero of the two
+entries costs at most one pair per fixed $c,d,x,y,z$. Otherwise
+$G_*\ll TX$. For any integer $r$ in this range the number of pairs
+modulo $r$ on which $W$ vanishes is at most $\gcd(r,D)$.
+Indeed the Smith factors of $M$ are $d_1,d_2$ with product $D$,
+so the bound supplied directly by Smith form is
+$\gcd(r,d_1)\gcd(r,d_2)$.
+Here $d_1=\gcd(y,z)=1$. If $n_2,n_3$ were both even, $n_1$
+would be odd by primitivity and the first coordinate of
+$\sum n_iR_i$ would be odd since $c$ is odd. Only triples occurring
+for our primitive inputs are used.
+
+Consequently the exceptional pair count for these fixed data is at most
+\begin{align*}
+ 1+O\left(\sum_{T<r\ll TX}\gcd(r,D)(1+X^2/r^2)\right)
+     &\ll 1+\sum_{j\mid D}\sum_{T<js\ll TX}
+                            j(1+X^2/(js)^2)\\
+     &\ll \tau(D)(TX+X^2/T),
+\end{align*}
+where $\tau$ here denotes the divisor count. In the second term use
+$\sum_{s>T/j}s^{-2}\ll\min(1,j/T)$. Since $D\ll T^2$,
+$\tau(D)\ll_\eta D^\eta$ for every $\eta>0$ absorbs into an
+arbitrarily small power of $X$, as does the number of triples.
+The divisor bound follows by bounding $v+1$ by $p^{\eta v}$
+for all sufficiently large primes $p$ and using a fixed factor
+at each smaller prime. The relative cost is
+$O_\epsilon(X^\epsilon/T)$. On what remains,
+$G_*(1+\max_{i<j}[m_i-m_j]_2)\le T(1+T)<16T^2$,
+proving condition 4 and the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{density} and~\ref{quant}]
+In the height count, \cite{projective} chooses the orientation and
+unit with $C>0$, $|2d|<c$, $C\le |A|$ and $C\le B$.
+For $R\le C<2R$ one can take $Y\asymp\sqrt R$ and
+$X\asymp B/\sqrt R$ as box bounds by the identities for $Ca,Cb$
+above. Hence $X\gg\sqrt B$, $X^2Y^2\ll B^2$ and the lemma over
+$O(\log B)$ dyadic ranges proves the stated estimate, using a
+smaller $\epsilon$ in the lemma. The total is $\asymp B^2\log B$,
+half of either sign, by~\cite{projective}.
+
+For primitive boxes use $X=Y=B$. To include arbitrary pairs, take
+their common ideal of norm $M\ll B^2$. Its generator can be chosen
+with both absolute embeddings comparable to $\sqrt M$, using norm
+Euclideanity and multiplication by powers of $1+\theta$. Division
+gives a primitive pair in a box of size $O(B/\sqrt M)$ with odd
+constant coefficients. The image torus with its shift is unchanged
+by this cancellation, since the common factor acts on the parameter
+torus by a surjective isogeny commuting with the shift. For each
+fixed ideal the division is injective. Summing the bound of the
+lemma works because
+\[
+             \sum_{\mathfrak a\ne0}
+             (\mathrm N\mathfrak a)^{-(4-1/5+\epsilon)/2}<\infty
+\]
+over integral ideals, as is also seen by counting the balanced
+generators of norm at most $M$ in a box of side $O(\sqrt M)$.
+Distinct ratios have no more exceptions than presentations.
+The number of distinct ratios is $\gg B^4$ even using only
+primitive pairs, by~\cite{orbitals}. Inversion changes this bound
+by at most a factor two, and negating the numerator exchanges
+the signs. These facts prove both theorems.
+\end{proof}
+
+The estimates are for a fixed quadratic order as the height grows.
+They do not allow the field degree to vary with the formula without
+a separate check of the point-count threshold.

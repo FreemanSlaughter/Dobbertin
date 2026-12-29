@@ -39,7 +39,8 @@
 For the quadratic formulas of~\cite{projective}, a single local
 permutation group can force a stable component, irrespective of the
 number of other orbits. We give a test in integers and show that it
-succeeds with density one. The key difficulty is a local transposition
+succeeds with density one. Theorem~\ref{quant} bounds the exceptions
+by $O_\epsilon(B^{19/10+\epsilon})$ at quadratic height $B$. The key difficulty is a local transposition
 which could generate blocks of size two. In that case two deck
 transformations would have to exchange roles on two intersecting
 critical curves. A common point rules this out.
@@ -461,125 +462,7 @@ on $C_1$ and $C_0$ specialize to
 $f(t_*)=t_*$ and $f(t_*)=t_*^{-1}$, which is impossible in the embedded
 open. This proves Theorem~\ref{test}. \hfill$\square$
 
-\section{Counting the exceptions}
-Call a nonnegative statistic bounded in density if the upper limiting
-fraction for which it exceeds $M$ tends to zero as $M\to\infty$.
-Finitely many such statistics can be bounded simultaneously at
-arbitrarily small cost.
-
-\begin{lemma}\label{counting}
-For primitive presentations in coefficient boxes and for the
-canonical representatives in the quadratic height count, the
-following hold.
-\begin{enumerate}
-\item For every fixed nonconstant integer polynomial $f(a,b,c,d)$,
-$|f|$ tends to infinity in density and $[f]_2$ is bounded in
-density, treating zero as exceptional.
-\item For two fixed integral linear forms with nonsingular coefficient
-matrix in $a,b$, the gcd of their values is bounded in density.
-So is $\gcd(c,d)$.
-\end{enumerate}
-\end{lemma}
-\begin{proof}
-Use boxes in which $a,b$ have size at most $X$ and $c,d$
-size at most $Y$, with $X\ge Y$ up to a constant and both tending
-to infinity. We upper bound exceptional counts on the full
-boxes by a small multiple of $X^2Y^2$.
-For a fixed modulus the residue distribution is asymptotically
-uniform. A nonzero integer polynomial has zero set of Haar measure
-zero over $\mathbb Z_2^4$, by induction in the variables using
-finiteness of univariate root sets and Fubini's theorem. This proves
-the assertion about two-parts by reduction modulo a fixed high power
-of two. Applying the same estimate to $f-j$ for a finite range of
-integers $j$ proves the size assertion.
-
-For the two linear forms fix $c,d$. For a common divisor $t$ the
-allowed residue pairs modulo $t$ number at most the absolute
-determinant of the coefficient matrix by Smith normal form. Both
-values are $O(X)$, and simultaneous vanishing costs at most one pair.
-Summing $O((1+X/t)^2)$ over $M<t\ll X$ gives
-$O(X^2/M+X\log(2X))$. The same argument in the two denominator
-variables gives the last assertion.
-
-In boxes one can take $X=Y=B$ and the number of primitive
-presentations is $\gg B^4$ by the coprime-pair argument in
-\cite[proof of the coefficient box theorem]{orbitals}.
-In the height count, \cite{projective} chooses the orientation and
-unit with $C>0$, $|2d|<c$, $C\le |A|$ and $C\le B$.
-In a range $R\le C<2R$ one can take $Y\asymp\sqrt R$ and
-$X\asymp B/\sqrt R$ as box bounds, by
-$Ca=cE-2d\Delta$ and $Cb=dE-c\Delta$. Thus each enlarged dyadic
-box costs $O(B^2)$, with $O(\log B)$ boxes. Any fixed initial set
-of ranges costs $O(B^2)$ altogether, negligible compared with
-the total $\asymp B^2\log B$ of~\cite{projective}. This permits
-the uniform estimates above, taking the lower cutoff for $R$
-arbitrarily large. Restricting to either sign costs at most a
-constant factor.
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{density}]
-First use the two counts of Lemma~\ref{counting}. The contents
-$\gcd(a,b),\gcd(c,d),h_0,h$ are bounded in density. The same is
-true of $[n_i]_2$ by applying the lemma to $h n_i$. Thus $N_*$
-and all $|m_i|$ tend to infinity in density. On fixing the
-finitely many bounded choices for $h$ and $u_i'=[n_i]_2$, the
-two-parts $[m_i-m_j]_2$ are also bounded in density. Indeed the
-three forms $A-E,E-C,2\Delta$ are independent quadratic polynomials,
-so clearing fixed denominators gives nonzero quadratic forms.
-Also the matrix of $W$ in $a,b$ has determinant
-$2(u_2')^2-(u_3')^2\ne0$, so the lemma bounds $G_*$ in density.
-This proves conditions 1 and 4 outside a set of density zero.
-
-The pairwise gcds of the $m_i$ are bounded in density as well.
-Use $\gcd(n_1,n_2,n_3)=1$ and
-\[
-      2E(n_1-n_2)=2h n_1n_2-h n_3^2
-\]
-from $AC=E^2-2\Delta^2$. Thus $\gcd(m_1,m_2)$ divides $h$.
-An odd common divisor of $n_1,n_3$ divides $E$, hence also $A$ and
-$\Delta$. Since $\gcd(A,C,E,\Delta)=1$ by primitivity, it is
-coprime to $C$ and divides both $a,b$ by the identities of the
-preceding proof. Interchanging numerator and denominator treats
-$n_2,n_3$. This proves condition 2 in density.
-
-For condition 3 fix the three two-parts again. Both $W$ and
-$\mathcal T\sum_{i\in S}l_i$ are linear maps on the four coefficients.
-If their determinant vanished identically, the second map would be
-a constant multiple of the first since the first is surjective.
-Indeed the second must vanish on its kernel by adding any kernel
-vector to two inputs with independent images, and the resulting
-endomorphism preserving each line is scalar. To see the impossibility,
-write $V(x,y,z)=xR_1+yR_2+zR_3$. The two entries are
-\[
-           xc-ya+z(d-b),\qquad 2xd-2yb+z(c-a).
-\]
-In $\mathcal T V(x',y',z')=\lambda V(x,y,z)$ take
-$(x,y,z)=(u_1',u_2',u_3')$ and set the omitted entries to zero
-in the primed triple. The scalar is nonzero. Comparing the
-coefficients of $c,a,d$ in the first entry forces $z'\ne0$,
-$x',y'\ne0$, so $S$ is full. But $\mathcal T$ has no rational
-eigenline. Thus all seven determinants are nonzero polynomials.
-The lemma finishes the primitive counts by Theorem~\ref{test}.
-
-Finally remove primitivity in the box count. The common ideal of
-two entries has norm bounded in density. Indeed a prime ideal of
-norm $M$ contains $O(B^2/M)$ nonzero box elements by norm separation
-and packing, as in~\cite{orbitals}. The sum of $M^{-2}$ over prime
-ideals converges. For a fixed prime ideal the same estimate with
-$M^j$ bounds large common powers. Consequently it suffices to consider
-finitely many common ideals. For each choose a fixed generator,
-possible by norm Euclideanity. After division one gets a primitive
-pair in a box of size $O(B)$ with odd constant coefficients.
-The image torus and its shift are unchanged by this cancellation.
-Thus $o(B^4)$ presentations fail stability. The number of distinct
-ratios is $\gg B^4$ by~\cite{orbitals}, even using primitive pairs.
-Rational ratios, satisfying $\Delta=0$, are negligible in boxes.
-This completes the proof.
-\end{proof}
-
-The estimates are for fixed quadratic order as the height grows.
-They do not allow the field degree to vary with the formula without
-a separate check of the point-count threshold.
+\input{quantitative}
 
 \input{search}
 \begin{thebibliography}{9}
