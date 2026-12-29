@@ -1,0 +1,368 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Weight four in large prime degrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Weight four in large prime degrees}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Weight four in large prime degrees\par}
+\vspace{5pt}
+{\large\color{teal} A classification by compression and a transfer through auxiliary primes\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathcal C}
+\newcommand{\one}{\mathbf 1}
+We classify the binary APN powers of weight four in every
+prime degree at least $7687$, in every composite degree
+whose prime factors are all at least $157$, and in all
+degrees obtained from these by successive doubling.
+A stronger criterion applies to individual supports in any
+degree. Its proof separates the geometric question from the
+cost of counting points. We use the previously established
+rational-template exclusions at arbitrarily large auxiliary
+primes, and then make a single count in the degree of interest.
+
+\section{Statements}
+
+For $S\subset\Z/n$ with four elements write
+$d_S=\sum_{i\in S}2^i$ using positions between $0$ and $n-1$.
+We call $S$ APN if $x\mapsto x^{d_S}$ on $\F_{2^n}$ is
+almost perfect nonlinear. By scaling, its derivative
+$x^{d_S}+(1+x)^{d_S}$ must be injective on the unordered
+pairs $\{x,x+1\}$. Translating $S$ composes the output with
+a Frobenius, preserving the property.
+
+Write $\K_n=\{0,3,4,5\}$ for $n\ge6$. Let $\C(n)$ mean that
+the APN supports of size four are exactly the translates of
+$\K_n$ if $3\nmid n$, and that there are none if $3\mid n$.
+The positive direction follows from the Kasami theorem
+with parameter three~\cite{kasami}. When $3\mid n$,
+$57\equiv1\bmod7$ makes the restriction to $\F_8$ linear.
+
+\begin{theorem}\label{thm:large}
+Let $n=2^j m$, with $m$ odd and $j\ge0$.
+Then $\C(n)$ holds in each of the following cases.
+\begin{enumerate}
+\item $m$ is prime and $m\ge7687$.
+\item $m$ is composite with least prime divisor at least $157$.
+\item In one column of this table, $m\ge m_0$ and every prime
+divisor of $m$ is at least $p$.
+\[
+\begin{array}{r|rrrrr}
+p&151&149&139&137&131\\
+m_0&29359&31910&59796&73379&234984
+\end{array}
+\]
+\end{enumerate}
+\end{theorem}
+
+Take a fixed list of integers
+\[
+     U=\{0,a,b,s\},\qquad 0<a<b<s,\qquad e\ge1,\qquad
+                         \gcd(e,a,b,s)=1 .
+\]
+When $\gcd(e,n)=1$ the notation $U/e$ means multiplication
+by the inverse of $e$ in $\Z/n$. A compression of $S$ is a
+pair $(e,U)$ with $S$ a translate of $U/e$.
+Put
+\begin{equation}\label{eq:B}
+ B(e,s)=4^s3^e\!\!\!
+     \sum_{\substack{0\le k\le e\\k\equiv e\bmod2}}
+            [z^k](1-z)^{-2s}(1-2z)^{-e}.
+\end{equation}
+
+\begin{theorem}\label{thm:compressed}
+Suppose $n>e$, $\gcd(e,n)=1$ and $B(e,s)^2<2^n$.
+Then a support with compression $(e,U)$ is APN exactly when
+\[
+                  e=1,\qquad U=\{0,3,4,5\},\qquad 3\nmid n.
+\]
+\end{theorem}
+
+In particular, among all fixed normalized rational positions
+of weight four, only the integral Kasami pattern is APN in
+unbounded degrees coprime to the denominator. The statement
+about one compression is stronger than classifying the
+resulting orbit, since it also determines the denominator.
+
+\section{Transfer from prime degrees}
+
+For the next lemma allow any fixed $U$ of at least three
+distinct nonnegative integers containing zero. Keep $e\ge1$.
+Over $\overline{\F}_2$ extend a list $x$ of length $e$
+by $x_{i+e}=x_i^2$ for $i\ge0$. Define
+\[
+ f_i(x)=\prod_{u\in U}x_{i+u}+
+             \prod_{u\in U}(1+x_{i+u}),\qquad
+ V=\{(x,y): f_i(x)=f_i(y)\ \ (0\le i<e)\}.
+\]
+Let $H_i$ be the same expression as $f_i$ with slot zero
+omitted. The Jacobian of $f$ is upper triangular with
+diagonal $H_i$, since every wrapped slot is a square.
+Let $D$ shift both lists one place, appending squares of
+their first entries. It preserves $V$ and permutes its
+geometric components since its $e$th power is squaring.
+Call a component useful if it is preserved by $D$, meets
+$\prod_i H_i(x)\ne0$, and is different from the two
+sections $y=x$ and $y=x+\one$. The sections are components
+since they have dimension $e$ and pass through smooth
+points with $x=0$.
+
+\begin{lemma}\label{lem:transfer}
+A useful component exists if and only if $U/e$ is
+non-APN for infinitely many primes $N$ coprime to $e$.
+In this case it is non-APN for all sufficiently large
+degrees coprime to $e$.
+\end{lemma}
+\begin{proof}
+Given a useful component, apply~\cite[Theorem 1]{count}.
+The explicit coefficient bound there depends only on $e,U$.
+Thus the number of ordered derivative collisions in degree
+$n$ is at least $3\cdot2^n-O_{e,U}(2^{n/2})$, giving the
+last assertion and the forward implication.
+
+Conversely let $T$ be the integer matrix taking
+$(v_0,\ldots,v_{e-1})^{\mathsf t}$ to
+$(v_1,\ldots,v_{e-1},2v_0)^{\mathsf t}$ and put
+\[
+             M=\sum_{u\in U\setminus\{0\}}T^u,\qquad
+             \Delta=|\det M|.
+\]
+Here $\Delta>0$ since $T^e=2I$ and the displayed polynomial
+in $T$ does not vanish at $2^{1/e}$, whose minimal polynomial
+is $X^e-2$ by Eisenstein. Choose a prime $N$ of failure
+larger than $e,\max U,\Delta$ and the number of geometric
+components of $V$.
+
+A nontrivial derivative collision gives a $D^N$-fixed point
+$(x,y)$ off both sections. Indeed take the two inputs as
+$x_0,y_0$ and set $x_i=x_0^{2^{i/e\bmod N}}$, likewise for
+$y_i$. The rows are Frobenius powers of the initial equality.
+
+All the $H_i(x)$ are nonzero there. If $x_0\in\F_2$ they
+are one. Otherwise, if one vanishes then all vanish by the
+same Frobenius rule. Put $v_i=x_i/(1+x_i)$.
+The equations are $\prod_{u\ne0}v_{i+u}=1$ with slots
+$u\in U$, hence the monomial equations with exponent matrix
+$M$. Applying the adjugate gives $v_i^\Delta=1$, valid
+also for even $\Delta$. But $v_0\in\F_{2^N}\setminus\F_2$
+has degree $N$ over $\F_2$ because $N$ is prime, impossible
+for a root of a polynomial of degree $\Delta<N$.
+
+Thus the collision is a smooth point of $V$ of local
+dimension $e$. Its unique geometric component is fixed by
+$D^N$. The orbit under $D$ has size dividing $N$ and strictly
+less than $N$, so this component is useful.
+\end{proof}
+
+\section{Applying the exclusions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:compressed}]
+If $e=1$, the corresponding fixed odd integer $d$ of weight
+four is not a Gold exponent, and the only Kasami possibility
+is $57$. Indeed $2^{2r}-2^r+1$ has bits $0,r,r+1,\dots,2r-1$
+for $r\ge1$. The case $d=57$ was settled above. For every
+other $d$ the exceptional exponent theorem of Hernando and
+McGuire~\cite{hm} gives failure of APN for all sufficiently
+large degrees, in particular for arbitrarily large primes.
+
+For $e\ge2$ take any prime $N>14e+6s$. We recall exactly
+which earlier exclusions are used.
+\begin{enumerate}
+\item Theorem~1 of~\cite{three} forces $0,a,b,s$ to have
+four distinct residues modulo $e$ if the power is APN.
+Its two-residue case uses the monomial chart at infinity.
+For three residues, shortest paths reduce to $e\le24$,
+followed by a finite verification. One residue would
+contradict normalization.
+\item For four residues with $2\le e\le128$,
+Theorem~2 of~\cite{four} excludes APN by a finite
+determinant and path calculation.
+\item For four residues with $e>72$, Corollary~6
+of~\cite{four} forces $\gcd(a,e)=1$ under APN.
+Theorem~1 of~\cite{double} forces $a\mid e$ with $a>1$,
+a contradiction. This is Corollary~4 there.
+\end{enumerate}
+The intervals overlap. In every case the earlier theorem
+is applied with its original dimension bound at $N$.
+By Lemma~\ref{lem:transfer} a useful component exists
+for every remaining $(e,U)$. In degree $n$ apply
+\cite[Theorem 1]{count} with $w=4$. Its bound is precisely
+\eqref{eq:B}, so $B(e,s)^2<2^n$ rules out APN.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+Apply~\cite[Proposition 5]{count} to any support in degree
+$m$. Its first row applies in case one. In case two,
+$m\ge157^2=24649$, so the second row applies. The five
+remaining rows give case three. In each case there is a
+compression with $m>e$ and $B(e,s)^2<2^m$.
+Theorem~\ref{thm:compressed} therefore gives $\C(m)$.
+The quadratic lift theorem~\cite[Theorem 1]{lift} gives
+$\C(2r)$ from $\C(r)$ for $r\ge14$. Induct on $j$.
+\end{proof}
+
+\section{A reduction for arbitrary composite degrees}
+
+Even a short multiplier which is not a unit gives information.
+The following statement does not assume a classification
+in proper subfields.
+
+\begin{proposition}\label{prop:projection}
+Let $S$ be APN of size four in degree $n$ and suppose one
+of the following conditions holds.
+\begin{enumerate}
+\item $n\ge7687$. Take $P=n$ and $A=12.1178$.
+\item $n\ge24649$. Take $P=157$ and $A=17.778$.
+\item $n\ge m_0$ in a column of Theorem~\ref{thm:large}.
+Take $P=p$ from that column, with $A$ respectively
+$18.3552,18.6532,20.6664,21.2806,24.8071$.
+\end{enumerate}
+There is a divisor $g$ of $n$ with $1\le g<P$ and $r=n/g>A$
+such that one of the following holds.
+\begin{enumerate}
+\item The four residues in $\Z/r$ are a translate of $\K_r$,
+with $3\nmid r$.
+\item Some pair has equal residues in $\Z/r$. After cyclic
+carries the restriction has weight two or three and is APN.
+\end{enumerate}
+For a support outside the Kasami orbit we necessarily have
+$g>1$. In particular the second choice of $P$ always allows
+index at most $156$, without any condition on prime factors.
+\end{proposition}
+\begin{proof}
+Translate $S$ to $\{0,i,j,k\}$. Let $L$ be the other cost
+coefficient in the corresponding row of~\cite[Proposition 5]{count}.
+The volume calculation there is independent of the prime factors.
+By Minkowski's theorem take integers $0<h<P$ and
+$(x,y,z)\equiv h(i,j,k)\bmod n$ satisfying
+\[
+       Ah+L(\max(0,x,y,z)-\min(0,x,y,z))<n .
+\]
+In fact the open body with $A|h|$ and $|h|<P$ has volume
+\[
+        \frac{2n^4}{AL^3}
+             \bigl(1-\max(0,1-AP/n)^4\bigr)>16n^3
+\]
+against determinant $n^3$, and the only lattice point there
+at height zero is the origin. Put $g=\gcd(h,n)$,
+$r=n/g$, $e=h/g$. Then $r>Ae$ and $\gcd(e,r)=1$.
+All three spatial entries are divisible by $g$.
+
+A collision on $\F_{2^r}$ would persist in the full field.
+If the positions are distinct modulo $r$, sort $0,x/g,y/g,z/g$
+and subtract the minimum to give $U$ with largest entry $s$.
+These entries are distinct since $e$ is invertible modulo $r$.
+The restriction is a translate of $U/e$ and $Ae+Ls<r$.
+Divide $e$ and the entries by their common divisor.
+The inequality still holds. The power inequalities of
+\cite[Proposition 5]{count} give $B^2<2^r$ for the reduced
+pair. Apply Theorem~\ref{thm:compressed}.
+
+If there is a tie, replace two copies of any position by one
+copy at its successor modulo $r$. This preserves the power
+on the subfield, also at zero since all exponents are positive.
+At most three positions remain. Weight one has constant
+derivative, leaving just the asserted alternatives. For $g=1$
+there are no ties and the first conclusion already holds
+at the original degree.
+\end{proof}
+
+For example, in degree $n\ge24649$ it suffices to examine
+proper divisors $g\le156$ of $n$. The sets of residues for
+each $r=n/g$ can be written explicitly. A weight-two
+restriction is a translate of $\{0,t\}$ with $\gcd(t,r)=1$,
+by the kernel of $x\mapsto x+x^{2^t}$. A weight-three
+restriction requires $r$ odd and is a translate of
+$\{0,2,3\}$ or $\{0,1,(r-1)/2\}$ by~\cite[Theorem 1]{cubic}.
+The original four labels modulo $r$ are obtained by reversing
+the carries. There is also a reduction to prime indices.
+
+\begin{corollary}\label{cor:prime}
+If $\C(n)$ fails for $n\ge24649$, there are divisors $u,pu$
+of $n$ with
+\[
+             u\ge n/156,\qquad p\text{ an odd prime},\quad p\le151 ,
+\]
+and a non-Kasami APN support of size four in degree $pu$ whose
+restriction in degree $u$ is either a Kasami translate of
+weight four or an APN power of weight two or three.
+\end{corollary}
+\begin{proof}
+Take the divisor $g$ given by the second choice in
+Proposition~\ref{prop:projection}. Factor it into primes
+with multiplicity and go up from $r$ to $n$ one prime
+at a time. At every level restrict the original support,
+reducing the four original labels and then carrying.
+All powers remain APN. Take the first level $pu$ with
+four distinct labels outside the Kasami orbit. Such a
+level exists at the latest at $n$, and is strictly above
+$r$ by the proposition. Its predecessor $u$ has the
+asserted form. Since $u\ge n/156>14$, the quadratic
+lift theorem~\cite[Theorem 1]{lift} rules out $p=2$,
+including ties below. The largest prime at most $156$
+is $151$.
+\end{proof}
+
+This leaves open whether such prime-index lifts can occur in
+arbitrarily large degrees.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{kasami}
+C. Carlet, K. H. Kim and S. Mesnager,
+\href{https://arxiv.org/abs/2002.00050}{A direct proof of APN-ness
+of the Kasami functions}, arXiv:2002.00050 (2020).
+\bibitem{hm}
+F. Hernando and G. McGuire,
+\href{https://arxiv.org/abs/0903.2016}{Proof of a conjecture on the
+sequence of exceptional numbers, classifying cyclic codes and APN
+functions}, \emph{Journal of Algebra} 343 (2011).
+\bibitem{cubic}
+F. Slaughter, weight-three classification,
+\path{cubic-classification/classification.tex}.
+\bibitem{count}
+\emph{Counting on a derivative fiber square},
+\path{quartic-count/count.tex}.
+\bibitem{three}
+\emph{Three residues in weight four},
+\path{quartic-three-residue/three.tex}.
+\bibitem{four}
+\emph{Four distinct residues in weight four},
+\path{quartic-four-residue/four.tex}.
+\bibitem{double}
+\emph{A unit first step in weight four},
+\path{quartic-double-step/double.tex}.
+\bibitem{lift}
+\emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/reduction.tex}.
+\end{thebibliography}
+\end{document}

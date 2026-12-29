@@ -2,6 +2,14 @@
 
 These drafts extend the [upstream results](../../RESULTS.md). All work here is provisional research with internal proof review and independent computational checks. Dobbertin’s general conjecture remains open.
 
+## Main results
+
+* The [weight-four classification](quartic-classification/classification.pdf) proves uniqueness of the Kasami orbit 57 for every prime degree at least 7687 and every composite degree with least prime factor at least 157, with five further ranges and all successive doublings. Its [proof guide](quartic-classification/) links the geometric exclusions and the point count. The [quadratic lift](weight-four-reduction/) also covers all degrees at least 14 with odd part at most 53.
+* The [odd-offset theorem](offset-all-odd/) handles every fractional Frobenius order. The [binomial classification](binomial-valuations/) handles arbitrary nonzero signed integral coefficients at half Frobenius. The [Welch case](half-frobenius/) explains the component exchange.
+* The [rank census](admissible-ranks/) covers all composite degrees from 4 through 24. The [signed-fraction bound](signed-ranks/) and [half-Frobenius moments](half-moments/) give explicit positive proportions of exact double fibers in infinite families.
+
+The table records the individual steps. Later results strengthen earlier bounds and close some of the cases left open in their original papers.
+
 | Result | Paper | Reproduction | Verified finite coverage |
 | --- | --- | --- | --- |
 | Odd offsets for every fractional Frobenius order, all derivative moments and rank comparison | [PDF](offset-all-odd/offset.pdf) | [Proof and checks](offset-all-odd/) | 346 witnesses and 28 APN cases |
@@ -41,6 +49,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Four distinct residues through denominator 128 and reduction to three multiples | [PDF](quartic-four-residue/four.pdf) | [Proof and checks](quartic-four-residue/) | 601,811 gap pairs, 2,899 candidates, 562 torus paths and 15,184 schedules |
 | Exclusion of all remaining large denominators in weight four | [PDF](quartic-double-step/double.pdf) | [Proof and checks](quartic-double-step/) | 302,475 triples of parameters, 17,919,169 directions and 987 Jacobians |
 | Perverse point count on the full derivative fiber square, with excess components allowed | [PDF](quartic-count/count.pdf) | [Proof and checks](quartic-count/) | 7 exact volume bounds, 1,440 series checks and 4,004 monomial determinants |
+| Classification of all weight-four supports in large prime degrees, rough composite degrees and their doublings | [PDF](quartic-classification/classification.pdf) | [Proof and checks](quartic-classification/) | 652,050 projections, 672 torsion checks and a 25-package audit |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -105,5 +114,7 @@ The four-residue sweep excludes every normalized denominator from 2 through 128 
 The unit-step theorem and the finite four-residue sweep together exclude every normalized rational template with e ≥ 2, gcd(n,e) = 1 and n > 14e + 6u₃. The two- and three-residue arguments supply the repeated cases. For four distinct residues, the new argument excludes e > 72, overlapping the finite result through 128.
 
 The fiber-square count gives a sufficiently small coprime compression for every support in prime degrees at least 7687 and composite degrees with least prime factor at least 157. The error bound uses the squaring and collision equations alone. A separate argument must supply a stable component away from the two trivial sections.
+
+The classification uses auxiliary primes to prove that every fixed reduced rational support except the integral Kasami pattern has the extra geometric component. The new count then gives the classification in prime degrees at least 7687. In every degree n ≥ 24649 a hypothetical exception must pass through a lift of odd prime index at most 151 over a subfield of degree at least n/156.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
