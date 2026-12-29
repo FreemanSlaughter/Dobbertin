@@ -64,6 +64,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Smaller uniform cutoff by subfield projection and simultaneous approximation | [PDF](quartic-projection/projection.pdf) | [Proof and checks](quartic-projection/) | 1,643 ratios, 795,924 multiplier windows, 360,000 signed subfield examples |
 | Quotient of the second difference for four-term progressions | [PDF](quartic-prog-algebra/progressions.pdf) | [Proof and checks](quartic-prog-algebra/) | 11 collisions through degree 97 and 12,480 identity checks |
 | Weighted point counts for lifts with two coincident positions | [PDF](quartic-weighted-lifts/weighted.pdf) | [Proof and checks](quartic-weighted-lifts/) | 250,560 matrices over the field of order four, 893,952 zero patterns and 1,524 exponent matrices |
+| A square coefficient in the progression trace calculation | [PDF](quartic-progression-slices/slices.pdf) | [Proof and checks](quartic-progression-slices/) | 16 exact moments and 30,880 nonzero minors |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -155,6 +156,8 @@ The projection argument reduces the sufficient cutoff to 33,000,000 with no prim
 
 The second-difference calculation gives two trace conditions on a quotient equation for an arithmetic progression in any dimension. Its [11 witnesses](quartic-prog-algebra/witnesses.csv) exclude further pairs on the list after the vertical cuts, including three in degree 89 and one in degree 97.
 
-For two pairs and an adjacent carry, respectively, the common-factor bounds improve to p d (10.455 |l| + 4 |r|) and p d (12.115 |l| + 4 |r|), where l t ≡ r modulo m and d = gcd(l,m). The first-column projection of the preceding paper removes the part of d coprime to a prime index p.
+For two pairs and an adjacent carry, respectively, the common-factor bounds improve to p d (10.455 |l| + 4 |r|) and p d (12.115 |l| + 4 |r|), where l t ≡ r modulo m and d = gcd(l,m). The subfield projection of the preceding paper removes the part of d coprime to a prime index p.
+
+Retaining the square coefficients at one row excludes the four-term arithmetic progression with degree 97 and step 22. The bound 387,692,311,118,271 has square strictly less than 2⁹⁷. The two independent calculations produce the same table of 16 moments.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

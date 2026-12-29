@@ -1,0 +1,501 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Square coefficients in a cyclic trace bound}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Square coefficients in a cyclic trace bound}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+{\huge\bfseries\color{ink} Square coefficients in a cyclic trace bound\par}
+\vspace{5pt}
+{\large\color{teal} An auxiliary graph and an exclusion in binary degree 97\par}
+\vspace{7pt}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Mon}{\mathcal M}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\Ql}{\mathbb Q_\lambda}
+\newcommand{\Fl}{\mathbb F_\lambda}
+
+For a derivative collision along an arithmetic progression, a
+coefficient of the first input in a row can be a square.
+We preserve that power in a characteristic-zero lift by adjoining
+the graph of its root. We give a volume identity to evaluate the
+resulting Euler characteristic using the same number of coordinates
+as in the original two lists.
+
+\begin{theorem}\label{main}
+On $\F_{2^{97}}$ the power with exponent
+$1+2^{22}+2^{44}+2^{66}$ is not almost perfect nonlinear.
+The same holds for the opposite step and for every translate of
+either support.
+\end{theorem}
+
+\section{The lift}
+
+Let $\ell\ge4$, $s\ge1$, $(\ell,s)=1$, $n>\ell$ and
+$(n,3s\ell)=1$. Put $q=2^n$. A list $X$ of length $\ell$ over
+$\overline{\F}_2$ is continued by $X_{i+\ell}=X_i^2$.
+Let $D$ be shift by one to the left with this convention,
+$R=D^n$ and
+\[
+ f_i(X)=\prod_{h=0}^3 X_{i+hs}
+                  +\prod_{h=0}^3(1+X_{i+hs}).
+\]
+Write $V$ for $f_i(X)=f_i(Y)$, $0\le i<\ell$.
+It is pure of dimension $\ell$, and the number $c$ of its
+geometric components fixed by $R$ satisfies $c\ge3$
+by~\cite[Proposition 2 and Lemma 3]{prog}.
+
+Order the coordinates and rows by $is\bmod\ell$.
+In the new order put
+\[
+   w_{i,i+h\bmod\ell}
+     = 2^{\lfloor(i+h)s/\ell\rfloor-\lfloor is/\ell\rfloor}
+       \quad(0\le h\le3),
+   \qquad w_{ij}=0\text{ elsewhere}.
+\]
+In particular $w_{ii}=1$. Let $B_i$ be the coordinate box
+with lengths $w_{ij}$ and origin as lower corner. Denote by
+$B_i^-$ its face with the $i$th length set to zero.
+
+Choose any collection of row summands, independently on the
+$X$ and $Y$ sides. For each chosen summand fix a power
+$d\ge2$ of two dividing the three nonzero lengths of $B_i^-$.
+We allow $d$ to vary with the summand. Write $Z$ for the
+corresponding list $X$ or $Y$. The coefficient of $Z_i$ in the
+binary summand is
+\[
+   \prod_{j\in U_i} Z_j^{w_{ij}}+
+           \prod_{j\in U_i}(1+Z_j^{w_{ij}}),
+   \qquad U_i=\{i+1,i+2,i+3\}\bmod\ell.
+\]
+It is the $d$th power of a polynomial in $B_i^-/d$ by the
+Frobenius identity. Use the characteristic-zero lift
+\begin{equation}\label{lift}
+     (a Z_i+b) G(Z)^d + H(Z)
+\end{equation}
+with independent generic coefficients, where $G$ uses the
+whole lattice box $B_i^-/d$ and $H$ the whole lattice box
+$B_i^-$. Lift any unchosen summand to the full box $B_i$.
+Different summands have independent coefficients. We keep two
+constant coefficients if convenient, since their sum gives a
+free constant for that row. Let $V'$ be the generic affine
+intersection given by the resulting rows.
+
+Take independent generic constants $t_j$ and let $V'_I$ be the
+section $X_i=t_i$ for $i\in I$. Define
+\[
+       B=(-1)^\ell\sum_{I\subseteq\{0,\ldots,\ell-1\}}
+                        (-1)^{|I|}\chi_c(V'_I).
+\]
+The Euler characteristic here may be taken over $\mathbb C$.
+
+\begin{lemma}\label{bound}
+For any of the indicated choices,
+\[
+               \big|\#\Fix(R\mid V)-cq\big|\le B\sqrt q .
+\]
+\end{lemma}
+\begin{proof}
+We explain the two checks needed to use the vertical cuts
+of~\cite{vertical}. Write $j$ for the open immersion deleting
+the cuts on either geometric fiber and set
+$M(Z,\Lambda)=R\Gamma_c(Z,Rj_*\Lambda)$.
+By~\cite[Lemma 5]{vertical} the error is bounded by
+$\dim H^\ell M(V,\Ql)\sqrt q$ for an odd coefficient prime
+$\lambda$. This step uses only the special fiber.
+
+First,
+$\dim H^\ell M(V,\Ql)\le\dim H^\ell M(V',\Fl)$
+by the specialization argument of~\cite[Lemma 6]{vertical}.
+Indeed each coefficient parameter in~\eqref{lift} can be lifted
+to its prescribed residue plus twice an indeterminate, independently.
+For $a,b$ take residues $1,0$ and for $G$ use the indicated root.
+The affine family over the strict henselization at $(2)$ of
+the polynomial ring in the parameters and cut constants is a flat
+local complete intersection. Over special points this follows
+by regularity of the sequence modulo two in codimension $\ell$
+and permuting the uniformizer through it. Over the generic
+point the universal incidence is smooth over the affine coordinate
+space by the free constant of each row, so generic smoothness
+gives the assertion there. The generic fiber is nonempty by
+flatness at special points. The commutation of ordinary direct
+image with restriction to the fibers follows from translating the
+independent cut parameters by $X_i$, just as in that lemma.
+The perverse cosupport and specialization argument there now
+applies without any requirement of independent expanded
+coefficients of $G^d$.
+
+Second, the projection $\pi'\colon V'\to\A^\ell_X$ satisfies
+$\dim(V'\times_{\A^\ell} V')\le\ell$.
+Consider triples $(X,Y,Z)$ with the two second lists distinct
+exactly in a set $U$ of slots. Their ambient dimension is
+$2\ell+|U|$. At each fixed triple the first evaluation equations
+solve for a constant in every row. For each $i\in U$ the
+difference of evaluations imposes one further nonzero polynomial
+condition on the parameters of that row. In an ordinary summand
+the coefficient of $Y_i$ suffices. In~\eqref{lift} take $G=1$
+to see a nonzero coefficient of $a$. All these conditions
+are independent between rows, giving the dimension bound
+by the incidence over coefficient space. By~\cite[Lemmas 2 and
+4]{vertical}, $R\pi'_!\Fl[\ell]$ is perverse and
+$M(V',\Fl)$ is concentrated in degree $\ell$.
+The Kummer classes of the generic cuts give its signed Euler
+characteristic $B$, as in~\cite[Section 4]{vertical}.
+Comparison over $\mathbb C$ gives the same Euler characteristic
+for the torsion coefficients. This proves the lemma.
+\end{proof}
+
+
+\section{A graph variable}
+
+For any parameter $v$ write $\Mon_v$ for the linear operation
+sending $v^j$ to $j!$ when $j\ge1$, and $1$ to zero.
+Write $\Mon$ for the product over the equation parameters in
+a given volume polynomial. All volumes are Euclidean in the
+remaining lattice coordinates.
+
+Replace each selected $G^d$ by $g^d$, with a separate variable
+$g$ and a new equation $G-g=0$. This is a graph, so the
+sections and their Euler characteristics are unchanged.
+All the new polynomials are generic on the indicated supports.
+In a graph equation the coefficient of $g$ can be fixed to
+$-1$ by scaling that equation. In the original row the two
+coefficients of $g^d,Z_i g^d$ are independent. The same holds
+for the other summand if it is chosen too.
+
+Stratify each section by the set of nonzero free coordinates.
+On such a torus the projected polynomials remain generic.
+Indeed a box projects onto the remaining box under evaluation
+at constants, even at zero. In a term $(aZ_i+b)g^d$ the
+coefficient at any fixed $Z_i$ remains free, and setting $g=0$
+simply deletes the term. For the other coordinates all these
+operations are independent. This verifies the hypotheses of
+the toric Euler calculation in~\cite[Section 3]{boxes}.
+In torus dimension $r$ with $k$ equations the contribution
+to $\chi_c$ is $(-1)^{r-k}\Mon$ applied to the volume of the
+Minkowski sum of the Newton polytopes with one scaling parameter
+per equation. This includes the case of an empty torus
+intersection forced by a nonzero constant equation.
+
+For $B$ the outer sign includes $(-1)^{\ell+|I|}$.
+Thus the two choices $X_j=0$ and $X_j=t_j$ cancel when
+$X_j$ is absent, as their projected supports agree.
+Retain every $X_j$. Every $Y_j$ and every graph variable
+can be retained with sign $+$ or omitted with sign $-$.
+For $Y_j$ omission projects the polytopes. For $g$ omission
+takes the face with $g$-exponent zero.
+This describes the exact sum for $B$.
+
+We now remove a graph variable from this calculation.
+Work in an old coordinate space $\RR^r$ and add one coordinate
+with unit vector $e_g$. Let $E$ be the segment from zero to
+the unit vector of $Z_i$, or $\{0\}$ if that variable is absent.
+Let $L$ be the surviving box $B_i^-$ on this side, and $C$
+the convex hull of the supports on the other side of the row.
+We regard these sets as subsets of the same space, adding
+zeros in unused coordinates. Put
+\[
+ \begin{aligned}
+ P&=\co((L+E)\cup C), & P_0&=\co(L\cup C),\\
+ P'&=\co(L\cup C\cup (E+d e_g)),&
+ Q&=\co((L/d)\cup\{e_g\}).
+ \end{aligned}
+\]
+For any polytope $K$ in the old space put
+\[
+ A_K(t)=\vol_r(K+tP),\qquad A^0_K(t)=\vol_r(K+tP_0),
+ \qquad D(b)=\Mon_t(A_{K+bL}(t)-A^0_{K+bL}(t)).
+\]
+
+\begin{lemma}\label{graph}
+With the above notation,
+\begin{align*}
+ &\Mon_t\Mon_u\bigl(
+    \vol_{r+1}(K+tP'+uQ)-\vol_r(K+tP_0+(u/d)L)
+      \bigr)\\
+ &\hspace{35mm}=\Mon_t A_K(t)-
+                 (d-1)\Mon_u D(u/d).
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+For $0\le v\le t$ one fiber in the union giving $K+tP$ is
+\[
+                  K+vL+vE+(t-v)C.
+\]
+Replace $vE$ here by $\min(v,a)E$ for $a\ge0$ and take the
+union again. The loss of volume is zero for $t\le a$ and
+otherwise equals
+\begin{equation}\label{cap}
+       A_{K+aL}(t-a)-A^0_{K+aL}(t-a).
+\end{equation}
+Indeed the union over $v\le a$ is unchanged. The unions
+over $v\ge a$ before and after replacement are respectively
+$K+a(L+E)+(t-a)P$ and $K+a(L+E)+(t-a)P_0$.
+In each description the intersection with the first union
+is the fiber at $a$, since the sets of feasible pairs of
+point and $v$ are convex. For the replacement this follows
+by allowing the length multiplier of $E$ to vary between
+zero and both upper bounds $v,a$.
+Finally adding a multiple of $E$ to both bodies does not
+change their volume difference. Their projections along
+the segment agree, so this follows by integrating line
+lengths, and it is immediate for $E=\{0\}$.
+This proves~\eqref{cap}.
+
+Slice $K+tP'+uQ$ at height $z$ in the new coordinate.
+Give the term $E+d e_g$ mass $\lambda$ and $L$ mass
+$v-\lambda$ in $tP'$. The mass of $C$ is $t-v$.
+The other equation contributes
+$(u-z+d\lambda)L/d$ in the old space.
+Thus $0\le v\le t$, $0\le\lambda\le v$ and
+$0\le z-d\lambda\le u$. For a fixed feasible $v$, take
+the largest feasible $\lambda$, since the total multiplier
+of $L$ is $v+(u-z)/d$ independently of $\lambda$.
+This gives two ranges.
+\begin{itemize}
+\item For $0\le z\le u$, put $a=z/d$, $b=(u-z)/d$.
+The slice has volume $A_{K+bL}(t)$ less the loss
+in~\eqref{cap} with $K$ replaced by $K+bL$.
+\item For $u\le z\le u+dt$, put $h=(z-u)/d$,
+$a=u/d$. Now $v\ge h$. Subtract $h$ from $v$ to
+get a slice of volume $A_{K+hE}(t-h)$ less the loss
+in~\eqref{cap} at $t-h$ with this $K+hE$.
+The extra $hE$ drops out of the loss.
+\end{itemize}
+
+For clarity, evaluate the two factorial operations by
+\[
+     \Mon_t f(t)=\int_0^\infty e^{-t}\bigl(f(t)-f(0)\bigr)\,dt.
+\]
+All subsequent integrals run from zero to infinity unless
+indicated. Polynomial growth gives absolute convergence.
+The uncapped part of the second range integrates in $h$
+independently of $u$, so $\Mon_u$ kills it.
+The uncapped part of the first range, by changing
+$(u,z)$ to $(a,b)$, contributes
+$d\int e^{-db}\Mon_t A_{K+bL}(t)\,db$.
+Subtracting the term from the omitted graph variable
+leaves
+\[
+      \Mon_t A^0_K(t)+d\int e^{-db}D(b)\,db .
+\]
+
+In the first loss use $t-a$ as variable on $t\ge a$,
+and in the second use $t-h-a$ on $t\ge h+a$.
+The differences of volumes vanish at argument zero.
+The two losses after both factorial operations are therefore
+\[
+ d^2\iint e^{-(d+1)a-db}D(a+b)\,da\,db,\qquad
+ d^2\int e^{-(d+1)a}D(a)\,da-dD(0).
+\]
+The last subtraction evaluates the second loss at $u=0$.
+In the double integral set $w=a+b$ and integrate
+$e^{-a}$ from zero to $w$. The sum of the losses becomes
+$d^2\int e^{-dw}D(w)\,dw-dD(0)$.
+Subtracting this from the preceding display for the
+uncapped contribution gives the identity.
+\end{proof}
+
+Apply the lemma with $K$ the sum of all other scaled
+equation polytopes. The two terms on the left are exactly
+the signed choices for the graph variable. The rule works
+successively, including for two selected summands in a single
+row. Indeed the opposite summand can have either box or its
+graph form in $C$. On the right the variable $t$ is the
+original row parameter, and any additional $uL/d$ can be
+included in $K$ for the next application. Factorial operations
+in different parameters commute, so take the row operation
+only once, after all replacements.
+
+
+\section{The degree-97 calculation}
+
+Take $\ell=9$ and $s=4$. Choose both summands in row $r=2$
+with $d=2$, since the four consecutive lengths are $1,2,2,4$.
+For $A,E\subseteq\{X,Y\}$ define $T_{A,E}$ as follows.
+Use the ordinary join of the two boxes in every row.
+For each side in $A$ shorten the row-$r$ box to $B_r^-$
+on that side. For each side in $E$ add an independent pure box
+$B_r^-/2$ on that side as an extra Minkowski summand
+with its own scaling parameter. Sum the volumes over all
+choices of retained $Y$ coordinates as above, then apply
+$\Mon$ in every parameter.
+By Lemma~\ref{graph} the required integer is
+\begin{equation}\label{answer}
+               B=\sum_{A\subseteq E\subseteq\{X,Y\}}
+                             (-1)^{|E|-|A|}T_{A,E}.
+\end{equation}
+
+Here is the minor formula used to evaluate the entries.
+Let $W^+,W^-$ be the two matrices of lengths after the
+shortenings specified by $A$, for $X,Y$ respectively.
+Write $b_j$ for the lengths of the pure box $B_r^-/2$.
+Use a generic cost vector $u=(1,\delta,\ldots,\delta^8)$
+or its reverse, for sufficiently small positive $\delta$.
+Choose row indices $I$ and two column sets $J_X,J_Y$ with
+$|I|=|J_X|+|J_Y|$. The columns in the two sets are labeled
+separately and can have the same numerical index.
+Form
+\[
+  N=[W^+_{\cdot,J_X}\ \ W^-_{\cdot,J_Y}],\qquad
+                 N_I\nu=u_I .
+\]
+Use each invertible minor for which the solution is negative
+on $J_X$ and positive on $J_Y$. This includes the empty minor.
+Let $S_\pm$ be the indices outside $I$ at which the sign
+of $u-N\nu$ is $\pm$. No tested value is zero for small
+$\delta$, by the distinct powers in the cost.
+
+For the plus side take $J=J_X$, and for the minus side
+$J=J_Y$. Define a factor on each side by applying the following
+rule to
+\begin{equation}\label{factor}
+      \prod_{j\notin J}
+       \left(\sum_{i\in I\cup S_\pm}w^\pm_{ij} z_i+
+                                      b_j z_*-\varepsilon\right),
+\end{equation}
+where $\varepsilon=0$ on the plus side and $1$ on the minus.
+Set $z_*=0$ if this side is outside $E$.
+Every variable indexed by $S_\pm$ and every included $z_*$
+must have positive degree or the monomial contributes zero.
+Replace all powers in a contributing monomial by the factorials
+of their exponents, also for $i\in I$ where zero is allowed.
+Then $T_{A,E}$ is the sum of the products of these two factors
+times $|\det N_I|$.
+
+To see the formula, split each row parameter $t_i$
+between its two boxes in amounts $v_i$ and $t_i-v_i$.
+The Minkowski sum is a union of coordinate boxes for
+$0\le v_i\le t_i$. The extra boxes simply increase the
+corresponding lengths by $b_j z_*$. For a point of this
+union maximize $u\cdot v$ among its representations.
+As in~\cite[Section 5]{vertical}, off a set of measure zero
+there is a unique nondegenerate maximizing vertex. A dependence
+of active coordinate bounds after fixing endpoints would
+impose a nontrivial equality on independent point coordinates,
+and the generic cost excludes ties along edges.
+This reasoning applies to each projection, with omitted
+coordinates imposing no bounds. The interior indices are $I$,
+the active coordinate bounds are $J_X,J_Y$, and the upper and
+lower endpoints are $S_+,S_-$. The sign test gives positive
+multipliers for these active normals and conversely certifies
+maximality. The absolute Jacobian for replacing the tight
+coordinates by $v_I$ is $|\det N_I|$.
+The other coordinates range through their intervals. Omitting
+a nontight $Y_j$ contributes $-1$ in place of its length,
+giving~\eqref{factor}. A tight $Y_j$ must be present.
+Finally integration in $v_i$ on $[0,t_i]$ followed by
+$\Mon_{t_i}$ sends $v_i^a(t_i-v_i)^b$ to $a!b!$.
+Endpoint indices use only one side and require positive degree.
+This proves the formula even with the independent pure boxes.
+
+The entries, with $XY$ denoting the two-element set, are
+{\small
+\[
+\begin{array}{crrrr}
+\toprule
+  A\backslash E&\varnothing& X&Y&XY\\\midrule
+\varnothing&419070080164394&152906741118457&154625646882877&45068158563439\\
+X&372171766425910&141811539347062&135409433227090&41032667868094\\
+Y&366748077292642&131771456935497&142263596523697&40601957734709\\
+XY&262501811728180&98454535118048&99930417195976&28645950123816\\
+\bottomrule
+\end{array}
+\]
+}
+Both \path{generate.py} and \path{verify.py} compute the full
+table in \path{moments.csv} with integer arithmetic.
+The implementation details are given below.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By~\eqref{answer} we have $B=387692311118271$ and $B^2<2^{97}$.
+The required coprimalities hold and $9\cdot22\equiv4\bmod97$.
+An $R$-fixed list has initial coordinate in $\F_q$ and successive
+coordinates are obtained by applying the $2^{9^{-1}\bmod97}$th
+power. Indeed $D^9$ squares and the list is periodic with
+period dividing $97$. Conversely every initial coordinate
+in $\F_q$ gives one such list. Thus $R$-fixed pairs in $V$
+are exactly the ordered equalities of derivatives in direction
+one for the stated exponent. By Lemma~\ref{bound} there are
+more than $2q$ of them. This excludes almost perfect
+nonlinearity since the two diagonal choices $y=x,x+1$ account
+for exactly $2q$ pairs. Translation composes the output with
+a Frobenius power, and the opposite step translates the support.
+\end{proof}
+
+
+\section{Independent integer checks}
+
+Both programs use the matrix $W$ with one extra column, a copy
+of column $2$ with entry $w_{22}$ changed to zero. To evaluate
+a shortening on one side, allow its active coordinate number $2$
+to use only the corresponding original or copied column.
+The other side makes its choice separately. Columns shared by
+the two sides cannot both be active in a nonzero minor.
+When the two versions differ, the two columns can be active
+simultaneously. The signs of the multipliers choose their sides.
+There are $30\,880$ nonzero minors in this enlarged matrix,
+including the empty minor.
+
+The generator expands determinants along the first row. It uses
+forward cost and decides the signs by the first nonzero cofactor
+in Cramer's rule. For the reduced cost at an unused index $i$,
+test the coefficients in the expansion of that row in the minor
+basis up to index $i-1$, using single row replacements.
+The first nonzero one gives the opposite sign for the reduced
+cost. If there is none, the sign is positive.
+In~\eqref{factor} each row takes a subset of the remaining
+columns with weight the product of its lengths times the
+factorial of the subset size. The same rule applies to the
+pure box. A required row cannot take the empty set.
+Each unclaimed column at the end contributes $-\varepsilon$.
+
+The verifier appends rows in increasing order and uses reverse
+cost with augmented determinants, as in~\cite[Section 5]{vertical}.
+It evaluates~\eqref{factor} by enumerating the subset assigned
+to $z_*$ and using the three-bit cyclic transfer of that section
+for the remaining columns. The transfer records occupancy of
+the next three slots and tests a column as it leaves the window.
+A trace imposes cyclic consistency. It also checks selected
+ordinary factors by direct polynomial multiplication, tests
+the graph integrals on the monomials through degree three
+(the dimension of $B_r^-$), and checks the final strict
+inequality by squaring.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{prog}
+\emph{Four-term progressions in binary APN powers},
+companion draft in \path{quartic-progressions/}.
+\bibitem{vertical}
+\emph{Vertical cuts for four-term progressions},
+companion draft in \path{quartic-vertical/}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+companion draft in \path{quartic-zonotope/}.
+\end{thebibliography}
+\end{document}
