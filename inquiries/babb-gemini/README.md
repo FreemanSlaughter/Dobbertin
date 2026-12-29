@@ -17,6 +17,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Two independent short congruences for every weight-four APN support in prime degree | [PDF](quartic-prime/prime.pdf) | [Proof and checks](quartic-prime/) | 175 Betti comparisons and 822 Jacobian tests |
 | Signed half-Frobenius binomials with both coefficients of absolute value at least three | [PDF](binomial-general/general.pdf) | [Proof and checks](binomial-general/) | 2,583 collisions and 231 APN cases |
 | Four-term arithmetic progressions in the support | [PDF](quartic-progressions/progressions.pdf) | [Proof and checks](quartic-progressions/) | 196 collisions and 19,503 degree lists |
+| One-parameter weight-four supports with four distinct slopes | [PDF](quartic-lines/lines.pdf) | [Proof and checks](quartic-lines/) | 4,455 approximation boxes, 33,990 paths and 14 full Jacobians |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -33,5 +34,7 @@ In prime degree n, at most O(n) ordered triples of positions can be APN. After t
 Combining the five half-Frobenius results gives a dichotomy for all fixed odd signed coefficients a,b. Precisely 1+T, 1+3T, −1+T and 3−T are APN in unbounded odd dimensions. The final signed supplement treats all 108 pairs with both absolute values between 3 and 13 and at least one minus sign.
 
 For a support {0,t,2t,3t}, all composite degrees n ≥ 4 are excluded. Outside [229 remaining pairs](quartic-progressions/remaining.csv), all with n prime between 67 and 173, the only APN cases are unit shifts in degrees 5 and 7. The list records gaps in the proof, with no assertion of APN.
+
+When all four positions move at distinct rates, APN requires the parameter to be a fixed rational from an effectively bounded list. Together with the congruence theorem, this gives at least one bounded rational difference between two positions in every weight-four APN support of sufficiently large prime degree.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
