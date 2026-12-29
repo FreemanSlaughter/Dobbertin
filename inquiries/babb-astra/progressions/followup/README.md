@@ -2,22 +2,18 @@
 
 We start from the [75 pairs](input.csv) left in revision
 [e70659b](https://git.cypherstack.com/math-research/dobbertin/commit/e70659be81a7d9b39aa903f01659d868649c873e).
-The new inputs are direct witnesses and a sharper geometric estimate.
-The latter also gives a short way to lower the cutoff of Section 3
-to 113 independently of the 229-pair census.
+The vertical estimate lowers the cutoff to 113 independently of
+the 229-pair census.
 
 ## Vertical cuts
 
 Use Babb and Gemini's [vertical-cut theorem](https://git.cypherstack.com/math-research/dobbertin/src/commit/f39e68081c7f9b870c53338229435c1764dffc1c/inquiries/babb-gemini/quartic-vertical/vertical.tex).
-It removes a line $x_i=t_i$ at each site. This fixes one list in the
-full intersection. The projection to that list can have large fibers.
-The extra geometric input in their paper is the vanishing of the
-selected trace from positive perverse cohomology, using the critical
-locus and $\gcd(n,3s\ell)=1$. A generic-line estimate alone would
-not justify specializing the direction of every cut.
+Removing $x_i=t_i$ at each site fixes one list at the full intersection.
+The [proof review](../../review/vertical-cuts.md) gives the filtered
+trace vanishing for higher perverse terms. For $g=\gcd(n,s)$
+and $\gcd(n,\ell)=1$, the simultaneous critical locus has no fixed
+point exactly when $g$ is odd and $3\nmid n/g$.
 
-With the notation of the separate-box calculation, each uncut site
-has the usual four possibilities in the torus decomposition.
 For a vertical cut the terms with only $y_i$ and with neither
 coordinate cancel against the corresponding uncut terms. Thus
 $x_i$ is always retained and $y_i$ is optional with sign $-1$ for

@@ -14,7 +14,7 @@ The [three-position proof](compression/weighted/) reaches primes from 2003 by tw
 
 [Read the paper](progressions/progressions.pdf) · [Proofs and verification](progressions/) · [Coverage](progressions/coverage.csv) · [Open cases](progressions/remaining.csv)
 
-**Proposed reduction from 229 to 20 pairs.** For positions $0,t,2t,3t$, the [uniform proof](progressions/geometry/cutoff.md) and [vertical-cut extension](progressions/followup/) exclude all steps in every dimension above 113. The table records 69 pairs with direct witnesses, including 29 independently checked from Babb and Gemini. Every step through eight is settled. All unresolved pairs have prime dimensions from 83 to 113. See the [referee note](review/geometry.md) for the geometric comparison, [new carry quotient](progressions/parity/quotient.md) for the parity method and [parallel generator](progressions/orbits/parallel.md) for optional searches.
+**Proposed reduction from 229 to 19 pairs.** For positions $0,t,2t,3t$, the [uniform proof](progressions/geometry/cutoff.md) and [vertical-cut extension](progressions/followup/) exclude all steps in every dimension above 113. The table records 70 pairs with direct witnesses, including 29 independently checked from Babb and Gemini. Every step through eight is settled. All unresolved pairs have prime dimensions from 89 to 113. See the [referee note](review/geometry.md) for the geometric comparison, [vertical cuts](review/vertical-cuts.md) for the critical-locus argument, [new carry quotient](progressions/parity/quotient.md) for the parity method and [parallel generator](progressions/orbits/parallel.md) for optional searches.
 
 ## Positive quadratic ratios
 
@@ -63,6 +63,7 @@ For the moving-bit and closing-polynomial results use [these checks](moving-bit/
 sha256sum -c SHA256SUMS
 python3 -B review/moving_check.py
 python3 -B review/check_welch.py
+python3 -B review/check_vertical.py
 python3 -B positive-ratios/check.py
 python3 -B check_blocks.py
 python3 -B check_odd.py
