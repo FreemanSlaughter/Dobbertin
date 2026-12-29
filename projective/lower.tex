@@ -1,0 +1,59 @@
+\begin{corollary}\label{lower}
+For every primitive irrational quadratic ratio,
+\[
+               \frac4{11}H^2\le d_Y\le 4H^2.
+\]
+The geometric collision space $V$ is empty precisely for $1+\theta$
+and its reciprocal. They have $d_Y=2$. All other classes have $d_Y\ge6$.
+\end{corollary}
+\begin{proof}
+Write $m=\min(E^2,2\Delta^2)$, so $H^2=m+|AC|$.
+Negative ratios already satisfy the bounds and $d_Y\ge6$ by
+Theorem~\ref{degree}. Suppose the ratio is positive.
+Order the rows by angle as in the proof of Theorem~\ref{degree},
+permuting the $r_i$ with them. On the open cone of linear functionals
+negative on the first two and positive on the last two, $L$ is linear
+of absolute determinant $m$. Indeed its matrix is a sum of the first
+two outer products $r_i u_i^{\mathsf T}$ in column notation. Its
+absolute determinant is the product of the absolute minors on these
+two rows in the $u$ and $r$ lists. The latter minor equals the
+complementary absolute minor of $u$ by the explicit rows. The same
+product in the angular calculation was $m$. Since
+$\sum_i r_i u_i^{\mathsf T}=0$, we have $L(-v)=L(v)$.
+Choosing generic $w$ in the image of this cone, its two opposite
+preimage cones contribute $m$ each to $B_w$. Thus $d_Y\ge 2m$.
+
+Return to the original row order. Of the $|A|$ points common to the
+first two binomials, precisely $g_P=\gcd(a,b)$ lie on the third and
+the same number on the fourth. Indeed both triple indices equal
+$\gcd(A,E,\Delta)$ since $A$ is odd. This gcd is prime to $C$ by
+primitivity and divides both $Ca$ and $Cb$ by the identities
+$Ca=cE-2d\Delta$, $Cb=dE-c\Delta$. Conversely $g_P$ divides the gcd.
+Only one point lies on all four. Each of the $|A|-2g_P+1$ points on
+the first two alone is transverse. For generic $w$ inside the cone of
+$r_1,r_2$ its contribution is $|\det(r_1,r_2)|=|C|$. We can change
+$w$ for each lower bound since Theorem~\ref{exactformula} holds
+throughout. Therefore
+\[
+ d_Y\ge |C|(|A|-2g_P+1),\qquad
+ d_Y\ge |A|(|C|-2\gcd(c,d)+1).
+\]
+
+An odd absolute norm is $1$ or at least $7$, by reduction modulo eight.
+If $|A|\ge9$, use $g_P\le\sqrt{|A|}$ to get
+$d_Y\ge |AC|(1-1/\sqrt{|A|})^2\ge 4|AC|/9$ and also
+$d_Y\ge6$ when $|A|>9$. At $|A|=7$ one has $g_P=1$, giving both
+bounds. At $|A|=9$ the first bound still holds and $d_Y\ge2m$
+gives $d_Y\ge6$ unless $m\le2$. If $m\le2$, either $E^2=1$ and
+$2\Delta^2\equiv1\bmod9$, or $2\Delta^2=2$ and $E^2\equiv2\bmod9$.
+Both are impossible modulo three. The same reasoning applies to $C$.
+If $|AC|>1$ we now have
+$H^2=m+|AC|\le d_Y/2+9d_Y/4=11d_Y/4$.
+If $|AC|=1$, then $2m\ge H^2$. Here $m\le2$ forces
+$E^2=1$ and $\Delta^2=1$ by $|E^2-2\Delta^2|=1$.
+The two positive ratios are $1+\theta$ and $\theta-1$, with degree
+two by Theorem~\ref{degree}. In all other cases $2m\ge6$.
+Finally $V$ is nonempty exactly when the generic ordered sheets
+admit a pair that is neither equal nor reversed, equivalently
+$d_Y>2$, by the generic fiber description of~\cite{periods}.
+\end{proof}

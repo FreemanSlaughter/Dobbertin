@@ -8,7 +8,7 @@ For a primitive irrational ratio $P/Q=(a+b\sqrt2)/(c+d\sqrt2)$ with odd $a,c$, c
 
 $$H=\max(|ac-2bd|,\sqrt2\,|ad-bc|).$$
 
-The paper computes the ordered secant degree exactly for negative ratios and improves its upper bound for positive ratios. It also gives an asymptotic count by height. Through $H=1024$, all 3,523,020 nonstandard classes pass the shift-stability test. The other 16 classes are standard. This finite result leaves the unbounded stability question open.
+The paper computes the exact ordered secant degree for both signs. For negative ratios the mixed volume gives a closed formula. For positive ratios a finite sum uses the intersections of four binomial curves. The only degree-two classes are the Gold ratio 1 + √2 and its reciprocal. All other irrational classes have ordered degree at least six. It also gives an asymptotic count by height. Through $H=1024$, all 3,523,020 nonstandard classes pass the shift-stability test. The other 16 classes are standard. This finite result leaves the unbounded stability question open.
 
 ## Reproduce the checks
 
@@ -19,7 +19,11 @@ sha256sum --check SHA256SUMS
 g++ -O3 -Wall -Wextra -std=c++17 verify.cpp -o verify
 xz -dc witnesses.csv.xz | ./verify
 python3 interval.py
+python3 exact.py
+python3 exact.py 3 1 1 0
 ```
+
+The degree calculator accepts the coefficients a b c d of a primitive irrational formula. With no arguments it checks 4,312 tuples in four directions against the mixed volume results.
 
 The final pass of the main check should report `n=37 rows=5 remaining=0`, followed by `Complete.`. The separate interval check covers 391 first-prime specializations in dimensions 23, 29 and 37.
 
@@ -32,7 +36,9 @@ Both files use decimal rows `n,k,x,y` with no header. Binary coefficients start 
 
 ```sh
 g++ -O3 -std=c++20 -march=native ../intervals/hunt.cpp -o hunt
-python3 interval.py --jobs | ./hunt > regenerated.csv
+python3 interval.py
+python3 exact.py
+python3 exact.py 3 1 1 0 --jobs | ./hunt > regenerated.csv
 cmp interval.csv regenerated.csv
 ```
 

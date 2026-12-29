@@ -46,7 +46,7 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Subtracting a moving power of two](subtraction/) gives exact APN tests for m − 2^b in every position for odd m ≥ 3, gcd(n,210) = 1 and n > 32 log₂(2m+16). All APN occurrences there are inverse, Gold or Kasami up to rotation. With gcd(n,30) = 1 or gcd(n,6) = 1 the respective sufficient constants are 36 and 69.
 * [Derivative densities from secants](density/) gives a periodic coset law with square-root errors for the whole derivative histogram. Under the transitivity hypotheses of Two moving blocks, the rank coefficient is at most 19/60. A growth condition gives a Poisson limit.
 * [The middle interval for two moving blocks](positive/) gives an alternative proof of the extension proposed in the supplied CypherStack babb-astra draft. It removes the middle interval for all odd a,b ≥ 3 under the same dimension condition as the earlier local test.
-* [Quadratic ratios and secant degrees](projective/) counts irrational quadratic ratios up to inversion, proves the negative-ratio degree formula and verifies stability for all 3,523,020 nonstandard classes through the stated height. A separate test checks the first prime of the short interval for 391 ratios.
+* [Quadratic ratios and secant degrees](projective/) counts irrational quadratic ratios up to inversion, proves exact degree formulas for both signs and verifies stability for all 3,523,020 nonstandard classes through the stated height. A separate test checks the first prime of the short interval for 391 ratios.
 
 ## Two gaps in a general proof
 

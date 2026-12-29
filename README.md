@@ -41,7 +41,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Subtracting a moving power of two](subtraction/subtraction.pdf) | All positions for m − 2^b with odd m ≥ 3, including prime n > 32 log₂(2m+16) | [Proof and calculator](subtraction/) |
 | [Derivative densities from secants](density/density.pdf) | The complete histogram for fixed formulas and a Poisson limit for two moving blocks | [Files](density/) |
 | [The middle interval for two moving blocks](positive/positive.pdf) | All positions for positive odd a,b ≥ 3 when gcd(n,210) = 1 and n > 100 log₂(2a+2b+2) | [Files](positive/) |
-| [Quadratic ratios and secant degrees](projective/projective.pdf) | Exact degree for negative irrational ratios and stability certificates through height 1,024 | [Files](projective/) |
+| [Quadratic ratios and secant degrees](projective/projective.pdf) | Exact degree for irrational quadratic ratios and stability certificates through height 1,024 | [Files](projective/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 
