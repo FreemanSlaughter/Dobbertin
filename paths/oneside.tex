@@ -1,0 +1,200 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{When one determinant vanishes}\label{sec:oneside}
+
+We return to the cubic identity intersection of
+Corollary~\ref{cubic}. Take all four weights $x,y,r,w$ nonzero,
+$m<eh$, and suppose both extra inequalities in the two tables
+hold when applicable. In particular $V_{01}V_{10}\ne0$.
+Assume exactly one of the two final comparisons fails.
+Denote the direction failing that comparison by $i\to j$.
+Call its shortest weight $p$, and the reverse weight $q$,
+so $pq=eh$. In this case $p,q\ge2$. Indeed $b=1$ would
+give $eh=2$. Write
+\[
+       \Delta=vT-mQ_i=\alpha D_i+\beta D_j,
+           \qquad \alpha,\beta\in\qq,
+\]
+using $v,T$ from Appendix~\ref{sec:translatedcubic}. This
+expression exists by the failed comparison, and the coefficients
+are unique. Write $L=V_{ij}, L'=V_{ji}$ with both coefficients
+computed on the identity intersection.
+
+\begin{theorem}\label{thm:oneside}
+Under these hypotheses any one of the following conditions
+implies stability.
+\begin{enumerate}
+\item $m^2>pq$ and $S_{ij}S_{ji}\ne0$.
+\item $m^2<pq$, $\beta\ne0$ and $[\beta]\ne p$.
+\item $m^2=pq$, $\beta\ne0$, $[\beta]\ne p$, and
+\begin{equation}\label{eq:leading}
+       1+(L')^p L^m\ne0,\qquad
+       S_{jj}^p+S_{ji}^p L^m\ne0 .
+\end{equation}
+\end{enumerate}
+The comparisons may also be made after inversion of $R$.
+\end{theorem}
+
+\begin{proof}
+Use the formal map of Lemma~\ref{local} in the indicated order,
+writing $\xi,\eta$ for the two variables at $i,j$ respectively,
+$f,g$ for the changes of the sums and $\mathbf r$ for the
+carried parameters. Write $V,N$ at $i$ and $W,J$ at $j$.
+The short return coefficients $V_{ii},V_{jj}$ equal one,
+and $S_{ii},S_{jj}$ are nonzero, since the two critical
+fractions vary on the intersection. All the hypotheses
+in case~\ref{short} of Lemma~\ref{local} hold except independence
+of $V,N$ at the center.
+
+\paragraph{The restriction to the first divisor.}
+On $V=0$ solve uniquely for $\xi^m$ in terms of
+$\mathbf r,Y=\eta^p$. At $\mathbf r=0$ this gives
+\[
+             \xi^m=LY+O(Y^2).
+\]
+The two series
+\[
+       F(\mathbf r,Y)=f|_{V=0},\qquad
+       G(\mathbf r,Y)=g^p|_{V=0}
+\]
+belong to $K[[\mathbf r,Y]]$. Indeed $f=N/(1+N)$ there,
+and $\xi^{pq}$ is a power of $\xi^m$.
+The map from this parameter ring into the ring on the reduced
+divisor is injective and finite with a unique point over each
+geometric point, since adjoining $\eta,\xi$ only takes roots
+of powers of two. Differentiating with respect to $Y$ gives
+\begin{equation}\label{eq:Gder}
+                  G_Y=\text{unit}\cdot W^p|_{V=0}.
+\end{equation}
+Here $W^p,J^p$ depend on the variables through $\xi^{pq}$
+and $\eta^{mp}$, which become even powers since $pq>m$.
+Only the prefactor $B(\eta)^p$ contributes.
+This derivative is nonzero since the reduced divisors are distinct.
+
+At $\mathbf r=0$ let $a$ be the order of $G$ in $Y$.
+If $m^2>pq$, the term from $\xi^{pq}$ gives
+$a=pq/m<m$ since $S_{ji}\ne0$. If $m^2<pq$, the term
+from $\eta^{mp}$ gives $a=m$. When $m^2=pq$, the coefficient
+at degree $m$ is the second expression in~\eqref{eq:leading}.
+In the last two cases $W^p$ has order $m$ as well, by the
+same argument using $V_{jj}=1$ and the first expression
+in~\eqref{eq:leading}.
+
+The finite order $a$ gives finiteness on $V=0$ by Weierstrass
+preparation. Finiteness on $W=0$ follows as in Lemma~\ref{local}
+by independence of $W,J$. It follows that the completed map
+is finite free. The branch images in this cover are distinct.
+Indeed on $W=0$ we have $f^q=L_j(\mathbf r,g)$ with nonzero
+derivative in $g$, as in the lemma. A common image would give
+\[
+           F^{pq}=L_j^{(p)}(\mathbf r^p,G),
+\]
+where the superscript raises coefficients to the $p$th power.
+The derivative in $Y$ on the right is nonzero by
+\eqref{eq:Gder} and dominance in $\mathbf r,G$, a contradiction.
+
+\paragraph{A bound on the number of ramified points.}
+There is one critical point above the geometric generic value
+of the second branch. Above the corresponding value of the
+first branch we claim there are fewer than $m$ critical points.
+Indeed $K[[\mathbf r,Y]]$ is finite free of rank $a$ over
+$K[[\mathbf r,G]]$ by Weierstrass preparation. This proves
+the assertion if $a<m$. If $a=m$ it suffices to show
+\begin{equation}\label{eq:seriescriterion}
+                F(0,Y)\notin K[[G(0,Y)]] .
+\end{equation}
+Otherwise stated, if adding $F$ did not lower the field degree,
+then $F$ would belong to the fraction field of
+$K[[\mathbf r,G]]$, and by integrality and normality it would
+belong to this ring. Specializing $\mathbf r=0$ would contradict
+\eqref{eq:seriescriterion}. The resulting field degree bounds
+the number of geometric points, as the remaining extensions
+from $Y$ and $G$ to source and target coordinates are purely
+inseparable.
+
+\paragraph{Computing the derivative of $F$.}
+For cases two and three we verify~\eqref{eq:seriescriterion}.
+Keep $\mathbf r=0$. At a moving point of $V=0$ write $t'$
+for the summand ratio. We may compute in a ring of series
+in a power-of-two root of $Y$ to include the solved coordinates.
+Put $\chi(z)=z/(1+z)$ and denote the current $Q_i$ fraction
+by $X_i'=\chi((t')^{Q_i})$. Use primes also for the path
+coefficients evaluated at the moving point.
+With $U=\xi^m$, and taking partial derivatives before imposing
+$V=0$, the four relevant partials restricted to this divisor are
+\[
+\begin{array}{ll}
+ V_U=(1+\xi)^{-m},&
+ N_U=(1+N)(1+\xi)^{-m}(X_i')^m,\\
+ V_Y=(1+\eta)^{-p}V'_{ij},&
+ N_Y=(1+N)(1+\eta)^{-p}N'_{ij}.
+\end{array}
+\]
+For justification, recenter the increments in the ratios by
+dividing them by $1+\xi,1+\eta$ respectively.
+The multiplicative changes of $1+V,1+N$ are exactly the same
+products as in Section~3 with the current fractions. The
+direct return is still the unique shortest return, and
+in the link the end vertex $j$ need not be critical. Its
+$Q_j$ fraction alone occurs in the path formula. The only
+eliminated row is row two and its diagonal coefficient
+remains a unit. This gives the displayed partial derivatives.
+
+As $dU/dY=V_Y/V_U$ on $V=0$, we obtain
+\[
+ \frac{dF}{dY}
+  =\frac{V'_{ij}}{(1+N)(1+\eta)^p}
+      \left((X_i')^m+\chi((t')^{vT})\right).
+\]
+The link coefficient remains a unit by its value at the center.
+The expression in parentheses is a unit times $(t')^\Delta-1$.
+Since $(t')^{D_i}=1$ and $(t')^{D_j}=1+W$, it follows that
+\[
+           \ord_Y F_Y=[\beta]\ord_Y W
+                   =\frac{m[\beta]}p .
+\]
+To see the first equality, take a positive integer $d$ clearing
+both denominators. The $d$th power of $(t')^\Delta$ equals
+$(1+W)^{d\beta}$. Both units specialize to one, so the order
+of change from one is multiplied respectively by $[d]$ and
+$[d\beta]$. This uses $\beta\ne0$.
+
+By~\eqref{eq:Gder} the derivative of $G$ has order $m$.
+A series in $G$ with nonzero derivative must have derivative
+of order $m$ times an odd positive integer, since the first
+surviving power of $G$ in the derivative with respect to $G$
+has even exponent. The power of two $[\beta]/p$ cannot be
+such an integer unless it is one. This proves the claim.
+
+\paragraph{A group argument with one supported action.}
+The transverse expansions in the short case of Lemma~\ref{local}
+use only the nonzero return coefficients. They therefore still
+give a unique off-diagonal orbit at each divisor and a doubly
+transitive action on the respective $m$ sheets. Work inside
+the transitive group of the finite completed map as in that
+lemma. At the second branch the action fixes every other sheet.
+At the first branch the entire action moves fewer than $m^2$
+sheets in total. Indeed every critical point over that geometric
+generic value has the same transverse degree $m$ by conjugacy
+on the irreducible divisor, and all the other points lift
+uniquely. This counts the union of the supports of the elements
+in the action.
+
+Join sheets that lie together in translates of the supported
+$m$-set at the second branch. Each connected component is a
+clique. If $a,b$ lie in one such set and $b,c$ in another,
+then either $c$ already belongs to the first, or the action
+on the first sends $b$ to $a$ while fixing $c$. This gives the
+edge $a,c$. The components are blocks of size at least $m$,
+and all their ordered edges belong to the second global orbit.
+If two members of the first branch's $m$-set lie in one
+block the two orbits agree. Otherwise this set meets $m$
+different blocks. Its transitive action then moves each of those
+blocks to another by some element, so the union of its supports
+has size at least $m^2$. This contradiction proves equality
+of the orbits and hence stability. Finally, interchanging $P,Q$
+interchanges the lists on the image torus and preserves stability.
+\end{proof}
+
+In particular, in the cases $m^2\le pq$ it suffices to check
+that $G(0,Y)$ has order $m$ and~\eqref{eq:seriescriterion}
+holds. The two derivative orders are one way to do this.

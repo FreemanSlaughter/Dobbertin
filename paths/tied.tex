@@ -1,0 +1,447 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A coefficient comparison for a tied indirect link}
+\label{sec:indirecttie}
+
+Keep the normalized coordinates of~\eqref{changes} and the
+rational weights $x,y,r,w=r+1$ of Corollary~\ref{cubic}.
+Assume they are nonzero, both extra inequalities of the tables
+hold whenever required, and exactly one of the last two comparisons
+fails. Write $i\to j$ for the failed direction and $p,q$ for the
+shortest weights from $i$ to $j$ and back. Thus $(p,q)$ is
+$(e,h)$ or $(h,e)$. We take $m^2\le pq$, so $m=u<eh$.
+Assume that the shortest link from $i$ to $j$ goes strictly
+through the third vertex. An edge tie in the table can be
+put in this form by inverting the ratio.
+
+In the row order $i,j,2$, put $a=A-1$, $D_*=a_{ij}$,
+$P_*=a_{i2}$ and take $\kappa=2$ for $i=0$ or $1$ for $i=1$.
+The matrix of the slope characters $D_v=P_v-Q_v$ in the
+corresponding $Q$ basis is
+\[
+ \begin{pmatrix}
+ a&D_*&P_*\\
+ \kappa P_*&a&\kappa D_*/2\\
+ \kappa D_*&2P_*&a
+ \end{pmatrix}.
+\]
+Write $d=[P_*]$, $l=2d$, so $p=dl$, $q=\kappa d$ and
+$[D_*]>p$. Let $b_*$ be the weight of $Q_j$, equal to $y$
+if $i=0$ and $x$ otherwise. The failed comparison means that
+\[
+              dQ_2-mQ_i=\alpha D_i+\beta D_j
+\]
+for rational $\alpha,\beta$, since its projection to the
+intersection vanishes.
+
+\begin{lemma}\label{indirecttie}
+Suppose $[\beta]=p$. Set all carried parameters to zero, put
+$Y=x_j^p$, solve $V_i=0$ for $x_i^m$, and denote the resulting
+series for $s_i,s_j^p$ by $F,G$ respectively. Then
+$\ord_Y G=m$, and $F\notin K[[G]]$ provided
+\[
+ \begin{cases}
+      (m-1)l b_*\ne-1, & m^2<pq,\\
+      l b_*\ne mr+m+1, & m^2=pq .
+ \end{cases}
+\]
+Consequently the ratio is stable by the series criterion at
+the end of Appendix~\ref{sec:oneside}.
+\end{lemma}
+\begin{proof}
+Comparison of the first two coordinates and then the last gives
+\[
+ \alpha=\frac{-ma}{a^2-\kappa D_*P_*},\quad
+ \beta=\frac{mD_*}{a^2-\kappa D_*P_*},\quad
+ d(a^2-\kappa D_*P_*)=m(\kappa D_*^2/2-aP_*).
+\]
+The denominator has two-part $m^2$ since
+$[\kappa D_*P_*]>pq$. Thus $[D_*]=mp$. Put
+$M=a/m$, $L=P_*/d$, $\rho=D_*/p$. The first two are
+two-adic units, $[\rho]=m$, and
+\[
+       M(M+L)=\frac{\kappa D_*P_*}{m^2}
+                     +\frac{\kappa D_*^2}{2dm}.
+\]
+The two terms have two-parts $pq/m$ and $mpq$, respectively.
+Consequently $[M+L]=pq/m$. Write $\tau=1$ if $m^2=pq$
+and zero otherwise.
+
+For this calculation abbreviate the fractions at the center by
+\[
+      B_0=X_j^p,\qquad C_0=X_2^d=X_i^m,\qquad E_0=Z_2^d,\qquad
+      H=\frac{E_0+B_0}{E_0+C_0}.
+\]
+The equality defining $C_0$ holds by the failed comparison.
+The denominator is nonzero since row two is noncritical.
+Use $\eta=x_i^m$, $\delta=x_2^d$ for the changes of the ratio
+variables. The equation for the eliminated vertex gives
+$\delta=HY+O(Y^2)$ after solving for $\eta$.
+Indeed $x_2$ depends on $x_j,x_i$ through powers
+$l,\kappa[D_*]$ respectively. After raising to $d$, the latter
+power becomes $d\kappa[D_*]=mpq$ and contributes only through
+$\eta^{pq}$. The coefficient of $Y$ is the single internal
+vertex contribution from~\eqref{changes}.
+The equation $V_i=0$ has unit coefficient of $\eta$ at the
+origin, and reads
+\[
+             (1+\eta)^M(1+\delta)^L(1+Y)^\rho=1.
+\]
+All expressions below are computed modulo $Y^{m+2}$.
+Since $2m\ge m+2$, the previous two-part calculation gives
+\[
+ \frac{1+\eta}{1+\delta}
+  =(1+\delta)^{-(M+L)/M}(1+Y)^{-\rho/M}
+  \equiv 1+(1+\tau H^m)Y^m .
+\]
+Also $1+F=(1+N_i)^{-1}$ with
+\[
+   1+N_i=
+      \left(\frac{1+C_0\eta}{1+C_0\delta}\right)^M
+                 (1+C_0\delta)^{M+L}(1+B_0Y)^\rho.
+\]
+The first ratio on the right is one plus
+$C_0(1+\delta)(1+\tau H^m)Y^m/(1+C_0\delta)$ to this order.
+Thus $F$ starts in order at least $m$ and its coefficients are
+\begin{align*}
+ F_m&= C_0+B_0^m+\tau(C_0+C_0^m)H^m,\\
+ F_{m+1}&= C_0(1+C_0)H(1+\tau H^m).
+\end{align*}
+
+For the other row the exponents of the three factors in
+$(1+V_j)^p$, in the variables $\eta,Y,\delta$, are
+$p\kappa P_*/m,a,p\kappa D_*/(2d)$.
+Their two-parts are $pq/m,m,mpq$. For $(1+N_j)^p$ use the
+same exponents with arguments $C_0\eta,B_0Y,C_0\delta$.
+It follows that
+\[
+     V_j^p\equiv(1+\tau H^m)Y^m,\qquad
+     N_j^p\equiv(B_0^m+\tau C_0^m H^m)Y^m.
+\]
+Since $1+G=(1+B_0(1+Y)V_j^p/(1+B_0Y))/(1+N_j^p)$ this gives
+\begin{align*}
+ G_m&= B_0+B_0^m+\tau(B_0+C_0^m)H^m,\\
+ G_{m+1}&= B_0(1+B_0)(1+\tau H^m),
+\end{align*}
+again with lower coefficients zero.
+
+We check the nonvanishings. Let $N$ be the signed determinant
+of the slope matrix. The cofactor formula yields
+\[
+       Nr=a^2-\kappa D_*P_*,\qquad
+       N b_*=\kappa(2P_*^2-aD_*)/2 .
+\]
+Thus $[r]=m^2/[N]$ and $l[b_*]=pq/[N]$.
+For $m^2<pq$ this gives $r\ne l b_*$, or $B_0\ne C_0$,
+and $G_m=B_0+B_0^m\ne0$ by nonconstancy.
+For $m^2=pq$ the equality $r=l b_*$ would give
+$p b_*=dr$, equal to $m$ times the weight of $Q_i$.
+Multiplying by $q$ would contradict the passing direct
+comparison in the reverse direction. Thus again $B_0\ne C_0$,
+so $H\ne1$. In this equality case $[N]=pq$, since in
+\[
+      N=a^3+\kappa^2D_*^3/2+2\kappa P_*^3
+                                   -3\kappa aD_*P_*
+\]
+the third term alone has that least two-part. Hence
+$l[b_*]=[r]=1$, so $l b_*\ne m(r+1)$. This means
+$B_0\ne E_0^m$, and
+\[
+        G_m=\frac{(B_0+C_0)^m(B_0+E_0^m)}{(E_0+C_0)^m}\ne0.
+\]
+The analogous formula for $F_m$ replaces $B_0+E_0^m$ in
+the numerator by $C_0+E_0^m$.
+
+If $F\in K[[G]]$ the coefficients of orders $m,m+1$
+must be proportional to those of $G$. Cancelling $1+\tau H^m$
+gives
+\[
+ \frac{C_0+T}{B_0+T}=
+ \frac{C_0(1+C_0)(E_0+B_0)}{B_0(1+B_0)(E_0+C_0)},
+ \qquad
+ T=\begin{cases} B_0^m & \tau=0,\\ E_0^m & \tau=1.\end{cases}
+\]
+Write $B_0,C_0,E_0$ as $v/(1+v)$ for $v=b',c',e'$,
+respectively. These three monomials have weights
+$p b_*,dr,d(r+1)$ with the same common scale. Clearing
+denominators gives
+\[
+           (b'+c')\big(b'c'+e' v_*\big)=0,\qquad
+ v_*=\begin{cases}(b')^m&\tau=0,\\(e')^m&\tau=1.\end{cases}
+\]
+The first factor is nonzero. Equality of the weights in the
+second factor forces exactly the excluded equality of the
+lemma in each case.
+\end{proof}
+
+\subsection{One further coefficient for \texorpdfstring{$m\ge4$}{m at least four}}
+Under the hypotheses of Lemma~\ref{indirecttie} with $m\ge4$,
+both exceptional equalities can be dropped.
+Assume one of them holds. We have seen that
+$b'c'=e'v_*$ and $b'\ne c'$. Also $1+\tau H^m\ne0$ and
+$H\ne0$, so $F_{m+1},G_{m+1}$ are nonzero.
+
+Write $\delta=HY+D_2Y^2+O(Y^3)$ and let
+$\epsilon\in\{0,1\}$ be the residue of $(L-1)/2$ modulo two.
+The third row equation raised to $d$ reads, modulo $Y^3$,
+\[
+     1+E_0((1+\delta)(1+Y)^L-1)
+       =(1+C_0\delta)(1+B_0Y)^L .
+\]
+Indeed the exponent on $1+\delta$ from the slope has
+two-part $m\ge4$, and the term from $\eta$ has two-part $pq$.
+Consequently
+\[
+    (E_0+C_0)D_2=(E_0+C_0 B_0)H+\epsilon(E_0+B_0^2).
+\]
+The expansions in the proof of Lemma~\ref{indirecttie} extend
+through degree $m+2$ since $2m>m+2$. The only new terms
+come from expanding $(1+\delta)/(1+C_0\delta)$ and
+$(1+Y)/(1+B_0Y)$ to degree two. This gives
+\[
+       \frac{F_{m+2}}{F_{m+1}}=D_2/H+C_0H,\qquad
+       \frac{G_{m+2}}{G_{m+1}}=B_0.
+\]
+If $F$ were a series in $G$, these would agree. Substitution
+of the three monomials into the sum of the two ratios yields
+\[
+    \frac{e'+b'c'}{(1+b')(e'+c')}
+      +\epsilon\frac{e'+(b')^2}{(1+b')(e'+b')}.
+\]
+For $\epsilon=0$ this is nonzero since $b'c'=e'v_*$
+and $v_*$ is nonconstant. For $\epsilon=1$ the numerator
+over the common denominator is $e'(b'+c')(1+b')\ne0$.
+This proves~\eqref{eq:seriescriterion} in either case.
+
+
+\subsection{The last coefficient comparison when \texorpdfstring{$m=2$}{m equals two}}
+We show that the extra inequalities in Lemma~\ref{indirecttie}
+are unnecessary also for $m=2$. The last step is a finite
+polynomial calculation, reproduced by \texttt{coefficients.py}.
+
+First suppose $m^2<pq$. Since $pq=2\kappa d^3$ and $d$
+is a power of two, this forces $pq\ge16$. In the displayed
+formula for $N$, the term $a^3$ alone has two-part $8$,
+the others having larger two-parts by $[D_*]=mp$ and
+$[P_*]=d$. Thus $l[b_*]=pq/8>1$ and the exceptional equality
+is impossible.
+
+It remains to take $m^2=pq$. Then $d=1,\kappa=2,p=q=2$.
+Assume we are in the exceptional case, so that $b'c'=(e')^3$
+in the notation of the lemma. Set $D_*=4Z$, with $Z$ a
+two-adic unit. We have $M,L$ odd in the two-adic sense and
+$M\equiv L\bmod4$ since $[M+L]=2$.
+We will prove
+\begin{equation}\label{eq:fifth}
+                   F_5 G_2+F_2 G_5\ne0 .
+\end{equation}
+This suffices since $G$ starts in degree two, $G^2$ has only
+even powers and $G^3$ has order six.
+
+Write $C=C_0$, $B=B_0$, $E=E_0$ just for this calculation.
+We need only the first three terms of $\delta$. They are given by
+\[
+   1+E\big((1+\delta)^3(1+Y)^L-1\big)
+        \equiv (1+C\delta)^3(1+BY)^L\pmod {Y^4}.
+\]
+This is the third row equation since $a+1=2M+1\equiv3\bmod4$
+and the factor from $\eta$ has exponent of two-part four.
+For the remaining calculation, modulo $Y^6$, use
+\begin{align*}
+ 1+\eta&=(1+\delta)^{-L/M}(1+Y)^{-2Z/M},\\
+ 1+F&=(1+C\eta)^{-M}(1+BY)^{-2Z}(1+C\delta)^{-L},\\
+ 1+G&=\frac{1+B((1+Y)^{2M+1}(1+\eta)^{2L}-1)}
+                {(1+C\eta)^{2L}(1+BY)^{2M+1}} .
+\end{align*}
+In the last line the omitted factor involving $\delta$ has
+exponent of two-part eight. To justify truncating $\delta$
+in $F$, write $(1+\eta)/(1+\delta)=1+J$. Then $J$ starts
+in degree at least two and depends on $\delta$ only through
+its square. The ratio $(1+C\eta)/(1+C\delta)$ is
+$1+C(1+\delta)J/(1+C\delta)$, so a change of order four
+in $\delta$ affects it only in order six or later. The other
+factor involving $\delta$ has even exponent $M+L$.
+In $G$ only even powers of $\eta$ occur.
+
+All unit powers can now be computed modulo eight in the
+exponents by Frobenius. The sixteen choices consist of $M,L$
+odd modulo eight with equal residues modulo four, and $Z$
+odd modulo four. In each case compute the left side
+of~\eqref{eq:fifth} over $\F_2(c',e')$ with $b'=(e')^3/c'$.
+The verifier stores the numerator as a set of exponent pairs
+and the denominator as powers of
+\[
+              1+c',\quad 1+e',\quad c'+(e')^3,\quad c'+e'.
+\]
+No cancellation of common factors is needed. These denominators
+stay nonzero because the three monomials are nonconstant and
+$c'\ne e'$.
+
+Here are the sizes of the resulting numerator supports, to
+make the computation reproducible. Entries in each column
+correspond to $Z=1,3$ respectively.
+\[
+\begin{array}{c|rrrrrrrr}
+(M,L)&(1,1)&(1,5)&(3,3)&(3,7)&(5,1)&(5,5)&(7,3)&(7,7)\\\hline
+ Z=1&198&206&192&248&206&198&248&192\\
+ Z=3&274&222&136&220&222&274&220&136
+\end{array}
+\]
+
+To check all possible specializations, let $s,t$ be the weights
+of $c',e'$ scaled to relatively prime integers. The weight
+of $b'$ is $3t-s$. The three weights are nonzero and pairwise
+distinct by $B\ne C$, $C\ne E$ and $H\ne0$.
+For a numerator to vanish, its lexicographically first term
+$(i,j)$ must pair with some other term $(a,b)$ of the support.
+Thus $(s,t)$ must be proportional to $(b-j,i-a)$. For each
+such possibility discard the forbidden cases
+\[
+              st(s-t)(3t-s)(3t-2s)(2t-s)=0.
+\]
+For every other possibility the program toggles the integers
+$us+vt$ for all support terms $(u,v)$. The final set is
+nonempty in every case. This verifies~\eqref{eq:fifth}
+without any bound on the weights of the original formula.
+
+\begin{corollary}
+In the setting of Lemma~\ref{indirecttie} with $[\beta]=p$,
+the ratio is stable without either of the additional inequalities
+in that lemma.
+\end{corollary}
+\begin{proof}
+The lemma gives the required order of $G$ in all cases. The
+two further coefficient comparisons above give
+\eqref{eq:seriescriterion} in the exceptional cases. Apply
+the argument of Theorem~\ref{thm:oneside}.
+\end{proof}
+
+
+\subsection{A single failed comparison always suffices in the short case}
+\begin{theorem}\label{singlemiss}
+In Corollary~\ref{cubic} suppose the four weights are nonzero,
+the extra inequalities in the tables hold, and $m<eh$.
+Then stability follows if \emph{at least one} of the last two
+inequalities holds.
+\end{theorem}
+
+\begin{proof}
+We need only the case of a single failed comparison.
+First keep the failed direction $i\to j$, with shortest weights
+$p,q$ as in Theorem~\ref{thm:oneside}. The coefficient $\beta$
+cannot be zero. To see this use the matrix at the start of this
+appendix, which holds for either order of $i,j$. Write $z_i,z_j$
+for the rational weights of $Q_i,Q_j$ respectively, so that
+\[
+ Nz_i=\kappa D_*^2/2-aP_*,\quad
+ Nz_j=\kappa(2P_*^2-aD_*)/2,\quad
+ Nr=a^2-\kappa D_*P_*.
+\]
+For a direct failure, $\beta=0$ implies
+$pQ_j-mQ_i=\alpha D_i$, so $P_*=0$, $pa=-mD_*$
+and $[D_*]=p$. The reverse link goes through vertex two
+with first weight $\kappa p/2$, giving
+$(\kappa p/2) r=mz_j$. This contradicts the passing comparison.
+For a strictly indirect failure, $\beta=0$ implies
+$dQ_2-mQ_i=\alpha D_i$, so $D_*=0$ and $da=-mP_*$.
+The reverse direct weight is $\kappa d$ and again
+$\kappa d z_i=mz_j$, a contradiction. In a path tie the
+character used is $dP_2-mQ_i$. Interchanging numerator and
+denominator gives a strictly indirect failure. Its character
+is $dP_2-mP_i$ in the original notation, changing $\beta$ to
+$-\beta$ in the new slope basis. The hypotheses are preserved
+under inversion by the table calculation in the inversion proof.
+
+For a direct failure, inversion keeps the link direct and
+changes $\beta$ to $-p-\beta$, since the new comparison
+uses $pP_j-mP_i$ and the two slopes change sign.
+If $[\beta]=p$ the new nonzero coefficient has two-part
+strictly larger than $p$. Thus for $m^2<pq$ we are done by
+Theorem~\ref{thm:oneside} or, for an indirect failure with
+$[\beta]=p$, by the preceding coefficient argument.
+
+Consider now $m^2\ge pq$. If both links are strictly direct,
+write the failed equality as $p z_j=m z_i$. Then
+$q z_i\ne z_j$ because $pq>m$. Also $p z_j\ne z_i$,
+so both cross sum coefficients are nonzero.
+For $m^2=pq$ the reverse comparison would fail too.
+This deals with two direct links.
+
+Otherwise put the indirect link in strictly indirect form
+by inversion if necessary. For the rest of the proof
+\emph{relabel} so that $i\to j$ is this indirect link,
+whether or not it failed. Use $p=2d^2$, $q=\kappa d$
+in this order. The reverse link is direct. The cofactor
+formulas and $[D_*]>p$ give
+\[
+      [Nz_i]=md,\qquad [Nz_j]=\kappa d^2,\qquad
+      [Nr]\ge\min(m^2,\kappa[D_*]d)>m .
+\]
+Indeed $\kappa[D_*]^2/2\ge8\kappa d^4>md$ by $m<pq=2\kappa d^3$,
+and $m[D_*]>2d^2$. Thus $dr\ne z_i$ and $qz_i\ne z_j$.
+Both sum coefficients are nonzero. This proves the claim
+for $m^2>pq$ by the first part of Theorem~\ref{thm:oneside}.
+
+Finally let $m^2=pq$. Use $B_0=X_j^p$, $C_0=X_2^d$,
+$E_0=Z_2^d$ and $H=(E_0+B_0)/(E_0+C_0)$ as before.
+We have $[N]=pq$, $[r]=1$ and $l[z_j]=1$ by the same
+determinant and cofactor calculations, which use only
+$[D_*]>p$ here. Thus $[w]\ge2$. The equality $B_0=C_0$
+would make the two failed-comparison conditions equivalent,
+since $p z_j=dr$ and $pq=m^2$. Hence $H\ne1$.
+The two $V$ link coefficients are $H,1$,
+so the first inequality in~\eqref{eq:leading} holds in either order.
+
+If the indirect comparison failed, $X_i^m=C_0$,
+and the second expression in~\eqref{eq:leading} is
+\[
+     B_0+B_0^m+(B_0+C_0^m)H^m
+       =\frac{(B_0+C_0)^m(B_0+E_0^m)}{(E_0+C_0)^m}.
+\]
+It is nonzero since $l[z_j]=1$ and $[mw]>1$.
+If the direct comparison failed, $X_i^q=X_j^m$.
+Now the second expression in~\eqref{eq:leading}, taken in
+the failed direction, is the $q$th power of
+\[
+ X_i+X_i^m+(X_i+C_0)H
+           =\frac{(B_0+C_0)(X_i+E_0)}{E_0+C_0}.
+\]
+Here $X_i^m=B_0$ follows by raising $X_i^q=X_j^m$ to
+the $p$th power and taking the $m$th root. We have
+$[z_i]=d/m$ and $[dw]\ge2d$, so this too is nonzero.
+The verification applies in either presentation with a strictly
+indirect link. For use with a direct failure we may need to
+switch presentations once more to avoid $[\beta]=p$.
+We address that detail below.
+
+In fact the two link pairs $(V_{ij},N_{ij})$ and
+$(V_{ji},N_{ji})$ at the center are unchanged by inversion.
+In Corollary~\ref{cubic} the fractions $X,Y$ stay fixed,
+$Z,W$ exchange places and the strictly indirect and tied
+rules exchange places. The direct rule is unchanged. Thus
+both tests in~\eqref{eq:leading} remain valid after inversion.
+This completes the application of Theorem~\ref{thm:oneside}
+when $[\beta]\ne p$ in some orientation. The remaining
+indirect case is covered by the preceding corollary.
+\end{proof}
+
+\paragraph{Numerical scope.}
+The verifier \texttt{extra.py} checks the separate hypotheses
+of Theorem~\ref{thm:oneside} and the indirect comparison in
+both orientations. Of the $4\,141$ remaining classes from
+Appendix~\ref{sec:translatedcubic} it covers $1\,322$.
+Together the local arguments account for $991\,089$ of the
+$993\,908$ nonstandard cubic classes. The $2\,819$ left over
+fall into four groups in the order of the tests.
+\[
+\begin{array}{lr}
+ \text{Some rational weight vanishes}&1\,586\\
+ \text{A link coefficient vanishes}&565\\
+ \text{A final comparison fails with }m=eh&321\\
+ \text{Both final comparisons fail with }m<eh&347
+\end{array}
+\]
+For the additional sample of $2\,879$ classes outside this
+box the translated tests cover $480$, and the single failed
+comparison adds $794$. All remaining classes in both samples
+have separate finite certificates, as described in the main
+text. The table counts failures of sufficient local tests.

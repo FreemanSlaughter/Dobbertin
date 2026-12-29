@@ -2,7 +2,7 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Quadratic classification](quadratic/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
+[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |

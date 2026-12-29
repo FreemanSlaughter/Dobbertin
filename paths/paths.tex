@@ -81,7 +81,7 @@ In both conventions the proportion of stable formulas tends to one.
 
 Theorem~\ref{thm:sharper} below removes the logarithmic loss
 for distinct ratios. In particular, for connected graphs it
-bounds their number of failures by $O_\ell(B^4)$, and for
+bounds the number of distinct ratios missed by $O_\ell(B^4)$, and for
 cubic ratios it bounds even the number of failed presentations
 by $O(B^4)$ out of order $B^6$.
 
@@ -102,8 +102,12 @@ The constants in the counting theorem depend on the order. It gives no
 classification for arbitrary powers in a specified field.
 
 We first give the local argument, then the path calculation and
-the counting proof. The last section specializes the test to
-cubic ratios. Throughout the proof $k=\kk$.
+the counting proof. Section~6 specializes the test to cubic ratios. The appendices
+allow zero sums, compare translated divisors, and prove
+Theorem~\ref{singlemiss}. In the short return case, once the
+four weights and two link coefficients are nonzero, just one
+of the last two comparisons needs to pass.
+Throughout the proof $k=\kk$.
 
 \section{A local comparison of two critical divisors}
 Let $X=\mathbb G_m^\ell$, $t_{i+\ell}=t_i^2$ and $(Dt)_i=t_{i+1}$,
@@ -359,6 +363,8 @@ for a set of $j$ generating $\zm/\ell$.
 \input{cubic}
 \appendix
 \input{translates}
+\input{oneside}
+\input{tied}
 \begin{thebibliography}{9}
 \bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}, image-torus lifting and pair orbits.
 \bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}, Section 3.
