@@ -1,0 +1,521 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Separate monomials in a cyclic trace bound}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Separate monomials in a cyclic trace bound}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Separate monomials in a cyclic trace bound\par}
+\vspace{5pt}
+{\large\color{teal} Mixed volumes of joins of boxes and a finite test for progressions\par}
+\vspace{7pt}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\Mon}{\mathcal M}
+\newcommand{\Vol}{\mathcal V}
+The equations for coincidence of two derivatives are differences
+of polynomials in two disjoint lists. This allows an improvement of
+the multidegree bound in~\cite{cycle}. We use a generic deformation
+of the equations which preserves this separation. We give an integer
+formula for the resulting bound and apply it to six more four-term
+progressions in prime binary degrees.
+
+\section{The mixed volume bound}
+
+Put $q=2^n$ and take $1<\ell<n$ with $\gcd(\ell,n)=1$.
+Let $D$ send a list $(z_0,\ldots,z_{\ell-1})$ to
+$(z_1,\ldots,z_{\ell-1},z_0^2)$ and put $R=D^n$.
+Let $V$ be a $D$-stable closed set over $\F_2$ in two such
+lists $X,Y$, of pure dimension $\ell$.
+Assume its equations in some model are
+\begin{equation}\label{eq:eq}
+             P_i(X)+Q_i(Y)=0,\qquad 0\le i<\ell ,
+\end{equation}
+with coefficients in $\F_2$ and exponents of each variable $X_j$
+or $Y_j$ at most $w_{ij}$. Here $W=(w_{ij})$ is a nonnegative
+integer matrix. As in~\cite{cycle}, we allow a change of affine
+model by permutation of blocks $(X_j,Y_j)$ and Frobenius powers
+common to the two entries within each block, inducing universal
+homeomorphisms. Counts always refer to the original model.
+
+Take the boxes $B_i=\prod_j[0,w_{ij}]$ and the following
+polytopes in two copies of $\RR^\ell$,
+\[
+           \Delta_i=\co\big((B_i,0)\cup(0,B_i)\big).
+\]
+For each block choose one of four operations on its coordinates
+$(x,y)$, independently. The operations and signs are
+\[
+\begin{array}{c|cccc}
+  \toprule
+  \text{image}&(x,y)&x&y&x+y\\
+  \text{sign}&+&-&-&+\\
+  \bottomrule
+\end{array}
+\]
+Write $L$ for the resulting linear map, $\epsilon(L)$ for
+the product of signs and $\vol$ for Euclidean volume in the
+target, in standard lattice coordinates. For a monomial
+$t^m=\prod_i t_i^{m_i}$ define the linear functional
+\[
+                \Mon(t^m)=
+          \begin{cases}
+          \prod_i m_i!&\text{all }m_i>0,\\
+          0&\text{otherwise}.
+          \end{cases}
+\]
+The volumes of Minkowski sums below are polynomials for
+$t_i\ge0$. Put
+\begin{equation}\label{eq:main}
+         B(W)=\Mon\left(\sum_L\epsilon(L)
+               \vol\Big(\sum_i t_i L(\Delta_i)\Big)\right).
+\end{equation}
+
+\begin{theorem}\label{thm:bound}
+Let $c$ be the number of geometric components of $V$ fixed by
+$R$. Under the indicated hypotheses,
+\[
+                    |\#\Fix(R\mid V)-cq|\le B(W)\sqrt q.
+\]
+\end{theorem}
+
+We first prove the bound. Then we give a formula for $B(W)$
+using minors of $W$ and two independent polynomial calculations
+on at most $\ell$ variables each.
+
+\section{Specialization with the generic hyperplanes}
+
+We recall the input from~\cite[Lemmas 2--4]{cycle}. Work over
+a geometric extension with independent generic affine hyperplanes
+$H_j$ in the blocks, one per block. Write $j_V$ for the open
+immersion removing their union in $V$. For an odd coefficient
+prime $\lambda$ set
+\[
+     M_\Lambda(V)=R\Gamma_c(V,Rj_{V*}\Lambda),\qquad
+     \Lambda=\QQ_\lambda\ \text{or}\ \F_\lambda .
+\]
+The point count error is bounded by
+$\dim H^\ell M_{\QQ_\lambda}(V)\sqrt q$.
+This uses the cyclic action on the hyperplanes and the
+cancellation of weights on $V$. The middle dimension is
+unchanged under the allowed changes of model. On any pure
+complete intersection as above, without requiring a shift
+action, the generic hyperplane calculation gives
+\begin{equation}\label{eq:rel}
+ \dim H^\ell M_\Lambda(V)=(-1)^\ell
+   \sum_{A\subseteq\{0,\ldots,\ell-1\}}
+       (-1)^{|A|}\chi_c\Big(V\cap\bigcap_{j\in A}H_j,\Lambda\Big).
+\end{equation}
+Indeed the exchange of extension by zero at infinity with ordinary
+direct image across the hyperplanes follows from the universal
+coordinate hyperplane calculation. Artin vanishing in both
+directions gives concentration in degree $\ell$. The Kummer
+classes on the punctured lines give the sum on the right.
+These statements hold for either coefficient field, since the
+product calculation and the perverse assertions for affine opens
+and local complete intersections apply also to torsion coefficients
+of order invertible on the variety. In particular the two
+dimensions agree. Each compactly supported Euler characteristic
+on the right is unchanged by passage between the two coefficient
+fields, by the universal coefficient sequence over $\ZZ_\lambda$,
+in which torsion contributions cancel in adjacent degrees.
+
+\begin{lemma}\label{lem:lift}
+Let $V'$ be the affine scheme in characteristic zero given by
+independent generic equations having every monomial of the
+two separate boxes in~\eqref{eq:eq}. Then
+\[
+              \dim H^\ell M_{\QQ_\lambda}(V)\le
+              \dim H^\ell M_{\QQ_\lambda}(V').
+\]
+\end{lemma}
+\begin{proof}
+We detail the adaptation of~\cite[Variant 3.5]{wan} to ordinary
+direct image across the hyperplanes. Use one indeterminate in a
+list $b$ for each coefficient in each equation, counting the
+constant once per equation. Lift the coefficient to its value
+in $\{0,1\}$ plus twice the corresponding indeterminate.
+Use zero for a missing coefficient before lifting.
+Let $T$ be the list of independent hyperplane coefficients,
+three per block. Start over $\ZZ[b]_{(2)}$ and use as final base
+the strictly henselian trait
+\[
+                  S=\operatorname{Spec}(\ZZ[b,T]_{(2)}^{\rm sh})
+\]
+at a geometric generic point of the special parameter space.
+The equations on the affine chart give a flat local complete
+intersection $X/S$ of relative dimension $\ell$. In fact,
+at every point over the closed point the $\ell$ equations
+modulo two have the expected codimension by purity of $V$.
+They form a regular sequence in the smooth ambient fiber.
+Lifting the sequence together with the uniformizer and permuting
+it in the regular local ring gives regularity and absence of
+two-torsion, hence flatness. At points over the generic point
+the affine equations have generic independent coefficients.
+The incidence over their coefficient space is an affine bundle
+over the affine chart by the independent constant terms.
+Thus the generic fiber is empty or of the expected dimension
+and smooth by generic smoothness in characteristic zero.
+It is nonempty here by flatness at the special fiber.
+
+Let $\pi:X\to S$ be the projection and $J$ the complement
+immersion for the hyperplanes. We need the restriction of
+$RJ_*\F_\lambda$ to the special fiber to be the corresponding
+ordinary direct image there. Work first on the whole affine
+space of hyperplane coefficients over the original lifted
+scheme. Replacing each constant coefficient by the affine
+linear form itself exhibits the deleted divisors as independent
+coordinate hyperplanes relative to that scheme. For every
+intersection, relative purity and base change for a smooth pair
+\cite[Exp.~XVI, 3.7 and 3.8.1]{sga} give commutation of local
+cohomology with base change to the special fiber. The base scheme
+need not be smooth. Mayer--Vietoris for supports gives the
+same for the union and the localization triangle gives the claim
+for ordinary direct image. Localization and strict henselization
+on the parameter space preserve this calculation by the strict
+local description of direct image stalks~\cite{stacks}. The
+resulting special coefficients are geometrically generic.
+The same reasoning applies at the geometric generic fiber.
+Separable algebraic extensions may be taken by limits of \'etale
+maps, and purely inseparable extensions preserve the \'etale site.
+
+Set $\mathcal P=R\pi_! RJ_*\F_\lambda[\ell+1]$. It satisfies the
+perverse cosupport condition on the trait. Indeed the shifted
+constant sheaf on the indicated open of the flat local complete
+intersection is perverse, $RJ_*$ preserves cosupport by adjunction
+for the open immersion, and $\pi$ is affine. We use the trait
+normalization and affine vanishing of~\cite[Th.~2.4 and
+Cor.~2.7]{illusie} as in~\cite[Variant 3.5]{wan}.
+For the closed immersion $i$ of the special point and the inclusion
+$h$ of the generic point, $i^!\mathcal P$ has cohomology in degrees
+at least zero and $h^*\mathcal P$ in degrees at least $-1$.
+Localization and the inertia spectral sequence give
+\[
+    H^{-1}(i^*\mathcal P)\hookrightarrow
+    H^{-1}(i^*Rh_* h^*\mathcal P)
+             =H^{-1}(\mathcal P_{\bar\eta})^{\rm inertia}.
+\]
+By base change for compact supports and the preceding calculation
+for $RJ_*$ this bounds the required middle ranks with torsion
+coefficients. Now apply~\eqref{eq:rel} to change coefficients.
+\end{proof}
+
+\section{Computing the generic Euler characteristic}
+
+\begin{proof}[Proof of Theorem~\ref{thm:bound}]
+By Lemma~\ref{lem:lift} it suffices to evaluate~\eqref{eq:rel}
+for the characteristic-zero system. We can embed its field of
+definition into $\mathbb C$ and use comparison. On a block cut by
+a generic $H_j$, substitute $Y_j=\alpha X_j+\beta$ with
+$\alpha\ne0$. Stratify every resulting affine space by the set
+of coordinates that are nonzero. On a torus stratum the
+remaining equations are generic for their projected supports.
+Indeed each of the two full polynomial boxes maps onto the
+corresponding box after deleting coordinates or making these
+affine substitutions. This follows by taking tensor products
+of univariate substitutions, invertible up to the prescribed
+degree on retained coordinates and surjective on constants
+on deleted ones. Sums of the two spaces therefore map onto
+the sum, including where the two boxes overlap.
+
+On a stratum of dimension $d$ let the projected polytopes be
+$\Gamma_i$. The compactly supported Euler characteristic is
+\begin{equation}\label{eq:kh}
+         (-1)^{d-\ell}\Mon\left(\vol_d\Big(\sum_i t_i\Gamma_i\Big)\right)
+\end{equation}
+by Khovanskii's formula~\cite{kh}. We include the argument
+to specify the normalization and allow lower-dimensional
+polytopes. On a smooth projective toric compactification whose
+fan refines the domains of linearity of all support functions,
+the monomials span base point free systems since all vertices
+are included. The generic divisors of classes $A_i$ cut
+transversally on every orbit, with empty intersections allowed,
+by characteristic-zero Bertini. Indeed one may successively
+apply generic smoothness to the incidence over each smooth
+intersection, since evaluation is surjective at every point.
+The boundary has simple normal crossings. Boundary
+inclusion-exclusion and the tangent and normal bundle formulas
+give the degree in dimension $d$ of $\prod_i A_i/(1+A_i)$,
+because the toric tangent Chern class is the product of
+$1+$ the boundary divisor class over all boundary divisors.
+The toric intersection identity
+$(\sum_i t_iA_i)^d=d!\vol_d(\sum_i t_i\Gamma_i)$ gives
+\eqref{eq:kh} by expansion. For instance this identity follows
+for nonnegative integral $t_i$ by counting lattice points in
+dilations of the sum and using the Hilbert polynomial for the
+globally generated toric line bundle~\cite{toric}. Polynomiality
+gives the general identity.
+
+After multiplication by $(-1)^\ell$ in~\eqref{eq:rel}, the sign
+of a stratum is $(-1)^{d+|A|}$. Uncut blocks with both coordinates
+nonzero contribute a plus sign, with just one a minus sign.
+A cut block with its free coordinate nonzero contributes a plus
+sign and merges the two exponent coordinates. A block retaining
+no coordinate cancels between the uncut and cut choices. Both
+specializations keep the full generic projected boxes, so their
+volumes agree. This gives exactly~\eqref{eq:main}.
+\end{proof}
+
+\section{An integer formula}
+
+Use a cost vector $a=(1,\delta,\ldots,\delta^{\ell-1})$ with
+$\delta>0$ sufficiently small. All signs below use the first
+nonzero coefficient in ascending powers of $\delta$. For every
+pair of subsets $I,J\subseteq\{0,\ldots,\ell-1\}$ of equal
+size with $\det W_{I,J}\ne0$, define
+\begin{align*}
+ W_{I,J}\nu &= a_I,\\
+ J_+ &= \{j\in J:\nu_j>0\},\qquad J_-=J\setminus J_+,\\
+ R_+ &= \{i\notin I: a_i> W_{i,J}\nu\},\qquad
+ R_-=\{i\notin I: a_i<W_{i,J}\nu\}.
+\end{align*}
+Every entry of $\nu$ and every indicated difference is nonzero
+by invertibility and independence of the formal powers in $a$.
+Include the empty minor with determinant one.
+
+For subsets $R_0\subseteq I^c$, $J_0\subseteq J$ set
+\[
+ p_j(z)=\sum_{i\in I\cup R_0} w_{ij}z_i,\qquad
+ F(R_0,J_0)=\prod_{j\notin J}p_j(z)
+                    \prod_{j\in J_0}\big(p_j(z)-1\big).
+\]
+Write $A(R_0,J_0)$ for the result of replacing every monomial
+$\prod_{i\in I\cup R_0} z_i^{m_i}$ in $F$ by $\prod m_i!$,
+except that it contributes zero if any $i\in R_0$ has $m_i=0$.
+Dependence on $I,J$ is understood.
+
+\begin{proposition}\label{prop:minor}
+The bound in~\eqref{eq:main} is the integer
+\begin{equation}\label{eq:int}
+         \sum_{I,J}|\det W_{I,J}|\,
+                 A(R_+,J_+)\,A(R_-,J_-).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+First take all $t_i>0$. For $0\le u_i\le t_i$ put
+\[
+              p_j=\sum_i w_{ij}u_i,\qquad
+              q_j=\sum_i w_{ij}(t_i-u_i).
+\]
+The Minkowski sum for $L$ is a union of boxes over $u$.
+In a block retaining both coordinates the box conditions are
+$0\le x_j\le p_j$ and $0\le y_j\le q_j$. In a block retaining
+one coordinate use just the corresponding condition. A merged
+block has a single interval of length $p_j+q_j$, independent of
+$u$. This follows by taking the convex combination with weights
+$u_i/t_i$ and $1-u_i/t_i$ in each join of two boxes and then
+adding the boxes.
+
+For each point of this union choose the feasible $u$ maximizing
+$a\cdot u$. Except for a set of volume zero the maximum is at
+a unique vertex with exactly $\ell$ independent tight inequalities.
+Indeed after imposing any specified subset of endpoint equalities
+$u_i=0$ or $t_i$, any dependence among the remaining tight
+equalities on $x$ or $y$ yields a nontrivial linear condition
+on their independent right sides. Both bounds at a single
+unmerged block cannot be tight simultaneously outside
+$x_j+y_j=p_j+q_j$. Merged endpoints are also negligible.
+There are only finitely many choices of active inequalities.
+In particular, away from these exceptional sets the compact
+feasible polytope when nonempty has simple vertices. The
+chosen cost is generic for every basis of the fixed normals,
+so it has a unique maximizing vertex.
+
+Let $I$ be the indices strictly between endpoints at that vertex
+and $J$ the blocks where a coordinate bound involving $u$ is tight.
+Then $|I|=|J|$ and the corresponding minor is invertible.
+The upper bound on $y_j$ gives a positive normal $W_{\bullet,j}$
+as an inequality in $u$, and that on $x_j$ gives its negative.
+Expanding the cost in the active normals, all multipliers must
+be positive. This puts the tight $y$ coordinates at $J_+$,
+the tight $x$ coordinates at $J_-$, the upper endpoints at
+$R_+$ and the lower endpoints at $R_-$. Conversely these signs
+ensure maximality at every feasible point with these equalities,
+by the same positive combination.
+
+Change the tight coordinates to $u_I$ in the volume integral.
+The absolute Jacobian is $|\det W_{I,J}|$. The remaining
+coordinates vary over independent intervals. Summing over $L$
+with signs gives at each $j\notin J$ the factor
+\[
+                   p_j q_j-p_j-q_j+(p_j+q_j)=p_j q_j .
+\]
+At a tight $y_j$ the optional remaining coordinate gives $p_j-1$,
+and at a tight $x_j$ it gives $q_j-1$. We may therefore integrate
+the product of all these factors over $0\le u_i\le t_i$ for
+$i\in I$, using the specified endpoints for all other indices.
+The resulting expression is polynomial in $t$, so it agrees with
+the signed volume polynomial identically.
+
+For $i\in I$ and integers $b,c\ge0$ one has
+\[
+        \int_0^{t_i} u_i^b(t_i-u_i)^c\,du_i
+               = t_i^{b+c+1}\frac{b!\,c!}{(b+c+1)!}.
+\]
+Thus $\Mon$ gives $b!c!$ independently on the two sides,
+including zero powers. At an endpoint only one side uses
+$t_i$, and there $\Mon$ requires positive exponent. This is
+precisely the pair of functionals in~\eqref{eq:int}.
+\end{proof}
+
+\section{Finite application}
+
+For a four-term progression of step $t$ take the power with
+exponent $\sum_{h=0}^3 2^{ht\bmod n}$ on $\F_{2^n}$.
+Its APN property means that the derivative in direction one is
+injective on pairs $\{x,x+1\}$. Assume $\gcd(t,n)=1$.
+Choose $1<\ell<n$, $0<s<n$, $\gcd(\ell,s)=1$ with
+$\ell t\equiv\pm s\bmod n$. Reversing the sign of $t$
+just translates the support. For the positive sign take
+\[
+         P_i(X)=\prod_{h=0}^3 X_{i+hs}
+                         +\prod_{h=0}^3(1+X_{i+hs}),
+             \qquad X_{i+\ell}=X_i^2
+\]
+and use the same polynomials in $Y$. The scheme of equality
+has pure dimension $\ell$ and at least three fixed components
+by~\cite[Proposition 2 and Lemma 3]{prog}. As in~\cite[Corollary 6]{cycle},
+permuting the blocks by $i\mapsto is\bmod\ell$ gives the
+separated boxes with
+\[
+       w_{ij}=\sum_{\substack{0\le h\le3\\i+h\equiv j\bmod\ell}}
+                    2^{\lfloor(i+h)s/\ell\rfloor-\lfloor is/\ell\rfloor}.
+\]
+On the $R$-fixed points, $D$ acts by the $2^{\ell^{-1}\bmod n}$th
+power since $D^\ell$ is squaring. Each list is determined by
+its initial coordinate and the first equation gives equality
+of derivatives. Hence APN implies at most $2q$ fixed points.
+Theorem~\ref{thm:bound} excludes it if $B(W)^2<2^n$.
+
+\begin{corollary}
+The progressions in the following table all fail APN.
+\end{corollary}
+\begin{proof}
+The entries are the values of~\eqref{eq:int}. Each listed bound
+satisfies the strict inequality above.
+\[
+\begin{array}{rrrrrr}
+\toprule
+ n&t&\ell&s&B(W)&\text{nonzero minors}\\
+\midrule
+83&9&9&2&2830094761160&19109\\
+83&10&8&3&2627955001982&5790\\
+101&28&7&6&1397102850628296&1990\\
+107&10&11&3&6858093744598394&178818\\
+107&47&9&5&8626215225676574&19109\\
+113&51&11&4&90777145346865738&178818\\
+\bottomrule
+\end{array}
+\]
+
+Here is the integer calculation used by \path{verify.py}.
+Append one row at a time in the determinant expansion, storing
+only nonzero minors. Use the reverse lexicographic cost
+$(\delta^{\ell-1},\ldots,\delta,1)$, which is equally generic.
+The sign of a minor with a cost column appended is the sign of
+its last nonzero cofactor in that column. By Cramer's rule these
+determine $J_+$. For $i\notin I$, the determinant with row $i$
+and the cost column appended, in that order, is
+$\det W_{I,J}(a_i-W_{i,J}\nu)$ by row elimination, giving
+$R_+$ with the row ordering sign taken into account.
+
+In a factor $A(R_0,J_0)$ choose at most one variable per column
+$j$, or the constant $-1$ if $j\in J_0$. A column of $J\setminus J_0$
+is absent. Each row $i$ chooses a subset of $i,i+1,i+2,i+3$
+cyclically, weighted by its size factorial times the product of
+the corresponding entries of $W$. Rows of $R_0$ require a
+nonempty choice, those outside $I\cup R_0$ require an empty one.
+Process rows in order with a three-bit state recording the
+columns $i,i+1,i+2$ already chosen by preceding rows. The new
+subset must be disjoint from this state. Enforce the condition
+at $i$, using the signed constant for an unfilled optional
+column. Drop that column and retain the other three bits.
+Taking the trace of the resulting product enforces the cyclic
+condition. Each compatible sequence of choices determines its
+unique incoming states from the preceding three rows. Hence
+this evaluates precisely the stated functional.
+
+The verifier checks both factors against direct polynomial
+multiplication for every nonzero minor at length seven and
+samples at greater lengths. It computes the full sum with
+arbitrary precision at all six inputs. The independent
+\path{generate.cpp} uses forward lexicographic cost and
+recursive first-row minors.
+\end{proof}
+
+For completeness the verifier bounds all fixed-width arithmetic
+of the generator. Put $L_0=\prod_i(1+\sum_j w_{ij})$.
+Expanding determinants by permutations, the sum of their absolute
+values over all minors is at most $L_0$, which counts all partial
+assignments without the injectivity restriction. The same bound
+controls partial sums of a determinant expansion. For each row
+take the unrestricted eight-state matrix with all signs positive,
+allowing any disjoint subset and either occupancy of the current
+column. Let $U$ be the trace of their product. This dominates
+every absolute moment, so $L_0 U^2$ bounds the sum of the absolute
+contributions. The verifier checks $L_0<2^{40}$, all entries in
+both half-products and their prefixes below $2^{32}$, and
+$L_0U^2<2^{120}$. This justifies the signed 64-bit determinant
+and partial matrix arithmetic. The final products and signed
+sums computed modulo $2^{128}$ recover the nonnegative answer
+exactly, and the square test uses bounds below $2^{63}$.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{cycle} \emph{A cyclic trace bound for weight four},
+companion draft in \path{quartic-cycle-bound/}.
+\bibitem{prog} \emph{Four-term progressions in binary APN powers},
+companion draft in \path{quartic-progressions/}.
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{illusie} L. Illusie,
+\href{https://doi.org/10.1007/s00229-003-0407-z}
+{Perversit\'e et variation}, \emph{Manuscripta Mathematica}
+112 (2003).
+\bibitem{sga} \emph{SGA 4}, Exp.~XVI,
+\href{https://grothendiecksga.com/read/sga4/fr/XVI-3.html}
+{Le th\'eor\`eme de puret\'e cohomologique relatif}.
+\bibitem{stacks} The Stacks Project,
+\href{https://stacks.math.columbia.edu/tag/03Q7}
+{Stalks of higher direct images}, Tag 03Q7.
+\bibitem{kh} A. Khovanskii,
+\href{https://www.kurims.kyoto-u.ac.jp/~kyodo/kokyuroku/contents/pdf/1233-1.pdf}
+{Three lectures on Newton polyhedra}, Lecture 1, Section 4.
+\bibitem{toric} D. Cox, J. Little and H. Schenck,
+\emph{Toric Varieties}, Graduate Studies in Mathematics 124,
+American Mathematical Society, 2011.
+\end{thebibliography}
+\end{document}
