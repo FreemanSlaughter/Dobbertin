@@ -1,0 +1,201 @@
+\section{The sign on translation pairs}
+
+There is a distinction between the two cases of
+Proposition~\ref{prop:alternating} which persists over the
+full geometric target $k(a,b)$.
+
+\begin{proposition}\label{prop:sign}
+On the $N$ translation pairs the group over $k(a,b)$ is $A_N$
+if $m+1$ is a power of two, and $S_N$ otherwise.
+\end{proposition}
+
+For $\alpha\in\mathcal B$ let $C_\alpha$ consist of the labels
+$p=c^2+c$ with $h(c)=0$ and $g(c)=\alpha$, once per translation
+class. All labels are nonzero. In characteristic two put
+\[
+      r_\alpha=|C_\alpha|\bmod2,\quad
+      P_\alpha=\sum_{p\in C_\alpha}p,\quad
+      R_\alpha=\sum_{p\in C_\alpha}p^{-1},\quad
+      \epsilon=\tfrac{m-1}{2}\bmod2 .
+\]
+These $r_\alpha$ denote parities of label counts only in
+this section. For each $\alpha$ define
+\begin{equation}\label{eq:trace}
+ S_\alpha(a)=
+ \sum_{p\in C_\alpha}\ \sum_{F_c(z)=a} E_c(z),
+                           \qquad c^2+c=p.
+\end{equation}
+Either representative gives the same sum by translation.
+This belongs to $k(a)$ by the trace of a rational function.
+By~\eqref{eq:AS} the sign character at the finite branch
+$b=\alpha^2$ is trivial exactly when $S_\alpha(a)=0$,
+since the parity of the swaps is evaluation of the inertia
+functional on this sum.
+
+\begin{lemma}\label{lem:sums}
+The functions $S_\alpha(a)$ vanish identically for every
+$\alpha\in\mathcal B$ if and only if $m+1$ is a power of two.
+\end{lemma}
+\begin{proof}
+We compute their partial fractions. Write
+\[
+   \frac{S_\alpha(a)}{\alpha^2}
+      = L_\alpha+\sum_{\beta\in\mathcal B}
+       \left(\frac{\beta A_{\alpha\beta}}{a+\beta}
+             +\frac{\beta^2 B_{\alpha\beta}}{(a+\beta)^2}\right).
+\]
+The constant and the simple pole coefficient are
+\begin{align}
+ L_\alpha&=P_\alpha+r_\alpha+R_\alpha+
+                         (1+\epsilon)R_\alpha^2,\label{eq:Lsign}\\
+ A_{\alpha\beta}&=(P_\alpha+R_\alpha)R_\beta+
+                r_\alpha r_\beta+
+                R_\alpha^2(P_\beta+r_\beta+R_\beta).
+                 \label{eq:Asign}
+\end{align}
+
+To prove these formulas, first note that $h'(c)=\alpha/p$
+and $F'_c(d)=(d+c)h'(d)$ at a root $d$ of $h$, by
+$g'(d)=d h'(d)$. At infinity,
+\[
+ \frac{F'_c(Z)}{h(Z)}=1+\epsilon/Z+O(Z^{-2}).
+\]
+Indeed $F'_c$ has no term of degree $m-2$ and $h$ has
+coefficient $\binom m2=\epsilon$ there in the field.
+Hence the polynomial part of $E_c(Z)/h'(c)^2$ is
+$(Z+c^2)^3+\epsilon(Z+c^2)$. For $u=1+c$ the first three
+power sums of the roots of $F_c(Z)+a$ are
+\[
+                 u,\qquad u^2,\qquad
+                  u^3+\epsilon u^2+\epsilon u ,
+\]
+by Newton identities and $\binom m3=\epsilon$ in the field.
+Here $m\ge5$ keeps $a$ out of these coefficients.
+The trace of the polynomial part is therefore
+$(1+p)^3+\epsilon$, proving~\eqref{eq:Lsign} after division
+by $p^2$ and summation.
+
+At a root $d$ of $h$ with $g(d)=\beta$, the polar part
+of $E_c(Z)/h'(c)^2$ is
+\[
+  (c+d)^2\left(\frac{(d+c^2)^3}{(Z+d)^2}
+                      +\frac{(d+c^2)^2}{Z+d}\right).
+\]
+This uses the square of the rational function $F'_c/h$,
+so there is no cross term. Summing $1/(z+d)$ over $F_c(z)=a$
+gives $(c+d)h'(d)/(a+\beta)$ by logarithmic differentiation.
+Summing its square gives the square of that expression.
+Thus, writing $v=d^2+d$, the contributions of $d,d+1$ together
+to $A_{\alpha\beta}, B_{\alpha\beta}$ for fixed $p$ are respectively
+\begin{equation}\label{eq:bothpoles}
+ \frac{p^3+p^2v+v^2+p+v+1}{p^2v},
+       \qquad
+ \frac{p^4+p^2v^2+v^3+v+p^2+1}{p^2v^2}.
+\end{equation}
+For example, with $t=c+d$ the numerators are the sums over
+$t,t+1$ of $t^3(t+p)^2$ and $t^4(t+p)^3$. Reducing by
+$t^2+t=p+v$ gives the display. Summing the first expression
+over the two label sets proves~\eqref{eq:Asign}.
+
+Over all labels we have
+\[
+                 \sum r_\alpha=\epsilon,\qquad
+                 \sum R_\alpha=1 .
+\]
+Indeed $p^{-1}=\zeta+\zeta^{-1}$, so the second sum is over
+all nonidentity $m$th roots of unity, once each.
+Assume all $S_\alpha$ vanish. Summing~\eqref{eq:Lsign} gives
+$\sum P_\alpha=0$. Summing~\eqref{eq:Asign} over $\beta$
+and adding~\eqref{eq:Lsign} now gives
+$(1+\epsilon)r_\alpha=0$ for each $\alpha$. But
+\begin{equation}\label{eq:filter1}
+       \sum_\alpha r_\alpha/\alpha
+          =\sum_{\zeta\in\mu_m}\zeta(1+\zeta)^{m-1}=1 .
+\end{equation}
+Indeed the two representatives $c,c+1$ sum to one, the term
+at $\zeta=1$ is zero, and summation over $\mu_m$ selects just
+the degree $m$ term here. Thus $\epsilon=1$. Summing
+\eqref{eq:Asign} over $\alpha$ now gives $P_\beta=0$.
+Then~\eqref{eq:Lsign} yields $R_\beta=r_\beta$.
+
+Using the same representatives for $r_\alpha$ and
+$\zeta,\zeta^{-1}$ for the reciprocal labels gives
+\[
+ \begin{aligned}
+ 0=\sum_\alpha (r_\alpha+R_\alpha)/\alpha^2
+    &=\sum_{\zeta\in\mu_m}\zeta^2(1+\zeta)^{2m-1}\\
+    &=\binom{2m-1}{m-2}+1\qquad\text{in }k .
+ \end{aligned}
+\]
+The binomial coefficient is odd exactly when $m-2$ and $m+1$
+have disjoint binary supports, by the no-carry criterion.
+Since $4\mid m+1$, subtracting three from $m+1$ keeps all its
+one bits above its lowest one. The supports are disjoint
+precisely when $m+1$ is a power of two.
+
+Conversely let $Q=m+1$ be a power of two. The sole class set
+$C_1$ consists of the nonzero elements of the image of
+$c\mapsto c^2+c$ on $\F_Q$. This is the punctured vector space
+of dimension $\log_2 Q-1\ge2$, so $P_1=0$. Moreover
+$r_1=R_1=\epsilon=1$. Equations~\eqref{eq:Lsign} and
+\eqref{eq:Asign} give zero. The second expression in
+\eqref{eq:bothpoles} sums to
+\[
+ P_1^2 R_1^2+r_1^2+R_1^2(P_1+R_1+R_1^2)+r_1 R_1^2=0 .
+\]
+Thus $S_1(a)=0$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:sign}]
+For $m+1$ not a power of two, the lemma supplies an odd
+permutation already over $K(b)$. Together with
+Proposition~\ref{prop:alternating} this gives the symmetric
+group, also over $k(a,b)$.
+
+In the remaining case the sign over $K(b)$ is unramified
+at all finite values. We check infinity with its wild inertia.
+Use $t=1/b$ and make the tame base change $s^m=t$. The odd pole
+of $\phi$ splits completely over $K((s))$. At a pole of order
+$2m$, the completed local field already contains an $m$th root
+of $t$, by extraction of the unit via Hensel's lemma. It has
+degree two over $K((s))$, with different exponent
+\[
+                 2m+2-2(m-1)=4
+\]
+by the tower formula for the different. Thus it is a separable
+quadratic extension of Artin--Schreier break three. Indeed every
+quadratic class over this local field can be reduced to a sum of
+odd negative powers, since constants are algebraically closed.
+For a nontrivial class with pole order $h$ in this form the
+different exponent is $h+1$. To see this, if $u^2+u$ is the
+reduced representative then $s^{(h+1)/2}u$ is a uniformizer,
+and its difference from its nontrivial conjugate has valuation
+$h+1$ in the extension.
+
+The local splitting field after base change is generated by
+these quadratic fields and their conjugates, all of break
+at most three. The same bound holds for every quadratic
+subfield by addition of the reduced classes. A nontrivial
+quadratic character over $K((t))$ would have break at least
+$m$ after this base change, by direct substitution $t=s^m$
+in the odd principal part. This excludes a nontrivial local
+sign. There is no nontrivial everywhere unramified quadratic
+extension of $K(b)$, by the genus formula for the projective
+line. Hence the sign over $K(b)$ is trivial.
+
+It remains to descend this conclusion. A possible sign extension
+over $k(a,b)$ becomes trivial after algebraic extension of the
+constants $k(a)$. It is therefore obtained from an
+Artin--Schreier class $f(a)\in k(a)$. Indeed adjoining purely
+inseparable constants has no effect on separable extensions,
+and the remaining constant extension is Galois with group
+the absolute Galois group of $k(a)$. Pulling the generic fiber
+back by $(a,b)\mapsto(b,a^2)$ identifies the two actions on
+pairs by $D$. This is a bijection on the geometric fibers,
+since applying the shift twice gives coordinatewise squaring.
+Thus $f(a)$ and $f(b)$ represent the same class over $k(a,b)$.
+In an identity $f(a)+f(b)=u^2+u$ specialize $b$ to a constant
+of $k$ avoiding the finitely many excluded values. Since $k$
+is algebraically closed, $f(a)$ represents the trivial class.
+This finishes the proof over the full target.
+\end{proof}

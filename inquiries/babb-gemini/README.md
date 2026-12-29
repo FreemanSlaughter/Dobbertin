@@ -35,6 +35,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Shortest paths for templates with three numerator residues | [PDF](quartic-geodesics/geodesics.pdf) | [Proof and checks](quartic-geodesics/) | 14 lattice shapes, 134,195 directions and 576 finite-field comparisons |
 | Exclusion of all rational templates with repeated residues and reduced denominator above one | [PDF](quartic-three-residue/three.pdf) | [Proof and checks](quartic-three-residue/) | 6,837,321 candidates, 53 paths, 22 junctions and 18,902 coefficient checks |
 | Vertical cuts in the cyclic trace bound for progressions | [PDF](quartic-vertical/vertical.pdf) | [Proof and checks](quartic-vertical/) | 7 additional exclusions and 845,986 nonzero minors |
+| All derivative moments for odd moving coefficients at half Frobenius | [PDF](half-moments/moments.pdf) | [Proof and checks](half-moments/) | 595 multiplication traces, 5,432 Betti series, 98 distributions and 14 threshold rows |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -87,5 +88,7 @@ Under the same size and coprimality hypotheses, the shortest-path argument reduc
 The classification of the remaining three-residue templates for e = 8 through 24 completes the repeated-residue argument. Every APN support of normalized rational positions with e ≥ 2, gcd(n,e) = 1 and n > 14e + 6u₃ must have four distinct residues modulo e.
 
 Cutting just the first input excludes seven more progression pairs. Together the three cyclic trace calculations leave 91 of the original 229 pairs, all in prime degrees from 67 through 113, before additional direct searches.
+
+For 1 + mT at half Frobenius with odd m ≥ 5, the geometric action on the m² pairs is alternating exactly when m+1 is a power of two and symmetric otherwise. The action on representatives gives the sharp eventual maximum fiber, all binomial moments and the limiting rank. For m = 5 there is a short bound W < 0.39q at all odd n ≥ 41, with more than q/24 exact double fibers for odd n ≥ 43.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

@@ -1,0 +1,339 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Derivative moments at half Frobenius}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Derivative moments at half Frobenius}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Derivative moments at half Frobenius\par}
+\vspace{5pt}
+{\large\color{teal} The alternating group exception and the action on the last two moments\par}
+\vspace{7pt}
+
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\wpas}{\wp}
+\newcommand{\AS}{\operatorname{AS}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Supp}{\operatorname{Supp}}
+\newcommand{\tr}{\operatorname{tr}}
+Let $m\ge5$ be odd. For odd $n\ge3$ put
+\[
+     q=2^n,\qquad \sigma=2^{(n+1)/2},\qquad
+     d=1+m\sigma,\qquad N=m^2 .
+\]
+For $v\in\F_q$ let $r_v$ count the unordered pairs $\{x,x+1\}$
+with $x^d+(x+1)^d=v$. Write $W(d)=\sum_v(r_v\bmod2)$ for
+the binary rank and $N_2(d)=\#\{v:r_v=2\}$.
+A power is almost perfect nonlinear (APN) precisely when every
+$r_v\le1$, by scaling the nonzero derivative direction.
+Here we determine all binomial moments of $r_v$ up to effective
+square-root errors. The small coefficients $m=1,3$, giving
+Gold and Welch powers, have their separate analysis in~\cite{half}.
+
+\section{Results}
+
+Use the following constants, with $s_j$ the total geometric
+component count and $c_j$ the count fixed by the shift.
+For $0\le j\le N-2$ take $s_j=c_j=1$. The last two entries are
+\begin{equation}\label{eq:table}
+\begin{array}{l|rrrr|r}
+\toprule
+ &s_{N-1}&c_{N-1}&s_N&c_N & M\\
+\midrule
+ m\equiv1\bmod4                     &1&1&2&0&N-1\\
+ m\equiv3\bmod4,\ m+1\text{ not a power of two}
+                                       &1&1&2&2&N\\
+ m+1\text{ a power of two}            &2&0&4&0&N-2\\
+\bottomrule
+\end{array}
+\end{equation}
+For $j\ge2$ use the list $\mathbf d_j$ of $j-1$ copies of
+each of $m,2m$, followed by $1+2j(j-1)$. Set
+\[
+ B_j=\Big(\prod_{b\in\mathbf d_j}b\Big)
+       \left(1+[z^2]\prod_{b\in\mathbf d_j}
+                        \frac{1}{1-(b-1)z}\right),
+       \qquad E_j=B_j-s_j,\qquad E_0=E_1=0 .
+\]
+\begin{theorem}\label{thm:main}
+One has $r_v\le M$ for every $v$. The maximum equals $M$
+in every sufficiently large odd dimension. For $0\le j\le N$,
+\[
+          \left|2^j j!\sum_v\binom{r_v}{j}-c_j q\right|
+                                      \le E_j\sqrt q .
+\]
+For $0\le t\le M$ this gives
+\[
+ \left|\#\{v:r_v=t\}
+          -q\sum_{j=t}^M\frac{(-1)^{j-t}\binom jt c_j}{2^j j!}\right|
+      \le\sqrt q\sum_{j=t}^M\frac{\binom jt E_j}{2^j j!}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:rank}
+The limiting rank coefficient in odd dimensions is
+\[
+               \rho_m=\frac12\sum_{j=1}^M
+                                 \frac{(-1)^{j+1}c_j}{j!},
+       \qquad
+      |W(d)-\rho_m q|\le\frac{\sqrt q}2\sum_{j=2}^M E_j/j! .
+\]
+It is below $(1-e^{-1})/2$ for $m\equiv1\bmod4$ and above it
+for $m\equiv3\bmod4$. There are also shorter effective bounds
+\begin{align*}
+ W(d)&\le q/3+(E_2/4+E_3/12)\sqrt q,\\
+ N_2(d)&\ge q/16-(E_2/8+E_3/16)\sqrt q .
+\end{align*}
+\end{corollary}
+
+For example at $m=5$ one has $B_2=50500$ and $B_3=28990000$.
+The two shorter estimates give $W(d)<0.39q$ for odd $n\ge51$
+and $N_2(d)>q/24$ for odd $n\ge53$.
+Proposition~\ref{prop:raw} improves the two cutoffs to $41$ and $43$
+using unrestricted tuples.
+The proof of the theorem uses the geometric pair transitivity
+and local calculations from~\cite{half}. We determine the group
+on translation pairs, the kernel of that action and the effect of
+the shift on orderings and choices of representatives.
+
+\section{The cover and its local data}
+
+Work over $k=\overline{\F}_2$. Use the polynomials
+\[
+      g(Z)=(Z+1)^m,\qquad h(Z)=Z^m+g(Z),\qquad
+                      F_c(Z)=g(Z)+c h(Z).
+\]
+Let $\HH(x,z)=(g(z)+xh(z),g(x)^2+z h(x)^2)$, with shift
+$D(x,z)=(z,x^2)$. Then $\HH D=D\HH$ and
+$\HH(x+1,z+1)=\HH(x,z)$. On the generic fiber over $(a,b)$
+we have $x=R_a(z)$ and $\Phi(z)=b$, where
+\[
+     R_a(Z)=\frac{a+g(Z)}{h(Z)},\qquad
+     \Phi(Z)=g(R_a(Z))^2+Z h(R_a(Z))^2=\phi(Z^2+Z).
+\]
+Indeed $R_a(Z+1)=R_a(Z)+1$. Let
+$\mathcal B=\{g(c):h(c)=0\}$. This finite set is stable under
+squaring. Work first over $K(b)$ with $K=\overline{k(a)}$.
+The sheets of $\Phi$ come in pairs under $z\mapsto z+1$ and
+the action on these pairs is the monodromy of $\phi$.
+
+We record precisely the earlier results used below, all over
+algebraically closed constants as specified in~\cite[Sections
+2--4]{half}.
+\begin{enumerate}
+\item The map $\HH$ has finite fibers. The rational maps
+$\Phi,\phi$ are separable of degrees $2N,N$, respectively.
+The group on $2N$ sheets is transitive on ordered choices of
+two sheets from different pairs. In particular the induced
+group $G$ on $N$ pairs is doubly transitive.
+\item The poles of $\Phi$ are infinity and the $m-1$ simple
+roots of $h$, all with pole order $2m$. On the quotient
+$\phi$ the pole at infinity has order $m$. The others have
+order $2m$ and different exponent $2m+2$, the same as on
+$\Phi$ at those finite poles.
+\item The finite branch values are $\alpha^2$ for
+$\alpha\in\mathcal B$. At such a value, the ramified points
+of $\phi$ correspond to
+\[
+       h(c)=0,\qquad g(c)=\alpha,\qquad F_c(r)=a,
+       \qquad (c,r)\sim(c+1,r+1).
+\]
+There are $m$ distinct $r$ per $c$, and both the index and
+the different exponent are two. With $t=b+\alpha^2$, the
+corresponding local extension is
+\begin{equation}\label{eq:AS}
+         U^2+U=E_c(r)/t,\qquad
+ E_c(Z)=h'(c)^2(Z+c^2)^3 \left(F'_c(Z)/h(Z)\right)^2.
+\end{equation}
+Every coefficient arising from $c\notin\F_4$ occurs only once
+on the quotient at that branch value.
+\end{enumerate}
+
+For each such finite branch the inertia image on pairs is
+elementary abelian. It is the dual of the binary span of
+the displayed coefficients. A linear functional swaps the
+two local sheets at a ramified point exactly when its value
+on the corresponding coefficient is one. This follows from
+Artin--Schreier theory, since any nonzero linear combination
+of the coefficients gives a simple pole and so does not
+represent the zero class. The unramified local factors split
+over the strictly henselian local base. No independence of all
+the coefficients is asserted.
+
+\section{The alternating subgroup}
+
+\begin{lemma}\label{lem:small}
+Let $k_0$ be the least support size of a nonidentity element
+of a doubly transitive group of degree $N$. If $k_0\ge4$, then
+\[
+                    (k_0-3)(N-4k_0)\le6 .
+\]
+For $k_0\le3$ the group contains $A_N$.
+\end{lemma}
+\begin{proof}
+The inequality is immediate when $k_0=N$. Otherwise let $g$
+realize the minimum, put $S=\Supp(g)$ and choose $x\in S$,
+$y=gx$. For a random conjugate $h$ let $T=\Supp(h)$.
+Conditioned on $x\in T$, every other point is in $T$ with
+probability $(k_0-1)/(N-1)$. Conditioning further on $y\notin T$
+therefore gives
+\[
+   \mathbb E(|S\cap T|\mid x\in T,\ y\notin T)
+                 \le 1+\frac{(k_0-2)(k_0-1)}{N-k_0}.
+\]
+On that event $g,h$ do not commute, since $hgx=y$ and
+$ghx\ne y$. The support of their commutator has size at most
+$3|S\cap T|$. Indeed $gh$ and $hg$ agree outside $S\cap T$
+and its two inverse images under $g,h$. This proves the
+inequality upon multiplying out.
+
+For support two all transpositions occur. For support three
+take all conjugates of a three-cycle and their inverses. Every
+pair belongs to some resulting triple. Starting with one triple,
+suppose all three-cycles on a set $A$ of at least three letters
+are available. A new triple meeting $A$ in two letters adjoins
+its third letter, since $A_{|A|}$ is transitive on unordered
+pairs and both cycle orientations are available. If a triple
+meets $A$ in only one letter, conjugate a three-cycle in $A$
+moving this letter by the new cycle. This first gives a triple
+meeting $A$ in two letters. Iterating adjoins all letters and
+proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:alternating}
+For every odd $m\ge5$ the geometric group $G$ over $K(b)$
+contains $A_N$.
+\end{proposition}
+\begin{proof}
+The roots of $h$ are $c=\zeta/(1+\zeta)$ for nonidentity
+$m$th roots of unity $\zeta$, and $g(c)=(1+\zeta)^{-m}$.
+If $\mathcal B$ has just one element, it equals one since
+squaring permutes the set. Then $\mu_m\cup\{0\}$ is closed
+under adding one and under multiplication, hence under addition
+by scaling. It is a field of size $m+1$. Conversely, when that
+size is a power of two the branch set is a singleton.
+
+\subsection*{More than one finite branch value}
+Choose a branch value with the least number $r$ of contributing
+classes $c\sim c+1$. Thus $r\le(m-1)/4$. Its inertia image $I$
+has $mr$ orbits of length two. Averaging support size over all
+elements of $I$ gives $mr$, since each of the $mr$ nonzero
+characters is one on half the group. Consequently
+\[
+                    k_0\le mr+\frac{mr}{|I|-1}.
+\]
+At most one class is in $\F_4$. For $r\ge2$ we have
+$|I|-1\ge m(r-1)$ by uniqueness of the other characters,
+hence $k_0\le mr+2$. For $r=1$ with $c\notin\F_4$ we have
+$|I|-1\ge m$ and $k_0\le m+1$. For $r=1$ with $c\in\F_4$,
+use $k_0\le2m$ and $m\ge9$, since $3\mid m$.
+
+For $m\ge9$ the bounds imply $k_0\le m(m-1)/4+2$. If $k_0\ge4$,
+the concave quadratic of Lemma~\ref{lem:small} has values
+$N-16$ and $(m(m-1)/4-1)(m-8)$ at the two endpoints,
+both greater than six. This is impossible. For $m=5$ there is
+one class at the chosen value, outside $\F_4$. Then $|I|\ge8$
+so $k_0\le5$ by averaging. The quadratic at $4,5$ again exceeds
+six. The lemma proves the inclusion.
+
+\subsection*{One finite branch value}
+Let $Q=m+1$ be a power of two, $Q\ge8$. The roots of $h$ are
+$\F_Q\setminus\F_2$. Choose $c$ there outside $\F_4$.
+We will distinguish two characters in~\eqref{eq:AS} by a
+separate Galois action on their coefficients.
+
+Consider the auxiliary polynomial $F_c(Z)$ over $k$ with
+target variable $a$. At a finite critical point $z$ let $v=F_c(z)$.
+The derivative equation gives
+\[
+ v=c z^{Q-2}=(1+c)(1+z)^{Q-2}\ne0 .
+\]
+Here $z\ne0,1$. There are $(Q-2)/2$ distinct such points by
+using the ratio $z/(1+z)$ and the odd integer $(Q-2)/2$.
+Since $\binom{Q-1}{2}$ is odd, the coefficient of degree two
+in the local expansion of $F_c$ at $z$ equals
+$v(1/z+1/(1+z))\ne0$. The index is two, with no claim of
+tameness. The two formulas for $v$ imply
+\begin{equation}\label{eq:critical}
+ z^2=c+c(1+c)/v,\qquad
+ v+1=(c+\sqrt c)(v^{-Q/2}+1).
+\end{equation}
+Indeed use $z^Q=vz^2/c$ and the corresponding expression for
+$1+z^Q$ to obtain the first identity. Raise it to $Q/2$ and
+equate the result to $v+1+c$ for the second.
+
+All the critical values are distinct by the first identity.
+Choose one different from one. The second identity then determines
+$c+\sqrt c$, so only $c$ and $c+1$ give this critical value
+among all auxiliary polynomials for the roots of $h$.
+Take one representative per class, including $c$.
+In the splitting field over $k(a)$ of the corresponding
+$F_{c'}(Z)+a$, the local inertia at $a=v$ thus exchanges
+exactly two roots for $c$ and fixes all the others. In fact
+the only ramified local field is separable quadratic.
+
+The resulting automorphism of the coefficient span in~\eqref{eq:AS}
+exchanges exactly two elements of its list, by uniqueness for $c$.
+Choose a binary functional taking different values on those two
+elements. Adding its composite with this automorphism gives a
+functional taking value one precisely at those two entries.
+It represents an inertia element for the original cover at $b=1$
+with support four on the $N$ pairs. This argument uses the
+auxiliary automorphism only on the coefficient space.
+Lemma~\ref{lem:small} now yields $A_N\subseteq G$ since
+$N-16>6$.
+\end{proof}
+
+\input{sign}
+\input{orientations}
+\input{counts}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{half} \emph{Half-Frobenius powers in odd dimension},
+companion paper in \path{half-frobenius/}.
+\bibitem{cycle} \emph{A cyclic trace bound for weight four},
+companion paper in \path{quartic-cycle-bound/}.
+\bibitem{offset} \emph{An odd offset and a fractional Frobenius},
+companion paper in \path{offset-all-odd/}.
+\bibitem{cheng} K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}
+{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$},
+arXiv:2612.01066v1 (2026).
+\bibitem{varsh} Y. Varshavsky, Lefschetz--Verdier trace formula and
+a generalization of a theorem of Fujiwara, \emph{Geometric and Functional
+Analysis} 17 (2007), 271--319.
+\bibitem{deligne} P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980), 137--252.
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025), Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}
