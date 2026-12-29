@@ -39,7 +39,7 @@ Indeed clearing denominators gives an identity modulo the monic polynomial T^ℓ
 
 * For proportional coefficient lists the nonstandard rational case follows from [Report III, Theorem 3](../report-III/source/geometry.tex) after reducing the fraction, moving the larger absolute value to the numerator and making the denominator positive.
 * For ratios of two Gold expressions the [Gold-ratio classification](../gold-duality/) implies that any APN specializations at large odd primes must be standard.
-* For a binomial the code solves P = aQ + B·T^j Q exactly in the power basis. The two columns are independent since 0 < j < ℓ. It absorbs powers of two from B into the shift and reduces the denominator parameter. It applies [moving](../moving/), [positions](../positions/), [signed](../signed/), [blocks](../blocks/) [poles](../poles/) and [subtraction](../subtraction/) with their respective hypotheses.
+* For a binomial the code solves P = aQ + B·T^j Q exactly in the power basis. The two columns are independent since 0 < j < ℓ. It absorbs powers of two from B into the shift and reduces the denominator parameter. It applies [moving](../moving/), [positions](../positions/), [signed](../signed/), [blocks](../blocks/), [poles](../poles/) and [subtraction](../subtraction/) with their respective hypotheses.
 * For a shared moving term with even ℓ the checker solves for the rational coefficients of 1 and √2 in Q/(P−Q). It checks the power-of-two difference and both constant terms in [A shared fractional shift](../neighbors/) by exact cross multiplication, in either orientation.
 * The finite coefficient boxes use [the exhaustive certificates](../secants/). The additional signed triples are proved below.
 
