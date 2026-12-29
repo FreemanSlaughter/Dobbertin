@@ -1,0 +1,348 @@
+\section{A refinement for positive norm products}
+\label{sec:walls}
+
+There is a further pointwise conclusion even when a coefficient
+pair has a nontrivial gcd. In this section order the presentation
+so that
+\[
+             r=|\overline P/P|>s=|\overline Q/Q|.
+\]
+Equivalently $E\Delta>0$. This is possible by inversion since $P/Q$ is irrational with odd
+constant coefficients and $E\ne0$. Write $g=g_P$, $h=g_Q$ and
+\[
+   A_0=A/g^2,\qquad C_0=C/h^2,\qquad E_0=E/(gh),\qquad
+   \Delta_0=\Delta/(gh).
+\]
+In particular $\gcd(E_0,\Delta_0)=1$ by the content identity and
+$A_0 C_0=E_0^2-2\Delta_0^2$.
+
+\begin{theorem}\label{walltheorem}
+Suppose $AC>0$ and either $|A_0 C_0|>1$ or $|E_0|\nmid g$.
+Then the ratio is stable.
+\end{theorem}
+
+We write $e=|E|$, so $H^2=e^2$ and $m=|AC|+e^2$ is even.
+The two local orbits now have odd size. The aim is to show that
+all edges from one local orbit to the other are in one global
+orbital. We then find permutations of small support and use them
+to bound the possible sizes of imprimitivity blocks.
+
+\subsection{A common labeling at two specializations}
+Name the rows by $j,i,k,l$ so that the normalized embedding
+coordinates in Lemma~\ref{local} are
+\[
+ u_j=(-1,r),\qquad u_i=(-1,-r),\qquad
+ u_k=(1,s),\qquad u_l=(1,-s).
+\]
+These real coordinates are used only for inequalities. For all
+monomials and determinants the letters $u_j,u_i,u_k,u_l$ refer
+to the original integral rows in this order. Write $x_j=x^{u_j}$
+and so forth, including subscripts on other torus points.
+
+Let $z_j,z_i,z_k,z_l,S,T$ be independent variables. Prescribe
+the generic target as
+\[
+       (S^{-N}z_j,T^{-N}z_i,z_k,z_l)
+\]
+for a common multiple $N>0$ of $|A|,|C|,e$.
+This only adjoins two independent scale variables to the target field.
+For the two types of unordered sheets choose one orientation each:
+\[
+\begin{array}{c|cc|cc}
+ &\text{first point}&\text{leading rows}&\text{second point}&\text{leading rows}\\
+ U&x&j,i&y&k,l\\
+ V&x'&j,k&y'&i,l .
+\end{array}
+\]
+For each point factor out from its two coordinates the Laurent
+monomials in $S,T$ giving exactly the target powers on its two
+leading rows. This uses only integral powers by the choice of $N$.
+After dividing each equation by the target monomial, the nonleading
+term has a factor that is a nonconstant monomial with nonnegative
+exponents. Here are the inequalities explicitly. For valuations
+of $S,T$ giving normalized target values $-\alpha,-\beta,0,0$
+with $\alpha,\beta\ge0$ (divide $N v(S)$ and $N v(T)$ by
+the absolute first embeddings of rows $j$ and $i$ respectively),
+the normalized valuations of the nonleading
+terms minus the target values are
+\[
+\begin{array}{c|cccc}
+ &j&i&k&l\\ \hline
+ U &\alpha&\beta&\tfrac12(\alpha+\beta+(s/r)(\beta-\alpha))&
+             \tfrac12(\alpha+\beta-(s/r)(\beta-\alpha))\\
+ V &\alpha+\delta\beta &\beta+\delta\alpha&
+             2s\beta/(r+s)&2s\alpha/(r+s)
+\end{array}
+\qquad\delta=\frac{r-s}{r+s}.
+\]
+Indeed the linear forms for the $V$ points are
+$(s\alpha,-\alpha)/(r+s)$ and $(s\beta,\beta)/(r+s)$
+in the normalized plane. The form for $x$ is
+$((\alpha+\beta)/2,(\beta-\alpha)/(2r))$, and $y$ has form zero.
+
+At $S=T=0$ the residual equations are just the indicated leading
+monomial systems with right sides the $z$ variables. They have
+odd determinants and all solutions are simple. Over the algebraic
+closure of $k(z_j,z_i,z_k,z_l)$ they lift uniquely to power series
+in $S,T$ in the rescaled coordinates. These lifts label the two
+sets $U,V$ of letters, of sizes $|AC|$ and $e^2$. They account for
+all letters by the degree and the distinct assignments of strict
+minima for positive valuations of $S,T$.
+
+At the first specialization, reduce in $S$ only, keeping $T$
+generic. Undo the $T$ scalings and rename $T^{-N}z_i$ as $z_i$.
+The two systems now read
+\begin{equation}\label{wallone}
+\begin{array}{llll}
+ x_j=z_j,& x_i+y_i=z_i,& y_k=z_k,& y_l=z_l,\\
+ x'_j=z_j,& y'_i=z_i,& x'_k+y'_k=z_k,& y'_l=z_l .
+\end{array}
+\end{equation}
+Here $x,y,x',y'$ denote the $S$-residues after rescaling in $S$.
+At the second specialization, reducing in $T$ only, we get the
+same systems with $i,j$ interchanged, $k,l$ interchanged, and
+$x',y'$ interchanged. In either system solve first for $y,y'$
+and then for $x,x'$. All solutions are simple since the determinants
+have odd absolute values $|A|,|C|,e$. Their geometric permutation
+group acts as a subgroup of $B$ on the corresponding labels:
+the simultaneous power series can be read as series in $S$ with
+coefficients in a Laurent series field in $T$, or conversely.
+The residues at the indicated specialization are distinct by
+uniqueness of Hensel lifting and the distinct central labels.
+Extend automorphisms of the residue splitting field over the
+independent targets, fixing the unused independent parameter,
+to an algebraic closure of the coefficient field. Acting on series
+coefficientwise and then extending to an algebraic closure gives
+the asserted subgroup by the same uniqueness. In particular both
+specializations act on the very same sets of letters.
+
+
+\subsection{Transitivity on edges across the cut}
+\begin{lemma}\label{cross}
+All ordered pairs in $U\times V$ lie in a single $B$-orbital.
+\end{lemma}
+\begin{proof}
+For the simultaneous central labels define four roots of unity
+\[
+ \lambda_j=(x'/x)^{u_j/g},\qquad \lambda_i=(y'/x)^{u_i/g},
+ \qquad
+ \lambda_l=(y'/y)^{u_l/h},\qquad \lambda_k=(x'/y)^{u_k/h}.
+\]
+Here the letters denote the central values of the rescaled variables.
+The first two labels lie in $\mu_g$, the last two in $\mu_h$.
+Every combination occurs. Indeed with $x',y'$ fixed, varying $x$
+gives all pairs of $g$th roots as multipliers, since the rows
+$u_j/g,u_i/g$ give a surjective torus map. Likewise $y$ gives
+all pairs of $h$th roots.
+
+We show that the first specialization acts transitively on the edges
+with prescribed $\lambda_j,\lambda_l$. These labels agree with the
+corresponding ratios in~\eqref{wallone}: the $T$ monomial factors
+cancel on the shared rows, and a power series root of unity is
+constant. To prove transitivity consider the variety of paired
+solutions of~\eqref{wallone} as the four target entries vary.
+Eliminating them and putting
+\[
+           \alpha=x'/x,\qquad \beta=y'/y,\qquad \rho=x/y
+\]
+leaves the free point $y$ and
+\[
+ \alpha^{u_j/g}=\lambda_j,\qquad
+ \beta^{u_l/h}=\lambda_l,\qquad
+ \rho_i=1+\beta_i,\qquad \rho_k=(1+\beta_k)/\alpha_k.
+\]
+The first two conditions are translates of connected one-dimensional
+tori since their rows are primitive. On the $\beta$-torus the two
+binomials on the right have respectively $e/h$ and $|C|/h$
+simple zeros, by the determinants with $u_l/h$. Both numbers are odd.
+
+The two rows $u_i,u_k$ together have content one since $\gcd(g,h)=1$.
+By Smith normal form the equations for $\rho$ thus reduce to one
+specified monomial coordinate and one extraction of an
+$M=|\det(u_i,u_k)|$th root of a product of the two right sides
+with coprime exponents $c_1,c_2$. In particular
+$c_1 u_i+c_2 u_k$ has both entries divisible by $M$.
+
+For any prime $p\mid M$ the product cannot be a $p$th power in
+$k(\alpha,\beta)$. If the two sets of zeros on the $\beta$-torus
+differ, a zero belonging to just one set and then any zero of the
+other set would force $p$ to divide both exponents. If the sets
+agree, a common zero forces $c_1+c_2\equiv0\bmod p$. When
+$p\mid gh$ exactly one of $u_i,u_k$ vanishes modulo $p$, so the
+linear relation again gives divisibility of both exponents.
+Otherwise $p\nmid e$ since $M$ equals $|\Delta|$ or $2|\Delta|$,
+$E$ is odd and $\gcd(E,\Delta)=gh$. On the $\alpha$-torus
+$\alpha_k$ has absolute exponent $e/g$, prime to $p$. Thus
+$p\mid c_2$, once again impossible.
+
+This radical gives an irreducible extension of full degree, including
+any inseparable part. For example, if its root is $\eta$ and the
+degree of its minimal polynomial is $b$, the constant term of the
+minimal polynomial shows $\eta^b$ lies in the field, since every
+conjugate is a root-of-unity multiple of $\eta$. A proper degree
+would force the specified product to be a $p$th power for a prime
+dividing the original exponent. The map defining $\rho$ is finite
+flat on the open where both right sides are nonzero, so the irreducible
+generic fiber gives a single component there. Hence the paired system
+with the prescribed labels has one component over the generic targets,
+as asserted.
+
+The second specialization similarly gives transitivity for fixed
+$\lambda_i,\lambda_k$. Combining these two actions proves the lemma
+since every combination of the four labels occurs.
+\end{proof}
+
+\subsection{The consequences of a single crossing orbital}
+Form the undirected graph using all off-diagonal orbitals other than
+the crossing orbital. As in Lemma~\ref{twosets}, its connected
+components refine $U,V$. Write $b_*$ for their common size. Then
+$b_*\mid (gh)^2$, in particular $b_*$ is odd. By transitivity on
+the crossing orbital, none of its edges lie within a component.
+Thus the crossing orbital consists of all ordered pairs from distinct
+components, now called blocks. The induced group on blocks is doubly
+transitive. The crossing orbital has valency $m-b_*>b_*-1$, so is
+preserved by the shift, as is the block system.
+
+\begin{lemma}\label{movingblocks}
+If stability fails, any element of $B$ moving strictly fewer than
+half the blocks must fix all blocks.
+\end{lemma}
+\begin{proof}
+Label the two ordered sheets over each letter by opposite signs.
+The subgroup of $G$ fixing two letters from distinct blocks acts on
+their labels by a subgroup $J$ of the two independent flips. This
+subgroup is invariant under interchange of the factors since one
+can interchange the two letters. If $J$ contains all flips then
+there is one lifted orbital over the crossing orbital and it is
+stable. Also $J$ cannot be trivial. Otherwise the stabilizer of
+one letter acts transitively on the $m-b_*$ letters outside its
+block, its flip character is nontrivial by transitivity on sheets,
+and every stabilizer in this action lies in the kernel of that
+character. This would make $m-b_*$ even, whereas it is odd.
+
+Consequently $J$ consists of the simultaneous flips and there are
+two lifted orbitals, which failure forces the shift to interchange.
+Color them by signs, and write $s_{ij}$ for the color on the
+positive sheets of two letters from different blocks. Reversing
+one sheet negates the color. For distinct blocks $D,E$ put
+\[
+                       S_{DE}=\prod_{i\in D,\,j\in E}s_{ij},
+ \qquad S_{DD}=0.
+\]
+For any $t\in G$ or in the one-step shift coset,
+\[
+ S_{tD,tE}=\eta\epsilon_D\epsilon_E S_{DE},
+\]
+where $\epsilon_D$ is the product of label changes in $D$ and
+$\eta$ is respectively $1$ or $-1$, by oddness of $b_*$.
+The rows are orthogonal. Indeed $S_{DE}(SS^{\mathsf T})_{DE}$
+is constant on distinct blocks by double transitivity and negated by
+the shift. If a group element moves $D$ to another block $E$, then
+on all fixed blocks the signs $\epsilon$ agree by the same identity.
+Thus the two rows $D,E$ are proportional by a sign on the fixed
+columns. There can be at most $(m/b_*-2)/2$ such columns by
+orthogonality, proving the lemma.
+\end{proof}
+
+
+\subsection{Small supports from the first specialization}
+In~\eqref{wallone}, consider the divisor of the target torus parametrized
+by $z_i=y_i$, $z_k=y_k$, $z_l=y_l$ and free $z_j$. The two points
+$y,y'$ in the leading systems are taken from isogenies of odd degree,
+hence have no inertia at the generic point of this divisor.
+Exactly $h$ of the $|C|$ choices of $y$ satisfy $y_i=z_i$ there,
+and exactly $h$ of the $e$ choices of $y'$ satisfy $y'_k=z_k$.
+Indeed the index of the three rows $u_i,u_k,u_l$ is
+$\gcd(C,E,\Delta)=h$, by primitivity as in the content computation.
+For each of the indicated choices the vanishing is simple, since
+after the respective \'etale changes the differences
+$z_i-y_i$ or $z_k-y'_k$ are equations of smooth graphs.
+
+For the indicated choices of $y$, the point $x$ has prescribed $x_j$
+a unit and $x_i$ of order one. A tame inertia generator acts by the
+full translations
+\[
+       L_j=\{\gamma:\gamma^{u_j/g}=1,\ \gamma^{u_i}=1\},
+               \qquad |L_j|=|A|/g
+\]
+on that fiber. To see this, over a strictly henselian valuation ring
+first prescribe $x^{u_j/g}$ by a $g$th root of the unit. The other
+equation on that translate of a one-torus extracts an $|A|/g$th root
+of an element of order one, since the restriction exponent has that
+absolute value. This gives the asserted cyclic group. The same argument
+for the indicated choices of $y'$ gives translations on the $x'$ fiber by
+\[
+       M_j=\{\gamma:\gamma^{u_j/g}=1,\ \gamma^{u_k}=1\},
+               \qquad |M_j|=e/g .
+\]
+All other $x,x'$ fibers are unramified since both entries are units.
+These statements refer to a single tame generator on the common
+splitting field, all the root orders being odd. We have obtained
+an element moving at most $h|A|$ letters in $U$ and $he$ in $V$.
+The second specialization gives the analogous element with roles
+of $i,j$ and $k,l$ interchanged, hence translations $L_i$ on $x$
+and $M_i$ on $y'$.
+
+We explain how to use these translations on the simultaneous
+central labels. For a fixed exceptional $y$, the inertia generator
+runs through a full $L_j$-orbit on $x$ with $y$ unchanged. At the
+wall the corresponding $x$ points differ by constant roots of unity,
+so their central labels differ by the same factors upon taking the
+remaining residue. This also applies to powers of the generator
+and to the other translations just described. The group on the
+central labels contains the simultaneous Kummer action on the
+two leading systems by extending coefficient automorphisms to
+the series in $S,T$. On $U$ it induces the full regular group
+\[
+ K_P\times K_Q,\qquad
+ K_P=\{\gamma:\gamma_j=\gamma_i=1\},\quad
+ K_Q=\{\gamma:\gamma_k=\gamma_l=1\},
+\]
+since the four target variables are independent and the leading
+isogeny has that kernel. Similarly on $V$ it induces the full
+regular group $K_{jk}\times K_{il}$, where $K_{ab}$ denotes the
+kernel for rows $a,b$. Independence of the two regular actions
+from one another is not required. Thus on either set the invariant
+block partition consists of cosets of a subgroup of size $b_*$ in
+its regular abelian group. Whenever an inertia element fixes every
+block, the corresponding translations witnessed even on a single
+fiber must lie in this subgroup.
+
+\subsection{Conclusion of Theorem~\ref{walltheorem}}
+Assume failure. First take the $(e/g)$th power of the inertia
+generator at each wall. This fixes $V$ pointwise, so the support
+is at most $|U|<m/2$. It fixes every block by
+Lemma~\ref{movingblocks}. Thus the subgroup defining the blocks
+in $U$ contains both $L_j^{e/g}$ and $L_i^{e/g}$ on the $x$ factor.
+The groups $L_i,L_j$ generate $K_P$: the map
+$\gamma\mapsto(\gamma^{u_i/g},\gamma^{u_j/g})$ from $K_P$ onto
+$\mu_g^2$ is surjective and the two groups are the preimages of
+the coordinate axes. Hence
+\[
+                         |K_P^{e/g}|\mid b_*.
+\]
+The integer $|A_0|$ is coprime to $e/g=h|E_0|$. Indeed it is
+coprime to $h$ by primitivity and to $E_0$ by the normalized norm
+identity. Thus the entire primary parts of $K_P$ at primes dividing
+$|A_0|$ survive the power. Since $|K_P|=g^2|A_0|$ while
+$b_*\mid g^2h^2$, this forces $|A_0|=1$.
+
+If $|C|>h$, both $|C|/h=h|C_0|$ and $e/h=g|E_0|$ are odd and
+at least three, since $E_0^2>2\Delta_0^2$. Each inertia
+generator itself then moves at most $m/3$ letters. Otherwise
+$h=|C|=1$ and the generators move at most
+$g^2+g|E_0|<g^2(1+E_0^2)/2=m/2$ letters, since $|E_0|\ge3$. By
+Lemma~\ref{movingblocks} they fix every block. The subgroup on $U$
+now contains all of $K_P$, giving $g^2\mid b_*$. The subgroup on
+$V$ contains the translations $M_j,M_i$ on the two separate factors,
+giving $(e/g)^2\mid b_*$. In particular $h^2\mid b_*$. Therefore
+$b_*=g^2h^2$ since $g,h$ are coprime.
+
+Since $(e/g)^2=h^2E_0^2\mid b_*$ we get $|E_0|\mid g$. Thus
+$|A_0 C_0|>1$ and $|C_0|>1$ by the hypotheses.
+The regular abelian action at the center now projects to a subgroup
+on blocks with two regular abelian actions of sizes $|C_0|$ and
+$E_0^2$. They are coprime, so the subgroup induces their full direct
+product. An element moving just the first set of blocks exists and
+moves strictly fewer than half since $1<|C_0|<E_0^2$. This contradicts
+Lemma~\ref{movingblocks}, completing the proof. \hfill$\square$

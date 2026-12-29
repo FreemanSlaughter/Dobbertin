@@ -41,7 +41,10 @@ unordered secants. Their sizes force a bound on the number of geometric
 orbitals by the contents of the numerator and denominator. This turns
 the density dichotomy of~\cite{orbitals} into an unconditional density-one
 result on the negative half of the quadratic family. We also prove stability
-pointwise when both coefficient pairs are coprime.
+pointwise when both coefficient pairs are coprime. For $AC>0$ a
+two-parameter specialization goes further, leaving only certain
+rational multiples of units as possible exceptions
+(Theorem~\ref{walltheorem}).
 
 \section{Setting and results}
 Use the setup of~\cite{projective}. Put $\theta=\sqrt2>0$,
@@ -352,6 +355,12 @@ and the content identity for the $113\,320$ primitive negative
 irrational presentations with all coefficients of absolute value
 at most fifteen. This counts tuples before reducing by units or
 inversion. The computation is independent of the proofs above.
+
+\input{walls}
+\paragraph{Checks on the refinement.}
+The script \texttt{wallcheck.py} checks the two specializations,
+indices and numerical inequalities on the $11\,194$ additional
+oriented tuples meeting Theorem~\ref{walltheorem} in the same box.
 
 \begin{thebibliography}{9}
 \bibitem{projective} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/projective}{Quadratic ratios and secant degrees}, mixed volume and height census.
