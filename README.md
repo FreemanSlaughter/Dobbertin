@@ -35,6 +35,8 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Signed shifts](signed/signed.pdf) | Stable components in both directions and classification of 2^b − r for every position in large degrees coprime to 210 | [Proof and explicit bound](signed/) |
 | [Stability checker](stability/) | Apply the results to a supplied ratio and test signed triples through denominator eight | [Code and 434 certificates](stability/) |
 | [A shared fractional shift](neighbors/neighbors.pdf) | Stable components for (a + T^u)/(b + T^u) with ℓ = 2, u odd and a power of two between odd constants a > b ≥ 3 | [Files](neighbors/) |
+| [Periods of secant components](periods/periods.pdf) | Cyclic quotient, intrinsic degree bound and an exact fixed-sheet test | [Files](periods/) |
+| [A sharp cutoff for standard powers](cutoff/cutoff.pdf) | Optimal leading constant 4 and a conditional search in (4t,8t] | [Files](cutoff/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

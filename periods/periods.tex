@@ -1,0 +1,71 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Periods of secant components}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Periods of secant components}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Periods of secant components\par}
+\vspace{5pt}
+{\large\color{teal} A cyclic quotient and a degree bound intrinsic to the ratio\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+For a normalized fractional Frobenius formula let $d$ be the generic degree of its ordered secant map. A collection of regular collisions in odd prime dimensions whose product reaches $d/2$ certifies a shift-stable component. The previous sufficient threshold was strictly above $(d/2)^2$. The improvement comes from realizing the shift on the sheets of a single cover. Passing to the image torus then removes the dependence of this test on common factors of the two polynomials.
+
+\paragraph{Notation.}
+Use the setup of~\cite{templates,secants}. Fix $\ell\ge1$, $\theta=2^{1/\ell}$ and $P,Q\in\mathbb Z[T]$ with odd constant terms and $P(\theta)\ne Q(\theta)$. Write $s=\max(\deg P,\deg Q)$, $H=\max(\|P\|_1,\|Q\|_1)$ and $L=s+\ell\log_2 H$. On $X=\mathbb G_m^\ell$ over $k=\overline{\F}_2$, put $x_{i+\ell}=x_i^2$ and $(Dx)_i=x_{i+1}$. For $R=\sum r_jT^j$ let $R_i(x)=\prod_j x_{i+j}^{r_j}$. Set
+\[
+ F(x)=(P_i(x),Q_i(x))_{0\le i<\ell},\quad
+ \pi(x,y)=F(x)+F(y),\quad J_i=P_i(x)Q_i(y)+P_i(y)Q_i(x).
+\]
+The space $U_3$ consists of $(x,y,z)\in X^3$ with $\pi(x,y)=\pi(z,\mathbf1)$, $J_i\ne0$ and $x_i,y_i,z_i,1$ pairwise distinct in every row. The Jacobian of $\pi$ is block triangular with diagonal determinants $J_i/(x_i y_i)$. These are generically nonzero since $P_i/Q_i$ is nonconstant. Thus $\pi$ is dominant and generically finite separable, and $U_3$ projects \'etale to $z$. Multiplying all four lists by a fourth free parameter identifies $U_3\times X$ with an open of the fiber square of $\pi$. Its components dominate the target since $z$ varies dominantly on each component. This is the normalization used below.
+
+An admissible dimension $n\ge2$ is coprime to $\ell$. Set $M_n=2^n-1$ and $\rho_n=2^{[\ell^{-1}]_n}\bmod M_n$. A dimension is bad if $Q(\rho_n)$ is a nonunit modulo $M_n$ or the power with exponent $P(\rho_n)/Q(\rho_n)$ fails to be APN. Take its positive representative in $[1,M_n]$. APN means each derivative in nonzero direction takes each value at most twice. A regular collision here means a fixed point of $D^n$ on $U_3$. The explicit field test in~\cite[Section 1]{secants} constructs such a point from two disjoint nonzero derivative pairs with the same derivative value, provided the four slopes are not all equal.
+\input{cyclic}
+\input{torus}
+\input{cosets}
+
+
+\input{eventual}
+
+\paragraph{Reducing the period as well.}
+In Theorem~\ref{thm:period} one may replace $R$ by the lcm $R_Y$ for $V$ (again $1$ if empty) and $W$ by the odd part $W_Y$ of $N_Q N_{P-Q}/g$. For unit denominators the parameter group of size $\gcd((P-Q)(\rho_n),M_n)$ injects under $F$ into the kernel of the coordinatewise quotient on $Y$, so this gcd divides $W_Y$. For nonunit denominators we need only detect the denominator failure, which is still possible using $N_Q$. In the unit case existence of a component fixed by $D^n$ is the same upstairs and downstairs by the lifting argument. It is the upstairs fixed point estimate that still gives the original threshold. For the last assertion of the theorem a regular collision maps to $V$, which suffices without any threshold. Thus one may take
+\[
+ C_Y=\operatorname{lcm}(2,\operatorname{ord}_{W_Y}(2),R_Y)
+ \ \le\ d_Y W_Y\ \le\ 2^{4L+2\ell}/g^3 .
+\]
+This bounds an integer governing the obstruction tests. Computing the integer by this definition may still require decomposing the collision space.
+
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, research draft, \texttt{templates/templates.tex}.
+\bibitem{secants} F. Slaughter, \emph{Small fields and stable components}, research draft, \texttt{secants/secants.tex}.
+\bibitem{gur} R. M. Guralnick, \emph{Cyclic quotients of transitive groups}, J. Algebra \textbf{234} (2000), 507--532.
+\bibitem{gmp} R. Guralnick, A. Mar\'oti and L. Pyber, \emph{Normalizers of primitive permutation groups}, \href{https://arxiv.org/abs/1603.00187}{arXiv:1603.00187}.
+\end{thebibliography}
+\end{document}

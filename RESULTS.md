@@ -40,6 +40,8 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Signed shifts](signed/) proves stability for T^u − r and 1 − rT^u when r ≥ 3 is odd, ℓ ≥ 2 and u > 0 is coprime to ℓ. For gcd(n,210) = 1 and n > 100 log₂(6r+4), every APN power 2^b − r is inverse, Gold or Kasami up to rotation.
 * [The stability checker](stability/) handles cancellations, reciprocal formulas, and shift denominator reduction. All 434 nonstandard signed three-term formulas in the range 3 ≤ ℓ ≤ 8 with coefficients ±1 and indices 0 < i < j < ℓ have a stable component.
 * [A shared fractional shift](neighbors/) proves stability for (a + T^u)/(b + T^u) when ℓ = 2, u is positive and odd, b ≥ 3 is odd and a − b is a power of two at least 2. It uses the local action on unordered secants and a separate argument to lift to ordered secants.
+* [Periods of secant components](periods/) lowers the sufficient product of distinct odd prime degrees with regular collisions to half the ordered secant degree. The image torus removes common factors. One integer at most 2^(4L+2ℓ) controls eventual bad dimensions by gcd. A stable component exists exactly when the shift coset on the image torus contains a permutation fixing at least four ordered sheets.
+* [A sharp cutoff for standard powers](cutoff/) proves exact recognition above 4(L+ℓ) with unit denominator and gives a sharper bound from weighted coefficients. The leading constant 4 is optimal already in prime dimension. If a nonstandard formula has no stable component, some prime in (4t,8t] gives a new APN power for every integer t ≥ ⌈L+ℓ⌉.
 
 ## Two gaps in a general proof
 
