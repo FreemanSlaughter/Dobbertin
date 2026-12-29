@@ -10,7 +10,7 @@ finite verification and questions under investigation.
 | [digital-discrepancy](digital-discrepancy/) | Which binary carry patterns and higher Walsh residues obstruct the prescribed spectra? | [Paper](digital-discrepancy/discrepancy.pdf) and 227 masks |
 | [terwilliger-sdp](terwilliger-sdp/) | Which additional correlations distinguish the [formal enumerators](../../walsh/walsh.tex) from power rows? | [Paper](terwilliger-sdp/terwilliger.pdf) and six complete censuses |
 | [birational-symmetries](birational-symmetries/) | What do relative norms and the affine symmetries of monomial graphs force? | [Paper](birational-symmetries/norm_splitting.pdf) and 2,035 graph orders |
-| `lean4` | Which algebraic and discrete steps can be checked independently in Lean? | Planned |
+| [lean4](lean4/) | Which algebraic and discrete steps can be checked independently in Lean? | [Proof companion](lean4/formalization.pdf) and 195 Lean theorems |
 
 The [quadratic classification](../../quadratic/) is the starting point for
 higher orders. The [higher-order census](../../higher/) gives finite checks.
@@ -89,3 +89,21 @@ cones and prime degrees. The [finite table](birational-symmetries/affine.csv)
 computes the ambient group for every positive exponent through dimension
 ten, including 297 APN cases and 1,738 controls. The two dimension-five
 examples $7,13$ have inverse-quadratic symmetries and fail the swap test.
+
+## Machine-checked statements
+
+The [Lean 4.34.1 library](lean4/README.md) has 21 modules, 195 theorems
+and 53 definitions. It proves the twisted orbit identity, the full
+alternating obstruction including the small degrees, the complement
+and extremum identities for binary weights, the zero-derivative pair
+count and both gcd restrictions, subfield inheritance, Walsh
+correlations and norm reductions.
+
+The formalized large-fiber theorem applies to every function that is
+affine over the binary field separately on each norm class, in relative
+degree at least three. In every nonzero direction one fiber has size
+at least $q+4$. This includes all positive norm twists.
+The [audit](lean4/Audit.lean) examines all 248 declarations. The
+[recorded dependencies](lean4/axioms.txt) use only propositional
+extensionality, classical choice and quotient soundness. The library
+does not formalize the full geometric and computational papers.
