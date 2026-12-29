@@ -1,0 +1,120 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A cubic test using rational numbers}
+Let $\theta^3=2$ and $R$ be irrational. In this section $x,y$
+denote rational numbers, no longer local coordinates. Write
+\[
+ R=A+B\theta+C\theta^2,\qquad
+ (R-1)^{-1}=r+y\theta+x\theta^2,\qquad w=r+1.
+\]
+For $[z]=2^{v_2(z)}$ with $[0]=\infty$, set
+\[
+ u=[A-1],\quad b=[B],\quad c=[C],\quad
+ e=\min(b,2c^2),\quad h=\min(2c,2b^2),\quad m=\min(u,eh).
+\]
+The last three are the shortest path parameters at $i=0,j=1$.
+Indeed the only possible internal vertex of a shortest link
+is $2$, and the non-loop simple returns have weights
+$2bc,2b^3,4c^3$, the minimum of which is $eh$.
+Use $k_0=u$ when $u<eh$ and $k_0=1$ otherwise.
+
+\begin{corollary}\label{cubic}
+Require $x,y,r,w$ all nonzero. Form $s,t$ by the two tables,
+imposing the indicated extra inequalities.
+\[
+\begin{array}{c|c|c}
+             &s&\text{require}\\ \hline
+ b<2c^2 &ey&\\
+ b>2c^2 &cr&w\ne 2cy\\
+ b=2c^2 &cw&r\ne 2cy
+\end{array}
+\qquad
+\begin{array}{c|c|c}
+             &t&\text{require}\\ \hline
+ c<b^2 &hx&\\
+ c>b^2 &br&w\ne 2bx\\
+ c=b^2 &bw&r\ne 2bx
+\end{array}
+\]
+If $s\ne k_0x$ and $t\ne k_0y$, the ratio is stable.
+In particular this holds whenever the four numbers $x,y,r,w$
+are nonzero with pairwise distinct signed odd parts $z/[z]$.
+\end{corollary}
+\begin{proof}
+Divide all characters by $P-Q$ and project to the
+$\theta^2$ coordinate. This kills precisely the rational span
+of the two critical slopes. The characters of
+$Q_0,Q_1,Q_2,P_2$ on the intersection have exponents
+proportional to $x,y,r,w$ with a common nonzero multiplier.
+Write $X=X_0,Y=X_1,Z=X_2,W=Z_2$ for their fractions
+from Section~3. Equality of two such fractions, raised to
+possibly different Frobenius powers, is equivalent to equality
+of the correspondingly multiplied exponents, by the invertible
+change $T\mapsto T/(1+T)$. In particular $Z\ne W$.
+
+The direct link $0\to1$ contributes $(1,Y^b)$ to
+$(V_{01},N_{01})$ when shortest. The link through $2$
+contributes
+\[
+           (1,Z^c)\left(\frac{W+Y^{2c}}{W+Z}\right)^c .
+\]
+In case of a tie their sum is
+\[
+           (1,W^c)\left(\frac{Z+Y^{2c}}{W+Z}\right)^c .
+\]
+Thus the extra inequality in the first table ensures
+$V_{01}\ne0$ and $s$ is the exponent corresponding to
+$N_{01}/V_{01}$, in the same units as $x,y,r,w$.
+For $1\to0$ the two contributions when present are
+\[
+           (1,X^{2c}),\qquad
+           (1,Z^b)\left(\frac{W+X^{2b}}{W+Z}\right)^b,
+\]
+giving the second table by the same addition. For $m=eh$
+the remaining conditions are precisely $S_{01},S_{10}\ne0$.
+When $m<eh$, the only shortest returns are the direct loops,
+with $(V_{00},N_{00})=(1,X^u)$ and
+$(V_{11},N_{11})=(1,Y^u)$. Their sum coefficients are nonzero
+since $x,y\ne0$ and $u\ge2$. The two determinants give the
+claimed comparisons for $k_0=u$. Apply Theorem~\ref{test}.
+\end{proof}
+
+Use code 1 for a zero weight, codes 2 and 3 for failed extra
+inequalities in the first and second tables, and codes 4 and 5
+for failed comparisons of $s,t$ respectively, taking the first
+applicable code. Code 0 denotes success.
+
+\input{inversion}
+\subsection{Census and additional searches}
+Use the cubic box of~\cite{higher}, with the six coefficients
+of $P,Q$ of absolute value at most eight and both constants
+odd. Remove the rational classes, identify equal ratios and
+inverses, and remove the twelve standard classes. The remaining
+$993\,908$ classes have the following counts.
+\[
+\begin{array}{c|rrrrrr}
+\text{code} & 0 & 1 & 2 & 3 & 4 & 5\\ \hline
+\text{classes} & 980\,970 & 6\,280 & 660 & 1\,364 & 2\,366 & 2\,268
+\end{array}
+\]
+Of the successes $946\,540$ follow already from distinct
+signed odd parts. The census measures the scope of the local
+criterion. Every class in this box has an independent certificate
+in~\cite{higher}. The accompanying program verifies equality of
+the codes under inversion for every class. For example, if
+$R=(a+b'\theta+c'\theta^2)/d$ put $a'=a-d$ and
+$K=(a')^3+2(b')^3+4(c')^3-6a'b'c'$. The four integers used
+in place of the rational weights are
+\[
+ Kx=d((b')^2-a'c'),\quad Ky=d(2(c')^2-a'b'),\quad
+ Kr=d((a')^2-2b'c'),\quad Kw=Kr+K .
+\]
+
+A separate \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cubic-search}{search}
+takes $P=Q+\theta^j$ for $1\le j\le13$ with the coefficients
+of $Q$ bounded in absolute value by thirteen. It selects
+$2\,879$ nonstandard classes outside the previous box on which
+the local test fails. For each, regular collisions in prime
+dimensions through $41$ certify stability by the distinct
+prime product bound of~\cite{periods}. The directory specifies
+the exact selection rule, the $17\,040$ collision records
+and the verifier. The general cubic classification remains open.

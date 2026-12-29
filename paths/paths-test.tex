@@ -1,0 +1,156 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Computing the initial coefficients by paths}
+Write
+\[
+     R-1=\sum_{d=0}^{\ell-1}a_d\theta^d .
+\]
+All denominators are odd and $a_0$ is even, since the norm
+of $Q$ is odd and reduction modulo $\theta$ gives $R=1$.
+For nonzero $a_d$ put $b_d=2^{\vtt(a_d)}$ and
+$L_d=d+\ell\vtt(a_d)>0$. Omit zero coefficients.
+On $\zm/\ell$ include an edge from $u$ to $v=u+d$ of
+length $L_d$. Taking the representatives between zero and $\ell-1$,
+put
+\[
+            p_{uv}=2^{(L_d+u-v)/\ell}
+                     =b_d 2^{[v<u]} .
+\]
+The bracket denotes an indicator. The weight of a path is
+the product of these powers. From $u$ to $v$ a path of total
+length $L$ has weight $2^{(L+u-v)/\ell}$, so minimum weights
+correspond exactly to minimum lengths for fixed endpoints.
+We assume the graph is strongly connected. In the density
+argument we will take every coefficient nonzero.
+
+Let $L_*$ be the least length of a nonempty closed walk from
+any given vertex, independent of the vertex by translation.
+Set $m=2^{L_*/\ell}$. It is at least two. For $i=0<j$ take
+$e,h$ to be the weights of shortest paths $i\to j$ and
+$j\to i$ respectively. Thus $h\ge2$ and $m\le eh$.
+
+\subsection{Local coordinates}
+Take the reduced identity subtorus in the intersection
+$d_i=d_j=1$ of the ratio torus $Y$. It has dimension $\ell-2$
+by independence of the slope characters. Use a general point on
+it as the ratio of the summands, assuming that none of the
+sums vanishes identically there. The other slopes differ
+by independence of the $\ell$ slope characters. At this point
+denote by $X_u$ the fraction of the $Q_u$ sum contributed by
+the first summand and by $Z_u$ the corresponding fraction of
+the $P_u$ sum. Thus
+\[
+          Z_i=X_i,\quad Z_j=X_j,\qquad
+          Z_v\ne X_v\quad (v\ne i,j).
+\]
+For example $X_u=w/(1+w)$ where $w$ is the $Q_u$ character
+of the ratio. The conditions below are open, so a general point
+can equivalently be taken over a suitable extension field.
+
+Normalize the $Q$ sums to one by common multiplication
+in $Y$. Formally this change merely drops $\ell$ parameters
+carried identically by the map. Indeed projection from $Y$
+to the $Q$ list is a finite \'etale isogeny, so one can
+lift the normalizing multipliers uniquely near a fixed lift.
+Use variables $x_u$ multiplying the $Q_u$ character of the ratio
+by $1+x_u$. The two $Q_u$ entries then change by unit factors
+$(1+x_u)/(1+X_u x_u)$ and $1/(1+X_u x_u)$.
+These are formal coordinates by the same \'etale assertion.
+
+Put $a_{uv}=2^{[v<u]}a_{v-u\bmod\ell}$ and use the unique
+constant-one roots to define rational powers of formal units.
+Set
+\[
+          1+V_u=\prod_v(1+x_v)^{a_{uv}},\qquad
+          1+N_u=\prod_v(1+X_v x_v)^{a_{uv}} .
+\]
+These products are the changes of the slope ratio and the
+inverse change of the second summand's slope. This follows
+by clearing the odd denominators in the character identities
+for $R-1$. If $1+s_u$ is the factor by which the $P_u$ sum
+changes, we have the exact formula
+\begin{equation}\label{changes}
+      1+s_u=\frac{1+Z_u((1+x_u)(1+V_u)-1)}
+                         {(1+X_u x_u)(1+N_u)}.
+\end{equation}
+At a critical row this has the form in Lemma~\ref{local},
+with $A(x_i)=X_i(1+x_i)/(1+X_i x_i)$ and similarly for $j$.
+At each other row the coefficient of $x_u$ is $Z_u+X_u$.
+The Jacobian on these remaining variables is upper triangular
+with nonzero diagonal since $p_{uv}=1$ is possible only for
+$v>u$. Eliminate the remaining variables by taking their sums
+as parameters $r$ and keeping $x=x_i,y=x_j$.
+
+For a remaining vertex $v$ let $p_v,q_v$ be the minimum
+path weights to $i,j$ respectively, allowing no internal
+visits to either. A missing path means that variable is
+absent. The solved $x_v$ belongs to
+$K[[r,x^{p_v},y^{q_v}]]$. For a direct verification, iterate
+the equations after moving the linear diagonal terms to the
+left and dividing by their constant coefficients. The iteration
+converges in the maximal ideal topology, since the remaining
+linear part is strictly upper triangular and hence nilpotent.
+The indicated rings are preserved at every iteration. An
+occurrence of $x_w$ from an edge $v\to w$ has exponent a
+multiple of $p_{vw}$, and the product of this weight with
+any available continuation weight is divisible by the minimum.
+Unrestricted factors in $x_v$ itself cause no problem.
+The same reasoning at $i,j$, using $m$ as a lower bound on
+all return weights, gives the four ring inclusions in
+Lemma~\ref{local}, with $V=V_i,N=N_i,W=V_j,J=N_j$.
+
+\subsection{The path sums}
+For a specified ordered pair of critical vertices $u,v$
+(possibly equal) use all shortest nonempty paths from $u$
+to $v$ without internal visits to the two critical vertices.
+We use return paths only when $m<eh$, in which case no shortest
+return visits the other vertex. In all uses the paths are
+simple apart from the possible return. Let $p$ be their
+common weight. For a path
+$\pi=(u=u_0,u_1,\ldots,u_a=v)$ define $P_b$ as the product
+of its first $b$ edge weights and put
+\[
+    H_\pi=\prod_{b=1}^{a-1}
+       \frac{Z_{u_b}^{P_b}+X_{u_{b+1}}^{P_{b+1}}}
+            {Z_{u_b}^{P_b}+X_{u_b}^{P_b}},\qquad
+    V_{uv}=\sum_\pi H_\pi,\qquad
+    N_{uv}=\sum_\pi X_{u_1}^{P_1}H_\pi .
+\]
+A direct edge contributes an empty product of one.
+These sums give exactly the coefficients of $x_v^p$ in
+$V_u,N_u$ at $r=0$, respectively. In fact the leading change
+of $V_u$ contributed by the first edge is
+$x_{u_1}^{P_1}$ and that of $N_u$ includes the extra factor
+$X_{u_1}^{P_1}$. At each internal vertex $w$, solving
+\eqref{changes} with $s_w=0$ gives the contribution from the
+next vertex $z$ as
+\[
+            \frac{Z_w+X_z^{p_{wz}}}{Z_w+X_w}\,x_z^{p_{wz}} .
+\]
+Products of positive-order changes have higher order, since
+each individual contributing term has at least the minimum
+path weight for that endpoint. Iterating down shorter suffixes
+and raising to the prefix powers gives the formula, including
+ties. In particular the corresponding sum coefficient is
+\[
+                       S_{uv}=X_u V_{uv}+N_{uv}.
+\]
+For a return this uses that $V_u$ vanishes at the center.
+
+\begin{theorem}\label{test}
+For each $j$ in a set generating $\zm/\ell$, take $i=0$.
+Require the nonzero sums and the intersection above. Make the
+following tests for $(u,v)=(i,j)$ and $(j,i)$.
+\begin{align*}
+ m=eh:\qquad &V_{uv}S_{uv}\ne0,\\
+ m<eh:\qquad &V_{uu}S_{uu}\ne0,\qquad
+                  V_{uu}N_{uv}+N_{uu}V_{uv}\ne0 .
+\end{align*}
+If the indicated tests hold on the respective subtori then the
+ratio is stable.
+\end{theorem}
+\begin{proof}
+The calculations give Lemma~\ref{local} at each intersection.
+Uniqueness along $C_0$ identifies the orbits obtained at the
+different intersections. Their common period divides $\ell$
+and every tested $j$, so it is one.
+\end{proof}
