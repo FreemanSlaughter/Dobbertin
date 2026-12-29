@@ -1,6 +1,6 @@
 """Euler bounds for joins of boxes. See README.md for the derivation."""
 from functools import cache
-from math import gcd, factorial
+from math import gcd, factorial, isqrt
 from itertools import combinations
 from pathlib import Path
 import csv
@@ -125,6 +125,18 @@ def bounds(A, reverse=False):
     return total
 
 
+def open_cases():
+    """Record inconclusive bounds separately from exclusion certificates."""
+    for n, t, l, s, expected in (
+            (83, 25, 10, 1, 3426158170138),
+            (83, 35, 7, 4, 3442667359814),
+            (127, 11, 12, 5, 17312546290465277692)):
+        assert min(l*t % n, -l*t % n) == s and gcd(l, s) == 1
+        value = bounds(progression(l, s), reverse="--reverse" in sys.argv)
+        assert value == expected and value > isqrt(1 << n)
+        print(n, t, l, s, value, isqrt(1 << n), flush=True)
+
+
 def check():
     # Diagonal A gives independent plane curves of degrees 2 through l+1.
     for l in range(1, 6):
@@ -146,4 +158,7 @@ def check():
 
 
 if __name__ == "__main__":
-    check()
+    if "--open" in sys.argv:
+        open_cases()
+    else:
+        check()

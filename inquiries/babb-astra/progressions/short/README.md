@@ -26,6 +26,8 @@ earlier classification outside that table, for $n\ge4$ and
 $\min(t\bmod n,(-t)\bmod n)\le7$ the progression is APN exactly when
 $n\in\{5,7\}$ and $\gcd(n,t)=1$.
 
+Among the input pairs with $t=8$, only $(79,8)$ and $(83,8)$ remain unresolved.
+
 The field modulus is $Z^n+\mathrm{tail}(Z)$ with low polynomial
 coefficients encoded as the bits of a decimal integer. The inputs are
 hexadecimal with the same bit convention. Run the independent check with
@@ -130,11 +132,21 @@ $v_2u_0u_1+v_1u_0u_2+v_0u_1u_2+(v_0v_2/v_1)u_1^2$.
 Its square terms cancel those displayed on the right and the mixed
 terms have the required complementary coefficients.
 
+## Step-eight trials still open
+
+For $t=8$ and $b=2,14,26,104729,1000003$ in that order, the degrees
+of $\gcd(P_b(S),S^{2^n}+S)$ were $(2,1,0,1,0)$ at $n=79$ and
+$(3,2,0,0,1)$ at $n=83$. These count distinct field roots. None
+passed both lift tests. The decimal masks use the same field moduli
+as the step-seven rows. These trials give no APN conclusion.
+
 ## Optional regeneration
 
 The [generator](search.cpp) takes one decimal triple $n,t,b$ per line
 from [jobs](jobs). The file records successful choices only. A failed
-choice of $b$ gives no conclusion about APN. The generator uses C++20,
+choice of $b$ gives no conclusion about APN. Reproduce an unsuccessful
+trial by supplying just its triple to the generator. It prints the gcd
+degree on standard error and returns status one. The generator uses C++20,
 64-bit Linux and PCLMULQDQ. Build from this directory on a supporting CPU.
 
 ~~~sh

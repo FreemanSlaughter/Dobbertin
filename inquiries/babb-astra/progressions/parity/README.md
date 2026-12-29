@@ -230,7 +230,9 @@ python3 -B verify.py ./parity
 ```
 
 The [verifier](verify.py) runs the transfers through $k=8$ and
-checks the five large entries. For $n=5,7,11,13$ and every unit
+checks the five large entries. It also tests the fourth-moment
+congruence on all 760 unit exponents in dimensions 4 through 9 by
+enumerating partitions and derivative collisions. For $n=5,7,11,13$ and every unit
 step up to sign it independently enumerates the set partitions
 and counts derivative collisions by direct polynomial-basis
 arithmetic. It compares both parities with the transfer output.

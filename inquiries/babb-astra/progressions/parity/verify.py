@@ -9,7 +9,7 @@ if not __debug__:
     raise SystemExit('Run without -O')
 
 # Primitive elements are unnecessary. The verifier checks irreducibility.
-TAILS = {5: 5, 7: 3, 11: 5, 13: 27}
+TAILS = {4: 3, 5: 5, 6: 3, 7: 3, 8: 29, 9: 17, 11: 5, 13: 27}
 CASES = {
     # (n,t): (k, parity)
     (67, 19): (7, 1),
@@ -43,10 +43,8 @@ def field(n):
             d >>= 1
         return z
 
-    # All four test dimensions are prime. X^(2^n)-X factors into
-    # irreducibles of degree 1 and n, and neither linear factor divides.
-    assert power(2, 1 << n) == 2
-    assert modulus & 1 and modulus.bit_count() % 2 == 1
+    # Every nonzero class has an inverse, including in composite dimensions.
+    assert all(power(x, (1 << n) - 1) == 1 for x in range(1, 1 << n))
     return power
 
 
@@ -86,7 +84,23 @@ def partitions(n, degrees):
     return total
 
 
+def all_units():
+    # A check of the general congruence, including exponents outside
+    # the four-term progression family. The transfer is not used here.
+    checked = 0
+    for n in range(4, 10):
+        power = field(n)
+        m = (1 << n) - 1
+        degrees = [d for d in range(1, m) if gcd(d, m) == 1]
+        for d, p in zip(degrees, partitions(n, degrees), strict=True):
+            assert p % 2 == collisions(n, d, power) % 2, (n, d)
+            checked += 1
+    assert checked == 760
+    print('Checked all 760 unit exponents in dimensions 4 through 9.')
+
+
 def main(program):
+    all_units()
     table = {}
     for k in range(1, 9):
         limit = {7: 67, 8: 79}.get(k, 13)
@@ -104,7 +118,7 @@ def main(program):
         assert table[k, n] == (t, p)
         print(n, t, k, p)
     print('n t partitions collisions parity')
-    for n in TAILS:
+    for n in (5, 7, 11, 13):
         power = field(n)
         degrees = [sum(1 << (j*t % n) for j in range(4))
                    for t in range(1, n//2 + 1)]

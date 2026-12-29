@@ -101,3 +101,24 @@ python3 -B check.py --reverse
 ~~~
 
 The second command changes the optimizing objective, so the individual cell contributions can change while the sum stays fixed. As a separate check, a diagonal matrix with entries $a_i$ corresponds to independent plane curves with one line removed. The program checks the product $\prod_i a_i(a_i-1)$ in these examples. These arithmetic checks do not prove the sheaf-theoretic specialization or the geometric component assertions.
+
+## 5. Independent checks and open cases
+
+The [two-site check](volume.py) computes the same Euler numbers without optimizing any allocation. It forms the Minkowski sums directly from vertices, triangulates the convex hull incrementally and computes normalized volumes by coning each boundary simplex to the origin. At each insertion a strictly visible boundary simplex is removed. The ridges appearing exactly once among the removed simplices form the boundary of the visible portion and are joined to the new point. All orientation tests use integer determinants.
+
+On a stratum of dimension $d$, interpolation at $z=0,\ldots,d$ gives the normalized volume polynomial of $z\Delta_0+\Delta_1$. By homogeneity the coefficient of $z^i$ is the mixed volume with multiplicities $i,d-i$ times $\binom di$. Divide by that binomial coefficient and sum over $0<i<d$, then combine strata with their signs. Six instances check the formula against both objective orders, including matrices with zero entries.
+
+The following three cases remain open. For each displayed relation the bound would have to drop to the last column or below. In particular, replacing the cyclic estimate by the separate-box calculation for $(127,11)$ reduces the coefficient from 40,511,358,360,391,537,978 but still leaves a gap of about 25 percent of the new value.
+
+| $n$ | $t$ | $\ell$ | $s$ | $E$ | $\lfloor\sqrt{2^n}\rfloor$ |
+|---:|---:|---:|---:|---:|---:|
+| 83 | 25 | 10 | 1 | 3,426,158,170,138 | 3,109,888,511,975 |
+| 83 | 35 | 7 | 4 | 3,442,667,359,814 | 3,109,888,511,975 |
+| 127 | 11 | 12 | 5 | 17,312,546,290,465,277,692 | 13,043,817,825,332,782,212 |
+
+The second command is optional and takes several minutes.
+
+~~~sh
+python3 -B volume.py
+python3 -B check.py --open
+~~~

@@ -34,11 +34,12 @@ python3 -B short/verify.py
 python3 -B geometry/uniform.py
 ~~~
 
-Recompute the geometric coefficients with the following commands. The first two compare a cyclic transfer calculation with direct polynomial multiplication. The last two use opposite orders for the linear-programming objective in the volume calculation. They can take several minutes.
+Recompute the geometric coefficients with the following commands. The first two compare a cyclic transfer calculation with direct polynomial multiplication. The third checks small examples by independent convex hull triangulation. The last two use opposite orders for the linear-programming objective in the volume calculation. They can take several minutes.
 
 ~~~sh
 python3 -B geometry/flags.py | cmp - geometry/flags.csv
 python3 -B geometry/check.py
+python3 -B newton/volume.py
 python3 -B newton/check.py
 python3 -B newton/check.py --reverse
 ~~~
