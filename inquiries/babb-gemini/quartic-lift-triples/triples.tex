@@ -1,0 +1,448 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Three coinciding positions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Three coinciding positions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Three coinciding positions\par}
+\vspace{5pt}
+{\large\color{teal} A determinant at infinity and two small cyclic configurations\par}
+\vspace{8pt}
+
+Take $n=pm$ and positions modulo $n$
+\[
+                 S=\{0,m,bm,1+cm\}.
+\]
+Use representatives in $[0,n-1]$ and put $d_S=\sum_{i\in S}2^i$.
+We call $S$ APN when $x\mapsto x^{d_S}$ is almost perfect
+nonlinear on $\F_{2^n}$. By scaling the input difference to one,
+this is equivalent to injectivity of
+$x^{d_S}+(1+x)^{d_S}$ on pairs $\{x,1+x\}$.
+
+\begin{theorem}\label{thm:main}
+If $m>8p$ then $S$ fails APN in all the following cases.
+\[
+\begin{array}{ccc}
+\toprule
+p&b& c\\
+\midrule
+5&2&0,1,3\\
+7&2&1,3,4\\
+7&3&0,2,6\\
+9&3&6\\
+11&2&5,6\\
+11&3&5,7,8\\
+13&3&9\\
+13&4&6\\
+\bottomrule
+\end{array}
+\]
+These conclusions also hold after applying any affine
+map $f(j)=rj+s$ of $\Z/p$, $r$ a unit, simultaneously
+to the indices $0,1,b,c$. Thus the positions may be
+$m f(0),m f(1),m f(b),1+m f(c)$, in any order.
+At $p=3$, $b=2$, all $c$ fail APN for every $m\ge2$.
+\end{theorem}
+
+The table allows common factors of $p,m$.
+The first three positions coincide modulo $m$, so their
+restriction together with the fourth has exponent five.
+The table includes the cases in which that restriction
+is APN.
+
+For $p=3$, put $Q=2^m$ and use the norm $N$ from
+$\F_{Q^3}$ to $\F_Q$. In fact a power $x^{2^t}N(x)$
+fails APN for any $t$. Its derivative at $x$ equals
+$N(x)$ whenever $N(x)=N(x+1)$. This condition holds on
+$Q^2+Q$ inputs because $x/(x+1)$ runs through the
+norm-one elements other than $1$. The norm kernel has
+order $Q^2+Q+1$ by cyclicity. Since $Q^2+Q>2Q$, two
+distinct pairs have the same derivative.
+
+\section{The cyclic incidence}
+
+Use $J=\Z/p$ and $K=\overline{\F}_2$. For lists indexed
+by $J$ put
+\[
+ F_i(X)=X_i X_{i+1}X_{i+b}X_{i+c}^2
+         +(1+X_i)(1+X_{i+1})(1+X_{i+b})(1+X_{i+c})^2 .
+\]
+Let $V$ be the incidence in $\A_K^{2p}$ given by the
+$p$ equations $F_i(X)=F_i(Y)$. Write $\T$ for simultaneous
+cyclic left shift and $\Fr$ for coordinatewise squaring.
+
+For the table it suffices to find a geometric irreducible
+component of $V$ of dimension $p$, invariant under $\T$
+and $\Fr$, contained in neither $Y=X$ nor $Y=X+\one$.
+Indeed, the descent and point estimate of
+\cite[Lemma~3]{lifts} apply with degree bound four. We
+spell out why the positions and index here are allowed.
+The two products of degree five cancel in the leading
+degree even when the squared variable coincides with
+another slot. The component therefore has degree at most
+$4^p$ by successive affine B\'ezout. For $Q=2^m$, the
+change of coordinates $X_i=\sum_j\beta_j^{Q^i}x_j$
+for an $\F_Q$-basis $(\beta_j)$ of $\F_{Q^p}$, and
+similarly for $Y$, is invertible by the linearized
+polynomial root bound. It turns $\T^{-1}\Fr^m$ into
+ordinary $Q$-power Frobenius. The component thus descends
+over $\F_Q$ and the two excluded planes remain
+$\F_Q$-affine planes. The projection and curve estimate
+in the cited lemma uses only these facts and
+$Q>\tfrac32(4^p)^4$, which follows from $m>8p$.
+The resulting rational point outside both planes gives
+two lists of successive $Q$-power conjugates. Row zero
+gives the required nontrivial collision. In particular
+primality of the extension index is unnecessary.
+
+All cases of the table in Theorem~\ref{thm:main} are proved by such a
+$\T$- and $\Fr$-stable component. This also explains
+the affine relabelling in the theorem. Applying $f$
+to the four indices gives the same incidence after
+the coordinate permutation $j\mapsto rj$ and the row
+permutation $i\mapsto ri-s$, since
+$(ri-s)+f(j)=r(i+j)$. The component therefore transfers.
+The permutation conjugates a cyclic shift to a generating
+power of it and commutes with squaring. The descent
+argument applies anew to this component for the relabelled
+support.
+
+\section{A chart at infinity}
+
+Take $v=(v_i)_{i\in J}$ with $v_0=1$ and pairwise distinct
+nonzero entries. Use the coordinates
+\begin{equation}\label{eq:chart}
+        X_i=v_i/z,\qquad
+        Y_i=X_i+Z_i,\qquad
+        Z_i=A+B v_i+zU_i,\qquad U_0=U_1=0 .
+\end{equation}
+For $z\ne0$ these coordinates parametrize an open
+isomorphically. The two values $Z_0,Z_1$ recover $A,B$
+since $v_0\ne v_1$.
+
+Let $I_i=\{i,i+1,i+b\}$ and $h=i+c$. In row $i$ write
+$e_1,e_2,e_3$ for the elementary symmetric functions of
+the three $v_j$ with $j\in I_i$. Define a matrix $D(v)$
+with $p$ rows and $p$ columns by
+\[
+  D_{ij}=
+  \begin{cases}
+       e_1+v_j&j\in I_i,\\
+       0&j\notin I_i .
+  \end{cases}
+\]
+In particular $D\one=Dv=0$. Put $H=A^2+A$.
+
+\begin{lemma}\label{lem:initial}
+Multiplying row $i$ of the incidence by $z^2$ gives a
+polynomial equation on the chart. At $z=0$ it becomes
+\begin{equation}\label{eq:res}
+       v_h^2(DU)_i+(v_h^2+e_2)H+(v_h^2 e_1+e_3)B=0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Divide first by the leading product $e_3 v_h^2/z^5$.
+In four formal slots set $T_j=z/v_j$, $W_j=Z_j$ at
+the three ordinary entries, and $T_* = z^2/v_h^2$,
+$W_* = Z_h^2$ at the squared entry. The quotient is
+\[
+ \sum_{\varnothing\ne I\subseteq I_i\sqcup\{*\}}
+       \left(\prod_{j\in I}T_j\right)
+       \left(1+\prod_{j\in I}W_j+
+                      \prod_{j\in I}(1+W_j)\right).
+\]
+The one-slot terms vanish. In degree two, the ordinary
+pairs give zero since
+$\sum_{\{j,k\}\subset I_i}B(1/v_j+1/v_k)=0$.
+Compute the coefficient of $z^3$ and multiply by $e_3 v_h^2$.
+The ordinary pairs give $v_h^2(DU)_i$. The mixed pairs
+give $e_2(H+B^2v_h^2)+B e_3$, since $|I_i|$ is odd.
+The ordinary triple gives $v_h^2(H+B e_1+B^2e_2)$.
+Their sum is~\eqref{eq:res}. Clearing back the leading
+product proves both claims.
+\end{proof}
+
+Temporarily let all $v_i$ vary without normalization.
+Write $M(v)$ for the coefficient matrix in~\eqref{eq:res},
+with columns for $U_2,\ldots,U_{p-1},H,B$ in that order.
+Its determinant $P(v)$ is homogeneous of degree
+$D_0=3p-1$ when nonzero. To see this, the first $p-2$
+columns have degree three, the next has degree two,
+and the last has degree three.
+
+\begin{lemma}\label{lem:large}
+Suppose $P\ne0$ has an irreducible factor over $K$ of degree
+greater than $D_0/2$. Then $V$ has a component as required
+in Section~1.
+\end{lemma}
+\begin{proof}
+This factor is unique and simple. Its hypersurface is
+preserved by squaring since $P$ is binary. It is also
+preserved by cyclic shift. Indeed all choices of an omitted
+pair of $U$ columns give the same rank condition when
+the $v_i$ are distinct, since $\one,v$ span a plane killed
+by $D$ and we may subtract their combination to zero
+any two entries of $U$. The vanishing set of $P$ on
+this open is therefore invariant by shift. Its unique
+high-degree factor meets the open and the other irreducible
+factors have smaller degrees. A cyclic permutation preserves
+degrees.
+
+At a generic point of this hypersurface the $v_i$
+are distinct and nonzero. The matrix $D$ has rank $p-2$
+there. Indeed one of its minors of order $p-2$ is a
+nonzero polynomial, since otherwise $P$ would vanish
+identically. That minor has degree $p-2$ and hence does
+not vanish identically on the high-degree hypersurface.
+The first $p-2$ columns of $M$ are consequently
+independent. Since the factor is simple, the gradient
+of $P$ is nonzero generically on it. Some partial of the
+factor is nonzero by perfection of $K$, and its degree
+is smaller than the factor's degree. Thus $M$ has rank
+$p-1$ by the adjugate formula. These statements persist
+when we normalize $v_0=1$ on this homogeneous chart.
+In particular some derivative in the remaining coordinates
+is nonzero by Euler's identity at $P=0$.
+
+Construct an irreducible family in the fiber $z=0$
+over this normalized open. The kernel line of $M$
+projects nontrivially to the $H,B$ coordinates.
+If $H$ is nonzero on the generic line, take $A$ free
+with $A^2+A\ne0$ and recover $B,U$ by scaling the
+kernel vector to $H=A^2+A$. Otherwise take $A=0$ and
+$B$ free nonzero and recover $U$. These prescriptions
+are rational on a dense open by the rank conditions.
+In neither case is $Z=A\one+Bv$ identically $\mathbf0$
+or $\one$ on the family.
+
+At a generic point of this family the differential of
+\eqref{eq:res} in $U,A,B$ has rank $p-1$, since $dH=dA$.
+An additional $v$ derivative gives full rank. Indeed the
+adjugate of $M$ is a nonzero multiple of the column of
+the chosen kernel vector times a left kernel row.
+Differentiating the determinant in a direction where
+its derivative is nonzero shows that the derivative of
+the matrix times that vector is outside its image.
+
+Thus the $p$ transformed equations give a smooth point
+of dimension $p$ in the full chart and a smooth point
+of dimension $p-1$ after setting $z=0$. There is a
+unique component through this family, and it meets
+$z\ne0$ by dimension. Its image there gives, by closure,
+a component of $V$ since \eqref{eq:chart} is an open
+isomorphism. It avoids containment in both sections
+by the nontrivial $Z$ at $z=0$.
+
+It remains to check stability in the normalized chart.
+Under the shift set $v'_i=v_{i+1}/v_1$ and $z'=z/v_1$.
+Write $U_{i+1}=a'+b'v_{i+1}+U'_i/v_1$ with $U'_0=U'_1=0$.
+This is regular because $v_1\ne v_2$. The new parameters
+are $A'=A+za'$ and $B'=v_1(B+zb')$.
+These formulas give an automorphism even at $z=0$ by
+the corresponding inverse relabelling. The transformed
+equations rotate up to the factor $1/v_1^2$, by their
+construction at $z\ne0$ and then by polynomial identity.
+On the special fiber $A'=A$, $B'=v_1 B$. Thus the family
+just selected is preserved generically, whether $H$ or
+$B$ is the free scaling coordinate. Squaring also preserves
+the family by uniqueness of the factor and the same
+rational prescriptions. Uniqueness of the component
+through it proves both stabilities upstairs and hence on
+$V$.
+\end{proof}
+
+\section{Two line tests}
+
+We prove the hypothesis of Lemma~\ref{lem:large} by
+small univariate certificates. Work in
+$F=\F_2[\xi]/(\xi^6+\xi+1)$, of order $64$.
+For $\alpha,\beta\in F^p$ restrict $P$ to the line
+$v=\alpha+T\beta$.
+
+\begin{lemma}\label{lem:lines}
+Suppose two nonzero line restrictions have irreducible
+factors in $F[T]$ of respective degrees $r,s>D_0/2$
+with $\gcd(r,s)=1$. Then $P$ has an irreducible factor
+over $K$ of degree greater than $D_0/2$.
+\end{lemma}
+\begin{proof}
+A factor of degree $r$ on the first line comes from an
+irreducible factor $f$ of $P$ over $F$ of degree at
+least $r$, since restriction does not increase degree.
+The second line must use the same $f$ because two such
+factors would exceed the degree budget. Also $f$ has
+multiplicity one.
+
+The absolutely irreducible factors of $f$ form one orbit
+under $64$-power Frobenius by irreducibility over $F$,
+and are simple since $F$ is perfect. A root of the
+degree-$r$ factor is simple in the whole restriction by
+$r>D_0/2$ and separability. It therefore belongs to just
+one of the geometric factors. Frobenius to the $r$-th
+power fixes the root, hence that factor. The orbit length
+divides $r$, and likewise $s$, so it is one.
+\end{proof}
+
+For the following rows the displayed pairs of degrees
+are certified by \path{lines.csv}.
+\[
+\begin{array}{ccc|cc@{\qquad}ccc|cc}
+\toprule
+ p&b&c&r&s &p&b&c&r&s\\
+\midrule
+ 5&2&0&9&10   &11&2&5&27&26\\
+ 5&2&3&10&11  &11&2&6&27&26\\
+ 7&2&3&14&13  &11&3&5&31&25\\
+ 7&2&4&15&13  &11&3&7&31&20\\
+ 7&3&0&15&11  &11&3&8&24&23\\
+ 7&3&2&11&12  &13&3&9&35&22\\
+ 7&3&6&18&13  &13&4&6&26&25\\
+ 9&3&6&15&16  &&&&&\\
+\bottomrule
+\end{array}
+\]
+Each certificate gives $\alpha,\beta$, a monic polynomial
+$g$ of the indicated degree $r$ or $s$, and a nonzero
+cofactor $h$. The verifier checks $\deg(gh)\le D_0$
+and tests $P(\alpha+T\beta)=g(T)h(T)$ at $D_0+1$
+distinct arguments in $F$. This proves the identity since
+$D_0\le38<64$. It verifies the determinant by expanding
+one row at a time over subsets of columns. For $g$ of
+degree $a$ it checks
+\[
+ T^{64^a}=T\bmod g,\qquad
+          \gcd(T^{64^j}+T,g)=1\quad(1\le j\le a/2).
+\]
+These tests suffice since a reducible polynomial has a
+factor of degree at most half its degree. This proves
+the fifteen cases by Lemmas~\ref{lem:lines}
+and~\ref{lem:large}.
+
+\section{Two configurations in the zero fiber}
+
+Consider $(b,c)=(2,1)$ for $p=5,7$. Reindex the rows
+so that
+\[
+  F_i(X)=X_{i-1}X_i^3 X_{i+1}
+                 +(1+X_{i-1})(1+X_i)^3(1+X_{i+1}).
+\]
+Every binary cyclic list with no three equal consecutive
+entries makes all rows zero. Two such lists differing
+at just one bit are joined by an affine line of solutions
+of $F_i=0$. Indeed, in an affected triple the two unchanged
+entries must differ. At a binary list the derivative row
+is a unit in the minority column if the minority entry
+is at an end, and zero if it is in the center. This follows
+by differentiation, using the third power at the center.
+
+\subsection{Five positions}
+
+Let $L_i^\epsilon$ be the affine line whose entries starting
+at index $i$ are
+\[
+                   t,\epsilon,1+\epsilon,\epsilon,1+\epsilon
+                           \qquad(\epsilon\in\F_2).
+\]
+Every triple contains both bits among its fixed entries.
+At a generic point of this line the derivative rows at
+$i-1,i,i+1$ are independent. For $\epsilon=0$ the first
+and last are units in columns $i-2,i+2$ times $t,1+t$
+respectively. The middle row has entries $(1+t)^3,t^3$
+in columns $i-1,i+1$. Complementing all entries gives
+the other case. At $t=\epsilon$ the two independent rows
+are those at $i,i+1$. This binary point is on
+$L_{i+1}^{1+\epsilon}$ as well.
+
+Take the irreducible products
+\[
+                   L_i^\epsilon\times L_{i+3}^\mu
+                         \qquad(\epsilon,\mu\in\F_2).
+\]
+Change the first factor to $L_{i+1}^{1+\epsilon}$,
+retaining a generic point of the second. At the common
+binary endpoint of the first factors, the two independent
+rows at $i,i+1$ are complemented by three independent
+rows at $i+2,i+3,i+4$ from the second list. The latter
+list has zero derivative rows at $i,i+1$, so the full
+Jacobian has rank five. Thus both products lie on the
+same unique geometric component of dimension five.
+
+Next change the second factor to $L_{i+4}^{1+\mu}$.
+At the binary junction of the second factors rows
+$i+3,i+4$ are complemented by $i,i+1,i+2$ from the
+first list, again giving full rank. Iterating these
+two changes twice identifies the component with its
+translate by two positions. This generates all shifts.
+The product families are defined over $\F_2$, so their
+unique component is also preserved by squaring.
+The independent free entries exclude both sections.
+
+\subsection{Seven positions}
+
+Take the lists in increasing index order
+\[
+                         X=1001001,\qquad Y=1001101 .
+\]
+Change these bits successively, using zero-based indices,
+\[
+                 X_2,\ X_0,\ X_5,\ X_3,\ Y_4,\ Y_2,\ Y_0,\ Y_5 .
+\]
+The resulting lists are the simultaneous left shift.
+At all nine vertices both lists have no three equal
+consecutive entries, and the concatenated derivative rows
+have binary rank seven. The verifier checks these statements
+by evaluating all derivative entries of the two products
+directly and by binary elimination. The eight lines between
+the successive points therefore lie on a common geometric
+component of dimension seven, by uniqueness at each smooth
+vertex. This component is preserved by shift, and by squaring
+since the initial vertex is binary. The initial lists are
+neither equal nor complementary. This proves the last case
+of Theorem~\ref{thm:main}. \hfill$\square$
+
+\small
+\begin{thebibliography}{9}
+\bibitem{lifts}
+\emph{Lifts of the Kasami support 57},
+companion draft in \path{quartic-kasami-lifts/}.
+\end{thebibliography}
+\end{document}
