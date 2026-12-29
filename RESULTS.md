@@ -58,6 +58,8 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [Local intersections](paths/) proves density one for shift stability in each fixed order $\ell\ge3$, counting both presentations and distinct ratios with odd constant terms. For connected graphs the exceptions lie on a list of two-dimensional affine planes in the coordinates of $1/(R-1)$. The [refined count](paths/sharper.tex) gives $O_\ell(B^4)$ distinct exceptions with a connected graph in a box of height $B$. The cubic test covers 980,970 of the earlier 993,908 classes. [Translated intersections](paths/translates.tex) and additive coordinates cover a further 8,797. [Theorem 13](paths/tied.tex) adds 1,322, bringing local coverage to 991,089 of the 993,908 classes. The [calculator](paths/cubic_test.py) applies the sufficient tests to a supplied ratio.
 * [Critical surfaces](tropical/) gives a second cubic density argument via valuations and a description of the generic critical fiber of the quotient map.
 * [Cubic exceptions to the local test](cubic-search/) certifies 2,879 further classes outside the earlier cubic box by 17,040 regular collision records in prime dimensions through 41.
+* [Cubic ratios at a short return](short/) replaces both comparison conditions by a count of equal ramification invariants when $m<eh$, $xy\ne0$ and the nonzero weights have different signed odd parts among them. This covers 603 of the earlier 2,819 residual cases, including 340 double failures.
+* [Residual cubic search](residuals/) targets a further 16,686 classes outside both earlier samples. All 16,686 have prime product certificates. The short return theorem independently covers 3,451 of them.
 
 ## Two gaps in a general proof
 

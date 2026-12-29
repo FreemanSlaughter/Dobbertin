@@ -51,6 +51,8 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Quadratic proof audit](quadratic-audit/) | Signed critical fibers, simultaneous specializations and a short independent certificate | [Checks](quadratic-audit/) |
 | [Cyclic grids](grids/grids.pdf) | Two simultaneous specialization tests in every fixed order, including a cubic congruence test | [Files](grids/) |
 | [Local intersections](paths/paths.pdf) | Density one for shift stability in every fixed order at least three, with explicit cubic tests | [Files](paths/) |
+| [Cubic ratios at a short return](short/short.pdf) | Repeated ramification invariants, including 340 double failures in the earlier box | [Files](short/) |
+| [Residual cubic search](residuals/) | 16,686 additional stable ratios including 2,638 double failures | [96,204 records and verifier](residuals/verify.py) |
 | [Critical surfaces](tropical/tropical.pdf) | Second proof of cubic density one by specializing to a binomial divisor | [Files](tropical/) |
 | [Cubic exceptions to the local test](cubic-search/) | 2,879 further stable classes beyond the earlier box | [17,040 records and verifier](cubic-search/check.py) |
 

@@ -1,0 +1,22 @@
+Groups and obstructions [(('D', 'double'), 1848), (('D', 'link'), 1625), (('D', 'whole'), 581), (('D', 'zero'), 11842), (('M1', 'double'), 548), (('M2', 'double'), 93), (('P1', 'double'), 149)]
+Distinct classes 16686 maximum threshold 99696933348
+Dimension nine gives a factor of three for 13862 classes.
+n records uses list_skips reversed neither_unit nonunit_difference remaining
+5 5 3154 13439 508 0 93 16686
+7 49 6745 9941 140 0 0 16686
+11 1687 14633 2032 887 21 0 16686
+13 5921 15803 883 18 0 0 16686
+17 12980 16559 127 0 0 0 16684
+19 15220 16656 28 0 0 0 16672
+23 16416 16658 14 367 0 0 16559
+25 13314 13364 8 27 0 93 16333
+29 16327 16327 5 64 1 0 11570
+31 11564 11564 6 0 0 0 2610
+37 2609 2609 1 15 0 0 108
+41 108 108 0 0 0 0 4
+  Remaining (1, 16, 0) (1, 16, -2) zero 144259115 275366724
+  Remaining (1, 0, 32) (1, 0, 16) zero 531543639 8590524420
+  Remaining (43, 22, 11) (11, 22, 11) double 1249621165 2093497956
+  Remaining (65, 0, -24) (1, 0, -24) zero 62577182955 65435402626
+43 4 4 0 0 0 0 0
+Verified 96204 ordinary records. Every prime product reached its threshold.
