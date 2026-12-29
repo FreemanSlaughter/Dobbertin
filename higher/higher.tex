@@ -1,0 +1,302 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Higher fractional shifts}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Higher fractional shifts}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Higher fractional shifts\par}
+\vspace{5pt}
+{\large\color{teal} Component tests in five coefficient boxes\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+We test the permutation criterion for irrational ratios in five
+coefficient boxes. A sample in dimension nine can contribute even
+when the fractional Frobenius is not defined there. This is useful
+for orders three and six, where direct specialization misses every
+power of three. The enumeration uses distinct ratios up to inversion.
+Different coefficient vectors representing the same ratio are
+counted only once within each order.
+
+\section{A test without a coprimality condition}
+Let $\theta=2^{1/\ell}$ and take $P,Q\in\mathbb Z[T]$ with odd
+constant terms and $P(\theta)\ne Q(\theta)$. We recall the image
+torus~\cite{periods}. For $x\in \mathbb G_m^\ell$ put
+$x_{i+\ell}=x_i^2$ and $(Dx)_i=x_{i+1}$. The image $Y$ is
+parametrized by $F(x)$ with lists $P_i(x),Q_i(x)$, where
+$R_i(x)=\prod_j x_{i+j}^{r_j}$ for $R=\sum r_j T^j$.
+Write $d_Y$ for the ordered degree of $(u,v)\mapsto u+v$ on $Y^2$.
+Two different unordered pairs from $Y$, with the same sum and
+different slopes $u_i^P/u_i^Q,v_i^P/v_i^Q$ within the first pair in
+each row, will be called a regular collision. Four points are
+automatically distinct if the second pair also has distinct slopes.
+
+\begin{lemma}
+Suppose a nonempty list of distinct odd primes $p$ has, for each
+member, a regular collision of four distinct points all fixed by
+$D^{p^a}$ for some positive $a$. If their product reaches $d_Y/2$,
+there is a shift-stable geometric component of $U_3$ of~\cite{periods}.
+No condition on $\gcd(p,\ell)$ or on the specialized denominator is
+required.
+\end{lemma}
+\begin{proof}
+Dividing the four points by the last gives a point of the smooth
+collision space $V$ of~\cite{periods}, fixed by the same shift power.
+Its geometric component is unique. If there is no stable component
+then the period of this component is a positive power of $p$ strictly
+greater than one. By the cyclic quotient argument of~\cite{periods}
+on $Y$, all periods divide $2k$ for a single $k\le d_Y/2-1$.
+Every prime in the list divides $k$, a contradiction. The lifting
+proposition at the one-step shift gives the assertion on $U_3$.
+\end{proof}
+
+\subsection{The factor of three in dimension nine}
+Assume $3\mid\ell$, $9\nmid\ell$ and write
+$v\in\{1,2\}$ for the inverse of $\ell/3$ modulo three.
+Take $x_0,x_1,x_2\in\F_8^*$ freely and put
+$x_{i+3}=x_i^{2^v}$. These lists satisfy both $x_{i+\ell}=x_i^2$
+and $D^9x=x$. The additive exponent lists for the three initial
+entries, in a fixed generator of $\F_8^*$, lie in $\F_7^3$.
+The shift in exponent coordinates is the operator
+$(z_0,z_1,z_2)\mapsto(z_1,z_2,2^v z_0)$. Its minimal polynomial
+is $T^3-2^v$, irreducible since neither $2$ nor $4$ is a cube
+modulo seven.
+
+Suppose the image of $Q$ in $K_v=\F_7[T]/(T^3-2^v)$ is nonzero.
+Then its action on the three exponent coordinates is invertible
+and the $P$ list is obtained from the $Q$ list by the operator
+$P/Q\in K_v$. To look for collisions it suffices to check the three
+initial rows, because the others are obtained by conjugation.
+We may interchange numerator and denominator if only $P$ is nonzero.
+
+\begin{proposition}
+For each of the two choices of $v$, precisely $288$ of the $343$
+operators in $K_v$ yield two distinct unordered pairs on the indicated
+graph with equal sums and distinct slopes in every row within both
+pairs.
+\end{proposition}
+\begin{proof}[Finite calculation]
+The routine \texttt{nine} in \texttt{verify.cpp} uses $\F_8$ with
+modulus $X^3+X+1$ and generator $X$. For each operator, form its graph
+on all triples of nonzero entries. For every unordered pair whose
+slopes differ in each row, record its six-coordinate sum in an
+eighteen-bit word. A repeated word gives the desired collision.
+The routine counts operators with a repetition.
+\end{proof}
+
+
+\section{Testing a box}
+Write $B$ for the maximum absolute coefficient and $L$ for the
+maximum sum of absolute coefficients, each applied to both $P$
+and $Q$ of degree below $\ell$. Require odd constants throughout.
+We use the standard list in~\cite{cutoff}, allowing inversion. For
+irrational ratios, the fixed-formula entries in the list are
+\[
+ 1+\theta^j,\qquad 1-\theta^j+\theta^{2j}\quad (j>0),\qquad
+ 1+3\sqrt2\ (2\mid\ell),\qquad
+ 1+2^{1/4}-\sqrt2\ (4\mid\ell).
+\]
+Conditions on individual dimensions are omitted for this test.
+The finite statement concerns the existence of a stable component.
+At a small prime a nonstandard formula can have an APN specialization.
+
+\paragraph{Distinct ratios.}
+Enumerate all allowed coefficient lists with positive constant.
+For a pair of different lists take both signs of their quotient.
+This suffices up to inversion. Discard the rational quotients.
+Express each orientation as a vector of integral coefficients in
+the power basis and one common positive denominator, dividing out
+the gcd. Use the lexicographically smaller orientation as a key.
+The list test is exact on these keys. Indeed an entry must have
+denominator one in at least one orientation. For an integral value
+$Z=\sum_i z_i\theta^i\ne1$ the only possible Gold or Kasami index is
+\[
+           j=\min_i \{i+\ell v_2(z_i-[i=0])\}.
+\]
+The valuation of zero is taken as infinity. This follows by reducing
+modulo $\theta$ and using the distinct residues of these valuations
+modulo $\ell$ and the identity $\theta^\ell=2$.
+
+\paragraph{Complementary determinants.}
+Write $M_R$ for the multiplication matrix on row vectors in the power
+basis and $N_R=\det M_R$, here with sign. Let $U$ be the vertical stack
+of $M_P,M_Q$ and let $g$ be the gcd of its maximal minors.
+The sufficient product threshold by~\cite{periods} is
+\[
+                  W=\frac{1}{2g^2}\sum_{|S|=\ell}
+                          |\det U_S\det U_{S^c}|.
+\]
+For implementation select rows $I$ of $M_P$ and the complement of
+rows $J$ of $M_Q$, with $|I|=|J|=j$. The signed determinant up to a
+row sign is
+\[
+  N_Q\det (M_{P/Q})_{I,J},
+\]
+by right multiplication by $M_Q^{-1}$. Its complement is obtained
+by exchanging $P,Q$ and $I,J$. Thus only $j\le\ell/2$ is needed,
+counting a second copy if $2j<\ell$. These determinants can be
+computed in integers by using $M_{N_Q P/Q}$ and dividing the
+$j$-row determinant by $N_Q^{j-1}$ for $j>0$. In particular all
+two-row minors of $M_{N_Q P/Q}$ are divisible by $N_Q$, which
+allows exact division inside the three-row expansion as well.
+
+Simultaneous cyclic rotation of $I,J$ leaves the product of absolute
+minors unchanged. Multiplication by $\theta$ on the right has
+determinant of absolute value two, shifting the rows and multiplying
+the wrapped rows by two. The two complementary lists together
+have exactly two wraps. The individual absolute minors therefore
+change only by powers of two. As $g$ divides the odd integer $N_P$,
+one representative of each rotation orbit suffices for computing
+$g$, and we use the orbit size in the sum for $W$.
+
+For the boxes below, every maximal minor, including the coefficients
+of $N_Q P/Q$, has absolute value at most $(2B\sqrt{\ell})^\ell<120000$
+by Hadamard. The coefficients in the matrices used for the
+three-row expansions are therefore below $240000$ in absolute value.
+Even before exact division the six products of three entries are
+bounded in total by $6\cdot240000^3<2^{63}$. The raw complementary
+sum has fewer than $2^{14}$ terms. Thus signed 64-bit arithmetic
+suffices for those computations.
+
+\paragraph{Ordinary samples.}
+For $n=p^a$ coprime to $\ell$ take $\rho=2^{[\ell^{-1}]_n}$ and
+$e=P(\rho)/Q(\rho)\bmod(2^n-1)$ when the denominator is a unit,
+allowing interchange of $P,Q$ separately at each sample. Use the
+positive representative. Swapping the two lists preserves the
+collision problem. A certificate gives $x,y\in\F_{2^n}$ with the
+four inputs $x,x+1,y,y+1$ nonzero and distinct, satisfying
+\[
+ x^e+(x+1)^e=y^e+(y+1)^e,\qquad
+ \#\{z^{e-1}:z\in\{x,x+1,y,y+1\}\}>1.
+\]
+Place two unequal slopes in the first pair. The equality of the
+four-term sum survives this re-pairing, and conjugation gives the
+other rows, so these are witnesses for the lemma by~\cite{periods}.
+Here if two slopes in the new second pair coincide there is still
+no problem since the four points are distinct.
+
+We reuse the binary field representation and witnesses
+of~\cite{projective} and add a separate file of new records.
+Each row has the form $(n,k,x,y)$ with $k$ the least cyclic rotation
+of the binary exponent. The equal-sum check is made at $k$, since
+it is invariant under output Frobenius. The slope check is always
+at the original $e$ when $\gcd(e-1,2^n-1)>1$, and otherwise follows
+from distinctness. All moduli are checked for irreducibility by
+squaring and gcd tests. Each prime enters the running product at
+most once.
+
+
+\section{Results}
+\begin{theorem}
+Every nonstandard irrational ratio in each of the following boxes
+has a shift-stable component. The column $A$ counts those surviving
+the projection order restriction explained below.
+\[
+ \begin{array}{rrrrrr}
+ \toprule
+ \ell&B&L&\text{Standard}&\text{Nonstandard}&A\\
+ \midrule
+ 3&8&24&12&993908&84647\\
+ 4&3&12&11&352053&230476\\
+ 5&2&5&12&53616&7224\\
+ 6&1&6&7&48587&2190\\
+ 7&1&3&9&4791&980\\
+ \bottomrule
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}[Computer-assisted proof]
+The verifier performs the enumeration above and directly checks
+the certificates before using them. The dimension-nine triple test
+provides an initial factor of three for $836690$ cubic classes and
+$40859$ sextic classes. The ordinary samples use the dimensions
+coprime to $\ell$ in
+\[
+ 7,9,11,13,17,19,23,25,27,29,31,37,41.
+\]
+For every nonstandard class the prime product reaches $W\ge2$,
+and the lemma proves the assertion. The input files, build commands
+and intermediate counts are supplied alongside this draft.
+\end{proof}
+
+\paragraph{Two late cubic certificates.}
+Among the cubic classes, the supplied witnesses leave $4900$
+classes after $n=29$, then $29$ after $31$ and two after $37$.
+These last two representatives have
+\[
+\begin{array}{lrr}
+\toprule
+ P/Q & \text{Product through }37&W\\
+\midrule
+(1+7T-8T^2)/(1+3T-4T^2)&107445&528900\\
+(1+8T^2)/(1-2T+8T^2)&4933247&17658276\\
+\bottomrule
+\end{array}
+\]
+At $n=41$ take the reciprocal orientation in both cases.
+The exponents are $978305555513$ and $68652400609$, respectively.
+In the field with modulus $X^{41}+X^3+1$, use the following
+derivative inputs in binary coefficient notation with the constant
+coefficient in the low bit.
+\[
+  (19672399960,1471954681048),\qquad
+  (381681732,5526822912).
+\]
+These records supply the missing factor $41$ for each class. The
+number of classes remaining at an intermediate stage refers to
+the given witnesses only.
+
+The difficult cases include ratios whose projection orders
+cannot exclude the conference matrix obstruction of~\cite{orbitals}.
+To measure this issue we count a class in $A$ if every prime
+$p\ge\max(5,\ell)$ dividing $(|N_P|/g)(|N_Q|/g)$ has
+\[
+ v_2(\operatorname{ord}_p(2))=\max(0,2-v_2(\ell)).
+\]
+This includes cases without any prime to check. The condition in
+\cite{orbitals} is necessary under double transitivity and unordered
+degree at least three for failure of stability. We assume neither
+hypothesis in the search. All $1452955$ classes counted across orders, including the $325517$ in $A$,
+receive certificates by the same product argument.
+
+The conclusion concerns formulas, and yields eventual exclusion of
+APN in admissible dimensions with unit denominator by~\cite{periods}.
+It does not decide every individual exponent in small dimensions.
+
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components},
+\texttt{periods/periods.tex}, cyclic quotient and image torus.
+\bibitem{cutoff} F. Slaughter, \emph{A sharp cutoff for standard powers},
+\texttt{cutoff/cutoff.tex}, number-field test.
+\bibitem{projective} F. Slaughter, \emph{Quadratic ratios and secant degrees},
+\texttt{projective/projective.tex}, field arithmetic and witnesses.
+\bibitem{orbitals} F. Slaughter, \emph{Symmetry of the secant test},
+\texttt{orbitals/orbitals.tex}, projection primes.
+\end{thebibliography}
+\end{document}
