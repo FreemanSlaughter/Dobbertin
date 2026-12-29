@@ -1,0 +1,31 @@
+# Stability for almost all quadratic ratios
+
+Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+
+[Draft](quadratic.pdf) · [Source](quadratic.tex) · [Finite checks](search.tex) · [Collision witnesses](intersection.csv)
+
+For irrational ratios (a + b√2)/(c + d√2) with a,c odd, the proportion admitting a shift-stable component tends to one. This holds by the [primitive quadratic height](../projective/) up to inversion, separately for each sign, and for the coefficient boxes specified in Theorem 1. The field-size threshold for excluding APN powers depends on the formula. No conclusion on the density of APN exponents in a single field follows from this limit.
+
+Theorem 2 is an explicit sufficient test. The proof separates one critical curve by its orders of vanishing and extracts a doubly transitive local action on a set of unordered sheets. If that action is only a transposition, the shift could interchange two matchings within blocks of size two. An intersection of the critical curves prevents this. This argument allows arbitrarily many other orbits. The [negative-ratio theorem](../negative/) gives a separate bound on their number under a sign hypothesis.
+
+## Reproduction
+
+From this directory, keep assertions enabled and run
+
+```sh
+sha256sum -c SHA256SUMS
+g++ -std=c++17 -O3 -Wall -Wextra test.cpp -o /tmp/quadratic-test
+/tmp/quadratic-test | cmp - counts.csv
+python3 -B hunt.py
+```
+
+The columns of [counts.csv](counts.csv) give the height bound, real sign, number passing, and counts failing first at conditions 1, 2, 3, 4. This is one pass on the canonical representative up to inversion. The test is sufficient only. It certifies 1,799,596 of the 3,523,020 nonstandard classes through height 1,024. The [earlier census](../projective/) verifies all those classes by another method.
+
+The Python script independently checks 9,273 witnesses for 1,136 larger ratios where the critical intersection is missing. It imports the degree formula and field arithmetic from the projective directory. In the records n,u,v,e,x,y the ratio is (u+(v+1)√2)/(u+v√2), e is its exponent at n, and x,y give the colliding derivative pairs. Field elements are binary coefficient vectors, constant term first in the low bit. To regenerate on x86 with carryless multiplication, compile the [existing finder](../intervals/hunt.cpp) and pass its path to the script. Regeneration rewrites the CSV.
+
+```sh
+g++ -O3 -march=native -std=c++20 ../intervals/hunt.cpp -o /tmp/quadratic-hunt
+python3 -B hunt.py /tmp/quadratic-hunt
+```
+
+Rebuild the draft with three runs of `pdflatex quadratic.tex`. These computations check finite examples only. The geometric and density proofs need independent review.

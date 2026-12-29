@@ -46,6 +46,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Walsh residues and the APN test](walsh/walsh.pdf) | Formal code distributions, a low-bit inequality and 4,895 exclusions in two valuation ranges | [Files](walsh/) |
 | [Negative quadratic ratios](negative/negative.pdf) | Orbit bound by coefficient contents and pointwise stability for coprime coefficient pairs | [Files](negative/) |
 | [Higher fractional shifts](higher/higher.pdf) | 1,452,955 nonstandard classes in orders three through seven | [Files](higher/) |
+| [Stability for almost all quadratic ratios](quadratic/quadratic.pdf) | Density one for both signs and an integer criterion allowing arbitrarily many orbits | [Files](quadratic/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 
