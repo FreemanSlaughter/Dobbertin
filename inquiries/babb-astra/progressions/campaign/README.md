@@ -83,6 +83,19 @@ We reran both source verifiers, including 30,880 augmented minors for
 the square calculation and 2,085,595 nonzero minors for $(103,19)$.
 The [local check](lifts.py) verifies the arithmetic. Both results use the cited geometry.
 
+We also extended the joint-power evaluator beyond the original
+$m=\ell+|R|\le14$ cap through $m=16$ (with exact signed 128-bit
+transfer sums) across the remaining open pairs. Selecting all eligible
+wrap rows reduces the ratios $B/2^{n/2}$ substantially without crossing
+one: $(103,12)$ at $(9,5)$ reaches $1.2364$ ($m=14$, $1{,}288{,}360$
+minors), $(101,18)$ at $(6,7)$ reaches $1.3879$ ($m=12$), $(109,40)$ at
+$(11,4)$ reaches $1.4241$ ($m=15$, $4{,}225{,}334$ minors), $(89,12)$
+at $(7,5)$ reaches $1.4441$ ($m=12$), $(109,25)$ at $(13,2)$ reaches
+$1.8098$ ($m=15$, $8{,}028{,}379$ minors), and $(113,15)$ at $(8,7)$
+reaches $1.8438$ ($m=14$, six of seven wrap rows). Further geometric
+exclusions therefore require a sharper lift (such as combining joint
+powers with cancelled-corner clipping).
+
 ## Reproduction
 
 The independent verification uses Python 3.10 or later. Run from
