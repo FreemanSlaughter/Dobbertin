@@ -12,11 +12,12 @@ using std::gcd;
 using std::abs;
 struct Vec {I x,y;};
 I two(I n) {assert(n);return n & -n;}
-int test(I a,I b,I c,I d,bool sharp) {
+int test(I a,I b,I c,I d,bool sharp,bool exact=false) {
     I A=a*a-2*b*b, C=c*c-2*d*d, E=a*c-2*b*d, D=a*d-b*c;
     assert(a%2 && c%2 && D && gcd(gcd(A,C),gcd(E,D))==1);
     I h=gcd(a-c,2*(b-d)),h0=gcd(a-c,b-d);
-    if (abs(A+C-2*E)<=h0*h || A==E || E==C) return 1;
+    if (A==E || E==C) return 1;
+    if (abs(A+C-2*E)<=h0*h && (!exact || two(E-C)==2 || two(D)==1)) return 1;
     I n[]={(A-E)/h,(E-C)/h,2*D/h};
     assert(n[0]*h==A-E && n[1]*h==E-C && n[2]*h==2*D);
     Vec rows[]={{c,2*d},{-a,-2*b},{d-b,c-a}};
@@ -37,7 +38,7 @@ int test(I a,I b,I c,I d,bool sharp) {
             k=std::max(k,two(n[i]-n[j]));
         }
     }
-    for(int S=1;S<8;++S){
+    if(!exact) for(int S=1;S<8;++S){
         Vec Z={0,0};
         for(int i=0;i<3;++i)if(S>>i&1){Z.x+=rows[i].x;Z.y+=rows[i].y;}
         if (__int128(2)*W.x*Z.x==__int128(W.y)*Z.y) return 3;
@@ -50,6 +51,17 @@ int test(I a,I b,I c,I d,bool sharp) {
         if(!r)return 0;
         for(int i=0;i<3;++i) for(int j=i+1;j<3;++j)
             if(1+two(n[j]-n[i])!=r*n[i])return 0;
+        if(exact){
+            I common=0;
+            for(I z:n){
+                I t=r*z-1;
+                if(t<2||two(t)!=t)return 0;
+                I index=0;
+                while(t>1){t/=2;++index;}
+                common=gcd(common,index);
+            }
+            if(common==1)return 0;
+        }
         return 4;
     }
     return M>gcd(W.x,W.y)*(1+k)?0:4;
@@ -64,9 +76,12 @@ bool standard(I a,I b,I c,I d,I bound){
     return false;
 }
 int main(int argc,char**argv){
-    bool sharp=argc==2 && std::string_view(argv[1])=="--sharp";
+    bool exact=argc==2 && std::string_view(argv[1])=="--exact";
+    bool sharp=exact || (argc==2 && std::string_view(argv[1])=="--sharp");
     if(argc!=1&&!sharp) return 2;
     assert(test(9,-1,-27,71,true)==4);
+    assert(test(9,-1,-27,71,true,true)==4);
+    assert(test(53,-86,1867,-2807,true,true)==4);
     assert(test(9,-1,-27,71,false)==4);
 #ifdef NDEBUG
     return 2;
@@ -83,7 +98,8 @@ int main(int argc,char**argv){
                 if(!D||std::max(2*D*D,E*E)>B*B||abs(A)<C)continue;
                 if(abs(A)==C&&D*E<=0)continue;
                 if(gcd(gcd(A,C),gcd(D,E))!=1) continue;
-                int answer=test(a,b,c,d,sharp);
+                int answer=test(a,b,c,d,sharp,exact);
+                if(exact && answer) assert(test(a,b,c,d,true)!=0);
                 if(sharp && answer) assert(test(a,b,c,d,false)!=0);
                 if(standard(a,b,c,d,B)){
                     assert(answer);

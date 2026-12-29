@@ -12,6 +12,8 @@ Theorem 2 is an explicit sufficient test. [Theorem 6](sharp.tex) strengthens it 
 
 The [exception theorem](goldexception.tex) gives the exact generic inverse-pair count under its hypotheses. Extra pairs occur precisely when the three odd parts have a common sign and multiplying their absolute values by one odd number makes all three Gold exponents with a common divisor greater than one in their binary positions. The two examples have two and six inverse pairs. Both are stable. The second, at height 383,853, has ten field witnesses in the paper.
 
+[The final corollary](directions.tex) drops the determinant test and only needs an intersection when the local action has size two. It certifies 3,255,278 classes in [the same census](exact.csv). Its last three columns record the first failure for the absolute odd parts, the unused determinant test, and extra pairs. The option name refers to the inverse-pair count. All these stability criteria are sufficient only.
+
 ## Reproduction
 
 From this directory, keep assertions enabled and run
@@ -21,6 +23,7 @@ sha256sum -c SHA256SUMS
 g++ -std=c++17 -O3 -Wall -Wextra test.cpp -o /tmp/quadratic-test
 /tmp/quadratic-test | cmp - counts.csv
 /tmp/quadratic-test --sharp | cmp - sharp.csv
+/tmp/quadratic-test --exact | cmp - exact.csv
 python3 -B hunt.py
 python3 -B goldexception.py
 ```

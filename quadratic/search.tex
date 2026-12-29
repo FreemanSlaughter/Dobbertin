@@ -39,6 +39,25 @@ odd parts $(5,257,17)$ occur at $P=9-\theta$, $Q=-27+71\theta$.
 The code checks that each new failure was also a failure of the
 original test.
 
+Finally \texttt{--exact} applies Corollary~\ref{finaltest}, with
+the exact test for the number of inverse pairs. It is still only a
+sufficient test for stability. At $B=1024$ the outcome is
+\[
+\begin{array}{l|r|rrr}
+\toprule
+ &\text{Pass}&\text{Vanishing or block}&\text{Odd parts}&\text{Extra pairs}\\
+\midrule
+\text{Negative}&1635724&19260&106534&0\\
+\text{Positive}&1619554&32543&109401&4\\
+\bottomrule
+\end{array}
+\]
+The first exclusion is a zero $n_i$ or failure of both final
+inequalities of the corollary. The second is a repeated absolute
+odd part or one of size one. Among those reaching the last step
+only four have extra pairs. These counts use no sign-specific
+stability results.
+
 For a search beyond this range, take
 \[
                \frac{P}{Q}=\frac{u+(v+1)\theta}{u+v\theta},
