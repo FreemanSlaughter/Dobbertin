@@ -1,0 +1,331 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Short relations for a lift of a Gold power}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Short relations for a lift of a Gold power}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Short relations for a lift of a Gold power\par}
+\vspace{5pt}
+{\large\color{teal} A lattice argument with a bound on the common factor\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pcost}{\Psi}
+\newcommand{\Tcost}{\mathcal T}
+\newcommand{\odd}{\mathrm{odd}}
+A subfield restriction of a weight-four APN power can lose two
+bits by carrying. Its two remaining positions need only give
+a Gold exponent. This leaves a free position $t$. We give
+a uniform bound which forces $t$ into a cyclic group of order
+at most $5p$, where $p$ is the extension index. There is no
+restriction on the prime factors of the subfield degree.
+
+\section{A bounded order}
+
+Let $3\le p\le127$ be odd and $m$ a positive integer. Take
+a set $S$ of four distinct positions in $\Z/(pm)$.
+A support is APN if $x\mapsto x^{d_S}$ on $\F_{2^{pm}}$
+is almost perfect nonlinear, where $d_S$ is the sum of
+$2^j$ for the least nonnegative representatives of its
+positions. For a power it suffices to test whether the
+derivative $x^{d_S}+(1+x)^{d_S}$ separates the unordered
+pairs $\{x,x+1\}$, by scaling.
+
+\begin{theorem}\label{thm:main}
+Suppose $m\ge1\,920\,000\,000$ and $\gcd(A,p)=1$.
+\begin{enumerate}
+\item No support $\{0,Am,t,t+Bm\}$ with $\gcd(B,p)=1$ is APN.
+\item If $\{0,Am,1+Bm,t\}$ is APN, then
+\[
+               \frac{m}{\gcd(m,t)}\le5p.
+\]
+\end{enumerate}
+\end{theorem}
+
+In the second case the indicated quotient is the additive
+order of $t\bmod m$. We allow $p\mid m$ and even $m$.
+All thresholds here are sufficient.
+
+\section{A common cost for the two lifts}
+
+For $w=(x,y)\in\R^2$ set
+\[
+ \Pcost(w)=\frac{24}5\big(4|x|+\max(|x|,|y|)\big),\qquad
+ \Tcost(w)=\max(5|x|,|x|+|y|).
+\]
+Both are norms.
+
+\begin{lemma}\label{lem:cost}
+For either support in Theorem~\ref{thm:main}, assume the
+corresponding gcd conditions on $A,B$. If integers $l,r$
+with $lr\ne0$ satisfy $lt\equiv r\bmod m$, put
+$d=\gcd(l,m)$. Then APN implies
+\[
+                       m\le p d\,\Pcost(l,r).
+\]
+\end{lemma}
+\begin{proof}
+Write $M=m/d$, $\ell=|l|/d$ and $u=|r|/d$. These are
+positive integers, since $d\mid r$. Then
+$\gcd(\ell,M)=1$ and $\ell t\equiv\pm u\bmod M$.
+Suppose $M>p d\,\Pcost(\ell,u)$.
+
+We use the component constructions in the proofs of
+\cite[Corollary 2]{pairs} and~\cite[Corollary 2]{single}.
+The only change is in rounding their Betti estimates.
+For two pairs the sign is adjusted by exchanging the pairs
+and translating, permitted by both gcd conditions. Use
+$s=u$ in this case. For the second support with positive
+sign take $s=\max(\ell,u)$. In these two applications the
+bound of~\cite[Section 1]{pairs}, with $N=p d\ell$,
+is
+\[
+        B_c\le8^N4^{3N}(16/7)^{d\ell+2pds},\qquad
+        B_c^2<2^{pd((18+12/(5p))\ell+(24/5)s)}.
+\]
+Here $(16/7)^5<2^6$. For the second support with negative
+sign take $s=\ell+u$ in~\cite[Section 1]{single}. Then
+\[
+           B_c\le 2^{7N}(16/7)^{2pds},\qquad
+           B_c^2<2^{pd(14\ell+(24/5)s)}.
+\]
+Each bound gives $B_c^2<2^M$ since $18+12/(5p)$ and
+$14+24/5$ are both at most $96/5$. The construction of
+the component is independent of the size bound, except
+that the positive case $u=2\ell$ in~\cite{single}
+uses the constant derivative on the degree-$M$ subfield.
+Here $M>\ell\ge1$. The twisted estimate of
+\cite[Proposition 3]{pairs} and its negative-sign version
+in~\cite{single} give a nontrivial collision under precisely
+the two numerical requirements $M>\ell$ and $B_c^2<2^M$.
+This is a contradiction.
+\end{proof}
+
+\section{Choosing a primitive first coordinate}
+
+In the next lemma a prime may forbid one residue class of
+integers. Distinct primes are used, each at most once.
+
+\begin{lemma}\label{lem:sieve}
+Given at most $k$ such primes, in every interval of $K$
+consecutive integers at least one integer avoids all the
+forbidden classes, for the following choices.
+\[
+\begin{array}{r|rrrr}
+ k &8&10&13& k\ge14\\
+ K &34&46&300&60\,000\cdot3^{k-14}
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+For the three finite rows use the following exhaustive
+calculation on $\{0,\ldots,K-1\}$, valid for every interval
+by translation. Allow a choice deleting just one integer
+as well as the stated prime progressions. Primes $\ge K$
+can be represented by these singleton choices.
+
+Start with the set $V$ of all $K$ integers, remaining
+budget $k$ and the list of primes below $K$. At a step
+with budget $b$, return success for a covering if
+$|V|\le b$. For each remaining prime $r$ compute
+\[
+       h_r=\max_{a\bmod r}\#\{z\in V:z\equiv a\bmod r\}.
+\]
+If the sum of the $b$ largest values in the list of
+these numbers padded with $b$ ones is less than $|V|$,
+return failure. This is a valid upper bound even if
+different classes overlap. Otherwise take the smallest
+remaining prime and remove it from the list.
+Try the unchanged set and budget, and also each deletion
+by one of its classes meeting $V$ in at least two places,
+reducing the budget by one in the latter branches.
+Return success if any branch succeeds. Choices meeting $V$
+at most once can be deferred to the singleton choices.
+This recursion terminates and returns failure in each of
+the three rows, as verified in \path{verify.py}.
+
+For $k\ge14$ let $q_1,q_2,\dots$ be the primes in increasing
+order, starting at two. We can add arbitrary restrictions to
+reach $k$ distinct primes. If two occurs, the allowed parity
+gives exactly $K/2$ consecutive integers after rescaling by
+two, and each odd prime forbids one residue in this interval.
+If two does not occur, keep the full interval. The respective
+lower bounds on the number of survivors are
+\[
+     \frac K2\prod_{i=2}^k(1-1/q_i)-2^{k-1},\qquad
+     K\prod_{i=2}^{k+1}(1-1/q_i)-2^k .
+\]
+Indeed inclusion-exclusion and the Chinese remainder theorem
+give counting error less than one for each nonempty
+intersection, and the smallest available primes minimize the
+main term. Both expressions are positive at $k=14$ by integer
+multiplication. Each step multiplies the main term by at
+least $3(1-1/47)>2$.
+\end{proof}
+
+\begin{lemma}\label{lem:lattice}
+Suppose $3\le p\le127$ and $m\ge1\,920\,000\,000$.
+If $t$ has order $g>5p$ in $\Z/m$, there are integers
+$l,r$ with $lt\equiv r\bmod m$ and $lr\ne0$ such that
+\[
+                    p\gcd(l,m)\,\Pcost(l,r)<m.
+\]
+\end{lemma}
+
+\begin{proof}
+Let
+\[
+        \Lambda=\{(x,y)\in\Z^2:xt\equiv y\bmod m\},
+              \qquad \det\Lambda=m .
+\]
+Take a shortest nonzero vector $v=(x,y)$ for $\Tcost$ and
+write $T=\Tcost(v)$. The ball of radius $T$ has area
+$4\int_0^{T/5}(T-s)\,ds=18T^2/25$.
+By Minkowski applied to the open ball,
+\begin{equation}\label{eq:upper}
+            T\le \sqrt{50m/9},\qquad
+              |x|\le T/5,\qquad \Pcost(v)\le192T/25 .
+\end{equation}
+For the last inequality use $|y|\le T-|x|$ and
+$|x|\le T/5$. In particular $x\ne0$ since a nonzero
+vertical vector has norm at least $m$.
+
+Put $d=\gcd(x,m)$. When $y\ne0$ we are done unless
+$m\le p d\,\Pcost(v)$. In that remaining case
+\begin{equation}\label{eq:lower}
+             T\ge\sqrt{125m/(192p)},\qquad
+             m/d\le (192/25)p T .
+\end{equation}
+When $y=0$, shortest length gives $|x|=g$ and $d=g$.
+In this case
+\begin{equation}\label{eq:horiz}
+                  T=5g>25p,\qquad m/d<m/(5p).
+\end{equation}
+
+The vector $v$ is primitive in $\Lambda$ by minimality.
+Take an oriented lattice basis $v,w_0$, so $\det(v,w_0)=m$.
+There exists a real vector $w_*$ with the same determinant
+against $v$ and
+\[
+                       \Pcost(w_*)=24m/T .
+\]
+If $T=5|x|$ take $(0,m/x)$. Otherwise take
+$(-\operatorname{sgn}y,\operatorname{sgn}x)m/T$.
+Write $w_*=w_0+\alpha v$ for $\alpha\in\R$.
+
+We will choose an integer $j$ for which the first coordinate
+of $w_0+jv$ is coprime to $m$. The two basis vectors have
+coprime first coordinates since $(1,t)\in\Lambda$.
+For any prime divisor of $m$ dividing $x$, the condition
+therefore holds automatically. Each of the other prime
+divisors forbids one residue of $j$. Their number $k$ is
+bounded by the number of distinct primes in $m/d$.
+
+Take $K$ from Lemma~\ref{lem:sieve}, using the following
+bounds on $k$.
+\begin{enumerate}
+\item If $m<3\,200\,000\,000$ then $k\le8$.
+Indeed, by~\eqref{eq:upper}--\eqref{eq:horiz},
+\[
+      m/d\le\max\big((192/25)\,127\sqrt{50m/9},\,m/15\big)
+           <223\,092\,870=\prod_{i=1}^9 q_i .
+\]
+\item If $3\,200\,000\,000\le m<200\,000\,000\,000$
+then $k\le10$, since $\prod_{i=1}^{11}q_i=200\,560\,490\,130$.
+\item For $m\ge200\,000\,000\,000$ take $K=300$ if
+$k\le13$, and use the last row otherwise.
+\end{enumerate}
+In each case the closed interval centered on $\alpha$ of
+length $K$ contains $K$ consecutive integers, hence a
+permitted $j$. Put $w=(l,r)=w_0+jv$. Then $\gcd(l,m)=1$,
+so $l\ne0$ and $r\ne0$, the latter since $g>1$.
+By the triangle inequality,
+\begin{equation}\label{eq:ratio}
+       \frac{p\Pcost(w)}m
+          \le p\left(\frac{24}T+\frac{96KT}{25m}\right).
+\end{equation}
+
+We show the right hand side is less than one at the endpoints.
+It is convex for $T>0$.
+At the upper bound in~\eqref{eq:upper} and the lower
+one in~\eqref{eq:lower} its square is
+\[
+       \frac{p^2}m F_K(B),\qquad
+       F_K(B)=\frac{576}B+\frac{4608K}{25}
+                         +\left(\frac{96K}{25}\right)^2 B,
+       \qquad B=\frac{50}9,\quad \frac{125}{192p}
+\]
+respectively. Both numerators $p^2F_K(B)$ are increasing
+in $p$. At $T=25p$ in~\eqref{eq:horiz} the expression
+is $24/25+96Kp^2/m$, so $m>2400Kp^2$ suffices.
+The following four strict inequalities check all endpoints
+at $p=127$. Each entry $m_0$ exceeds
+\[
+       \max\{127^2 F_K(50/9),\,127^2 F_K(125/(192\cdot127)),
+                                     \,2400K\cdot127^2\}.
+\]
+\[
+\begin{array}{rr}
+\toprule K&m_0\\
+\midrule
+34&1\,920\,000\,000\\
+46&3\,200\,000\,000\\
+300&200\,000\,000\,000\\
+60\,000&13\,082\,761\,331\,670\,030\\
+\bottomrule
+\end{array}
+\]
+The final value is $\prod_{i=1}^{14}q_i\le m$ when $k\ge14$.
+Increasing $k$ by one multiplies the prime product by at
+least $47$ and the required bound by at most nine, since
+$K$ triples. The finite entries are checked as rational
+numbers in \path{verify.py}. This proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Together Lemmas~\ref{lem:cost} and~\ref{lem:lattice}
+force $g\le5p$ for either support under APN. But in the first
+case the restriction to $\F_{2^m}$ has exponent
+$2(1+2^t)$, with $t$ reduced modulo $m$. Its derivative
+is injective on the pairs only if $\gcd(t,m)=1$, since
+the kernel of $x\mapsto x+x^{2^t}$ is $\F_{2^{\gcd(t,m)}}$.
+Hence $g=m>5p$, a contradiction. This proves both claims.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{pairs}
+\emph{Paired positions over a subfield},
+companion draft in \path{quartic-lift-pairs/liftpairs.tex}.
+\bibitem{single}
+\emph{An adjacent carry over a subfield},
+companion draft in \path{quartic-lift-single/single.tex}.
+\end{thebibliography}
+\end{document}
