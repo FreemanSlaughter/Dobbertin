@@ -2,12 +2,13 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Dimension coverage](RESULTS.md#which-dimensions-are-covered-for-every-exponent) · [Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
+[Dimension coverage](RESULTS.md#which-dimensions-are-covered-for-every-exponent) · [All powers in dimension 35](dim35/) · [Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |
 | [I](report-I/Dobbertin.pdf) | Progressions, cubic and quartic exponents | [Files and instructions](report-I/) |
 | [II](report-II/Dobbertin-II.pdf) | Even dimensions 44 through 60, quadratic extensions and a moment criterion | [Files and instructions](report-II/) |
+| [Dimension 35](dim35/dim35.pdf) | All exponents, with 27 classes under rotation and inversion, all standard | [Checks and reproduction](dim35/) |
 | [III](report-III/Dobbertin-III.pdf) | Rank defects in odd prime dimensions and single runs through dimension 509 | [Files and instructions](report-III/) |
 | [IV](report-IV/Dobbertin-IV.pdf) | Density results, bounded support and single runs through dimension 1021 | [Files and instructions](report-IV/) |
 | [V](report-V/Dobbertin-V.pdf) | Single-run classification for n ≥ 3 and six candidate rank maximizers for primes n ≥ 4,096 | [Proof and verification](report-V/) |

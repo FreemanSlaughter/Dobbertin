@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries APN powers in dimension 35\par}
+\vspace{5pt}
+{\large\color{teal}An exhaustive test with two independent collision checks\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+The APN powers on $\F_{2^{35}}$ are exactly the $1855$
+nonzero residue classes of exponents in the six known families
+under Frobenius rotation and inversion. They form $53$ rotation
+classes and $27$ classes under both operations.
+\end{theorem}
+Here exponents are positive and are taken modulo $2^{35}-1$,
+with zero input sent to zero. The proof is computer assisted.
+For a monomial it suffices by scaling to check the derivative
+\[
+                       D_d(x)=(x+1)^d+x^d .
+\]
+It is constant on $\{x,x+1\}$. One equality of values on two
+distinct pairs disproves APN. Rotation squares the output and
+inversion interchanges coordinates of the graph of a permutation,
+both preserving APN. For the latter observation, APN means that
+four distinct graph points never sum to zero.
+
+We use the classical APN theorems for the positive cases,
+with precisely the parameters listed below. For background
+on these families see \href{https://doi.org/10.1109/TIT.2022.3147060}{Budaghyan et al.}
+The remaining assertion is the exhaustive exclusion. We first
+describe the independent checker and then how to find its inputs.
+
+\input{coverage}
+
+\section{How to generate the first stream}
+A search done separately for every exponent would repeat much of
+the work. For the subgroup inputs above put $L(i)=c_i$, so
+$\gamma^{L(i)}=1+\gamma^{ri}$. For a row $e=d\bmod h$ and lift
+$s=d\bmod r$ we have
+\[
+                   D_d(x_i)=\gamma^{L(ei)-dL(i)} .
+\]
+The argument of $L$ is reduced modulo $h$. Thus the exponent
+modulo $h$ is common to the whole row. Multiply each value
+$L(ei)-eL(i)\bmod h$ by a power $2^{b_i}$ to put it into a
+chosen representative of its doubling orbit. Group equal results.
+In a group, indices $i,j$ give a collision after the indicated
+Frobenius powers exactly for the lifts satisfying
+\[
+ s\big(2^{b_i}L(i)-2^{b_j}L(j)\big)
+       \equiv 2^{b_i}L(ei)-2^{b_j}L(ej)\pmod r .
+\]
+Solving one linear congruence supplies all such $s$ for these
+phases. Record the first witness for each allowed lift with shift
+$b_j-b_i\bmod 35$. The rows $1,338783$ have large groups and
+go directly to the second pass. Whenever this search misses
+a collision, the zero record keeps that exponent in the
+computation.
+
+\section{The direct pass}
+For the outstanding exponents outside the standard list,
+\texttt{finish.cpp} tries $x=\gamma^{2j+1}$ with
+$0\le j<400000$. To increase the chance of detecting an
+equality, it stores the derivative in binary coordinates in
+which squaring is a rotation. These are the $35$ evaluations
+of one binary linear form on the successive Frobenius conjugates,
+with the rank checked. A rotation is selected by minimizing the
+rotated word modulo $3937$. Hash table overwrites and ties can
+cause misses. The search checks any match by powering and
+returns an error for any unclassified exponent.
+
+The separate \texttt{final35.cpp} reads the list from the first
+checker and the ordered decimal triples $(d,x,y)$ supplied in
+compressed form. Field words use polynomial coordinates with
+the constant bit first. For each triple it checks
+$x+y\notin\{0,1\}$ and $D_d(x)=D_d(y)$ by binary polynomial
+arithmetic without lookup tables. Every missing exponent is
+passed to \texttt{coverage.py} for exact comparison against
+the normalized standard list. Thus the conclusion is independent
+of the search heuristics.
+
+\section{Result of the computation}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Entries in the sieve & $236\,624\,850$\\
+Verified first-pass collisions & $236\,534\,799$\\
+Passed to the second checker & $90\,051$\\
+Verified direct collisions & $90\,023$\\
+Remaining entries, all standard & $28$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All records were accepted by the independent checkers.
+The remaining entries represent exactly the $27$ standard
+classes under both operations, proving the theorem. The
+accompanying directory contains the programs, the entire second
+pass and a digest for the reproducible first stream of
+$1\,183\,124\,250$ bytes.
+
+This closes the odd dimension between $34$ and $36$ in the
+previously reported range. In combination with the even dimensions
+in Report II, the first uncovered dimension in that record is
+now $37$. The calculation makes no assertion for arbitrary odd
+dimensions.
+\end{document}

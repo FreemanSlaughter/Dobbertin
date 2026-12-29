@@ -6,20 +6,22 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 ## Which dimensions are covered for every exponent?
 
-For a power on $\mathbb F_{2^n}$ the dimension $n$ counts binary input variables. Counting from $n=3$, the combined record in the supplied manuscripts and this repository covers **45 dimensions**, up from **36**. It covers every dimension through **34** and every even dimension through **60**. The first gaps are **35** overall and **62** among even dimensions.
+For a power on $\mathbb F_{2^n}$ the dimension $n$ counts binary input variables. Counting from $n=3$, the combined record in the supplied manuscripts and this repository covers **46 dimensions**, up from **36**. It covers every dimension through **36** and every even dimension through **60**. The first gaps are **37** overall and **62** among even dimensions.
 
-| Check of the full conjecture | Previously reported | Including Report II |
-|---|---:|---:|
-| Largest consecutive dimension starting at 3 | 34 | 34 |
-| Largest odd dimension | 33 | 33 |
-| Largest even dimension | 42 | 60 |
-| Number of dimensions covered from 3 onward | 36 | 45 |
+| Check of the full conjecture | Previously reported | Including Report II | Including dimension 35 |
+|---|---:|---:|---:|
+| Largest consecutive dimension starting at 3 | 34 | 34 | 36 |
+| Largest odd dimension | 33 | 33 | 35 |
+| Largest even dimension | 42 | 60 | 60 |
+| Number of dimensions covered from 3 onward | 36 | 45 | 46 |
 
 The earlier range was $n\le34$ together with $36,38,40,42$. Section 1 of *APN power functions and Moore exponent sets* reports this range, citing [Budaghyan et al. (2022)](https://doi.org/10.1109/TIT.2022.3147060). Page 35 of *Two families of APN exponents and one Moore code* attributes the computation to Edel and describes it as unpublished. This is the baseline reported in the supplied manuscripts. The repository does not independently reproduce that entire range.
 
 [Report II, Section 16](report-II/Dobbertin-II.pdf) added $44,46,48,50,52,54,56,58,60$ without a weight restriction. It independently classifies the necessary smaller fields, then tests all possible lifts into each quadratic extension. The 181 surviving Frobenius orbits across those nine dimensions are Gold, Kasami or Dobbertin. The [eight-dimension computation](report-II/all/) and the [separate computation for 58](report-II/degree58/) provide instructions for full replay and shorter audits. The comparison is against the supplied baseline and makes no priority claim.
 
-Later results below address restricted classes. In particular, the [odd-dimensional Walsh census through 39](divisibility/) covers the almost bent powers. The [order-five theorem](fifth/) concerns the relation $\theta^5=2$ in the formula and has a formula-dependent dimension bound. Neither changes the unrestricted dimension tally.
+The [exhaustive check of dimension 35](dim35/) adds one odd dimension. All 236,624,850 normalized entries were accounted for. The 28 surviving entries represent 27 standard classes under rotation and inversion, comprising 1,855 exponents. Since 36 was already covered, the consecutive range advances by two. The ten dimensions added to the supplied baseline are 35 and the nine even dimensions above.
+
+Several further results below address restricted classes. In particular, the [odd-dimensional Walsh census through 39](divisibility/) covers the almost bent powers. The [order-five theorem](fifth/) concerns the relation $\theta^5=2$ in the formula and has a formula-dependent dimension bound. Neither changes the unrestricted dimension tally.
 
 ## From the two Moore manuscripts to the current results
 
