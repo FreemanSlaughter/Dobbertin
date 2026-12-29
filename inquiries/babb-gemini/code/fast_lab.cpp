@@ -1,3 +1,4 @@
+#include "../admissible-ranks/census.hpp"
 #include <algorithm>
 #include <array>
 #include <cassert>
@@ -791,11 +792,13 @@ static void cmd_half_frobenius() {
 
 int main(int argc, char **argv) {
     if (argc < 2) {
-        std::cerr << "Usage: fast_lab <all_ranks n_min n_max | weight4 n_min n_max | half_frobenius>\n";
+        std::cerr << "Usage: fast_lab <all_ranks n_min n_max [admissible] | weight4 n_min n_max | half_frobenius>\n";
         return 1;
     }
     std::string cmd = argv[1];
-    if (cmd == "all_ranks" && argc == 4) {
+    if (cmd == "all_ranks" && argc == 5 && std::string(argv[4]) == "admissible") {
+        return local_rank::run(std::stoi(argv[2]), std::stoi(argv[3]));
+    } else if (cmd == "all_ranks" && argc == 4) {
         cmd_all_ranks(std::stoi(argv[2]), std::stoi(argv[3]));
     } else if (cmd == "weight4" && argc == 4) {
         cmd_weight4(std::stoi(argv[2]), std::stoi(argv[3]));
