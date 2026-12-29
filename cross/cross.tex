@@ -1,0 +1,379 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A two-coefficient test in arbitrary order}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A two-coefficient test in arbitrary order}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} A two-coefficient test in arbitrary order\par}
+\vspace{5pt}
+{\large\color{teal} Shortest distances and a divided difference at two critical rows\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{The criterion}
+Let $\ell\ge3$, $\theta=2^{1/\ell}$ and $R=P(\theta)/Q(\theta)$
+with $P,Q$ integral polynomials of degree below $\ell$ with odd
+constant terms. Stability means that the regular collision variety
+has a geometric component preserved by the one-step shift~\cite{periods}.
+This property depends only on $R$ for fixed $\ell$, and is
+invariant under inversion.
+
+Write $R-1=\sum_{d=0}^{\ell-1}a_d\theta^d$. The $a_d$ have odd
+denominators and $a_0$ is even by reduction modulo $\theta$.
+Each $a_d\ne0$ gives an edge from $i$ to $i+d$ on $\zm/\ell$ of length
+$L_d=d+\ell v_2(a_d)>0$. Suppose the graph is connected.
+For a path $\pi$ starting at $u$, let $p_w$ at a vertex $w$ be
+$2^{(L+u-w)/\ell}$ with $L$ the accumulated length through $w$.
+Use representatives in $[0,\ell-1]$.
+
+The ordered secant map adds two points of the image torus
+with character lists $Q_i=\theta^i Q,\ P_i=\theta^iP$
+as in~\cite{periods,paths}. Write $t_i,z_i$ for the ratios of
+their $Q_i,P_i$ entries respectively. The reduced critical divisors
+are the components of $z_i=t_i$. For $0<j<\ell$ take the general
+point of any component of $z_0=t_0,\ z_j=t_j$. The other ratios
+satisfy $z_i\ne t_i$ by independence of the slope characters
+$D_i=P_i-Q_i$. Define the two cross coefficients, for
+$(u,v)=(0,j),(j,0)$, by
+\begin{equation}\label{eq:cross}
+ C_{uv}=\sum_{\pi:u\to v}
+ \frac{\displaystyle\prod_{a\to b\ \mathrm{in}\ \pi}
+                (1+z_a^{p_a}/t_b^{p_b})}
+      {\displaystyle\prod_{a\ \mathrm{internal\ in}\ \pi}
+                (1+z_a^{p_a}/t_a^{p_a})}.
+\end{equation}
+Sum over all shortest paths. Every such path is simple.
+
+\begin{theorem}\label{thm:cross}
+If $C_{0j}C_{j0}\ne0$, there is a unique off-diagonal
+geometric pair orbit coalescing generically on each incident
+critical divisor and it is the same orbit for both divisors.
+Consequently the ratio is stable if the test succeeds on
+the identity intersections for a set of $j$ generating $\zm/\ell$.
+\end{theorem}
+
+The test allows vanishing sums, arbitrary shortest returns,
+and ties among links. When the sums are nonzero, it amounts to
+$S_{0j}S_{j0}\ne0$ for the two sum coefficients of~\cite{paths}.
+Indeed the local variables below use additive changes at fixed
+$Q$ sums. Passing to fractional changes of ratios and sums
+multiplies each leading coefficient by a unit.
+
+\section{A local divided difference}
+
+Suppose in completed local coordinates over an algebraically
+closed field of characteristic two the map has the form
+\[
+      (r,x,y)\longmapsto(r,f(r,x,y),g(r,x,y)),\qquad
+                 g=G(r,x^h,y),
+\]
+where $r$ denotes all carried parameters and $h\ge2$ is a
+power of two. Assume the following conditions.
+\begin{itemize}
+\item The derivatives $f_y$ and $G_{x^h}$ are units.
+\item $f_x$ is a local parameter and $g_y$ is a unit times a
+positive power of a local parameter. The two reduced divisors
+are distinct through the center.
+\end{itemize}
+Here and below subscripts on functions denote formal partial
+derivatives, with $x^h$ a separate argument of $G$.
+
+In the fiber square write $x'=x+\tau$ and solve
+$f(r,x',y')=f(r,x,y)$ uniquely for $y'$.
+Write $A=(y'-y)/\tau$. The remaining equation is $\tau F=0$, where
+\[
+ \begin{split}
+ F&=A B+\tau^{h-1}E,\\
+ B&=\frac{G(r,(x')^h,y')-G(r,(x')^h,y)}{y'-y},\qquad
+ E=\frac{G(r,(x')^h,y)-G(r,x^h,y)}{(x')^h-x^h}.
+ \end{split}
+\]
+Both quotients denote formal divided differences before substitution.
+At $\tau=0$ we have $A=f_x/f_y$, $B=g_y$ and $E=G_{x^h}$.
+In particular $A,\tau$ form part of a regular system of
+parameters. Modulo $A$ the series $F$ is a unit times
+$\tau^{h-1}$. In any proper factorization both factors
+must therefore vanish modulo $(A,\tau)$. This would imply
+$f_x^2\mid F|_{\tau=0}$, impossible since $f_x\nmid g_y$.
+
+Thus $F$ is irreducible and distinct from $\tau$. Its component
+is generically regular for the map on both sides. Indeed it is
+not contained in either critical divisor on the first side,
+since each reduced divisor stays prime on adjoining $\tau$
+and neither parameter is associated to $F$, by reduction at
+$\tau=0$. Interchanging sides preserves the unique off-diagonal
+component, giving the same assertion on the second side.
+Consequently, for the secant map at distinct summands, this
+component gives a dominating geometric pair orbit distinct
+from reversal. More explicitly, the generic point contracts
+to the locus where both points are \'etale for the ordered
+secant map. There the fiber square is \'etale over the source
+and its components dominate. Reversal misses our center.
+The identity $F|_{\tau=0}=f_xg_y/f_y$ shows that the closure
+contains the diagonal over both critical divisors locally.
+By faithful flatness of completion this gives coalescence at
+both generic points. Every orbit coalescing at either divisor
+would have to give an off-diagonal branch here, so it is unique.
+This calculation does not require local finiteness at the
+intersection itself.
+
+\section{Choosing powers by shortest distances}
+\begin{proof}[Proof of Theorem~\ref{thm:cross}]
+Let $d_i$ be the shortest length from zero to $i$, including
+$d_0=0$. The basis $B_i=\theta^{d_i}$ gives a
+$\zm_{(2)}$-algebra on its span over $\zm_{(2)}$ by the triangle
+inequality. Moreover $R-1$ lies in this span because $d_i\le L_i$
+whenever that edge is present. Use rows $B_iQ,B_iP$.
+This raises the original rows to the powers
+$c_i=2^{(d_i-i)/\ell}$.
+It induces universal homeomorphisms on the image tori, sums
+and fiber squares since it consists of coordinate Frobenius
+powers compatible with addition. In particular it preserves
+the pair orbits and their incidences with critical divisors.
+We will transport the result back before applying the shift.
+
+Write $\tilde t_i=t_i^{c_i}$ and $\tilde z_i=z_i^{c_i}$.
+Multiplication by $R-1$ in the new basis has entries
+\[
+ b_{ik}=a_{k-i\bmod\ell}\,
+             2^{(d_i+(k-i\bmod\ell)-d_k)/\ell}.
+\]
+Each nonzero entry has odd denominator and two-part
+$w_{ik}=2^{(d_i+L_{k-i\bmod\ell}-d_k)/\ell}\ge1$.
+Weight one requires $d_k>d_i$, so the matrix modulo two is
+strictly upper triangular in order of increasing $d_i$.
+The row at zero has an odd entry, given by the first edge
+of any shortest path to a distinct vertex.
+Projection of the image torus onto the new $Q$ list is
+\'etale. Indeed its character lattice is generated by this list
+and the new $P$ list, which has odd-denominator coordinates
+in the $Q$ list by the displayed matrix. The index of
+the $Q$ span is therefore odd.
+
+Use a central pair with second summand one, which suffices by
+common torus scaling. Write the new $Q_i$ entries of the two
+summands as $\tilde t_i+\delta_i+y_i$ and $1+y_i$. The
+$\delta_i$ are changes of the $Q$ sums, carried as parameters.
+By the matrix identities, the $P$ sums are
+\[
+ \tilde z_i\left(1+\frac{\delta_i+y_i}{\tilde t_i}\right)
+       \prod_k \left(1+\frac{\delta_k+y_k}{\tilde t_k}\right)^{b_{ik}}
+   +(1+y_i)\prod_k(1+y_k)^{b_{ik}} .
+\]
+Use constant-one roots for odd denominators. The Jacobian in
+the $y_i$ is upper triangular at the center with diagonal
+$1+\tilde z_i/\tilde t_i$. Keep the changes of the noncritical
+$P$ sums as parameters together with all $\delta_i$, eliminating
+$y_i$ for $i\ne0,j$. Put $x=y_0$, $y=y_j$ and let $f,g$ be the
+changes in the remaining $P$ sums in order.
+
+A path originally of weight $p$ from $u$ to $v$ now has weight
+$c_up/c_v$ by telescoping. Thus the shortest weights from zero to
+$j$ and back are $1$ and $h=2^{(d_j+d_{-j})/\ell}\ge2$.
+In the two products in either critical row the own variable
+occurs only through even powers after elimination. Likewise
+the products at row $j$ use $x$ only through $x^h$. For detail,
+iterate the equations for noncritical variables after moving
+the diagonal linear terms to the left and dividing by their
+coefficients. The remaining linear part in those variables
+is nilpotent, giving convergence in the maximal ideal topology.
+For each solved variable and each endpoint, dependence on
+the endpoint variable occurs through the minimum path weight
+power, avoiding internal visits to the critical vertices.
+Absence of paths means independence. These subrings are
+preserved at every iteration because each edge uses only
+powers divisible by $w_{ik}$, and products of successive
+weights are divisible by the minimum for that connection.
+This gives the claims at the critical rows, since all nonempty
+returns have even weight.
+
+Consequently $g=G(r,x^h,y)$, and $f_x,g_y$ are units times
+the corresponding slope differences at the moving point.
+Indeed they are the sums of the two current $P_i/Q_i$ values.
+The first slope character has an odd entry in the new $Q$
+coordinates, so $f_x$ is a local parameter on the full source,
+including the carried parameters. At the second row the slope
+difference is a unit times a power of a smooth parameter by
+taking the reduced character divisor on a torus. These reduced
+divisors are distinct by independence of their characters.
+
+Finally set all carried parameters to zero. Along a shortest
+path the edge $i\to k$ contributes the coefficient
+$1+\tilde z_i/\tilde t_k^{w_{ik}}$ at degree $w_{ik}$.
+At an internal vertex divide by its nonzero diagonal coefficient.
+Raise each contribution to the corresponding prefix weight.
+This computes the cross coefficients by substitution along
+shortest suffixes, since all products of positive-order
+changes have higher order than the minimum. The prefix weights
+from $u$ through $a$ are $c_up_a/c_a$. Accordingly the results
+for $f_y,G_{x^h}$ at the center are $C_{0j}$ and $C_{j0}^{c_j}$,
+respectively. The hypotheses of Section~2 follow.
+After transporting back, each successful identity comparison
+identifies the orbit at row zero with that at row $j$.
+The one-step shift sends the latter divisor to the former in
+$j$ steps. Its $\ell$th power is squaring and preserves the
+identity divisor at zero. Uniqueness and the generating
+condition give stability by the pair-orbit criterion of
+\cite{periods}.
+\end{proof}
+
+\section{Removing the constant-term restriction}
+
+Let $u>0$ be coprime to $\ell$, put $S=\theta^u$ and
+$M=S^\ell=2^u$. Write $[a]=2^{v_2(a)}$ for rational
+$a\ne0$, with $[0]=\infty$.
+
+\begin{theorem}\label{thm:cycle}
+Suppose $\ell\ge5$ and $R$ or $R^{-1}$ is
+\[
+       1+\sum_{i=0}^{\ell-1} A_i S^i,\qquad
+       [A_1]=1,\qquad [A_i]\ge2\quad (i\ne1).
+\]
+Then $R$ is stable unless the displayed expression is $1+S$.
+The exception is genuine.
+\end{theorem}
+
+This removes the condition $[A_0]\ge M$ of~\cite{cycle}.
+If $[A_0]\ge M$, use that result, including its exceptional
+case. For the proof below take $[A_0]<M$ and use the displayed
+orientation of the ratio.
+
+\begin{proof}
+The paths of minimum length to the nonzero vertices $iu\bmod\ell$
+are uniquely the $i$ successive steps of length $u$. Indeed all
+other steps corresponding to nonzero residues $ku$ cost strictly
+more than $ku$, and loops have positive length. The same applies
+starting at any vertex. We may use the $S$ basis, precisely
+the basis of Section~3 up to the order of the indices.
+On the identity intersection of rows $0,j$ in this indexing
+write $t_i,z_i$ for the ratios of entries of the $S$ rows,
+extending them by $M$th powers at wrap. For each arc
+$(a,b)=(0,j),(j,\ell)$ it therefore suffices that
+\[
+         t_a\ne t_{a+1},\qquad z_i\ne t_{i+1}\quad (a<i<b).
+\]
+These are exactly the nonzero numerators in~\eqref{eq:cross}
+in the new basis, as $z_a=t_a$ at the critical vertex.
+
+Put $Y=1/(R-1)$, $K=(1-S)Y$, $W=1+K$.
+On an arc of length $k=b-a$, a character is trivial on the
+identity intersection just when its quotient by $S^a(P-Q)$
+has support contained in $\{0,k\}$ in the $S$ basis. This
+is the rational character span criterion for the connected
+kernel. Thus a failed first comparison requires
+$\operatorname{supp}K\subseteq\{0,k\}$, and a failed internal
+one requires
+$\operatorname{supp}W\subseteq\{-d,k-d\}$, $d=i-a$.
+Indices of supports are taken modulo $\ell$.
+
+Use the valuation $\nu(\theta)=1$. If $\nu(A_0)<u$,
+the valuation of $Y,K,W$ is $-\nu(A_0)$, so their supports
+contain zero. Indeed the valuations of distinct terms of a
+basis expansion are distinct modulo $\ell$. Internal failures
+are impossible. The element $K$ cannot be constant, since
+$R-1=(1-S)/K$ would give $[A_0]=[A_1]$.
+Hence at most one unordered separation $\{j,\ell-j\}$ fails.
+
+If $\nu(A_0)>u$, the three valuations are $-u$, so the
+supports all contain $-1$. A first failure requires $k=\ell-1$
+and $\operatorname{supp}W\subseteq\{-1,0\}$.
+An internal failure requires $d=1$ and
+$\operatorname{supp}W\subseteq\{-1,k-1\}$.
+Singleton support $W=c/S$ would give $[c]=1$ and
+\[
+                  R-1=\frac{S(1-S)}{c-S}.
+\]
+Since $c-S$ is a unit modulo two in the $S$ basis, the
+constant coefficient on the right is divisible by $M$ in
+$\zm_{(2)}$, using $S^\ell=M$. This contradicts $[A_0]<M$.
+Again at most one unordered separation fails.
+Equality of the two valuations compared is impossible by
+coprimality.
+
+In either case the successful separations generate $\zm/\ell$.
+Indeed at most two nonzero elements are missing, whereas a
+proper subgroup has at least $\lceil\ell/2\rceil$ elements
+outside it. Multiplication of separations by $u$ preserves
+generation in the original indexing. Theorem~\ref{thm:cross}
+finishes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:linear}
+Let $\ell\ge5$ and $R=(a+bS)/(c+dS)$ for integral $a,b,c,d$
+with $a,c$ odd and $b,d$ of opposite parity.
+Then $R$ is stable except for $1+S$ and its inverse.
+For a binomial $R=A+BS$ with $[A]=[B]=1$ the conclusion
+holds for every $\ell\ge4$.
+\end{corollary}
+\begin{proof}
+Choose the orientation with $d$ even. In the $S$ basis the
+denominator is a unit over $\zm_{(2)}$ and the expression
+reduces to $1+S$ modulo two, so Theorem~\ref{thm:cycle} applies.
+
+For the binomial with $A=1$ use the moving coefficient
+theorem of~\cite{cycle}. If $A\ne1$ then
+$Y=1/(A-1+BS)$ has all coefficients nonzero by the geometric
+series formula. So does $K$ in every nonconstant position since
+\[
+        K=-1/B+(1+(A-1)/B)Y
+\]
+and $A+B\ne1$ by parity. The same holds for $W$. For separation
+one neither source comparison can fail. For $\ell\ge4$ both
+supports have at least three terms, excluding internal failures
+as well. Theorem~\ref{thm:cross} applies.
+\end{proof}
+
+The lower limit in the binomial statement matters. In order
+three, $(1+S)/(1+2^u)$ is the inverse of the Kasami expression
+$1-S+S^2$.
+
+\paragraph{Finite-dimensional consequence.}
+For any stable ratio above let $H=\max(\|P\|_1,\|Q\|_1)$.
+Write $\rho_n=2^{[\ell^{-1}]_n}$, where the inverse is taken
+modulo $n$. By~\cite[Section 1]{paths}, $P(\rho_n)/Q(\rho_n)$
+modulo $2^n-1$ is excluded from APN whenever $n\ge\ell$,
+$\gcd(n,\ell)=1$, the denominator is a unit and
+\[
+      2^{n/2}>\ell+1+3^{9\ell-6}(2H)^{2\ell}(4H+14)^{2\ell}.
+\]
+This bound depends on the presentation and leaves the
+unrestricted finite-dimensional classification open.
+
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
+\bibitem{paths} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/paths}{Local intersections for fractional Frobenius powers}.
+\bibitem{cycle} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cycle}{A shortest cycle of arbitrary order}.
+\end{thebibliography}
+\end{document}

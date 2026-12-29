@@ -1,0 +1,5 @@
+order connected pairs zero_sum_pairs directions tied_paths zero_coefficients
+3 24 36 6 72 12 10
+4 72 177 61 354 90 32
+5 240 792 339 1584 576 151
+6 696 2889 1446 5778 2328 539

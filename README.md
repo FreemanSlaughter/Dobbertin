@@ -52,6 +52,8 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Cyclic grids](grids/grids.pdf) | Two simultaneous specialization tests in every fixed order, including a cubic congruence test | [Files](grids/) |
 | [Local intersections](paths/paths.pdf) | Density one for shift stability in every fixed order at least three, with explicit cubic tests | [Files](paths/) |
 | [Cubic ratios at a short return](short/short.pdf) | Repeated ramification invariants, including 340 double failures in the earlier box | [Files](short/) |
+| [Two-coefficient test](cross/cross.pdf) | A local criterion at every order, including tied shortest paths and zero sums | [7,788 coefficient checks](cross/) |
+| [Exceptional lines](lines/lines.pdf) | Connected orders at least five have at most $O_{\ell,\varepsilon}(B^{1+\varepsilon})$ distinct failures of the translated test | [Proof and finite comparisons](lines/) |
 | [A shortest cycle of arbitrary order](cycle/cycle.pdf) | Two classifications, including every single moving coefficient with odd numerator and denominator in orders at least three | [Proof and 9,249 collisions](cycle/) |
 | [Low Walsh bits](phase/phase.pdf) | Conditional finite-dimensional rank bounds and an obstruction for a single minimizing orbit | [Derivations and checks](phase/) |
 | [Classification of fixed cubic ratios](cubic/cubic.pdf) | Complete case split for irrational ratios with odd constants. Gold and Kasami are the exceptions up to inversion | [Calculator and checks](cubic/) |
