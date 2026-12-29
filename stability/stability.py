@@ -4,6 +4,7 @@ import argparse
 from fractions import Fraction
 import json
 from functools import lru_cache
+from itertools import combinations
 from math import gcd, isqrt
 from pathlib import Path
 import sys
@@ -38,6 +39,8 @@ def binomials(p, q):
 
 
 def source(a, b, k, ell):
+    if min(a,b) == -1 and max(a,b) >= 3:
+        return "subtraction"
     if min(a,b) == 1:
         # All standard exceptions have already been removed.
         return "moving" if b == 1 else "positions"
@@ -68,12 +71,38 @@ def gold(v):
             nonzero[0]*v[0] > 0 and abs(nonzero[0]).bit_count() == 1)
 
 
+def neighbor(p, q):
+    """Solve q/(p-q) = (b+2^j sqrt(2))/2^s over the power basis."""
+    if len(p) % 2:
+        return None
+    v = tuple(x-y for x,y in zip(p,q))
+    if not any(v):
+        return None
+    w = shift(v, len(v)//2)
+    i = next(i for i,x in enumerate(v) if x)
+    j = next(j for j in range(len(p)) if v[i]*w[j] != v[j]*w[i])
+    det = v[i]*w[j] - v[j]*w[i]
+    B = Fraction(q[i]*w[j] - q[j]*w[i], det)
+    C = Fraction(v[i]*q[j] - v[j]*q[i], det)
+    b, gap = B.numerator, B.denominator
+    t = C*gap
+    if not (b >= 3 and b%2 and gap >= 2 and gap.bit_count()==1
+            and t > 0 and t.denominator==1 and t.numerator.bit_count()==1):
+        return None
+    if all(gap*x == b*y+t*z for x,y,z in zip(q,v,w)):
+        return dict(a=b+gap, b=b, u=2*t.numerator.bit_length()-1, ell=2)
+
+
 def recognize(p, q):
     if all(x*q[0] == y*p[0] for x,y in zip(p,q)):
         return {"source":"report-III", "rational":str(Fraction(p[0],q[0]))}
     if gold(p) and gold(q) and p[0] == q[0]:
         return {"source":"gold-duality"}
     for reciprocal,(v,w) in enumerate(((p,q),(q,p))):
+        pair = neighbor(v,w)
+        if pair:
+            return {"source":"neighbors","reciprocal":bool(reciprocal),
+                    "common_shift":pair}
         for a,b,k,ell in binomials(v,w):
             proof = source(a,b,k,ell)
             if proof:
@@ -108,11 +137,32 @@ def collision(n, d, mod):
 def library():
     data = {}
     for name in ("secants/witnesses.csv", "poles/witnesses.csv",
-                 "stability/triples.csv"):
+                 "stability/triples.csv", "stability/example.csv"):
         for line in (ROOT / name).read_text().splitlines():
             n,d,x,y = map(int,line.split(","))
             data[n,d] = x,y
     return data
+
+
+def complementary_bound(p,q):
+    """Return (kernel order, upper bound on the ordered image degree)."""
+    ell = len(p)
+    rows = [shift(v,i) for v in (p,q) for i in range(ell)]
+    # Expand the minors of the first j columns along their last column.
+    minors = {0:1}
+    for j in range(ell):
+        level = {}
+        for subset in combinations(range(2*ell), j+1):
+            mask = sum(1<<i for i in subset)
+            det = 0
+            for i in subset:
+                det = rows[i][j]*minors[mask ^ (1<<i)] - det
+            level[mask] = det
+        minors = level
+    g = gcd(*minors.values())
+    full = (1<<(2*ell))-1
+    total = sum(abs(v*minors[mask ^ full]) for mask,v in minors.items())
+    return g, total//(g*g)
 
 
 def product_test(p, q, limit):
@@ -120,6 +170,11 @@ def product_test(p, q, limit):
     ident = [[int(i == j) for j in range(ell)] for i in range(ell)]
     K = min(degree_bound(p,q,ident),
             degree_bound(tuple(-x for x in p),tuple(-x for x in q),ident))
+    bounds = {"affine": K}
+    if ell <= 8:
+        g, D = complementary_bound(p,q)
+        bounds.update(kernel_order=g, complementary=D)
+        K = min(K//(g*g), D)
     records = []
     product = 1
     for line in (ROOT / "secants" / "moduli.txt").read_text().splitlines():
@@ -146,10 +201,10 @@ def product_test(p, q, limit):
             product *= prime
             records.append({"n":n,"prime":prime,"modulus_tail":tail,
                             "reciprocal":flip,"d":d,"inputs":xy})
-            if 4*product > K*K:
+            if 2*product >= K:
                 break
-    return {"source":"secants","K":K,"prime_product":product,
-            "passes":bool(records) and 4*product > K*K, "collisions":records}
+    return {"source":"periods","K":K,"bounds":bounds,"prime_product":product,
+            "passes":bool(records) and 2*product >= K, "collisions":records}
 
 
 def classify(ell,P,Q,limit=17):
@@ -171,8 +226,8 @@ def classify(ell,P,Q,limit=17):
     if stable:
         out["bad_from_coprime_dimensions"] = 24*L+38*ell+1
     else:
-        T = 96*L+336*ell
-        out["prime_interval_if_no_stable_component"] = {"above":T,"through":4*T}
+        t0 = t.s + ell + (t.H**ell-1).bit_length()
+        out["prime_interval_if_no_stable_component"] = {"above":4*t0,"through":8*t0}
     return out
 
 
