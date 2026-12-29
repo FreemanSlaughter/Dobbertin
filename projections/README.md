@@ -10,7 +10,7 @@ For each base dimension below, **every APN lift of a Gold or Kasami restriction 
 |---|---|---|
 | 32, 34, 36, 38, 42 | 64, 68, 72, 76, 84 | [Reported range](../RESULTS.md#which-dimensions-are-covered-for-every-exponent) |
 | 46, 48, 54 | 92, 96, 108 | [Report II](../report-II/) |
-| 62 | 124 | Requires degree 62 |
+| 62 | 124 | [Degree 62](../dim62/) |
 | 66 | 132 | [Degree 66](../dim66/) |
 | 78 | 156 | Requires degree 78 |
 

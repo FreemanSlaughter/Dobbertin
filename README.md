@@ -9,6 +9,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [I](report-I/Dobbertin.pdf) | Progressions, cubic and quartic exponents | [Files and instructions](report-I/) |
 | [II](report-II/Dobbertin-II.pdf) | Even dimensions 44 through 60, quadratic extensions and a moment criterion | [Files and instructions](report-II/) |
 | [Dimension 35](dim35/dim35.pdf) | All exponents, with 27 classes under rotation and inversion, all standard | [Checks and reproduction](dim35/) |
+| [Dimension 62](dim62/dim62.pdf) | All lifts from the reported degree-31 list, with 29 surviving rotation classes | [Code and results](dim62/) |
 | [Dimension 66](dim66/dim66.pdf) | All exponents, with independent checks in the three maximal subfields | [Code and results](dim66/) |
 | [Dimension 70](dim70/dim70.pdf) | All exponents via the degree-35 result and subgroups of the norm-one group | [Code and results](dim70/) |
 | [Eleven quadratic extensions](projections/projections.pdf) | A Kasami derivative image test and complete Gold and Kasami lift tables for eleven even bases | [Checks, results and dependencies](projections/) |

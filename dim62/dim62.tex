@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Quadratic lifts in dimension 62}\\[4pt]
+Freeman Slaughter, University of South Florida, \texttt{fslaughter@usf.edu}
+\end{center}
+
+\textbf{Result and scope.}
+Assume the previously reported classification of APN powers in dimension
+$31$. Then in dimension $62$ the APN powers are exactly the Gold and
+Kasami powers up to Frobenius. The calculation tests the lifts and
+takes the degree-$31$ classification as input. The reported range
+including degree $31$ is stated in Section~1 of
+\emph{APN power functions and Moore exponent sets}, citing
+\cite{two}. The manuscript \emph{Two families of APN exponents and
+one Moore code}, p.~35, attributes this computation to Edel
+and describes it as unpublished.
+
+\paragraph{Reduction.}
+Put $q=2^{31}$, $M=q-1$, $N=q+1$, and $D_d(x)=x^d+(1+x)^d$.
+A positive power is APN if and only if $D_d$ takes every attained
+value on just one pair $\{x,x+1\}$. Restriction to $\mathbb F_q$
+must be APN. Thus we can rotate $d$ by a power of two to make
+$e=d\bmod M$ the least member of one of the $63$ subfield
+rotation classes. There are $15$ Gold classes and $15$ inverse
+Gold classes. In the Gold cases the lifting theorem of
+Report~II~\cite{twoReport}, Sections~9--11, gives exactly the
+Gold lifts since $31$ is odd. Inverse Gold classes with reduced
+index at least two are ruled out by the isolated-ones obstruction
+of that report. Its inverse-cube theorem rules out the remaining
+inverse Gold class, and its inverse-function theorem excludes
+the class of $-1$. This uses all three results with $m=31$.
+The $32$ remaining classes have representatives from
+\[
+ 2^{2i}-2^i+1\ (2\le i\le15),\qquad
+ 2^{15}+3,\qquad 2^{15}+2^{23}-1
+\]
+and their multiplicative inverses modulo $M$. We keep both
+orientations since inversion in the subfield need not lift.
+
+The coprime moduli $M,N$ leave exactly $t=d\bmod N$ to choose.
+The restriction to $\mathbb F_4$ forces $3\mid d$, since the
+other two residues give additive powers. Hence $3\mid t$.
+Let $\gamma$ generate the order-$N$ subgroup of
+$\mathbb F_{q^2}^*$. For $N\nmid j$ put
+\[
+ C_j=\gamma^j+\gamma^{-j},\qquad x_j=\gamma^j/C_j.
+\]
+Then $C_j\in\mathbb F_q^*$, $x_j^q=x_j+1$, and
+\[
+ D_d(x_j)=C_{jt}/C_j^e.
+\]
+For $t=0$ all these values vanish, including those at
+$j=1,2$ which give distinct pairs. Indeed $x_j/(x_j+1)=\gamma^{2j}$
+identifies each pair up to inversion. Thus $t=0$ is excluded.
+Replacing $d$ by $qd$ fixes $e$ and negates $t$. It suffices to test
+\[
+ t=3k,\qquad 1\le k\le\lfloor N/6\rfloor=357\,913\,941.
+\]
+Any hit of $C_{jt}/C_j^e$ in the subfield image $D_e(\mathbb F_q)$
+excludes the lift, since $x_j$ is outside the subfield.
+
+\paragraph{Exact membership in a subset.}
+The replay program \texttt{lift62.cpp} uses polynomial coordinates
+modulo $X^{31}+X^3+1$. It checks that $X$ has order $M$, which
+certifies this field since the powers exhaust the nonzero words.
+It uses $C_1=24$ in these coordinates. The identities
+\[
+ C_0=0,\quad C_{2a}=C_a^2,\quad C_{2a+1}=C_aC_{a+1}+C_1
+\]
+verify $C_N=0$ and $C_{N/p}\ne0$ for each prime $p\mid N$.
+The roots of $Z^2+C_1Z+1$ are reciprocal, so either has order $N$.
+
+For each $e$ use the set of $D_e(x)$ for even integer words
+$0\le x<2^{27}$ and all their conjugates under squaring.
+To accelerate powering we tabulate exponents to the base $X$ of
+the nonzero input words and check each by powering back. Two short
+tables evaluate $X^j$ from the low 16 and high 15 bits of an
+exponent $0\le j<M$.
+
+The program chooses a binary linear functional $f$ so the map
+\[
+ z\longmapsto\bigl(f(z^{2^i})\bigr)_{i=0}^{30}
+\]
+has full rank, checking by elimination. Squaring rotates these
+coordinates. For every sampled output mark every rotation whose
+four low bits have integer value one, storing only the 27
+remaining bits as an address. A query uses any one such
+rotation and otherwise reports no hit. A hit certifies equality
+of all 31 coordinates, hence equality in the field up to
+squaring. Thus a hit always rules out the lift even though some
+elements of the derivative image need not be detected.
+
+\paragraph{Testing the lifts.}
+Compute $C_{3k}$ for successive $k$ by the recurrence
+$C_{3(k+1)}=C_3C_{3k}+C_{3(k-1)}$. For each surviving $k$
+test odd $1\le j\le319$, starting with $C_{-t}=C_t$ and using
+\[
+ C_{(j+2)t}=C_t^2 C_{jt}+C_{(j-2)t}.
+\]
+The multiplication by $C_j^{-e}$ and the coordinate map are composed
+as a binary linear transformation, evaluated in four byte tables.
+The code processes $2048$ consecutive lifts per block and retains
+all misses after each test. A smaller block at the end handles
+the remainder. Row boundaries and bit selections are fixed.
+
+\paragraph{Checking the result.}
+Out of $11\,453\,246\,112$ normalized lifts the surviving
+pairs $(e,t)$ in \texttt{lift62.log} are
+\[
+\begin{array}{rr@{\qquad}rr}
+\toprule
+e&t&e&t\\
+\midrule
+13&21&98303&32769\\
+57&57&147455&114687\\
+241&273&261633&261633\\
+993&993&270335&253953\\
+4033&4161&528383&520191\\
+16257&16257&1047553&1049601\\
+65281&65793&1050623&1046529\\
+\bottomrule
+\end{array}
+\]
+The independent script \texttt{audit.py} forms the standard
+families directly and checks that these $14$ lifts are exactly
+the non-Gold Kasami classes. With the $15$ Gold classes already
+classified, this accounts for all $29$ standard rotation classes,
+or $1798$ exponents. Their sufficiency follows from the classical
+results in Table~I of~\cite{two}. Full replication of the
+exclusions requires rerunning the C++ search. The short Python
+check also evaluates the conjugate-pair formula by direct powering
+in the quadratic extension on samples from every row.
+
+\begin{thebibliography}{9}
+\bibitem{two} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova
+and N. Kaleyski,
+\href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental
+Problems on APN Power Functions}, \emph{IEEE Transactions on
+Information Theory} (2022).
+\bibitem{twoReport} F. Slaughter, \emph{Partial results on
+Dobbertin's conjecture}, second report, Sections 9--14 and 16.
+The source files for the four lifting results are
+\texttt{goldexception.tex}, \texttt{isolatedbits.tex},
+\texttt{invcube.tex} and \texttt{inversion.tex} in
+\texttt{report-II/source}.
+\end{thebibliography}
+\end{document}
