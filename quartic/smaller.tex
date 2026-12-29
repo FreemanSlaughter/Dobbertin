@@ -1,0 +1,87 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Every case with reverse weight below one}
+Use the notation of \cite{orderfour}. Put $S=\theta^u$ with
+$\theta=2^{1/4}$, $u$ the least odd step length, $m=2^u$,
+$R-1=\sum_{j=0}^3 A_j S^j$ and $[z]=2^{v_2(z)}$ with
+$[0]=\infty$. Thus $[A_1]=1$, $[A_0]\ge2$. Set
+$B=[A_2]$, $C=[A_3]$, $h=\min(B,C,1)$ and $Y=1/(R-1)$.
+
+\begin{theorem}
+If $h<1$ the ratio is stable.
+\end{theorem}
+\begin{proof}
+Assume the adjacent two-coefficient test fails. By Theorem 1
+of \cite{orderfour}, $C=B^2<1$ and
+\[
+ R-1=(1-S)/(f+gS)\quad\text{or}\quad
+ R-1=(S-mC)/(f+gS)
+\]
+with rational $f,g$. Put $\delta=g/f$, with $f\ne0$ since
+$A_1\ne0$. Then $A_2=-\delta A_1$ and $A_3=\delta^2 A_1$.
+Write $p=1/B=2^b>1$. Since $3u+4v_2(C)>u$, we have
+$u>4b$. Change basis to
+\[
+           T=S/p,\qquad T^4=M=2^{u-4b}\ge2 .
+\]
+In the new basis we have respectively
+\[
+ R-1=\frac{pJ(1-pT)}{F+GT}\qquad\text{or}\qquad
+ R-1=\frac{pJ(T-pM)}{F+GT},
+\]
+where $F,G,J$ are odd integers. Indeed the new denominator
+before clearing has the form $1+\beta T$ with $\beta=p\delta$
+a two-adic unit. The linear coefficient of the fraction with
+numerator $1-pT$ or $T-pM$ and this denominator is a unit,
+by reduction modulo two. The desired linear coefficient is
+$p A_1$, giving the asserted prefactor.
+
+The earlier short-return test in \cite{paths} now suffices.
+In the $T$ basis the three nonconstant coefficients of $R-1$
+all have two-part $p$. This follows by the geometric expansion
+of the denominator modulo two after removing $p$. The constant
+coefficient has two-part $D=p$ or $D=pM$, respectively.
+For the second, the constant term of
+$(T-pM)/(1+\beta T)$ is
+$-M(p+\beta^3)/(1-M\beta^4)$.
+In the four-row ordering, each forward edge has weight $p$
+and each wrap edge weight $pM$. Thus the shortest links
+$0\to1,1\to0$ are direct of weights $p,pM$, and the only
+shortest returns are the loops, with $D<p^2M$.
+
+For clarity, the short-return lemma there applies in this
+ordering. Use the parameter coordinates and both character
+lists at successive powers of $T$, with wrap by $M$. This is
+a permutation and powers of two, preserving incidence on the
+ordered secant space by universal homeomorphisms. The new
+$Q$ list is \'etale since $F+GT$ has odd norm in this basis.
+The formal calculation of \cite[Section 3]{paths} uses the
+two-parts of the matrix of multiplication by $R-1$, exactly
+the weights above. Eliminating the two noncritical variables
+cannot change the four direct leading coefficients since every
+indirect path between these endpoints has larger weight.
+
+On the identity intersection of rows zero and one write $r_i$
+for the raw ratios, $r_{i+4}=r_i^M$, and $q_i=r_i^F r_{i+1}^G$.
+In the first case $r_0=r_1^p$, $r_1=r_2^p$ and $q_0=q_1^p$.
+In the second $r_1=r_0^{pM}$, $r_2=r_1^{pM}$ and $q_1=q_0^{pM}$.
+Both $q_0,q_1$ vary, since $Fp+G$ and $F+GpM$ are odd.
+In rows two and three both lists vary in the free $r_3$,
+as all numerator and denominator coefficients are odd.
+Hence all required sums are nonzero at a general point.
+
+Put $X_i=q_i/(1+q_i)$. The two direct loop coefficients
+$(V_{ii},N_{ii})$ of \cite{paths} are $(1,X_i^D)$, so
+$S_{ii}=X_i+X_i^D\ne0$. The two link pairs are
+$(1,X_1^p)$ and $(1,X_0^{pM})$ respectively. The remaining
+conditions are therefore
+\[
+                     X_0^D\ne X_1^p,\qquad X_1^D\ne X_0^{pM}.
+\]
+In the first case substitute $X_0=X_1^p,D=p$, and in the
+second substitute $X_1=X_0^{pM},D=pM$. All comparisons are
+between distinct powers of a nonconstant character fraction.
+Thus the unique common coalescing orbit exists. It is fixed
+by the shift through $u-4b$ steps and by squaring, the fourth
+power of the original shift. Since $u-4b$ is odd this proves
+stability.
+\end{proof}

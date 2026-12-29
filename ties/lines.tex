@@ -1,0 +1,324 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vv}{\mathbf v}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries A tied order-four line\par}
+\vspace{5pt}
+{\large\color{teal}The first variation of a putative branch\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\section{The line and its coordinates}
+Let $u$ be a positive odd integer and set $S=2^{u/4}$, $m=2^u$.
+Stability means that a geometric component of the regular collision
+variety is preserved by the one-step shift, as in the companion
+\texttt{periods} paper.
+
+\begin{theorem}\label{line}
+Let $T$ be a nonzero even integer such that $J=T^2/m$ is an even
+integer, and put $t=T/m$. Then
+\[
+             R=1+\frac{S^2-S}{1+tS^3}
+\]
+and its inverse are stable.
+\end{theorem}
+
+This settles the order-four failure line $(1,t,-1,1)$ from
+\texttt{orderfour} except for the classical Kasami case $t=0$.
+Indeed, after the inversion there, the indicated line gives
+$R^{-1}$, so we work with $R$ by symmetry. For any failure
+of stability, $t$ must be dyadic by the translated tests.
+The original $K=-1+S+tS^2+1/S$ has least term at position
+three, since the minimum of the lengths of $R^{-1}-1$ is at
+zero or one and the constant coefficient of $K$ is integral.
+Thus $\nu(t S^3)>0$ in the valuation $\nu(S)=u$, $\nu(2)=4$,
+giving $4v_2(T)>u$. In particular $T$ is an even integer.
+Inversion toggles the coefficient at position three from odd
+to even in the integral $S$ basis. The coefficient there in
+$R-1=(S^3-S^2)/(S+T)$ is
+$-T^2(1+T)/(m-T^4)$, as is seen by direct multiplication.
+Thus $2v_2(T)>u$, as required.
+
+Work on the ordered secant map with pairs of raw entries $X_i$
+indexed by $X_{i+4}=X_i^m$. The two lists for the map are
+\[
+ Q_i=X_i X_{i+3}^{t},\qquad P_i=Q_i X_{i+2}/X_{i+1},
+       \qquad q_i=\Sigma Q_i,\quad p_i=\Sigma P_i .
+\]
+Here $\Sigma$ sums both entries of a pair. Products of pairs
+are coordinatewise. The usual permutation of rows and Frobenius
+powers in the $S$ basis preserves geometric incidences. The
+displayed characters are integral in the original basis since
+$\nu(tS^3)>0$. For local calculations use
+$Q_0,X_1,X_2,X_3$ as coordinates, so
+\[
+ X_0^T=Q_0^T/X_3^J,\qquad X_0^m=Q_0^m/X_3^T .
+\]
+This gives an étale parametrization of the image torus.
+Indeed these four characters are independent over the rationals,
+the two lists have integral coordinates in them, and projection
+to the $Q$ list has odd determinant. In fact $Q_i=X_iX_{i-1}^T$
+for $i\ge1$, with the indicated formula at $i=1$.
+Thus no extraction of inseparable roots is needed in completions.
+
+Take the general center on the reduced identity divisors of
+rows zero and one, where $X_2$ is proportional to $X_1$ and
+$X_3$ to $X_2$. The other two slopes have distinct entries
+there. The Jacobian is triangular in row blocks, with determinant
+a unit times the two slope differences. In the indicated
+coordinates all sums are generically nonzero. Carry the target
+parameters $q_0$, $k=p_0/q_0$, $\lambda=p_1/q_1$ and
+$\gamma$ with $\gamma^{1+T}=q_2/k$. This is a local change of
+coordinates since $1+T$ is odd. Put
+\[
+ Q_0=q_0 A,\quad X_1=\gamma B,\quad
+ X_2=k\gamma B(1+e),\quad
+ X_3=k\gamma\lambda B(1+e)(1+l).
+\]
+We have $A=(x,x+1)$ and $e=a(x+1,x)$ for a scalar $a$, since
+$\Sigma A=1$ and $\Sigma A e=0$.
+Suppress the four carried parameters, dividing each of the
+remaining sums by its common scalar factor. Equivalently use
+the displayed substitutions with $q_0=k=\lambda=\gamma=1$.
+Define the pairs
+\[
+ \mathcal D=B^{1+T}(1+e),\qquad
+ \mathcal R=B^{1-J}A^T(1+e)^{-J}(1+l)^{-J}.
+\]
+The remaining equations in the source and target coordinates
+are then exactly
+\begin{align*}
+ &\Sigma\mathcal D=1,\qquad C=\Sigma\mathcal R,\qquad
+ \Sigma\mathcal R l=0,\\
+ &1+V=\Sigma\mathcal D(1+e)^T(1+l),\\
+ &E=\Sigma\mathcal D\frac{B^{T+m}}{A^m}(1+e)^{2T}(1+l)^{1+T},\\
+ &1+H=\Sigma A^m(1+e)^{-T}(1+l)^{-1-T}.
+\end{align*}
+Here $C,1+V,E,1+H$ are the scaled sums $q_1,q_3,p_3,p_2$.
+Write $D,R_0$ for the first entries of
+$\mathcal D,\mathcal R/C$ respectively, each pair having sum one.
+The symbol $R_0$ is a scalar at the moving source point.
+For brevity in the calculations below put $L=R_0$ and $W=x^m$.
+
+At the center $a=0,l=0,V=0$. There $x$ and $b=B_1/B_2$
+are algebraically independent, since $\Sigma B^{1+T}=1$
+is the only normalization on $B$ and $C,E$ are still allowed
+to vary. Use the odds ratios
+\begin{equation}\label{odds}
+ w=\frac W{W+1},\quad \delta=\frac D{D+1}=b^{1+T},\quad
+ z=\frac{b^{T+m}}w,\quad
+ \rho=\frac L{L+1}=\delta z^{-t}.
+\end{equation}
+These show $D,L,W$ are pairwise different. For $L\ne W$
+use $1-J\ne0$ in $\rho=b^{1-J}w^t$.
+Also $L\ne x$ and $z\ne1$.
+
+At fixed $C$, the variables $x,a,V$ are source coordinates.
+Indeed one first solves $\Sigma\mathcal D=1,\Sigma\mathcal R=C$
+for $B$ by independence of the two weight rows, since logarithmic
+variations of $B$ enter with odd powers. The other two equations
+for $\Sigma\mathcal R l$ and $V$ solve for $l$ with the same
+independence. Dependence of $\mathcal R$ on $l$ is through
+even powers. The derivative $E_a$ is a unit as well. To see this,
+at fixed $x,V,C$ one has $l_a=0$ at the center, and
+\[
+ D_a\left(\frac LD+\frac{L+1}{D+1}\right)=L+x
+\]
+by the equation for $C$. Then $E_a=D_a\Sigma(B^{T+m}/A^m)$,
+which is nonzero since $z\ne1$. Thus $x,E,V$ also give
+source coordinates. At fixed $C,E,V$ the Jacobian gives
+\begin{equation}\label{jac}
+              H_x=\text{unit}\cdot a(l_1+l_2).
+\end{equation}
+The two factors are distinct local parameters.
+
+\section{A necessary first variation}
+Let $j=2^{v_2(T)}$, $r=\min(j,m)$. Write
+$\alpha=[r=m]$ and $\beta=[r=j]$, where brackets denote
+indicators. In this section regard $E,H$ as functions of
+$x,a,V$, always holding $C$ and the suppressed parameters fixed.
+The relevant two expansions are
+\begin{align}
+ H|_{V=0}&= a^j h+O(a^{2j}),
+ &h&=W+x^j+\varphi(D+x^j),\label{eq:h}\\
+ H_V|_{V=0}&=\varphi+O(a^j),
+ &\varphi&=\frac{W+L}{D+L}.\label{eq:phi}
+\end{align}
+On these right sides use $D,L$ at $V=0$, with their full
+dependence on $x,a$. Indeed $l=f(L+1,L)$ by its linear equation,
+where $f=l_1+l_2$. Modulo $(V,a^j)^2$ one has
+\[
+  V=(D+L)f+(D+x^j)a^j,\qquad
+  H=(W+L)f+(W+x^j)a^j .
+\]
+This follows from $(1+e)^{\pm T}=1+e^j+O(a^{2j})$ and
+$f=O(V,a^j)$ by the equation for $V$. Substitution proves
+both expansions.
+
+Let $x'=x+\tau$ on the second sheet of the fiber square.
+Use $a'$ determined uniquely by
+$E(x',a',V)=E(x,a,V)$. Denote a change from the first sheet
+to the second by a prime. The remaining equation is $\tau F=0$,
+\[
+ F=\frac{H(x',a',V)-H(x,a,V)}{\tau}.
+\]
+At $\tau=0$ the right side is the derivative at fixed $E$,
+given by \eqref{jac}. In any proper factorization of $F$, a
+factor must therefore restrict at $\tau=0$ to $a$ times a unit.
+It gives a branch
+\begin{equation}\label{branch}
+       a=\psi(V,\tau),\qquad \psi(V,0)=0,\qquad
+       F(x,\psi(V,\tau),V,\tau)=0 ,
+\end{equation}
+suppressing the remaining variables. We derive a contradiction at
+the general center, so take their values and $x$ fixed there.
+
+We first show $\psi(0,\tau)=O(\tau^{r-1})$.
+At $a=0$ all equations for $B,l,E,H$ involve $x$ only through
+$x^r$, also with $V$ present. By implicit uniqueness the same
+holds for the solutions. Hence
+\[
+    a'-a=O(\tau^r,a\tau),\qquad
+                  F_V|_{a=V=0}=O(\tau^{r-1}).
+\]
+Differentiating \eqref{branch} in $V$ at zero gives
+$F_V+F_a\psi_V=0$ along this slice. If $a$ there had order
+$d<r-1$, then $a'$ would also have order $d$. By
+\eqref{eq:h} the derivative in $a$ at fixed $V=0$ of the
+undivided $H$ is $O(a^j)$ since $j$ is even.
+Thus $F_a\psi_V=O(\tau^{jd})$ since $\psi_V=O(\tau)$.
+But the coefficient of $a$ in $F_V$ at $a=V=\tau=0$ is
+nonzero by \eqref{jac} and $f_V\ne0$. The order of $F_V$
+would be $d$, a contradiction.
+
+Write, on the branch at $V=0$,
+\[
+    a=d\tau^{r-1}+O(\tau^r),\qquad
+    a'-a=c\tau^r+O(\tau^{r+1})
+\]
+for scalars $c,d$, either possibly zero.
+For any quantity changing by $O(\tau^r)$ write $\Delta$ for
+the coefficient of $\tau^r$ in its change.
+In particular $\Delta W=\alpha$, $\Delta x^j=\beta$ and
+\begin{equation}\label{deltae}
+         (g_1,g_2):=\Delta e=d(1,1)+c(x+1,x).
+\end{equation}
+Changes of $B,D,L$ are $O(\tau^r)$ by the same dependence
+at $a=0$ and the estimate for $a'-a$. Also $\Delta l=0$
+by the formula for $f$ at $V=0$ and $rj>r$.
+Unless differentiated, all coefficients in the following
+identities are evaluated at the center.
+
+The branch derivative in $V$ now implies
+\begin{equation}\label{stationary}
+                  \Delta\varphi=0,\qquad
+ \alpha+(1+\varphi)\Delta L+\varphi\Delta D=0 .
+\end{equation}
+Indeed in the undivided difference the changes due to
+$\psi_V$ and the total derivative of $a'$ in $V$ have order
+at least $1+j(r-1)>r$. Both derivatives are divisible by
+$\tau$. In \eqref{eq:phi} the change of the error $O(a^j)$
+has order greater than $r$ since $j(r-1)\ge r$ and the
+leading coefficient agrees on both sheets.
+
+Finally the coefficient of $\tau^{j(r-1)+r}$ in the undivided
+difference from \eqref{eq:h} must vanish. This gives
+\begin{equation}\label{obstruct}
+ 0=\big(\alpha+\beta+\varphi(\Delta D+\beta)\big)d^j
+                        +\beta h c^j .
+\end{equation}
+Here the first term uses \eqref{stationary}. The second term
+comes from $(a'-a)^j$, whose order is at least $rj$, equal
+to the specified degree only when $r=j$. The error in
+\eqref{eq:h} changes in strictly higher degree, since
+$2j(r-1)\ge j(r-1)+r$ and equality still gives cancellation
+of its first possible term.
+
+\section{Contradictions in the three ranges}
+The $E$ equation and \eqref{stationary} give
+\begin{equation}\label{linear}
+  \Delta D=\alpha M(D),\qquad
+  \Delta L=\alpha M(L),\qquad
+ M(Z)=\frac{Zz/W+(Z+1)/(W+1)}{1+z}.
+\end{equation}
+For the first equality, all powers of $B$ occurring in
+$B^{T+m}/A^m$ are even, $\Delta l=0$, and $z$ is the
+ratio of the two entries of $B^{T+m}/A^m$. For the second
+equality use that $M$ is affine with $M(W)=1$.
+Comparing the logarithmic changes of $\mathcal D_i$ and
+$\mathcal R_i$ eliminates those of $B_i$ since the two
+exponents $1+T,1-J$ are odd. With
+$D_i=(D,D+1)_i$, $L_i=(L,L+1)_i$, this yields
+\begin{equation}\label{g}
+           g_i=\frac{\Delta D}{D_i}+\frac{\Delta L}{L_i}
+                            +\frac{\beta}{A_i^j}.
+\end{equation}
+
+\paragraph{The range $j<m$.}
+Here $\Delta D=\Delta L=0$, so
+$c=1/(x(x+1))^j$, $d=(x^j+x)c$.
+Since $h=(1+\varphi)(L+x^j)$, equation~\eqref{obstruct}
+requires $L=x^{j^2}$. This is impossible by
+\eqref{odds}, since $1-J\ne0$.
+
+\paragraph{The range $j>m$.}
+Here $\Delta L\ne0$. Indeed $M(L)=0$ would give $z\rho=w$,
+so $b^{T+m}=\delta z^{2-t}$. As $b,z$ are independent,
+this would require $t=2$ and $T+m=T+1$, impossible.
+Also $d\ne0$. In fact $g_1,g_2$ are rational functions of
+$b,W$ by \eqref{g} and \eqref{odds}, since $t$ is now an
+integer. Thus $d=xg_1+(x+1)g_2=0$ would force
+$g_1=g_2=0$, by linear independence of $1,x$ over this
+field. This would give $\Delta L=\Delta D=0$ since the two
+weight rows are independent, contrary to \eqref{stationary}.
+Now $1+\varphi\Delta D=(1+\varphi)\Delta L\ne0$, contradicting
+\eqref{obstruct}.
+
+\paragraph{The range $j=m$.}
+Now $h/\varphi=D+W$. Substituting \eqref{deltae} into
+\eqref{obstruct} and dividing by $\varphi$ gives
+\[
+     (D+W\Delta D) g_1^m+
+     (D+1+(W+1)\Delta D)g_2^m=0 .
+\]
+The coefficients are nonzero with ratio $w/z$, by
+\eqref{linear} and $D\ne W$. Substitution in \eqref{g} gives
+\begin{align*}
+ W(1+z)g_1&=1+z+b^{m-1}z^{-1}(1+z^t),\\
+ (W+1)(1+z)g_2&=1+z+b^{1-m}z^2(1+z^{-t}).
+\end{align*}
+Here $t$ is an odd integer and $b,z$ are independent.
+In particular $g_1,g_2$ are both nonzero. At fixed $z$ the
+degree at infinity in $b$ of $g_2/g_1$ is
+$(T+m)-(m-1)=T+1$, since $w=b^{T+m}/z$.
+Equality $(g_2/g_1)^m=w/z$ would require
+$m(T+1)=T+m$, contradicting $T\ne0$.
+
+Thus no branch~\eqref{branch} exists and $F$ is irreducible.
+As in the local argument of the companion \texttt{cross} paper,
+neither critical parameter can be associated to $F$, by restriction
+to $\tau=0$. The branch $F=0$ in $\tau F=0$ therefore meets the
+regular locus on both sides by interchange. Hence it gives a
+dominating off-diagonal pair component, distinct from reversal
+as the center has distinct summands. Its closure meets the
+diagonal over both divisors. Every geometric component coalescing
+generically on either would give a branch here by faithful
+flatness of completion. The unique orbit is consequently
+preserved by the shift by $u$ carrying the second divisor to the
+first, and by squaring preserving each divisor. The latter is
+the fourth shift power. Coprimality and image-torus lifting
+give stability and prove Theorem~\ref{line}.
+\end{document}

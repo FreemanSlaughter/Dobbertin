@@ -2,7 +2,7 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Dimension coverage](RESULTS.md#which-dimensions-are-covered-for-every-exponent) · [All powers in dimension 35](dim35/) · [Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
+[Dimension coverage](RESULTS.md#which-dimensions-are-covered-for-every-exponent) · [All powers in dimension 35](dim35/) · [Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order four](quartic/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |
@@ -54,6 +54,10 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Local intersections](paths/paths.pdf) | Density one for shift stability in every fixed order at least three, with explicit cubic tests | [Files](paths/) |
 | [Cubic ratios at a short return](short/short.pdf) | Repeated ramification invariants, including 340 double failures in the earlier box | [Files](short/) |
 | [Fixed order five](fifth/fifth.pdf) | Classification of irrational ratios with odd constant coefficients. Gold and Kasami are the exceptions up to inversion | [Proof and 258 collisions](fifth/) |
+| [Fixed order four](quartic/quartic.pdf) | Classification of fixed irrational quartic ratios with odd constants. The exceptions are Gold, Kasami, Welch and Niho up to inversion | [Proof and 8,680 collisions](quartic/) |
+| [Two quartic planes](planes/planes.pdf) | Common tangent hyperplanes and the two exceptional planes | [Derivations and checks](planes/) |
+| [Tied paths](ties/lines.pdf) | Higher variations for the tied order-four families | [Three proofs and algebra checks](ties/) |
+| [Two shifts](twostep/twostep.pdf) | A second argument for the contracted family, with a specialization in arbitrary order | [Proof and checks](twostep/) |
 | [Order-four reduction](orderfour/orderfour.pdf) | Exact list of failures of the adjacent comparison and dyadic restrictions from translated intersections | [Symbolic checks and samples](orderfour/) |
 | [Scaled Kasami differences](scaled/scaled.pdf) | Classification of $1+c(S^2-S)$ for rational two-adic units in every order from four onward | [Proof and derivative checks](scaled/) |
 | [High Walsh divisibility](divisibility/divisibility.pdf) | All almost bent powers through odd dimension 39, a quartic family in every odd dimension and a carry criterion for fixed ratios | [Census and 46 collisions](divisibility/) |

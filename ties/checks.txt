@@ -1,0 +1,5 @@
+u 1 point 32 first line 256 second line 192
+u 3 point 32 first line 384 second line 192
+u 5 point 32 first line 512 second line 192
+u 7 point 32 first line 640 second line 192
+Total successful algebra checks 2688

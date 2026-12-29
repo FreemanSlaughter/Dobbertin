@@ -1,0 +1,572 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Conormals at two quartic divisors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Conormals at two quartic divisors}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} Conormals at two quartic divisors\par}
+\vspace{5pt}
+{\large\color{teal} Comparing critical points with a common tangent hyperplane\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{The two planes}
+Use the normalization of~\cite{orderfour}. Thus $\theta^4=2$,
+$u>0$ is odd, $S=\theta^u$, $m=S^4=2^u$.
+Write $\nu(\theta)=1$ for the valuation above two, and
+$[a]=2^{v_2(a)}$ for nonzero rationals with $[0]=\infty$.
+We treat the case
+\[
+ R-1=A_0+A_1S+A_2S^2+A_3S^3,\qquad
+ [A_1]=1,\qquad [A_i]\ge2\quad(i\ne1).
+\]
+Put $K=(1-S)/(R-1)$. Stability means the existence of a
+geometric component of the regular collision variety preserved
+by the one-step shift, as in~\cite{periods}.
+
+\begin{theorem}\label{thm:planes}
+The ratio is stable except possibly when $K=r+v/S$ with
+\[
+  r=-1,\ v=1,\qquad\text{or}\qquad
+  r=-1,\ v=\frac{mT-1}{T-1},\quad T=[v-1]\ge2.
+\]
+The first case is Gold. In particular all members of the
+second plane $K=-1+tS^2+v/S$ with $t\ne0$ are stable.
+\end{theorem}
+
+By the identity and translated comparisons in~\cite{orderfour}
+we need only consider these two planes with dyadic coefficients.
+The first plane at $r=-1$ is treated separately in the last
+section. For all other cases we use the following consequence
+of factorization of a divided difference. It works with the
+actual entries of a pair even when some of their sums vanish.
+
+\section{A necessary arc for instability}
+As in~\cite{cross} take the image torus in the $S$ indexing and
+its ordered secant map. Write $P_i,Q_i$ for the pairs of
+entries in row $i$ of the two lists, $i=0,1,2,3$.
+Indices wrap by $m$th powers. Write $D_i=P_i/Q_i$
+entrywise, and use $\Sigma$ for the sum within a pair.
+The secant map takes the eight sums.
+After dividing the additive characters by $P-Q$, the lists of
+characters of $D_i,Q_i,P_i$ are
+\[
+            S^i,\qquad S^i Y,\qquad S^i(1+Y),
+                   \qquad Y=1/(R-1).
+\]
+Work at a general center of the reduced identity intersection
+of the critical rows zero and one. By scaling, set the second
+summand to one, and let $q_i,z_i$ be the central first entries
+of $Q_i,P_i$ respectively. The characters with support in
+$\{0,1\}$ take value one there. The remaining two slope values
+\[
+                   x=z_2/q_2,\qquad y=z_3/q_3
+\]
+are independent. We have $z_0=q_0,\ z_1=q_1$
+and $z_0\ne q_1$, the last inequality because $K$ has
+nonzero position three. Indeed $\nu(R-1)$ is the minimum of $u$ and
+$\nu(A_0)$ by the assumed two-parts. Thus $\nu(K)<0$
+can only occur at position zero or three. Position zero
+is impossible on the second plane since its coefficient
+is $-1$,
+and on the first plane $v=0$ would give $[A_0]=[A_1]$.
+
+The entries of the $Q$ list are \'etale coordinates by reduction
+modulo two as in~\cite{cross}. This can also be seen directly
+since the $P$ list has odd-denominator coordinates in the $Q$
+list. The entries of a varying $P_i$ are, up to their central
+values, products of the changes by factors in
+\[
+                   Q_i\prod_{j=0}^3 Q_{i+j}^{A_j}
+\]
+using constant-one roots for odd denominators.
+In particular, on each summand, in logarithmic differentials
+\[
+              d\log P_i=d\log Q_i+d\log Q_{i+1}
+\]
+with the last term zero for $i=3$.
+The Jacobian on the source is a unit times the product of
+$U=\Sigma D_0$ and $V=\Sigma D_1$ locally, by triangularity.
+These are independent local parameters since their differentials
+on the first summand are nonzero multiples of
+$d\log Q_1,d\log Q_2$.
+
+Let $w$ be the first entry of $Q_0$. It and the seven sums
+other than $\Sigma P_1$ give source coordinates. Indeed at fixed
+$Q$ sums the two noncritical $P$ sums eliminate the first
+entries of $Q_2,Q_3$ by their invertible triangular derivative.
+The remaining sum $\Sigma P_0$ has nonzero derivative in the
+first entry of $Q_1$, since $z_0\ne q_1$.
+Using $\mathbf r$ for the seven sums, write $\Sigma P_1=H(w,\mathbf r)$.
+Thus $H_w$ is a unit times $UV$.
+
+\begin{lemma}\label{lem:arc}
+If stability fails, there are two formal arcs of ordered
+pairs through the center, parameterized by $\tau$, with the
+following properties.
+\begin{enumerate}
+\item Their eight sums are equal, with difference in $w$
+equal to $\tau$.
+\item Over the Laurent series field they are critical and
+the images of their differentials in the target are the same
+hyperplane.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The completed fiber square has equation $\tau F=0$, where
+\[
+       F=\frac{H(w+\tau,\mathbf r)-H(w,\mathbf r)}{\tau}.
+\]
+If $F$ is irreducible it gives a unique off-diagonal component
+meeting the diagonal along each of the two reduced divisors,
+since $F|_{\tau=0}=H_w$. This component is generically
+\'etale on both sides for the secant map. Indeed $F$ is
+associated to neither $U$ nor $V$ by reduction at $\tau=0$,
+and the two sides are interchangeable. Reversal misses the
+center. As in~\cite{cross}, this gives a unique common
+dominating pair orbit by faithful flatness of completion.
+The shift by $u$ sends the second divisor to the first and
+squaring preserves both. Their powers $u,4$ of the one-step
+shift are coprime, giving stability.
+
+Thus we have a proper factorization $F=F_1 F_2$.
+At $\tau=0$ the two factors specialize to associates of
+$U,V$ in some order. By formal implicit solution there are
+arcs with $F_1=F_2=0$ and $\tau$ an independent parameter.
+Indeed take $U,V$ as two source coordinates and fix the others.
+All partial derivatives of $\tau F$ vanish on these arcs.
+The derivatives in $w,\tau$ give $H_w=0$ on both sides,
+and the derivatives in the seven parameters identify the
+two gradients in those parameters. These are precisely the
+asserted conditions.
+\end{proof}
+
+\section{The common conormal}
+Assume the arcs of Lemma~\ref{lem:arc} exist.
+Use $\Delta$ for the change from the first arc to the
+second. Equal sums mean that $\Delta Q_i$ has the same entry
+in both columns, denoted by $\delta_i$, and likewise
+$\Delta P_i$ by $\gamma_i$. Thus $\delta_0=\tau$.
+A common nonzero covector annihilating both differentials
+has coefficients $a_i,b_i$ on $\Sigma P_i,\Sigma Q_i$.
+The logarithmic differential identities give, on both arcs,
+\begin{equation}\label{eq:normal}
+       a_i P_i+b_i Q_i+a_{i-1}P_{i-1}=0,\qquad a_{-1}=0
+\end{equation}
+as equations of pairs. We normalize $a_1=1$, which is
+possible by the chosen source coordinates. Write $\det$ for
+the two-column determinant. Then
+\[
+ a_0=\frac{\det(P_1,Q_1)}{\det(P_0,Q_1)},\qquad
+ a_2=\frac{\det(P_1,Q_2)}{\det(P_2,Q_2)}
+\]
+with unit denominators. Consequently either $a_0=0$ and
+$D_1$ is scalar with the same value on both arcs, or $a_0\ne0$
+and $D_0$ is scalar with the same value on both arcs.
+The latter follows from row zero of~\eqref{eq:normal}.
+
+We record the leading differences at rows two and three.
+One has $\delta_1=O(\tau^2)$ by the invertible derivative
+at fixed sums, since $\Sigma P_0$ has derivative zero in $w$.
+The differences $\delta_2,\delta_3$ have order at least $m$.
+Indeed, at fixed sums of the $Q$ rows, the noncritical equations
+depend on the first entries of $Q_0,Q_1$ only through $m$th
+powers and the derivative on their own variables is invertible.
+Write
+\[
+            \delta_3=d\tau^m+O(\tau^{m+1}),\qquad
+            \delta_2=f\tau^m+O(\tau^{m+1}).
+\]
+In row three the coefficient at degree $m$ of the change
+in the $P$ sum is
+$(1+z_3/q_3)d+(1+z_3/q_0^m)$.
+Likewise in row two it is
+$(1+z_2/q_2)f+(1+z_2/q_3)d$. Hence
+\begin{equation}\label{eq:df}
+      d=\frac{1+z_3/q_0^m}{1+y},\qquad
+      f=\frac{1+z_2/q_3}{1+x}d,\qquad
+      \gamma_2=(f+d)\tau^m+O(\tau^{m+1}).
+\end{equation}
+Here the last formula uses the second entry at the center.
+Also, for $j=1,2$ denoting entry number, we have
+\begin{equation}\label{eq:slope3}
+ \frac{\Delta D_{3,j}}{D_{3,j}}
+        =\frac{\tau^m}{Q_{0,j}^m}+O(\tau^{m+1}).
+\end{equation}
+All these leading terms use just the odd exponent $A_1$
+among the slope coefficients.
+
+Put $E=P_2/Q_3$. Where $a_2\ne0$, row three of
+\eqref{eq:normal} gives a common affine relation
+$E=\alpha+\beta D_3$ on all four points. In particular if
+$\Sigma E\ne0$, then
+\begin{equation}\label{eq:ratio}
+        \frac{\Delta E_j}{\Sigma E}=
+        \frac{\Delta D_{3,j}}{\Sigma D_3}\qquad(j=1,2).
+\end{equation}
+The right sides have order exactly $m$ by~\eqref{eq:slope3}.
+
+\section{The first plane off the common line}
+Suppose $K=r+v/S$, $r\ne-1$.
+We first show that $v,r$ are odd integers. If the least
+term of $K$ were its constant term, put $L=-\nu(r)$,
+so $0<L<u$ since $R-1$ has a step of length $u$.
+Expanding
+\[
+ R-1=r^{-1}(1-S)/(1+v/(rS))
+\]
+gives a first correction from the denominator of length
+$L+\nu(v/(rS))$ at position three. If this length is below
+$u$, it is impossible by $[A_3]>1$. Otherwise every term
+at position one has length greater than $u$, contrary to
+$[A_1]=1$.
+Thus the least term is $v/S$ and $[v]=1$.
+Also $\nu(rS)>0$, and
+\[
+        A_2=-\frac{v^2(r+v)}{v^4-mr^4}.
+\]
+Since $[A_2]>1$ we have $[r]=1$ as well. Dyadicity now
+gives the assertion. In particular $[A_0]\ge m$ by expanding
+$R-1=S(1-S)/(v+rS)$.
+
+The character identities are
+\[
+ \frac{P_1}{Q_2}=D_0^vD_1^{r+1},\qquad
+ \frac{P_2}{Q_3}=D_1^vD_2^{r+1},\qquad
+ \frac{P_3}{Q_0^m}=D_2^vD_3^{r+1}.
+\]
+These imply $d,f\ne0$ at the center by~\eqref{eq:df}.
+If $a_0=0$, the common scalar value of $D_1$ would have
+nonzero change at degree $m$ by $f\ne0$. Indeed only
+$Q_2^{A_1}$ contributes since $\delta_1=O(\tau^2)$
+and $[A_0]\ge m$. This is impossible.
+
+Thus $D_0$ is scalar and $D_1$ is nonscalar. Now
+$a_2\ne0$ since $D_1^{r+1}$ is nonscalar, by $r\ne-1$
+and the scalar specialization of $D_1$ at the center.
+Also $\Sigma E$ is a unit. The second entry of
+$\Delta E$ has leading coefficient $f$ at degree $m$ by
+\eqref{eq:df}. Hence by~\eqref{eq:ratio},
+\[
+            \frac{f}{1+z_2/q_3}=\frac{1}{1+y}.
+\]
+Substituting $d,f$ gives $z_3/q_0^m=x$, contradicting
+$x^v y^{r+1}\ne x$. This treats the first plane away from
+$r=-1$.
+
+\section{The second plane off the common line}
+Now $K=-1+tS^2+v/S$ and $t\ne0$.
+Since $\nu(K)=-\nu(R-1)$, the leading term must be
+$v/S$ of valuation $-u$. Hence $v$ is odd and
+$3u+4k>0$ for $k=v_2(t)$. In
+\[
+                 R-1=\frac{S(1-S)}{v-S+tS^3}
+\]
+the denominator has odd norm
+$N=v^4+4mtv^2-m(1-mt^2)^2$, since its valuation is zero.
+Expanding gives
+\[
+ \begin{split}
+  N A_0&=-m\big(mt^2(v+1)+tv^2+v-1\big),\\
+  N A_3&=m^2t^3+mt^2v-mt-v^2+v .
+ \end{split}
+\]
+In particular $u+2k>0$, since otherwise $mt^2v$ would
+have uniquely least valuation in the second line and
+$[A_3]\le1$. Thus $e=[mt]\ge2$ and $mt$ is an integer.
+If $k=0$, the first line gives $[A_0]=m$.
+
+From $P_i/Q_{i+1}=D_{i-1}^v D_{i+2}^t$ for $1\le i\le3$,
+interpreting dyadic powers by unique roots, we have
+\[
+ \frac{P_1}{Q_2}=D_0^vD_3^t,\qquad
+ E=D_0^{mt}D_1^v,\qquad
+ \frac{P_3}{Q_0^m}=D_2^v D_1^{mt}.
+\]
+In particular $a_2$ is a unit since $q_1/q_2=y^t\ne1$,
+and $z_2=q_3$ at the center. The formulas~\eqref{eq:df}
+give $f=0$ and $d=(1+x^v)/(1+y)\ne0$.
+
+If $a_0\ne0$, then $D_0$ is a common scalar on both arcs
+and $D_1$ is nonscalar. By~\eqref{eq:normal} there is a
+common affine relation $D_1=b_1+a_0 P_0/Q_1$.
+Thus $\Delta D_{1,j}/\Sigma D_1$ has order one in both
+entries, since $\Sigma(P_0/Q_1)$ is a unit, $\delta_1$
+has order at least two and $P_0=D_0 Q_0$.
+The corresponding quotients for $E$ also have order one
+since $v$ is odd and $D_1$ specializes to a nonzero scalar.
+This contradicts~\eqref{eq:ratio}.
+
+Thus $a_0=0$, so $D_1$ is a common scalar. Row two of
+\eqref{eq:normal} now fixes the leading coefficient of
+$\delta_1$. Indeed $\gamma_1$ equals the common scalar
+times $\delta_1$, so by the central value of $a_2$ we get
+\[
+ \delta_1=L\tau^m+O(\tau^{m+1}),\qquad
+ L=\frac{1+y^t}{1+x}\frac{1+x^v}{1+y}\ne0 .
+\]
+If $D_0$ is scalar on the first arc, the relation
+$E=\alpha+\beta D_3$ forces $\beta=0$ and hence $E$
+is a common scalar. This makes $D_0$ constant across
+all four points since each of its values specializes to one
+and $mt\ne0$.
+Otherwise $\Sigma E\ne0$ and~\eqref{eq:ratio} shows that
+\[
+              \ord_\tau\left(\frac{\Delta D_{0,j}}{\Sigma D_0}\right)
+                     =\frac{m}{e}\qquad(j=1,2).
+\]
+Indeed $E$ is a constant multiple across the four points
+of the $e$th power of an odd power of $D_0$.
+This forces $e\mid m$. Equal sums of $P_0=D_0 Q_0$ imply
+\[
+          \tau\Sigma D_0=\sum_{j=1}^2
+                    (Q_{0,j}+\tau)\Delta D_{0,j}.
+\]
+Hence $m/e\le1$, so $e=m$ and $k=0$.
+
+In the scalar case the same conclusion follows directly.
+A zero change of $D_0$ requires $[A_0]=m$ since its two
+first possible changes are from $Q_0^{A_0}$ and $Q_1^{A_1}$
+at degrees $[A_0],m$ and all others come later.
+By the formula for $A_0$ this requires $k=0$.
+In either case we have
+\begin{equation}\label{eq:leading}
+ \Delta D_{0,j}=\tau^m
+     \left(\frac{1}{Q_{0,j}^m}+\frac{L}{Q_{1,j}}\right)
+               +O(\tau^{m+1}).
+\end{equation}
+If both coefficients were zero, $L=1$ and $q_1=q_0^m$.
+But
+\[
+                  \frac{q_0^m}{q_1}=x^{1-v}y^{\,1-t}
+\]
+by $z_3/q_0^m=x^v$, $z_3/q_3=y$,
+$q_3/q_2=x$ and $q_1/q_2=y^t$.
+
+Thus both coefficients can vanish only at $t=v=1$.
+
+Suppose for now that $(t,v)\ne(1,1)$. Then we are in the
+nonscalar case, and both leading coefficients are nonzero
+since the orders in the two entries agree.
+Divide the two identities~\eqref{eq:ratio} and take leading
+terms. The ratio of the two changes of $E$ gives the
+$m$th power of the ratio of the leading coefficients
+in~\eqref{eq:leading}. The changes of $D_3$ give $y/q_0^m$.
+Equivalently
+\begin{equation}\label{eq:test}
+    \frac{1+Lx^{1-v}y^{1-t}}{1+L}
+      =q_0^{m-1}y^{1/m}=x^{1-v-t}y^{1-t+(1-v)/m}.
+\end{equation}
+For the last equality write $Y=y_0+y_0S+(y_0+t)S^2+
+(y_0+t+v/m)S^3$ with $(m-1)y_0=1-v-mt$.
+As usual these are Laurent monomials on a cover clearing
+denominators.
+
+If $v\ne1$, specialize $y=1$ by setting its root to one.
+The corresponding factor of $L$ has limit one since $t$
+is odd. The left side is then $x^{-v}$, forcing $t=1$.
+But now the left side is independent of $y$, contrary to
+the nonzero exponent $(1-v)/m$. Finally if $v=1,t\ne1$
+the left side is independent of $x$, again impossible.
+This leaves only $t=v=1$.
+
+\section{The coincident leading terms}
+In this case
+\[
+             R=\frac{1-S^2+S^3}{1-S+S^3}.
+\]
+Use the raw parametrization on pairs of entries $X_i$,
+with $Q_i=X_iX_{i+3}/X_{i+1}$,
+$P_i=X_iX_{i+3}/X_{i+2}$, $X_{i+4}=X_i^m$.
+It is \'etale over the image since projection to the $Q$
+list has odd determinant. We may therefore lift the two arcs
+through the same chosen point. Use a lift on the raw identity
+intersection, where $X_1,X_2,X_3$ are proportional. This
+maps onto the required identity intersection by dimension.
+In particular at the center the two entry ratios of $X_0$
+and $X_1$ are independent.
+
+We already know that $D_1$ is a common scalar on both arcs.
+Put $X_0=A,\ X_1=B,\ X_3=C,\ X_2=\lambda C$
+with this scalar $\lambda$. Write $T=A/B$, $J=B/C$
+entrywise. Then
+\[
+\begin{array}{ll}
+ P_0=A/\lambda,& Q_0=A/J,\\
+ P_1=A^m J,& Q_1=P_1/\lambda,\\
+ P_2=\lambda B^m C/A^m,& Q_2=\lambda B^m,\\
+ P_3=\lambda^m C^{m+1}/B^m,& Q_3=\lambda^m C^{m+1}/A^m .
+\end{array}
+\]
+Thus $\Sigma A,\Sigma B$ agree between arcs. Write
+$\Delta A=\sigma\mathbf1$. The order of $\sigma$ is one,
+since $\delta_0=\tau$ and $\Delta P_0$ has order one by
+$\delta_1=O(\tau^2)$ and the odd diagonal derivative.
+The common affine relation between $E=\lambda^{1-m}J^m$
+and $D_3=T^m$ gives
+\[
+                       J=a+bT
+\]
+on both arcs by taking $m$th roots. The coefficients are
+integral series, since we can solve for them on the first
+arc by the unit determinant $T_1+T_2$. At the center $a\ne0$
+and $b=0$.
+
+\paragraph{If $b$ is not identically zero.}
+The sums $\Sigma C,\Sigma(CT),\Sigma(CT^2)$ agree between
+arcs. Indeed $\Sigma(A/J)=\Sigma(CT)$ agrees, then use
+$B=C(a+bT)$ and $A=CT(a+bT)$. Similarly $\Sigma(A^mT)$
+agrees by $P_1=A^m(a+bT)$ and the agreement of $\Sigma A$.
+Comparing to first order, the first and third moments of $C$
+here (powers zero and two) give $\Delta C=O(\tau^2)$
+entrywise. Then $\Delta B=O(\tau^2)$ since $b$ has zero
+central value, so some entry of $\Delta T$ has order one.
+But $\Sigma(CT)$ and $\Sigma(A^mT)$ give independent
+homogeneous constraints on its first-order coefficients
+since $C,A^m$ are independent at the center. This is a
+contradiction.
+
+\paragraph{If $b=0$.}
+Now $J$ is a common scalar. With $X=A^m$, row two of
+\eqref{eq:normal} gives on all four points
+\[
+                B^{m+1}=\alpha X^2+\beta XB^m
+\]
+entrywise, for common scalars $\alpha,\beta$.
+Both are units by solving at the center with the independent
+generic ratios of $X,B$.
+Write $\Delta X=w\mathbf1$ with $w=\sigma^m$, and
+$\Delta B=h\mathbf1$. Subtraction gives
+\[
+         (h+\beta w)(B_i^m+h^m)+(B_i+\beta X_i)h^m=\alpha w^2
+                         \qquad (i=1,2).
+\]
+Summing yields $h+\beta w=\gamma h^m$ with
+$\gamma=\Sigma(B+\beta X)/(\Sigma B)^m$ integral.
+Hence $h$ has order $m$. If $m>2$ the left side of the
+preceding display has order at least $m^2>2m$, impossible.
+
+For $m=2$, divide by $h^2$ and specialize to the center.
+Keeping the same letters for the central values gives
+\[
+         \gamma B_i^2+\alpha X_i^2/B_i^2=\alpha/\beta^2 .
+\]
+Eliminate $\gamma$ and take a square root to find
+$\beta=B_1B_2(B_1+B_2)/(X_1B_2^2+X_2B_1^2)$.
+But eliminating $\alpha$ from the two original cubic equations
+for $B_i$ now gives
+\[
+       B_1^3 X_2^2+B_2^3 X_1^2=X_1X_2 B_1B_2(B_1+B_2),
+\]
+contrary to independence of the ratios. This excludes the
+last possible arc on the second plane.
+
+\section{The common line}
+It remains to consider $K=-1+v/S$, with $v$ odd by
+the least-term argument. Then
+\[
+                 R=(v-S^2)/(v-S).
+\]
+Take $v\ne1$, put $T=[v-1]$ and $l=(v-1)/T$.
+We give the order-four specialization of the derivative
+argument in~\cite{cycle}. The raw pairs $X_i$ now give
+$Q_i=X_i^v/X_{i+1}, P_i=X_i^v/X_{i+2}$ and again the
+parametrization is \'etale. Write $p_i=\Sigma P_i$ and
+$h_i=\Sigma Q_i$. Use the central pairs
+\[
+          X_0=(a,1),\qquad X_1=X_2=X_3=(b,1)
+\]
+with $a,b$ independent. At the first critical divisor
+$X_2=k X_1$ we have $k=h_0/p_0$ and $P_1=k^{-v}Q_2$.
+Thus
+\[
+                   U_*=(p_1/h_2)(h_0/p_0)^v-1
+\]
+cuts out this divisor simply. Its logarithmic-coordinate
+derivative in the first entry of $X_1$ at the center is
+$\chi(b^{v-1})+\chi(a^v/b)\ne0$, $\chi(z)=z/(1+z)$.
+The denominators are units since $v\ne1$.
+
+Take as target coordinates $U_*$, $h_1$ and the six sums
+in rows zero, two and three. Carry the latter six and $U_*$
+as parameters and take $w=Q_{0,1}$ as the last source
+coordinate. This is valid by Section~2, since at the center
+$p_1$ can replace $h_1$ among the carried sums by the
+nonzero derivative in the first entry of $Q_1$.
+On $U_*=0$ at fixed carried parameters write
+$A=X_0^m,B=X_2,C=X_3$. We have
+\[
+ \begin{aligned}
+ A^v&=(Q_0 B/k)^m,& h_1&=k^{-v}\big(\Sigma B^l\big)^T,\\
+ p_2&=\Sigma(B^v/A),& h_2&=\Sigma(B^v/C),\\
+ p_3&=k^m\Sigma(C^v/B^m),& h_3&=\Sigma(C^v/A).
+ \end{aligned}
+\]
+Consequently $A,B,C$ are series in $w^m$ locally, including
+the carried parameters. Indeed the last four equations solve
+for $B,C$ after eliminating $A$ by the first, with invertible
+derivative by the coordinate check above.
+
+Differentiate in $w^m$ at the center using dots. Then
+$\dot A/A=1/Q_0^m$. Since $B=C$ at the center, the derivatives
+of $p_2+h_3$ and $h_2$ give two independent equations on
+$(\dot B+\dot C)/B$, with weight vectors $B^v/A$ and $B^{v-1}$.
+Thus $\dot B=\dot C$. This pair is nonzero since the derivative
+of $p_2$ would otherwise give
+$\Sigma(B^v/(A Q_0^m))=0$, impossible by independence of
+$a,b$ and the exponents $v+m,-m(v+1)$.
+The derivative of $p_3$ gives
+\[
+                 \Sigma(B^{v-m}\dot B/B)=0 .
+\]
+It follows that $\Sigma(B^l\dot B/B)\ne0$ unless $l=v-m$,
+exactly the remaining numerical condition in the theorem.
+
+Outside that condition the divided difference in $w$ of
+the remaining output $h_1$ reduces modulo $U_*$ to a unit
+times $\tau^{mT-1}$. Any proper factorization would have both
+factors vanish modulo $(U_*,\tau)$. This contradicts the
+Jacobian formula of Section~2, which has just one factor
+$U_*$ at $\tau=0$. Thus we have irreducibility and stability
+by the same argument as in Lemma~\ref{lem:arc}.
+This proves Theorem~\ref{thm:planes}.
+
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
+\bibitem{cross} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cross}{A two-coefficient test in arbitrary order}.
+\bibitem{cycle} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cycle}{A shortest cycle of arbitrary order}.
+\bibitem{orderfour} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/orderfour}{The order-four comparison failures}.
+\end{thebibliography}
+\end{document}
