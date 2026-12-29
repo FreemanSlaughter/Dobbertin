@@ -9,6 +9,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 * The [signed-block theorem](signed-blocks/) classifies two signed blocks at every fractional order with a coprime shift. It also gives a uniform test for arbitrary positions in degrees coprime to 210.
 * The [odd-offset theorem](offset-all-odd/) handles every fractional Frobenius order. The [binomial classification](binomial-valuations/) handles arbitrary nonzero signed integral coefficients at half Frobenius. The [Welch case](half-frobenius/) explains the component exchange.
 * The [rank census](admissible-ranks/) covers all composite degrees from 4 through 24. The [signed-fraction bound](signed-ranks/) and [half-Frobenius moments](half-moments/) give explicit positive proportions of exact double fibers in infinite families.
+* The [moving-position rank bound](block-density/) covers odd absolute coefficients at least three of either sign, with explicit distances from the ends and middle in prime degree. The [two-negative-block law](negative-density/) gives both signs, sharp leading proportions and the eventual maximum, including coefficients of absolute value one.
 
 The table records the individual steps. Later results strengthen earlier bounds and close some of the cases left open in their original papers.
 
@@ -73,6 +74,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Inertia for two blocks of opposite signs | [PDF](mixed-block-density/mixed.pdf) | [Proof and checks](mixed-block-density/) | 4 polynomial certificates, 12,150 signed settings and 916 local checks |
 | A negative initial block and a positive moving block | [PDF](mixed-block-reverse/reverse.pdf) | [Proof and checks](mixed-block-reverse/) | 12 rows of thresholds, 6,075 different estimates |
 | Full derivative law and maximum for two negative blocks | [PDF](negative-density/density.pdf) | [Proof and checks](negative-density/) | 16 complete histograms and 5 nine-pair fibers |
+| Rank comparison for two moving blocks of either sign | [PDF](block-density/rank.pdf) | [Proof and checks](block-density/) | 3,638 lattice certificates, 84,480 signed settings and 3,408 degree series |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -181,5 +183,7 @@ For opposite signs and odd absolute coefficients at least three, in fractional o
 For −B + A·2ᵗ with odd A,B ≥ 3 and ℓt ≡ u modulo n, ℓ ≥ 3, u ≥ 1 and both u and n coprime to ℓ, the geometric action is transitive on ordered sheets above distinct translation pairs. The resulting moment identities give a rank coefficient at most 28673/90720 and a Poisson limit when the sheet count tends to infinity with u + ℓ log₂(A+B) = o(n).
 
 For −A − B·2ᵗ, including A or B equal to one, the negative-block paper determines both permutation signs, the limiting histogram and the eventual maximum at every order ℓ ≥ 3 and coprime positive shift. The sharp leading bounds are 45877/145152 above the odd proportion and 10869/143360 below the exact double proportion. Both are attained for A = B = u = 1, ℓ = 3. The first degree with nine pairs in one fiber there is 28.
+
+For a + b·2ᵗ with odd absolute coefficients at least three, put α = log₂(1536 (|a|+|b|)⁴). In a prime degree n ≥ 27α, if t and 2t are both at distance at least 4α from multiples of n, then W < 0.35·2ⁿ < 0.39·2ⁿ < W(15). The proof counts within each connected component of the inertia supports and also gives a sufficient comparison test for composite degrees.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
