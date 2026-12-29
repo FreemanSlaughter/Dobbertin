@@ -1,0 +1,496 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Path bounds for four positions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Path bounds for four positions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Mon}{\mathcal M}
+\newcommand{\clip}[1]{\left[#1\right]_+}
+\begin{document}
+{\huge\bfseries\color{ink} Path bounds for four positions\par}
+\vspace{5pt}
+{\large\color{teal} Smaller volume polytopes and integer certificates\par}
+\vspace{8pt}
+In a derivative comparison every monomial comes from just one
+of the two inputs. Keeping this condition on the two largest
+slots of a row gives a volume calculation on paths. A change of
+basis on each path boundary then allows exact integer comparisons
+without expanding the whole polynomial. In one case the previous
+volume polynomial, even evaluated exactly at this compression,
+would exceed the available bound.
+
+\section{Result}
+
+Take four distinct positions $S\subset\Z/n$, with representatives
+in $[0,n-1]$, and put $d=\sum_{u\in S}2^u$. We call $S$ APN
+if the map $x\mapsto x^d$ on $\F_{2^n}$ is almost perfect
+nonlinear. Equivalently, by scaling, the derivative
+$x^d+(1+x)^d$ has all nonempty fibers of size two.
+Translation of $S$ applies a Frobenius power to the output.
+
+\begin{theorem}\label{main}
+For every prime $p\ge1409$ other than $1409$ and $1439$, and
+every $j\ge0$, the APN supports of size four at $n=2^j p$
+are exactly the translates of $\{0,3,4,5\}$. At the two
+remaining prime degrees, any further APN support is a
+translate of the corresponding entry below.
+\[
+\begin{array}{rc}
+\toprule
+p&S\\
+\midrule
+1409&-\{0,50,396,459\}\\
+1439& \{0,329,464,828\}\\
+\bottomrule
+\end{array}
+\]
+No APN assertion is made for these two entries.
+\end{theorem}
+
+We use the component and trace results of~\cite{prime,dyadic}.
+The new bound concerns one coefficient in that argument.
+It can also be applied individually to other compressions.
+
+\section{A volume criterion}
+
+Use a compression as in~\cite{dyadic}. Thus $1\le e<n$,
+$\gcd(e,n)=\gcd(e,a,b,s)=1$,
+$U=\{0,a,b,s\}$ with $0<a<b<s$, and $S$ is a translate
+of $U/e$ modulo $n$. We impose that the four residues of
+$U$ modulo $e$ be distinct throughout the new calculation.
+The incidence in $2e$ affine coordinates has rows
+\[
+ f_i(X)=f_i(Y),\qquad
+ f_i(X)=\prod_{u\in U}X_{i+u}+\prod_{u\in U}(1+X_{i+u}),
+ \qquad X_{j+e}=X_j^2,\quad Y_{j+e}=Y_j^2 ,
+\]
+for $0\le i<e$. These rows are in characteristic two. The
+slot $u$ uses the coordinate pair indexed by $i+u\bmod e$,
+with degree bound
+\[
+                        w_{iu}=2^{\lfloor(i+u)/e\rfloor}.
+\]
+In a pair let $\Delta$ be the triangle with vertices $0$
+and the two unit vectors. Associate to slot $u$ its copy of
+$w_{iu}\Delta$. A row is allowed either of the following
+lattice polytopes $P_i$ in the $2e$ exponent coordinates.
+\begin{itemize}
+\item The split row uses the sum of all four triangles.
+\item The joined row uses the sum of the two triangles for $a,0$
+and one polytope on the slots $s,b$. The latter is the convex
+hull of two rectangles with side lengths $w_{is},w_{ib}$,
+each with a vertex at the origin. One rectangle uses just
+the two $X$ coordinates and the other just the two $Y$ coordinates.
+\end{itemize}
+The given support lies in either polytope since a monomial
+of the row uses only one list. Both polytopes are closed
+under coordinatewise decrease in the nonnegative orthant.
+
+Define $\Mon$ on monomials by
+\[
+ \Mon\left(\prod_i t_i^{m_i}\right)
+   =\begin{cases}\prod_i m_i! &\text{if all }m_i>0,\\
+                   0 &\text{otherwise,}\end{cases}
+ \qquad B=\Mon\left(\vol_{2e}\Big(\sum_i t_i P_i\Big)\right)
+\]
+using linear extension and ordinary Euclidean volume in lattice
+coordinates.
+\begin{proposition}\label{criterion}
+The inequality $B^2<2^n$ excludes APN.
+\end{proposition}
+\begin{proof}
+The component and trace argument of~\cite[Theorem 2]{prime},
+as used in~\cite[Theorem 2]{dyadic}, has no exceptional Kasami
+template here since $e\ge4$. It suffices to bound the absolute
+selected trace on the perverse part by $2^{n/2} B$.
+Indeed at least three fixed components of dimension $e$
+give at least $3\cdot 2^n$ in the main term, whereas APN gives
+exactly $2\cdot 2^n$ fixed pairs.
+
+Apply the proof of~\cite[Proposition 4]{dyadic}, with independent
+generic equations using all lattice points of our $P_i$.
+We spell out why this gives the claimed change of constant.
+The cohomological bound uses the simultaneous shift by $n$
+appending Frobenius squares. Each list has one cycle, the
+sum of its wrap exponents is $n$, and the Jacobian of $f$
+is upper triangular with diagonal entries of constant term
+one. The generic coordinate cuts and specialization to
+independent coefficients in characteristic two therefore
+bound the trace by $2^{n/2}$ times the generic middle
+compactly supported dimension with the cut direct image.
+The argument uses the number of equations for perverse
+cosupport, allowing excess components on the special fiber.
+The generic systems contain independent constants in each row,
+so they are empty or of the expected pure dimension by
+the universal incidence and the height theorem. Thus the same
+regular sequence argument permits the second specialization,
+to the generic characteristic-zero system.
+It gives an upper bound by the corresponding middle dimension
+there. All cut parameters remain independent of the coefficients.
+
+In characteristic zero, concentration with the cuts gives
+$(-1)^e$ times the Euler characteristic with these cuts removed.
+Setting a variable either to its cut value or to zero gives
+the same generic projected space by downward closure. The
+terms fixing any variable in the inclusion-exclusion and
+torus stratification therefore cancel exactly as in the cited
+proposition. The remaining signed torus Euler characteristic
+is $B$ by the toric calculation of~\cite[Section 3]{boxes},
+including the case of polytopes of lower dimension.
+\end{proof}
+
+\section{Integration on a path}
+
+Index a column pair by its owner $i$, the row using it in
+slot $s$. Slot $u$ of row $i$ thus reaches the owner
+$i-d_u$ with $d_u=s-u\bmod e$. Use the cycles of
+$i\mapsto i-d_b$ as directed paths by splitting at least
+one row in each cycle. A split row disconnects the link
+between its two largest slots. It still has one variable
+$t_i$ for its dilation, shared among all slots.
+
+At a column let $t$ be the owner's variable, $t'$ the
+preceding row's variable and let $A=w_{is}t$, $D=w_{i',b}t'$
+where $i'=i+d_b$. Put $\alpha=w_{is}$ and $\beta=w_{i',b}$.
+The two other incoming slots give independent triangles of
+combined side length $T$, a sum of two weighted variables.
+Write $x,y$ for the coordinates of a point of the Minkowski
+sum in this block, and $P=A+D+T$.
+
+A joined row chooses a parameter in $[0,t]$ and uses it in
+both large slots. At the central slot the corresponding
+rectangle has side lengths $\alpha u,\alpha(t-u)$ in $x,y$.
+This describes the convex hull in the definition by its
+two convex weights. For a split row the parameters at the
+two slots vary independently in this same interval.
+
+Suppose that after the preceding columns have been specified,
+the feasible preceding parameter ranges in $[l,t'-r]$.
+At the start take $l=r=0$. Given the central parameter $u$,
+one may vary the preceding parameter over this interval.
+The coordinates in the present column are feasible precisely
+when
+\begin{align*}
+ x,y&\ge0,\qquad x+y\le P,\\
+ x&\le T+D-\beta r+\alpha u,\qquad
+ y\le T+D-\beta l+A-\alpha u .
+\end{align*}
+Indeed with both parameters fixed, the part outside the two
+rectangles must fit in a triangle of side $T$, giving the
+two individual upper bounds for the fixed parameters and the
+bound on the sum. Solving the two individual inequalities
+for the preceding parameter gives the displayed result since
+$x+y\le P$ guarantees compatibility. Now vary $u$ as well.
+The region of feasible points is
+\[
+            x,y\ge0,\qquad x+y\le P,\qquad
+            x\le P-\beta r,\qquad y\le P-\beta l .
+\]
+The new parameter interval is $[l',t-r']$ with
+\[
+    l'=\clip{x-T-D+\beta r}/\alpha,\qquad
+    r'=\clip{y-T-D+\beta l}/\alpha ,
+\]
+where $[v]_+=\max(v,0)$. Again compatibility follows from
+$x+y\le P$ and $l+r\le t'$. For a split row, the next
+column starts with both restrictions set to zero.
+
+\begin{lemma}\label{moments}
+The area and two moments on the region just described are
+\begin{align}
+ \int 1\,dx\,dy&=P^2/2-\beta^2(l^2+r^2)/2, \label{area}\\
+ \int ((l')^g+(r')^g)\,dx\,dy
+   &=\frac{2A^2 t^g}{(g+1)(g+2)}
+       +\frac{\beta(l+r)A t^g}{g+1}\qquad (g=1,2).
+       \label{moment}
+\end{align}
+\end{lemma}
+\begin{proof}
+The two corners cut from the triangle in~\eqref{area}
+are disjoint up to measure zero since $\beta(l+r)\le D$.
+On $l'>0$, the upper bound on $y$ is $P-x$ since
+$x>T+D-\beta r\ge\beta l$. Substituting
+$v=x-T-D+\beta r$ gives the integral
+\[
+           \alpha^{-g}\int_0^A v^g(A+\beta r-v)\,dv .
+\]
+Add the same expression with $l$ in place of $r$.
+\end{proof}
+
+The calculations use the region of attainable points and
+do not count the different choices of a parameter producing
+a point. By integrating backward from each final column, only
+the three incoming functions $1,l+r,l^2+r^2$ are needed.
+In particular these recurrences give the volume polynomial
+by ordinary integration for positive $t_i$.
+
+
+\section{A finite contraction}
+
+Use a directed edge of type $u$ from $i$ to $i-d_u$ for
+$u=b,a,0$. Edges of types $a,0$ carry the numbers $0,1,2$.
+Edges of type $b$ carry one of
+\[
+                         Z_0,Z_1,Z_2,L_1,L_2 .
+\]
+A subscript is called the order of that state. On an edge
+from a split row only $Z$ states are permitted. Use the
+five-dimensional space with the other entries set to zero.
+
+At a vertex $i$ denote the incoming states by $(I,\nu,\rho)$,
+the outgoing by $(J,u,v)$, in the edge order $b,a,0$.
+Let $h,g$ be the orders of $I,J$ respectively and put
+\[
+             k=2-h-\nu-\rho,\qquad m=k+g+u+v .
+\]
+Set the entry to zero when $k<0$ or $m=0$. Otherwise its
+value is
+\begin{equation}\label{tensor}
+ A_i(I,\nu,\rho;J,u,v)=
+ C\,\frac{m!}{g!u!v!}\,w_{is}^k w_{ib}^g w_{ia}^u w_{i0}^v ,
+\end{equation}
+where $C$ is given below and is zero in all unlisted cases.
+\[
+\begin{array}{ccc}
+\toprule
+(I,J)&\text{extra condition}&C\\
+\midrule
+(Z_h,Z_g)&\text{none}&1/k!\\
+(Z_0,L_g)&\nu=\rho=0&2/((g+1)(g+2))\\
+(L_2,Z_g)&\nu=\rho=0&-1\\
+(L_1,L_g)&\nu=\rho=0&1/(g+1)\\
+\bottomrule
+\end{array}
+\]
+Every entry is integral by the multinomial formula. For the
+two rows with $L_g$ in the outgoing state, the denominators
+combine with $g!$ to give $(g+k)!$.
+
+\begin{proposition}\label{contract}
+Summing $\prod_i A_i$ over assignments of edge states
+gives $B$.
+\end{proposition}
+\begin{proof}
+In the backward integration a request at a link of order $g$
+is $t^g$ for $Z_g$, and $(l')^g+(r')^g$ for $L_g$.
+The outgoing $Z_g$ contributes $t^g$ times~\eqref{area}.
+Its first term gives, for $\nu,\rho$ incoming powers from
+the other two slots, the factor $1/(h!k!\nu!\rho!)$ from the
+expansion of $P^2/2$, with request $Z_h$ on the preceding link.
+The second term has request $L_2$ and factor $-1/2$.
+For outgoing $L_g$, the first term of~\eqref{moment}
+requires $Z_0$, and the second $L_1$. These terms carry
+no other incoming powers. At a split row the incoming
+restrictions on the following column are zero, as required
+by the exclusion of $L$ states on its outgoing edge.
+
+Move each weight to the vertex which supplies it, along
+with the reciprocal factorial of the power on the edge.
+Thus the displayed local factors from the integrals must
+be multiplied by $h!\nu!\rho!$ to compensate, giving the
+table. The owner supplies $w_{is}^k$ locally. Its total
+power of $t_i$ is now $m$, so $\Mon$ inserts $m!$ and
+excludes $m=0$. This yields~\eqref{tensor}. Variables in
+$T$ enter only as constants for the integration on a path,
+even if they also occur at other vertices of that path.
+\end{proof}
+
+A group is a consecutive segment in a type $b$ cycle. Partition
+the vertices into groups so that every edge of type $a,0$
+joins distinct groups and no type $b$ cycle is a single group.
+For each edge between groups choose an invertible integer matrix
+$G$ of the size of its state space. Apply $G$ to the outgoing
+index, meaning that the vector indexed by that state is
+replaced by $G$ times the vector. Apply $\operatorname{adj}(G)^t$
+to the corresponding incoming index. Within each group sum
+over all internal states, multiplying the transformed entries
+along the group. The result $T_H$ for group $H$ has one free
+index for each incident edge between groups.
+\begin{lemma}\label{norm}
+With products over groups and over edges between groups,
+\[
+                   B^2 \prod_{\rm edges}(\det G)^2
+                       \ \le\ \prod_H\Vert T_H\Vert_F^2 .
+\]
+Here the squared Frobenius norm is the sum of the squares of
+all entries.
+\end{lemma}
+\begin{proof}
+Contracting the free indices gives $B\prod\det G$, by the
+adjugate identity. Take absolute values of the summands, then
+apply Cauchy--Schwarz in one edge variable. Only its two
+distinct endpoint groups use it, so each of these factors
+is replaced by its square norm in this variable, followed by
+a square root. Repetition on the other edges yields the
+stated inequality. Parallel edges cause no difficulty.
+\end{proof}
+
+For the calculation of the right hand side one can keep
+a matrix of size five. For each vertex, fix its four low-slot
+states, obtaining a $5\times5$ matrix $M$ from the transformed
+entries with incoming state first. Starting with the identity,
+pass from $P$ to $\sum_M M^t P M$, where the sum uses each
+assignment of those four states once. At the last vertex
+take the trace. This computes the sum of squared entries by
+expanding the matrix products, since the low-slot edges are
+all external.
+
+\section{Finite coverage}\label{finite}
+
+For $1409\le p\le1459$ prime, use the dyadic chamber and
+interval tests of~\cite[Section 4]{dyadic}, with the
+following parameters. Translate after a largest gap and
+choose a direction so the four positions are represented by
+$\sigma(0,x,y,z)$ in units of $p$, with $\sigma=\pm1$,
+$0<x<y<z$, $x+y\le z$ and $\max(x,y-x,z-y)\le p-z$.
+Each sign is tested separately. For clarity, write
+$\xi=(x,y,z)/p$ on the unit cube. Work to depth $12$
+at target $1409$ with multipliers $1\le h\le200$. For a
+cube of side $1/N$, $N=2^d$, take $M=2N$ and reduce
+$h M\xi$ at its center to signed centered residues modulo $M$,
+with uncertainty $h$ in each coordinate. Include zero with
+no uncertainty. Subtract the minimum lower endpoint from the
+three largest upper endpoints to get $D_1\le D_2\le D_3$,
+and set $D_0=0$. For exact points take $M=p$ and uncertainty
+zero. With $P=1409$ for cubes and $P=p$ for points, discard a
+sign when
+\[
+        \sum_{i=0}^3 2^{P D_i/(Mh)}
+                   <2^{(16P-23h)/(64h)} .
+\]
+The test and the passage from $P$ to $p\ge P$ are exactly
+those proved in the cited paper, by monotonicity of the
+$\ell^p$ norm. The interval check uses the upward-rounded
+table with $4096$ steps per unit and denominator $2^{40}$.
+The program also discards boxes missing the closed chamber.
+Every point still requiring a test at depth $12$ has unique
+positive numerator in each coordinate for its prime, since
+$4096>p$ and $p$ is odd.
+
+The files \path{cover.csv} and \path{moments.csv} give the
+subdivision counts and the individual scalar fourth-moment
+certificates as in~\cite[Section 4]{dyadic}. The checker
+recomputes the full search and compares sets of positions.
+\[
+\begin{array}{lr}
+\toprule
+\text{Cubes visited}&13\,493\,513\\
+\text{Exact chamber points tested}&300\,965\\
+\text{Remaining signed points}&6\,140\\
+\text{Scalar fourth moments certified}&6\,067\\
+\text{Path bounds certified}&71\\
+\text{Remaining signs}&2\\
+\bottomrule
+\end{array}
+\]
+For each of the $73$ points after the scalar test, the
+two signs in Theorem~\ref{main} are set aside when encountered.
+For the rest, \path{paths.csv} supplies $e$ and the matrices.
+Recover $U$ by multiplying the signed positions by $e$,
+then translating a gap greater than $3p/4$ to the end.
+The program checks the compression hypotheses in every row.
+
+Here are the conventions for reading a certificate. All use
+channel one (second largest slot $b$) and offset zero.
+Let $g=\gcd(e,d_b)$ and $N=e/g$. Split the rows
+$0,\ldots,g-1$. In the cycle beginning with $i$ in that
+range, order vertices by $i-jd_b$ for $0\le j<N$.
+For $u=a,0$ divisible differences $g\mid d_u$ give
+separations $\min(h,N-h)$ where $hd_b\equiv d_u\bmod e$,
+$0<h<N$. Take $L$ to be the minimum of these separations
+and $\lfloor N/2\rfloor$, ignoring nondivisible differences.
+Put $m=\lceil N/L\rceil$. Use groups with boundaries
+$\lfloor jN/m\rfloor$ for $0\le j\le m$. This ensures
+the hypotheses of Lemma~\ref{norm}.
+
+The matrices column contains three lists in order $b,a,0$.
+With $c$ classes, each list consists of $c$ matrices in
+row order, of sizes $5,3,3$ respectively. For an external
+edge from $i$ of type $u$, take the matrix of its type at
+zero-based class $\lfloor ci/e\rfloor$. With scale parameter
+$k$ in the certificate, set
+\[
+             H=2^{12+k},\qquad
+             R=\left\lfloor 2^{12+((i+u)\bmod e)/e}\right\rfloor .
+\]
+Multiply each column of order $h$ by $H^{2-h}R^h$ to
+obtain $G$. The order for a type $a,0$ state is the state
+itself. All nonsingularity and norm checks are integral.
+The comparison in each of the $71$ cases is
+\[
+                       \prod_H \Vert T_H\Vert_F^2
+                              < 2^p \prod_{\rm edges}(\det G)^2 .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The scalar tests apply the classification criterion
+of~\cite[Theorem 2 and Section 3]{dyadic}. The path tests
+apply Proposition~\ref{criterion} and Lemma~\ref{norm}.
+Consequently every translate class except the indicated two
+is decided in the finite range, with the Kasami support APN
+since $3\nmid p$. The result for $p>1459$ is~\cite[Theorem 1]{dyadic}.
+Apply~\cite[Theorem 1]{lift} repeatedly to the classified
+prime degrees, all greater than $14$, to obtain the assertion
+for $2^j p$.
+\end{proof}
+
+\paragraph{Comparison at degree 1459.}
+Consider the negative sign at $(135,606,955)$ and
+$e=41$, $U=\{0,43,281,344\}$. For the all-split
+polynomial, retain only the states $Z_h$ and assign zero to
+all low-slot edges except possibly one of type $43$, on
+which we allow state one. All summands are nonnegative.
+The verifier computes the sum $B_0$ over these assignments
+by $3\times3$ matrix products along the cycle and checks
+$B_0^2>2^{1459}$. This is an obstruction to that particular
+estimate at this compression. The path certificate for the
+same compression passes the strict upper comparison.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{dyadic}
+\emph{Fourth moments for four positions},
+\path{quartic-dyadic/dyadic.tex}.
+\bibitem{prime}
+\emph{Weighted degrees and the prime threshold},
+\path{quartic-prime-bound/prime.tex}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+\path{quartic-zonotope/boxes.tex}.
+\bibitem{lift}
+\emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/reduction.tex}.
+\end{thebibliography}
+\end{document}
