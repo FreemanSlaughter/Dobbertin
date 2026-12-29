@@ -44,6 +44,7 @@ The [weight-three proof](cubic-classification/) has to solve an inhomogeneous eq
 * [A sharp cutoff for standard powers](cutoff/) proves exact recognition above 4(L+ℓ) with unit denominator and gives a sharper bound from weighted coefficients. The leading constant 4 is optimal already in prime dimension. If a nonstandard formula has no stable component, some prime in (4t,8t] gives a new APN power for every integer t ≥ ⌈L+ℓ⌉.
 * [Prime interval searches](intervals/) classify APN powers in every prime dimension for signed fractions through height 127. All 22,940 fraction–prime pairs in the short intervals for 3,318 nonstandard representatives are excluded by explicit collisions or the signed fraction bound. Six separate negative-shift cases give explicit collisions at primes from 1,543 through 2,741.
 * [Subtracting a moving power of two](subtraction/) gives exact APN tests for m − 2^b in every position for odd m ≥ 3, gcd(n,210) = 1 and n > 32 log₂(2m+16). All APN occurrences there are inverse, Gold or Kasami up to rotation. With gcd(n,30) = 1 or gcd(n,6) = 1 the respective sufficient constants are 36 and 69.
+* [Derivative densities from secants](density/) gives a periodic coset law with square-root errors for the whole derivative histogram. Under the transitivity hypotheses of Two moving blocks, the rank coefficient is at most 19/60. A growth condition gives a Poisson limit.
 
 ## Two gaps in a general proof
 

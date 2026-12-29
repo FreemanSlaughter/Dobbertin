@@ -39,6 +39,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [A sharp cutoff for standard powers](cutoff/cutoff.pdf) | Optimal leading constant 4 and a conditional search in (4t,8t] | [Files](cutoff/) |
 | [Two searches for nonstandard APN powers](intervals/intervals.pdf) | Every prime dimension for signed fractions through height 127, and six further collisions in dimensions 1,543 to 2,741 | [Files](intervals/) |
 | [Subtracting a moving power of two](subtraction/subtraction.pdf) | All positions for m − 2^b with odd m ≥ 3, including prime n > 32 log₂(2m+16) | [Proof and calculator](subtraction/) |
+| [Derivative densities from secants](density/density.pdf) | The complete histogram for fixed formulas and a Poisson limit for two moving blocks | [Files](density/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 
