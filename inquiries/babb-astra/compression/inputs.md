@@ -103,9 +103,14 @@ manifest audit checked 194 files from 25 packages. For the lift inputs
 we ran the individual checks in the Kasami, pair, adjacent, split,
 triple-rise and remaining-triple packages, the approximation checks
 and the Welch endpoint test. The triple-rise test verifies 159,240
-certificates with two Jacobians each. These test mathematical identities,
-finite lists and numerical bounds. They leave the cited general theorems
-as assumptions of this synthesis.
+certificates with two Jacobians each. The [characteristic-two referee audit](../review/weight-four-inputs.md)
+and its [standalone checker](../review/check_weight_four_inputs.py)
+independently check the four-residue/unit-step wrapped Jacobians and
+direction census, double-central-position blocks and $\Omega_0$
+capacities, subfield carry-tie exclusions and index-19 projection
+duality barriers. These test mathematical identities, finite lists
+and numerical bounds. They leave the cited general theorems as
+assumptions of this synthesis.
 
 Rebuild the paper here with Pandoc 3 and TeX Live including pdfLaTeX.
 
