@@ -4,7 +4,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 
 ## Main results
 
-* The [projection theorem](quartic-projection/projection.pdf) classifies **every dimension n ≥ 33,000,000**, including even n. For weight four, the APN orbit is Kasami 57 when 3 does not divide n. There are no weight-four APN powers when 3 divides n. A [proof guide](quartic-all-large/) includes an audit of 34 companion papers.
+* The [short projection theorem](quartic-short-projection/short.pdf) classifies **every dimension n ≥ 6,400,000**, including even n. For weight four, the APN orbit is Kasami 57 when 3 does not divide n. There are no weight-four APN powers when 3 divides n. A [proof guide](quartic-all-large/) includes an audit of 34 companion papers.
 * The [fourth-moment bound](quartic-dyadic/dyadic.pdf), [weighted count](quartic-prime-bound/prime.pdf) and [large-prime classification](quartic-classification/) prove uniqueness of the Kasami orbit 57 for every prime degree at least 1,471, every composite degree with least prime factor at least 137, every degree at least 40,000 with least prime factor at least 131 and their successive doublings. The [quadratic lift](weight-four-reduction/) also covers all degrees at least 14 with odd part at most 53.
 * The [signed-block theorem](signed-blocks/) classifies two signed blocks at every fractional order with a coprime shift. It also gives a uniform test for arbitrary positions in degrees coprime to 210.
 * The [odd-offset theorem](offset-all-odd/) handles every fractional Frobenius order. The [binomial classification](binomial-valuations/) handles arbitrary nonzero signed integral coefficients at half Frobenius. The [Welch case](half-frobenius/) explains the component exchange.
@@ -69,6 +69,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Signed binomials at all fractional orders and an arbitrary-position test | [PDF](signed-blocks/blocks.pdf) | [Proof and checks](signed-blocks/) | 24 complete order-three classifications, 796 collisions and 46 APN cases |
 | Joint powers in a cyclic trace bound | [PDF](quartic-progression-powers/powers.pdf) | [Proof and checks](quartic-progression-powers/) | 5 analytic exclusions and 2,249,174 nonzero minors |
 | Fourth moments for four positions | [PDF](quartic-dyadic/dyadic.pdf) | [Proof and checks](quartic-dyadic/) | 11,336,395 boxes, 1,318,911 exact tests and 1,997 witnesses |
+| Short projections of four positions | [PDF](quartic-short-projection/short.pdf) | [Proof and checks](quartic-short-projection/) | 1,929,089 dyadic boxes, 1,969 grid minima and 288 signed slopes |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -169,5 +170,7 @@ For every order ℓ ≥ 3 and shift u coprime to ℓ, the signed two-term formul
 Keeping the common power of both lower terms excludes the progression steps 18 and 37 in degree 97, 16 and 19 in degree 103, and 23 in degree 107. All five inequalities hold after exact integer squaring.
 
 The fourth-moment estimate lowers the prime threshold to 1,471 and gives two smaller coefficients, 9.4375 and 10.726, in the lift estimates. The final six supports in the covering argument use weighted contractions verified entirely with integers.
+
+Using a multiplier at most 98 and treating the remaining prime indices individually proves the weight-four classification for every degree at least 6,400,000. The largest product in the last lifting estimate is 6,385,729 at index 19.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

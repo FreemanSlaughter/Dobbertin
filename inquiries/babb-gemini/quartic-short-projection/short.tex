@@ -1,0 +1,718 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Short projections of four positions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Short projections of four positions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink}Short projections of four positions\par}
+\vspace{5pt}
+{\large\color{teal}Two-dimensional lattices, an angular estimate and a cutoff in every degree\par}
+\vspace{8pt}
+
+\newcommand{\K}{\mathcal K}
+\newcommand{\gA}{\mathcal A}
+\newcommand{\gB}{\mathcal B}
+\newcommand{\gC}{\mathcal C}
+\newcommand{\gW}{\mathcal W}
+\newcommand{\qq}{\mathbf q}
+\newcommand{\supp}{\operatorname{supp}}
+For a four-element subset $S\subset\Z/n$, let
+$d_S=\sum_{i\in S}2^i$ using the least nonnegative representatives.
+We call $S$ APN if $x^{d_S}$ is almost perfect nonlinear
+on $\F_{2^n}$. By scaling, this is equivalent to injectivity
+of $x^{d_S}+(x+1)^{d_S}$ on the pairs $\{x,x+1\}$.
+A translation of $S$ applies a Frobenius to the output.
+Put $\K_n=\{0,3,4,5\}$ in $\Z/n$.
+
+\begin{theorem}\label{main}
+In every degree $n\ge6\,400\,000$, a support of size four
+is APN if and only if $3\nmid n$ and the support is a
+translate of $\K_n$.
+\end{theorem}
+
+We use the projection argument of~\cite{projection} with
+the estimates of~\cite{fourth}. For small prime indices
+a basis vector of a relation lattice will have an adjacent
+basis vector of prescribed slope. The two estimates for
+opposite signs of the slope are different. For larger
+indices a short grid of multipliers suffices once we
+bound the number of unusable points on the grid.
+
+\section{The lifting problem}
+
+Fix an odd prime $p\le97$ and a positive integer $m$.
+Consider the following supports of size four modulo $pm$,
+with $p\nmid A$ in both and $p\nmid B$ in case I.
+\[
+       \mathrm I\quad\{0,Am,t,t+Bm\},\qquad
+       \mathrm{II}\quad\{0,Am,1+Bm,t\}.
+\]
+Set
+\[
+ H_p=\begin{cases}
+ 30000 &p=3,5,\\
+ \max(700p^2,56p^3)&7\le p\le17,\\
+ 49p^3&p=19,\\
+ 500p&23\le p\le41,\\
+ 180p&43\le p\le97 .
+ \end{cases}
+\]
+\begin{theorem}\label{lifts}
+If $m\ge H_p$, neither support is APN.
+\end{theorem}
+
+An APN power stays APN on each subfield. To restrict
+to degree $M\mid n$ reduce all positions modulo $M$
+and carry any two equal ones to their successor.
+This preserves the exponent modulo $2^M-1$ and the value
+at zero. We will use the following observation from
+\cite[Section 2]{projection}. Three distinct positions
+in degree $pM$ with a tie modulo $M\ge6$ cannot be APN.
+Indeed the weight-three theorem~\cite{cubic} gives no
+even-degree examples, and the two odd-degree supports
+$\{0,2,3\}$ and $\{0,1,(pM-1)/2\}$ and their translates
+have three distinct residues modulo $M$.
+
+\subsection{Short arcs}
+
+Let $S$ have size four in degree $n$. For $h\in\Z$
+with $0<|h|<n$ suppose $h S/n$ on $\R/\Z$ lies in
+an arc of length $w$, and
+\begin{equation}\label{eq:arc}
+                 \frac{151|h|}{16n}+4w<1.
+\end{equation}
+Set $f=\gcd(h,n)$. If $S$ is APN, its reduction to
+degree $n/f$ has a tie or is a translate of $\K_{n/f}$.
+
+Indeed, assume no tie. After negating the multiplied marks
+if needed, take $h>0$. Choose lifts of $hS$ with integer
+span $\le nw$. Subtract the minimum and divide by $f$.
+These four integers with denominator $h/f$ describe the
+reduced support up to translation, since $h/f$ is
+invertible modulo $n/f$. Divide all four and the denominator
+by their common gcd. This is a compression in the sense of
+\cite[Theorem 2]{fourth}, with denominator $e\le h/f$
+and largest numerator $s\le nw/f$. The cost is at most
+\[
+   \frac{23e}{16}+4e\log_2(4\cdot2^{s/e})
+                   =\frac{151e}{16}+4s<n/f .
+\]
+The cited theorem gives the assertion.
+
+For either support of Theorem~\ref{lifts} we will apply
+this with $n=pm$, $p\nmid h$ and $M=m/f>5$. If the
+multiplied marks are distinct, this excludes APN. Indeed
+the reduction in degree $pM$ has a tie modulo $M$ at
+$0,Am$, whereas the Kasami support has none.
+
+\subsection{Projection of a relation}
+
+Take $l>0$, $r\ne0$ integral with $lt\equiv r\bmod m$.
+Put
+\[
+ D(l)=p^{v_p(\gcd(l,m))},\quad q=2^{|r|/l},\quad
+ \qq=
+ \begin{cases}
+  (1,1,q,q)&\mathrm I,\\
+  (1,1,2,q)&\mathrm{II},\ r>0,\\
+  (1,q,q,2q)&\mathrm{II},\ r<0 .
+ \end{cases}
+\]
+Define
+\begin{equation}\label{eq:phi}
+     \Phi(l,r)=\frac{23l}{16}+4l\log_2\left(\sum_j q_j\right)
+                       \le 11l+4|r| .
+\end{equation}
+For the last inequality use $\sum_j q_j\le5q$ and
+$5^{64}<2^{153}$. We use two other costs in case II.
+
+First suppose $B\not\equiv0,A\bmod p$ and $r/l$ is
+nonintegral. With the coefficients $v_\nu,\mu_j$ of
+\cite[Lemma 5]{fourth} use, for any $\tau>0$,
+\begin{equation}\label{eq:ref}
+ \Phi_\tau(l,r)=\frac l2\log_2
+        \left(\sum_{\nu:v_\nu\ne0}
+        v_\nu^2\mu_{|\nu|-4}\tau^{2|\nu|-8}\qq^{2\nu}\right).
+\end{equation}
+Here $v_\nu$ is the coefficient of $Y^\nu$ in the square
+of $\sum_{k\in\{0,1,2\}^4,\ |k|>0}
+     (|k|!/\prod_j k_j!)Y^k$.
+We have $\mu_0=1$ and
+$\mu_j=(2^j-2^{-j})/(2j\cdot0.693)$ otherwise.
+
+Second, for $r/l$ integral and $l\mid m$, put
+\begin{equation}\label{eq:direct}
+      \Phi_*(l,r)=\frac lp+4l\log_2
+                  \begin{cases}
+                        (3+q)& r>0,\\
+                        (4q)& r<0 .
+                  \end{cases}
+\end{equation}
+
+\begin{lemma}\label{project}
+For APN in either case we must have
+\[
+                     m\le p D(l)\Phi(l,r).
+\]
+The same necessary inequality holds with either replacement
+cost under its indicated hypotheses.
+\end{lemma}
+\begin{proof}
+Write $F$ for the chosen cost. All the costs are positively
+homogeneous for fixed sign, with $p$ and $\tau$ fixed.
+They dominate both $4|r|$ and $4l$. In~\eqref{eq:ref} use the single
+term of index four in a largest slot and zero elsewhere,
+whose coefficient is one. That slot is at least
+$\max(2,q)$ in case II.
+Suppose $m>pD(l)F(l,r)$. Put
+\[
+ d=\gcd(l,m)/D(l),\qquad M=m/d,\quad L=l/d,\quad R=r/d .
+\]
+Thus $p\nmid d$, $Lt\equiv R\bmod M$, $\gcd(L,M)=D(l)$,
+and $M>pD(l)F(L,R)$. In particular $M>L$, $M>5$ and
+$0<|R|<M$, so $t$ does not vanish modulo $M$.
+The reduction to degree $pM$ has the same form with
+coefficients $Ad,Bd$. The only possible tie is in case II
+at $t\equiv1+Bm\bmod pM$. Its carry gives $0,Am,2+Bm$,
+three distinct positions with a tie modulo $M$, impossible.
+
+Use the conjugate arrays of~\cite[Theorem 1]{arrays}
+in degree $pM$ with parameters
+\[
+                d'=D(l),\quad \ell=L/d',\quad u=|R|/d'.
+\]
+In case I with $R<0$ translate by $-t$ and exchange
+the pairs first. The four first offsets in the three
+cases of~\eqref{eq:phi} are
+$(0,0,u,u)$, $(0,0,\ell,u)$ and
+$(0,u,u,u+\ell)$. The proof of~\cite[Corollary 3]{fourth}
+gives exclusion for $M/d'>p\ell(23/16+
+4\log_2\sum_j q_j)$, exactly our strict inequality for
+$F=\Phi$. This includes the equal-offset and subfield
+cases $u=\ell,2\ell$ in the positive single-bit case
+by the direct arguments there.
+
+For~\eqref{eq:ref}, the four columns of each row are
+distinct. Indeed the nonintegral shift $u/\ell$ separates
+one first index from the other three. Of the remaining
+three, the wrap-adjusted second indices differ by the
+distinct labels $0,Ad,Bd$ modulo $p$, multiplied by $d'$
+in $\Z/(pd')$. Thus there is no grouping of slots in
+\cite[Lemma 5]{fourth}. Taking the scale parameter in
+that lemma equal to $\tau\sum_j q_j$ cancels all powers
+of the sum and gives exactly~\eqref{eq:ref} in the trace
+bound for $p\ell d'$ coordinates per list. This again
+excludes APN. Finally in~\eqref{eq:direct} we have $\ell=1$,
+and the direct estimate in~\cite[Theorem 1]{arrays} applies
+since $2^{M/d'}>2(3+q)^{4pd'}$ for the positive sign
+and $2^{M/d'}>2(4q)^{4pd'}$ for the negative sign.
+\end{proof}
+
+
+\section{The order of the moving position}
+
+Write $g=m/\gcd(t,m)$. Under APN in case I, $g=m$,
+since the restriction to degree $m$ has exponent
+$2(1+2^t)$ modulo $2^m-1$, whose derivative has fibers
+of size $2^{\gcd(t,m)}$.
+
+\begin{lemma}\label{order}
+Assume $m\ge H_p$ and APN. If $p\le19$ then $g>5p$.
+If $p\ge23$ then $g\ge10$.
+\end{lemma}
+\begin{proof}
+Only case II needs proof. We recall two inputs of
+\cite[Lemma 3 and its proof]{projection}. When $g\le5p$,
+APN is excluded if $m>8pg^2$. Further, for $M=m/g$,
+write $t=kM$ with $(k,g)=1$. In degree $NM$ for
+$N\mid pg$ the positions have the form
+\begin{equation}\label{eq:order}
+               0,\quad AgM,\quad kM,\quad 1+BgM .
+\end{equation}
+If $p\mid g$, $p\ge7$ and $g\le5p$, the prime-square
+argument in the cited proof uses $N=p^2$ and just
+$M>8p^2$. If $p\nmid g$ and $M>8p$, the argument with
+$N=p$ forces $p\mid k$ and $p\mid B$ after a possible
+translation by $-AgM$. To see this, $0,Ag$ are distinct
+modulo $p$. A third distinct low index is ruled out by
+the three-position theorem in~\cite[Section 4]{large}.
+When $k\equiv Ag\bmod p$ translate as indicated, replacing
+$A,k,B$ by $-A,k-Ag,B-A$. Carry at zero now gives
+$1,AgM,1+BgM$ and the three-position observation of
+Section~1 forces $p\mid B$.
+
+For $p=3,5$ use $m>8pg^2$ throughout $g\le5p$.
+Suppose next $7\le p\le19$ and $g\le5p$, or $p\ge23$
+and $g\le9$. If $p\mid g$, only the former alternative
+is possible and $m>40p^3$, so $M>8p^2$. Otherwise
+use $m>8pg^2$ for $g\le4$. For the remaining
+$g\ge5$ we have $M>8p$ from the displayed thresholds.
+Hence in~\eqref{eq:order} we may assume $p\mid k,B$,
+so the fourth position is one modulo $pm$.
+
+Choose $1\le h<pg$ with $hA\equiv1\bmod p$ and
+$h(k/p)\equiv1\bmod g$ by the Chinese remainder theorem.
+This $h$ is prime to $pg$. After multiplication by $h$
+the four points on the circle are
+\[
+               0,\quad 1/p,\quad 1/g,\quad h/(pm).
+\]
+They are distinct since $(p,g)=1$, $h<m$ and
+$h/(pm)<g/m<1/(8p)\le1/g$. The arc length is at most
+$1/5$, and
+$151h/(16pm)+4/5<151/(128p)+4/5<1$ for $p\ge7$.
+Moreover $\gcd(h,m)$ divides $M$, giving
+$m/\gcd(h,m)\ge g$. If $g=5$ we still have
+$m/\gcd(h,m)\ge m/h>8$ from $M>8p$, and this last
+bound works for all remaining $g$. The short-arc argument
+gives the contradiction.
+\end{proof}
+
+\section{A grid for the larger indices}
+
+We now prove Theorem~\ref{lifts} for $p\ge23$. We also
+treat $p=19$ in case I and in case II with
+$B\equiv0,A\bmod p$. Assume APN. Choose $c\ne0\bmod p$
+and let $a,b$ be the centered representatives of $cA,cB$.
+In case I we can require $\max(|a|,|b|)/p\le U$,
+and in case II the span of $0,a/p,b/p$ can be required
+to be at most $V$, with the following parameters.
+The column $\alpha$ gives $m\ge\alpha p$.
+\[
+\begin{array}{crrrr}
+\toprule
+ p&U&V&\alpha&d_0\\
+\midrule
+19&4/19&1/19&49\cdot19^2&18\\
+23\text{--}41&4/23&5/23&500&10\\
+43\text{--}97&6/43&7/43&180&10\\
+\bottomrule
+\end{array}
+\]
+Indeed let $\beta=B/A\bmod p$ and try
+$a=1,\ldots,(p-1)/2$, centering $b=a\beta\bmod p$.
+The verifier checks the claimed maxima of the minima.
+For the indicated case II at $19$ use $a=1$.
+
+As in~\cite[Section 4]{projection}, the shortest gap
+between the $9p+1$ multiples $0,t/m,\ldots,9pt/m$
+on the circle gives coprime $d,k$ with
+\[
+     1\le d\le9p,\qquad r=dt-km,\qquad |r|\le m/(9p+1).
+\]
+Repetitions give a zero gap, and division by a gcd
+only improves the inequalities. We have $g\ge d$.
+Indeed if $r=0$ then $g=d$, while otherwise the distinct
+fractions $t/m$ and $k/d$ differ by at least $1/(gd)$.
+Also $d\ge d_0$. If $d<d_0$, the case $r=0$ contradicts
+Lemma~\ref{order}. Otherwise $p\nmid d$ and
+Lemma~\ref{project} gives
+\[
+           m\le 11p(d_0-1)+4m/9<m
+\]
+by the table.
+
+Choose $d$ consecutive integers $j$ with $|j+c/p|\le d/2$,
+using the centered representative of $c$. Set $h=c+pj$.
+We have $p\nmid h$, $0<|h|\le pd/2$, and the points
+\[
+       z_j=\frac{ht}{pm}=\frac{ct}{pm}+\frac{jk}{d}
+                                      +\frac{jr}{dm}
+\]
+are within $1/(9p)$ of an equally spaced grid since
+$|j|\le d$. Exclude those $j$ with
+$f=\gcd(h,m)\ge m/5$. For any specified integer
+$m/f\in\{1,\ldots,5\}$ there is at most one such $j$.
+Indeed $p\nmid f$ and $d\le9p<m/5$, so a given
+divisibility $f\mid h$ occurs at most once.
+
+In the range $d<2\alpha/5$ no such exclusion is needed,
+since $|h|<m/5$. Put $L=0$ in this range and $L=5$
+otherwise. Write $\delta=|h|/(pm)$ for each choice, and
+use the following bounds $d\ge D_0$, $\delta\le\Delta$.
+\[
+ \begin{array}{c|cc}
+ L&D_0&\Delta\\\hline
+ 0&d_0&1/(5p)\\
+ 5&2\alpha/5&9/(2\alpha)
+ \end{array}
+\]
+For $p=19$ only the first range occurs and we use
+$\Delta=9/(2\alpha)$ there.
+
+In case I consider the $L+1$ grid points nearest
+$(a-b)/(2p)$ and take any nonexcluded index.
+The marks are $0,a/p,z_j,z_j+b/p$. The pair midpoints
+are within $(L+1)/(2d)+1/(9p)$ after lifting, so the
+span is at most
+\[
+                   W_1=U+\frac{L+1}{2D_0}+\frac1{9p}.
+\]
+The pairs are individually distinct. An overlap forces
+$m\mid ht$, hence $m\mid h$ since $g=m$, impossible.
+
+In case II at most one more index gives $z_j$ equal
+to $0$ or $a/p$. Indeed either equality implies
+$g\mid h$, impossible if $p\mid g$, and otherwise
+possible for at most one $j$ since $g\ge d$.
+Take the $L+2$ grid points nearest the midpoint of
+the interval spanned by $0,a/p,b/p$ and retain a usable
+index. All the grid requests ask for at most $d$ points.
+The marks are $0,a/p,b/p+h/(pm),z_j$. After lifting
+their span is at most
+\[
+     W_2=\max\left(V,\frac V2+\frac{L+2}{2D_0}
+                             +\frac1{9p}\right)+\Delta.
+\]
+The third mark differs from the first two since
+$m\nmid h$. If it equals $z_j$, we have
+$t\equiv1+Bm\bmod pm/f$. The carry in that subfield
+gives precisely the impossible cubic of
+Lemma~\ref{project}, since $m/f>5$ and $p\nmid f$.
+
+The following strict upper bounds for
+$151\Delta/16+4\max(W_1,W_2)$ are rational comparisons.
+\[
+  \begin{array}{c|ccc}
+   &19&23\text{--}41&43\text{--}97\\\hline
+   L=0 &0.980&0.998&0.814\\
+   L=5 & &0.991&0.988
+  \end{array}
+\]
+Thus~\eqref{eq:arc} applies, a contradiction in every
+indicated case.
+
+
+\section{A relation and its neighbors}
+
+It remains to prove Theorem~\ref{lifts} for primes
+$p\le19$, assuming case II with $B\not\equiv0,A\bmod p$
+when $p=19$. Suppose APN. Take a shortest nonzero vector
+$v=(x,y)$ of the determinant-$m$ lattice
+\[
+           \Lambda=\{(l,r)\in\Z^2:lt\equiv r\bmod m\}
+\]
+in the norm $T=\max(11|x|/4,|y|)$. Minkowski's theorem
+on the open rectangle of area $16T^2/11$ gives
+\[
+                T\le\sqrt{11m/4},\qquad
+                 11|x|+4|y|\le8T .
+\]
+Thus $T<m$, $x\ne0$, and we can take $x>0$. The vector
+is primitive in the lattice, so it extends to a basis
+$v,w_0$ with determinant $m$. The two first coordinates
+are coprime since $(1,t)\in\Lambda$.
+In all these cases $m\ge700p^2$.
+
+If $y\ne0$ then $p\mid x,m$. Otherwise $D(x)=1$,
+contradicting Lemma~\ref{project} by
+$8pT\le8p\sqrt{11m/4}<m$. If $y=0$, we have
+$x=g>5p$ by Lemma~\ref{order} and primitivity.
+
+\subsection{The long side of the rectangle}
+
+Suppose $T\ge13p$. Choose on the real line $w_0+\R v$
+the vector
+\[
+        w_*=\begin{cases}
+               (0,m/x)&11x/4\ge|y|,\\
+               (-m/y,0)&11x/4<|y|.
+             \end{cases}
+\]
+Both formulas give determinant $m$ with $v$ and
+$11|w_{*,1}|+4|w_{*,2}|=11m/T$. Of two consecutive
+basis choices $w_0+jv$ within one step of $w_*$,
+at least one has first coordinate prime to $p$ and
+second coordinate nonzero. Indeed if $y\ne0$ the first
+condition is automatic and the second fails at most once.
+For $y=0$ the second condition is automatic, and
+coprimality of the basis first coordinates gives the first
+condition for at least one of the two choices.
+
+By rearranging the sign to give positive first coordinate,
+Lemma~\ref{project} yields
+\[
+                 1\le p\left(\frac{11}{T}+\frac{8T}{m}\right)<1.
+\]
+The strict bound follows by convexity in $T$. At the lower
+endpoint use $11/13+104/700<1$ and at the upper endpoint
+the square is $396p^2/m\le396/700$.
+
+\subsection{The finite set of slopes}
+
+We now have $T<13p$, so $y\ne0$. Write
+$v=(ap,kp)$, $1\le a\le4$, $1\le|k|\le12$.
+For $p=3,5$, Lemma~\ref{project} already gives a
+contradiction since
+\[
+                 8pD(x)T<104p^2D(x)<30000,
+\]
+using $D(x)\le9,5$ respectively. For $p\ge7$,
+$D(x)=p$. Put $C=56$ for $7\le p\le17$ and $C=49$
+for $p=19$, so that $m\ge Cp^3$.
+
+We describe the two finite tests. First, whenever
+$\Phi(a,k)<C$, Lemma~\ref{project} at $v$ gives the
+contradiction. Next we may choose a neighboring basis
+vector with a well-placed slope. Let $\epsilon=-\operatorname{sgn}k$.
+For a real interval $(s_0,s_1)$ of positive slopes suppose
+\begin{align}
+  700(s_1-s_0)&>(|k|+as_0)(|k|+as_1),\label{eq:width}\\
+      \Phi(1,\epsilon s_i)&<|k|+as_i\qquad(i=0,1).
+                                      \label{eq:end}
+\end{align}
+Take a basis vector $(l,r)$ completing $v$ to determinant
+$\epsilon m$. Its first coordinate can vary by all multiples
+of $ap$, and is always prime to $p$. By~\eqref{eq:width}
+the open interval
+\[
+          \frac{m/p}{|k|+as_1}<l<\frac{m/p}{|k|+as_0}
+\]
+has length greater than $ap$. For a basis choice in this
+interval, $r=\epsilon s l$ with $s_0<s<s_1$, by the
+determinant condition. The function $\Phi(1,\epsilon s)$
+is convex in $s>0$ by the logarithm of a sum of positive
+exponentials. Thus $\Phi(l,r)< l(|k|+as)=m/p$,
+contradicting Lemma~\ref{project} since $D(l)=1$.
+
+For each $(a,k)$ try the direct test followed by
+\eqref{eq:width}--\eqref{eq:end} on the following intervals.
+\[
+     (1/4,1/2),\ (1/2,1),\ (1,2),\ (2,3),\
+                   (3,4),\ (4,5),\ (6,8).
+\]
+The exact comparisons in \path{verify.py} leave no
+cases with $C=56$. With $C=49$ the remaining pairs
+are exactly the ten displayed below.
+
+\subsection{Ten comparisons at index nineteen}
+
+For
+\[
+                   (1,-10),\ (2,-8),\ (3,-6),\ (4,8)
+\]
+one has $a\mid k$, so $ap\mid m$ by the basis determinant.
+The direct cost $\Phi_*(a,k)$ is strictly less than $49$.
+Here and below the homogeneous cost is evaluated at the
+rescaled vector, with applicability checked on $v$ itself.
+
+For the following four pairs $a\nmid k$. Use the
+corresponding value of $\tau$ in~\eqref{eq:ref}.
+\[
+ \begin{array}{c|rrrr}
+  (a,k)&(3,-5)&(3,10)&(4,6)&(4,7)\\\hline
+  100\tau &6&8&12&11
+ \end{array}
+\]
+In every case $\Phi_\tau(a,k)<49$.
+
+For $(2,-9)$ use the open slope interval $(3/2,2)$,
+which satisfies~\eqref{eq:width}. Its interior has
+no integers. At both endpoints
+\[
+                    \Phi_{1/10}(1,s)<9+2s .
+\]
+The expression in~\eqref{eq:ref} defines a convex
+function of $s$ for fixed sign and fixed $\tau$, again
+by a logarithm of a positive sum of exponentials.
+The endpoint comparison is purely numerical even at
+the integral endpoint. Lemma~\ref{project} is only used
+for the interior basis vector.
+
+Finally for $(4,9)$ take the interval $(8,16)$, which
+satisfies~\eqref{eq:width}. If the chosen ratio $s$ is
+integral then $l\mid m$ by the determinant. Use
+$\Phi_*(1,-s)=1/19+8+4s<9+4s$. For a nonintegral ratio
+use $\tau=2^{-s}/5$. Factoring $2^{8s}$ from the sum
+in~\eqref{eq:ref} gives
+\[
+ \Phi_\tau(1,-s)=4s+\tfrac12\log_2
+     \left(\sum_{\nu:v_\nu\ne0}
+        v_\nu^2\mu_{|\nu|-4}
+              (1/5)^{2|\nu|-8}(2^{-s},1,1,2)^{2\nu}\right).
+\]
+The sum is at most its value at $s=8$, strictly less
+than $2^{18}$. Thus the chosen neighbor contradicts
+Lemma~\ref{project} in both cases. This proves
+Theorem~\ref{lifts}.\hfill$\square$
+
+
+\section{A cover with 98 multipliers}
+
+\begin{lemma}\label{cover}
+Any four points on $\R/\Z$ have a positive integer
+multiple with multiplier at most $98$ contained in an
+arc of length strictly less than $249/1000$.
+\end{lemma}
+\begin{proof}
+Translate the point after a largest gap to zero. Reverse
+the direction if needed, using only invariance of arc
+length under reflection. As in~\cite[Section 4]{fourth},
+the coordinates $0,x,y,z$ may be taken in
+\[
+   0\le x\le y\le z\le3/4,\qquad x+y\le z,\qquad
+             \max(x,y-x,z-y)\le1-z .
+\]
+The direction condition orders the two gaps flanking
+the largest one.
+
+Here is the complete certificate rule for the unit cube
+in three variables. For a closed dyadic box at depth $b$,
+with $N=2^b$, write its lower corner as $(i,j,k)/N$
+and side as $1/N$. First discard it if
+\[
+ \begin{gathered}
+ i>j+1,\quad j>k+1,\quad4k>3N,\quad i+k>N,\\
+ j+k-i>N+1,\quad2k-j>N+1,\quad i+j>k+1
+ \end{gathered}
+\]
+has at least one true inequality. Such a box misses the
+indicated region. For each $h=1,\ldots,98$ take centered
+residues $a,b',c$ of $h(2i+1,2j+1,2k+1)$ modulo $2N$.
+The lifts of the three multiplied coordinates are in
+the corresponding intervals of radius $h$ divided by
+$2N$. Discharge the whole box if some $h$ satisfies
+\[
+     1000\big(\max(0,a+h,b'+h,c+h)
+                  -\min(0,a-h,b'-h,c-h)\big)<498N .
+\]
+Otherwise bisect along each axis and apply the same
+rule to the eight children. The depth counts in
+\path{cover.csv} terminate with $840$ visited boxes
+at depth $14$, none needing further subdivision.
+
+The independent verifier uses a different implementation.
+For each center difference it computes a set of multipliers
+whose circular distance, plus the two radii, meets the
+same strict threshold. It tests nonemptiness of the
+intersection for all six pairs. This is equivalent since
+comparisons with zero put the three centers in an open
+interval of radius less than $1/4$ after division by $2N$.
+Hence circular distance agrees there with absolute
+difference, and the comparisons of two nonzero slots
+also bound each interval's own width.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The Kasami assertion follows from the Kasami theorem and
+the restriction of $57$ to a linear exponent on $\F_8$
+when $3\mid n$ as in~\cite[Section 1]{large}.
+Suppose an APN support in degree $n\ge6\,400\,000$ lies
+outside this orbit. Choose $h$ by Lemma~\ref{cover}
+for the positions divided by $n$. Then~\eqref{eq:arc}
+holds since
+\[
+                   \frac{151\cdot98}{16n}
+                            +4\cdot\frac{249}{1000}<1.
+\]
+For $f=\gcd(h,n)$ the reduction to degree $n/f$ has
+a tie or is a Kasami translate, so $1<f\le98$.
+
+As in~\cite[Section 5]{projection}, ascend to degree
+$n$ by multiplying successively by the prime factors of
+$f$ in nondecreasing order, with multiplicity. Consider
+the first degree $pm$ where the four labels are distinct
+and outside the Kasami orbit. Put $r=n/m$. Then
+$2\le r\le98$ and its least prime divisor is $p$.
+The preceding degree $m$ has a tie or a Kasami translate.
+For $p=2$ the quadratic lift theorem~\cite[Theorem 1]{lift}
+excludes this since $m\ge14$.
+For odd $p$ one has $m\ge H_p$. Indeed the following
+are the maxima by substitution.
+\[
+ \begin{array}{c|r|r}
+ p&r\ \text{at the maximum}&\max rH_p\\\hline
+ 3,5&95&2\,850\,000\\
+ 7,11,13,17&17&4\,677\,176\\
+ 19&19&6\,385\,729\\
+ 23\text{--}41&41&840\,500\\
+ 43\text{--}97&97&1\,693\,620
+ \end{array}
+\]
+In particular $m>63p$. A Kasami translate or exactly
+one carry in degree $m$ is excluded by
+\cite[Section 3]{large}, which applies for $p\le127$
+and $m>63p$. Weight one after carries gives a constant
+derivative. To obtain weight two, translate the first
+pair of equal residues to zero, giving $0,Am$ in degree
+$pm$ with $p\nmid A$. The second carry either uses
+the other two labels or uses the new position one with
+a label of residue one. These give cases I and II
+of Theorem~\ref{lifts}, respectively. Both are impossible.
+\end{proof}
+
+\section{Verification}
+
+The Python checker recomputes the box counts, grid minima,
+order inequalities, lattice endpoints and ascent bounds.
+For the finite slope comparisons it uses exact rationals.
+To bound $2^{a/b}$ from above it finds the least multiple
+of $2^{-40}$ with $b$th power at least $2^a$.
+A second comparison to a power of two clears the
+remaining rational exponent by raising both sides to its
+denominator. All coefficients inside the moment sums
+are nonnegative before taking logarithms. Thus the same
+directed bound applies term by term to~\eqref{eq:ref}.
+The check also expands the four-variable polynomial
+defining $v_\nu$ from its factorial formula.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{projection}
+\emph{A smaller cutoff for weight four},
+\path{quartic-projection/projection.tex}.
+\bibitem{fourth}
+\emph{Fourth moments for four positions},
+\path{quartic-dyadic/dyadic.tex}.
+\bibitem{arrays}
+\emph{Weighted bounds for conjugate arrays},
+\path{quartic-weighted-lifts/weighted.tex}.
+\bibitem{large}
+\emph{Weight four in all sufficiently large degrees},
+\path{quartic-all-large/large.tex}.
+\bibitem{lift}
+\emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/reduction.tex}.
+\bibitem{cubic}
+The weight-three theorem, \path{cubic-classification/classification.tex}.
+\end{thebibliography}
+\end{document}
