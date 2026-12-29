@@ -1,0 +1,206 @@
+\section{Evaluating the signed volumes}
+
+We give the calculation of~\eqref{rule} in detail.
+The table lists a positive absolute residue $s$ of $\ell t$
+up to sign, the selected indices $R$ numbered from zero,
+and the exact bound. We explain the minor count below.
+\[
+\begin{array}{rrrrcrr}
+\toprule
+ n&t&\ell&s&R&\text{minors}&B\\\midrule
+ 97 &18& 5&7&2,4&1007&356854282156436\\
+ 97 &37& 8&5&1,3,4,6&160173&395053063308354\\
+103 &16& 6&7&5&1392&3105235737160228\\
+103 &19&11&3&3,7,10&2085595&2905627618613945\\
+107 &23& 5&8&1,3&1007&12729537765783374\\
+\bottomrule
+\end{array}
+\]
+In this section $R$ denotes just the index set.
+
+\subsection{Box assignments}
+
+Each selected index gives the three choices in the following
+table. A joint row, when present, is the independent
+summand from $T_*$ with both length lists $L_Z/d$. Its
+polytope is the convex hull of these two boxes. It has
+its own parameter and uses the factorial operation.
+\[
+\begin{array}{ccc}
+\toprule
+\text{side choices} &\text{joint row}&\text{multiplier}\\\midrule
+ A_X A_Y&\text{absent}&1\\
+ A_X A_Y&\text{present}&1-d\\
+ C_X C_Y&\text{present}&d-1\\
+\bottomrule
+\end{array}
+\]
+Within a side expand the following terms. A pure box is
+the separate summand $L_Z/d$ from $T_Z$ with its own
+factorial operation. A projection is the operator $\proj_Z$.
+\[
+\begin{array}{ccccc}
+\toprule
+\text{side}&\text{label}&\text{pure box}&\text{projection}&
+                                        \text{multiplier}\\\midrule
+ A_Z,C_Z&\fst_Z&0&0&1\\
+ A_Z,C_Z&\fst_Z&1&0&1-d\\
+ A_Z&\lat_Z&1&0&d-1\\
+ C_Z&\om_Z&1&0&d-1\\
+ C_Z&\fst_Z&1&1&-d\\
+ C_Z&\om_Z&1&1&d\\
+\bottomrule
+\end{array}
+\]
+An unselected row takes just the first term on both sides.
+
+A row with both sides present uses a split parameter.
+Write $t_i$ for its size and take $v_i$ on the $X$ side
+and $t_i-v_i$ on the $Y$ side, with $0\le v_i\le t_i$.
+This applies also to every joint row. A row with only
+one side present puts its whole parameter on that side.
+If neither is present, omit the row and multiply by $-1$.
+Pure boxes always put their parameter on the specified side.
+
+\subsection{Tight coordinates}
+
+Fix all these choices for the moment. For all positive sizes
+the sum is a union of coordinate boxes over the split parameters.
+A projection operator is implemented by adding a segment of
+its own length on the indicated coordinate and extracting
+the linear coefficient in that length. On an omitted $Y_j$
+the segment is zero. Thus we can continue to use the full
+coordinate lists and sum over omissions with their signs.
+
+For a point in the union maximize $u\cdot v$ among the
+representations, with a generic cost $u$. Assign one cost
+to each possible split row, disregarding unused entries.
+Let $I$ be the split rows away from their endpoints.
+Write $J_X,J_Y$ for the tight coordinates on the two lists
+(the upper coordinate bounds holding with equality).
+Let $N$ be the matrix on split rows with the corresponding
+length columns, distinguished by side and taken without sign.
+For almost every point,
+\[
+     |I|=|J_X|+|J_Y|,\quad \det N_I\ne0,\quad
+           N_I\nu=u_I,
+\]
+where $\nu$ is negative on $J_X$ and positive on $J_Y$.
+A remaining split row $i$ goes to the upper endpoint
+$v_i=t_i$ for $(u-N\nu)_i>0$ and to the lower endpoint
+for the opposite sign. All tested quantities are nonzero.
+
+Indeed the feasibility inequalities are the box bounds.
+A dependence among active coordinate bounds after fixing the
+endpoints imposes a nontrivial relation on the independent
+point coordinates. Generic cost gives a unique maximizing
+vertex since it is nonconstant on every possible edge.
+The signs express the cost as a positive combination
+of the active normals, which also suffices for maximality.
+The absolute Jacobian replacing the tight coordinates by $v_I$
+is $|\det N_I|$. This proves the minor decomposition just as
+in~\cite[Section 5]{vertical}. Extra segments, pure boxes
+and unsplit sides only shift the right hand sides of the
+constraints. In particular, the same determinant calculation
+applies to the coefficient of a segment length.
+
+For each minor assign the nontight coordinates to row sides,
+pure boxes, or segments. Multiply by the assigned lengths
+(the matrix entries, or one for a segment). A nontight
+$Y$ coordinate can instead be omitted with weight $-1$.
+Every tight coordinate must be retained and cannot be assigned.
+The weights within a row side obey the following rules.
+
+\begin{itemize}
+\item Each side of a split row in $I$ may take any subset
+of its positive slots. The selected side at an endpoint
+or in an unsplit row must take a nonempty subset. The
+opposite side is forbidden to take slots.
+\item Multiply for each side by the factorial of its assigned
+size. For an interior row this follows by integration since
+\[
+    \Mon_{t_i}\int_0^{t_i}v_i^a(t_i-v_i)^b\,dv_i=a!b!.
+\]
+For the other rows it follows from $\Mon_{t_i}$, including
+the nonempty requirement.
+\item Each pure box must also receive a nonempty subset of
+its positive slots with the same factorial convention.
+Each segment must receive its one slot for the required
+coefficient to survive.
+\end{itemize}
+Multiply the sum by the absolute determinant, the signs
+of disappeared rows and the multipliers in the tables.
+This yields exactly the contributions to $B$.
+
+\subsection{One matrix for the minor search}
+
+We combine all choices in each selected row. Form a square
+matrix $\widehat W$ of order $\ell+|R|$ in three steps.
+Start with $W$. For every $i\in R$, append a copy of column
+$i$ with diagonal entry $w_{ii}$ changed to zero. Then append
+a row for each selected $i$, given by the original row $i$
+of this enlarged matrix with its entry in the original
+column $i$ set to zero, divided by $d$. These are the
+lengths of the joint rows. In particular the appended column
+for $i$ and column $i$ agree outside the original row $i$.
+Order appended rows and columns by increasing $i$.
+
+Enumerate all nonzero minors $\widehat W_{I,J}$ including
+the empty one, with one restriction. The appended column
+for $i$ may be used only if the original row $i$ lies in $I$.
+The count with this restriction is the minor count in the table.
+
+Solve $\widehat W_{I,J}\nu=u_I$. The signs tell which side
+is tight for each column. Discard two versions of one slot
+tight on the same side. For $i\in I$ a tight original column
+$i$ requires $\fst$ on that side and a tight copied column
+requires $\lat$. In this statement $i$ denotes an original
+slot index. Every row in $I$ must be a split row.
+For $i\notin I$, the two column versions agree on $I$,
+so we use just the original column. In evaluating the reduced
+cost at an original split row $i\notin I$, subtract the
+corresponding diagonal contribution from the length product
+if the tight side uses $\lat$. Equivalently add $\nu_i$
+to the reduced cost if column $i$ is tight on a shortened
+side. There is no change in the other rows.
+
+These tests are equivalent to the individual minor searches.
+Any individual invertible minor has unique such column versions
+on $I$, with the signs prescribing the sides. Conversely a minor
+and choices passing the tests give exactly the active columns
+and endpoint assignments in the individual search.
+No endpoint decision is required at a row that does not split.
+The remaining decisions are independent at the individual
+indices $i$ once a minor and its signs are fixed.
+
+\subsection{Cyclic transfer}
+
+For each index $i$ and each surviving local choice, use its
+original row, possible joint row, pure boxes and segments.
+All their slots are contained in $i,\ldots,i+3$ cyclically.
+For each list tabulate the weighted assignments in these
+four slots as a polynomial with squarefree monomials.
+Overlapping assignments are forbidden. Thus the coefficients
+are indexed by four-bit masks, including a possible empty mask.
+For this choice the two lists are independent, so multiply
+their two arrays as an outer product. Include the local
+multipliers and signs and sum over the local choices.
+The result is a $16$ by $16$ matrix per index.
+
+Given a four-bit mask $b$ on one list, a state $a$ of three
+bits records earlier occupancy in $i,\ldots,i+2$.
+Require disjointness and pass to state $(a\cup b)$ shifted
+right by one. At the departing slot $i$, forbid occupancy
+for a tight column, require it for any other $X$ column,
+and multiply by $-1$ for an unoccupied nontight $Y$ column.
+Take the trace of the cyclic product on the two lists.
+Every global assignment prescribes its incoming states from
+the preceding three positions, so has multiplicity one.
+This proves the transfer evaluation of the minor formula.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The accompanying \path{verify.py} checks all the stated
+integers by arbitrary-precision arithmetic. In each case
+the congruence and coprimalities hold and $B^2<2^n$.
+Apply Lemma~\ref{bound}.
+\end{proof}

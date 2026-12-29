@@ -1,0 +1,220 @@
+
+\section{The graph identity}
+
+For a parameter $t$ write $\Mon_t$ for the linear functional
+on polynomials which takes $1$ to zero and $t^j$ to $j!$
+for $j\ge1$. Thus
+\[
+      \Mon_t f(t)=\int_0^\infty e^{-t}(f(t)-f(0))\,dt.
+\]
+Write $\Mon$ for the product over all equation parameters.
+All volumes below are Euclidean in the remaining lattice
+coordinates.
+
+Adjoin three graph equations per selected row, replacing
+$G,H,J$ in~\eqref{model} by new variables. The sections
+are unchanged up to isomorphism. Stratify by the set of
+nonzero free coordinates. On each torus use the following
+Euler formula as in~\cite[Section 3]{boxes}. In dimension
+$r$ with $k$ nonzero equations the contribution is
+$(-1)^{r-k}\Mon$ applied to the volume of the Minkowski
+sum of their Newton polytopes, with one independent scaling
+parameter per equation.
+
+The polynomials on each torus are generic on their supports.
+Indeed graph equations can have their graph-variable
+coefficient fixed to $-1$ by scaling, and their other
+coefficients are independent. Restricting the separate
+boxes to constant or zero coordinates maps onto the
+remaining boxes. For each main row the coefficients
+of the graph powers, with and without the first variables,
+are also independent and remain free at any fixed first
+coordinate. A zero graph variable deletes its term.
+If all three graph variables in a row are zero, the
+main equation disappears and is omitted from $k$.
+A nonzero constant equation gives zero contribution as required.
+
+The outer sign in $B$ now gives the following rule.
+Keep all $X$ coordinates, since the two choices of setting
+an absent coordinate to zero or to the cut constant cancel.
+Keep each $Y$ and each graph coordinate with sign $+$ or
+omit it with sign $-$. For $Y$ use coordinate projection,
+for a graph coordinate take the face with exponent zero.
+Use one further minus sign for each disappeared equation.
+
+For a polytope $K$ in the current space define
+\[
+ \Pi(P)(K)=\Mon_t\vol(K+tP),\qquad
+ \Pi(\varnothing)(K)=-\vol(K).
+\]
+The second convention treats a disappeared equation.
+For a nonempty polytope $L$, a coordinate unit segment
+$E$ starting at zero or $E=\{0\}$, and a positive integer
+$d$, use the operators
+\[
+ T_L F(K)=\Mon_u F(K+(u/d)L),\qquad
+ \proj_E F(K)=[w]F(K+wE).
+\]
+These commute with each other and with operations in
+other scaling variables. On volumes $\proj_E$ projects
+along the segment when it is nontrivial and gives zero
+for $E=\{0\}$. Indeed the volume is affine in $w$ by
+integrating lengths parallel to the segment. This holds
+also for bodies of lower dimension.
+\begin{lemma}\label{graph}
+Take $C$ a polytope, possibly empty, in the current space.
+For one new coordinate $g$ with unit vector $e_g$ put
+\[
+  P=\co(C\cup(L+E)),\quad
+  P'=\co(C\cup(E+d e_g)),\quad
+  Q=\co((L/d)\cup\{e_g\}).
+\]
+Then the combined contribution from retaining and omitting
+$g$, for fixed other summand $K$, is
+\begin{align*}
+ &\Mon_t\Mon_u\vol_{r+1}(K+tP'+uQ)
+                -\Mon_u\Pi(C)(K+(u/d)L)\\
+ &\quad =\Pi(P)(K)
+        -\big((d-1)+d\proj_E\big)
+                 T_L\big(\Pi(P)-\Pi(C)\big)(K),
+\end{align*}
+where $r$ is the old dimension.
+\end{lemma}
+\begin{proof}
+First let $C$ be nonempty. Write
+$A_K(t)=\vol(K+tP)$ and $A^0_K(t)=\vol(K+tC)$.
+For $b\ge0$ put
+\[
+    D(b)=\Pi(P)(K+bL)-\Pi(C)(K+bL),\quad
+    D_1(b)=\proj_E D(b),
+\]
+where differentiation acts on the $K$ argument.
+The union giving $K+tP$ has fibers
+$K+v(L+E)+(t-v)C$ for $0\le v\le t$.
+If we cap $v$ by $a\ge0$, the volume loss for $t\ge a$ is
+\[
+       A_{K+a(L+E)}(t-a)-A^0_{K+a(L+E)}(t-a).
+\]
+Indeed the uncapped part with $v\ge a$ has the first
+volume and intersects the retained part in the fiber
+at $a$, of the second volume. This follows from convexity
+of the feasible pairs of point and $v$. For $t<a$ the
+loss is zero.
+
+Slice $K+tP'+uQ$ at new coordinate $z$. If the coefficient
+of $E+d e_g$ is $v$, then $0\le v\le t$ and
+$0\le z-dv\le u$.
+\begin{itemize}
+\item For $0\le z\le u$ set $a=z/d$, $b=(u-z)/d$.
+The slice is the union for $K+bL+tP$ capped at $a$.
+\item For $u\le z\le u+dt$ set $h=(z-u)/d$, $a=u/d$.
+Subtract $h$ from $v$. The slice is the union for
+$K+hE+(t-h)P$ capped at $a$.
+\end{itemize}
+Apply the factorial operations by integration. The
+uncapped second contribution is independent of $u$ after
+integration in $h$, so it vanishes. The first, using $(a,b)$
+in place of $(u,z)$ with Jacobian $d^2$, combines with the
+omission term to give
+\[
+         \Pi(C)(K)+d\int e^{-db}D(b)\,db .
+\]
+All unspecified integrals run from zero to infinity. They
+converge absolutely by polynomial growth.
+
+Subtract the cap losses. In the first use $t-a$ as the
+remaining variable, and in the second use $t-h-a$.
+The two volumes in each difference agree at argument zero.
+Since adding $yE$ changes $D$ to $D+yD_1$, the first loss is
+\[
+ d^2\iint e^{-(d+1)a-db}\big(D(a+b)+aD_1(a+b)\big)\,da\,db .
+\]
+The second, integrating also $e^{-h}$ and $he^{-h}$, is
+\[
+ d^2\int e^{-(d+1)a}\big(D(a)+(1+a)D_1(a)\big)\,da
+                    -d\big(D(0)+D_1(0)\big).
+\]
+The last term implements subtraction at $u=0$.
+In the double integral put $w=a+b$ and integrate $e^{-a}$
+and $ae^{-a}$ from zero to $w$. The losses sum to
+\[
+      d^2\int e^{-dw}(D(w)+D_1(w))\,dw
+                     -d(D(0)+D_1(0)).
+\]
+Subtracting proves the identity.
+
+For $C=\varnothing$ put $f(z)=\vol(K+zL)$,
+$f_1(z)=\proj_E f(z)$, and
+\[
+   Rh(z)=\int e^{-t} h(z+t)\,dt,\qquad
+   Uh=d\int e^{-dz}h(z)\,dz
+\]
+using $R$ locally for this integral operator.
+Now $P'=E+d e_g$ so, up to translation in $g$,
+the retained volume is
+$\int_0^u(f(z/d)+t f_1(z/d))\,dz$.
+Including the omitted contribution with the stated convention
+gives $Uf_1+Uf-f(0)$.
+The definitions on the right give
+\[
+    D=Rf+R^2 f_1,\quad D_1=Rf_1,\quad
+                     \Pi(P)(K)=D(0)-f(0),
+\]
+where $R^2$ integrates with weight $te^{-t}$.
+For any polynomial $h$,
+\[
+           Uh=dRh(0)-(d-1)U(Rh)
+\]
+by integration by parts, since $(Rh)'=Rh-h$.
+Consequently the asserted right side becomes
+\begin{align*}
+  &dD(0)-(d-1)UD-f(0)-d(UD_1-D_1(0))\\
+  &\quad=Uf+UD_1-f(0)-d(UD_1-D_1(0))\\
+  &\quad=Uf+Uf_1-f(0),
+\end{align*}
+as required.
+\end{proof}
+
+\subsection{The replacement rule}
+
+Apply Lemma~\ref{graph} to one graph at a time. In a given row
+always keep the main parameter $t$ until its last graph is
+removed. This is valid because the lemma transforms the
+functional $\Pi$ of the row, with all other scaling parameters
+free, and commutes with factorial operations in those parameters.
+Independent segments and pure boxes from a previous step are
+simply included in $K$. The rule also holds after coordinate
+projection, with $E=\{0\}$ for a projected-away first variable.
+
+Let $\fst_Z,\lat_Z,\om_Z$ denote three choices of support on
+side $Z$, respectively $B_Z$, $L_Z$ and the empty set. Combine
+the two sides by taking the convex hull of their union. A
+product of symbols below has this meaning, with coefficients
+acting on the resulting $\Pi$. The symbols $\om_X\om_Y$
+therefore contribute the additional sign $-$ and remove the row.
+Put
+\[
+    T_Z=T_{L_Z},\qquad T_*=T_{\co(L_X\cup L_Y)},\qquad
+    \proj_Z=\proj_{[0,e_{Z_i}]}.
+\]
+Define
+\[
+ \begin{aligned}
+  A_Z&=\fst_Z+(d-1)T_Z(\lat_Z-\fst_Z),\\
+  C_Z&=\fst_Z+\big((d-1)+d\proj_Z\big)T_Z(\om_Z-\fst_Z).
+ \end{aligned}
+\]
+The rule for each selected row is
+\begin{equation}\label{rule}
+     A_X A_Y+(d-1)T_*\big(C_X C_Y-A_X A_Y\big).
+\end{equation}
+Indeed eliminate the graph of $J$ first. This uses
+$L=\co(L_X\cup L_Y)$ and $E=\{0\}$. The restored term
+supplies both late boxes. For either remaining graph,
+elimination there gives $A_Z$ since the projection along
+the first coordinate makes $\fst_Z$ and $\lat_Z$ identical
+and kills the derivative of the difference.
+In the term without the late boxes, elimination of the
+remaining graphs instead gives $C_Z$. This proves~\eqref{rule}
+including the case when every graph term is omitted.
+Use just $\fst_X\fst_Y$ in each unselected row.

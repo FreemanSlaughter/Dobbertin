@@ -67,6 +67,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Weighted point counts for lifts with two coincident positions | [PDF](quartic-weighted-lifts/weighted.pdf) | [Proof and checks](quartic-weighted-lifts/) | 250,560 matrices over the field of order four, 893,952 zero patterns and 1,524 exponent matrices |
 | A square coefficient in the progression trace calculation | [PDF](quartic-progression-slices/slices.pdf) | [Proof and checks](quartic-progression-slices/) | 16 exact moments and 30,880 nonzero minors |
 | Signed binomials at all fractional orders and an arbitrary-position test | [PDF](signed-blocks/blocks.pdf) | [Proof and checks](signed-blocks/) | 24 complete order-three classifications, 796 collisions and 46 APN cases |
+| Joint powers in a cyclic trace bound | [PDF](quartic-progression-powers/powers.pdf) | [Proof and checks](quartic-progression-powers/) | 5 analytic exclusions and 2,249,174 nonzero minors |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -163,5 +164,7 @@ For two pairs and an adjacent carry, respectively, the common-factor bounds impr
 Retaining the square coefficients at one row excludes the four-term arithmetic progression with degree 97 and step 22. The bound 387,692,311,118,271 has square strictly less than 2⁹⁷. The two independent calculations produce the same table of 16 moments.
 
 For every order ℓ ≥ 3 and shift u coprime to ℓ, the signed two-term formula a + bTᵘ with nonzero odd a,b has a stable collision component except at (1,1). For arbitrary moving positions and gcd(n,210) = 1, the proof gives a necessary and sufficient APN test above 32 log₂(√8 M), where M = max(a,−3a) + max(b,−3b).
+
+Keeping the common power of both lower terms excludes the progression steps 18 and 37 in degree 97, 16 and 19 in degree 103, and 23 in degree 107. All five inequalities hold after exact integer squaring.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
