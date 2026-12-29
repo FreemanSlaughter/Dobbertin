@@ -1,0 +1,218 @@
+\section{Constant image coordinates for opposite signs}
+
+We record a consequence of Lemma~\ref{lem:inertia} for
+$J\ge4$. A different branch of the same index $J$ with
+different exponent greater than $J$ cannot support any of
+the displayed characters. Indeed it remains transitive after
+the tame change of degree $J-1$. Occurrence of a character in
+the permutation representation means the corresponding
+quadratic extension lies in this branch field, by the
+stabilizer criterion for a linear character. Conjugation by
+tame inertia forces all $J-1$ characters, so the degree $J$
+branch field after the change would be the one in the lemma.
+This would force the original different exponent to be $J$
+by the tower formula. More explicitly a branch of index
+$d$ prime to $J-1$ and different exponent $d'$ has different
+exponent $(J-1)d'-(J-2)(d-1)$ after the change, since the
+two vertical extensions in the base-change square are tame.
+
+For a $\tau$-fixed branch of index a power of two one may
+apply the same test on $Y$. Indeed if a displayed character
+occurs on the branch then all occur, with multiplicity one
+by transitivity. The commuting involution acts on their
+eigenlines by the same sign by conjugation. Products of
+nonzero eigenfunctions are nonzero by transitivity, and
+the product of two distinct nontrivial characters from the
+display is a third one. Hence the common sign is positive,
+so the characters occur also on the quotient branch.
+
+\subsection{The constant zero for \texorpdfstring{$(9,-3,8)$}{9, minus 3, 8}}
+
+Here $B_0=0$, with $u=w^3,\ v=w^8$ on $\cc_0$.
+Use that curve in place of $\cc_1$, which misses the
+generic level. The expansions for $(9,3,8)$ apply unchanged
+through degree $J+1$ with the new $v$ and the corresponding
+normalizing factor $(x+1)^{Jb}(z+1)^a$. Indeed the coefficients
+there use only oddness of $b$ and $Y_0=1$.
+Both displayed coefficients are again nonzero.
+Now $W=(1+w)^3/(1+w^3)$ has degree two and is fixed by
+inversion, so $A_0=W^8$ already separates the points up to
+translation.
+
+At the boundary over zero the points at $x=\infty$ with
+finite $z$ have odd index $25$ since the two nonbinary roots
+of $(z+1)^3+z^3$ also annul $(z+1)^9+z^9$.
+At double infinity the secondary and principal branches
+have indices $8,16$ on $X$, thus $4,8$ on $Y$.
+On the principal branch the local variables $w=1/x,\ y=1/z$
+satisfy $y=w+O(w^2)$ and
+\[
+ B=w^{24}y^{-9}\left(\frac{(1+y)^9}{(1+w)^{24}}+1\right)
+  =w^{24}y^{-8}(1+O(w^7))=w^{16}(1+O(w^7)).
+\]
+The different exponent is at least $22$. The quotient by
+$\tau$ has different exponent two there, since
+$w\mapsto w/(1+w)$, giving different exponent at least ten
+on $Y$ over the $B$-line. The preceding test excludes both
+branches, by degree four in the first case and by the
+different in the second. Thus the character criterion applies.
+
+\subsection{The identity label for \texorpdfstring{$p=R=g=1$}{p, R and g one}}
+
+Here $A_0=1$, so $\cc_0$ misses the generic level.
+Suppose first $E>1$. We have
+\[
+ B_0=\frac{1+T^\delta}{(1+T)^\delta},\qquad
+ \delta=E+\epsilon(JE^2-1).
+\]
+This is separating in $T$ by oddness of $\delta$ and
+$|\delta|>1$. If $\delta<0$, then $B_0$ has poles just at
+zero and infinity and $\ord_0\mathcal K=1$ by~\eqref{eq:bigK}.
+If $\delta>0$, then $\ord_0(B_0^{1/J}-1)=1$ and
+$\ord_0\mathcal K=1-J(E-1)$. No finite nonzero point can
+lie over the same place. Indeed at one $B_0$ has a pole,
+and elsewhere any pole of $\mathcal K$ has order $J$ as
+in Section~\ref{sec:opposite}. This excludes the odd
+divisor $J(E-1)-1>1$. Thus in both cases $F_1$
+is the full inversion field.
+
+For $\epsilon=-1$ no boundary branch lies over one by the
+orders computed above. For $\epsilon=1$ the only boundary
+branches over one are at $(0,0)$ and its translate.
+At the former $x$ is a parameter and $z$ has order
+$r=1+JE$. In
+\[
+ B=(1+x)^{-J}(1+z)^r+x^{-J}z^r
+\]
+the first positive term has order $J$, and the first odd
+order is $r$, since $r^2-J>r$. Thus the different exponent
+is $JE>J$, excluded by our test.
+
+Next let $E=1,\ a=1-J,\ b=1$. Write
+$h_i(x)=x^i+(x+1)^i$. On the level,
+\[
+ x+z=\frac{\alpha+h_{1-J/2}(x)^2}{h_{1-J}(x)},\qquad
+ B-1=(x+z)^J h_{1-J}(z).
+\]
+Hence the diagonal $x=z$ gives index and different $2J$.
+Indeed at each such point write $h_*=h_{1-J}(x)$ and
+$h_*'=h_{1-J}'(x)=(x(x+1))^{-J}$ for the values.
+The leading coefficient of $x+z$ in order two is
+$h_*'/h_*$ since $(h_{1-J/2}')^2=h_{1-J}'$.
+The next coefficient of $B-1$ after the leading one uses
+the linear variation $h_*'$ of $h_{1-J}(z)$.
+Thus the invariant of Lemma~\ref{lem:inertia} with index
+$2J$ equals $h_*^{J+1}/(h_*')^J=K_J(u)$.
+On the quotient parameter $x^2+x$, the two functions
+$h_{1-J/2}$ and $K_J(u)$ have coprime degrees
+$J/2-1$ and $J(J-1)/2$ by their poles. Hence they separate
+the generic points. There are no other ramified points
+over one. At the double infinity branch the orders of
+$w,y$ are $1,J$, the bracket beginning with $w^J+y$
+has order $J$ by the transcendental leading ratio, and
+$B$ vanishes. The other boundary points were listed above.
+This supplies the required branch pair.
+The remaining $E=1,\ a=1+J,\ b=-1$ is Kasami.
+
+\subsection{The case \texorpdfstring{$a=1+Jg,\ b=-g,\ g>1$}{positive first coefficient at the equal order}}
+
+Here $E=p=R=1$ and $\delta=1+(J-1)g$.
+Write $s_0=2^{v_2(\delta)}$ and first suppose $s_0<\delta$.
+We use the boundary over $B=1$. At $(0,0)$ take
+$x=T^g,\ z=\lambda T^{Jg+1}+\cdots$, where
+$\lambda^g=(1+\alpha)^{-1}$. There is just one branch.
+Writing $\beta=B-1$ we have
+\[
+ \beta=T^{Jg}(1+\lambda T+O(T^2)).
+\]
+Indeed $x^{-Jg}z^{Jg+1}$ has higher order than $Jg+1$.
+Adjoining a $g$th root of $\beta$ separates $g$ branches,
+on which the root has expansions
+$\zeta T^J(1+\lambda T+O(T^2))$, $\zeta\in\mu_g$.
+The invariants of Lemma~\ref{lem:inertia} are
+$\zeta\lambda^{-J}$, all distinct.
+Thus after a tame base change of total degree $g(J-1)$
+the nontrivial characters are all distinct, with pole order
+one in their Artin--Schreier equations. They occur again
+at the translated branch.
+
+Other boundary contributions over one are possible only
+from the principal branch at double infinity.
+Indeed the secondary branch has orders $1,J$ on $w=1/x,y=1/z$,
+and $B$ has a pole there. On the principal branch,
+\[
+ (1+w)^{Jg+1}+(1+y)^g=\alpha w^{Jg+1}y^{-g}(1+y)^g .
+\]
+Substituting $w=y$ gives order $s_0$ on the left and
+$\delta>s_0$ on the right. The linear coefficient in
+$w-y$ on the left is a unit, so
+$w=y+y^{s_0}+O(y^{s_0+1})$. Now
+\[
+ B=(w/y)^{Jg}
+    \frac{(1+y)((1+y)/(1+w))^{Jg}+1}{y}
+   =(w/y)^{Jg}(1+y^{Js_0-1}+O(y^{Js_0})).
+\]
+Hence $\beta=y^{J(s_0-1)}(U(y^J)+y^{J-1}+O(y^J))$
+with $U(0)=1$. After the tame change $\theta^{s_0-1}=\beta$,
+each branch has
+\[
+ \zeta/\theta=y^{-J}+y^{-1}+O(1),\qquad \zeta\in\mu_{s_0-1}.
+\]
+Removing the integral error by Hensel's lemma as in
+Lemma~\ref{lem:inertia} gives the degree $J$ extension
+$Z^J+Z=\zeta/\theta$ on each branch. All nontrivial
+characters thus have pole order one after this tame change.
+
+The sole interior critical class over one is the diagonal
+$x=z$ on $\cc_1$. For $\cc_0$ the identity label has
+$A_0=1$, and all other labels have nonconstant $A_0,B_0$
+by~\eqref{eq:large} and logarithmic differentiation.
+The diagonal meets the generic level with multiplicity
+$s_0$ since its first image coordinate is $x^\delta+(x+1)^\delta$
+and $\delta/s_0>1$ is odd. Here $x$ serves as local coordinate
+and $z$ has the same linear variation. In the expansion
+\[
+ B-1=(x+z)^J\left(\frac{z+1}{(x+1)^J}+\frac z{x^J}\right)
+        +O((x+z)^{2J})
+\]
+the bracket and its derivative are both nonzero at the point.
+Thus the index and different exponent are $Js_0$, and
+Lemma~\ref{lem:inertia} gives character poles of order one
+after tame degree $Js_0-1$.
+
+Take a common odd tame degree $L$ divisible by the three
+degrees $g(J-1)=\delta-1,\ s_0-1,\ Js_0-1$.
+The first is distinct from the second and third since
+$\delta/s_0>1$ is odd. The character pole orders become
+$L$ divided by their respective tame degrees, all odd.
+Consequently our chosen characters remain distinct from
+all competitors. Indeed a square plus its base cannot
+have a pole of odd order. This proves isolation already
+after the chosen tame degree $g(J-1)$, since any occurrence
+would persist upon restriction. Apply Lemma~\ref{lem:criterion}
+to one of the branches after the preliminary tame change
+of degree $g$, using the inertia subgroup for that change.
+
+\paragraph{A Gold ratio.}
+If $\delta=2^u$ then $s\mid u$ and $u\ge2s$ since
+$g=(2^u-1)/(2^s-1)>1$. Write $i=(n+s)/2$ and $j=i+u$.
+We have
+\[
+ (1+2^i)d_n\equiv1+2^j\pmod{q-1}.
+\]
+By the Gold-ratio theorem~\cite{gold}, APN requires
+$i=0$, $j=0$, $j=\pm3i$ or $i=\pm3j$ modulo $n$.
+After doubling, these give divisibility of one of
+\[
+ s,\quad s+2u,\quad 2u-2s,\quad 2u+4s,\quad 2s+6u,\quad 4s+6u
+\]
+by $n$. All are positive. Thus APN fails in every sufficiently
+large prime dimension. By the decision theorem of~\cite{templates}
+this gives a stable component directly on the original $U_3$.
+Indeed $\gcd(d_n-1,q-1)$ divides $g^2J(J-1)$ and hence
+is one for these primes. A collision through zero is excluded
+by the prime zero-case corollary there. Thus the collision
+test gives a fixed point on $U_3$ under the $n$th power
+of its shift. The smooth geometric components are disjoint,
+so for a prime larger than their number the component through
+this point is stable under the shift itself.

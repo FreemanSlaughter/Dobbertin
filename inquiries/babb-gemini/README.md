@@ -23,6 +23,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Two slopes and a finite decision theorem in prime degree | [PDF](quartic-two-slopes/two.pdf) | [Proof and checks](quartic-two-slopes/) | 1,200 determinants, 108 Betti series and 300 Jacobian tests |
 | Weight four in degrees whose prime factors all exceed `2^1024` | [PDF](quartic-rough/rough.pdf) | [Proof and checks](quartic-rough/) | 51,360 Ramanujan sums, 715 unit approximations and 15,368 reductions |
 | Moving positions over subfields of odd prime index | [PDF](quartic-torsion/torsion.pdf) | [Proof and checks](quartic-torsion/) | 75 Betti series, 386 shift actions, 460 Jacobian tests and 364,192 equations |
+| Half-Frobenius binomials with arbitrary nonzero signed integer coefficients | [PDF](binomial-valuations/valuations.pdf) | [Proof and checks](binomial-valuations/) | 4,284 collisions and 420 APN cases for 192 additional pairs |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -51,5 +52,7 @@ The two-slope proof closes the reduction to a fixed finite list. In every prime 
 The rational list also covers degrees all of whose prime factors exceed `2^1024`. A Kasami match on any subfield of degree greater than one lifts to the full degree in this range. The proof gives a separate approximation theorem with no restriction on the prime factors.
 
 For odd n = pm with p prime, two carries modulo m leave two shapes with a free shift t. Both satisfy a + bt ≡ 0 modulo n for bounded integers a,b whenever the support is APN. The bound depends only on p and the proof allows p to divide m.
+
+All fixed half-Frobenius binomials with nonzero integer coefficients are now covered. Reduce by output Frobenius to a + 2ᵏbT with a,b odd. For k ≥ 1 only (a,b) = (1,1) and (1+2^(2k+1),−1) persist, and both work exactly for gcd(n,2k+1) = 1 in odd dimensions n ≥ 3. For k = 0 the two additional persistent pairs are (1,3) and (−1,1).
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

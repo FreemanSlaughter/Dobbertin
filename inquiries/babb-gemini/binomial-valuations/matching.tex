@@ -1,0 +1,74 @@
+\section{The quadratic index}
+
+Suppose $J=2$. Then $K_J(u)=u/(1+u)^2$ determines $u$ up
+to inversion. After translation take $u$ fixed. Two choices
+of $v$ have the same $v^b$ by the critical equation and
+the same $(1+v)^b$ by $A_0$. Thus $v'=\zeta v$ and
+$1+v'=\zeta'(1+v)$ with constants, forcing $\zeta=\zeta'=1$
+since $v$ is transcendental. This proves separation for every
+class. We check the matching hypothesis of Lemma~\ref{lem:criterion}.
+
+\subsection{Odd local indices}
+
+If $a,b>0$, the pole at double infinity on $Y$ has odd
+order $(hm+r-1)/2$ since $r\equiv3\bmod4$. By the pole list
+it is unique of that order unless $r=hm-1$.
+If $a,b<0$, then for $r^2>hm^2$ the $d$ poles of odd order
+$r^2/d$ exclude a matching. For $r^2<hm^2$ use instead the
+$d$ poles of odd order $(hm^2-r^2)/d$.
+
+Let $a=r,\ b=-m$. If $r^2<hm^2$ the $d$ odd-index poles
+through $(0,0)$ exclude a matching, all other poles having
+even order. If $r^2>hm^2$ then $r>m$.
+For $r<hm-1$ the principal branch at double infinity has
+odd index $(hm-r+1)/2>1$ on $Y$ over zero.
+The other branches there have even index since $t^2-hm^2$
+is divisible by four. The zeros with finite $z$ and infinite
+$x$ have index at least $hm$, and there is no interior
+ramification over zero by~\eqref{eq:crit}. Hence this odd
+index is unique. For $r=hm-1$ there is one branch through
+$(0,0)$ over one, of index $r$ since $d=1$ and $r^2-hm^2>r$.
+There is no other ramification over one since $p=Hm-1>R=m$
+in this case. For $r>hm$ the principal pole has odd index
+$(r-hm-1)/2$. The other poles at double infinity have
+larger index because
+\[
+ rt-hm(m+1)>m(r-hm-1)\ge g(r-hm-1)
+\]
+by $t=r-1$ and $r\ge hm+3$. The other poles have even index.
+
+Let $a=-r,\ b=m$. On $Y$ the $r$ poles of order $r$ give
+the obstruction unless other poles have this same order.
+For $m>r$ the two types at double infinity have strictly
+larger index since $h\ge8$ and $\gcd(r,m-1)\le r$.
+For $m\le r$ any pole there has even index by $J=2$.
+The remaining equality $r^2-hm^2=rd$ is impossible.
+Dividing by $d^2$ gives $(r/d)(r/d-1)=h(m/d)^2$.
+Thus the odd integer $r/d$ divides $h$ by coprimality,
+giving $r/d=1$ and a contradiction.
+
+\subsection{The remaining positive pole configuration}
+
+Every ramified point on $Y$ obtained from $\cc_1$ is fixed by
+any involution over $B$. Indeed it is the only point over that
+value with its quadratic character by the separation just
+proved. The open quotient by $\tau$ is unramified and the
+two lifts have the same local extension. The number of such
+points is
+\[
+ \frac12\sum_c\deg B_0 ,
+\]
+where degrees are taken on the $T$-line, one summand per class.
+This uses $B_0'(T)\ne0$ and the generic level.
+By Riemann--Hurwitz with the nonnegative different,
+$2g_Y\le g_X+1$. Thus it suffices to show
+$\sum_c\deg B_0>g_X+3$.
+
+For $a=r=hm-1,\ b=m$ we have $g=1,\ p=Hm-1,\ R=m$.
+The poles from $T^p=1$ in~\eqref{eq:crit} have order at least
+$r-1$, since the numerator can cancel only once by oddness of
+$\delta$. Hence
+\[
+ \deg B_0\ge (Hm-1)(r-1)>(r-1)(m-1)+3\ge g_X+3,
+\]
+using the arithmetic genus in bidegree $(r,m)$. This excludes the matching.

@@ -1,0 +1,81 @@
+\section{Arithmetic of the three cardinalities}
+
+Write $U=L-1$, $V=W-1$ and $\epsilon=\operatorname{sgn}(a-1)$.
+Thus $a=1+\epsilon Jgp,\ b=-\epsilon gR$.
+By the preceding section a failure of separation gives
+$U,V$ each zero or a power of two, and
+\begin{equation}\label{eq:arith}
+ l(V-U)=\epsilon g\big(J(U+1)^2-H(J+1)^2\big).
+\end{equation}
+Here $l$ is odd and divides $J+1,U+1,V+1$. The powers of two
+$J,H$ are unequal because $JH=2^s$ with $s$ odd. The exact
+two-part of $V-U$ is $\min(J,H)$, since $U+1$ is odd.
+Hence one of $U,V$ equals $\min(J,H)$ and the other is zero
+or a strictly larger power of two.
+
+\subsection{When \texorpdfstring{$J<H$}{J is smaller than H}}
+
+If $U=J$, then $p=R=1$, $l=J+1$ and $g=1$ by
+Section~\ref{sec:three}. For $\epsilon=1$ equation~\eqref{eq:arith}
+would give $V<0$ since $H\ge2J$. Thus $\epsilon=-1$ and
+\[
+ V=H(J+1)-J^2.
+\]
+If $H<J^2$, dividing by $H$ gives an odd number at least
+$J/2+1$. If $H>J^2$, dividing by $J^2$ also gives an odd
+number greater than one. Thus $H=J^2$, giving exactly the
+exception~\eqref{eq:residual} since $s$ is odd and $J\ge4$.
+
+If $V=J$, put $\lambda=H/J$. The case $U=0$ is impossible
+since $l=1$ and $\lambda(J+1)^2-1>1$ after division by $J$.
+Otherwise write $U=MJ$ with $M\ge2$ a power of two.
+Equation~\eqref{eq:arith} would imply
+\[
+ |(MJ+1)^2-\lambda(J+1)^2|\le (M-1)(J+1).
+\]
+But $\lambda$ has odd binary exponent, so either
+$\lambda\ge2M^2$ or $\lambda\le M^2/2$.
+In the former range the left side is at least $M^2(J+1)^2$,
+and in the latter at least $M^2(J^2-(J+1)^2/2)$.
+Both exceed the stated bound for $J\ge4$ by $M^2\ge4(M-1)$.
+
+\subsection{When \texorpdfstring{$J>H$}{J is larger than H}}
+
+Put $\lambda=J/H$. If $V=H$, then $U=0$ is impossible
+since $(\lambda H+1)^2-\lambda>1$. Otherwise put $U=MH$
+with $M\ge2$ a power of two. Since $l\mid H+1$ we would have
+\[
+ |\lambda(MH+1)^2-(\lambda H+1)^2|\le(M-1)(H+1).
+\]
+If $\lambda\le M^2/2$, expansion gives a lower bound
+$\lambda H^2M^2/2$. If $\lambda\ge2M^2$, expansion instead
+gives at least
+$\lambda((MH)^2-2H(M-1)-1)+1\ge\lambda(MH-1)^2$.
+Both are too large since $H\ge2$.
+
+Finally let $U=H$. Then $l\mid\lambda-1$ since it divides
+$H+1$ and $\lambda H+1$. Write $d_1=g(\lambda-1)/l$.
+Equation~\eqref{eq:arith} becomes
+\[
+ V/H=1-\epsilon d_1(h-1),\qquad h=\lambda H^2 .
+\]
+This forces $\epsilon=-1$. As $V/H$ is a power of two,
+$d_1=(2^z-1)/(2^s-1)$ for a positive multiple $z$ of $s$
+by the integer gcd identity. The bound $g\mid J-1$ gives
+$d_1<h^2$. Therefore $d_1=1$ or $h+1$.
+If $d_1=h+1$, then $g$ divides both $J-1$ and $JH+1$,
+hence $H+1$. This gives $d_1\le(H+1)(\lambda-1)<h+1$.
+We conclude $d_1=1$, $g=1$, $l=\lambda-1$.
+
+Now $\lambda=2^i$ with $i$ odd and $\lambda-1\mid H+1$.
+If $i\ge3$ then $-1$ modulo $2^i-1$ cannot be a power of
+two, since the powers cycle through $2^0,2^1,\ldots,2^{i-1}$
+with exponent taken modulo $i$. Thus $\lambda=2$ and
+$l=1$. The chosen label has $c=1$, so~\eqref{eq:gamma}
+for $N=L=H+1$ would force $z_0^H=1$ for the nonzero
+finite image $z_0$ of zero there, since $L-D=-H$.
+This contradicts $z_0\ne1$.
+
+We have proved separation except in~\eqref{eq:residual}.
+Since $J\ge4$ in this argument, Lemma~\ref{lem:criterion}
+applies without a matching hypothesis.

@@ -1,0 +1,89 @@
+\section{The generic level}
+
+Let $K_0=\overline{\F}_2$ and use coordinates $x,z$ outside
+$\{0,1\}$. The two functions for the proof are
+\[
+ A=(x+1)^a(z+1)^b+x^az^b,\qquad
+ B=(x+1)^{hb}(z+1)^a+x^{hb}z^a .
+\]
+They are preserved by $\tau(x,z)=(x+1,z+1)$. Write
+$\HH=(A,B)$, $D_s(x,z)=(z,x^h)$, so
+$\HH D_s=D_s\HH$ and $D_s^2=\Fr_s$, coordinatewise $h$th power.
+The determinant $A_x B_z$ is generically nonzero, so the map
+is dominant and generically finite separable.
+The advantage of these coordinates is that $a,b$ are odd
+in the first equation.
+
+\begin{lemma}\label{lem:level}
+For any nonzero odd $a,b$, the geometric generic level of $A$
+is an irreducible curve and is smooth on the open.
+\end{lemma}
+\begin{proof}
+Put $u=x/(x+1)$ and $v=z/(z+1)$. In the interior simultaneous
+vanishing of $A_x,A_z$ requires $u=v$ and $u^{a+b-1}=1$.
+This finite set misses the generic level. In particular the
+function field extension of $K_0(A)$ is separably generated.
+Suppose its relative algebraic closure in $K_0(x,z)$ is larger.
+It is a finite separable extension and a rational function field
+$K_0(G)$. Indeed the corresponding curve is dominated by the
+rational surface, and restricting the rational map to a line
+through two points with distinct images gives a nonconstant
+map from a rational curve, so L\"uroth's theorem applies.
+We would have $A=f(G)$ for a separable rational function $f$
+of degree greater than one.
+
+Every fiber of $G$ on $\PP^1\times\PP^1$ has a divisorial
+component. This follows by writing the pencil in a common
+bidegree with no common divisorial part. If $f$ ramifies at a
+value of $G$, every component of this fiber has multiplicity
+at least two in the corresponding fiber of $A$.
+No such component can be in the interior by the critical-locus
+calculation. Of the six boundary lines $x,z=0,1,\infty$,
+the ones contracted by $A$ have values zero or infinity,
+with odd orders of zeros or poles. For example the order along
+$x=\infty$ is $-a$, since $(z+1)^b+z^b$ is nonzero as a
+function. The other lines follow directly by substitution.
+Thus all ramification of $f$ is tame and over zero or infinity.
+Riemann--Hurwitz forces total ramification over both values,
+as the contribution over each is at most $\deg f-1$.
+This contradicts a simple interior divisor of $A=0$, given by
+$1+u^a v^b=0$ with nonvanishing derivative in $u$.
+This proves relative algebraic closure and hence geometric
+irreducibility by separable generation.
+\end{proof}
+
+Identify $A=\alpha$ with a transcendental and set
+$K=\overline{K_0(\alpha)}$. Write $X$ for the smooth projective
+model of this generic level and $Y=X/\langle\tau\rangle$.
+The map to the $B$-line is separable on both curves.
+Over $K_0(A,B)$ let $G$ denote the geometric monodromy of
+$\HH$ on the generic sheets. It is transitive, commutes with
+$\tau$ and contains all inertia permutations calculated on
+$X$ over $K(B)$ by restriction. Use $i'$ for $\tau i$ on
+sheets and $\bar i=\{i,i'\}$ for the corresponding vertex on
+the quotient.
+
+Both $D_s$ and $\Fr_1$ induce normalizing permutations of the
+sheets which commute with $\tau$. Indeed for either map
+$\Phi$, extend the induced substitution on $K_0(A,B)$ fixing
+$K_0$ to an automorphism $\psi$ of the algebraic closure,
+possible since the field is purely inseparable over the image.
+Use $P\mapsto\psi^{-1}\Phi(P)$ on geometric sheets.
+Fixing the base and fixing its image pointwise give the same
+Galois group. Thus this permutation normalizes $G$ and transports
+its orbits on ordered sheets as $\Phi$ transports the
+corresponding dominant components in the common-value incidence.
+This follows by taking the fiber over the generic target and
+then its closure.
+
+A partition of vertices into blocks of size two preserved by
+$G$ is called a matching. Its existence would give an intermediate
+field over which $K_0(x,z)^\tau$ is quadratic, by the
+block correspondence. Thus there would be a nontrivial involution
+of $Y$ preserving $B$, since the field embeds after base change
+and its automorphism remains nontrivial. Every fixed point has
+even index for $B$. An odd number of points of any one odd
+index over a common value excludes such an involution.
+Also the total number of fixed points is at most $g_Y+1$,
+where $g_Y$ is the genus, by Riemann--Hurwitz with different
+at least two at each fixed point.

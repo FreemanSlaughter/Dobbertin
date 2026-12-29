@@ -1,0 +1,175 @@
+\section{The local invariant when \texorpdfstring{$e\ge h$}{e is at least h}}\label{sec:large}
+
+In the remaining cases write $r=|a|$, $m=|b|$ and put
+\[
+ J=h,\quad E=e/J,\quad
+ g=\gcd(a-1,m),\quad
+ p=|a-1|/(eg),\quad P=Ep,\quad R=m/g .
+\]
+Thus $a=1+\epsilon JgP$ with $\epsilon=\operatorname{sgn}(a)$.
+Use $\eta=-\operatorname{sgn}(ab)$,
+$u=w^R$, $v=c w^{\eta JP}$, $c^m=1$, $C^E=c$, $T=w^J$.
+Again labels are modulo $\mu_R$ and inversion describes
+translation. The critical equations are
+\[
+ \cc_0:\ u^{a-1}v^b=1,\qquad
+ \cc_1:\ u^b v^{(a-1)/J}=1 ,
+\]
+parametrized by $(u,v)$ on the $w$-line and $(v,u^J)$ on
+the $T$-line respectively. The two images under $\HH$ are
+$(A_0,B_0)$ and $(B_0,A_0^J)$ where
+\begin{equation}\label{eq:large}
+ \begin{aligned}
+ \delta&=bR+\eta aP,\qquad Y_0=u^{Jb}v^a=c^a T^\delta,\\
+ A_0&=(1+T^R)^{(1-a)/J}(1+C T^{\eta p})^{-Eb},\\
+ B_0&=(1+Y_0)(1+T^R)^{-b}(1+C T^{\eta p})^{-Ea}.
+ \end{aligned}
+\end{equation}
+
+For $E=1$ the integer $\delta$ is even. When $A_0$ is nonconstant
+and $B_0$ is nonzero, logarithmic differentiation gives
+$B_0'/B_0=A_0'/A_0\ne0$. If $E>1$, $\delta$ is odd and
+$B_0'$ can vanish identically only if $\delta=R$ and $c^a=1$.
+Then $Y_0=u^J$. If $A_0$ is nonconstant the two coordinates
+are monomials in the same rational function with exponents in
+ratio $a/b$ up to sign. Indeed
+$B_0=(1+T^R)^{1-b}(1+C T^{\eta p})^{-Ea}$ and
+$a(a-1)=Jb(b-1)$ in this case.
+Thus on any $\cc_0$ image with both coordinates nonconstant
+the second differential on the normalization is nonzero, since
+the reduced exponent ratio has odd numerator and denominator.
+The second differential is zero on the corresponding $\cc_1$
+image. As before this follows by using the separating coordinate
+$B_0$ on the normalization and the purely inseparable coordinate
+change $(A_0,B_0)\mapsto(B_0,A_0^J)$.
+For nonconstant coordinates the two kinds of images are
+therefore distinct.
+
+The boundary comparisons in the preceding sections still apply
+with $t=e g p$ when checking for competing ramification at
+nonconstant values. To cover $t=Jm$ explicitly, the branches
+with order ratio $m:t$ at double infinity then have
+$y/w^J$ of transcendental leading value, so the bracket
+beginning with $y+w^J$ has order $J$ on each.
+For $a=r,\ b=-m$ the principal branch $w\sim y$ can also
+have $B$-order zero when $r=Jm+1$, in which case its value
+is one by the two leading terms. Hence all boundary values
+at ramification still belong to $\{0,1,\infty\}$.
+
+\subsection{Transverse branches}
+
+Use a class with $B_0'(T)\ne0$. At its point of $\cc_1$ on
+the generic level take $u'=v,\ v'=u^J$, writing
+$l=\Delta z/(z+1)$ and $f=\Delta x/(x+1)$.
+Then $f=\lambda l+O(l^2)$ with
+$\lambda=(1+Y_0/u^J)/(1+Y_0/v)$.
+After division by $(x+1)^{Jb}(z+1)^a$, the constant term
+in $B$ is $1+v'$, and the coefficients in degrees $J,J+1$
+are
+\[
+ b_J=\epsilon_0(1+(v')^{1-J})+
+      (1+v'/(u')^J)\lambda^J,\qquad
+ b_{J+1}=\epsilon_0(1+(v')^{-J})+
+      (1+(u')^{-J})\lambda^J
+\]
+with $\epsilon_0=1$ for $E=1$, zero otherwise.
+Lower positive coefficients vanish. This follows by expanding
+$(1+l)^a$ and $(1+f)^{Jb}$ through degree $J+1$.
+The different is $J$ by transversality, so $b_{J+1}\ne0$.
+Substitution gives
+\begin{equation}\label{eq:bigK}
+ \mathcal E/B=\mathcal K^J,\qquad
+ \mathcal K=
+ \begin{cases}
+ \displaystyle\frac{u(1+u^J/v)(1+Y_0/u)^{J+1}}
+ {(1+u)(1+Y_0/v)(1+Y_0)^J}&E=1,\\[8pt]
+ \displaystyle\frac{(1+u/v)^{J+1}(1+Y_0/u^J)}
+ {(1+u)(1+1/v)^J(1+Y_0/v)}&E>1 .
+ \end{cases}
+\end{equation}
+For example when $E=1$ the $J$th roots of $b_J,b_{J+1}$
+are respectively
+\[
+ \frac{u^{1-J}(1+u^J/v)(1+Y_0/u)}{1+Y_0/v},
+ \qquad
+ \frac{u^{-J}(1+u^J/v)(1+Y_0)}{1+Y_0/v}.
+\]
+For $E=1$ the identity $u^J=v$ would make $A_0$ constant
+and $B_0'=0$. For $E>1$ the identity $Y_0=u^J$ is also
+excluded by $B_0'\ne0$. Thus $b_J\ne0$, giving the index
+$J$ as well. The logarithmic derivative of $\mathcal K$
+multiplied by $w$ is
+\[
+ \frac{1+Y_0}{(1+Y_0/u)(1+u)}\quad(E=1),\qquad
+ \frac{u(1+v)}{(u+v)(1+u)}\quad(E>1),
+\]
+so $\mathcal K$ is separating in $w$.
+
+In all our field comparisons it suffices to separate the
+triples $(A_0,B_0,\mathcal K)$ generically up to translation,
+with the same interpretation as for~\eqref{eq:K}.
+In particular the field
+\[
+ F_c=K_0(A_0,B_0,\mathcal K)\subset K_0(w)
+\]
+is separating, so all purely inseparable roots of its elements
+in $K_0(w)$ already belong to $F_c$. Invariance under translation
+follows from the character formula, or by inverting $c,w$
+in~\eqref{eq:bigK}.
+When $E>1$ and $\delta=R$, a class with $c^a=1$ cannot give
+the same nonconstant image as one with $c^a\ne1$.
+Indeed in the former case $B_0^b=A_0^a$ by~\eqref{eq:large}
+and $a(a-1)=Jb(b-1)$. In the latter case the quotient
+$B_0^b/A_0^a=((1+c^aT^R)/(1+T^R))^b$ is nonconstant.
+
+\subsection{The tangency at \texorpdfstring{$\delta=R$}{delta equal to R}}
+
+The only tangency of this type we need separately has
+$E>1,\ g=1,\ \delta=R,\ c=1$.
+Indeed for $g>1$ we will choose a primitive $c$ and
+$\gcd(a,g)=1$. Since
+$(1-b)R=\eta aP$, we have $r=V R$ with $V$ odd.
+Writing $\beta=\operatorname{sgn}(b)$ gives
+\[
+ R=V P+\beta,\qquad
+ b=1+\beta V P,\qquad
+ (J-V^2)P=\beta V-\epsilon .
+\]
+This implies $3\le V<J/2$, as $P\ge2$ and
+$|J-V^2|\le(V+1)/2$. In particular $R>P$.
+Both image coordinates are nonconstant.
+
+At $\cc_1$ the relation $Y_0=u^J$ gives $A_z=0$.
+The first nonzero change of $x$ on $A=\alpha$ is of order
+$E$ in $l$. More precisely, the coefficient of $l^E$ in
+$f$ is
+\[
+ \lambda_E=\frac{1+(v')^{1-E}}{1+v'/u'}
+           =\frac{1+u^{J-e}}{1+u^J/v},
+\]
+by expanding $(1+l)^b$ with $b-1=\beta V P$.
+Terms in $B$ from $f$ now start in degree $JE=e$.
+The coefficients at $e,e+1$ after the same normalization
+as before have $J$th roots
+\[
+ \begin{aligned}
+ b_e^{1/J}
+ &=1+u^{1-e}+(1+u/v)\lambda_E
+   =\frac{(u^J+u)(u^{-e}+1/v)}{1+u^J/v},\\
+ b_{e+1}^{1/J}
+ &=1+u^{-e}+(1+1/v)\lambda_E
+   =\frac{(1+u^J)(u^{-e}+1/v)}{1+u^J/v}.
+ \end{aligned}
+\]
+Both are nonzero since $R>P$. Thus the actual index
+and different are $e$. Use Lemma~\ref{lem:inertia} with
+this index. In place of~\eqref{eq:bigK} we have
+\begin{equation}\label{eq:degK}
+ \mathcal E/B=\mathcal K^J,\qquad
+ \mathcal K=
+ \frac{u(1+u^{J-1})^{e+1}(1+u^e/v)}
+ {(1+u)^{Je+1}(1+u^J/v)} .
+\end{equation}
+Here the logarithmic derivative multiplied by $w$ is
+$(1+u^J)/((1+u)(1+u^{J-1}))$, nonzero, so the field
+convention above continues to apply.
