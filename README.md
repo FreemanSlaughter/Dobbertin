@@ -13,6 +13,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Dimension 66](dim66/dim66.pdf) | All exponents, with independent checks in the three maximal subfields | [Code and results](dim66/) |
 | [Dimension 70](dim70/dim70.pdf) | All exponents via the degree-35 result and subgroups of the norm-one group | [Code and results](dim70/) |
 | [Eleven quadratic extensions](projections/projections.pdf) | A Kasami derivative image test and complete Gold and Kasami lift tables for eleven even bases | [Checks, results and dependencies](projections/) |
+| [Kasami lifts](kasami-lifts/kasami.pdf) | Restrictions on small fractions modulo the order of the norm-one group, including inverse Kasami restrictions and a positive density bound | [Proof and checks](kasami-lifts/) |
 | [Gold shifts](gold-shifts/shift.pdf) | Uniform exclusion for agreement with a Gold power on a large subgroup, including relative norm products in degrees at least 20 | [Proof and checks](gold-shifts/) |
 | [III](report-III/Dobbertin-III.pdf) | Rank defects in odd prime dimensions and single runs through dimension 509 | [Files and instructions](report-III/) |
 | [IV](report-IV/Dobbertin-IV.pdf) | Density results, bounded support and single runs through dimension 1021 | [Files and instructions](report-IV/) |

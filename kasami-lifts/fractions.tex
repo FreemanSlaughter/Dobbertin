@@ -1,0 +1,175 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Small fractions and a positive proportion of exclusions}
+
+The same bound holds for a rational representation of the unit-circle
+residue. Keep $q,m,\ell,s,e,g$ as above, and suppose
+\[
+ d\equiv e\pmod{q-1},\qquad jd\equiv\pm i\pmod{q+1},\qquad
+ i,j\ge1,\qquad \gcd(i,j)=1 .
+\]
+In particular $j$ is coprime to $q+1$. Then
+\[
+ \boxed{\quad
+ \sqrt q\ge 6(s+1)(s+2)\max(i,ej),\quad
+ x^d\text{ APN on }\mathbb F_{q^2}
+ \quad\Longrightarrow\quad
+ j=1,\quad i\in\{e,g\}.\quad}
+\]
+Here $B=\max(i,ej)$. The case $j=1$ is proved above. Suppose
+$j\ge2$. In the root-count argument replace $x=z/C$ by
+$x=z^j/P_j(C)$ and use
+\[
+ R(C)=\frac{P_j(C)^e}{P_j(C)^e+P_i(C)}.
+\]
+The denominator $P_j(C)$ in $x$ is nonzero for the trace class
+in question since $z$ has norm one, $z\ne1$ and $\gcd(j,q+1)=1$.
+We now have $D_d(x)=P_i(C)/P_j(C)^e$, so the same root-count
+requirement holds.
+
+\paragraph{Pole computation.}
+The polynomials $P_i,P_j$ have no common nonzero root since
+$\gcd(i,j)=1$. Also $i\ne ej$, and $P_j^e+P_i$ has degree $B$.
+At zero its order is the smaller of $e\cdot2^{v_2(j)}$ and
+$2^{v_2(i)}$, which are distinct since $e$ is odd and greater
+than one. Thus $R$ has no pole at zero or infinity and has
+a pole elsewhere, since the order at zero is strictly less than
+$B$. If $i,j$ have opposite parity, all these poles are simple.
+In fact the even-index Dickson polynomial has zero derivative
+and the odd-index polynomial $P$ satisfies $CP'=P$.
+This suffices for the geometric group proof above, including
+the exclusion of the cyclic and dihedral cases by (3).
+
+Suppose $i,j$ are both odd. Then $j\ge3$ and
+\[
+ R=R_0^2,\qquad
+ R_0=\frac{C^{(e-1)/2}Q_j^e}{H},\qquad
+ H=C^{(e-1)/2}Q_j^e+Q_i,\qquad
+ r=\deg H=\frac{B-1}{2}\ge\frac{3e-1}{2}.
+\]
+Write $i=\delta j+A u$ with $\delta=\pm1$, $A$ a power of
+two at least four and $u$ an odd, possibly negative integer.
+Write $C=z+z^{-1}$. At a root of $H$ the quantities $C$,
+$Q_i$ and $Q_j$ are nonzero. We have
+\[
+ \frac{Q_i}{Q_j}=z^{(j-i)/2}\frac{1+z^i}{1+z^j},\qquad
+ z\frac{(Q_i/Q_j)'}{Q_i/Q_j}
+ =\frac{j-i}{2}+\frac{z^i}{1+z^i}+\frac{z^j}{1+z^j},
+\]
+where the prime denotes differentiation in $z$ and the integer
+$(j-i)/2$ on the right is reduced modulo two. After clearing the
+denominators the latter numerator is $z^i+z^j$ if $\delta=1$,
+and $1+z^{i+j}$ if $\delta=-1$.
+
+In $H/Q_j$ the first term $C^{(e-1)/2}Q_j^{e-1}$ is a square.
+Therefore any multiple root gives $z^u=1$, and the derivative
+of $H/Q_j$ has order $A$ there. At such a point
+$P_i(C)=P_j(C)\in\mathbb F_s^*$.
+There are at most $s-1$ multiple roots in $C$. Indeed $z\mapsto z^j$
+is injective on the $|u|$th roots since $\gcd(j,u)=1$,
+and $P_j(C)=z^j+z^{-j}$ determines the inversion orbit.
+
+As before $P_i+P_j$ vanishes to order $A$ since
+\[
+ P_i+P_j=z^{-i}(1+z^{i-j})(1+z^{i+j}).
+\]
+The factor $1+z^{i+\delta j}$ is nonzero at the point.
+Also $P_j^e+P_j$ vanishes to order $s$ since $P_j$ has nonzero
+derivative there. For $A\ne s$ the multiplicity in $H$ is
+therefore $\min(A,s)/2$. For $A=s$, use
+\[
+ P_i+P_j^e=z^{\delta j}(z^u+P_j^{s-1})^s+
+             z^{-\delta j}(z^{-u}+P_j^{s-1})^s.
+\]
+Both parentheses vanish with their first derivatives since
+$z\,dP_j/dz=P_j$. The multiplicity in $H$ is at least $s$
+and at most $s+1$ by the derivative bound.
+Thus $H$ has a simple root, since
+$r\ge(3e-1)/2>(s-1)(s+1)$. This produces a pole of $R$
+of order two and yields the cyclic subgroup of order $s+1$.
+
+\paragraph{Completion.}
+The cyclic and dihedral possibilities would again require
+$hs(s-1)=\eta r$ and $h(s-2)\le\eta(s-1)$ using the
+bound of $s-1$ on the number of multiple roots.
+But $r>3s(s-1)/2$, whereas $(s-1)/(s-2)\le3/2$.
+Thus the geometric group is full. In the point count discard
+also the zeros of $P_j$. The exceptional set on the parameter
+line now has size at most $2(B+j+2)$. Replacing $B+2$ by
+$B+j+2$ in the final estimate above preserves the conclusion
+since $B+j+2\le2B$. This proves the claim.
+
+\paragraph{A density consequence.}
+Fix $\ell\ge2$. Let $m$ tend to infinity through odd primes, or
+through powers of two when $\ell$ is odd. For the fixed restriction
+$e$ consider $t$ modulo $q+1$ up to sign and impose the elementary
+necessary condition $\gcd(t,q+1)=3$ for odd $m$ and one for even
+$m$. This follows by counting the derivative zeros from roots
+of unity and restricting to $\mathbb F_4$. The lower limit of
+the fraction of these residues excluded by the preceding result
+is at least
+\[
+                 \frac{1}{108e(s+1)^2(s+2)^2}.
+\]
+To see this put $L=\sqrt q/(6(s+1)(s+2))$ and take
+$i\le L$, $j\le L/e$. Use only primitive pairs with $j$ a unit
+modulo $q+1$. All these fractions are distinct even up to sign
+since the sum of two cross products is at most $2L^2/e<q+1$,
+and equality of primitive positive fractions forces identical
+pairs. Discard the two named exceptions.
+
+For odd prime $m>3$ the prime $3$ divides $q+1$ exactly once
+by reduction modulo nine. Every other prime divisor $p$ of
+$q+1$ has order of two equal to $2m$ and hence $p\ge2m+1$.
+For powers of two $m$, this last conclusion holds for every
+prime divisor. The sum of the reciprocals of these large
+divisors is $O(1/\log m)$ by bounding their number by
+$\log(q+1)/\log(2m+1)$. Discarding the corresponding multiples
+in either coordinate therefore costs a vanishing fraction.
+
+For odd prime $m$ take $i=3x$, $1\le x\le L/3$, and
+$3\nmid j$. The fraction of the $(x,j)$ rectangle lost to
+$3\mid j$ is at most a third. The cost of removing common
+prime factors other than three is at most
+$1/4+\sum_{a\ge5}a^{-2}\le1/2$.
+Hence at least $(1/6-o(1))L^2/(3e)$ pairs remain,
+while the total number of admissible residues up to sign is at
+most $(q+1)/6$. For powers of two $m$, start with the full
+$(i,j)$ rectangle. Removing common prime factors costs at most
+$1/2+1/9<2/3$, so at least $(1/3-o(1))L^2/e$ pairs remain
+among at most $(q+1)/2$ residues. Both estimates give the
+claimed lower bound.
+
+\paragraph{Inverse Kasami restrictions.}
+For odd $m$ the same method excludes a positive proportion for
+the inverse orientation too. In fact set $f_0=e^{-1}\bmod(q-1)$,
+which exists since $x^e$ is APN in odd dimension and hence a
+permutation by the derivative zero count. If
+\[
+ d\equiv f_0\pmod{q-1},\qquad jd\equiv\pm i\pmod{q+1},
+ \qquad i,j\ge1,\qquad \gcd(i,j)=1,
+\]
+then
+\[
+ \boxed{\quad
+ \sqrt q\ge 6(s+1)(s+2)\max(j,ei)
+ \quad\Longrightarrow\quad
+ x^d\text{ is not APN on }\mathbb F_{q^2}.\quad}
+\]
+Indeed suppose APN. Since $3\mid d$ and $3\mid q+1$, we have
+$3\mid i$. At $x=z^j/P_j(C)$ the derivative
+$b=P_i(C)/P_j(C)^{f_0}$ must avoid the image of $D_{f_0}$
+on the subfield. Outside the zeros of $P_i$ this implies that
+\[
+                     b^{-e}=P_j(C)/P_i(C)^e
+\]
+avoids $I_e$. Thus the root count now applies to
+$R=P_i^e/(P_i^e+P_j)$, with the polynomial indices interchanged.
+Its geometric group is full by the same pole argument, since
+$i\ge3$ and that argument uses only coprimality of the indices.
+For the final count discard the zeros of $P_i$ along with the
+other exceptional points. The polynomial $P_j$ has no zero
+on the rational trace class since $\gcd(j,q+1)=1$.
+This is the same estimate with $B=\max(j,ei)$ and gives the
+contradiction. For odd prime $m$ the density calculation repeats
+with $i\le L/e$, $j\le L$, and $3\mid i$, giving the same lower
+limit without any named exceptions.

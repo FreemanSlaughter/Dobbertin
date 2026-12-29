@@ -1,0 +1,295 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Kasami lifts with a small residue modulo the unit circle}
+Let $q=2^m$, $2\le\ell<m$, $\gcd(\ell,m)=1$, and set
+$s=2^\ell$, $e=s^2-s+1$, $g=s^2+s+1$. We allow both parities
+of $m$ and $\ell$ subject to the stated coprimality. Consider any
+positive $d$ with
+\[
+ d\equiv e\pmod{q-1},\qquad
+ d\equiv\pm t\pmod{q+1},\qquad 0<t\le q/2.
+\]
+Put $B=\max(e,t)$. We prove the following implication.
+\[
+ \boxed{\quad \sqrt q\ge 6(s+1)(s+2)B,\quad
+ x^d\text{ APN on }\mathbb F_{q^2}
+ \quad\Longrightarrow\quad t\in\{e,g\}.\quad}
+\]
+The case $t=0$ is already impossible by the zero count of the
+derivative. The two displayed possibilities have familiar meanings.
+Negate $t$ if necessary by multiplying $d$ by $q$. Matching the
+two congruences shows $d\equiv e$ or $d\equiv s^2-qs+1$
+modulo $q^2-1$. The latter is $s^2$ times the Kasami exponent
+of index $m-\ell$. Each is APN when the corresponding index is odd.
+If that index is even, the exponent is nonzero modulo $3$, so
+its restriction to $\mathbb F_4$ is additive and it fails APN.
+
+\subsection*{A root count}
+Let $P_t$ denote the binary Dickson polynomial with
+$P_t(z+z^{-1})=z^t+z^{-t}$. Set
+\[
+ f(Y)=Y^{s+1}+Y,\qquad
+ R(C)=\frac{C^e}{C^e+P_t(C)}.
+\]
+In the rest of the proof suppose $t\notin\{e,g\}$.
+For any $C\in\mathbb F_q^*$ with $T(1/C)=1$ there is a
+$z$ of norm one with $C=z+z^{-1}$. Indeed $Z^2+CZ+1$
+is irreducible by the trace condition. At $x=z/C$ one has
+$x^q=x+1$ and $D_d(x)=b=P_t(C)/C^e$. APN forces
+$b\notin I_e$ since this pair is disjoint from the subfield.
+In particular $b\ne1$.
+
+In the preceding matrix test, the nonzero roots of $L(W)=0$
+correspond bijectively to roots in $\mathbb F_q$ of
+\[
+ f(Y)=(1+b)^{-2}.
+\]
+In fact set $a=1+b$, $Z=W^{1/s}$, multiply by $a^s/Z$
+and put $Y=Z^{s-1}/a$, which is a bijective substitution on
+nonzero elements. This also applies to even $\ell$ by adding
+$m$ to the index in that test, since all the powers on
+$\mathbb F_q$ are unchanged. The nullity is at most two.
+Squaring the argument of $f$ squares its value.
+Consequently, the equation
+\[
+                         f(Y)=R(C)                                   \tag{1}
+\]
+has $0$, $1$ or $3$ roots in $\mathbb F_q$. Under APN it must
+have exactly one for even $m$, and either zero or three for odd
+$m$, at every such $C$.
+
+\subsection*{Poles of the rational function}
+Work over $k=\overline{\mathbb F}_2$. We will need the following
+facts about $R$.
+\begin{enumerate}
+\item There is a pole of order coprime to $s+1$.
+\item For even $t$ all poles are simple. For odd $t$ put
+$r=(B-1)/2$. We have
+\[
+ R=R_0^2,\qquad R_0=C^{(e-1)/2}/H(C),\qquad
+ H(C)=C^{(e-1)/2}+Q_t(C),\qquad P_t(C)=C Q_t(C)^2.
+\]
+Here $H$ has degree $r$ and constant term one. Every pole
+of $R_0$ has order at most $s+1$, and any poles of order
+$s+1$ occur at $C\in\mathbb F_s^*$.
+\end{enumerate}
+For even $t$, $P_t=P_{t/2}^2$, so away from zero the zeros of
+$C^e+P_t$ are simple. The degree is $B$, and the order at zero
+is $\min(e,2^{v_2(t)})<B$ since the linear coefficient of an
+odd-index Dickson polynomial is one. This proves the assertions
+in this case.
+
+For odd $t$ the claimed polynomial $Q_t$ exists since $P_t$
+has only odd powers. With $C=z+z^{-1}$ it is given by
+\[
+ Q_t(C)=1+\sum_{i=1}^{(t-1)/2}(z^i+z^{-i}).
+\]
+This follows by squaring and multiplying by $C$.
+For $t=1$ the roots of $H$ all have multiplicity $s/2$ and
+the claims follow. Otherwise write
+\[
+ t=A u+\delta,\qquad \delta\in\{1,-1\},\qquad
+ A\text{ a power of two at least }4,\qquad u\text{ odd}.
+\]
+Termwise differentiation using $z\,dC/dz=C$ gives
+\[
+ H'(C)=Q_t'(C)=\left(\frac{P_{Au/4}(C)}{C}\right)^2.
+\]
+Indeed $C Q_t'$ sums precisely $z^i+z^{-i}$ for the odd
+indices from $1$ through $Au/2-1$, which telescopes after
+multiplication by $C$.
+
+At a multiple root $C_0$ of $H$, choose $z_0+z_0^{-1}=C_0$.
+Then $z_0^u=1$, so $P_t(C_0)=C_0$ and $C_0^{s-1}=1$.
+As $C_0\ne0$, changing between $z$ and $C$ is unramified here.
+The zero of $P_{Au/4}$ has order $A/2$ by
+$z^j+z^{-j}=z^{-j}(z^j+1)^2$. Thus $H'$ vanishes to order
+$A$, bounding the multiplicity of $H$ by $A+1$.
+In addition
+\[
+ P_t(C)+C=z^{-t}(z^{t+1}+1)(z^{t-1}+1)
+\]
+vanishes to order $A$, while $C^e+C=C(C^{s-1}+1)^s$
+vanishes to order $s$. Since $CH^2=P_t+C^e$, the multiplicity
+in $H$ is $\min(A,s)/2$ if $A\ne s$.
+
+If $A=s$, then
+\[
+ P_t+C^e=z^\delta(z^u+C^{s-1})^s+
+            z^{-\delta}(z^{-u}+C^{s-1})^s.
+\]
+Both parentheses vanish to order at least two. Their values
+are zero and their first derivatives vanish since the logarithmic
+derivatives of $z^{\pm u}$ and $C^{s-1}$ are $1/z$.
+Thus the multiplicity in $H$ is either $s$ or $s+1$.
+The number of multiple roots is bounded by
+\[
+ J(u)=\tfrac12\big(\gcd(u,s-1)+\gcd(u,s+1)-2\big)
+          \le\min((u-1)/2,s-1).                                      \tag{2}
+\]
+Indeed $C_0\in\mathbb F_s^*$ gives $z_0^{s\pm1}=1$ for one
+sign. Pair the nonidentity roots by inversion.
+The two gcds are coprime and their product divides $u$.
+
+If every root of $H$ had multiplicity $s+1$, then $A=s$ and
+$r\le(s+1)J(u)$. For $u\le s-1$ this contradicts
+$2r\ge s(s-1)>(s+1)(s-2)$. For $u\ge s+1$ the bound
+$su-2\le 2r\le2(s+1)(s-1)$ gives $u\le2s-1$.
+For $s+1<u\le2s-1$, the odd integer $u$ is divisible by
+neither $s-1$ nor $s+1$. Both gcds are at most a third of
+the respective numbers, contradicting $r\le(s+1)J(u)$.
+For $u=s+1$ only $t=s(s+1)-1$ remains after excluding $g$.
+Here $r=s(s+1)/2-1$ is not divisible by $s+1$.
+This proves that at least one pole of $R_0$ has order a
+power of two. The pole assertions follow.
+
+\subsection*{The geometric group}
+Over $K=k(C)$, the Galois group $G$ of (1) acts on the $s+1$
+roots inside $\operatorname{PGL}_2(\mathbb F_s)$.
+Indeed $Y^s=1+R/Y$, so all cross ratios are fixed by taking
+the $s$th power. A fractional linear change sending three
+roots to $0,1,\infty$ identifies the roots with
+$\mathbb P^1(\mathbb F_s)$ and their permutations preserve
+the cross ratios. At any pole of $R$ the local splitting field
+is tame of degree dividing $s+1$. To see this, adjoin an
+$(s+1)$st root $v$ of $R$ and put $Y=vZ$. The reduced
+equation is $Z^{s+1}=1$ with simple roots. At a pole of
+order coprime to $s+1$ the root valuations have denominator
+$s+1$, so $G$ contains a cyclic subgroup $S$ of order $s+1$,
+acting transitively.
+
+Here is an elementary group argument showing that either
+$G=\operatorname{PGL}_2(\mathbb F_s)$ or $G$ normalizes $S$.
+Write $|G|=(s+1)wc$ where the stabilizer of a point is an affine
+group with a translation kernel of order $w$ and multiplier group
+of order $c\mid s-1$. If $w>1$, the multipliers act freely
+on the nonzero translations, so $c\mid w-1$.
+The numbers of elements having exactly one and exactly two fixed
+points are $(s+1)(w-1)$ and $(s+1)w(c-1)/2$, respectively.
+The remaining nonidentity elements have no fixed point and number
+\[
+ s+(s+1)w(c-1)/2 .
+\]
+Distinct conjugates of $S$ are disjoint off the identity.
+Indeed any nonidentity element of $S$ has the two conjugate
+eigenlines over $\mathbb F_{s^2}$, whose pointwise stabilizer
+over $\mathbb F_s$ is the cyclic group
+$\mathbb F_{s^2}^*/\mathbb F_s^*$ of order $s+1$.
+The normalizer has order at most $2(s+1)$ since it preserves
+this unordered pair. Consequently the displayed count is at
+least $swc/2$. If $w=1$ the group has odd order, so the count
+is at least $sc$ and this forces $c=1$. If $w=2$ we again have
+$c=1$, so $S$ has index two. For $w\ge4$ the inequality
+$w(s+1-c)\le2s$ gives $c\ge s/2+1$, forcing $c=s-1$
+and then $w=s$. This is the full group.
+
+\subsection*{Excluding the cyclic and dihedral cases}
+Suppose that $S$ has index $\eta\le2$ in $G$, and take
+its fixed field $K'$. Then $[K':K]=\eta$ and $K'/K$
+is unramified at all poles of $R$, since their inertia orders
+are odd. In particular there are exactly $\eta$ points above
+each such pole over the algebraically closed constants.
+
+Choose a fractional linear map $\theta$ taking
+$\mathbb P^1(\mathbb F_s)$ onto the roots of (1).
+For $F(Y)=1+R/Y$ one has $\theta^{(s)}=F\circ\theta$, by
+agreement on three points. Map the two conjugate eigenlines
+of $S$ by $\theta$ to $U,V$. Both lie in $\mathbb P^1(K')$,
+since a Galois automorphism sends $\theta$ to its composition
+on the right with the corresponding permutation of the
+parameter line. They satisfy $U^s=1+R/V$, $V^s=1+R/U$.
+Neither can be zero or infinity since $F(0)=\infty$ and
+$F(\infty)=1$. Write $D=U+V$. Adding the two equations gives
+$D^s=RD/(UV)$, hence $R=UV D^{s-1}$. Set $W=(U+1)/D$.
+Then $W^s=U/D$ and $(1+W)^s=V/D$, giving
+\[
+  D(W^s+W)=1,\qquad
+  R=\frac{W^s(1+W)^s}{(W^s+W)^{s+1}}=:\Phi(W).                       \tag{3}
+\]
+The map $\Phi$ has degree $s(s-1)$ and poles of order $s+1$
+at the $s-2$ elements of $\mathbb F_s\setminus\mathbb F_2$.
+This already contradicts the simple poles for even $t$.
+
+For odd $t$, both $R$ and $W^s(1+W)^s$ are nonzero squares
+in $K'$. Thus $(W^s+W)^{s+1}$ is a square by (3).
+Since $s+1$ is odd, $W^s+W$ is a square, as is $W^s$.
+Hence $W$ is a square. Write $W=W_0^2$. Then $R_0=\Phi(W_0)$.
+On the smooth projective curve of $K'$ let $h$ be the degree
+of the nonconstant function $W_0$. Comparing degrees gives
+\[
+                 h s(s-1)=\eta r .
+\]
+At each of the $s-2$ poles of order $s+1$ of $\Phi$ the
+map $W_0$ must be unramified, by the multiplicity bound on
+$H$ and the lack of ramification in $K'/K$ there. Thus
+$H$ has at least $h(s-2)/\eta$ distinct roots of multiplicity
+$s+1$. These require $t>1$ and $A=s$.
+
+If $t<e$, degree comparison gives $h=1$ and $\eta=2$.
+Then (2) gives $u\ge s-1$, leaving only
+$u=s-1$ and $t=s(s-1)-1$. But in this case
+\[
+ P_t(C)+C^e=\left(\frac{P_{s-1}(C)}{C}\right)^s P_{s+1}(C).
+\]
+Indeed $z^{s-1}+C^{s-1}=z^{-1}P_{s-1}(C)/C$ and the
+reciprocal identity give the formula by substitution.
+The nonzero roots of $P_{s-1}$ and $P_{s+1}$ are disjoint
+and each has multiplicity two, so $H$ has no root of
+multiplicity $s+1$.
+
+If $t>e$, we have $h>\eta/2$ and $h(s-2)\le\eta(s-1)$.
+For $s\ge8$ these imply $h=\eta$. For $s=4$ the only other
+option is $h=3$, $\eta=2$, $t=37$, $u=9$. In that case
+$J(9)=1<3$, contradicting the required count.
+Finally $h=\eta$ would give $t=2s(s-1)+1$, for which $A=2s$.
+This excludes the last possibility and proves that $G$ is
+the full projective linear group.
+
+\subsection*{Counting on the trace class}
+Take $\lambda\in\mathbb F_q$ of trace one and substitute
+$C=1/(z^2+z+\lambda)$. This is a separable degree-two base
+change over $k$. The geometric group stays the same because
+$\operatorname{PGL}_2(\mathbb F_s)$ has no quotient of order
+two for $s\ge4$. For example the nonidentity translations
+are conjugate, and the product of two distinct ones is again
+a nonidentity translation. Hence a homomorphism to a group
+of order two kills all translations and their conjugates.
+These generate the full group by elementary row operations
+and the fact that every nonzero scalar in $\mathbb F_s$ is a
+square.
+
+The group acts transitively on roots and on ordered pairs of
+distinct roots. The corresponding covers over the $z$-line
+are therefore geometrically irreducible. They can be written
+\[
+ f_i(v)=R(C(z)),\qquad
+ f_1(v)=f(v),\qquad
+ f_2(v)=\frac{1+Q(v)^s}{Q(v)^{s+1}},\qquad
+ Q(v)=\frac{v^{s+1}+1}{v+1}.
+\]
+For the second equation the ordered roots are
+$Y_1=1/Q(v)$ and $Y_2=v^s/Q(v)$, with inverse
+$v=(1+Y_1)/(1+Y_2)$. Substitution verifies these identities
+away from the branch values $0,\infty$.
+The degrees are $D_1=s+1$ and $D_2=s(s+1)$.
+The rational function on the right has degree at most $2B$.
+On the smooth projective models the genera are bounded by
+$g_i=(D_i-1)(2B-1)$, using the arithmetic genus of a curve
+of bidegree $(D_i,\deg(R\circ C))$ in
+$\mathbb P^1\times\mathbb P^1$.
+
+Discard the points of the $z$-line above $C=0,\infty$ and
+the nonzero poles of $R$, at most $2(B+2)$ points in all.
+The remaining rational $z$ have $T(1/C)=1$ and the two
+covers are unramified there. If $N_i$ counts their rational
+points over these good values then Hasse--Weil gives
+\[
+ |N_i-(q+1)|\le 2g_i\sqrt q+2D_i(B+2).
+\]
+APN would give $N_2=0$ for even $m$, or $N_2=2N_1$ for odd
+$m$, by the root count for (1). Both are impossible as soon as
+\[
+ q+1>2(g_2+2g_1)\sqrt q+2(D_2+2D_1)(B+2).
+\]
+This strict inequality follows from the stated bound on
+$\sqrt q$, using $D_2+2D_1=(s+1)(s+2)$ and $B\ge13$.
+This completes the proof.
