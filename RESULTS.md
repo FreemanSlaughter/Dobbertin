@@ -21,6 +21,8 @@ The earlier range was $n\le34$ together with $36,38,40,42$. Section 1 of *APN po
 
 The [exhaustive check of dimension 35](dim35/) adds one odd dimension. All 236,624,850 normalized entries were accounted for. The 28 surviving entries represent 27 standard classes under rotation and inversion, comprising 1,855 exponents. Since 36 was already covered, the consecutive range advances by two. The [dimension 66 calculation](dim66/) also verifies its three maximal proper subfields independently. It reduces the search to 53,101,922 lifts and leaves 19 rotation classes, all Gold or Kasami. The [dimension 70 calculation](dim70/) combines degrees 35, 10 and 14. A subgroup test reduces more than a billion lifts to 6,720 full-order candidates and leaves 24 standard rotation classes.
 
+[Gold shifts](gold-shifts/) gives an exclusion uniform in the bit position. If an exponent agrees with a two-bit exponent on a multiplicative subgroup of index $h>1$ taken to be the full agreement subgroup, then $n\ge18\log_2 h+16$ rules out APN. In particular the paper classifies all products of a two-bit power and a power of a relative norm of extension degree at least 20.
+
 Several further results below address restricted classes. In particular, the [odd-dimensional Walsh census through 39](divisibility/) covers the almost bent powers. The [order-five theorem](fifth/) concerns the relation $\theta^5=2$ in the formula and has a formula-dependent dimension bound. Neither changes the unrestricted dimension tally.
 
 ## From the two Moore manuscripts to the current results
