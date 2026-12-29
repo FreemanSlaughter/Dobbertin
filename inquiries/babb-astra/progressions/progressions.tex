@@ -58,13 +58,14 @@ $n$ & Count & Steps still open, up to sign\\
 \end{center}
 
 \subsection*{What can be checked independently}
-The two geometric bounds in Sections 1 and 2 cover 125 and six disjoint
+The geometric bounds in Sections 1 and 2 cover 125 and six disjoint
 cases. Section 3 gives a separate proof for every $n>127$ using two fixed
 matrices and a lattice argument. Section 4 confirms three cases by a Walsh
-moment congruence. Sections 5 and 6 give \numDirect{} explicit derivative collisions,
-two of which also appear in the first group. The direct checks cover all 17
-entries at $n=67$ and all entries with step at most seven.
-They do not depend on either geometric argument.
+moment congruence. Sections 5--7 give \numDirect{} explicit derivative
+collisions, including all entries in dimensions 67, 71 and 73 that were
+still open after the earlier Astra estimates. Section 7 uses Babb and
+Gemini's vertical cuts to add five exclusions and prove the cutoff
+\textbf{for every $n>113$}. The direct checks require no geometry.
 
 The \href{\notesurl}{companion files} include the input, the coverage table and
 the arithmetic checks. For review, the main dependencies are the earlier
@@ -73,15 +74,17 @@ and specialization in Section 2. The appendix lists all direct witnesses.
 \clearpage
 \begingroup\setlength{\parskip}{2pt}\input{build/geometry.tex}\endgroup
 \clearpage
-\input{build/newton.tex}
+\begingroup\setlength{\parskip}{1.8pt}\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}\input{build/newton.tex}\endgroup
 \clearpage
 \input{build/cutoff.tex}
 \clearpage
-\begingroup\setlength{\parskip}{1.8pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\input{build/parity.tex}\endgroup
+\begingroup\fontsize{10.5}{12.65}\selectfont\setlength{\parskip}{1.8pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\input{build/parity.tex}\endgroup
 \clearpage
-\begingroup\setlength{\parskip}{2pt}\setlength{\LTpre}{5pt}\setlength{\LTpost}{5pt}\input{build/short.tex}\endgroup
+\begingroup\fontsize{10.5}{12.5}\selectfont\setlength{\parskip}{1.6pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{5pt}\input{build/short.tex}\endgroup
 \clearpage
 \input{build/orbits.tex}
+\clearpage
+\input{build/followup.tex}
 \clearpage
 \appendix
 \section{Direct certificates}
@@ -90,16 +93,18 @@ Use the binary polynomial basis with modulus $Z^n+\mathrm{tail}(Z)$.
 The tail is a decimal mask. The last two columns are hexadecimal.
 The bit in position $i$ gives the coefficient of $Z^i$.
 
-\begin{center}
+\begingroup
 \small\renewcommand{\arraystretch}{1.16}
-\begin{tabular}{@{}rrr>{\ttfamily}r>{\ttfamily}r@{}}
+\begin{longtable}{@{}rrr>{\ttfamily}r>{\ttfamily}r@{}}
 \toprule
 $n$ & $t$ & Tail & $x$ & $y$\\
 \midrule
-\witnessRows
+\endhead
 \bottomrule
-\end{tabular}
-\end{center}
+\endfoot
+\witnessRows
+\end{longtable}
+\endgroup
 
 \subsection*{Verification}
 All degrees in this table are prime. For each modulus $p$, verify

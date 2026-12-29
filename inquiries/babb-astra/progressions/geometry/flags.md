@@ -13,6 +13,8 @@ all boundary terms from the trace. A field automorphism closes up the
 generic lines under that permutation. We use weights only for the
 ordinary cohomology of the original variety over the finite field.
 
+The [referee note](../../review/geometry.md) gives a detailed proof of the generic-line step, including the relative case and the choice of coefficients.
+
 ## Statement
 
 Write $q=2^n$. Suppose $2\le l<n$, $s>0$, $\gcd(l,s)=1$ and

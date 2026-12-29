@@ -30,7 +30,7 @@ For odd $m\ge3$ and $n>72\log_2(2m+4)$ the proposed result extends the [three te
 Review should focus on three places.
 
 * [The closing polynomial](../closing/chain.md) separates critical images without assuming that the twist and chain length are coprime. This is needed for the two and three conjugate rows.
-* [The exact half](../closing/half.md) selects a swap-invariant component using a simple tangent factor. The [exact third](../odd-degrees.md) uses a local residual cubic.
+* [The exact half](../closing/half.md) selects a swap-invariant component using a simple tangent factor. At the [exact third](../odd-degrees.md) the residual initial form is linear for $m\equiv1\pmod4$ and cubic otherwise. Each argument gives a third invariant component. There can be more, as [the example with $m=7$](../review/moving-bit.md) shows.
 * The proof uses the entire closed collision space. This gives the smaller row degrees in the Betti bound. The treatment of intersections follows the argument in [Slaughter's subtraction draft](../../../subtraction/closed.tex).
 
 ## Verification

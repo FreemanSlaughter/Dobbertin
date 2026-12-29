@@ -1,12 +1,26 @@
 # Dobbertin research notes for review
 
-The general Dobbertin conjecture remains open. The progression note uses the repository through revision `1e8bf2f` and the CypherStack progression draft at `ac0276f`. The moving-bit and closing-polynomial notes use revision `7e480dd` and the unfinished Mythos experiments. The original two-block and rank notes use revision `1f71b95`.
+The general Dobbertin conjecture remains open. The updated notes use the repository through revision `32ce757` and the CypherStack progression draft at `ac0276f`. The moving-bit and closing-polynomial notes use revision `7e480dd` and the unfinished Mythos experiments. The original two-block and rank notes use revision `1f71b95`.
+
+## Weight four in large dimensions
+
+[Read the paper](compression/weight-four.pdf) · [Circle cover](compression/) · [Descent](compression/descent.md) · [Lift inputs](compression/inputs.md) · [244 remaining triples](compression/remaining.csv)
+
+**Conditional on the cited geometric results**, for every $n\ge56\,000\,000\,000$ the only APN powers of weight four are translates of the Kasami exponent 57 when $3\nmid n$. There are none when $3\mid n$. The [signed approximation](compression/sharp.md) controls the most expensive lifts. The bound uses work by Babb and Gemini on four distinct residues, fiber squares and lifts. This is a research draft.
+
+A shorter argument covers prime dimensions from 4831 on and composite odd parts with least prime factor at least 113. It also applies after successive doublings. Two exact subdivision programs certify the circle cover in different coordinates. Across the 71 primes from 4500 through 5099, the compression test leaves 244 triples in 30 dimensions, up to translation and reflection.
 
 ## Four-term progressions
 
 [Read the paper](progressions/progressions.pdf) · [Proofs and verification](progressions/) · [Coverage](progressions/coverage.csv) · [Open cases](progressions/remaining.csv)
 
-**Proposed reduction from 229 to 75 pairs.** For exponents with positions $0,t,2t,3t$, the [uniform bound](progressions/geometry/cutoff.md) excludes all steps in every dimension above 127. Two geometric estimates and 25 explicit derivative collisions together account for 154 pairs from the earlier table. The direct witnesses cover every entry in dimension 67 and every listed smaller step through seven. A [fourth-moment congruence](progressions/parity/) independently confirms three exclusions. The remaining pairs have prime dimensions from 71 to 127. The new geometric arguments rely on the earlier progression draft's dimension and stable component results.
+**Proposed reduction from 229 to 42 pairs.** For positions $0,t,2t,3t$, the [uniform proof](progressions/geometry/cutoff.md) and [vertical-cut extension](progressions/followup/) exclude all steps in every dimension above 113. The table records 53 pairs with direct witnesses, including 27 independently checked from Babb and Gemini. All unresolved pairs have prime dimensions from 79 to 113. See the [referee note](review/geometry.md) for the geometric comparison, [new carry quotient](progressions/parity/quotient.md) for the parity method and [parallel generator](progressions/orbits/parallel.md) for optional searches.
+
+## Positive quadratic ratios
+
+[Completed local fiber and a larger denominator family](positive-ratios/) · [Arithmetic checks](positive-ratios/check.py)
+
+Slaughter's [classification](../../quadratic/classification.tex) now covers the irrational quadratic ratios with odd constant terms up to the stated standard families. Our additional argument proposes double transitivity on the local sheets at a critical intersection. It also treats odd denominators admitting two compatible roots on a Fermat curve. The numerical checks include nine regular collisions in two examples.
 
 ## One moving bit
 
@@ -16,7 +30,7 @@ The general Dobbertin conjecture remains open. The progression note uses the rep
 
 The proof accounts for all 125,249 positions in dimensions 2 through 500 with exact tests and 349 individual derivative collisions, then treats larger dimensions analytically. A small table of 42 polynomials over $\mathbb F_{128}$ proves the needed component statement for any number of rows and any signed twist. Appendix A and the [standalone checker](moving-bit/check_chain.py) give the argument without the general monodromy calculation.
 
-**Proposed uniform extension.** For every odd $m\ge3$ and $n>72\log_2(2m+4)$ the three tests in [Every position of one moving bit](../../positions/) should classify $m+2^t$ for every position, including even and composite dimensions. This improves the earlier [odd-degree note](odd-degrees.md). The main points for review are the [unreduced twists](closing/chain.md) and [the exact half](closing/half.md). This proof uses the monodromy arguments in Slaughter's drafts.
+**Proposed uniform extension.** For every odd $m\ge3$ and $n>72\log_2(2m+4)$ the three tests in [Every position of one moving bit](../../positions/) should classify $m+2^t$ for every position, including even and composite dimensions. This improves the earlier [odd-degree note](odd-degrees.md). The main points for review are the [unreduced twists](closing/chain.md) and [the exact half](closing/half.md). This proof uses the monodromy arguments in Slaughter's drafts. The [referee report](review/moving-bit.md) explains the correction at $m=7$, where the exact half has an additional invariant plane. The count only uses a lower bound on components.
 
 ## Finishing the two-term experiment
 
@@ -47,6 +61,8 @@ For the moving-bit and closing-polynomial results use [these checks](moving-bit/
 
 ```sh
 sha256sum -c SHA256SUMS
+python3 -B review/moving_check.py
+python3 -B positive-ratios/check.py
 python3 -B check_blocks.py
 python3 -B check_odd.py
 python3 -B check_rank.py

@@ -217,6 +217,20 @@ The program [parity.cpp](parity.cpp) uses the following reductions.
 |---:|---:|---:|---:|
 | 7 | 479,232 | 19,920 | 96 |
 | 8 | 776,892 | 32,295 | 151 |
+| 9 | 7,667,712 | 319,296 | 384 |
+| 10 | 30,626,016 | 1,275,700 | 768 |
+
+The last two rows are **graph sizes only**. The growth from 7 to 8
+does not persist. Before trimming, $k=15$ would require $4^{18}$
+rows of four 32-bit indices, already one TiB without widening indices
+or storing traversal data. The trace computation makes many sweeps of
+the graph for different batches of starting vertices.
+
+A [three-dimensional carry quotient](quotient.md) gives a transfer
+over $\mathbb F_2$ without division by 24. It has a finite prefix
+that names the colors, followed by an unrestricted suffix. The
+[checker](quotient.py) verifies the resulting formula on small
+examples. This has yet to produce a large-dimension exclusion.
 
 ## Reproduction
 
@@ -227,6 +241,9 @@ graph package is needed.
 ```sh
 g++ -O3 -Wall -Wextra -std=c++17 -march=native parity.cpp -o parity
 python3 -B verify.py ./parity
+./parity 9 --stats
+./parity 10 --stats
+python3 -B quotient.py --six
 ```
 
 The [verifier](verify.py) runs the transfers through $k=8$ and

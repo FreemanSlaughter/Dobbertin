@@ -52,10 +52,18 @@ def field(n, tail):
             exponent >>= 1
         return result
 
-    # The input list has prime dimensions. Divisors of Z^(2^n)+Z
-    # have irreducible factors only in degrees 1 and n. Exclude 0,1.
+    # Factors of Z^(2^n)+Z have degrees dividing n. Exclude every
+    # proper divisor by the polynomial gcd test, also for subfields.
     assert power(2, 1 << n) == 2
     assert modulus & 1 and modulus.bit_count() & 1
+    for j in range(2, n):
+        if n % j == 0:
+            a, b = modulus, power(2, 1 << j) ^ 2
+            while b:
+                while a.bit_length() >= b.bit_length():
+                    a ^= b << (a.bit_length() - b.bit_length())
+                a, b = b, a
+            assert a == 1
     return power
 
 
@@ -80,8 +88,11 @@ def main(write):
         assert 1 <= t <= n//2
 
     direct = set()
-    for name in ("short", "orbits"):
-        for a, b, c, u, v in records(name + "/witnesses.csv", "n,t,tail,x,y"):
+    for name, path in (("short", "short/witnesses.csv"),
+                       ("orbits", "orbits/witnesses.csv"),
+                       ("gemini", "followup/gemini.csv"),
+                       ("algebra", "followup/algebra.csv")):
+        for a, b, c, u, v in records(path, "n,t,tail,x,y"):
             n, t, tail = int(a), int(b), int(c)
             pair = (n, t)
             assert pair in methods and pair not in direct
@@ -116,6 +127,22 @@ def main(write):
         assert (n, t) in methods and k*t % n in (1, n-1) and odd in (0, 1)
         if odd:
             methods[n, t].append("parity")
+
+    # Reconstruct the starting list of the follow-up (Astra e70659b).
+    initial = [p for p in source if not set(methods[p]) - {"gemini", "algebra"}
+               or (p in {(79, 8), (83, 8)} and methods[p] == ["short"])]
+    checkpoint = "followup/input.csv"
+    digest = "2a06246b3489d68ac5bdef3e746dec310580c4d0bf5ad391520e3ca06b1bf571"
+    assert hashlib.sha256((ROOT / checkpoint).read_bytes()).hexdigest() == digest
+    output(checkpoint, "n,t", initial, False)
+    assert len(initial) == 75
+    for row in records("followup/vertical.csv", "n,t,length,s,bound,minors"):
+        n, t, ell, s, bound, minors = map(int, row)
+        assert 2 <= ell < n and gcd(ell, s) == gcd(n, 3*ell*s) == 1
+        assert 0 < s == min(ell*t % n, -ell*t % n)
+        assert minors > 0 and 0 <= bound and bound**2 < 1 << n
+        assert "vertical" not in methods[n, t]
+        methods[n, t].append("vertical")
 
     remaining = [p for p in source if not methods[p]]
     print("By method, including overlaps:", dict(Counter(m for ms in methods.values() for m in ms)))

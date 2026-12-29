@@ -28,7 +28,7 @@ def subsets(mask):
         part = (part-1) & mask
 
 
-def bounds(A, reverse=False):
+def bounds(A, reverse=False, vertical=False):
     """Return the signed Euler characteristic after removing one line per pair."""
     l = len(A)
     full = (1 << l)-1
@@ -71,9 +71,29 @@ def bounds(A, reverse=False):
     def optional(mask):
         return tuple(subsets(mask))
 
+    # For vertical cuts all included y widths have constant term -1.
+    # Subset differences of the ordinary moment tables implement these
+    # constant terms in one transform. Keep the generic-line path separate.
+    shifted = None
+
+    def optional_widths(mask):
+        nonlocal shifted
+        if shifted is None:
+            shifted = [moments(r).copy() for r in range(full+1)]
+            for i in range(l):
+                bit = 1 << i
+                for r in range(full+1):
+                    if r & bit:
+                        shifted[r] = [a-b for a, b in zip(shifted[r], shifted[r ^ bit])]
+        return shifted[mask]
+
     def integral(common, active, fixed, free):
         if (common | active).bit_count() < fixed.bit_count():
             return 0
+        if vertical and active:
+            assert not common
+            table = optional_widths(active)
+            return sum(table[fixed | extra] for extra in optional(free))
         # The active widths have the form L_i - 1. Each fixed column has
         # to occur, each free column may occur, remaining ones are zero.
         result = 0
@@ -116,10 +136,19 @@ def bounds(A, reverse=False):
                     if (cost > 0) == (d > 0):
                         fixed_x |= 1 << j
                 fixed_y = full ^ J ^ fixed_x
-                x = integral(common, positive, fixed_x, J)
-                if x:
+                # A vertical cut retains all x variables and makes every
+                # remaining y variable optional (Gemini, quartic-vertical).
+                if vertical:
+                    x = integral(common | positive, 0, fixed_x, J)
+                    if not x:
+                        continue
+                    y = integral(0, common | (I ^ positive), fixed_y, J)
+                else:
+                    x = integral(common, positive, fixed_x, J)
+                    if not x:
+                        continue
                     y = integral(common, I ^ positive, fixed_y, J)
-                    total += abs(d)*x*y
+                total += abs(d)*x*y
     moments.cache_clear()
     det.cache_clear()
     return total

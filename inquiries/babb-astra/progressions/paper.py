@@ -1,4 +1,4 @@
-"""Build the review PDF from the same six proof notes and the verified CSVs."""
+"""Build the review PDF from the same seven proof notes and the verified CSVs."""
 from collections import defaultdict
 from pathlib import Path
 import csv
@@ -18,7 +18,7 @@ def main():
     BUILD.mkdir(exist_ok=True)
     cases = read("coverage.csv")
     unresolved = read("remaining.csv")
-    direct = read("short/witnesses.csv") + read("orbits/witnesses.csv")
+    direct = read("short/witnesses.csv") + read("orbits/witnesses.csv") + read("followup/gemini.csv") + read("followup/algebra.csv")
     lengths = defaultdict(list)
     for row in unresolved:
         lengths[row["n"]].append(row["t"])
@@ -34,13 +34,13 @@ def main():
         for row in sorted(direct, key=lambda r: (int(r["n"]), int(r["t"]))):
             print(" & ".join(row[field] for field in ("n", "t", "tail", "x", "y")), r"\\", file=out)
         print("}", file=out)
-    for topic in ("geometry", "newton", "cutoff", "parity", "short", "orbits"):
+    for topic in ("geometry", "newton", "cutoff", "parity", "short", "orbits", "followup"):
         names = {"geometry": "geometry/flags.md", "cutoff": "geometry/cutoff.md"}
         path = ROOT / names.get(topic, topic + "/README.md")
         note = path.read_text()
         note = re.split(r"^## (?:Optional regeneration|Reproduction)$", note, flags=re.M)[0]
         # Keep external citations. File references are relative to each note.
-        note = re.sub(r"\[([^\]]+)\]\((?!https:)[^()]+\)", r"\1", note)
+        note = re.sub(r"\[([^\]]+)\]\([a-zA-Z0-9_-]*[./][a-zA-Z0-9./_-]*\)", r"\1", note)
         note = re.sub(r"^## \d+\. ", "## ", note, flags=re.M)
         note = note.replace("ℓ", r"$\ell$")
         subprocess.run(["pandoc", "-f", "markdown", "-t", "latex", "--no-highlight",

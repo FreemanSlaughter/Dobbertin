@@ -180,14 +180,17 @@ void collect(const Graph& g, const vector<int>& starts, vector<unsigned>& result
 
 int main(int argc,char** argv) {
     if (argc!=3) {
-        std::cerr<<"usage: parity k n_max   (1 <= k <= 8)\n";
+        std::cerr<<"usage: parity k n_max   (1 <= k <= 8)\n"
+                     "       parity k --stats (1 <= k <= 10)\n";
         return 2;
     }
-    const int k=std::stoi(argv[1]), n_max=std::stoi(argv[2]);
-    if (k<1 || k>8 || n_max<5) return 2;
+    const bool stats=std::string(argv[2])=="--stats";
+    const int k=std::stoi(argv[1]), n_max=stats ? 5 : std::stoi(argv[2]);
+    if (k<1 || k>(stats ? 10 : 8) || n_max<5) return 2;
     const auto g=trim(k);
     std::cerr<<"k="<<k<<" vertices="<<g.edges.size()-1
              <<" full="<<g.full.size()<<" half="<<g.half.size()<<"\n";
+    if (stats) return 0;
     vector<unsigned> result(n_max+1);
     collect<false>(g,g.full,result);
     collect<true>(g,g.half,result);

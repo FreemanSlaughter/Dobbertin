@@ -68,12 +68,15 @@ def interpolate(values):
     return out
 
 
-def euler(supports):
+def euler(supports, vertical=False):
     # Variables 0,1 are x and 2,3 are y. For each pair either keep a
     # subset, or merge and keep or delete the resulting coordinate.
     answer = 0
     actions = [((), 1), (('x',), -1), (('y',), -1), (('x', 'y'), 1),
                (('m',), 1), ((), -1)]
+    if vertical:
+        # Fixing x cancels the y-only and empty contributions.
+        actions = [(('x', 'y'), 1), (('x',), -1)]
     for choices in product(actions, repeat=2):
         sign = choices[0][1]*choices[1][1]
         d = sum(len(s) for s, _ in choices)

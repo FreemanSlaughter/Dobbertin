@@ -17,6 +17,7 @@ The two reported inputs $x,y$ satisfy $D(x)=D(y)$ and $x+y\notin\{0,1\}$.
 | 73 | 7 | 104729 | `118e9c6533bed99603a` |
 | 73 | 8 | 2 | `1ac73e2c5d701d439bb` |
 | 79 | 7 | 14 | `c151ffb40c8c927922b` |
+| 79 | 8 | 10007 | @@4ce5a65bc2a30b96c990@@ |
 | 83 | 7 | 14 | `67d53509da539cf55ea0e` |
 | 89 | 8 | 2 | `11cc00a4f672e2ab206b3be` |
 
@@ -26,7 +27,7 @@ earlier classification outside that table, for $n\ge4$ and
 $\min(t\bmod n,(-t)\bmod n)\le7$ the progression is APN exactly when
 $n\in\{5,7\}$ and $\gcd(n,t)=1$.
 
-Among the input pairs with $t=8$, only $(79,8)$ and $(83,8)$ remain unresolved.
+Among the input pairs with $t=8$, only $(83,8)$ remains unresolved.
 
 The field modulus is $Z^n+\mathrm{tail}(Z)$ with low polynomial
 coefficients encoded as the bits of a decimal integer. The inputs are
@@ -132,13 +133,27 @@ $v_2u_0u_1+v_1u_0u_2+v_0u_1u_2+(v_0v_2/v_1)u_1^2$.
 Its square terms cancel those displayed on the right and the mixed
 terms have the required complementary coefficients.
 
-## Step-eight trials still open
+## Step-eight trials
 
 For $t=8$ and $b=2,14,26,104729,1000003$ in that order, the degrees
 of $\gcd(P_b(S),S^{2^n}+S)$ were $(2,1,0,1,0)$ at $n=79$ and
 $(3,2,0,0,1)$ at $n=83$. These count distinct field roots. None
 passed both lift tests. The decimal masks use the same field moduli
-as the step-seven rows. These trials give no APN conclusion.
+as the step-seven rows.
+
+Four more masks $10007,123457,65537,196613$ gave degrees $(3,0,2,1)$
+at 79 and $(0,0,3,1)$ at 83. Two choices at 79 succeeded. In addition
+to the table entry, the last mask gives the independent inputs
+@@25c31b4aea338888f95b@@ and @@25c31b4aea33888bf95e@@ in hexadecimal.
+A failed lift has no implication for APN.
+
+The current generator supports $t\le8$ and the six listed field
+dimensions through 89. At $t=9,10$ the quotient degrees would be
+33,619,968 and 268,697,600. At $n=97,103$ the present 192-bit
+spacing in the polynomial multiplication would allow terms from
+different coefficients to overlap. The earlier suggestion to run
+these parameters with the existing binary therefore needs both
+a new field implementation and a larger search.
 
 ## Optional regeneration
 

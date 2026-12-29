@@ -195,9 +195,8 @@ This last inequality also holds for $v=0$.
 Put $p=3$ for $j=3$ and $p=2$ for $j=2,4$. Work on the subfield
 of dimension $ph$, with $Q=2^h$. Here $t$ reduces to $b'h+v$
 where $b'=b\bmod p$ is nonzero. For $v=0,p=2$ the exact half
-argument of \cite{half} gives a third component. For $v=0,p=3$
-use the local cubic of \cite[Section 4]{odd}. We describe the
-common counting step and justify all other offsets.
+argument of \cite{half} applies. For $v=0,p=3$ we use the local
+calculation of \cite[Section 4]{odd}.
 
 Take $p$ cyclic coordinates, $s=|v|$, $R=2^s$, and
 \[
@@ -211,24 +210,33 @@ argument. For $s>0$ the Jacobian is diagonal with generically
 nonzero entries. For $s=0$ the determinant is one at $(0,1)$ or
 $(0,1,0)$, respectively. There are always two trivial components.
 
-\subsection*{The third component}
-For $s=0$ the two local results just cited give a further geometric
-component defined over $\F_2$ and preserved by cyclic permutation.
-Both arguments take place at the generic point of the line with all
-entries equal. For two rows a simple linear factor of the initial form
-selects a unique prime. For three rows the residual initial form after
-division by the diagonal equation is itself irreducible. These
-calculations require no parity hypothesis on $h$.
+\subsection*{A third invariant component}
+For $s=0$ work at the generic point of the line with all entries equal.
+For two rows a simple linear factor of the initial form selects one
+prime. For three rows solve the first two equations for $y_1,y_2$ and
+write $(H_2(y)+H_2(x))/h_m(x_0)=\tau P$ with $\tau=y_0+x_0$.
+The initial form of $P$ is irreducible, linear for $m\equiv1\bmod4$
+and cubic otherwise. Differentiating the solved equations gives
+\[
+ P|_{\tau=0}=\frac{\det H'(x)}{h_m(x_0)^2 h_m(x_1)}\ne0 .
+\]
+Thus $P$ is distinct from the diagonal factor even when its initial
+form is proportional to $\tau$. In both cases the selected component
+is defined over $\F_2$ and preserved by cyclic permutation for every $h$.
 
 For $s>0$ put $X_i=x_i^{R^i}$ and apply the same change to the
 target. The change is a finite universal homeomorphism. The maps
 become $F_{X_{i+1}}(X_i)$ or $F_{X_i}(X_{i+1})$ with
 $X_p=X_0^{2^{ps}}$. The unreduced monodromy argument in \cite{chain}
-applies with length $p$ and signed twist $pv$. It yields a unique
-nontrivial geometric component dominating the target, except possibly
-when $p=2$, $v>0$ and $m=2^v+1$. In this exception the power on $\F_{Q^2}$
-is $f(X)=X N(X)^R$ with $N$, $T$ the norm and trace to $\F_Q$.
-Indeed its exponent is $1+R(1+Q)$. Choose $u\in\F_Q$ with $u^R\ne u$,
+applies with length $p$ and signed twist $pv$. Except when $p=2$,
+$v>0$ and $m=2^v+1$, it gives a unique nontrivial geometric component
+dominating the target. Coefficient Frobenius and cyclic permutation
+of the original rows preserve this component since both preserve
+dominance and the two trivial components.
+
+In the exception the exponent is $1+R(1+Q)$, giving $f(X)=X N(X)^R$
+on $\F_{Q^2}$ with $N$, $T$ the norm and trace to $\F_Q$.
+Choose $u\in\F_Q$ with $u^R\ne u$,
 possible since $0<v<h$. By trace surjectivity choose $X$ with
 $T(X)^R=(u^{2R}+u)/(u^R+u)$. Then $\Delta f(X)=f(X)+f(X+1)$ satisfies
 \[
@@ -239,17 +247,12 @@ $T(X)^R=(u^{2R}+u)/(u^R+u)$. Then $\Delta f(X)=f(X)+f(X+1)$ satisfies
 \]
 Since $u\notin\F_2$ this excludes APN directly.
 
-In every other case the unique component is preserved
-both by coefficient Frobenius and by cyclic permutation of the
-original rows, since each preserves dominance and the two trivial
-components.
-
 \subsection*{Descent and count}
 Let $a=b'$ for $v\ge0$ and $a=p-b'$ for $v<0$. The negative case
 uses the rotated exponent $1+m2^{ah+s}$. For an element $\alpha$
 of degree $p$ over $\F_Q$ use the invertible Vandermonde matrix
 $M_{i,k}=(\alpha^{Q^{ia}})^k$ with $0\le i,k<p$. Substitution of
-$x=Mx',y=My'$ gives a variety and three components descending to
+$x=Mx',y=My'$ gives a variety and at least three components descending to
 $\F_Q$, because coefficient $Q$-Frobenius permutes the rows
 cyclically. Its rational points correspond to $x_i=X^{Q^{ia}}$,
 $y_i=Y^{Q^{ia}}$ with $X,Y\in\F_{Q^p}$. The first row is the

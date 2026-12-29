@@ -97,7 +97,8 @@ def verify():
             assert (n, t) == job[:2]
             x, y = (int(s, 16) for s in row[3:])
             check(n, t, tail, x, y, job[2])
-    print(f'{len(jobs)} direct collisions verified.')
+    check(79, 8, 29, 0x25c31b4aea338888f95b, 0x25c31b4aea33888bf95e, 196613)
+    print(f'{len(jobs)} distinct pairs and one extra collision verified.')
 
 
 if __name__ == '__main__':

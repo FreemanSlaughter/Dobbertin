@@ -273,9 +273,16 @@ also gives a shorter field-generation step whenever $q\ge4$.
 
 ## The unreduced positive exception
 
-Take $\ell=2$, $m=p+1$ with $p=2^e\ge2$ and $q=p^2$. This
-reduces to the Gold form $m+p=2p+1$ when interpreted at
-admissible field degrees. In the two-row chain put
+Take $\ell=2$, $m=p+1$ with $p=2^e\ge2$ and $q=p^2$. For a moving
+position $b$ satisfying $2b\equiv2e\pmod n$, odd $n$ forces
+$b\equiv e\pmod n$. Then $m+2^b$ represents the Gold power
+$2^{e+1}+1$, which is APN precisely when $\gcd(e+1,n)=1$.
+For $n=2h$ there is also the solution $b\equiv e+h\pmod n$.
+It gives $X N(X)^p$ with $N$ the norm to $\mathbb F_{2^h}$.
+For $0<e<h$ the [norm argument](../moving-bit/all-degrees.tex)
+excludes APN on this second solution.
+
+For the generic factorization in the two-row chain put
 $Y=y_1$, $u=s+t$, $D=u^p+u$, $v=u^2+u$ and
 $$
 \delta=X+s^p,\qquad \epsilon=Y+t^p,\qquad W=\delta+\epsilon .

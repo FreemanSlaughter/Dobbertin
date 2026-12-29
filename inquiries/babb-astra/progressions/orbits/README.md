@@ -29,6 +29,8 @@ The starting observation, also used in the Gemini progression search, is that $D
 
 Different values can give the same key, and table replacement can lose a genuine match. Only a successful verification counts. Exhausting the input limit has no implication for APN.
 
+See also the [OpenMP generator](parallel.md) for the larger fields. It uses deterministic batches and bounded endpoint storage.
+
 ## Optional regeneration
 
 On x86-64 Linux with GCC, AVX2 and PCLMULQDQ, use the commands below in this directory. The largest table uses 8 GiB plus about 256 MiB of buffers. A full run can take an hour or more. The last two numeric arguments are the base-two logarithms of the number of table slots and the input limit.
