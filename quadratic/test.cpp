@@ -2,6 +2,7 @@
 // Integer test and comparison with the projective height census.
 #include <algorithm>
 #include <array>
+#include <string_view>
 #include <cassert>
 #include <cstdint>
 #include <cstdio>
@@ -11,7 +12,7 @@ using std::gcd;
 using std::abs;
 struct Vec {I x,y;};
 I two(I n) {assert(n);return n & -n;}
-int test(I a,I b,I c,I d) {
+int test(I a,I b,I c,I d,bool sharp) {
     I A=a*a-2*b*b, C=c*c-2*d*d, E=a*c-2*b*d, D=a*d-b*c;
     assert(a%2 && c%2 && D && gcd(gcd(A,C),gcd(E,D))==1);
     I h=gcd(a-c,2*(b-d)),h0=gcd(a-c,b-d);
@@ -28,6 +29,10 @@ int test(I a,I b,I c,I d) {
         W.x+=rows[i].x; W.y+=rows[i].y;
         M=std::min(M,abs(n[i]));
         for(int j=0;j<i;++j) {
+            if(sharp) {
+                if(abs(n[i])==abs(n[j])||abs(n[j])==1||abs(n[i])==1) return 2;
+                continue;
+            }
             if(n[i]%n[j]==0 || n[j]%n[i]==0) return 2;
             k=std::max(k,two(n[i]-n[j]));
         }
@@ -36,6 +41,16 @@ int test(I a,I b,I c,I d) {
         Vec Z={0,0};
         for(int i=0;i<3;++i)if(S>>i&1){Z.x+=rows[i].x;Z.y+=rows[i].y;}
         if (__int128(2)*W.x*Z.x==__int128(W.y)*Z.y) return 3;
+    }
+    if(sharp){
+        if((n[0]>0)!=(n[1]>0)||(n[0]>0)!=(n[2]>0)) return 0;
+        for(I &z:n) z=abs(z);
+        std::sort(n,n+3);
+        I r=(1+two(n[1]-n[0]))/n[0];
+        if(!r)return 0;
+        for(int i=0;i<3;++i) for(int j=i+1;j<3;++j)
+            if(1+two(n[j]-n[i])!=r*n[i])return 0;
+        return 4;
     }
     return M>gcd(W.x,W.y)*(1+k)?0:4;
 }
@@ -48,7 +63,11 @@ bool standard(I a,I b,I c,I d,I bound){
     }
     return false;
 }
-int main(){
+int main(int argc,char**argv){
+    bool sharp=argc==2 && std::string_view(argv[1])=="--sharp";
+    if(argc!=1&&!sharp) return 2;
+    assert(test(9,-1,-27,71,true)==4);
+    assert(test(9,-1,-27,71,false)==4);
 #ifdef NDEBUG
     return 2;
 #endif
@@ -64,7 +83,8 @@ int main(){
                 if(!D||std::max(2*D*D,E*E)>B*B||abs(A)<C)continue;
                 if(abs(A)==C&&D*E<=0)continue;
                 if(gcd(gcd(A,C),gcd(D,E))!=1) continue;
-                int answer=test(a,b,c,d);
+                int answer=test(a,b,c,d,sharp);
+                if(sharp && answer) assert(test(a,b,c,d,false)!=0);
                 if(standard(a,b,c,d,B)){
                     assert(answer);
                     ++standards;continue;

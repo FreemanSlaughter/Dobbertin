@@ -20,6 +20,25 @@ B&\text{Pass}&1&2&3&4\\
 In particular a failed test is inconclusive. All nonstandard entries
 in this table already have stability certificates by~\cite{projective}.
 
+The option \texttt{--sharp} instead tests Theorem~\ref{sharp},
+with its modified conditions 2 and 4. The same columns now give
+\[
+\begin{array}{r|r|rrrr}
+\toprule
+B&\text{Pass}&1&2&3&4\\
+\midrule
+128&27556&4023&9072&194&74\\
+256&144531&11800&26389&486&159\\
+512&697106&34171&73149&1153&349\\
+1024&3225696&98490&195530&2580&724\\
+\bottomrule
+\end{array}
+\]
+The last column contains positive ratios only. For instance the
+odd parts $(5,257,17)$ occur at $P=9-\theta$, $Q=-27+71\theta$.
+The code checks that each new failure was also a failure of the
+original test.
+
 For a search beyond this range, take
 \[
                \frac{P}{Q}=\frac{u+(v+1)\theta}{u+v\theta},
