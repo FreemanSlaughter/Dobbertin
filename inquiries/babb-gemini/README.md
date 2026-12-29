@@ -6,6 +6,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 
 * The [projection theorem](quartic-projection/projection.pdf) classifies **every dimension n ≥ 33,000,000**, including even n. For weight four, the APN orbit is Kasami 57 when 3 does not divide n. There are no weight-four APN powers when 3 divides n. A [proof guide](quartic-all-large/) includes an audit of 34 companion papers.
 * The [weighted count](quartic-prime-bound/prime.pdf) and the [large-prime classification](quartic-classification/) prove uniqueness of the Kasami orbit 57 for every prime degree at least 3,989, every composite degree with least prime factor at least 137, every degree at least 40,000 with least prime factor at least 131 and their successive doublings. The [quadratic lift](weight-four-reduction/) also covers all degrees at least 14 with odd part at most 53.
+* The [signed-block theorem](signed-blocks/) classifies two signed blocks at every fractional order with a coprime shift. It also gives a uniform test for arbitrary positions in degrees coprime to 210.
 * The [odd-offset theorem](offset-all-odd/) handles every fractional Frobenius order. The [binomial classification](binomial-valuations/) handles arbitrary nonzero signed integral coefficients at half Frobenius. The [Welch case](half-frobenius/) explains the component exchange.
 * The [rank census](admissible-ranks/) covers all composite degrees from 4 through 24. The [signed-fraction bound](signed-ranks/) and [half-Frobenius moments](half-moments/) give explicit positive proportions of exact double fibers in infinite families.
 
@@ -65,6 +66,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | Quotient of the second difference for four-term progressions | [PDF](quartic-prog-algebra/progressions.pdf) | [Proof and checks](quartic-prog-algebra/) | 11 collisions through degree 97 and 12,480 identity checks |
 | Weighted point counts for lifts with two coincident positions | [PDF](quartic-weighted-lifts/weighted.pdf) | [Proof and checks](quartic-weighted-lifts/) | 250,560 matrices over the field of order four, 893,952 zero patterns and 1,524 exponent matrices |
 | A square coefficient in the progression trace calculation | [PDF](quartic-progression-slices/slices.pdf) | [Proof and checks](quartic-progression-slices/) | 16 exact moments and 30,880 nonzero minors |
+| Signed binomials at all fractional orders and an arbitrary-position test | [PDF](signed-blocks/blocks.pdf) | [Proof and checks](signed-blocks/) | 24 complete order-three classifications, 796 collisions and 46 APN cases |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -159,5 +161,7 @@ The second-difference calculation gives two trace conditions on a quotient equat
 For two pairs and an adjacent carry, respectively, the common-factor bounds improve to p d (10.455 |l| + 4 |r|) and p d (12.115 |l| + 4 |r|), where l t ≡ r modulo m and d = gcd(l,m). The subfield projection of the preceding paper removes the part of d coprime to a prime index p.
 
 Retaining the square coefficients at one row excludes the four-term arithmetic progression with degree 97 and step 22. The bound 387,692,311,118,271 has square strictly less than 2⁹⁷. The two independent calculations produce the same table of 16 moments.
+
+For every order ℓ ≥ 3 and shift u coprime to ℓ, the signed two-term formula a + bTᵘ with nonzero odd a,b has a stable collision component except at (1,1). For arbitrary moving positions and gcd(n,210) = 1, the proof gives a necessary and sufficient APN test above 32 log₂(√8 M), where M = max(a,−3a) + max(b,−3b).
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.

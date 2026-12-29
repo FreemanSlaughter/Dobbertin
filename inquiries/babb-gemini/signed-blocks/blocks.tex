@@ -1,0 +1,1165 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Signed blocks at higher fractional orders}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Signed blocks at higher fractional orders}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Signed blocks at higher fractional orders\par}
+\vspace{5pt}
+{\large\color{teal} Critical images, rational symmetries and a stable component\par}
+\vspace{7pt}
+
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\pr}{\operatorname{pr}}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\V}{\mathcal V}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\sep}{\mathrm{sep}}
+\newcommand{\sg}{\operatorname{sgn}}
+
+We treat two signed blocks at arbitrary fractional Frobenius
+order at least three. The critical locus may have many
+components, and the rational functions can have common poles.
+We separate critical images by the number of components in a
+generic section with one output prescribed. A positive-genus
+argument rules out extra deck transformations on ordered
+sheets. This also handles an invariant partition of the
+unordered sheets into pairs.
+
+\section{Results}
+
+Let $\ell\ge2$, $u\ge1$, $\gcd(\ell,u)=1$, and let $a,b$
+be nonzero odd integers. For $\gcd(n,\ell)=1$ take
+$0\le t<n$ with $\ell t\equiv u\bmod n$ and consider
+\[
+                         d=a+b2^t .
+\]
+Use the positive representative modulo $2^n-1$ for the
+power on $\F_{2^n}$, sending zero to zero. It is almost
+perfect nonlinear (APN) if every derivative in a nonzero
+direction has fibers of size at most two. For powers this is
+equivalent by scaling to separation of the pairs $\{x,x+1\}$
+by $x^d+(x+1)^d$.
+
+Write $k=\kk$. For a list $z$ of length $\ell$ set
+$z_{i+\ell}=z_i^2$ for $i\ge0$ and $Dz=(z_1,\ldots,z_\ell)$.
+Use $P_i(z)=z_i^a z_{i+u}^b$, the row functions associated
+to $P(T)=a+bT^u$, $Q(T)=1$. The normalized collision space
+$U_3$ of~\cite{templates} consists of lists $x,y,z$ with
+\[
+ x_i+y_i=z_i+1,\qquad
+ P_i(x)+P_i(y)=P_i(z)+1,\qquad
+ P_i(x)y_i+P_i(y)x_i\ne0
+\]
+for $0\le i<\ell$, requiring also $x_i,y_i,z_i,1$ to be
+nonzero and distinct. A component is called stable if it
+is geometrically irreducible and preserved by $D$ on lists.
+
+\begin{theorem}\label{main}
+Suppose $\ell\ge3$. If both coefficients are negative, or
+if they have opposite signs with $|a|,|b|\ge3$, the space
+$U_3$ has a stable component.
+\end{theorem}
+
+For $j\in\Z$ put $j^*=\max(j,-3j)$ and $M=a^*+b^*$.
+We combine Theorem~\ref{main} with the positive, one-bit and
+quadratic results and give a bound using both coefficients.
+
+\begin{theorem}\label{all}
+For any $\ell\ge2$, $U_3$ has a stable component except
+in precisely the following cases.
+\[
+\begin{array}{cccl}
+\toprule
+  \ell & u & (a,b)&\text{family up to rotation or inversion}\\
+\midrule
+ \text{any}&\text{any}&(1,1)&\text{Gold}\\
+ 2&\text{any}&(1+2^u,-1)&\text{Kasami}\\
+ 2&1&(1,3)&\text{Welch}\\
+ 2&1&(-1,1)&\text{inverse Gold}\\
+\bottomrule
+\end{array}
+\]
+For every other choice the power fails APN whenever
+\begin{equation}\label{eq:size}
+                     n>(6+4\log_2 M)\ell+4u.
+\end{equation}
+In the first two rows the power is APN precisely for
+$\gcd(t,n)=1$, and in the last two for all eligible $n$,
+where $n\ge3$ throughout.
+\end{theorem}
+
+The following test does not require $t$ to be prescribed by
+a fixed formula. A rotation means multiplication of the
+power exponent by a power of two, a Frobenius on the output.
+
+\begin{corollary}\label{unif}
+Let $a,b$ be nonzero odd integers, $0\le t<n$, and assume
+\[
+        \gcd(n,210)=1,\qquad n>32\log_2(\sqrt8\, M).
+\]
+Choose any integers $1\le h\le8$ and $j$ with
+\[
+  \gcd(h,j)=1,\qquad (6+4\log_2 M)h+4|ht-jn|<n .
+\]
+Such a choice always exists. Put $v=|ht-jn|$, and
+$(A,B)=(a,b)$ for $ht\ge jn$, $(A,B)=(b,a)$ otherwise.
+\begin{enumerate}
+\item For $h=1$, form $c=A+B2^v$. If zero, the power
+fails APN. Otherwise it is APN exactly when the signed
+odd part of $c$ is $-1$, $2^s+1$ or $2^{2s}-2^s+1$,
+where $s>0$ is coprime to $n$ in the last two cases.
+
+\item For $h\ge2$, use the table of Theorem~\ref{all} with
+$(\ell,u,a,b)=(h,v,A,B)$. The power is APN precisely for
+the listed cases with the indicated gcd conditions.
+\end{enumerate}
+In particular, every APN power here belongs to the standard
+families up to rotation and inversion.
+\end{corollary}
+
+Common powers of two in the coefficients can be removed.
+Individual powers of two can be absorbed in the moving position
+by rotating both terms, reducing any two nonzero integer
+coefficients to the odd case. The bound then uses the odd
+parts.
+
+\section{A curve for one row}\label{sec:curve}
+
+Until the final section assume the hypotheses of
+Theorem~\ref{main}. We need the genus of just one generic
+edge of the system. Let
+\[
+ F(z,w)=z^a w^b+(1+z)^a(1+w)^b,\qquad p(z)=z/(z+1).
+\]
+The open domain for each variable excludes $0,1,\infty$.
+The degree in a variable of signed exponent $s$ is
+$|s|$ for $s>0$ and $2|s|$ for $s<0$. Here the other
+variable is generic. The two poles in the negative
+case are distinct.
+
+\begin{lemma}\label{lem:edge}
+The geometric generic level of $F$ is integral and its
+smooth projective model has positive genus.
+\end{lemma}
+\begin{proof}
+We recall the irreducibility argument of~\cite{val}.
+The partial derivatives vanish simultaneously in the
+open only if
+\[
+       p(z)^{a-1}p(w)^b=p(z)^a p(w)^{b-1}=1.
+\]
+This gives $p(z)=p(w)$ of order dividing $|a+b-1|$,
+a nonzero odd integer. Thus the generic level is smooth
+on the open and the field extension is separably generated.
+
+If $k(F)$ were not relatively algebraically closed in
+$k(z,w)$, its relative algebraic closure would be the field
+of a rational curve. Indeed restricting the dominant map to
+a suitable line gives domination by a rational curve, so
+L\"uroth's theorem applies. We would have $F=f(G)$ with
+$f$ separable of degree greater than one. Each fiber of $G$
+on $\PP^1\times\PP^1$ has a divisorial part by taking a
+pencil of common bidegree without fixed components. Over a
+ramified value of $G$ as input to $f$, every such divisor
+has multiplicity divisible by the corresponding index in
+the fiber of $F$. There is no multiple divisor in the open
+by the critical-point calculation. Among the six boundary
+lines the only contracted ones have value zero or infinity
+and odd orders. For instance the order at $z=\infty$ is
+$-a$ since $w^b+(1+w)^b$ is nonzero, and at $z=0,1$ the
+order is $a$ when $a<0$, with nonconstant restriction
+when $a>0$. The other variable is identical in this respect.
+
+It follows that all ramification of $f$ is tame over zero
+and infinity. Riemann--Hurwitz forces total ramification
+over both, since each fiber contributes at most $\deg f-1$.
+But $1+p(z)^a p(w)^b=0$ gives a reduced divisor of the zero
+fiber in the open. This proves the required relative closure
+and thus geometric integrality.
+
+For the genus, project to $w$. This is a separable map of
+the degree in $z$. At each interior zero of $F_z$ on the
+generic level, $F_w\ne0$ and $z$ is a parameter up to
+translation. The different exponent is exactly the order
+of $F_z$ there, by implicit differentiation. We can therefore
+bound the different degree from below by counting these
+zeros with multiplicity, without assumptions at the boundary.
+
+Use notation
+\[
+\begin{gathered}
+ A=|a|,\quad B=|b|,\quad E=2^{v_2(a-1)},\quad r=\gcd(a-1,B),\\
+ P_0=\frac{|a-1|}{Er},\quad R=\frac Br,
+ \quad \epsilon=-\sg((a-1)b).
+\end{gathered}
+\]
+The equation $F_z=0$ is reduced in the open because $b$
+is odd. Its $r$ branches have birational parametrizations
+\begin{equation}\label{eq:branch}
+         p(z)=v^R,\qquad p(w)=\lambda v^{\epsilon E P_0},
+          \qquad \lambda^B=1 .
+\end{equation}
+Indeed $\gcd(R,EP_0)=1$ and changing $v$ by an $R$th
+root of unity identifies exactly the labels with equal
+$\lambda^R$. Call the class $\lambda^R=1$ distinguished.
+Translation by one in both entries inverts the class.
+On each branch the value simplifies to
+\begin{equation}\label{eq:critvalue}
+     F=(1+v^R)^{1-a}(1+\lambda v^{\epsilon E P_0})^{-b}.
+\end{equation}
+The two factors have simultaneous zeros of their bases
+only on the distinguished branch, at one point, which is
+$v=1$ for $\lambda=1$.
+
+The count above is the sum of the degrees of
+\eqref{eq:critvalue}, counting a constant as degree zero.
+Indeed these are intersections with a generic level,
+and their multiplicities agree with the orders on the
+smooth level by symmetry of local intersection length.
+No parameter omitted in~\eqref{eq:branch} has generic value.
+When both signs are negative, there are two poles for each
+branch, each of order $|a-1|B/r$, at zero and infinity.
+The total contribution is $2(A+1)B$.
+
+For opposite signs the numerator and denominator have
+equal degree $|a-1|B/r$ before cancellation. The only
+cancellation is at the common point just discussed, of
+order $\min(|a-1|,EB)$. Thus the total is
+\begin{equation}\label{eq:interior}
+       |a-1|B-\min(|a-1|,EB).
+\end{equation}
+
+For both negative take the variable with smaller absolute
+exponent as the first, so $A\le B$. The bound
+$2(A+1)B>4A-2$ proves the assertion by Riemann--Hurwitz.
+For opposite signs first put the positive exponent $A$
+first. If $B\ge5$,~\eqref{eq:interior} is at least
+$(A-1)(B-1)>2A-2$. If $B=3$ and $A\ge5$, interchange
+the variables. Then the degree is six and the contribution
+is at least $4(A-1)>10$. Finally for opposite exponents
+of absolute value three the variables $z/w,(z+1)/(w+1)$
+with the positive exponent first give a birational map to
+a smooth plane cubic $X^3+Y^3=c$, of genus one.
+\end{proof}
+
+\section{The cyclic derivative map}
+
+The original list derivative $P_i(z)+P_i(z+\mathbf1)$
+commutes with $D$. Reorder by $x_j=z_{ju}$ on both
+input and target. This is a permutation followed by
+separate powers of Frobenius, a finite universal
+homeomorphism since $\gcd(u,\ell)=1$. Put $L=\ell-1$,
+$q=2^u$ and
+\[
+  x_\ell=x_0^q,\quad H_i(x)=F(x_i,x_{i+1}),\quad
+  \HH=(H_0,\ldots,H_L),\quad Sx=(x_1,\ldots,x_L,x_0^q).
+\]
+
+Then $\HH$ commutes with $S$ and is invariant under
+$\tau x=x+\mathbf1$. It is dominant and generically
+finite separable since the Jacobian is upper triangular
+with nonzero generic diagonal $F_z(x_i,x_{i+1})$. Work
+on the open where all inputs avoid $0,1,\infty$.
+By sheets we mean the points over the algebraic closure
+of the field of the generic target. Their geometric
+monodromy $G$ over $k(H_0,\ldots,H_L)$ is transitive
+and commutes with $\tau$. The purely inseparable change
+of coordinates preserves this permutation representation.
+A letter will mean a pair of sheets under $\tau$.
+
+\begin{lemma}\label{lem:deck}
+The only permutations of the ordered sheets commuting
+with $G$ are the identity and $\tau$.
+\end{lemma}
+\begin{proof}
+Such a permutation comes from an automorphism of
+$k(x_0,\ldots,x_L)$ over the target field. Indeed the
+centralizer in a transitive action on cosets is the
+normalizer of a point stabilizer modulo that stabilizer,
+and we can use the Galois closure. Write $y$ for the
+rational list obtained by this automorphism.
+
+For each edge its two output entries $y_i,y_{i+1}$ depend
+only on the corresponding pair of input variables. To see
+this, pass to the algebraic closure of the field of the two
+input variables. The remaining variables are independent,
+and the output pair is a point of the geometric generic
+level of $F$ since $F(y_i,y_{i+1})=H_i(x)$. Any dependence
+on a remaining variable gives a nonconstant rational map
+from a line to this curve, after a suitable specialization
+of the others. This contradicts Lemma~\ref{lem:edge}
+by L\"uroth's theorem, even for an inseparable map.
+At the last edge use $x_L,x_0$ as the input variables
+and $y_L,y_0^q$ as the output pair, which also gives
+the assertion for $y_0$ by injectivity of Frobenius.
+
+Thus $y_i$ lies in the intersection of the adjacent
+two-variable fields, which is $k(x_i)$ since $\ell\ge3$.
+Applying the same argument to the inverse shows each
+substitution is fractional linear. At the final edge the
+substitution of $x_0^q$ is still fractional linear with
+coefficients raised to $q$.
+
+Use an edge with a negative exponent $s$, naming that
+variable $Z$ and its substitution $f$. The identity
+between the two row functions gives equality of spans
+\[
+ \langle f(Z)^s,(f(Z)+1)^s\rangle_k
+                       =\langle Z^s,(Z+1)^s\rangle_k.
+\]
+Indeed the coefficients from the other variable are
+linearly independent on either side, so two generic
+specializations give each span. The common zero at infinity
+and the union of poles $\{0,1\}$ force $f$ to fix infinity
+and preserve $\{0,1\}$. Thus $f(Z)=Z$ or $Z+1$.
+This holds for every variable by using the same slot of
+successive edges. The translations must agree on adjacent
+variables, since translating exactly one slot changes
+$F$ by the nonzero function
+$(z^a+(z+1)^a)(w^b+(w+1)^b)$.
+\end{proof}
+
+\section{Recovering a free variable}
+
+Let $\CC_j$ be the reduced divisor $F_z(x_j,x_{j+1})=0$.
+Its branches for $j<L$ use~\eqref{eq:branch}, with
+all remaining variables free. For $j=L$ substitute
+$x_0^q$ and take the reduced equation. The shift $S$
+permutes these divisors and their branches by universal
+homeomorphisms.
+
+\begin{lemma}\label{lem:recover}
+Let $x$ be generic on a branch of $\CC_0$ with nonconstant
+$H_0$. If $y$ on $\CC_0$ has $\HH(y)=\HH(x)$, then
+$y=x$ or $y=\tau x$. Also on two sheets of the generic
+target, equality of one entry up to addition of one implies
+equality or translation of the entire lists.
+\end{lemma}
+\begin{proof}
+In the first situation $y_0,y_1$ are algebraic over
+$k(x_0)$ by~\eqref{eq:critvalue}. Both are transcendental
+over $k$. In the second situation shift the lists until
+the agreeing coordinate is first, and translate if needed.
+Then $y_0=x_0$. In both cases the forward row equations
+make each successive $y_i$ algebraic over the inputs
+through $x_i$, and transcendental over the earlier ones,
+for $i\ge2$ in the first situation, $i\ge1$ in the second.
+This follows from the free new variable $x_i$ and the
+nonconstant rational functions of that variable in row $i-1$.
+
+Over the algebraic closure of the field of the preceding
+variables, the rational functions
+\[
+                   F(x_{L-1},Z),\qquad F(Z,x_0^q)
+\]
+generate the full rational field in $Z$. We prove this
+also for the pair with the corresponding $y$ entries.
+With opposite signs one function is a polynomial of odd
+degree. With both signs negative, the two functions have
+exactly one common zero, infinity, of respective orders
+$B,A$. To check uniqueness of the common zero in this case,
+a finite one would imply
+\[
+                     p(x_{L-1})^{a^2}=p(x_0)^{qb^2}.
+\]
+
+The two entries are independent except possibly in the
+first situation with $L=2$. There their $p$-coordinates
+in~\eqref{eq:branch} have opposite powers of the parameter.
+This rules out the equality also for the $y$ entries.
+
+By L\"uroth's theorem a proper field generated by the
+two functions would have a generator $f(Z)$ of degree $d>1$.
+Choose its pole on the intermediate line at the image of
+infinity. The polynomial's unique pole, or the unique common
+zero in the second sign case, forces $f$ to be polynomial.
+Furthermore $d$ divides the odd order of that pole or common
+zero. At least one function has exactly the two poles $0,1$
+of equal orders. If $f(0)=f(1)$, the fiber consists of these
+two points with equal indices, making $d$ even. If the images
+are distinct, both points are totally ramified for $f$,
+as is infinity. This is impossible by Riemann--Hurwitz,
+since $d$ is odd, the map is separable, and three indices
+$d$ alone contribute at least $3(d-1)>2d-2$ to the different.
+This proves the generation assertion.
+
+Since the two pairs of values agree and the new variables
+$x_L,y_L$ are transcendental over the preceding coefficients,
+they generate the same rational field and differ by a fractional
+linear substitution. This fixes infinity by the same pole
+or common-zero test and preserves $\{0,1\}$. Translate $y$
+if necessary to arrange $y_L=x_L$. The last two row identities
+in this free variable give $y_0=x_0$ and $y_{L-1}=x_{L-1}$.
+In fact equality of the two coefficients gives equality of the
+corresponding powers of both the entry and its translate.
+The two ratios must be roots of unity, and transcendence of
+the entry forces both ratios to be one. Proceeding backwards
+through the free variables gives equality of all entries.
+\end{proof}
+
+\section{Choosing one critical image}
+
+We will select a branch in the first row whose image is
+separate from every other critical row. The same conclusion
+then holds for its translates by $S$, in particular one
+in the last row.
+
+\begin{lemma}\label{lem:images}
+If $r=1$, take the sole branch of $\CC_0$. For $r>1$ take
+any nondistinguished branch. Its image closure $\BB$ in
+target space is an irreducible hypersurface. Over its generic
+point the only critical points in the open are the two
+given by translation. Every target coordinate is nonconstant
+on $\BB$.
+\end{lemma}
+\begin{proof}
+The value $H_0$ is nonconstant on the chosen branch by
+\eqref{eq:critvalue}. Indeed, for $r=1$ in the opposite-sign
+case,~\eqref{eq:interior} is positive since $B\ge3$.
+The other target coordinates are nonconstant by freedom
+of at least one slot in each of those rows. The projection
+to $H_0,\ldots,H_{L-1}$ is dominant by successive solution
+using the free variables. Thus the image closure is a
+hypersurface. Lemma~\ref{lem:recover} treats every
+coincidence with another point on $\CC_0$.
+
+For $r=1$ the images of the several rows are distinct
+as in~\cite{blocks}. In fact no irreducible hypersurface
+is fixed by $S^j$ for $0<j<\ell$. Its reduced equation
+$f$ would satisfy $f\circ S^j=c f^d$ by unique
+factorization and the universal homeomorphism property,
+with $d\ge1$ and $c$ a nonzero constant. Iterating $\ell$
+times and comparing degrees gives $d^\ell=q^j$, impossible
+since $\gcd(u,\ell)=1$.
+
+For $r>1$ the chosen branch and its translate are different,
+since $r$ is odd and their classes are inverse. Thus its
+function field is purely inseparable over $k(\BB)$ by
+Lemma~\ref{lem:recover}. The separable degree of the
+relative algebraic closure of $k(H_0)$ in $k(\BB)$ is
+therefore
+\[
+        \begin{cases}
+        2rP_0R,& a,b<0,\\
+        rP_0R,& ab<0 .
+        \end{cases}
+\]
+To check this, one can compute in the rational field of
+the chosen branch. Purely inseparable extensions leave the
+separable algebraic part unchanged. The relative algebraic
+closure there is $k(v)$ since all remaining variables are free.
+The function~\eqref{eq:critvalue} has degree
+$2|a-1|B/r$ or $|a-1|B/r$ respectively. It is an $E$th
+power, and its order in absolute value at a root of $1+v^R$
+is $|a-1|$ because there is no cancellation. Its inseparable
+degree is exactly $E$. This proves the formula.
+
+Suppose a branch of $\CC_j$ for $j\ne0$ has the same image.
+Its function field contains $k(\BB)$. On it the arguments
+$x_0,x_1$ of $H_0$ are independent, since at most one
+is on the constrained edge. The field $k(x_0,x_1)$
+is regular over $k(H_0)$ by Lemma~\ref{lem:edge}.
+The full field of this branch is obtained from $k(x_0,x_1)$
+by adjoining free variables and at most one constrained
+coordinate. The latter extension has separable degree at
+most $\max(P_0,R)$.
+
+Indeed after separating the $r$ branches the two exponents
+of the ratio coordinates have absolute values $EP_0,R$,
+with an additional factor $q$ on the second at the
+wrap, and we can also discard common powers of two.
+If the constrained edge is disjoint from row zero, take
+one of its entries as a free variable first. Regularity
+persists on adjoining independent variables, so any
+separable algebraic subextension over $k(H_0)$ remains
+of its full degree over the resulting rational field.
+This gives an upper bound $\max(P_0,R)<rP_0R$, a
+contradiction. All critical divisors have now been treated.
+\end{proof}
+
+\section{A transverse line and its boundary}
+
+Move the chosen branch to the last row by the shift,
+and denote its image again by $\BB$. Set
+\[
+                         J=\min(E,q).
+\]
+We first prove that $\BB$ dominates the first $L$ target
+coordinates and determine a local index. With
+$c_i=H_i$ fixed for $0\le i<L$, use the notation
+$\Phi=H_L$ on the resulting curve.
+
+\begin{lemma}\label{lem:local}
+The first $L$ rows restrict to a dominant, generically
+\'etale map on the chosen reduced branch of $\CC_L$.
+At a corresponding point on the curve over the geometric
+generic first $L$ rows, the map $\Phi$ has index and
+different exponent both equal to $J$. Each projection
+omitting one target coordinate is dominant on $\BB$.
+\end{lemma}
+\begin{proof}
+At the generic point of the branch all partials $F_z,F_w$
+on the first $L$ edges are nonzero. Each of those edges
+uses at least one free variable, and all the exponents
+in the partial conditions are nonzero. The last $F_w$
+is nonzero since simultaneous vanishing would give
+constant entries.
+
+The kernel of the first $L$ differentials has dimension
+one with
+\[
+        dx_L=U\,dx_0,\qquad
+   U=\prod_{i=0}^{L-1}\frac{F_z(x_i,x_{i+1})}{F_w(x_i,x_{i+1})}.
+\]
+Here $U$ is nonconstant with $x_0,x_L$ fixed. Indeed,
+vary any intermediate entry with ratio coordinate $V$,
+and write $P,W$ for its two neighboring ratio coordinates.
+Up to nonzero factors constant in that variable the two
+affected factors give
+\[
+    \frac{(1+P^{a-1}V^b)(1+V^{a-1}W^b)}
+         {(1+P^a V^{b-1})(1+V^a W^{b-1})}.
+\]
+For opposite signs the order at zero is $1$ or $-1$.
+For both negative expand at infinity in $1/V$.
+If $a\ne b$, the least positive exponent differs between
+numerator and denominator. If $a=b$, compare the terms
+of degree $-a$. Their coefficients $P^{a-1}$ and $W^{a-1}$
+differ. The neighbors are either independent or the endpoints
+whose ratios on the critical edge have opposite powers of
+a parameter.
+
+The chosen reduced equation has the form
+\[
+              p(x_L)^{(a-1)/(rJ)}p(x_0)^{qb/(rJ)}=\zeta
+\]
+for a constant $\zeta$. One or both exponents are odd.
+If just one, its differential is nonzero on the kernel.
+If both, tangency would require $U$ to equal a function
+of the endpoints, also impossible. This proves the first
+assertion and gives a local parameter by the increment
+$T$ of $x_0$ with the first $L$ rows fixed.
+
+Now $F_z(x_L,x_0^q)$ is a unit times the $J$th power of
+the reduced equation after subtraction of its constant.
+Since $dx_L/dT$ is a unit, $\Phi'(T)$ has order $J$.
+For the index, at the critical point put
+\[
+        z=x_L,\quad w=x_0^q,\quad
+        M_0=z^{a-1}w^b=(z+1)^{a-1}(w+1)^b .
+\]
+At fixed $w$, the expansion in an increment of $z$ starts
+after its constant term in degree $E$, with coefficient
+\[
+                     C=M_0\,\frac{z^E+z}{(z(z+1))^E}.
+\]
+This follows by expanding $(1+X)(1+X^E)^{(a-1)/E}$,
+valid also for negative exponents. The coefficient is
+nonzero because $z$ is transcendental. The two possible
+initial contributions to $\Phi-\Phi(0)$ are $CU^E T^E$
+and $F_w(z,w)T^q$. If $E=q$, their coefficients cannot
+cancel by the variation of $U$. This proves the index.
+
+It remains to omit any row other than the last. Shift
+until the critical row is first. This preserves independence
+of the named target coordinates, permuted and possibly
+raised to powers of two. The first row on the critical
+branch is nonconstant. When one of the other rows is
+deleted, solve from the two ends of the broken cycle.
+After choosing the first edge from its value, each
+remaining edge solves for a new variable with finitely
+many choices at generic inputs, since $F$ in either slot
+is nonconstant with the other generic. This gives the
+last assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:boundary}
+Over a geometric generic value on $\BB$ no branch of
+the curve approaches an input outside the open.
+\end{lemma}
+\begin{proof}
+Use a discrete valuation on such a branch over the algebraic
+closure of the first $L$ coefficient field. Write $c_i$
+for the residues of $H_i$ there. All are different from
+$0,1,\infty$ and every proper subset is algebraically
+independent by Lemma~\ref{lem:local}. Use the cyclic convention
+$x_\ell=x_0^q$. Membership in $\{0,1,\infty\}$ of a residue
+is unaffected by this power.
+
+Suppose first both signs are negative. A slot tending
+to infinity next to a slot in the open gives value zero.
+A slot tending to zero or one next to an open slot gives
+a pole. Thus all slots must approach the boundary.
+For each $i$ write $s_i>0$ for the order in the local
+coordinate at the indicated boundary value, with
+$s_\ell=qs_0$. Neighboring infinities give zero and two
+equal binary entries give a pole. With opposite binary
+entries the two pole orders must coincide. With one
+infinity and one binary entry one term tends to zero and
+the other must be a unit. In both allowed configurations
+\[
+                        A s_i=B s_{i+1}.
+\]
+This would imply $(A/B)^\ell=q$, impossible by the
+coprimality of $\ell,u$.
+
+Now suppose the signs are opposite. A binary limit in
+the negative slot forces the other slot to the same binary
+value. Indeed otherwise there is a pole, also if the other
+slot tends to infinity since one term then strictly dominates.
+An infinite limit in the negative slot forces the other
+slot to infinity, to avoid value zero. Following the edges
+in this orientation forces either all equal binary limits
+or all infinite limits. In the binary case one term tends
+to one, so the other must be a unit, giving again
+$A s_i=B s_{i+1}$.
+
+At all infinities write $Z_i=1/x_i$ and $s_i=\ord Z_i$.
+In
+\[
+  H_i=Z_i^{-a}Z_{i+1}^{-b}
+               \big(1+(1+Z_i)^a(1+Z_{i+1})^b\big)
+\]
+the parentheses have linear part $Z_i+Z_{i+1}$. Thus
+for $\rho=s_{i+1}/s_i$ the alternatives are
+\[
+  \rho>1:\ \rho=(1-a)/b,\qquad
+  \rho<1:\ \rho=a/(1-b),\qquad
+  \rho=1:\ a+b\ge1 .
+\]
+The product of all ratios is $q>1$, so some step increases.
+If $a<0<b$, this requires $A+1>b$, hence $A\ge b$ by
+oddness. Neither a decrease nor equality is possible, so
+all steps have the same rational ratio, again impossible.
+If $a>0>b$, an increase requires $a>B+1$. Decreases
+are impossible and all increases use the same ratio
+$\rho_0=(a-1)/B$.
+
+Let the increasing steps be $i_1<\cdots<i_j$. Since
+$\rho_0^j=q$, we have $1\le j<\ell$ and $\rho_0$ is an
+integral power of two by unique factorization. Write
+$\gamma_i$ for the leading coefficient of $Z_i$, so
+$\gamma_\ell=\gamma_0^q$. Equality steps require
+$\gamma_{i+1}=\gamma_i$ since the bracket must vanish
+to order $(a-B)s_i>s_i$. At an increasing step its
+leading term is $Z_i$. Thus
+\[
+     c_i=\gamma_{i+1}^B/\gamma_i^{a-1},\qquad
+                 \prod_{h=1}^j c_{i_h}^{\rho_0^{j-h}}=1 .
+\]
+The product telescopes because $a-1=B\rho_0$. It is a
+forbidden relation on a proper subset of the target
+coordinates. This completes the boundary argument.
+\end{proof}
+
+\section{From inertia to an invariant orbit}
+
+Take $K=\overline{k(c_0,\ldots,c_{L-1})}$ with independent
+first rows. Use smooth projective models for the components
+of the curve of those rows over $K$ that dominate the final
+line. Their generic sheets for $\Phi$ are exactly the original
+sheets after extending the coefficient field. Indeed one can
+take the generic fiber of all rows first and then extend
+constants, obtaining the same finite separable algebra over
+$K(c_L)$. Its inertia permutations occur in $G$ by restriction.
+No assertion on the genus or irreducibility of the path of
+$L$ rows is needed.
+
+Over the generic value of the last row on $\BB$, all points
+on these models have open coordinates by
+Lemma~\ref{lem:boundary}. At points with invertible full
+Jacobian the first $L$ rows cut a smooth curve and the
+last row is unramified. By Lemmas~\ref{lem:images}
+and~\ref{lem:local} there are exactly two critical points,
+both on smooth local curves, with local expansions
+\[
+       \Phi(T)=\Phi(0)+cT^J+dT^{J+1}+\cdots,\qquad cd\ne0 .
+\]
+The two points are exchanged by $\tau$.
+
+Inertia therefore has two orbits $S_0,\tau S_0$ of
+size $J$ and fixes all other sheets, as the residue
+field is algebraically closed. It is doubly transitive
+on $S_0$. For completeness, over the local field of a
+chosen sheet the remaining $J-1$ local sheets correspond
+to the positive-valuation roots of
+\[
+                      \frac{\Phi(T+W)-\Phi(T)}W .
+\]
+The constant term has order $J$, the coefficient of
+$W^{J-1}$ is a unit, and for $1<i<J$ that of $W^{i-1}$
+has order at least $J+1-i$, since $J$ is a power of
+two. The intermediate points lie strictly above the segment
+with endpoints $(0,J),(J-1,0)$. Higher coefficients have
+nonnegative valuation. Equivalently, in any root with
+positive valuation the two endpoint terms must have equal
+valuation. Thus each of these roots has valuation
+$J/(J-1)$ in units of $T$. Its degree is at least $J-1$
+by the valuation denominator, proving transitivity of
+the point stabilizer. This proof uses the wild different
+computed above.
+
+\begin{lemma}\label{lem:group}
+Let a transitive permutation group $G$ on sheets commute
+with a fixed-point-free involution $\tau$, and have
+centralizer $\{1,\tau\}$. Suppose it has a subgroup $I$
+acting doubly transitively on a set $S_0$ of size at least
+two, disjoint from $\tau S_0$, fixing all sheets outside
+$S_0\cup\tau S_0$. For distinct $i,j\in S_0$, the orbit
+of $(i,j)$ is preserved by every normalizer of $G$ commuting
+with $\tau$.
+\end{lemma}
+\begin{proof}
+Let $M$ be the indicator matrix of this orbit. It is
+symmetric since $I$ can exchange $i,j$, has zero diagonal
+and commutes with $G$. As in~\cite{val}, on the vector
+space with basis $e_s$ indexed by sheets one has
+\[
+ M(e_i-e_j)\in
+   \langle e_i-e_j,e_{\tau i}-e_{\tau j}\rangle .
+\]
+Indeed on $S_0$ the matrix entries are constant on and off
+the diagonal by double transitivity. The same holds from
+$S_0$ to $\tau S_0$ after identification by $\tau$, and
+all exterior rows are constant on $S_0$. The inclusion
+also holds for the image of $(i,j)$ by any normalizer
+in the statement, using the conjugate subgroup.
+
+Postcompose such a normalizer by an element of $G$ to
+fix $i$, and let $l$ be the new image of $j$. We can
+arrange that $l\ne\tau j$. Indeed the stabilizer $G_i$ moves $j$, as
+otherwise $hi\mapsto hj$ would give a well-defined
+equivariant surjection of the finite transitive set to
+itself, a forbidden element of the centralizer. As $G_i$
+also moves $\tau j$, postcomposition within $G_i$ suffices.
+
+If $l=j$ we are done. Otherwise the three letters are
+distinct. Apply the two inclusions to the symmetric pairing
+\[
+       -M_{ij}=(e_i-e_l)^{\mathsf t} M(e_i-e_j)=-M_{li}.
+\]
+For example only the $i$ entry of $M(e_i-e_j)$ contributes
+on the left. Hence $M_{il}=1$, proving the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By Lemmas~\ref{lem:deck} and~\ref{lem:group} applied to
+the inertia subgroup above, there is a distinguished
+$G$-orbit of pairs of sheets on distinct letters.
+It gives a component of the derivative fiber square
+dominating the target. Return to the original coordinates
+through the purely inseparable change, preserving these
+components.
+
+To see stability, extend the shift on the original
+generic target to an automorphism $\gamma$ of its algebraic
+closure fixing $k$. This is possible since the shifted
+subfield has finite purely inseparable index. On the generic
+sheets $\gamma^{-1}D$ commutes with translation and normalizes
+the monodromy group, since $D$ commutes with field
+automorphisms and fixing the shifted field is equivalent
+to fixing the whole target field. Thus $D$ preserves the
+component, since $\gamma$ itself transports generic points without
+changing their locus over $k$.
+
+For a generic pair of input lists $v,w$ on this component,
+all four columns $v,v+\mathbf1,w,w+\mathbf1$ have
+distinct nonzero entries in each row by
+Lemma~\ref{lem:recover} and dominance. The first two
+slopes differ since their sum is
+$F_z(v_i,v_{i+u})\ne0$ on a generic list.
+
+Divide the four columns by the last one, row by row.
+The input and monomial sums remain zero since the row
+functions are monomials on the torus, and division preserves
+the slope inequality. The normalization commutes with $D$
+and is reversible since the sum of the first two normalized
+columns recovers $1/(w+\mathbf1)$. Thus its image closure
+in $U_3$ is stable and has dimension $\ell$. It is a component
+since $U_3$ is smooth of pure dimension $\ell$ by
+\cite[Lemma 2]{templates}.
+\end{proof}
+
+\section{A uniform count for signed blocks}
+
+Return to arbitrary nonzero odd $a,b$, allowing $\ell=2$.
+We give the details of the point count since removing the
+poles and keeping the fractional powers in the degree bound
+both affect the constants.
+
+\begin{proposition}\label{prop:bound}
+Suppose $U_3$ has a stable component, $(a,b)\ne(1,1)$,
+$n\ge\ell$ and $\gcd(n,\ell)=1$. Write $\theta=2^{1/\ell}$,
+$w_i=\theta^i$ for $0\le i<\ell$ and
+\[
+      D_0=a^*+b^*\theta^u-1,\qquad
+      B_0=\frac{D_0^\ell}{\prod_i w_i}
+             [Z^\ell]\prod_i\frac{(1+2w_i Z)^2}{1-D_0 w_i Z}.
+\]
+If $2^n>B_0^2$ the power fails APN. Condition~\eqref{eq:size}
+suffices.
+\end{proposition}
+\begin{proof}
+Use the original indexing and write $f(z)$ for the derivative
+list with entries $F(z_i,z_{i+u})$, on
+$O=(\A^1\setminus\{0,1\})^\ell$. We use the scheme
+\[
+                   V=\{(z,w)\in O^2:f(z)=f(w)\}.
+\]
+The map $f$ is dominant and generically \'etale by triangularity
+and the generic diagonal $F_z$ in the original indexing.
+In particular at a wrapped second slot the partial from
+that slot vanishes, and in all other rows it lies strictly
+above the diagonal.
+
+Every fiber of $f$ has dimension at most one. Choose a slot
+whose signed exponent is different from $1$. For fixed
+other entry in the open, the row is nonconstant in that slot.
+For a negative exponent it has poles. For a positive exponent
+greater than one, even cancellation of the leading term
+leaves the term one degree lower with nonzero coefficient.
+After deleting one edge of the cycle, solve successively
+for the chosen slot with the other entry prescribed. Powers
+of Frobenius in the arguments do not affect finiteness.
+This proves the dimension bound. Over a generic $z$ the
+fiber in $w$ is finite, so the locus in $z$ of positive
+dimensional fibers has dimension at most $\ell-1$.
+It follows that $V$ has dimension at most $\ell$. Since
+$\ell$ equations suffice, it is pure of dimension $\ell$
+and locally a complete intersection.
+
+The two graphs $w=z,z+\mathbf1$ are distinct stable
+components. The inverse normalization in the proof of
+Theorem~\ref{main} takes the stable component of $U_3$ to
+a third stable component by closure. This is an isomorphism
+onto an open of $V$ after imposing distinctness and the
+first-pair slope condition. Let $c_n\ge3$ be the number of
+geometric components preserved by $D^n$. As in
+\cite[Proposition 4]{templates} and~\cite{count} the trace
+of $D^n$ on compactly supported cohomology after removing
+the top term is
+\[
+                  \#\Fix(D^n\mid V)-c_n2^n .
+\]
+
+Specifically $D^\ell$ is squaring, $D^n$ has a Frobenius
+factor, and the equations and the open are preserved in
+both directions. The contracting trace argument of the
+cited papers applies. One can take closure in the product
+of projective lines, where $D$ extends, with extension by
+zero on the invariant boundary. Each fixed component has
+pullback degree $2^n$ by taking the $\ell$th power.
+The top cohomology is the sum of the component lines,
+by deleting their intersections and lower dimensional
+singular loci on the reduction.
+
+We use the selected trace of~\cite[Proposition 3]{weighted}.
+For clarity, on the shifted constant sheaf
+$\mathbb Q_\lambda[\ell]$ with $\lambda$ an odd prime,
+select eigenvalues of $D^n$ all of whose complex conjugates
+have absolute value at most $2^{n/2}$. The alternating
+trace so selected equals $(-1)^\ell$ times the displayed
+difference. Indeed in lower degrees the only possible
+weights for the $\ell$th power range from $0$ to $2\ell-1$
+in units of $2^n$. Those not divisible by $\ell$ have zero
+total trace for $D^n$ by the Cheng--Hu weight cancellation
+used in~\cite[Proposition 4]{templates}, since
+$\gcd(n,\ell)=1$. The remaining weights are $0,\ell$.
+This use of the upper weight bound does not require
+smoothness. The shifted constant sheaf is perverse by
+the complete intersection property.
+
+The coordinate-cut estimate~\cite[Proposition 3]{weighted}
+uses two lists with the same single-cycle permutation and
+total squaring exponent $n$ on each list. This holds here
+since $\gcd(n,\ell)=1$ and $(D^n)^\ell$ is $2^n$-power
+Frobenius. We use its open version $\kappa=2$, extending
+the argument there from polynomial maps to $f$ regular
+on $O$. Here are the precise changes. In the calculation
+of the trace of the cuts, fixing both lists at independent
+generic points gives the empty set by dominance. Fixing
+one gives a finite \'etale fiber in the smooth locus,
+since $f$ on $O$ is finite \'etale over a dense open
+of its target. These are the only uses of the map in
+that proof. The immersion into the affine space is still a
+closed immersion into $O^2$ followed by the same affine
+open immersion. The specialization and torus bound apply
+to the $\ell$ defining polynomials after clearing denominators
+on $O^2$. No fiber at a pole is adjoined.
+
+Give each coordinate in either list weight $w_i$. A slot
+of index $i+u$ has weight $w_i\theta^u$ after the necessary
+squarings. Writing $s_\pm=\max(\pm s,0)$, the row function
+in two formal slots $x,y$ has numerator
+\[
+ x^{a_+}y^{b_+}(x+1)^{a_-}(y+1)^{b_-}
+  +(x+1)^{a_+}(y+1)^{b_+}x^{a_-}y^{b_-}
+\]
+and denominator $(x(x+1))^{a_-}(y(y+1))^{b_-}$.
+The leading monomial of the numerator cancels, losing at
+least $w_i$ in weighted degree.
+
+Thus after cross multiplication the row degree is at
+most $d_i=D_0 w_i$, with $d_i$ larger than any coordinate
+weight since $D_0>2$. The coordinate-cut bound is exactly
+\[
+        |\#\Fix(D^n\mid V)-c_n2^n|\le 2^{n/2}B_0 .
+\]
+If $2^n>B_0^2$, there are more than $2\cdot2^n$ fixed
+points, whereas the two graphs together have only
+$2(2^n-2)$. Each fixed list is generated by iterating
+the $2^{\ell^{-1}\bmod n}$ power on its first entry,
+as $D^\ell$ is squaring. Both first entries belong to
+$\F_{2^n}$, so any point outside the graphs gives a
+nontrivial derivative collision for the given power.
+
+Finally evaluate the positive coefficient series at
+$Z=1/(4D_0)$. Since $1\le w_i<2$, the numerator per row
+is at most $(1+1/D_0)^2$ and each inverse factor at most
+two. This gives
+\[
+         B_0\le\big(8(D_0+1)^2\big)^\ell
+                          \le(8M^2)^\ell 2^{2u}.
+\]
+This proves the sufficient condition.
+\end{proof}
+
+\section{Completion and arbitrary positions}
+
+\begin{proof}[Proof of Theorem~\ref{all}]
+For $\ell\ge3$ the new stability result is
+Theorem~\ref{main}. For $a,b\ge3$ use~\cite[Theorem 1]{blocks}.
+If one coefficient is one and the other positive and greater
+than one, use~\cite{moving,positions} according to the slot.
+The remaining opposite signs with one absolute value one
+are covered by~\cite{signed,sub}, including $T^u-1$ and
+$1-T^u$ in the single-run proposition of~\cite{signed}.
+For $\ell=2$, write $u=2j+1$ so $T^u=2^jT$ in the row
+functions. The persistence classifications of~\cite{odd,val}
+give exactly the stated list at $j=0$ and $j\ge1$,
+respectively. In particular every omitted row fails APN
+at all sufficiently large primes. The geometric test
+of~\cite{templates} forces a stable component also when the
+original exclusion used inversion. Indeed $a+2^jb\sqrt2$
+is neither zero nor one, the denominator is one, and
+among finitely many geometric components only a fixed
+component can be preserved by powers $D^n$ at arbitrarily
+large primes $n$. In every case with
+a stable component apply Proposition~\ref{prop:bound}.
+
+For the exceptions, the first row is Gold and the second
+is Kasami, since $2^{2t}\equiv2^u\bmod(2^n-1)$ when
+$\ell=2$. The positive assertions for unit index are the
+usual Gold and Kasami theorems~\cite{gold,kasami}.
+For nonunit index, restriction to the field of degree
+$\gcd(t,n)>1$ gives a linear power.
+The last two rows have
+$t=(n+1)/2$ with $n$ odd. Rotation by $2^{(n-1)/2}$
+in the Welch row gives $2^{(n-1)/2}+3$. In the inverse
+Gold row $(2^t-1)(2^t+1)\equiv1\bmod(2^n-1)$. Inversion
+of a permutation preserves APN by interchange of the
+coordinates of its graph. These two rows are APN by
+the Welch and Gold theorems~\cite{gold}.
+In every exceptional row there are arbitrarily large
+prime degrees with APN. A stable component would give
+collisions for all sufficiently large such degrees by
+\cite[Proposition 4]{templates}, impossible.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{unif}]
+Put $\alpha=6+4\log_2 M$. We use the approximation of
+\cite{sub} with the following exact constants.
+The lattice of $(h,ht-jn)$ for integers $h,j$ has determinant
+$n$. In the plane take the symmetric convex open region
+\[
+               |x|<9,\qquad \alpha |x|+4|y|<n .
+\]
+Its area for $n\le9\alpha$ is $n^2/(2\alpha)>4n$
+since $n>8\alpha$. For $n>9\alpha$ the area is
+$9n-81\alpha/2>4n$. Minkowski gives a nonzero lattice
+point. We cannot have $h=0$ since $|y|<n$. Negate if
+needed and divide $(h,j)$ by its common divisor to meet
+the stated conditions.
+
+For $ht<jn$ rotate the exponent by $2^{n-t}$ and
+use the position $-t\bmod n$. Otherwise use position
+$t$. In either case denote the resulting position by $t'$.
+Then $ht'\equiv v\bmod n$. Since every prime divisor of
+$h$ is at most seven, $\gcd(h,n)=1$ and
+$\gcd(h,v)=\gcd(h,jn)=1$. Thus if $h\ge2$ we have
+$v>0$ and Theorem~\ref{all} applies, with unchanged $M$
+and $\gcd(t',n)=\gcd(t,n)$.
+
+For $h=1$ we have $v=t'<n/4$. The exponent is $c$.
+If $c=0$ the power is constant on the nonzero field elements,
+so fails APN in these degrees. Otherwise let $c_0$ be its
+signed odd part, obtained by removing all factors of two
+without changing the sign. Rotation preserves the APN test
+and
+\[
+                    |c_0|\le M2^v<2^{n/4}/\sqrt{8}.
+\]
+The exponent one has constant derivative. For $|c_0|>1$
+outside the positive Gold and Kasami forms, use the signed
+fraction bound~\cite[Theorem 3]{fraction} with denominator one.
+Its constants satisfy $D\le3|c_0|$ and $G\le2+3|c_0|^2$,
+giving
+\[
+  2^n+1-G2^{n/2}-10D>
+             \tfrac58\,2^n-2\cdot2^{n/2}-30\cdot2^{n/4}>0
+\]
+since $n>80$. Hence there is a collision.
+
+The power $-1$ is APN in odd degree. On pairs outside
+$\{0,1\}$ its derivative is $1/(x^2+x)$, which separates
+those pairs and cannot equal one since $\F_4$ is not a
+subfield. The Gold and Kasami tests follow as before.
+\end{proof}
+
+\section{Complete examples at order three}
+
+\begin{corollary}\label{finite}
+In the following table use $\ell=3$, $n\ge3$ and $3\nmid n$.
+For each $u=1,2$ the column $\mathcal A_u$ gives all degrees
+$n$ where $a+b2^t$ is APN, with $3t\equiv u\bmod n$.
+The column $N_u$ gives the first integer above
+$2\log_2 B_0$ in Proposition~\ref{prop:bound}.
+\[
+\begin{array}{rrrlrl}
+\toprule
+ a&b&N_1&\mathcal A_1&N_2&\mathcal A_2\\
+\midrule
+ -5&-1&58&5,7&59&4,5,7\\
+ -5& 3&58&5,11&59&5\\
+ -3&-3&60&4,8&62&5\\
+ -3&-1&52&5,7&53&5,7\\
+ -3& 3&52&4,5&53&4,5\\
+ -3& 5&55&5,7&57&5\\
+ -1&-5&61&5&64&4,5,7\\
+ -1&-3&54&5,7&57&5,7\\
+ -1&-1&41&4,5&43&5\\
+  3&-5&61&5&64&7\\
+  3&-3&54&4,5,7&57&4,5,7,8\\
+  5&-3&56&5,7&59&5,7\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+
+\begin{proof}
+All rows satisfy Theorem~\ref{main}. For each,
+$\prod_i w_i=\theta^3=2$ and the numerator of $B_0$
+has nonnegative coefficients in $\theta$. The verifier
+bisects $[1,2]$ forty-eight times using rational cubes
+to bracket $\theta$. Expand the three numerator squares
+and the three geometric series through degree three,
+retaining the exact denominator two. Evaluation at the
+two rational endpoints gives lower and upper bounds
+$B_-,B_+$ satisfying
+\[
+                  2^{N_u-1}\le B_-^2<B_+^2<2^{N_u}.
+\]
+Thus only the $842$ eligible cases below the thresholds
+in \path{examples.txt} remain.
+
+For each negative case \path{witnesses.csv} specifies
+$u,a,b,n,t,m,\mathrm{tail},x,y$. Here $m\mid n$ and
+the binary expansion of $2^m+\mathrm{tail}$ encodes a
+monic polynomial $f$ over $\F_2$, least significant bit
+first. Check $X^{2^m}=X\bmod f$ and
+$\gcd(X^{2^j}+X,f)=1$ for all proper divisors $j$ of
+$m$. These imply irreducibility since each irreducible
+factor has degree dividing $m$ but no smaller divisor.
+Read $x,y$ in the same binary convention in $\F_2[X]/(f)$.
+With $d$ the positive residue of $a+b2^t$ modulo $2^m-1$,
+the verifier checks
+\[
+       x+y\notin\{0,1\},\qquad
+                 x^d+(x+1)^d=y^d+(y+1)^d
+\]
+by direct exponentiation. This also excludes the exponent
+in degree $n$ by subfield restriction.
+
+The independent program \path{verify.py} checks $796$
+different cases this way, $416$ with $m<n$. For all
+$46$ remaining cases it constructs the degree-$n$ field
+by the same irreducibility test and evaluates the derivative
+on all $2^{n-1}$ representatives with zero constant bit.
+The values are pairwise distinct, proving the table.
+\end{proof}
+
+The optional generator \path{search.cpp} first tries
+subfields by direct evaluation. For larger searches it
+iterates a function of the derivative with a key constant
+on Frobenius orbits, retaining endpoints of segments.
+A repeated endpoint leads to a test for a pair of derivative
+values equal up to Frobenius. Applying the corresponding
+Frobenius to one input gives the recorded pair. Neither
+heuristics about this iteration nor any assertion about a
+failed search enter the proof.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{templates} F. Slaughter,
+\emph{Fractional Frobenius exponents}, \path{templates/}.
+\bibitem{blocks} F. Slaughter, \emph{Two moving blocks},
+\path{blocks/}.
+\bibitem{moving} F. Slaughter, \emph{A moving binary position},
+\path{moving/}.
+\bibitem{positions} F. Slaughter,
+\emph{Every position of one moving bit}, \path{positions/}.
+\bibitem{signed} F. Slaughter, \emph{Signed shifts and stable
+components}, \path{signed/}.
+\bibitem{sub} F. Slaughter, \emph{Subtracting a moving power
+of two}, \path{subtraction/}.
+\bibitem{fraction} F. Slaughter, \emph{Report III}, Theorem 3,
+\path{report-III/source/geometry.tex}.
+\bibitem{odd} \emph{Signed binomials in the square root of
+Frobenius}, \path{binomial-general/}.
+\bibitem{val} \emph{Binomials with unequal two-adic valuations},
+\path{binomial-valuations/}.
+
+\bibitem{count} \emph{Counting on a derivative fiber square},
+\path{quartic-count/}.
+\bibitem{weighted} \emph{Weighted degrees and the prime
+threshold}, \path{quartic-prime-bound/}.
+\bibitem{gold} L. Budaghyan, M. Calderini, C. Carlet,
+D. Davidova and N. Kaleyski,
+\href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental
+Problems on APN Power Functions},
+\emph{IEEE Transactions on Information Theory} (2022).
+\bibitem{kasami} C. Carlet, K. H. Kim and S. Mesnager,
+\href{https://arxiv.org/abs/2002.00050}{A direct proof of APN-ness
+of the Kasami functions}, arXiv:2002.00050 (2020).
+\end{thebibliography}
+\end{document}
