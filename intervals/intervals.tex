@@ -1,0 +1,104 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Two searches for nonstandard APN powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Two searches for nonstandard APN powers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Two searches for nonstandard APN powers\par}
+\vspace{5pt}
+{\large\color{teal} Short intervals of prime degrees and a quadratic elimination in large fields\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+A power $x\mapsto x^d$ over $\F_{2^n}$ is APN when each derivative $x^d+(x+c)^d$ for $c\ne0$ takes every value at most twice. We searched for a nonstandard APN power by testing specific exponents in two prime ranges. Each test instead yielded a collision between two disjoint pairs of inputs. The accompanying verifiers use polynomial-basis arithmetic over $\F_2$ and require no external algebra package.
+
+\input{short}
+
+\section{A test in dimensions above 1500}
+For the six pairs $(\ell,m)$ below consider $P=m-T$, $Q=1$. Let $T_0$ denote the original lower endpoint of~\cite{secants} and $K$ the affine degree bound there. In this case
+\[
+ T_0=96+336\ell+\lceil96\ell\log_2(m+1)\rceil,\qquad
+ K=(m+1)^{\ell-1}(m+2).
+\]
+The first $\ell-1$ numerator rows have weights $m+1$ and the last has weight $m+2$. Each denominator row has weight one.
+
+\begin{proposition}
+In every row below, $p$ is a prime in $(T_0,4T_0]$ and the power with exponent $m-2^e$ for $e=[\ell^{-1}]_p$ is nonstandard and fails APN on $\F_{2^p}$. Each of the six formulas has a shift-stable component.
+\end{proposition}
+\[
+\begin{array}{rrrrrrr}
+\toprule
+\ell&m&T_0&p&K&\text{modulus tail}&x\\
+\midrule
+2&11&1457&1543&156&6387&2\\
+3&3&1680&1693&80&2871&18\\
+2&13&1500&1931&210&2215&8\\
+3&5&1849&1973&252&603&6\\
+4&3&2208&2213&320&655&6\\
+5&3&2736&2741&1280&113&6\\
+\bottomrule
+\end{array}
+\]
+\begin{proof}
+Apply the number field test of~\cite{templates} at $\theta=2^{1/\ell}$ as checked by \texttt{verify.py}. No entry or reciprocal matches $m-\theta$. The threshold holds in every row. The tail encodes $f$ in the polynomial modulus $Z^p+f(Z)$ in increasing bit order. The verifier tests primality, excludes binary roots and checks that $Z^{2^p}=Z$ modulo this polynomial. Its irreducible factors must have degrees dividing $p$, so this proves irreducibility.
+
+For a nonbinary input $x$ put $X=x^{2^e}$. The derivative in direction one has value
+\[
+ A=\frac{x^m(X+1)+(x+1)^m X}{X(X+1)}.
+\]
+The file \texttt{witnesses.csv} gives $x,y$ in hexadecimal for each row. The verifier checks $x,y,x+y\notin\F_2$, equality of the two derivatives by cross multiplication, and $x^{m-1}(X+1)\ne(x+1)^{m-1}X$. The last inequality gives distinct slopes on the first pair. Hence we have a regular collision. In each case $2p\ge K$, so the single prime suffices by~\cite{periods}.
+\end{proof}
+
+
+\section{How the large witnesses were found}
+The input space is too large to enumerate. Instead, fix a seed $x$ and its nonzero derivative $A$. Let $\sigma$ raise to $2^e$. Write $Y_i=\sigma^i(y)$, $A_i=\sigma^i(A)$ and $h_m(Z)=Z^m+(Z+1)^m$. Since $\sigma^\ell$ is squaring, a second solution must satisfy
+\[
+ Y_\ell=Y_0^2,\qquad
+ A_i(Y_{i+1}^2+Y_{i+1})+h_m(Y_i)Y_{i+1}+Y_i^m=0
+ \quad (0\le i<\ell).
+\]
+Use $U$ as the candidate $Y_0$. Start with
+\[
+ R_{\ell-1}(Z,U)=A_{\ell-1}(U^4+U^2)+h_m(Z)U^2+Z^m.
+\]
+For $i$ descending from $\ell-2$ to zero take the residue $C+D Y$ of $R_{i+1}(Y,U)$ modulo
+\[
+ Y^2+cY+d,\qquad c=1+h_m(Z)/A_i,\qquad d=Z^m/A_i.
+\]
+Set $R_i(Z,U)=C^2+cCD+dD^2$. This is the product over the two quadratic roots, with multiplicity, so every candidate must satisfy $R_0(U,U)=0$. Taking the resultant with this monic quadratic multiplies the first degree by at most $m$ and the second by at most two, by multihomogeneity in the coefficients. Hence the final polynomial has degree at most $m^\ell+2^{\ell+1}$ whenever nonzero. This bound is independent of the field degree $p$.
+
+Simultaneously translating every variable by one preserves the row equations and bijects the lists of quadratic roots with multiplicity. Thus $R_0(U,U)$ lies in $\F_{2^p}[V]$ with $V=U^2+U$. Indeed write a polynomial uniquely as $f(V)+U g(V)$ and compare translates. Discard factors for $V=0$ and $V=x^2+x$, then take the gcd with $V^{2^p}-V$ by modular squaring. Split the resulting linear factors by absolute traces of scalar multiples, using nondegeneracy of the trace pairing. For a trace-zero root $v$, a solution of $U^2+U=v$ is $\sum_{j=0}^{(p-1)/2}v^{2^{2j}}$. We test the resulting input in the original derivative equation because elimination allows intermediate values that need not be conjugates. A failed seed makes no assertion about APN. The proof of the certificates requires only the final two inputs.
+
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, \texttt{templates/templates.tex}.
+\bibitem{secants} F. Slaughter, \emph{Small fields and stable components}, \texttt{secants/secants.tex}.
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components}, \texttt{periods/periods.tex}.
+\bibitem{cutoff} F. Slaughter, \emph{A sharp cutoff for standard powers}, \texttt{cutoff/cutoff.tex}.
+\end{thebibliography}
+\end{document}
