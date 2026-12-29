@@ -4,7 +4,7 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 [Sample selection](sample.py) · [Direct cases](direct.tex) · [Witnesses](witnesses.csv.xz) · [Verifier](verify.py) · [Counts](counts.txt)
 
-Every one of the **16,686 additional classes** specified below has a shift-stable component. All fail the local tests of the *Local intersections* draft through the theorem on one failed comparison, in both orientations. Each has a character forced to be one on every translated intersection used by that test. The finite certificates use the prime product theorem. They give eventual exclusion of APN for these fixed formulas in admissible dimensions with unit denominator. The general cubic classification remains open.
+Every one of the **16,686 additional classes** specified below has a shift-stable component. All fail the local tests of the *Local intersections* draft through the theorem on one failed comparison, in both orientations. Each has a character forced to be one on every translated intersection used by that test. The finite certificates use the prime product theorem. They give eventual exclusion of APN for these fixed formulas in admissible dimensions with unit denominator. The later [cubic draft](../cubic/) gives a general classification for fixed irrational cubic ratios with odd constant terms.
 
 | First obstruction | Dyadic family | Other families | Total |
 |---|---:|---:|---:|

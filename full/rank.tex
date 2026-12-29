@@ -1,0 +1,170 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A finite rank test for the exceptional indirect comparison}
+
+This optional computation gives a separate check of geometric
+uniqueness and separation in thirty cases. Here take
+$R-1=a+B\theta+C\theta^2$ and $(R-1)^{-1}=r+y\theta+x\theta^2$.
+Use $\rho$ for the same relative change as in Section 1 and
+$z_2$ for the third ratio increment previously denoted by $z$.
+Other letters such as $U,L,z$ are local to the appendix.
+
+Use the order $i,j,2$ and the slope matrix
+\[
+ \begin{pmatrix}a&D&P_*\\ \kappa P_*&a&\kappa D/2\\
+                 \kappa D&2P_*&a\end{pmatrix},
+\]
+where $(\kappa,D,P_*)=(2,B,C)$ for $i=0$ and $(1,2C,B)$
+for $i=1$. Put $u_0=x$, $u_1=y$. Consider the strictly indirect
+case with
+\[
+ d=[P_*],\qquad p=2d^2,\qquad q=\kappa d,\qquad
+ m=pq,\qquad [a]=2m,\qquad [D]=2p .
+\]
+Here $m$ denotes the shortest return, and $q=1$ is allowed.
+Suppose $u_i=dr$ and $r=2w$, so $r=-2$ and $w=-1$.
+Use the rational parameters
+\[
+ z=\frac{p u_j}{d w},\qquad
+ M=\frac{a}{2m},\quad U=\frac{D}{2p},\quad L=\frac{P_*}{d}.
+\]
+The three slope equations on the intersection, obtained by
+applying the displayed matrix to $(u_i,u_j,r)^{\mathsf T}$
+with result $(0,0,1)^{\mathsf T}$, give
+\[
+ 2mM+zU+L=0,\qquad zM+2U+L=0,\qquad
+ 4m(U+M)+zL=-1 .
+\]
+Thus for the following odd integers $z$ we have
+\[
+ (M,U,L)=\frac{(z-2,z-2m,4m-z^2)}{z^3-12mz+8m(m+1)}.
+\]
+All three entries are $2$-adic units.
+
+\begin{proposition}
+For the thirty pairs in the table, each reduced critical divisor
+of the completed map has just one geometric point over its
+generic image, and the images are distinct.
+\[
+\begin{array}{c|c|l}
+ m&(\kappa,d)&z\\ \hline
+ 2 &(1,1)&-11,-9,-7,-5,-3,-1,3,5,7,9\\
+ 4 &(2,1)&-13,-11,-9,-7,-5,-3,-1,3,5,7,9\\
+16 &(1,2)&-17,-7,-5,-3,-1,3,5,7,9
+\end{array}
+\]
+\end{proposition}
+
+\begin{proof}
+Put $Z_2=t^{P_2}/(1+t^{P_2})$ and $v=t^{dqP_2}$. The
+proportionality of weights on the intersection gives
+\[
+ E=Z_2^{dq}=\frac{v}{1+v},\qquad
+ B_0=X_j^m=\frac{v^z}{1+v^z},\qquad
+ C_0=X_i^q=X_2^{dq}=E^2 .
+\]
+The element $v$ is transcendental, and the three displayed
+values are distinct. We first work on $W=0$. Write
+\[
+ X=\xi^q,\qquad Y=\eta^m,\qquad \Delta=z_2^{dq}.
+\]
+The equation $(1+X)^L(1+Y)^{2M}(1+\Delta)^{2U}=1$ gives
+\[
+ X=S^2,\qquad 1+S=(1+Y)^{-M/L}(1+\Delta)^{-U/L}.
+\]
+Define triples
+\[
+ \mathbf t=(1+X,1+Y,1+\Delta),\qquad
+ \mathbf n=(1+C_0X,1+B_0Y,1+C_0\Delta),
+\]
+using a triple exponent for the product of the indicated
+powers. The equation defining $\rho$, raised to $dq$, becomes
+\[
+ 1+E(\mathbf t^{\alpha}-1)
+  =(1+\rho^{dq})\mathbf n^{\alpha},\qquad
+ \alpha=(2mU,L,1+2mM).
+\]
+The derivative of the difference in $\Delta$ at the origin
+after substituting $X=S^2$ is $E+C_0\ne0$. Hence $\Delta,S,X$
+belong to $A=K[[\rho,Y]]$. The reduced divisor is finite and
+purely inseparable over $A$. Indeed these equations recover
+the powers $\xi^q,z_2^{dq}$ and $\eta^m=Y$, so the extension
+is finite, and the dimension of the divisor is two, giving
+injectivity. The formulas for the other two sums yield
+$F=f^q\in A$ and $g=G_0^2$ with $G_0\in A$, where
+\[
+ \begin{aligned}
+ 1+F&=\frac{1+C_0(\mathbf t^\beta-1)}{\mathbf n^\beta},
+                    &\beta&=(1+2mM,2U,L),\\
+ 1+G_0&=(1+ES)^{-L}(1+B_0Y)^{-M}(1+C_0\Delta)^{-U}.
+ \end{aligned}
+\]
+The second formula follows from $1+g=(1+J)^{-1}$ on $W=0$
+and $C_0=E^2$.
+
+Let $F_*=F(0,Y)$ and $G_*=G_0(0,Y)$. The accompanying
+\texttt{rank.py} verifies that $F_*$ has a nonzero odd
+coefficient and that
+\[
+ \dim_K \operatorname{span}\{F_*^a G_*^b\bmod Y^{65}:a,b\ge0\}>33.
+\]
+Here are details to reproduce the finite check. Take $v$ to be
+the residue of $T$ in
+$\mathbb F_2[T]/(T^8+T^4+T^3+T^2+1)$.
+The script verifies that its powers exhaust the nonzero
+residues. The expressions above are regular at this choice since
+$1+v$, $1+v^z$ and $E+C_0$ are nonzero. Work modulo $Y^{65}$,
+reducing rational exponents on principal units modulo $128$.
+Start $\Delta$ at zero and add the residual of the third row
+at $\rho=0$ divided by $E+C_0$ until it vanishes. Each step
+increases the precision by at least one. Starting with $1$,
+perform Gaussian elimination, queueing the products of each
+new independent row by $F_*$ and $G_*$ until the span is
+closed. The specialized ranks and their multiplicities are
+\[
+\begin{array}{c|rrrrr}
+\text{rank}&37&59&61&62&64\\
+\text{multiplicity}&6&8&1&2&13
+\end{array}
+\]
+A nonzero specialized minor gives a nonzero generic minor,
+and similarly for the odd coefficient. The file
+\texttt{ranks.txt} lists the checks and reduced ratios individually.
+
+For clarity, set $H=\operatorname{Frac} K[[F_*,G_*]]\subset K((Y))$.
+This intermediate field is complete since it is finite over
+$K((F_*))$. If $h$ is the least positive $Y$-order in $H$,
+a uniformizer $\pi$ of that order gives $H=K((\pi))$ by
+successive expansion, since the residue field is $K$.
+Consequently $[K((Y)):H]=h$ by Weierstrass division.
+All orders realized below $65$ by nonzero elements of
+$H\cap K[[Y]]$ are multiples of $h$. Each order contributes
+at most one dimension to the truncated span. If $h\ge2$ its
+dimension would therefore be at most $33$, proving $h=1$.
+
+Now $A$ is free of rank $n=\operatorname{ord}_Y F_*$
+over $T_0=K[[\rho,F]]$ by Weierstrass division. The subring
+$B_1=K[[\rho,F,G_0]]\subset A$ maps modulo $\rho$ onto
+$K[[F_*,G_*]]$, of rank $n$ over $K[[F_*]]$ by $h=1$.
+Lift $n$ independent elements. A nontrivial $T_0$-relation
+among the lifts could be divided by the common power of
+$\rho$ and reduced to a nontrivial relation modulo $\rho$.
+Thus $B_1$ has full rank, giving
+$\operatorname{Frac} B_1=\operatorname{Frac} A$.
+The branch image ring contains $B_1^2$ since $F=f^q$ and
+$G_0^2=g$. This proves the asserted geometric uniqueness on
+$W=0$. The odd coefficient also proves $F_Y\ne0$ there.
+
+On $V=0$, the coefficient of $\eta^p$ in $V$ after elimination
+is $(Z_2^d+X_j^p)/(Z_2^d+X_2^d)\ne0$.
+The powers of $\xi$ in $V,N$ are multiples of $2m$ since
+$d[\kappa D]=2m$. Hence $\eta^p$, and then
+$f=(1+N)^{-1}-1$, are series in $\rho,\xi^{2m}$.
+In turn $g^p$ is a series in $\rho,\xi^m$ with linear
+coefficient $X_j^p+X_i^m\ne0$ in $\xi^m$ at the origin.
+The inequality follows from $u_j\ne qu_i$, equivalently
+$z\ne 2m$. This recovers $\xi^m$ and $\eta^p$ from
+$\rho,g^p$, giving geometric uniqueness on $V=0$.
+Its image satisfies $f=\psi(\rho,g^{2p})$ for some series
+$\psi$. Raising this relation to $q$ on $W=0$ would imply
+$F_Y=0$ because $g=G_0^2$, which separates the images.
+\end{proof}

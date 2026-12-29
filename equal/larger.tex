@@ -299,7 +299,15 @@ two base variables. In the first order all $m$ sheets
 coalesce at a generic point of the critical divisor, so their
 ordered distinct pairs are in $\mathcal O_A$ for the first
 column and $\mathcal O_B$ for the second. In the opposite
-order they lift $m$ simple generic residual solutions. Their
+order first reduce this free algebra modulo the scaling
+parameter, then invert the vanishing coordinate. The resulting
+algebra still has rank $m$. The residual target is now generic
+and the residual map is generically separable by the calculations
+above. Hence after splitting we have $m$ simple residual points.
+Indeed the increments generate the finite algebra and the
+Jacobian is invertible at every generic residual solution.
+Each point lifts uniquely by Hensel's lemma in the scaling
+parameter. Their
 $q$ values are distinct since two solutions over the same $q$
 are reversals and these $m$ solutions specialize to the same
 non-reversal point. Thus there is a pair in the identified
@@ -311,6 +319,13 @@ field of the original generic target and needs no transitivity
 after extension of that target field. In particular the
 idempotent of the identified orbit is one on these lifted
 pairs and remains so after further field extensions.
+For a moving target with independent constant terms, apply
+the substitution argument in Section~\ref{sec:boundary}
+under \emph{Returning to the original map}. One first lifts over
+independent target entries, then substitutes their series by extending
+the substitution to the separable residual splitting field
+with the prescribed reductions. Uniqueness identifies these
+lifts with those just constructed.
 
 Finally regroup the two-variable lifts first in $\rho$ and
 then in $\sigma$, and conversely. Their reductions have

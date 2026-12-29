@@ -28,7 +28,7 @@ From this directory, pass the numerator and denominator coefficients in increasi
 
 This example certifies stability of (13 + 20θ + θ²)/43 using Theorem 13. The dimension bound is 235 for dimensions coprime to three with unit denominator. An inconclusive result leaves the input undecided.
 
-These are research drafts. This result leaves both the exceptional formulas and the passage to arbitrary exponents unresolved. A failed sufficient test supplies no evidence by itself that an exponent is APN.
+The later [classification of fixed cubic ratios](../cubic/) treats the remaining order-three cases and provides a [new calculator](../cubic/classify.py). The passage to arbitrary exponents remains unresolved. A failed sufficient test supplies no evidence by itself that an exponent is APN.
 
 ## Reproduce
 

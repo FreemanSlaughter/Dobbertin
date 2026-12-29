@@ -1,0 +1,47 @@
+Standard controls 800
+Normalization controls 4912
+Original residual box 2819
+  coincident          31
+  equal               27
+  full               321
+  link even          162
+  link odd           174
+  short              478
+  simultaneous        40
+  zeros             1586
+Earlier search residuals 1605
+  coincident           2
+  equal                8
+  full                55
+  link even           54
+  link odd            73
+  short              239
+  zeros             1174
+Entire earlier search 2879
+  coincident           2
+  equal                8
+  full                55
+  link even           54
+  link odd            73
+  short             1033
+  zeros             1654
+Additional search 16686
+  coincident          14
+  equal               19
+  full               581
+  link even          564
+  link odd           550
+  short             3101
+  simultaneous        15
+  zeros            11842
+Entire original box 993908
+  coincident          74
+  direct           21123
+  equal               49
+  full              1066
+  indirect        623289
+  link even          772
+  link odd           815
+  short           340352
+  simultaneous        88
+  zeros             6280

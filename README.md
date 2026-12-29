@@ -2,7 +2,7 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
+[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |
@@ -52,6 +52,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Cyclic grids](grids/grids.pdf) | Two simultaneous specialization tests in every fixed order, including a cubic congruence test | [Files](grids/) |
 | [Local intersections](paths/paths.pdf) | Density one for shift stability in every fixed order at least three, with explicit cubic tests | [Files](paths/) |
 | [Cubic ratios at a short return](short/short.pdf) | Repeated ramification invariants, including 340 double failures in the earlier box | [Files](short/) |
+| [Classification of fixed cubic ratios](cubic/cubic.pdf) | Complete case split for irrational ratios with odd constants. Gold and Kasami are the exceptions up to inversion | [Calculator and checks](cubic/) |
 | [Four equal odd parts](equal/equal.pdf) | Deformations and boundary permutations, including the last seven double failures | [Files](equal/) |
 | [Zero sums](zeros/zeros.pdf) | Classification for cubic ratios when at least one critical weight vanishes | [Files](zeros/) |
 | [Full return](full/full.pdf) | A failed sum comparison with nonzero link, including 321 residual classes | [Three series checks](full/) |

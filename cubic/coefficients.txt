@@ -1,0 +1,11 @@
+Cases 1776
+  339 p<=n
+  174 p=1
+  636 p>n, ordinary
+   39 r=nw, p>n
+   39 z=nr, h<p
+   24 z=nr, h=p
+   21 z=nr, h>p
+  333 z=pw, n<p
+   84 z=pw, n=p
+   87 z=pw, n>p
