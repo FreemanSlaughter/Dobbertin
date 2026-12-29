@@ -1,0 +1,744 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Weight four over a subfield of prime index}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Weight four over a subfield of prime index}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Weight four over a subfield of prime index\par}
+\vspace{5pt}
+{\large\color{teal} Moving positions when the restriction has two bits\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\ph}{\varphi}
+\newcommand{\kk}{\overline{\F}_2}
+
+\section{Statement}
+
+Let $n=pm$ be odd with $p$ prime. Write $J=\Z/p$ and
+interpret $A m$ in $\Z/n$ for $A\in J$. We call a four-element
+set $S\subset\Z/n$ APN if $x^d+(1+x)^d$ on $\F_{2^n}$ is
+injective on $\{x,x+1\}$ pairs, for $d=\sum_{i\in S}2^i$
+with indices in $[0,n-1]$. By scaling, this is equivalent to
+almost perfect nonlinearity of the power. Translating the support
+just applies a Frobenius to the output.
+
+\begin{theorem}\label{thm:main}
+Put $M=4096p^4$. Suppose $A\ne0$ in $J$ and $S$ has size four with
+one of the forms
+\begin{align}
+ \{0,t,t+Am,t+1+Bm\},\quad &B\in J, \label{eq:one}\\
+ \{0,Am,t,t+Bm\},\quad &B\in J\setminus\{0\}.\label{eq:two}
+\end{align}
+If $S$ is APN then for some integers $a,b$,
+\[
+             a+bt=0\bmod n,\qquad |a|,b\le pM^{11},\qquad b>0 .
+\]
+There is no requirement on $\gcd(p,m)$.
+\end{theorem}
+
+These are the two moving patterns after a carry modulo $m$
+followed by a second carry. The first also arises by translating
+$\{0,Am,1+Bm,-t\}$. The theorem reduces either pattern to finitely
+many rational positions and multiples of fractions of $n$ for
+each fixed $p$. Its proof separates the $p$ conjugates over the
+subfield, and changes just one conjugate in each of several
+blocks of variables. In particular we never take the differential
+of an inverse of $X\mapsto(X_jX_{j+A})_{j\in J}$, a map of
+inseparable degree two.
+
+\section{A count on blocks of conjugates}
+
+Assume the conclusion fails. In particular $n>M^{11}$.
+For~\eqref{eq:two} when $B=-A$, exchange the two positions
+$t,t+Bm$ and use $t+Bm$ as the new $t$, changing $B$ to $A$.
+A relation for the new $t$ with bounds $M^{11}$ would give
+a relation for the old one with bounds $pM^{11}$ on multiplying
+by $p$. In all cases we may therefore use the no-relation
+alternative with bound $M^{11}$.
+
+Let $N$ be the smallest power of two at least $4p+4$, so
+$N<12p$. Choose $L$ with $Ln=-1\bmod N$. Apply the last
+approximation corollary of~\cite{rough} at
+$(2/M,2/M+L/N)$ to obtain integers $k,v$ with $k$ coprime
+to $n$ and
+\[
+ \frac1M<\frac{k}{n}<\frac3M,\qquad
+ \frac1M<\frac{kt}{n}-v-\frac LN<\frac3M .
+\]
+Set $\ell=Nk$ and $U=Nkt-(Nv+L)n$. Thus
+\begin{gather}
+ \gcd(\ell,n)=1,\qquad U=\ell t\bmod n,\qquad U=1\bmod N,
+       \qquad 0<\ell,U<3Nn/M,\label{eq:lift}\\
+ s=U+\ell,\qquad
+                8p^2s+8p^3\ell<n .\label{eq:size}
+\end{gather}
+Indeed the ratio of the left side of~\eqref{eq:size} to $n$
+is below $(48p^2+24p^3)N/M<1$.
+
+Over $\kk$ take blocks $x_i=(x_{i,j})_{j\in J}$, $0\le i<\ell$,
+and a second list $y$. Extend them by
+$x_{i+\ell,j}=x_{i,j}^2$, similarly for $y$. For negative indices
+use unique square roots on geometric points. Denote the shifts
+in $i$ and $j$ by $\cD$ and $\cT$, so
+$\cD^\ell=\Fr_1$ and $\cT^p=1$. Here $\Fr_b$ raises coordinates
+to $2^b$. The four offsets $(a,b)$ form the set
+\[
+ \cE=\begin{cases}
+ \{(0,0),(U,0),(U,A),(U+\ell,B)\} &\text{in~\eqref{eq:one}},\\
+ \{(0,0),(0,A),(U,0),(U,B)\} &\text{in~\eqref{eq:two}} .
+ \end{cases}
+\]
+Write
+\[
+  L_{i,j}(x)=\prod_{(a,b)\in\cE}x_{i+a,j+b}
+     +\prod_{(a,b)\in\cE}(1+x_{i+a,j+b}),\qquad
+ G_i(x)=\det\left(\frac{\partial L_{i,j}(x)}
+                             {\partial x_{i,h}}\right)_{j,h\in J}.
+\]
+On both lists impose $L_{i,j}(x)=L_{i,j}(y)$ for $0\le i<\ell$,
+$j\in J$.
+
+\begin{proposition}\label{prop:count}
+Suppose the incidence has a geometric component stable under
+$\cD$ and $\cT$ with $G_i(x)$ generically nonzero for all $i$,
+on which neither $y=x$ nor $y=\one+x$ holds identically.
+Then $S$ is not APN.
+\end{proposition}
+\begin{proof}
+Invert all $G_i(x)$ to form $Y$. Their expressions shift with
+the lists, since the positive offsets have nonzero label modulo
+$N$ and the block differential is taken only at offset zero.
+The full Jacobian in $x$ is block upper triangular, as every
+wrap has zero derivative. The resulting scheme is smooth of
+dimension $d_0=p\ell$ and \'etale over the $y$-coordinates.
+The two indicated trivial sections are disjoint, open and closed
+by \'etaleness over the open where all $G_i(y)\ne0$ and
+closedness of the section equations. They are nonempty since
+the determinant open in a single list is nonempty by hypothesis.
+Write $Y'$ for their complement. The shifts preserve $Y'$.
+
+For an odd coefficient prime, let $B_c$ denote the sum of compactly
+supported geometric Betti numbers. Introduce $2ps$ more coordinates
+by squaring equations up through index $\ell+s-1$ in each list.
+The row degrees are at most three because the leading products
+cancel. Likewise each block determinant has degree at most $2p$
+in the extended coordinates. Adjoining inverse variables gives a
+complete intersection of dimension $d_0$ and degree bounds $d_i$
+consisting of $2ps$ twos, $p\ell$ threes and $\ell$ copies of
+$2p+1$. Thus~\cite[Theorem~4.2.1(ii)]{wan}, in the coefficient
+form of~\cite{prime}, gives
+\[
+ B_c(Y')\le B_c(Y)-1\le
+ \left(\prod_i d_i\right)
+ \sum_{\substack{0\le j\le d_0\\ j\equiv d_0\bmod2}}
+ [z^j]\prod_i(1-(d_i-1)z)^{-1}.
+\]
+Evaluating the positive series at $1/(4p)$ bounds this by
+\[
+ (4p)^{p\ell}4^{2ps}6^{p\ell}(4p+2)^\ell
+ \le 2^{4ps+4p^2\ell}<2^{m/2}
+\]
+using $24p\le2^{3p}$ and $4p+2\le2^{2p}$ for $p\ge3$,
+and~\eqref{eq:size}.
+
+Choose $a_*$ with $a_*\ell=1\bmod p$. Use the map
+\[
+       R=\cD^m\cT^{-a_*},\qquad
+       R^\ell=\Fr_m\cT^{-1},\qquad R^{p\ell}=\Fr_n.
+\]
+It has a stable geometric component on $Y'$ by hypothesis.
+We detail the weight argument since the dimension is now $p\ell$
+and $m$ can be a multiple of $p$.
+
+For every positive $b$ the compactly supported trace of $R^b$
+with alternating signs counts fixed points. Indeed $m>\ell$ so
+the map contains a full Frobenius factor. For a compactification,
+embed the graph of $(1,\cD,\ldots,\cD^{\ell-1})$ into a product
+of projective closures using a $\cT$-equivariant projective
+embedding of the ambient affine space of the lists.
+Take the graph closure over $\F_2$. The cyclic shift appending
+the square of the first factor extends $\cD$ there, and $\cT$
+acts diagonally. Both maps preserve the open graph and its
+complement in both directions by their power relations.
+Fixed points are finite since $(R^b)^{p\ell}=\Fr_{bn}$.
+At such points the map sends the maximal ideal into its square.
+Thus the contracting trace theorem~\cite[Theorem~2.1.3]{varsh}
+applied to extension by zero gives the assertion, with contribution
+one on the open and zero on the boundary.
+
+On top cohomology $R^b$ has trace $2^{bn}$ times the number
+of components it fixes. Indeed it permutes the component lines
+with generic degrees, and on a fixed component the degree to the
+power $p\ell$ equals $2^{bnd_0}$ by the power relation.
+The lower signed power sums are therefore integers. By the
+Vandermonde argument on distinct nonzero eigenvalues their signed
+multiplicities are invariant under algebraic conjugation.
+For a lower eigenvalue all conjugates have modulus
+$\rho=2^{mw/(2\ell)}$ for a weight $0\le w<2p\ell$
+by the same power relation and~\cite{deligne}. For its monic
+minimal polynomial $P(X)=\sum_{j=0}^d P_jX^j$, conjugation gives
+$X^d P(\rho^2/X)=P_0P(X)$. Hence $P_j\ne0$ implies
+$\rho^{2j}\in\Q$. For a nonzero sum of conjugates take $j=d,d-1$.
+It follows that $\ell\mid mw$, thus $\ell\mid w$ since
+$\gcd(\ell,m)=1$. This is the cancellation of~\cite{cheng,templates}.
+The surviving lower weights are at most $(2p-1)\ell$.
+Consequently
+\[
+          \#\Fix(R\mid Y')\ge
+          2^n-B_c(Y')\,2^{n-m/2}>0 .
+\]
+At a fixed point, $\cT$ acts by $\Fr_m$, and $\cD^n$ fixes
+the point since $R^p=\cD^n$. Thus $\cD$ acts there by $\Fr_j$
+where $j\ell=1\bmod n$. All entries belong to $\F_{2^n}$,
+and each list is determined by its entry at $(0,0)$.
+Row $(0,0)$ with~\eqref{eq:lift} gives a derivative collision
+outside the two sections, proving the proposition.
+\end{proof}
+
+\section{Changing a single conjugate}
+
+As in~\cite{two}, on two lists $Z,W$ form four entries
+\[
+       P_{i,j}=(1,Z_{i,j},1+W_{i,j},Z_{i,j}+W_{i,j}).
+\]
+Let $\cV$ be the scheme of the $p\ell$ equations
+\begin{equation}\label{eq:row}
+          \sum_{h=1}^4\prod_{(a,b)\in\cE}P_{i+a,j+b,h}=0 .
+\end{equation}
+When every $Z_{i,j}\ne1$, dividing by $1+Z_{i,j}$ at each site
+gives the incidence for
+$x_{i,j}=1/(1+Z_{i,j})$ and $y_{i,j}=(1+W_{i,j})/(1+Z_{i,j})$.
+This is an isomorphism onto the open $x_{i,j}\ne0$ for all
+$i,j$. We first work in $\cV$ without these restrictions.
+
+A block $i$ has label $i\bmod N$. Choose one or two labels,
+with circular separation at least five in the latter case.
+For each chosen label select a single $j_*$ in $J$.
+Give $W_{i,j_*}$ an independent generic value at every block of
+that label. All other $W$ entries vanish. Refer to these selected
+sites $(i,j_*)$ as active. At the chosen labels all $Z$ entries
+are independent, generic and nonzero. We keep $Z$ nonzero
+throughout the construction.
+
+For a block with a selected site, translate the $J$ coordinate
+temporarily to make the selected site zero, and write
+\[
+       X=Z_i,\quad Y=Z_{i+U},\quad T=Z_{i-U},
+       \qquad z=X_0,\quad w=W_{i,0}.
+\]
+The wrap convention also holds for whole blocks. The three
+blocks are distinct since their labels are consecutive.
+Every row has slots in just two consecutive labels. The changes
+required for different active blocks involve disjoint variables,
+because shifts between consecutive labels are bijections on the
+block indices, and the chosen labels are separated.
+
+If a row contains this active site with total Frobenius exponent
+$h$ (one occurrence contributes $1$, its square contributes $2$),
+let $P_*$ be the product of its other $Z$ entries with their
+indicated powers. Equation~\eqref{eq:row} reduces to
+\begin{equation}\label{eq:ratio}
+          P_*=\frac{1+(1+w)^h}{z^h+(z+w)^h}.
+\end{equation}
+This uses unwrapped indices for the row, raising the row to a
+common Frobenius power if needed. For $h=1,2$ the quotient is one,
+and for $h=3$ its numerator and denominator are generically
+nonzero. Restrict to these nonvanishing conditions.
+Rows missing the active site and all other active sites hold
+identically.
+
+\subsection{The singleton and the triple}
+
+In~\eqref{eq:one} the central active site imposes
+\begin{equation}\label{eq:tplus}
+                       Y_0Y_A Y_B^2=1 .
+\end{equation}
+At least one of $Y_0,Y_A$ appears to exponent one. For the previous
+block use~\eqref{eq:ratio} to solve for each $T_j$ with
+$j\in\{0,-A,-B\}$, taking distinct indices only. Each occurs
+linearly in just its own row and its value is nonzero.
+In particular for $B\ne0,A$ the required values are
+\begin{equation}\label{eq:T}
+  T_0=(X_A X_B^2)^{-1},\quad
+  T_{-A}=(X_{-A}X_{B-A}^2)^{-1},\quad
+  T_{-B}=(X_{-B}X_{A-B})^{-1}.
+\end{equation}
+When $B=0$ or $A$, one of the two rows uses $h=3$.
+
+\subsection{Two pairs}
+
+In~\eqref{eq:two} the conditions are
+\begin{equation}\label{eq:pairs}
+\begin{array}{ll}
+ Y_0Y_B=X_A^{-1}, &Y_{-A}Y_{B-A}=X_{-A}^{-1},\\
+ T_0T_A=X_B^{-1}, &T_{-B}T_{A-B}=X_{-B}^{-1}.
+\end{array}
+\end{equation}
+In each block these equations involve two distinct edges of a
+cycle of odd prime length. They give a forest. Choose one
+variable freely in each connected component and solve successively
+along its edges.
+
+\subsection{Joining the families}
+
+In both cases all unmentioned variables $Z$ are free and nonzero.
+These prescriptions give an irreducible family $\cS$ in $\cV$.
+Indeed in the displayed coordinates the choices are rational
+over an irreducible open, and changing a block by a fixed power
+of Frobenius, or its inverse on geometric points, is a homeomorphism.
+Negative powers can always be cleared first.
+The two shifts carry families to the families for the translated
+choices. We may set all the active $W$ entries of one label to
+zero in a limit, retaining the constraints on its two neighbouring
+blocks. In~\eqref{eq:ratio} the only nonconstant quotient, for
+$h=3$, has limit $1/z^2$ by cancelling $w$. Thus the closure
+of a family for two labels meets the family for the remaining
+label. We use a generic point of this specialization, meaning
+that the retained free coordinates and those at the still active
+label are algebraically independent. They may be taken in an
+algebraically closed extension of $\kk$.
+
+We will show that the intersection point lies on just one
+geometric component. This will identify the components containing
+the two singleton families. The proof must accommodate the zero
+column in a differential at the label just specialized.
+
+\section{The Jacobian at an intersection}\label{sec:jac}
+
+Take the specialized label to be $0$ with selected torsion
+index $0$, after translation. Let the still active label be
+$w=N/2-1$ or $N/2+1$, and its selected index be any $c\in J$.
+Set $r=w-1\ge 2p$. In this section label numbers are in
+$\{0,\ldots,N-1\}$.
+
+\subsection{Keeping the required differentials}
+
+The following reparametrization accounts for inseparability.
+Put $\alpha=U/\ell$. Give each block of label $s'$ the height
+\[
+ \ph_i=
+ \begin{cases}
+  (r-s')\alpha&0\le s'\le r,\\
+  \alpha&s'=w\text{ in~\eqref{eq:one}},\\
+  0&\text{otherwise}.
+ \end{cases}
+\]
+We have $\ph_i\le a/\ell+\ph_{i+a}$ at each offset $(a,b)$.
+Equality holds at every central slot, at the slots $a=U$
+on labels $0,\ldots,r-1$, and also at $a=U$ on label $w$ in
+case~\eqref{eq:one}. There are no other equalities.
+
+For $0\le i<\ell$ put $q_i=\lfloor i/\ell+\ph_i\rfloor$.
+Replace the variables of block $i$ by their $2^{q_i}$-th powers
+and take the $2^{q_i}$-th root of its equations. For
+$i+a=i'+d\ell$ with $0\le i'<\ell$ the new Frobenius exponent
+in the slot is $q_{i'}+d-q_i\ge0$. Thus the equations are still
+polynomial, with unchanged underlying space up to universal
+homeomorphism. Keep only the derivative entries from the
+height equalities. Each such occurrence has new exponent zero.
+Any additional exponent-zero occurrence has the fractional part
+of $i'/\ell+\ph_{i'}$ strictly greater than that of
+$i/\ell+\ph_i$. If the retained matrix has full row rank, one
+of its maximal minors has a matching using equal fractional parts.
+In that minor the sums of the row and column fractional parts
+agree. No determinant term involving a strict increase can
+contribute. The full transformed Jacobian therefore has full rank.
+
+We can compute the retained entries using the original unwrapped
+variables along each chain of blocks
+\[
+                 i_0,\ i_0+U,\ \ldots,\ i_0+rU
+                         \qquad(i_0\bmod N=0).
+\]
+Indeed a retained slot contributes its formal derivative before
+the Frobenius substitutions, raised to the inverse $2^{q_i}$-th
+power in row block $i$. If $i_0+hU=i+d\ell$ then
+$q_i+d=\lfloor(i_0+rU)/\ell\rfloor$ throughout the chain.
+Thus the entries computed on this unwrapped chain differ from
+the retained ones by a single field automorphism. The same
+reasoning applies separately at a central block, or from $w$ to
+$w+1$ in~\eqref{eq:one}. These chains have no common blocks.
+The assertions are valid for any wrap count.
+
+\subsection{Rows meeting the still active site}
+
+In a row with all $W$ entries zero, every $Z$ derivative vanishes.
+A retained derivative with respect to a $W$ slot is one plus
+the product of the other three $Z$ entries, with squares as
+specified. Only labels $r,w$ have rows meeting the still active site.
+
+In case~\eqref{eq:one}, the rows at label $r$ meeting that site
+have independent derivatives in their own central $Z$ variables,
+by the nonzero denominator in~\eqref{eq:ratio}. These rows have
+indices $c,c-A,c-B$, taking distinct indices. At $w$ the one
+row meeting the active site has a nonzero derivative in the
+first forward $Z$ slot, given by the active $W$ times the
+product of the other two forward $Z$ entries. The squared slot
+has zero derivative even when it uses the same variable.
+
+In case~\eqref{eq:two}, the corresponding rows at $r$ have
+indices $c,c-B$. Their central $Z$ derivatives are nonzero
+row multiples of the two edge differentials in the second
+line of~\eqref{eq:pairs}, after translating the selected index.
+They are independent by the forest property. At $w$ the active
+rows have indices $c,c-A$. In each the derivative in the other
+central $Z$ variable is the active $W$ times the forward pair
+product. The derivative in the active $Z$ vanishes, since the
+quotient in~\eqref{eq:ratio} is one for $h=1$. The two other
+central variables are distinct since $p$ is odd.
+
+Thus a dependence of the retained rows has zero coefficients
+at all rows involving the active site. It remains to check
+the $W$ derivatives of the other rows.
+
+\section{Propagation for the singleton and triple}
+
+In~\eqref{eq:one} write $X=Z_i$, $Y=Z_{i+U}$ at an inactive
+row, and set $M_j(Y)=Y_jY_{j+A}Y_{j+B}^2$. Its central $W$
+entry and the two forward entries, when retained, are
+\begin{equation}\label{eq:trider}
+ 1+M_j(Y),\qquad 1+X_jY_{j+A}Y_{j+B}^2,\qquad
+                 1+X_jY_jY_{j+B}^2.
+\end{equation}
+The forward entries are at columns $j,j+A$ of the next block.
+
+We first describe the independence of the blocks. For an active
+block $Z_i$ the preceding block $T=Z_{i-U}$ is generically
+unconstrained by itself, with one exception specified below.
+For $B=0$ or $A$ the two constrained coordinates are an inverse
+cube of one of $X_A,X_{-A}$ and a nonzero factor in $z,w$
+times the inverse of the other, using the notation
+of~\eqref{eq:ratio} with selected site zero. This remains true
+at the specialized label. For $B\ne0,A$ and $p\ge5$, the
+three monomials of~\eqref{eq:T} have independent exponent
+vectors over $\Q$. Their supports are the three edges
+\[
+           \{A,B\},\qquad\{-A,B-A\},\qquad\{-B,A-B\}.
+\]
+They are distinct, since equality of two would require
+$3A=0$ or a repeated slot among $0,A,B$. If the graph is a
+forest, remove leaves. For a triangle, the determinant is up to
+sign a sum of two positive products. This proves independence,
+which gives algebraic independence of the monomials even for
+an inseparable torus map. In the exception $p=3,\ B=-A$,
+all three rows at label $r$ involve the active site, and
+the entries of $T$ are pairwise different by~\eqref{eq:T}.
+
+Consequently the central entries $1+M_j(Y)$ are nonzero
+generically at every inactive row except $j=0$ of label zero.
+For $Y$ satisfying~\eqref{eq:tplus} only the selected monomial
+is forced to one. Indeed its exponent vector is primitive, and
+the other rows use distinct cyclic translates of equal total
+weight. For a preceding block $Y=T$ use the independence just
+proved or, in the exception, the nonconstant monomials of
+one sign in~\eqref{eq:T}. These checks include the neighbours
+of both labels. At label $w$ the central columns of the other
+rows are independent, since there is no retained forward entry
+at $r$. All rows outside the chains and these two labels can use
+their central columns.
+
+Consider a dependence on a chain. Its coefficients at label zero
+vanish except possibly at $j=0$. If that coefficient is nonzero
+normalize it to one. Both of its forward entries are nonzero
+by~\eqref{eq:trider}, since $X_0$ is independent of $Y$.
+Thus the nonzero coordinates of the row vector entering label
+one are $0,A$. At a subsequent block with all central entries
+nonzero, an entering vector $v$ determines the row coefficients
+$v_j/(1+M_j(Y))$. At a free next block $Y$, algebraically
+independent over $X$ and the preceding blocks, the outgoing vector
+has support exactly
+\begin{equation}\label{eq:grow}
+             \operatorname{supp}v\ \cup\
+                   (\operatorname{supp}v+A).
+\end{equation}
+Indeed the denominators $1+M_j(Y)$ are distinct nonassociate
+prime elements of the Laurent polynomial ring in $Y$.
+This follows by a unimodular change of characters using the
+primitive exponent and by distinctness of the translates.
+On $M_j=1$ the two forward entries become respectively
+$1+X_j/Y_j$ and $1+X_j/Y_{j+A}$, both nonzero as functions on
+that torus since neither coordinate is constant there.
+Taking orders at the denominator of each nonzero contribution
+prevents cancellation from the other predecessor. Here the
+entering vector is independent of the next block since it was
+computed only through $X$.
+
+All next blocks from label two through $r-1$ are free.
+Therefore the support is all of $J$ before the last step since
+$r\ge2p$ and $A$ generates $J$. At the last step the next
+block is the preceding block of label $w$. It is independent
+of all blocks through $r-1$, with algebraically independent
+entries except when $p=3,\ B=-A$. Thus~\eqref{eq:grow} applies
+in the ordinary case. In the exception the forward matrix is
+invertible. Its determinant is the sum of the two cyclic
+products of the forward entries in~\eqref{eq:trider}.
+The coefficient of $X_j$ alone is
+$Y_{j+B}^2(Y_j+Y_{j+A})\ne0$, and $X$ is a free block.
+Thus the vector entering $r$ is nonzero there as well.
+
+At $r$ the central columns for the missing rows $c,c-A,c-B$
+cannot receive a contribution from another row of $r$.
+In the ordinary case every one of these columns has a nonzero
+incoming entry. In the exception they exhaust $J$. This
+contradicts the dependence. Hence every initial coefficient
+is zero and the remaining central entries finish the proof of
+full rank in~\eqref{eq:one}.
+
+\section{Propagation for the two pairs}
+
+For~\eqref{eq:two}, use $P_a(X)_j=X_jX_{j+a}$ for vectors of
+nonzero entries, $a\ne0$ in $J$. Let $C_a(X,Q)$ denote the
+matrix whose only allowed entries in row $j$ are
+\[
+             (j,j):\ 1+X_{j+a}Q_j,\qquad
+             (j,j+a):\ 1+X_j Q_j.
+\]
+At an inactive row with $X=Z_i$ and $Y=Z_{i+U}$ the central
+and forward $W$ matrices are
+\begin{equation}\label{eq:matrices}
+              C_A(X,P_B(Y)),\qquad C_B(Y,P_A(X)).
+\end{equation}
+For any nonzero $a$, $P_a$ has invertible rational exponent
+matrix of determinant two, by expansion on the odd cycle.
+It is surjective on geometric points and has independent
+generic outputs. In fact Smith normal form shows it is bijective
+on geometric points, by uniqueness of square roots.
+We use independence of entries, without any separability claim.
+
+\subsection{Ranks away from the end of the chain}
+
+The determinant of $C_a(X,Q)$ is
+\begin{equation}\label{eq:cycle}
+             \prod_j(1+X_{j+a}Q_j)+\prod_j(1+X_jQ_j).
+\end{equation}
+It is nonzero for generic independent $X,Q$ by the coefficient
+of a single $Q_j$. Thus both matrices in~\eqref{eq:matrices}
+are invertible for independent generic blocks.
+By~\eqref{eq:pairs} each block immediately before or after a
+chosen label is generic when considered by itself. Indeed
+the two prescribed pair products are reciprocals of two
+different free variables of the selected block, and the other
+pair products are free, using $P_a$ as above. Each such block
+is independent of blocks outside its three labels.
+
+We detail the special edges incident to a chosen label.
+Write $X$ for the block of that label, after translating the
+selected index to zero. Then $Y$ is its following block.
+For the first matrix of~\eqref{eq:matrices} the column zero
+vanishes in rows $0,-A$ by~\eqref{eq:pairs}. All other indicated
+entries are nonzero generically, since the other pair products
+of $Y$ are free and $X_0$ is free. The matrix has rank $p-1$.
+Indeed the remaining columns are independent, by starting in
+a row with a single nonzero entry and continuing around the cycle.
+
+The second matrix in~\eqref{eq:matrices} is invertible.
+To see this, view $Y$ as free. The two coordinates
+$X_A=1/(Y_0Y_B)$ and $X_{-A}=1/(Y_{-A}Y_{B-A})$ are specified.
+In~\eqref{eq:cycle} for $C_B(Y,P_A(X))$ specialize $X_0=0$,
+and set every coordinate other than $X_A,X_{-A},X_{2A}$ to
+zero. Exactly one product $X_jX_{j+A}$ is nonzero, with $j=A$,
+choosing $X_{2A}\ne0$ if free. This includes $p=3$ where
+$2A=-A$. The determinant is
+$(Y_{A+B}+Y_A)X_A X_{2A}\ne0$. This evaluation tests a polynomial
+identity and need not itself lie in the nonvanishing open.
+Interchanging the two blocks and $A,B$ proves invertibility
+of the central matrix at the preceding block. These computations
+apply to the label just specialized. At the still active label
+and its predecessor the rows meeting the active site have
+already been eliminated by $Z$ derivatives. The remaining central
+rows are independent. Indeed they are a proper subset of the
+edges of a cycle with both entries nonzero, by the same free
+pair products or by the preceding invertible matrix.
+
+As a result, row coefficients in a dependence outside the
+chains vanish by the central columns. Along a chain the
+coefficients at zero are determined up to one scalar, and if
+nonzero can be normalized using just the first two blocks.
+Each later block up to label $r-1$ has both matrices invertible,
+so the entering row vector stays nonzero. At label $r$ it would
+have to lie in the row span of the remaining central rows there.
+We prove this impossible.
+
+\subsection{The terminal block for primes at least five}
+
+Write $X$ for the block of label $r$, $Y$ for its successor at
+$w$ and translate the active index there to zero. Then
+\[
+ Y_B=1/P_A(X)_0,\qquad Y_{-B}=1/P_A(X)_{-B}.
+\]
+All other coordinates of $Y$ are free over $X$ and all earlier
+blocks of the chain. Write $t_j=Y_jY_{j+B}$ for $j\ne0,-B$.
+In cyclic order $B,2B,\ldots,(p-2)B$ the alternating product
+of these $p-2$ terms starting with exponent $+1$ is
+$Y_B Y_{-B}$. This is their only relation on the torus. One can
+solve along the path between its two endpoints, so every proper
+subset of these $t_j$ is algebraically independent over the
+preceding field.
+
+The incoming vector is defined over this preceding field, including
+$X$. The remaining central rows of $C_A(X,P_B(Y))$ form two paths
+on $J$, since the two edges $0,-B$ have been deleted from the
+$A$-cycle. An isolated vertex counts as a path. On either path
+the orthogonal complement to its edge rows in that path is
+one-dimensional. Starting with entry one, its successive entries
+are the cumulative products of the factors
+\begin{equation}\label{eq:factors}
+               \frac{1+X_{j+A}t_j}{1+X_j t_j}
+\end{equation}
+in directed path order. We claim these entries are linearly
+independent as functions over the preceding field.
+
+If the path uses a proper subset of the $t_j$, use the
+nonconstancy of the last factor in its own variable to kill
+the last coefficient in a linear relation. Repeat to obtain
+the claim. If one path contains all $p-2$ edges, use the
+alternating product to express its last $t_j$ in terms of the
+other $p-3\ge2$. The result is a Laurent monomial times a
+nonzero scalar, with exponent $1$ or $-1$ on each of those
+variables. Hence $1+X_jt_j$ for the last edge defines a prime
+divisor on their torus, different from any divisor of a
+single-variable factor on an earlier edge. The last numerator
+does not vanish there since $X_{j+A}\ne X_j$ generically.
+Taking the order at this pole kills the last coefficient,
+and the other $t_j$ are independent. This proves the claim
+also in this case.
+
+If the incoming vector lay in the row span, orthogonality on
+each path and this linear independence would make it identically
+zero. That contradicts the invertible propagation.
+
+\subsection{The terminal block for three conjugates}
+
+By our initial choice we have $B=A$. Index the three coordinates
+as $0,1,2$ using step $A$, with the active index zero at $w$.
+Keep the notation $X,Y$ above and let $K$ be the block immediately
+before $X$. The entering vector $v$ at $K$ is nonzero and
+independent of $X$, since propagation thus far has used only
+blocks through $K$. Here $X$ has three algebraically independent
+entries over the previous blocks.
+
+Write $C=C_A(K,P_A(X))$, $H=C_A(X,P_A(K))$.
+The vector at $X$ is $v C^{-1}H$. The only remaining central
+row at $X$ has index one and is
+\[
+       \left(0,\ 1+\frac{1}{X_0^2 X_1},\
+                   1+\frac{1}{X_0^2 X_2}\right).
+\]
+Multiply this row by $X_1$ and specialize $X_1=0$.
+The row then has just its index-one entry nonzero.
+The matrix $C$ retains determinant $(K_2+K_0)X_2X_0\ne0$.
+If the required row span condition held generically, all
+two-column minors would vanish under this specialization.
+Thus entries zero and two of $v C^{-1}H$ must vanish there.
+Write $u=v C^{-1}$ after specialization. Directly from the rows,
+\[
+ \begin{split}
+ u_2 &=\frac{v_0+v_1+v_2}{(K_2+K_0)X_2X_0},\\
+ (uH)_0 &=v_0+u_2 X_2 K_2(X_0+K_0),\\
+ (uH)_2 &=v_2+u_2 X_0 K_0(X_2+K_2).
+ \end{split}
+\]
+Since $X_0,X_2$ are independent, the first required vanishing
+forces $v_0+v_1+v_2=0$ by the coefficient of $1/X_0$, and
+then $v_0=0$. The second gives $v_2=0$, contradicting $v\ne0$.
+This completes the row rank proof for both patterns.
+
+\section{Stability and conclusion}
+
+At the constructed intersection the transformed equations have
+full row rank by Section~\ref{sec:jac} and the two propagation
+arguments. Hence the transformed point is smooth of dimension
+$p\ell$ and belongs to a unique geometric component. Universal
+homeomorphisms preserve this uniqueness. Since each family is
+irreducible, the two-label family and the retained singleton
+family lie on that unique component. Interchanging the two labels
+uses the other allowed value of $w$ and gives the same conclusion
+for the other singleton. Thus singleton families with label
+difference $N/2-1$ lie on the same component for every pair
+of selected indices in $J$.
+
+As $N/2-1$ is coprime to $N$, all singleton families lie on
+one and the same unique component of $\cV$. Both shifts carry
+singleton families to singleton families, so this component
+is stable under $\cD$ and $\cT$. On a singleton family take
+two consecutive free labels. There all $1+Z$ entries are
+generically nonzero. Also the central $W$ matrix on that edge
+is invertible by~\eqref{eq:trider} or~\eqref{eq:cycle}. At
+$W=0$ throughout a row the change to $x,y$ identifies this
+matrix with the central differential in $y$ at $y=x$, up to
+nonzero row and column scalings. Therefore $G_i(x)$ is
+generically nonzero on this edge. Shift stability gives all
+the required nonvanishings on the component. The active $W$
+and $Z$ at a chosen site are independent, excluding the sections
+$W=0$ and $W=\one+Z$. Taking the nonempty open with all
+$1+Z$ invertible and passing to the incidence gives the component
+required in Proposition~\ref{prop:count}, by taking its closure.
+That proposition contradicts APN and proves
+Theorem~\ref{thm:main}. \hfill$\square$
+
+\small
+\begin{thebibliography}{9}
+\bibitem{rough} \emph{Weight four in degrees with large prime factors},
+companion draft, \texttt{quartic-rough/rough.tex}.
+\bibitem{two} \emph{Two slopes in weight four},
+companion draft, \texttt{quartic-two-slopes/two.tex}.
+\bibitem{prime} \emph{Short relations for weight-four APN powers},
+companion draft, \texttt{quartic-prime/prime.tex}.
+\bibitem{templates}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}
+{Fractional Frobenius exponents}, research draft.
+\bibitem{cheng}
+K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}
+{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$},
+arXiv:2612.01066v1 (2026).
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{varsh}
+Y. Varshavsky,
+\href{https://arxiv.org/abs/math/0505564}
+{Lefschetz--Verdier trace formula and a generalization of a theorem of
+Fujiwara}, \emph{Geometric and Functional Analysis} 17 (2007).
+\bibitem{deligne}
+P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\end{thebibliography}
+\end{document}

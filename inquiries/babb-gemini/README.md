@@ -22,6 +22,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Three slopes with one fixed rational gap | [PDF](quartic-three-slopes/three.pdf) | [Proof and checks](quartic-three-slopes/) | 1,860 approximation boxes, 177,120 characters and 72 Jacobian tests |
 | Two slopes and a finite decision theorem in prime degree | [PDF](quartic-two-slopes/two.pdf) | [Proof and checks](quartic-two-slopes/) | 1,200 determinants, 108 Betti series and 300 Jacobian tests |
 | Weight four in degrees whose prime factors all exceed `2^1024` | [PDF](quartic-rough/rough.pdf) | [Proof and checks](quartic-rough/) | 51,360 Ramanujan sums, 715 unit approximations and 15,368 reductions |
+| Moving positions over subfields of odd prime index | [PDF](quartic-torsion/torsion.pdf) | [Proof and checks](quartic-torsion/) | 75 Betti series, 386 shift actions, 460 Jacobian tests and 364,192 equations |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -48,5 +49,7 @@ For three distinct slopes among the four positions the same conclusion on the pa
 The two-slope proof closes the reduction to a fixed finite list. In every prime degree n > 2²³⁵ all weight-four APN supports up to translation have the form {0,u/e,v/e,w/e} with 0 < u < v < w ≤ 2²⁶⁶ and 1 ≤ e ≤ 2²⁶⁴, n ∤ e. The list of APN orbits is constant at all primes above `2^(2^271)`. This test is theoretical. The actual eventual list is still unknown.
 
 The rational list also covers degrees all of whose prime factors exceed `2^1024`. A Kasami match on any subfield of degree greater than one lifts to the full degree in this range. The proof gives a separate approximation theorem with no restriction on the prime factors.
+
+For odd n = pm with p prime, two carries modulo m leave two shapes with a free shift t. Both satisfy a + bt ≡ 0 modulo n for bounded integers a,b whenever the support is APN. The bound depends only on p and the proof allows p to divide m.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
