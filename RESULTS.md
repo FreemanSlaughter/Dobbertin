@@ -70,6 +70,12 @@ The [combined draft](cubic/cubic.pdf) gives a proof for every fixed irrational $
 
 [Section 8](cubic/cubic.tex) gives the case split. Sections 2 through 6 treat the last vanishing link by recovering the two critical surfaces and separating their images. When the rows coincide, [Section 7](cubic/coincide.tex) and [Appendix A](cubic/special.tex) give two arguments using the first variation of a divided difference. The [calculator and checks](cubic/) account for all 993,908 nonstandard classes of the original cubic box, all 2,879 earlier search classes and all 16,686 additional classes. A [targeted search](cubic/hunt.txt) for the coincident-row family verifies 54,283 explicit derivative collisions in prime dimensions through 43, with the narrower range above 31 specified in the [search description](cubic/#searching-the-coincident-row-family). The general argument still needs external review.
 
+## Beyond the cubic classification
+
+[The cycle argument](cycle/) extends the cubic calculation to every order $\ell\ge5$ for a class specified by the coefficients of $R$ or its inverse. It also classifies $1+c\theta^u$ for $\ell\ge3$, $u>0$ coprime to $\ell$ and $c$ a rational with odd numerator and denominator. Only $c=1$ is exceptional. The [targeted search](cycle/hunt.py) for the simultaneous equalities in Section 4 gives 9,249 checked derivative collisions in prime dimensions through 43.
+
+[Low Walsh bits and derivative rank](phase/) gives a conditional obstruction in one dimension at a time. When $n=2k+1$ is prime, the multiplicative order of two modulo $n$ exceeds 512 and the minimum Walsh valuation is $k$, APN is impossible if a common unit multiplier takes the minimizing indices to binary weight at most two and those in the next layer to weight at most three. The multiplier hypothesis is restrictive. A separate result bounds polar rank at every lower valuation under the stated layer conditions.
+
 ## Two gaps in a general proof
 
 1. **The extremal rank argument needs a comparison outside single runs.** Write $r_b$ for the number of pairs $\{x,x+1\}$ with derivative value $b$. The moment matrix rank $W(d)$ counts the $b$ for which $r_b$ is odd. APN is equivalent to $W(d)=2^{n-1}$. To use the single-run maximum in prime dimensions at least 83 one still needs an upper bound for every nonstandard power with more than one run. Composite degrees require their own argument.

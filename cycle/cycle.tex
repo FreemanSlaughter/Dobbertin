@@ -1,0 +1,499 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A shortest cycle of arbitrary order}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A shortest cycle of arbitrary order}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} A shortest cycle of arbitrary order\par}
+\vspace{5pt}
+{\large\color{teal} Simultaneous comparison failures and a moving four-point curve\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{Two classifications}
+Let $\ell\ge3$, $\theta=2^{1/\ell}$, $u>0$ coprime to $\ell$,
+$S=\theta^u$ and $m=S^\ell=2^u$. Put $[a]=2^{v_2(a)}$ for nonzero
+rationals, $[0]=\infty$. For a ratio $R=P(\theta)/Q(\theta)$ of
+integral polynomials of degree below $\ell$ with odd constant terms,
+stability means that a geometric component of the regular collision
+space is preserved by the one-step shift $D$ as in \cite{periods}.
+This property depends only on the ratio for fixed order and is
+invariant under inversion.
+
+\begin{theorem}\label{main}
+Let $\ell\ge5$. Suppose $R$ or $R^{-1}$ has the form
+\[
+ 1+\sum_{j=0}^{\ell-1} A_j S^j,\qquad
+ [A_0]\ge m,\quad [A_1]=1,\quad [A_j]\ge2\quad (2\le j<\ell).
+\]
+Then it is stable unless the displayed expression is $1+S$.
+This exception is genuine.
+\end{theorem}
+
+In particular one can take $u=1$, with any odd-denominator
+coefficients reducing to $1+\theta$ modulo two in the power basis.
+There is no height restriction. The following auxiliary result
+includes order four.
+
+\begin{theorem}\label{moving}
+For $\ell\ge3$ and $[c]=1$, $1+cS$ is stable if and only if
+$c\ne1$.
+\end{theorem}
+
+For either theorem write $H=\max(\|P\|_1,\|Q\|_1)$ and
+$\rho_n=2^{[\ell^{-1}]_n}$, taking the inverse modulo $n$.
+By \cite[Section 1]{paths} stability rules out APN for
+$P(\rho_n)/Q(\rho_n)$ modulo $2^n-1$ whenever $n\ge\ell$,
+$\gcd(n,\ell)=1$, the denominator is a unit and
+\[
+           2^{n/2}>\ell+1+3^{9\ell-6}(2H)^{2\ell}(4H+14)^{2\ell}.
+\]
+The Gold exception specializes to APN permutations in arbitrarily
+large prime dimensions by the Gold theorem, as does its inverse.
+Use the presentation $1+S$ itself, with $n$ avoiding $u\ell$.
+The bound depends on the formula. These theorems leave the
+unrestricted finite-dimensional conjecture open.
+
+\section{Two critical rows}
+Clear odd denominators in the $S$ basis to write $R=P/Q$.
+Use the image torus of the two lists of characters
+$P_i=S^iP$, $Q_i=S^iQ$, $0\le i<\ell$, and its ordered sum map
+on two summands. Indices beyond the end raise entries to the
+$m$th power per wrap. These lists result from the ordinary lists by
+a permutation and powers of two, as do the new raw coordinates
+$x_i$ of the parameter torus ($x_{i+\ell}=x_i^m$). These changes
+are universal homeomorphisms compatible with addition on the lists.
+The row shift is now $D^u$, and squaring is $D^\ell$. It suffices
+to preserve a component under both. Projection to the $Q$ list is
+\'etale since multiplication by $Q$ in the new basis has odd
+determinant by reduction modulo two. This also makes the map from
+the parameter torus to the image torus \'etale.
+
+By \cite{periods}, it suffices to preserve a dominating geometric
+component of the fiber square of the ordered sum map, different
+from diagonal and reversal. We call such components pair orbits.
+Use $t$ for the ratio of the two summands, and set
+$q_i=t^{Q_i}$, $z_i=t^{P_i}$. The reduced critical divisors are
+the components of $q_i=z_i$. Indeed the Jacobian is block triangular
+with the diagonal blocks comparing these entries, since only
+forward exponents in $R-1$ can be odd. The slope characters
+$S^i(P-Q)$ are rationally independent.
+
+\begin{lemma}\label{arc}
+Under the coefficient hypotheses of Theorem~\ref{main}, also
+allowing $\ell=3,4$, take a general point of a component of
+$q_0=z_0,\ q_j=z_j$, $0<j<\ell$. For both arcs $(a,b)=(0,j),(j,\ell)$
+suppose
+\[
+ q_a\ne q_{a+1},\qquad z_i\ne q_{i+1}\quad(a<i<b).
+\]
+Suppose also $q_{a+1}\ne1$ for at least one arc.
+Then a unique pair orbit coalesces generically along either of the
+two incident critical divisors, and it is the same orbit for both.
+\end{lemma}
+\begin{proof}
+We detail the extension of the full-return comparison of \cite{zeros}.
+Work at $(t,\mathbf1)$, using torus scaling for the general pair.
+There are no other critical rows. In particular the two summands
+differ. Change the two entries in row $i$ of the $Q$ list to
+$q_i+\delta_i+Y_i,1+Y_i$. For $a_{iv}=A_{v-i\bmod\ell}m^{[v<i]}$
+(the exponent bracket here denotes an indicator) set
+\[
+ 1+V_i=\prod_v\left(\frac{1+(\delta_v+Y_v)/q_v}{1+Y_v}\right)^{a_{iv}},
+ \qquad 1+N_i=\prod_v(1+Y_v)^{a_{iv}}.
+\]
+Use the constant-one roots of units to interpret odd denominators.
+The new $P$ entries are
+$z_i(1+(\delta_i+Y_i)/q_i)(1+V_i)/(1+N_i)$ and
+$(1+Y_i)/(1+N_i)$. Keep the $\delta_i$ and the noncritical
+$P$ sum changes as parameters. The latter eliminate the noncritical
+$Y_i$ by an upper triangular linear part of diagonal $1+z_i/q_i$.
+At critical rows the change of sum minus $\delta_i$ is
+\[
+ f_i=\frac{(q_i+\delta_i+Y_i)V_i+(1+q_i+\delta_i)N_i}{1+N_i}.
+\]
+In particular no division by a sum was required.
+
+Forward steps by one have weight one, multiplied by $m$ on wrap.
+Every other positive step costs at least twice the corresponding
+weight, and a loop costs at least $m$. Thus the only minimum paths
+between the two rows are the successive steps on each arc.
+The minimum nonempty return costs $m$. These statements hold
+with parameters carried throughout elimination, in the sense of
+power subrings as in \cite[Section 3]{paths}. Indeed iterating the
+eliminated equations after division by the diagonal converges by
+nilpotence of the remaining linear part. Each substitution along a
+step introduces at least the indicated Frobenius power. In
+particular the two critical rows use their own variables through
+$m$th powers in $V_i,N_i$, and the reverse arc uses $Y_0^m$.
+
+At zero parameters the leading cross coefficients in $(V_a,N_a)$,
+with $Y_\ell=Y_0^m$, are
+\[
+ L(1+q_{a+1},q_{a+1}),\qquad
+ L=\frac1{q_{a+1}}\prod_{a<i<b}
+          \frac{q_i(z_i+q_{i+1})}{(q_i+z_i)q_{i+1}} .
+\]
+Each interior factor is obtained by solving the linear term in
+row $i$ for the incoming change from the next row.
+Thus $L\ne0$, and the coefficient in $f_a$ is
+$L(q_a+q_{a+1})\ne0$. At least one $V_a$ coefficient is nonzero.
+These are exactly the two sum units and one slope unit in the
+full-return proposition of \cite{zeros}. Its proof uses only
+two uneliminated variables and any number of carried parameters.
+For clarity, the initial monomials give local degree $1\cdot m$.
+On the divisor with the slope unit, holding the other sum fixed
+introduces a pole in the opposite variable's first coefficient
+since its numerator is a unit and its denominator vanishes at
+the intersection. This gives nonzero transverse coefficients
+in degrees $m,m+1$ as in that proposition. The resulting doubly
+transitive action uses all local sheets. The completed fiber
+square therefore has a single off-diagonal orbit, distinct from
+reversal, and the closure argument there applies to both divisors.
+\end{proof}
+
+\section{Choosing the separation}
+Use the identity component of the two-row intersection and put
+\[
+ Y=1/(R-1),\qquad K=(1-S)Y,\qquad W=1+K .
+\]
+All three supports in the $S$ basis contain $-1$ modulo $\ell$.
+Indeed $(R-1)/S$ belongs to $\zm_{(2)}[S]$ and is a unit there
+since its norm is odd. Thus $Y=d/S+\sum_{i=0}^{\ell-2} y_i S^i$
+with $[d]=1$, $[y_i]\ge1$. In position $\ell-1$ its coefficient
+has valuation $-u$, which is unchanged in $K,W$.
+
+For an arc of length $k=b-a$, a character is trivial on the
+intersection precisely when, after division by $S^a(P-Q)$,
+its support is contained in $\{0,k\}$ modulo $\ell$.
+This is the rational character span criterion for the connected
+kernel. Consequently
+\begin{itemize}
+\item $q_a=q_{a+1}$ requires $\operatorname{supp} K\subseteq\{0,k\}$,
+so $k=\ell-1$ and $\operatorname{supp}W\subseteq\{-1,0\}$.
+\item $z_i=q_{i+1}$ for $a<i<b$ requires the support of
+$S^{i-a}W$ to be contained in $\{0,k\}$. Hence $i=a+1$ and
+$\operatorname{supp}W\subseteq\{-1,k-1\}$.
+\item $q_{a+1}=1$ requires $\operatorname{supp}Y\subseteq\{-1,k-1\}$.
+\end{itemize}
+
+Suppose neither $Y$ nor $W$ has singleton support.
+The first two tests together can exclude at most one unordered
+separation $\{k,\ell-k\}$. The third cannot fail in both directions
+unless $k=\ell/2$. When $\varphi(\ell)\ge4$, take a surviving
+generator. By Lemma~\ref{arc} the unique orbit on the identity
+divisor in row zero is fixed by the corresponding power of the
+row shift, and also by squaring. This suffices since
+$\gcd(uk,\ell)=1$. For $\ell\ge5$ only $\ell=6$ remains.
+If separation one fails, use two and three together.
+If both slope coefficients at separation three vanished, we
+would have $Y=d/S+y_2 S^2$ with $y_2\ne0$. Then $W$ would
+contain positions two and three, so separation one could not
+fail. Thus two and three both work, and uniqueness at row zero
+identifies the orbits. Coprimality again gives stability.
+
+If $Y$ has singleton support, Theorem~\ref{moving} applies.
+Otherwise singleton support for $W$ means $W=-A/S$ and
+\[
+                 R=\frac{A+S^2}{A+S},\qquad [A]=1.
+\]
+Here $A=-1$ gives the Gold exception. The next section treats
+all other cases, completing the reduction of Theorem~\ref{main}.
+
+\section{The two equalities that persist at every separation}
+Write $A=N/J$, $N,J$ odd, $J>0$, $N+J\ne0$, and $T=[N+J]$.
+Assume $\ell\ge5$. This extends the divided difference in
+\cite{sim}. Take rows
+\[
+       P_i=x_i^N x_{i+2}^J,\qquad Q_i=x_i^N x_{i+1}^J .
+\]
+Let $r_i$ denote the raw ratios, $v_i$ the raw second entries,
+both extended by the $m$th power convention. Use the general center
+\[
+            r_0=a,\qquad r_1=r_2=r_3=b
+\]
+with $a,b,r_4,\ldots,r_{\ell-1}$ independent. Only the first two
+rows are critical. The corresponding identity divisors are
+$C_0:r_1=r_2$ and $C_1:r_2=r_3$. These are local descriptions on the chosen lift. The finite
+\'etale map identifies the completed local rings with those
+on the image torus, even for a nontrivial raw kernel.
+The Jacobian is a unit times
+$(r_1+r_2)(r_2+r_3)$, by triangularity and oddness of $J$.
+All sums are nonzero. Normalize the $Q$ sums to one by torus
+scaling, carrying them as parameters, and write $p_i$ for
+the normalized $P$ sums.
+
+Set $1+U=p_1^J p_0^N$. This is one on $C_0$ by cancellation.
+Indeed the expression before normalization is the invariant
+$(p_1/q_2)^J(p_0/q_0)^N$, with $q_i$ here denoting the $Q$ sums.
+At the center its logarithmic derivative in $r_1$ is
+$\chi(b^{N+J})+\chi(a^N b^J)\ne0$ where $\chi(z)=z/(1+z)$.
+Hence $U$ cuts out $C_0$ simply. Use $a,U,p_2,\dots,p_{\ell-1}$
+as source coordinates. The noncritical rows give an invertible
+upper triangular matrix on $r_2,\ldots,r_{\ell-1}$ since solving
+for $v_i$ from the $Q$ sums involves only later variables and
+wraps have zero derivative. The remaining target coordinate
+is $H=p_1$, since $N$ is odd. Thus
+\[
+              H_a=\text{unit}\cdot U(r_2+r_3).
+\]
+
+On $U=0$, at fixed noncritical sums, $r_i,v_i$ for $i\ge2$
+depend on $a$ only through $a^m$. Indeed $r_1=r_2$, $v_1$ is
+obtained from row one of $Q$, and $v_0^m$ from the $m$th power
+of row zero. Substitution leaves an implicit system over the
+power subring with invertible linear part. On this locus
+\[
+         H=(v_1/v_2)^N
+            =\frac1{v_2^{N+J}(1+r_2^{N+J})}.
+\]
+We show that the $T$th root of this expression has nonzero
+derivative in $a^m$ even at $C_0\cap C_1$.
+
+Take logarithmic derivatives in $a^m$ on $C_0$ and evaluate
+at the center. Denote those of $r_i,v_i$ by $c_i,d_i$ and put
+\[
+ t_i=c_i+c_{i+1},\quad X_i=\chi(r_i^N r_{i+1}^J),\quad
+ Z_i=\chi(r_i^N r_{i+2}^J),\quad C=\chi(b^{(N+J)/T}).
+\]
+Since $r_1^m,v_1^m$ have derivative zero, $t_\ell=1$ and
+$d_\ell=X_\ell$. Differentiating the normalized sums gives
+\[
+ d_i+d_{i+1}=X_i t_i,\qquad
+ t_i=\frac{Z_i+X_{i+1}}{X_i+Z_i}t_{i+1}
+                    \quad(\ell-1\ge i\ge2).
+\]
+The desired logarithmic derivative is
+\[
+ d_2+C c_2=X_\ell+C+\sum_{i=2}^{\ell-1}(X_i+C)t_i .
+\]
+Here $t_2=0$ since $r_2=r_3$. Set $r_4,\ldots,r_{\ell-1}$ equal
+to $b$ in succession, deleting each identically zero summand
+before proceeding. Indeed setting $r_{i+1}=b$ when $r_i=b$
+kills $t_i$ by $Z_i=X_{i+1}$, with $X_i+Z_i\ne0$ as the next
+coordinate is still free. This leaves
+\[
+ \frac{(X_\ell+X_{\ell-1})(C+Z_{\ell-1})}{X_{\ell-1}+Z_{\ell-1}} .
+\]
+The first numerator factor is nonzero by the exponents of $a,b$.
+The second is nonzero unless $(N+J)/T=N+mJ$.
+
+In that exceptional case $N/J=-(mT-1)/(T-1)<-m$.
+Stop one step earlier with $r_{\ell-1}=c$ free, including when
+$\ell=5$. As $a\to0$, $X_\ell\to1$, $X_{\ell-1},Z_{\ell-2}\to0$,
+$X_{\ell-2}=\chi(b^N c^J)\ne0$ and
+$Z_{\ell-1}=\chi(c^N b^{mJ})$ is nonconstant in $c$.
+Thus $t_{\ell-2}\to0$ and the same displayed fraction now has
+nonzero limit. This proves the required unit in all cases.
+
+The completed fiber square has equation $\tau F=0$ with
+$F=(H(a+\tau)-H(a))/\tau$ at fixed other coordinates.
+Modulo $U$, this series is a unit times $\tau^{mT-1}$ by the
+derivative calculation. In a proper factorization both factors
+would therefore vanish at $\tau=0$ modulo $U$, contradicting
+$U^2\nmid H_a$. Weierstrass division gives finiteness of the
+map and dominance of the unique off-diagonal branch. This branch
+meets the diagonal along both critical divisors, so as in \cite{sim}
+it gives their unique common orbit. The summands at the center
+differ, excluding reversal. The row shift sends $C_1$ to $C_0$
+and squaring preserves both. This proves stability.
+
+\section{One moving coefficient}
+Write $c=p/q$ in lowest terms with $p$ positive odd and $q$ odd.
+Use the rows $Q_i=x_i^q$, $P_i=x_i^q x_{i+1}^p$.
+They give an isomorphism onto the image torus since $\gcd(q,mp)=1$.
+If $p>1$ label the critical divisors of rows zero and one by
+$r_1=\alpha,r_2=\beta$ respectively, for $\alpha,\beta\in\mu_p$.
+Whenever $\alpha\ne\beta$ Lemma~\ref{arc} applies. Indeed
+$q_0$ varies, $q_1=\alpha^q\ne\beta^q=q_2$ and for
+$2\le i\le\ell-1$ the extra ratio
+$r_i^q r_{i+1}^{p-q}$ is nonconstant in $r_{i+1}$.
+The bipartite graph on two copies of the labels with edges for
+unequal labels is connected since $p\ge3$. Thus the unique
+orbit is the same on both identity divisors, proving stability.
+
+Take $p=1$. The Gold case and the single-run endpoint $q=-1$
+follow respectively from Section 1 and \cite{signed}.
+Suppose $s=|q|\ge3$. Fix $\gamma\in\mu_s\setminus\{1\}$ and put
+\[
+ F(w)=w^q+(w+1)^q,\quad G(w)=w^q+\gamma(w+1)^q,\qquad
+ D_0=(-q)^\ell,\quad T=s^\ell,\quad
+ \mathcal R=F^{D_0-m}/G^{D_0}.
+\]
+\begin{lemma}\label{double}
+The geometric monodromy of $\mathcal R$ is doubly transitive.
+\end{lemma}
+\begin{proof}
+We extend the arguments of \cite{zeros,fermat}, including the
+even-order sign change. The logarithmic derivative is
+$(1+\gamma)w^{q-1}(w+1)^{q-1}/(FG)$, so the map is separable.
+Away from $0,1,\infty$ the roots of $F,G$ are simple and disjoint,
+numbering $s-1,s$, by the coordinate $w/(w+1)$.
+Invert the map if $D_0<0$. The signed orders are as follows.
+\[
+\begin{array}{c|cccc}
+ & F=0 & G=0 & 0,1 & \infty\\ \hline
+ q>0,\ \ell\text{ odd} &T+m&-T&0&T-(s-1)m\\
+ q>0,\ \ell\text{ even}&T-m&-T&0&T+(s-1)m\\
+ q<0 &T-m&-T&sm&T-(s+1)m
+\end{array}
+\]
+Write $N,L$ for the first and last entries in each row.
+They are odd, coprime to each other and to $s$. Both have
+absolute value greater than one. For $N$ this follows since
+$T\pm1$ cannot be a power of two. For odd $\ell$ use the
+nontrivial odd geometric or alternating quotient. For even
+$\ell$ use $T+1\equiv2\bmod8$ and the two even neighbors
+$s^{\ell/2}\pm1$ which cannot both be powers of two.
+For $L=T-(s-1)m$ equality to one gives an odd quotient,
+and equality to $-1$ forces $s=3$ and $v_2(m)=1$, impossible
+by size. For $L=T-(s+1)m$ reduction modulo $s+1$ leaves only
+$L=(-1)^\ell$. Odd $\ell$ gives an odd quotient. For even
+$\ell$, $(T-1)/(s+1)$ contains $1+s^2+\cdots+s^{\ell-2}$,
+which is either odd or divisible by $1+s^2$ with odd part
+greater than one.
+
+To prove primitivity exclude a decomposition of degrees $a,b>1$
+with $b$ the inner degree, using L\"uroth's theorem.
+When the fiber containing infinity has indices $|L|$ once and
+$M$ repeated $v$ times, we have $\gcd(L,vM)=1$. Here $M=N$
+and $v=s-1$ for a positive two-type fiber, or $M=T$, $v=s$
+for a negative one. Thus infinity cannot be alone in its inner
+fiber as $b$ divides the total degree. The outer index must
+be one by coprimality, so $b=|L|+jM$, $1\le j\le v$. Hence
+$a\equiv1\bmod M$ and $a\le v$. This is impossible if $M>v$.
+In the remaining possibility in row two with $N>0$, use
+$(N+1)L>L+(s-1)N$.
+
+In row three with $N<0$, the degree is $2sm$ and $|L|>sm$
+is coprime to the degree and to every other index in its fiber.
+The same inner-fiber reasoning forces $b>|L|$, impossible.
+In row three with $L>0$ the degree is $sT$ and $N>sm$.
+The inner fiber of infinity must again be mixed, giving
+\[
+ b=L+jN+ksm=(j+1)N+(k-1)sm,\qquad j+k>0 .
+\]
+Thus $b\ge N>s$. An inner fiber purely of $F$ roots is impossible
+as its common inner index divides both $b$ and $N$, hence is one.
+Any other inner fiber containing such a root therefore gives
+$b=j'N+k'sm$ with both counts positive. Comparison modulo $sm$
+forces $j'=j+1$ by size, then $k'=k-1$, contradicting $k+k'\le2$.
+All $F$ roots are in the first fiber, so $b\ge sT-2sm>sT/3$,
+impossible since $a$ is odd.
+
+Only row two with $N<0$ remains. Invert to get a polynomial of
+degree $L$ with zero indices $-N,T$ of multiplicities $s-1,s$.
+A pure inner fiber has $b$ points by coprimality. All fibers
+cannot be pure since $b$ cannot divide both counts. A mixed
+fiber has outer index one and $b\ge -N+T>s$, excluding any
+pure fiber. The mixed counts must agree by reduction modulo $T$
+and size. The number of fibers then divides both $s-1$ and $s$,
+forcing $a=1$.
+
+In this polynomial case tame inertia at infinity gives a full
+cycle. The Burnside--Schur theorem (see \cite{jones}) gives
+double transitivity or prime degree with an affine group.
+The latter is impossible by the two different nontrivial cycle
+lengths of tame inertia at zero without fixed points.
+In all other cases the two-closure contains a single $|L|$-cycle
+with fixed points. Indeed inertia acts cyclically on the tame
+$|L|$ sheets and every other sheet has stabilizer of index
+coprime to $L$. That stabilizer still induces the full cyclic
+action. Hence the cycle extended by the identity preserves every
+ordered-pair orbit. This two-closure is primitive. In a primitive
+group a single nontrivial cycle with fixed points gives double
+transitivity. Enlarge its support to a maximal proper subset
+on which the pointwise stabilizer of the complement is transitive.
+Distinct overlapping translates exist by primitivity and cover
+the whole set by maximality. Thus all translates have size over
+half, and their complements are disjoint or equal, hence singletons.
+Double transitivity descends since ordered-pair orbits agree.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{moving}]
+Write $X_i$ for the four raw entries in coordinate $i$.
+Require the four-term sums of $X_i^q$ and $X_i^q X_{i+1}$
+to vanish, with $X_\ell=X_0^m$. For $i\ne1$ take
+\[
+ X_i=(1,\alpha_i,t_i,\alpha_i t_i),\qquad
+ \alpha_i\in\mu_s\setminus\{1\},\qquad \alpha_2=\gamma .
+\]
+Set $t=t_0=\lambda^{(-q)^{\ell-2}}$, $t_2=\lambda^m$,
+$t_{i+1}=t_i^{-q}$ for $2\le i<\ell$, so $t_\ell=t^m$.
+Take
+\[
+ X_1=(w,w+1,z/t^q,(z+1)/t^q).
+\]
+All sums vanish automatically except the two at row one, giving
+\[
+ F(z)=\lambda^{D_0} F(w),\qquad
+ G(z)=\lambda^{D_0-m} G(w).
+\]
+Off $z=w$ and the zeros and poles these define an irreducible
+curve by Lemma~\ref{double}. Indeed the off-diagonal fiber
+square of $\mathcal R$ recovers $\lambda$ by B\'ezout since
+$\gcd(D_0,m)=1$.
+
+For every $\alpha_1\in\mu_s\setminus\{1\}$ the closure contains
+$w=z=1/(1+\alpha_1)$ with every
+$\lambda\in\mu_{|D_0-m|}\setminus\{1\}$. Indeed $F$ vanishes
+simply and $G$ is nonzero. The Jacobian in $z,\lambda$ is
+invertible there and $dz/dw=\lambda^{D_0}\ne1$. Up to row scaling
+these points have the same rectangular form for all rows with
+$t_i=t^{(-q)^i}$ and arbitrary $t\in\mu_{|D_0-m|}\setminus\{1\}$.
+This set is nonempty by the numerical check in the lemma.
+All four entries in each row differ since $\gcd(D_0-m,s)=1$.
+The slopes are $X_{i+1}$, so after normalization by the fourth
+point these are smooth points of the regular collision open.
+The row scalings disappear under normalization.
+
+Holding the other labels fixed, the irreducible curve therefore
+puts all choices of $\alpha_1,t$ on a single geometric component.
+The row shift acts bijectively on the displayed family, cyclically
+permuting the labels with an $m$th power on wrap and taking $t$
+to $t^{-q}$. Shifting the curves lets each label vary in turn.
+Smoothness at their common points puts the whole family on one
+component. Squaring also permutes this family, proving stability.
+\end{proof}
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
+\bibitem{paths} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/paths}{Local intersections for fractional Frobenius powers}.
+\bibitem{zeros} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/zeros}{Cubic intersections at zero sums}.
+\bibitem{sim} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/simultaneous}{Simultaneous comparison failures for cubic ratios}.
+\bibitem{signed} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/signed}{Signed shifts}.
+\bibitem{fermat} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/fermat}{Paired curves}.
+\bibitem{jones} G. A. Jones, Primitive permutation groups containing a cycle, Bull. Austral. Math. Soc. \textbf{89} (2014), 159--165.
+\end{thebibliography}
+\end{document}
