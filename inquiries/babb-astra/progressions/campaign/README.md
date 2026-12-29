@@ -18,8 +18,9 @@ sequence of reductions.
 
 The [parallel solver](../skew/) adds configurable staircases, trial
 processes, pivot replay and independent trace checks. Its completed
-regression campaign produced six directly verified samples. The larger
-remaining trials were stopped before completion at the user's request.
+regression campaign produced six directly verified samples, and a
+degree-89 learn/replay run at $(\ell,s)=(10,3)$ (staircase $8{,}760$,
+increment $z=10$) produced a directly verified collision for $(89,27)$.
 
 ## Two skew quotients in degree 83
 
