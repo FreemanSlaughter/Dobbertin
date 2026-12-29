@@ -42,7 +42,27 @@ of~\cite{periods,quadratic}. When one of $A-E,E-C$ in the
 critical-curve test of~\cite{quadratic} vanishes, the ratio or
 its inverse has rational part one. The identity component of one
 critical locus then misses the open torus of sums. We prove
-stability in a range of this family by using a nonidentity component.
+stability for every positive fractional coefficient with odd denominator
+$q>1$. For odd numerator $p>1$ we use a nonidentity component, and
+for $p=1$ we use a four-point curve (Theorem~\ref{paired}).
+Theorems~\ref{negativecoeff} and~\ref{reciprocal} cover the negative
+coefficients giving a positive ratio. Together these results and
+the negative-ratio theorem of~\cite{negative} yield the following.
+
+\begin{corollary}\label{allfrac}
+Let $b$ be any nonzero integer and $q>1$ an odd integer prime
+to $b$. The ratio $1+(b/q)\theta$ has a shift-stable regular
+collision component. Consequently for all sufficiently large odd
+$n$ with $\gcd(q,2^n-1)=1$, the exponent
+$1+b2^{(n+1)/2}/q$ modulo $2^n-1$ is not APN.
+\end{corollary}
+\begin{proof}
+Write $b=\pm2^j s$ with $s$ positive odd. For a positive ratio
+apply the indicated theorem according to the sign of $b$ and
+whether $s=1$. For a negative ratio use~\cite{negative} with
+$P=q+b\theta,Q=q$, a primitive pair by coprimality. The
+field assertion follows from~\cite{templates}.
+\end{proof}
 
 \begin{theorem}\label{main}
 Let $p,q>1$ be relatively prime odd integers and $j\ge0$. Then
@@ -324,11 +344,16 @@ since $\alpha$ has odd order greater than one. This proves stability.
 The field assertion follows from~\cite{templates}.
 \end{proof}
 
+\input{pair}
+\input{minus}
+\input{reciprocal}
 \begin{thebibliography}{9}
 \bibitem{positions} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/positions}{Every position of one moving bit}.
 \bibitem{positive} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/positive}{The middle interval for two moving blocks}.
 \bibitem{quadratic} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/quadratic}{Stability for almost all quadratic ratios}.
 \bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
 \bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}.
+\bibitem{projective} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/projective}{Quadratic ratios and secant degrees}.
+\bibitem{negative} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/negative}{Negative quadratic ratios}.
 \end{thebibliography}
 \end{document}

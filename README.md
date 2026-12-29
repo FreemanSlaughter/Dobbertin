@@ -47,7 +47,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Negative quadratic ratios](negative/negative.pdf) | Pointwise stability for every negative irrational quadratic ratio with odd constant coefficients | [Files](negative/) |
 | [Higher fractional shifts](higher/higher.pdf) | 1,452,955 nonstandard classes in orders three through seven | [Files](higher/) |
 | [Stability for almost all quadratic ratios](quadratic/quadratic.pdf) | Signed odd-part criterion and an exceptional set of size $O_\epsilon(B^{1+\epsilon})$ at height $B$ | [Files](quadratic/) |
-| [Fractional coefficients on the moving term](fermat/fermat.pdf) | Stability for 1 + 2ʲ(p/q)√2 with coprime odd p,q > 1 and j ≥ 0 | [Files](fermat/) |
+| [Fractional coefficients on the moving term](fermat/fermat.pdf) | Stability for 1 + (b/q)√2 with either sign of b and reduced odd denominator q > 1 | [Files](fermat/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

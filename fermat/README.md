@@ -4,8 +4,13 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 [Research draft](fermat.pdf) · [LaTeX source](fermat.tex)
 
-Theorem 1 proves shift stability for $1+2^j(p/q)\sqrt 2$ when $j\ge0$ and $p,q>1$ are coprime odd integers. It uses a translated critical curve because the identity component lies outside the open set. The local invariant reduces the separation question to two rational functions on a line. A possible common factor of degree three is excluded using translation by one.
+Corollary 1 proves shift stability for $1+(b/q)\sqrt{2}$ for every nonzero integer $b$ and every odd $q>1$ coprime to $b$. Combining the four cases with the [negative-ratio theorem](../negative/) covers either sign. The field threshold depends on the fixed formula.
 
-The field threshold depends on the formula. The [integral case](../positions/) is known separately and includes the Welch exception. This argument leaves $p=1$ and $q>1$ open in general.
+* [Positive coefficient, odd part above one](fermat.tex) uses a translated critical curve on a Fermat curve. A possible common factor of degree three is excluded using translation by one.
+* [Positive power of two](pair.tex) uses a four-point curve and doubly transitive monodromy.
+* [Negative coefficient, odd part above one](minus.tex) separates ramification at the boundary by its break.
+* [Negative power of two](reciprocal.tex) compares two line covers by the leading coefficients of their local Artin–Schreier classes.
 
-Run `pdflatex -halt-on-error fermat.tex` three times to rebuild. The proof uses no finite classification and awaits external review.
+For the [integral case](../positions/) with positive coefficient the exceptions are Gold and Welch. For a negative integral coefficient the ratio is negative. Thus the zero critical exponents of the [quadratic test](../quadratic/) are covered up to inversion and those standard exceptions.
+
+Run `python3 -B check.py` from this directory to verify the six small collisions in dimensions 11 and 13. Run `pdflatex -halt-on-error fermat.tex` three times to rebuild. Check the distributed files with `sha256sum -c SHA256SUMS` before rebuilding. The geometric arguments await independent review.
