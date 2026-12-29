@@ -1,0 +1,18 @@
+\subsection{A necessary and sufficient permutation test}
+Use $G,\Omega$ and the one-step permutation from the proof of Theorem~\ref{thm:allperiods}, now for $\pi_Y$, writing $\sigma$ for the permutation to avoid confusion with the kernel order $g$. Let $f(\tau)$ count the ordered sheets fixed by $\tau$.
+
+\begin{proposition}
+The number $b_n$ of geometric components of $V$ fixed by $D^n$ is
+\[
+ b_n=\frac{1}{|G|}\sum_{\tau\in G\sigma^n} f(\tau)(f(\tau)-2).
+\]
+In particular $U_3$ has a shift-stable component exactly when some $\tau\in G\sigma$ fixes at least four ordered sheets. In the absence of a stable component exactly half of that coset fixes two ordered sheets and the other half fixes none.
+\end{proposition}
+\begin{proof}
+The ordered pairs of sheets which are neither equal nor reversals of one another form the entire generic fiber of $V\times Y$ in the normalization above. Indeed if two secants with the same sum share one point, the other point also agrees, and on a generic sheet every Jacobian factor is nonzero. The $G$-orbits of this fiber correspond bijectively to the components because the generic fiber is finite \'etale and every component dominates the target. The action of $\sigma$ on them is the shift.
+
+On a $G$-orbit preserved by $\sigma^n$ the average number of fixed points of $h\sigma^n$ over $h\in G$ is one by orbit-stabilizer. On every other orbit the average is zero. For a given permutation there are $f(f-2)$ eligible fixed pairs since reversal commutes with the action and has no fixed sheet. This proves the formula. The counts $f$ are even and their average on the coset is one by transitivity on sheets. Apply Proposition~\ref{prop:torus-lift} at $n=1$ to conclude.
+\end{proof}
+
+
+There is also a divisibility check. For $d_Y>2$ the gcd of all component periods of $V$ divides $d_Y-2$. In fact each orbit on eligible pairs has a constant positive number of outgoing edges at each sheet. These valencies are equal along a shift cycle, and their sum over the orbits is $d_Y-2$. Thus if the lcm of the periods is a power of an odd prime $p$ and there is no stable component, then $p\mid d_Y/2-1$. The coset test still requires geometric information. A permutation group satisfying the two possible fixed point counts need not arise from any of these formulas.

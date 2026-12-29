@@ -1,0 +1,141 @@
+\section{Finite tests and the missing intersection}
+
+The program \texttt{test.cpp} applies conditions 1--4 in order to
+the canonical representatives of~\cite{projective}, removing the
+standard classes. It does not switch to the inverse if the test fails.
+The two signs combined give the following counts. The last four
+columns record the first condition to fail.
+\[
+\begin{array}{r|r|rrrr}
+\toprule
+B&\text{Pass}&1&2&3&4\\
+\midrule
+128&5874&4023&13142&173&17707\\
+256&48048&11800&41629&446&81442\\
+512&313213&34171&124059&1069&333416\\
+1024&1799596&98490&355932&2425&1266577\\
+\bottomrule
+\end{array}
+\]
+In particular a failed test is inconclusive. All nonstandard entries
+in this table already have stability certificates by~\cite{projective}.
+
+The option \texttt{--sharp} instead tests Theorem~\ref{sharp},
+with its modified conditions 2 and 4. The same columns now give
+\[
+\begin{array}{r|r|rrrr}
+\toprule
+B&\text{Pass}&1&2&3&4\\
+\midrule
+128&27556&4023&9072&194&74\\
+256&144531&11800&26389&486&159\\
+512&697106&34171&73149&1153&349\\
+1024&3225696&98490&195530&2580&724\\
+\bottomrule
+\end{array}
+\]
+The last column contains positive ratios only. For instance the
+odd parts $(5,257,17)$ occur at $P=9-\theta$, $Q=-27+71\theta$.
+The code checks that each new failure was also a failure of the
+original test.
+
+Finally \texttt{--exact} applies Corollary~\ref{finaltest}, with
+the exact test for the number of inverse pairs. It is still only a
+sufficient test for stability. At $B=1024$ the outcome is
+\[
+\begin{array}{l|r|rrr}
+\toprule
+ &\text{Pass}&\text{Vanishing or block}&\text{Odd parts}&\text{Extra pairs}\\
+\midrule
+\text{Negative}&1635724&19260&106534&0\\
+\text{Positive}&1619554&32543&109401&4\\
+\bottomrule
+\end{array}
+\]
+The first exclusion is a zero $n_i$ or failure of both final
+inequalities of the corollary. The second is a repeated absolute
+odd part or one of size one. Among those reaching the last step
+only four have extra pairs. These counts use no sign-specific
+stability results.
+
+For a search beyond this range, take
+\[
+               \frac{P}{Q}=\frac{u+(v+1)\theta}{u+v\theta},
+ \qquad u=75,77,\ldots,215,\quad v=1,3,\ldots,31.
+\]
+The pairs are primitive since the difference is $\theta$ and the
+constants are odd. The ratios are distinct even up to inversion since
+they exceed one and determine $Q$ by subtraction and division. They
+lie strictly between $1$ and $1+2/75$, below every standard irrational
+quadratic entry exceeding one in~\cite{projective}. Their heights
+exceed $1024$ since $E=u^2-2v(v+1)\ge3641$.
+All have $N_*=1$, and $\Delta=-u$ makes the local support parameter
+$\min([E-C]_2,2[\Delta]_2^2)=2$. Thus the intersection argument is
+unavailable. The exact ordered degree computation in~\cite{projective}
+gives even unordered degree in all $1136$ cases, so the size of the
+sheet set alone also permits two-letter blocks.
+
+The script \texttt{hunt.py} checks $9273$ records $(n,u,v,e,x,y)$
+from \texttt{intersection.csv}. It verifies the positive exponent
+$e=P(2^{(n+1)/2})/Q(2^{(n+1)/2})$ modulo $2^n-1$ with unit
+denominator, irreducibility of the indicated binary field modulus,
+and four distinct nonzero inputs $x,x+1,y,y+1$ with zero power sum
+and slopes $z^{e-1}$ not all equal. As in~\cite{periods} each
+$n=p^j$ supplies a factor $p$, counted at most once for a given
+ratio. For every ratio the product reaches its unordered degree,
+so stability follows. The largest unordered degree was
+$1\,068\,213\,534$. In the chosen search order seventeen classes
+still needed a witness after dimension $31$, all supplied at $37$.
+These comparisons use the available witnesses only.
+
+\subsection{Signed test by stratum}
+The \texttt{--signed} mode of \texttt{test.cpp} records the
+following disjoint counts in \texttt{signed.csv}. Exclude the
+standard ratios as in~\cite{projective}. At $H\le1024$ the
+negative theorem of~\cite{negative} accounts for $1\,761\,518$
+classes and Theorem~\ref{distinct} for $1\,752\,697$ positive
+classes. The $8\,805$ remaining positive classes split as follows.
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Condition & Count\\
+\midrule
+Some $n_i=0$ & 1\,635\\
+$m_1=m_2\ne m_3$, common magnitude one & 281\\
+$m_1=m_2\ne m_3$, common magnitude above one & 928\\
+Exactly one of $m_1,m_2$ equals $m_3$, $|m_3|=1$ & 208\\
+Exactly one of $m_1,m_2$ equals $m_3$, $|m_3|>1$ & 5\,729\\
+All equal & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here all rows after the first require $n_1n_2n_3\ne0$.
+Theorem~\ref{repeat} covers the row with $928$ classes.
+These are counts for a specific structural test. The independent
+finite certificates of~\cite{projective} already cover this
+whole height range.
+
+\subsection{Independent checks of the final family}
+For Theorem~\ref{grid} we also looked for counterexamples by
+the finite test of~\cite{periods}. Write $e=U^k$ with $k$ odd,
+$U=2^u$, $q=(e-1)/(U-1)$, $T=2^{(uk-1)/2}$.
+The data in \texttt{grid.csv} cover every odd $u\ge3$, odd
+$k\ge1$ with $uk\le27$ and
+\[
+             D_*=\frac{(q-U)^2+U^{k+2}-1}{2}<10^{15}.
+\]
+This is the upper bound on the unordered degree of~\cite{projective},
+since after primitive cancellation $E=q-U$ and $\Delta=-TU$
+up to simultaneous sign. The raw denominator $q$ is required to
+be a unit at each witness.
+
+Each of the $123$ records lists $n,u,k,d,x,y$, with $d$ the exponent
+and $x,y$ the first entries of the two derivative pairs in
+direction one. The program \texttt{gridcheck.py} independently
+checks the field moduli, exponents, regular collisions and products
+of distinct prime factors of the prime-power dimensions used.
+The products reach $D_*$ for all $15$ classes. The largest $D_*$
+is $183\,824\,531\,790\,400$, at $(u,k)=(3,9)$, where the product
+is $311\,494\,317\,420\,715$. The largest witness dimension is
+$43$. These checks use only the product criterion, independently
+of the argument at the critical intersection.

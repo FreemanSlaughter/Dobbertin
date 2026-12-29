@@ -1,0 +1,389 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Negative quadratic ratios}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Negative quadratic ratios}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Negative quadratic ratios\par}
+\vspace{5pt}
+{\large\color{teal} Two local orbits and a shift-stable component for every negative ratio\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+A single valuation of the generic target gives exactly two local orbits on
+unordered secants. Their sizes force a bound on the number of geometric
+orbitals by the contents of the numerator and denominator. Two
+specializations then put every pair crossing between those orbits
+in one global orbital. A signed matrix on blocks, together with a
+polynomial decomposition argument in the unit case, gives a stable
+component for every negative irrational quadratic ratio.
+
+\section{Setting and results}
+Use the setup of~\cite{projective}. Put $\theta=\sqrt2>0$,
+$\OO=\mathbb Z[\theta]$, and
+\[
+ P=a+b\theta,\qquad Q=c+d\theta,\qquad A=a^2-2b^2,\qquad C=c^2-2d^2,
+\]
+\[
+ E=ac-2bd,\qquad \Delta=ad-bc,\qquad H=\max(|E|,\sqrt2\,|\Delta|).
+\]
+Here $a,c$ are odd, $(P,Q)=\OO$, $\Delta\ne0$, and $P/Q<0$.
+Set $g_P=\gcd(a,b)$ and $g_Q=\gcd(c,d)$.
+Multiplying both by a unit preserves these positive contents because
+the corresponding integral matrix is unimodular. Their product is thus
+well defined up to inversion of the ratio.
+
+Work over $k=\overline{\F}_2$. The parameter torus $\mathbb G_m^2$
+maps isomorphically to the image torus $Y$ by the four monomials with rows
+\[
+ u_1=(a,b),\qquad u_2=(2b,a),\qquad u_3=(c,d),\qquad u_4=(2d,c).
+\]
+Indeed their integral span is $(P,Q)$ in the power basis.
+Let $G$ be geometric monodromy on the ordered sheets of the sum
+map $Y^2\to\mathbb A^4$, and $B$ its projection to the unordered sheets,
+called letters. The degree formula of~\cite{projective} gives
+\[
+                    m=\#\{\text{letters}\}=|AC|+H^2.
+\]
+A base orbital is a $B$-orbit on ordered pairs of distinct letters.
+Stability means existence of a component of the regular collision
+space preserved by the one-step shift of~\cite{periods}. By the image
+torus criterion this is equivalent to the shift coset on ordered sheets
+containing a permutation with at least four fixed sheets.
+
+\begin{theorem}\label{main}
+There are at most $2g_P^2g_Q^2-1$ base orbitals. In particular:
+\begin{enumerate}
+\item If $g_P=g_Q=1$, there is a stable component.
+\item Among negative irrational ratios up to inversion with $H\le X$,
+the proportion with a stable component tends to one as $X\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}\label{complete}
+Every negative irrational quadratic ratio in this setting is stable.
+For each such fixed ratio, all sufficiently large odd dimensions
+with unit denominator give non-APN powers.
+\end{theorem}
+
+Sections~\ref{sec:walls}--\ref{sec:minus}
+prove Theorem~\ref{complete} without density estimates.
+Section~\ref{sec:units} gives a second way through the unit case.
+
+All the ratios considered here are nonstandard in the number-field test.
+The density assertion concerns this family of formulas. It is not a density
+assertion about power exponents in a field of a given degree.
+
+\section{Two local orbits}
+\begin{lemma}\label{local}
+A subgroup of $B$ has exactly two orbits, of sizes $|AC|$ and $H^2$.
+When one of these sizes is odd, the group induced on that orbit is
+abelian and regular.
+\end{lemma}
+\begin{proof}
+For algebraically independent $x_1,x_2,y_1,y_2$ over $k$ put
+\[
+ z_i=x^{u_i}+y^{u_i},\qquad
+ K=k(z_1,z_2,z_3,z_4),\qquad L=k(x_1,x_2,y_1,y_2).
+\]
+By generic separability $L/K$ is separable of degree $2m$.
+We prescribe a real monomial valuation of $K$ trivial on $k$. Its four
+values on the $z_i$ will be rationally independent. To find them first
+use a limiting real vector, and perturb at the end.
+
+For the purpose of exhibiting the strict inequalities we may transform
+the row plane by any real invertible linear transformation and divide
+each row and its target value by the same positive factor. Use the
+two real embeddings of the number field, and divide by the absolute
+first embedding. The rows for $P,\theta P$ have a common first sign
+opposite the sign for $Q,\theta Q$. Their second coordinates in each
+pair are opposites. After a possible reflection they therefore have
+the form
+\[
+             (-1,\pm r),\qquad (1,\pm s),\qquad r,s>0 .
+\]
+Start with normalized target values all equal to $-1$.
+The vectors of valuations of $x,y$, viewed as linear forms on the
+transformed row plane, must have minimum value $-1$ in each row.
+Consider the following two choices:
+\[
+ \begin{array}{c|cc}
+ &x&y\\ \hline
+ \text{first sign}&(1,0)&(-1,0)\\
+ \text{second sign}&((s-r)/(r+s),-2/(r+s))&
+                     ((s-r)/(r+s),2/(r+s))
+ \end{array}
+\]
+In each row the minimum is strict. The minimum for $x$ is on the
+two $P$ rows in the first case, and on the two positive second
+coordinates in the second case. Also use the two reversed choices.
+
+Returning to the original rows, the four linear systems for the valuations
+are invertible, each having two rows for $x$ and two for $y$.
+The absolute determinant of the first is $|AC|$ and that of the
+second is $H^2$. Indeed when $AC>0$ the conjugates of $P,Q$ have
+opposite signs, so the mixed pairs are $\{1,4\},\{2,3\}$ with product
+of absolute minors $E^2$. When $AC<0$ the mixed pairs are
+$\{1,3\},\{2,4\}$ with product $2\Delta^2$. Use $AC=E^2-2\Delta^2$.
+Perturb the original four target values a sufficiently small amount
+to rationally independent reals $\gamma_i$. Solving each linear system
+preserves every strict inequality.
+
+For each choice, use the resulting four values on $x,y$ to define
+a monomial valuation of $L$. These values too are rationally independent.
+The restriction to $K$ is the same monomial valuation in all four
+cases by the strict inequalities and independence. The extensions
+are distinct by which terms attain the minima. If $M$ is the integral
+matrix of one system, the value group of this extension over the
+original value group has index $|\det M|$, by change of lattice basis.
+
+For clarity, complete $K$ at this real valuation and use the absolute
+Galois group of $\widehat K$ on the embeddings of $L$ into an algebraic
+closure of $\widehat K$. Its image is a subgroup of $G$. Each of our
+valuations occurs: the completion of $L$ for it is finite over
+$\widehat K$, since the $\widehat K$-span of a $K$-basis of $L$ is
+finite dimensional and closed there. This field embeds into the
+algebraic closure, and completeness gives uniqueness of the absolute
+value on finite extensions. The size of the orbit of this embedding
+is the degree of the completed extension by separability. It is at
+least the value group index, since elements of distinct value cosets
+are linearly independent and completion preserves the value groups.
+Hence the four orbits have total size at least $2(|AC|+H^2)=2m$.
+All the bounds are equalities, with no further orbits. Reversal
+identifies the two orbits from each choice, giving the result on letters.
+
+Finally put $e=|\det M|$ for an odd orbit size. Adjoin $e$th roots of
+the four target variables to $\widehat K$. This is an abelian extension
+since the roots of unity are in $k$. Use the matrix inverse to choose
+four monomials in these roots solving the system of leading terms
+exactly. Substitute each monomial times an unknown unit into the
+full equations and divide each equation by its target. Reduction
+gives the monomial system with exponent matrix $M$ and right sides
+one. The all-ones solution is simple by oddness. Hensel's lemma thus
+supplies an actual solution in the abelian extension with the given
+valuations. The transitive image on this orbit is abelian, hence regular.
+\end{proof}
+
+
+\section{Orbit counting}
+\begin{lemma}\label{twosets}
+If a transitive permutation group contains a subgroup with two orbits
+of sizes $u,v$, the number of orbits of the full group on ordered
+pairs of distinct letters is at most $2\gcd(u,v)-1$.
+\end{lemma}
+\begin{proof}
+Let the subgroup orbits be $U,V$. Each subgroup orbit in $U\times V$
+has size divisible by both sizes, by projection. Thus at most $\gcd(u,v)$
+full orbitals meet $U\times V$. Every full orbital has constant outdegree
+and indegree, equal by counting. The number of edges across the cut
+from $U$ to $V$ therefore equals the number from $V$ to $U$.
+All remaining orbitals stay within the parts. The connected components
+of their undirected union have a common size $b$ by transitivity.
+They refine the two parts, hence $b\mid\gcd(u,v)$. The remaining
+orbitals have positive outdegrees summing to at most $b-1$.
+\end{proof}
+
+In our setting $\gcd(|AC|,H^2)=\gcd(E,\Delta)^2$, since $E$ is odd.
+We have $\gcd(E,\Delta)=g_P g_Q$. Indeed $g_P g_Q$ divides both
+and the two contents are coprime by primitivity. Conversely every
+prime power dividing both divides $AC$ and is prime to at least
+one of $A,C$, by the maximal minor condition $\gcd(A,C,E,\Delta)=1$.
+If prime to $C$ it divides both $a,b$ by
+$Ca=cE-2d\Delta$, $Cb=dE-c\Delta$. Interchange the entries in
+the other case. Lemmas~\ref{local} and~\ref{twosets} give the bound
+of Theorem~\ref{main}.
+
+\begin{corollary}\label{sieve}
+Suppose there are regular collisions with unit denominator in a
+nonempty collection of pairwise coprime odd dimensions $n_j>1$.
+Write $p_j$ for the least prime divisor of $n_j$. If
+\[
+                  \sum_j p_j \ge 2(g_Pg_Q)^2,
+\]
+then the ratio is stable. In particular a single prime dimension
+above $2(g_Pg_Q)^2-1$ suffices.
+\end{corollary}
+\begin{proof}
+Each witness gives a lifted orbital with period dividing $n_j$
+by~\cite{periods}. A lifted period is its base period or twice it
+by~\cite{orbitals}. Thus these odd periods are also base periods. If
+none is one, they are pairwise coprime nontrivial lengths, each at
+least $p_j$, so their cycles use more base orbitals than available.
+\end{proof}
+
+\section{The case of coprime coefficient pairs}
+Suppose $g_P=g_Q=1$. We have proved double transitivity on letters.
+Also $m\ge3$ since $\Delta\ne0$. If there is no stable component,
+the conference theorem of~\cite{orbitals} forces $m$ even and every
+nonidentity element of $B$ to move at least $(m+2)/2$ letters.
+Thus $H^2=E^2$ is odd and $|AC|<H^2$. By Lemma~\ref{local} the two
+local actions are regular abelian of coprime orders, so the local
+group on letters is their direct product: its order is a multiple of
+both and it embeds into that product. If $|AC|>1$ we have a nonidentity
+permutation moving only $|AC|$ letters, impossible.
+
+\subsection{The unit case}
+There remains $AC=1$. The ratio is a negative unit of norm one.
+By replacing it with its reciprocal if needed, write it as
+$-(a+b\theta)$ with $a,b$ positive and $a^2-2b^2=1$. Indeed the
+negative unit and its conjugate are both negative, and inversion
+exchanges them. Thus $a\ge3$ is odd and $m=a^2+1$. We use the
+presentation $P=-a-b\theta$, $Q=1$.
+
+\begin{lemma}\label{long}
+The group $B$ contains an $a^2$-cycle fixing the remaining letter.
+\end{lemma}
+\begin{proof}
+Scale the two nonzero generic $Q$ sums to one. This leaves the
+derivative equations
+\[
+ F(X,Y)=c,\qquad F(Y,X^2)=t,\qquad
+ F(X,Y)=X^{-a}Y^{-b}+(X+1)^{-a}(Y+1)^{-b}
+\]
+with independent targets $c,t$. This change only removes independent
+scaling variables, and reversal is simultaneous translation by one.
+
+Specialize $t=0$ away from $X,Y\in\{0,1\}$. Put $V=X/(X+1)$,
+$W=Y/(Y+1)$. Then $V^{2b}W^a=1$, so $V=v^a$, $W=v^{-2b}$
+for a unique $v$ since $\gcd(a,2b)=1$. The first equation becomes
+\[
+               c=(1+v^a)^a(1+v^{-2b})^b(1+v^{-1}),
+\]
+by the norm identity. This rational function has poles of order
+$a^2$ at zero and infinity and no others, hence is separable of
+degree $2a^2$. Its generic roots give simple points of the two equations:
+the second equation at zero is a unit times a smooth torus equation,
+the parametrization is an isomorphism on the relevant open, and the
+first equation is separable along it. Reversal acts by $v\mapsto 1/v$.
+
+Over the Laurent series field $k(c)((t))$ each of these points lifts
+uniquely by Hensel's lemma with coefficients in its residue field.
+The Galois group of their splitting field over $k(c)$ therefore acts
+on these lifts through a subgroup of the generic geometric action.
+Explicitly extend the coefficient automorphisms to an algebraic
+closure of $k(c)((t))$ fixing $t$. Their action on the other sheets
+is immaterial since just one unordered letter remains. The inertia
+action at $c=\infty$ on the specialized roots has two cycles of
+length $a^2$ for a tame generator, one at each pole. Indeed both
+local extensions are tamely totally ramified of odd degree $a^2$
+over a complete field with algebraically closed residue field.
+Inversion exchanges the two poles. Thus a lift of the generator
+acts on the letters as claimed.
+\end{proof}
+
+\begin{lemma}\label{no-circ}
+A group of signed permutations preserving a symmetric conference
+matrix $S$ of size $a^2+1$, for odd $a>1$, cannot induce an
+$a^2$-cycle fixing one letter.
+\end{lemma}
+\begin{proof}
+Switch signs to make the row of the fixed letter positive off the
+diagonal. The signs of a lift of the cycle must then all be equal
+by preservation of that row. Hence deleting the fixed row and column
+gives a circulant matrix $R$ of size $N=a^2$, with zero diagonal and
+entries $\pm1$ elsewhere. Its square is $NI-J$, where $J$ is the
+all-ones matrix. If $r_j$ is the first row, the Fourier sums
+$\sum_{j=0}^{N-1}r_j\zeta^{hj}$ with $\zeta$ a primitive complex
+$N$th root are therefore integers, equal to $\pm a$ for $h\ne0$
+modulo $N$ and zero for $h=0$.
+
+Cyclotomic conjugacy makes the sums invariant under multiplying
+$h$ by any unit modulo $N$, and Fourier inversion gives the same
+invariance on the $r_j$. Thus $r_j$ depends only on the order of
+$\zeta^j$. Grouping by this order in the sum at $h=1$ gives
+\[
+             a\le\sum_{d\mid N,\ d>1}|\mu(d)|
+              =2^{\omega(a)}-1<a,
+\]
+where $\omega$ counts distinct prime factors. Here the sum of primitive
+$d$th roots is $\mu(d)$ by inclusion-exclusion, and $a$ is odd.
+\end{proof}
+
+Applying Lemmas~\ref{long} and~\ref{no-circ} contradicts the signed
+conference matrix required by failure in~\cite{orbitals}. This proves
+the first assertion about stability.
+
+
+\section{Stability in density}
+Theorem~\ref{main} now follows from the density theorem for cycles
+in~\cite{orbitals}, which gives the following statement at this height:
+for every fixed positive integer $R$, the number of classes of height
+at most $X$ having no stable component and at most $R$ base orbitals
+is $o(X^2\log X)$. We recall that the full count is asymptotic to
+a positive constant times $X^2\log X$ and exactly half the classes
+are negative by~\cite{projective}.
+
+For a fixed bound $M$ the classes here with $g_Pg_Q\le M$ have at
+most $2M^2-1$ base orbitals. To bound the complementary set, divide
+the numerator and denominator by their respective contents $r=g_P$
+and $s=g_Q$. This gives another primitive irrational ratio whose
+height is $H/(rs)$, by the explicit formulas. Conversely for given
+$r,s$ the reduced class determines the original up to at most two
+orientations. Thus a uniform upper bound for the number of classes
+with $rs>M$ is
+\[
+        O\left(X^2\log(2X)
+            \sum_{r,s\ge1,\ rs>M}\frac1{r^2s^2}\right).
+\]
+Here only $rs\le X$ can contribute and we use the upper bound for
+the full count at $X/(rs)$. The series tail tends to zero as
+$M\to\infty$. Dividing by the negative count, taking the upper limit
+as $X\to\infty$, and then letting $M$ grow proves the second assertion.
+\hfill$\square$
+
+\paragraph{Integer checks.}
+The script \texttt{verify.py} tests both strict cuts, their indices
+and the content identity for the $113\,320$ primitive negative
+irrational presentations with all coefficients of absolute value
+at most fifteen. This counts tuples before reducing by units or
+inversion. The computation is independent of the proofs above.
+
+\input{walls}
+\paragraph{Checks on the refinement.}
+The script \texttt{wallcheck.py} checks the two specializations,
+indices and numerical inequalities on the $11\,194$ additional
+oriented tuples meeting Theorem~\ref{walltheorem} in the same box.
+
+\input{split}
+\input{minus}
+
+Theorem~\ref{complete} follows from Theorems~\ref{positivecomplete}
+and~\ref{minus}, since $AC\ne0$. The field interpretation is the
+stable component implication of~\cite{periods,templates}.
+
+\input{units}
+
+\begin{thebibliography}{9}
+\bibitem{projective} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/projective}{Quadratic ratios and secant degrees}, mixed volume and height census.
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}, image torus and coset test.
+\bibitem{orbitals} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/orbitals}{Symmetry of the secant test}, conference obstruction and density theorem for cycles.
+\bibitem{quadratic} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/quadratic}{Stability for almost all quadratic ratios}, critical curves and local groups.
+\bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}, effective fixed point estimate.
+\end{thebibliography}
+\end{document}

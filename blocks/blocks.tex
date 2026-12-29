@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Two moving blocks}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Two moving blocks}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Two moving blocks\par}
+\vspace{5pt}
+{\large\color{teal} Stable components for two odd coefficients\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+
+\section{Statement}
+Let $\ell\ge 2$, $k\ge1$, $\gcd(k,\ell)=1$ and $a,b\ge 3$ be odd integers. Write
+\[
+ L=\ell-1,\qquad q=2^k,\quad E=2^{v_2(a-1)},\quad
+ g=\min(E,q),\quad r=\gcd(a-1,b).
+\]
+The formula $P=a+bT^k$, $Q=1$ describes two fixed binary patterns whose relative position depends on the field degree. The case of a single moving bit has a related argument in~\cite{moving}. Here the one-variable recursions become correspondences, and the generic line section can have positive genus.
+
+\begin{theorem}\label{main}
+Assume $\ell\ge3$. The smooth collision space $U_3$ of~\cite{templates} for $P=a+bT^k$, $Q=1$ is nonempty and geometrically integral. In particular its unique geometric component is preserved by the shift $D$. Put
+\[
+ H=a+b,\qquad B=\ell+1+\big(8(H-1)(H+1)^2\big)^\ell(20/9)^{2k}.
+\]
+For $n\ge\ell$, $\gcd(n,\ell)=1$, $0\le t<n$ and $\ell t\equiv k\bmod n$, the function $X^{a+b2^t}$ is not APN over $\F_{2^n}$ if $2^n>B^2$.
+
+The conclusions also hold for $\ell=2$ under the following extra hypotheses. Take $\gcd(a,b)=r=1$, write $J=2^{v_2(qb^2-a(a-1))}$ and require
+\begin{equation}\label{small}
+\frac{qb+aE-J}{a-1+bE}\notin\left\{\frac{qb}{a-1},\frac{a}{b}\right\},
+\qquad
+3\big(\min(J,E(a+b))-a-1\big)<a^2+qb^2-1 .
+\end{equation}
+\end{theorem}
+
+For $k=1$, $\ell=2$ and $\gcd(a,b)=r=1$ these additional inequalities hold except at $(a,b)=(5,3)$. Indeed equality with $a/b$ would give $b\mid a(a-1)$, which is impossible. Equality with $2b/(a-1)$ gives $(aE-J)(a-1)/E=2b^2$, forcing $a-1=E$. For $E=2$ the left side is too small, and for $E>2$ we have $J=2$, $b^2=E(E+1)/2-1$. This is $3$ or $7$ modulo eight if $E\ge 8$, leaving $E=4$. The second inequality follows from $\min(J,E(a+b))\le 2(a+b)$ and $(a-1)(a-2)+2b(b-3)>0$.
+
+For $\ell\ge3$ no coprimality between $a,b$ is needed. In particular consider any positive polynomial formula with $Q=1$ supported in two residue classes modulo $\ell$, one of which is zero and the other prime to $\ell$, with odd constant coefficient. Combining coefficients in each class using $T^\ell=2$ gives $a+B_0T^j$ for $0<j<\ell$. Write $B_0=2^v b$ with $b$ odd. If $a,b\ge3$, take $k=j+v\ell$ in the theorem. These changes preserve every row function and the shift. This covers two binary patterns of arbitrary lengths, including when the two coefficients coincide.
+
+\section{The generic curve}
+Work over $K_0=\overline{\F}_2$. For a list $u=(u_0,\ldots,u_L)$ put $u_{i+\ell}=u_i^2$ and $Du=(u_1,\ldots,u_L,u_0^2)$. The derivative at one of the list $(u_i^a u_{i+k}^b)_i$ has entries
+\[
+ F(u_i,u_{i+k}),\qquad F(z,w)=z^aw^b+(z+1)^a(w+1)^b .
+\]
+Reorder both source and target by $x_i=u_{ik}$. This map is a finite universal homeomorphism since the indices permute the residues and each entry undergoes a power of Frobenius. The new derivative map $\mathbf H$ has entries
+\[
+ H_i(x)=F(x_i,x_{i+1})\quad (0\le i\le L),
+ \qquad x_{L+1}=x_0^q .
+\]
+It commutes with the shift $Sx=(x_1,\ldots,x_L,x_0^q)$ and is invariant under simultaneous translation $\tau$ by one.
+
+Choose independent indeterminates $c_0,\ldots,c_{L-1}$ and take $K$ to be the algebraic closure of $K_0(c_0,\ldots,c_{L-1})$. In $(\mathbb P^1_K)^\ell$ take the curve $C$ given by separately homogenizing the equations
+\[
+ F(x_i,x_{i+1})=c_i,\qquad 0\le i<L.
+\]
+Use the notation $h_m(Z)=Z^m+(Z+1)^m$ and $p(Z)=Z/(Z+1)$. For odd $m>1$, the zeros of $h_m$ are simple and correspond to the nonidentity $m$th roots of unity under $p$.
+
+\begin{lemma}\label{curve}
+The curve $C$ is smooth and connected. At every point with an infinite coordinate, each coordinate induces a local parameter, using its reciprocal at infinity.
+\end{lemma}
+\begin{proof}
+Each edge equation has both projections finite and flat, of degrees $b$ and $a$ respectively. Indeed each finite specialization of either variable gives a nonconstant polynomial in the other, and the specialization at infinity gives the homogenization of $h_b$ or $h_a$ to degree $b$ or $a$. Thus $C$ is a complete intersection of dimension one by successive base change.
+
+At points with all coordinates finite, at most one of the $2L$ edge partial derivatives can vanish. To see this in the ambient affine space over $K_0$, write the two conditions on an edge $(z,w)$ as
+\[
+ p(z)^{a-1}p(w)^b=1,\qquad p(z)^a p(w)^{b-1}=1 .
+\]
+These formulas apply off $0,1$ and neither partial has a single-coordinate factor. The two slopes are different. Loci for different edges also share no divisors. Two vanishing conditions would give transcendence degree at most $\ell-2$, incompatible with the $L$ independent values $c_i$. The bidiagonal Jacobian therefore has full row rank.
+
+A finite neighbor to the left of an infinite coordinate is a zero of $h_a$ and one on the right is a zero of $h_b$. A single finite entry separating two blocks of infinities must therefore be a common root. A gap of $s\ge2$ finite entries would give $s-1$ independent edge values from only $s-2$ unconstrained entries. On the two finite chains extending outwards from the outermost infinities, each next entry is transcendental over the entries already obtained, by independence of the next parameter. Both partial derivatives on each such edge are nonzero since they are nonzero polynomials in the new entry. At a transition from infinity to a finite neighbor the two derivatives in local coordinates are $(w+1)^b$ and $h_b'(w)$, both nonzero. The reversed transition is analogous. For two infinite entries the linear part in reciprocal coordinates $X,Y$ is $X+Y$. This proves the assertion on local parameters and smoothness.
+
+For connectedness, use the Koszul resolution. A subset of $j>0$ edges meets at least $j+1$ coordinates of the path. The corresponding negative line bundle has negative degree in all these coordinates, so K\"unneth gives zero cohomology in degrees at most $j$. Hence $H^0(C,\OO_C)=K$. Smoothness now gives integrality.
+\end{proof}
+
+
+\subsection{Counting boundary points}
+Set $d=\gcd(a,b)$, $h=d-1$, $m=\min(a,b)$, and
+\[
+ T_0=T_1=1,\qquad T_j=T_{j-1}+hT_{j-2}\quad(j\ge2).
+\]
+A string of $j$ edges with both ends infinite has $T_j$ possibilities. Indeed the first step to another infinite entry has length one, or length two through one of $h$ possible common roots. All such patterns solve the homogenized equations.
+
+\begin{lemma}\label{poles}
+The map $\Phi=H_L:C\to\mathbb P^1$ is separable of degree
+\[
+ 2N=a^\ell+qb^\ell-T_L-2hT_{L-1}.
+\]
+It has an odd-order pole. Write $\Delta_\infty$ for the sum of the different exponents above infinity, and $\Delta_*$ for their sum at boundary points with finite value. Then
+\[
+ \Delta_\infty+\Delta_*<4(2N)/3,\qquad \Delta_*<2N .
+\]
+All ramified points counted in $\Delta_*$ have values in $K_0$.
+\end{lemma}
+\begin{proof}
+If $L=1$, take $h=0$ as required by the hypotheses. If $L\ge2$ we will use $T_L\le d m^{L-2}$ and $T_{L-1}\le m^{L-2}$, immediate from the recurrence. In fact $T_j-1\le h m^{j-2}$ for $j\ge2$, by induction using $T_{j-1}\le m^{j-2}$.
+
+Since the endpoint projections are unramified at the boundary, the numbers and pole orders are
+\[
+\begin{array}{lrr}
+\toprule
+\text{Condition}&\text{Number}&\text{Pole order}\\
+\midrule
+ x_0=\infty,\ x_L\text{ finite},\ h_a(x_L)\ne0& b^L-T_L-hT_{L-1}&qb\\
+ x_0=\infty,\ h_a(x_L)=0 &hT_{L-1}&qb-1\\
+ x_L=\infty,\ x_0\text{ finite},\ h_b(x_0)\ne0& a^L-T_L-hT_{L-1}&a\\
+ x_L=\infty,\ h_b(x_0)=0&hT_{L-1}&a-1\\
+ x_0=x_L=\infty&T_L&a+qb-1\\
+\bottomrule
+\end{array}
+\]
+For instance a finite $x_L$ with $x_0=\infty$ is transcendental over $K_0$ or immediately follows an infinity and is a root of $h_b$. The pole order in the second row drops by one by simplicity of the root and the local parameter property. In the fourth row the leading term disappears to order $q$ and the next coefficient is nonzero. For two infinite ends use $1+(1+1/x_L)^a(1+1/x_0)^{qb}$ of order one. The third row is nonempty, proving separability, and summation gives the degree.
+
+We detail the different calculation. At a pole of order $v$ and local parameter $X$, the different exponent is $2v+\ord_X(d\Phi/dX)$, with
+$d\Phi=F_z(x_L,x_0^q)\,dx_L$. At a pole of order $qb$, take $X=1/x_0$. The different exponent is $qb$ plus the order of
+\[
+ x_L^{a-1}+(1+x_L)^{a-1}(1+X)^{qb}.
+\]
+This extra order vanishes except at $(r-1)T_{L-1}$ points where $x_{L-1}$ is infinite and $p(x_L)$ is a nonidentity $r$th root of unity. In the fourth and fifth rows the different exponent is $v-2$ plus the order of
+\begin{equation}\label{extra}
+ 1+p(x_L)^{a-1}p(x_0)^{qb},
+\end{equation}
+where $p(\infty)=1$. This also measures the extra order in the first row at the specified exceptional points. The second and third rows are tame.
+
+At boundary points with both ends finite the only ramification occurs if~\eqref{extra} vanishes. If either end is transcendental it cannot vanish by independence. Otherwise $x_1$ and $x_{L-1}$ are infinite and $p(x_0),p(x_L)$ are nonidentity roots of orders dividing $a,b$ respectively, so $\Phi\in K_0$. For $L\ge2$ the count is $W T_{L-2}$, where
+\[
+ W=\gcd(ar,b^2)-d-r+1 .
+\]
+Indeed the homomorphism $(P,R)\mapsto P^{qb}R^{a-1}$ on $\mu_a\times\mu_b$ has image of order $\operatorname{lcm}(a/d,b/r)$, hence kernel of order $\gcd(ar,bd)=\gcd(ar,b^2)$. Delete pairs with either coordinate one. At these points the different exponent is exactly the order of~\eqref{extra}.
+
+\paragraph{Bounding the extra orders.}
+When $q\ne E$ every positive order just considered is $g$, since both endpoint coordinates are local parameters and the two factors change first in different degrees. When $q=E$, each extra order is at most $g$ times the minimum of the following costs over the edges in its boundary pattern. The costs are given by
+\[
+ \begin{array}{c|ccc}
+  \text{edge}&(\infty,\infty)&(\infty,\text{finite})&(\text{finite},\infty)\\
+  \hline
+  \text{cost}& a+b&a&b .
+ \end{array}
+\]
+To verify this, fix a local parameter given by the left endpoint coordinate or its reciprocal and solve the edges successively in formal series. The first coefficient of the next coordinate depending on $c_i$ occurs at the stated cost. In the homogenized equation the multiplier of $c_i$ is a product of reciprocal coordinates raised to $a$ for an infinite left entry and $b$ for an infinite right entry. Each has order one before taking powers. The partial in the next coordinate is a unit. This dependence propagates through every remaining edge at the same order since both partials are units. The boundary constants in these patterns are roots of fixed polynomials over $K_0$, so no dependence enters from their selection. Raising the final $p$-coordinate to $a-1$ multiplies this order by $g=E$. The frozen left endpoint is independent of $c_i$, hence cancellation through that order is impossible.
+
+For $L=1$ the only extra order is at the all-infinite point. With $X=1/x_0$, $Y=1/x_1$, raise the product of $p$-coordinates in~\eqref{extra} to power $-b$, which does not change the order of its difference from one. The result is
+\[
+ (1+X)^{qb^2-a(a-1)}(1+c_0 X^aY^b)^{a-1},
+\]
+so the order is $\min(J,E(a+b))$ by independence of $c_0$. Thus $\Delta_*=0$ and $\Delta_\infty-2N=-a-1+\min(J,E(a+b))$, as needed by~\eqref{small}.
+
+\paragraph{A uniform inequality for $L\ge2$.}
+Combining the table with the bounds above gives
+\begin{align*}
+ \Delta_\infty+\Delta_*-2N
+ &\le -a^L+g(a+b)-1+(T_L-1)(gm-1)\\
+ &\quad +hT_{L-1}(gb-2)+(r-1)T_{L-1}ga+W T_{L-2}gm .
+\end{align*}
+Here every pattern with two infinite ends other than the all-infinite one has both types of transition. For the fourth row a transition of cost $b$ suffices, and for the first a transition of cost $a$ suffices. Divide by $m^{L-2}$ to obtain an upper bound
+\[
+ U(g)=-a^2+g(a+b)-1+h(gm-1)+h(gb-2)+(r-1)ga+Wgm .
+\]
+Also $2N/m^{L-2}\ge a^3+gb^3-3d+2$. We verify
+\begin{equation}\label{ineq}
+ 3U(g)<a^3+gb^3-3d+2 .
+\end{equation}
+By linearity it suffices to check $g=0,E$. Zero is immediate. For $g=E$, use $rE\le a-1$ and $W\le b\sqrt a$, since $\gcd(ar,b^2)\le ar$ and also $\gcd(ar,b^2)=r\gcd(a,(b/r)^2)\le b^2/r$. Hence
+\[
+ U(E)<E(a+b+2b^2+b^2\sqrt a).
+\]
+Put $M=a^3+Eb^3$. For $a\ge256$ we have $Eb^2/M\le(2/3)a^{-2/3}$ by maximizing $t^2/(1+t^3)$ with $t=E^{1/3}b/a$. Therefore
+\[
+ \frac{3U(E)+3d}{M}<\frac3a+\frac{14}{3a^{2/3}}+\frac{2}{a^{1/6}}+\frac3{a^2}<1 .
+\]
+If $a<256\le b$, division by $Eb^3$ gives an upper bound $9/b^2+54/b<1$ for the same ratio. The remaining integer check consists of $127^2$ pairs. Explicitly, for each odd $a,b$ from $3$ through $255$, compute $d,r,W$ as above and double $E$ starting from one while $2E\mid a-1$. The minimum of $a^3+Eb^3-3d+2-3U(E)$ is $14$, attained at $(3,3)$. The accompanying \texttt{verify.py} performs this check in integer arithmetic.
+
+This proves the first inequality for the different. The same calculation with only the positive term $W T_{L-2}gm$ retained gives $\Delta_*<2N/3+a^L$, since the other terms apart from $-a^L$ in the bound before division are nonnegative. Since $2N\ge a^{L+1}$ this is less than $2N$.
+\end{proof}
+
+
+\section{Separating the critical values}
+The affine Jacobian of $\mathbf H$ is upper triangular. Its reduced critical locus is the union of
+\[
+ C_i=\{F_z(x_i,x_{i+1})=0\},\qquad 0\le i\le L .
+\]
+Each has $r$ irreducible components, which we call branches of $C_i$. Indeed, for $C_0$ the generic points of the branches have the parametrization
+\begin{equation}\label{crit}
+ p(x_0)=\xi v^{b/r},\qquad p(x_1)=v^{-(a-1)/r},\qquad
+ \xi^{a-1}=1 ,
+\end{equation}
+with $\xi^{(a-1)/r}$ indexing the branches and the remaining entries free. The exponents of $v$ are coprime, and no component lies in an omitted coordinate divisor. The shift $S$ permutes the $C_i$ cyclically by universal homeomorphisms. On $C_0$ the critical value
+\begin{equation}\label{a}
+ H_0=\frac{1}{(1+p(x_0))^{a-1}(1+p(x_1))^b}
+\end{equation}
+is nonconstant of degree $2b(a-1)/r$ in $v$.
+
+\begin{lemma}\label{images}
+The closures of the images of the branches are hypersurfaces. Above a geometric generic point of any one of these hypersurfaces, the entire critical locus has just two points, exchanged by $\tau$.
+\end{lemma}
+\begin{proof}
+First consider $\ell\ge3$. Take $x$ generic on any branch of $C_0$ and suppose $y$ lies on $C_0$ with $\mathbf H(y)=\mathbf H(x)$. Equation~\eqref{a} makes $y_0,y_1$ algebraic over $K_0(x_0)$ and both are transcendental over $K_0$. For $2\le i\le L$, $y_i$ is algebraic over the preceding variables and $x_i$, and transcendental over the preceding variables alone. This follows successively from row $i-1$ as $x_i$ is free. In particular the generic fiber is finite.
+
+Over the algebraic closure of the field of the preceding variables, the pair of polynomials
+\[
+ F(x_{L-1},Z),\quad F(Z,x_0^q)
+\]
+generates the rational function field in $Z$. Here are the details, including the case $a,b$ have a common factor. The finite derivatives of these polynomials have no common zero, since such a zero would give
+\[
+ p(x_{L-1})^a p(Z)^{b-1}=p(Z)^{a-1}p(x_0)^{qb}=1 .
+\]
+For $L>2$ the two coefficients come from independent entries. For $L=2$, $p(x_1)$ and $p(x_0)$ have opposite nonzero exponents in~\eqref{crit}, whereas the displayed identities would force exponents of the same sign. Neither $Z=0$ nor $Z=1$ can be a common zero. By L\"uroth's theorem a proper intermediate field would admit a polynomial generator of degree dividing both $a,b$. Indeed choose the common pole as the pole of the generator. Its only preimage is infinity and both given polynomials are polynomials in this generator. Its degree being odd and greater than one, its derivative would have a finite zero, impossible. The same holds for the pair with $y$ replacing $x$, by the same independence or parametrization. Evaluating at $Z=x_L$ and $Z=y_L$ respectively gives equal pairs, so $y_L=\lambda x_L+\delta$ with $\lambda\ne0$, since the unique poles agree.
+
+In the next calculation $d$ denotes a polynomial parameter. We record how to identify the last coefficient from affine equivalence of the polynomials, allowing the leading coefficient to vary. Put
+\[
+ c(X)=X^b/h_b(X),\quad c=c(x_0)^q,\quad d=c(y_0)^q,\qquad
+ G_c(Z)=(Z+1)^a+c h_a(Z).
+\]
+Then $h_b(x_0)^qG_c(Z)=h_b(y_0)^qG_d(\lambda Z+\delta)$, so
+$\lambda^a=h_b(x_0)^q/h_b(y_0)^q$. Center $Z$ at $1+c$ to remove degree $a-1$. The affine map must carry this center to $1+d$. The centered coefficient of degree $a-j$ is $\binom aj f_j(c)$, where
+\[
+ f_j(c)=(1+c)c^j+c(1+c)^j .
+\]
+For $j=E,E+1$ the binomial coefficient is odd, giving $f_j(d)=\lambda^j f_j(c)$. Consequently $x_0$ and $y_0$ have the same values of
+\[
+ I_j(X)=f_j(c(X))^a h_b(X)^j,\qquad j=E,E+1 .
+\]
+Both functions are invariant under $X\mapsto X+1$. They generate $K_0(X^2+X)$. Indeed $f_E(c)=c+c^E$ and $f_{E+1}(c)=c+c^2$, so
+\[
+ I_{E+1}(X)=\frac{(X(X+1))^{ab}}{h_b(X)^{2a-E-1}}
+\]
+has zeros only at $X=0,1$, with a pole at infinity. Moreover $I_E/I_{E+1}=1+X+O(X^2)$ at zero since $b\ge3$. On the line with coordinate $X^2+X$ the place at zero is therefore alone in its fiber over the subfield and has ramification index one. This proves the field equality, including inseparability.
+
+After translating $y$ if necessary, $y_0=x_0$. Thus $\lambda^a=\lambda^E=1$ and the centers agree, so $y_L=x_L$. Moving backwards, each identity $F(x_{i-1},x_i)=F(y_{i-1},x_i)$ for $i\ge2$ holds as a polynomial identity in $x_i$ over the preceding variables. Hence the $a$th powers of $x_{i-1},y_{i-1}$ agree and so do those of their translates by one. Transcendence forces equality. This proves the fiber assertion within $C_0$, hence within any $C_i$ by shifting.
+
+If $a=b$, then $r=1$ and the image closure for each $C_i$ is irreducible. No irreducible hypersurface can be preserved by $S^j$ with $0<j<\ell$. Indeed its reduced equation $R$ would satisfy $R\circ S^j=cR^v$ by the universal homeomorphism property, and iterating $\ell$ times gives $v^\ell=q^j$, impossible by $\gcd(k,\ell)=1$. Thus the images are distinct in this case.
+
+To separate distinct indices for $a\ne b$, shift both so that their new indices $j,h$ lie below $L$, which is possible since $\ell\ge3$. The degree of a branch of $C_j$ over the first $L$ target coordinates is
+\[
+ \frac{2b(a-1)}r a^j b^{L-1-j} .
+\]
+Indeed solve row $j$ by~\eqref{a}, then solve the $j$ earlier rows backwards and the later rows forwards. The independent new parameters give the full degrees at every step, equivalently by adjoining one free variable and its polynomial value at a time. The degree of a branch over its own image is a power of two, since its separable degree is one or two by the preceding argument. If two image closures were equal, the ratio $(a/b)^{j-h}$ would be a power of two, impossible.
+
+Now suppose $\ell=2$. We have $r=1$ and use~\eqref{crit} with $\xi=1$. On $C_0$ write
+\[
+ A=H_0,\qquad B'=H_1=
+ \frac{v^{a(a-1)}+v^{qb^2}}{(1+v^b)^{qb}(1+v^{a-1})^a}.
+\]
+Both are invariant under $v\mapsto1/v$ and are $g$th powers, hence belong to $K_0(s)$ with $s=(v+1/v)^g$. The only zero of $A$ on this line is $s=\infty$, of order $b(a-1)/g$. At $v=1$, or $s=0$, the pole order of $A$ is $(a-1+bE)/(2g)$ and the signed pole order of $B'$ is $(qb+aE-J)/(2g)$. At all other poles of $A$, the ratio of the orders of $B'$ and $A$ is either $qb/(a-1)$ or $a/b$. Indeed the roots of $1+v^b$ and $1+v^{a-1}$ away from one are disjoint, and the numerator of $B'$ is nonzero there by coprimality.
+
+By~\eqref{small}, zero and infinity are each alone in their fibers over $K_0(A,B')$. The field index divides both orders of $A$ at these two places. Its odd part is one since $U=(a-1)/E$ satisfies $\gcd(bU,U+b)=1$. At least one of $A,B'$ is separable as a function of $s$. Indeed $A$ has pole order $(a-1)/g$ at nonidentity $b$th roots, odd if $g=E$, and $B'$ has order $qb/g$ there, odd if $g=q$. An even index would thus give two totally wildly ramified points in a separable map from a rational curve, contradicting Riemann--Hurwitz. This proves the index is one. The only geometric ambiguity is inversion of $v$, which gives $\tau$.
+
+Finally the two image curves in this case are distinct. Otherwise the common reduced equation $R$ would satisfy $R\circ S=cR^d$ for a scalar $c\ne0$ and positive integer $d$ by the universal homeomorphism property. Iterating and comparing degrees gives $d^2=q$, impossible because $k$ is odd.
+\end{proof}
+
+
+\paragraph{A failure of the two-point argument.}
+With $\ell=2$, $k=1$ and $(a,b)=(5,3)$, substitution into $A,B'$ gives $(B')^2=A^3$. The degree of $A$ in $v$ is $24$ and its inseparable degree is four, since $A$ is a fourth power and has pole order four at a primitive cube root. Hence the generic critical fiber on $C_0$ has six points. This is a counterexample to extending the preceding lemma without qualifications. The formula itself has a stable component by the certificate for $(5+3T,1)$ in~\cite{secants}. Thus for $k=1$ and $\ell=2$ the existence conclusion covers every odd $a,b\ge3$ with $\gcd(a(a-1),b)=1$. Geometric integrality in this exceptional case is left open.
+
+\section{The local ramification}
+\begin{lemma}\label{ram}
+Each finite branch value of $\Phi$ outside $K_0$ has exactly two ramified points. They are interchanged by $\tau$ and have ramification index $g$. At some such value the different exponent at each of these two points is $g$.
+\end{lemma}
+\begin{proof}
+At any point of $C$ with all entries finite, ramification is equivalent to vanishing of the Jacobian determinant of $\mathbf H$. Any such point is generic over $K_0$ on a branch of some $C_j$, because its first $L$ row values are independent. The last row is nonconstant on every such branch, by~\eqref{a} and the shift for $j=L$, and by independence of its inputs for $j<L$ when $\ell\ge3$. For $\ell=2$ and $j=0$ this follows from the pole of $B'$ at a nonidentity $b$th root. Thus the value lies outside $K_0$. Lemmas~\ref{poles} and~\ref{images} give the assertion on the number of ramified points. At the generic point of $C_j$, all edge partials other than $F_z$ on row $j$ are nonzero. For $\ell\ge3$ this follows from the two different slopes and the free coordinates. For $\ell=2$ the other edge would require $(a-1)^2=qb^2$ or $a(a-1)=qb(b-1)$, impossible by the hypotheses. In particular $x_0$ is a local parameter up to translation.
+
+Write $R_i=F_z(x_i,x_{i+1})/F_w(x_i,x_{i+1})$ at noncritical rows. On the critical row put $z=x_j,w=x_{j+1}$ and
+\[
+ M=z^{a-1}w^b=(z+1)^{a-1}(w+1)^b,\qquad
+ Z_j=\frac{w(w+1)(z^E+z)}{(z+w)(z(z+1))^E}.
+\]
+The first nonconstant term of $F(z+\epsilon,w)$ has degree $E$ and coefficient $M(z^E+z)/(z(z+1))^E=Z_j F_w(z,w)$. Indeed $(a-1)/E$ is odd and $F_w(z,w)=M(z+w)/(w(w+1))$.
+
+Let $x_0$ vary by a local increment $T$. For $j<L$ the increments through $x_j$ have leading term of order one with coefficients given by successive products of the $R_i$. The increment of $x_{j+1}$ has leading term $Z_j(\prod_{i<j}R_i)^E T^E$. The remaining noncritical steps multiply this leading coefficient by the corresponding $R_i$. The final input $x_0^q$ varies by $T^q$. For $j=L$ all steps up to $x_L$ are noncritical and the same expansion is applied directly in the last row. Thus the order of the increment of $\Phi$ is $g$ unless $E=q$ and one of the following cancellations occurs.
+\begin{align*}
+ 1+Z_j\prod_{j<i\le L}R_i\prod_{i<j}R_i^q&=0 && (j<L),\\
+ 1+Z_L\left(\prod_{i<L}R_i\right)^q&=0 && (j=L).
+\end{align*}
+
+For $\ell\ge3$ these products of $R_i$ vary with a free intermediate coordinate. To check this, follow the noncritical path from just after row $j$ up to row $j$, using the $q$th powers after wrapping around. The two factors meeting at an intermediate vertex have, up to a factor independent of that vertex, product
+\[
+ \frac{(1+P^{a-1}V^b)(1+V^{a-1}W^b)}
+ {(1+P^a V^{b-1})(1+V^a W^{b-1})},
+\]
+where $P,V,W$ are the $p$-coordinates of three successive vertices, incorporating the indicated powers. The factors from $1+x_i$ telescope. If $a\ne b$, the lowest positive power in one of numerator and denominator is absent in the other. If $a=b$, the two coefficients in degree $a-1$ are $W^a$ and $P^a$. They differ since the neighbors are either independent or related by the critical edge with opposite exponents, up to Frobenius. This proves nonconstancy.
+
+For $\ell=2$ and $E=q$, use $z,w$ on the critical edge and $K'=F(w,z^q)$ on the next edge, with a $q$th power of that row if the critical edge is the last one. In both cases cancellation requires $F_w(w,z^q)+Z_jF_z(w,z^q)=0$. Multiplication by $(z+w)(z(z+1))^q$ gives
+\[
+ (z^q+w)z(z+1)
+ \big(z^{qb-1}w^a+(z+1)^{qb-1}(w+1)^a\big).
+\]
+The first factor cannot vanish identically by the opposite exponents in~\eqref{crit}, and the last would require $(qb-1)b=a(a-1)$, impossible. This proves the index assertion.
+
+It remains to produce a point of $C_L$ over the generic first $L$ rows, and to determine its different. On a branch of $C_L$ the reduced equation is
+\[
+ p(x_L)^{(a-1)/(rg)}p(x_0)^{qb/(rg)}=\zeta,\qquad \zeta^r=1.
+\]
+The kernel of the differentials of the first $L$ row functions is a line with $dx_L=(\prod_{i<L}R_i)dx_0$. This line is transverse to the displayed equation. If $E\ne q$, exactly one exponent is odd. If $E=q$, tangency would require
+\[
+ \prod_{i<L}R_i=\frac{x_L(x_L+1)}{x_0(x_0+1)} .
+\]
+For $\ell\ge3$ the free intermediate coordinate argument excludes this. For $\ell=2$ the identity
+\[
+ z(z+1)F_z(z,w)+w(w+1)F_w(z,w)=(z+w)F(z,w)
+\]
+excludes it, since $x_0+x_1$ and $F(x_0,x_1)$ are generically nonzero there by the parametrization of $C_L$ and $qb^2\ne a(a-1)$. Thus the projection to the first $L$ rows has full rank on the branch and is dominant. At such a point of $C$, $F_z(x_L,x_0^q)$ has order exactly $g$, the multiplicity of this reduced equation. Since $dx_L/dx_0$ is a unit, $d\Phi/dx_0$ also has order $g$, as claimed.
+\end{proof}
+
+
+\section{From ramification to one component}
+Let $G$ be the geometric monodromy group of $\Phi$ over $K(\Phi)$ and $H_f$ its normal subgroup generated by all inertia groups over finite branch values outside $K_0$. Call these the selected inertia groups. Sheets come in pairs under $\tau$. Every selected inertia group moves exactly $g$ pairs, acts transitively on this support and fixes both sheets in every other pair. Indeed its two nontrivial orbits correspond to the two ramified points, interchanged by $\tau$. The usual description of inertia orbits applies since the residue field is algebraically closed.
+
+\begin{lemma}
+$H_f$ is transitive on sheets.
+\end{lemma}
+\begin{proof}
+Otherwise the orbits would give an intermediate cover $C\to Y\to\mathbb P^1$, with $Y$ smooth projective and $Y\to\mathbb P^1$ of degree $d'>1$ unramified outside $\mathbb P^1(K_0)$. All ramification of $\Phi$ over this set occurs at the boundary by the proof of Lemma~\ref{ram}. If $d'=2$, the cover cannot ramify at infinity by the odd-order pole of $\Phi$. Riemann--Hurwitz then gives finite different degree at least two for the outer cover, implying $\Delta_*\ge 2N$ by transitivity of the different, impossible. For $d'\ge3$ the different degree of the outer cover is at least $2d'-2$, all over this set. Transitivity of the different in the tower would give
+\[
+ \Delta_\infty+\Delta_*\ge\frac{2N}{d'}(2d'-2)\ge\frac{4(2N)}3 ,
+\]
+contrary to Lemma~\ref{poles}.
+\end{proof}
+
+\begin{lemma}
+On its $g$ moved pairs each selected inertia group is doubly transitive.
+\end{lemma}
+\begin{proof}
+Use one ramified point and parameter $T$ from Lemma~\ref{ram}. Write the local map, with constant removed, as $f(T)$ and set $\delta=\ord_T f'(T)$. For $j=L$ we have $\delta=g$. For $j<L$ we have $\delta=E$. Indeed the preceding derivatives are units and at row $j$ the order of $F_z(z,w)$ along the curve is exactly $E$. In the expansion of $p(z)^{a-1}p(w)^b$ using the increment of $z$ as parameter, the coefficient in degree $E$ is
+\[
+ \frac1{(z(z+1))^E}+\frac{Z_j}{w(w+1)}
+ =\frac{w+z^E}{(z+w)(z(z+1))^E}\ne0 .
+\]
+The subsequent rows multiply the derivative by units. After a possible change of parameter the only nonconstant terms of $f(T)$ through degree $\delta$ have degrees that are powers of two. This follows at once from the index if $\delta=g$. If $j<L$ and $q<E$, the change in $x_L$ starts in degree $E$. The terms from varying $x_0^q$ alone in the final row could in principle include degrees $2q,3q,\ldots$ below $E$.
+
+ We therefore change parameter in this case by
+\[
+ \widetilde T^q=F(x_L,x_0^q+T^q)-F(x_L,x_0^q)
+\]
+where both entries on the right are frozen at the point. This is a valid parameter since the coefficient of $T^q$ is nonzero and $K$ is perfect. Now the only terms through degree $E$ have degrees $q$ and $E$. Use $T$ to denote the resulting parameter in all cases.
+
+As in~\cite{moving}, over the completed field of a chosen sheet the other $g-1$ local sheets are given by the positive-valuation roots of
+\[
+ \frac{f(T+W)-f(T)}W .
+\]
+The constant coefficient has valuation $\delta$ and the coefficient of $W^{g-1}$ is a unit. For $1<i<g$ the coefficient of $W^{i-1}$ has valuation at least $\delta+1-i$, since the powers of two contribute no mixed terms. These points are strictly above the segment joining the two specified endpoints, as $\delta\ge g$. The Newton polygon thus gives valuation $\delta/(g-1)$ for each such root. Its reduced denominator is $g-1$, forcing one orbit under the stabilizer of the chosen sheet. This proves double transitivity on the local sheets, hence on the moved pairs.
+\end{proof}
+
+\begin{lemma}\label{lift}
+$H_f$ is transitive on ordered sheets in distinct pairs.
+\end{lemma}
+\begin{proof}
+We include the lifting argument from~\cite{moving}. The supports on pairs are proper since $g<N$. They are connected by overlaps by transitivity. Adding successive intersecting supports that enlarge the union gives double transitivity on each union. Indeed the two groups together are transitive, and the stabilizer of a point in the old set outside the new one is transitive on the remainder since the two sets overlap.
+
+Choose binary labels within each pair. If the conclusion fails, the subgroup fixing two given pairs individually induces a proper subspace of $\F_2^2$ on their labels, invariant under exchange of the pairs. Hence it lies in the diagonal. Transport a fixed ordered pair of sheets from distinct pairs to all ordered pairs of distinct pairs $i,j$. The sum $s_{ij}$ of the transported labels is well-defined. Writing $\epsilon_i(h)$ for the label change from pair $i$ to pair $hi$ under $h$, we have
+\[
+ s_{hi,hj}=s_{ij}+\epsilon_i(h)+\epsilon_j(h).
+\]
+
+In the last step of the union let $A$ be the preceding union and $B_0$ the final support. The associated groups act doubly transitively on their respective sets of pairs, fixing all sheets outside those sets. For $t\notin A$, changing labels in $A$ by $s_{ti}$ makes its group preserve the labels by the displayed identity. Then the new $s_{ij}$ is constant inside $A$. For $t'\in A\setminus B_0$, the analogous change $s_{t'i}$ on $B_0$ is constant on the intersection. Subtract that constant throughout $B_0$, preserving the labeling on $A$ and making both groups preserve the labels. Together they act doubly transitively on the union, so $s_{ij}$ is now constant everywhere. Every element of $H_f$ therefore flips all labels or none. Each generating inertia group fixes some sheets and so preserves the labels, contradicting transitivity on sheets.
+\end{proof}
+
+\section{Conclusion of the proof}
+Over the generic target the solutions of $\mathbf H$ are the sheets just studied. Indeed the boundary of $C$ is finite over the coefficient field and cannot contribute at a transcendental final target value. The action of Lemma~\ref{lift} is still available over $K_0(c_0,\ldots,c_L)$ with $c_L$ the last target value, since the extension of constants to $K$ can only restrict the group. Orbits on ordered pairs in the geometric generic fiber correspond to components of $\mathbf H(x)=\mathbf H(y)$ dominating the target. Thus there is just one such component apart from $y=x$ and $y=\tau x$.
+
+Return to the original indices by the universal homeomorphism. The nontrivial dominant component is preserved by $D$, since this shift commutes with the original derivative map and preserves dominance and both trivial components. On that component the four columns
+\[
+ u,\quad u+\mathbf1,\quad v,\quad v+\mathbf1
+\]
+have distinct nonzero entries in every row generically. Both lists are generic. If equality held between coordinates in different pairs in a given row, transitivity on ordered sheets in different pairs would give equality also with the second sheet replaced by its translate, which is impossible. Moreover the sum of the first two ratios of monomial value to entry in row $i$ is $F_z(u_i,u_{i+k})\ne0$ generically.
+
+Divide all four columns row by row by the last column. Both the row sums and monomial sums still vanish, so the first three columns define a point of $U_3$ with the required nonzero determinants. This map commutes with $D$ and has a rational inverse because the sum of the first two normalized columns recovers $1/(v_i+1)$ in each row. The image closure in $U_3$ has dimension $\ell$, hence is a component by~\cite[Lemma 2]{templates}. 
+In fact every geometric component of $U_3$ arises from a dominant component by this procedure. The normalization is an isomorphism on the open set of list collisions with all four entries in each row nonzero and distinct and $F_z(u_i,u_{i+k})\ne0$. Its inverse is regular everywhere on $U_3$ by the distinctness condition and the row sum for $Q=1$. Projection to $v$ on this open is \'etale, since the Jacobian in $u$ is upper triangular with diagonal $F_z(u_i,u_{i+k})$. Consequently every component dominates the $v$-space, and hence the target of the derivative map. Both trivial components are excluded. This proves geometric integrality.
+
+For the numerical bound use the slightly larger open
+\[
+ F(u_i,u_{i+k})=F(v_i,v_{i+k}),\qquad
+ F_z(u_i,u_{i+k})(u_i+v_i)(1+u_i+v_i)\ne0\quad (0\le i<\ell).
+\]
+It still gives four distinct inputs even when some entries are binary. It is smooth of dimension $\ell$ by the same Jacobian argument, has a shift-stable component, and $D^\ell$ acts by squaring. Adjoin $2k$ extra coordinates by squaring for the two lists up through index $\ell+k-1$ and one variable per row to invert the nonzero product. This gives a closed affine complete intersection with $2k$ quadratics, $\ell$ equations of degree at most $H-1$ and $\ell$ of degree at most $H+1$, because the terms of degree $H$ cancel in $F$.
+
+Apply the compactly supported Betti estimate of~\cite[Section 3]{templates} for defining degrees $b_j$, namely
+\[
+ \ell+1+t^{-\ell}\prod_j\frac{b_j}{1-(b_j-1)t}.
+\]
+At $t=1/(2(H+1))$ the quadratic factors are at most $20/9$, and the remaining factors at most twice their degrees. This gives $B$ from Theorem~\ref{main}. The argument of~\cite[Proposition 4]{templates} applies to this smooth open and yields at least $2^n-B2^{n/2}$ fixed points of $D^n$ for $n\ge\ell$ coprime to $\ell$. Such lists come from elements of $\F_{2^n}$ by iterating the $2^{\ell^{-1}\bmod n}$ power, so the first row gives the required derivative collision. This proves Theorem~\ref{main}.\hfill$\square$
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, companion manuscript, \texttt{templates/templates.tex}.
+\bibitem{moving} F. Slaughter, \emph{A moving binary position}, companion manuscript, \texttt{moving/moving.tex}.
+\bibitem{secants} F. Slaughter, \emph{Small fields and stable components}, companion manuscript, \texttt{secants/secants.tex}.
+\end{thebibliography}
+\end{document}
+

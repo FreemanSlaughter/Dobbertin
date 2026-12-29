@@ -1,0 +1,169 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{The case of a power of two in the numerator}
+\label{sec:paired}
+
+\begin{theorem}\label{paired}
+For every odd $q>1$ and every $j\ge0$ the ratio
+\[
+                         1+\frac{2^j}{q}\theta
+\]
+has a shift-stable regular collision component.
+\end{theorem}
+
+The finite critical values used for $p>1$ disappear here. Instead we
+exhibit an irreducible curve in the four-point collision variety.
+A particular pair of points on that curve is related by the shift.
+Irreducibility comes from a rational map of the line with doubly
+transitive monodromy.
+
+Put $r=2^j$, $e=2r^2$, $m=q^2-e$ and $N=|m|$. We work over
+$k=\overline{\mathbb F}_2$. Choose $\alpha\in\mu_q\setminus\{1\}$
+and define
+\[
+       F(w)=w^q+(w+1)^q,\qquad G(w)=w^q+\alpha^e(w+1)^q,\qquad
+       R(w)=F(w)^m/G(w)^{q^2}.
+\]
+The polynomials $F,G$ have degrees $q-1,q$, respectively, and
+simple disjoint roots. Indeed use $w/(w+1)$ and oddness of $q$.
+The map $R$ is separable since
+\[
+       \frac{R'}{R}=
+       \frac{(1+\alpha^e)w^{q-1}(w+1)^{q-1}}{FG}.
+\]
+
+\begin{lemma}\label{doublepair}
+The geometric monodromy of $R$ is doubly transitive.
+\end{lemma}
+\begin{proof}
+Write $L=q^2+(q-1)e$. We have $\gcd(q,N)=\gcd(q,L)=\gcd(N,L)=1$,
+using $L=q^3-(q-1)m$. All three integers are odd. We prove
+primitivity by excluding a nontrivial decomposition $R=A\circ B$.
+Indeed intermediate fields correspond to blocks, and are rational
+by L\"uroth's theorem. Write $a=\deg A$ and $b=\deg B$.
+
+Suppose first that $m>0$. Here $\deg R=q^3$. The fiber over zero
+consists of infinity of index $L$ and $q-1$ points of index $N$.
+If infinity is alone above its image by $B$, then $b$ divides
+both $L$ and $q^3$, so $b=1$. Otherwise its image is unramified
+for $A$ by coprimality of $N,L$. Thus $b=L+sN$ for some
+$s\ge1$. Since $ab=L+(q-1)N$ and $\gcd(b,N)=1$,
+$a\equiv1\bmod N$. But $(N+1)L>q^3$ by $L>q-1$, so $a=1$.
+
+A tame generator at zero raised to the $N$th power gives an $L$-cycle
+fixing every other letter. For clarity, in a primitive group any
+single nontrivial cycle with a fixed point implies double transitivity.
+Choose a maximal proper subset containing the support of the cycle
+on which the pointwise stabilizer of the complement is transitive.
+Two overlapping distinct translates must cover all letters by
+maximality, since together their stabilizers act transitively on
+the union. Such translates exist by primitivity. The subset
+therefore has size greater than half the degree, so all translates
+intersect. Their complements are then disjoint or equal, hence
+singletons by primitivity. This proves the assertion.
+
+If $m<0$ use $1/R=F^N G^{q^2}$, a polynomial of degree $L$.
+The same argument with intermediate fields applies. The zero fiber
+has $q-1$ points of index $N$ and $q$ points of index $q^2$.
+Consider the partition into fibers of $B$. A fiber consisting
+entirely of one type is unramified for $B$, since all the local
+indices for $B$ there agree, divide either $N$ or $q^2$, and divide
+$b$ which is coprime to both. Thus it contains $b$ points. If every
+fiber is of this type, $b$ divides $q-1$ and $q$, forcing $b=1$.
+In a mixed fiber its image is unramified for $A$ and
+$b=sN+tq^2$ for positive counts $s,t$. Thus $b\ge e>q$, excluding
+any pure fiber. The counts $s,t$ agree across all the mixed fibers,
+since $s$ is determined modulo $q^2$ and $1\le s\le q-1$. The number
+of fibers divides both $q-1$ and $q$, so it is one and $a=1$.
+
+This primitive group contains a full cycle from tame inertia at
+infinity. The classical Burnside--Schur theorem on primitive groups
+with a regular cyclic subgroup gives double transitivity unless the
+degree is prime and the group embeds in the affine group of that
+prime field. We recall, for example, the full-cycle classification
+in G.\ A.\ Jones, \emph{Primitive permutation groups containing a cycle},
+Bull.\ Austral.\ Math.\ Soc.\ \textbf{89} (2014), 159--165,
+Theorem 1.2. Tame inertia at zero has cycles of lengths $N$ and
+$q^2$, both greater than one since $N=e-q^2\equiv7\bmod8$.
+These unequal lengths exclude the affine alternative, where a
+fixed-point-free element is a translation.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{paired}]
+Use coordinates $(x,y)$ with $y=y_0^r$ as before. For four points,
+write $x,y$ also for their four coordinate lists. The equations are
+\[
+          \sum x_i^q=\sum y_i^q=\sum x_i^q y_i
+                        =\sum y_i^q x_i^e=0 .
+\]
+The change from $y_0$ to $y$ preserves the underlying geometric
+space up to a universal homeomorphism. In these coordinates the
+one-step shift sends $(x,y)$ to $(y^{1/r},x^{2r})$ entry by entry.
+The two lists may each be scaled by a nonzero constant. Such scalings
+preserve every component, by connectedness of the scaling torus.
+
+For $t\ne0$ take
+\[
+       x=(1,\alpha,t,\alpha t),\qquad
+       y=(w,w+1,z/t^q,(z+1)/t^q).
+\]
+The first and third equations hold identically. The others say
+\begin{equation}\label{paircurve}
+       F(z)=t^{q^2}F(w),\qquad
+       G(z)=t^m G(w).
+\end{equation}
+On the open where the four polynomial values are nonzero and $z\ne w$,
+these equations define an irreducible curve. In fact the equation
+$R(z)=R(w)$ off the diagonal is irreducible by
+Lemma~\ref{doublepair}, since the stabilizer of a generic sheet
+acts transitively on the remaining sheets. The value of $t$ is
+recovered uniquely and rationally by $\gcd(q^2,m)=1$.
+
+Suppose $N>1$. The closure of this irreducible curve contains
+\[
+       w=z=1/(1+\gamma),\qquad
+       \gamma\in\mu_q\setminus\{1\},\qquad t\in\mu_N\setminus\{1\}.
+\]
+Indeed $F(w)=F(z)=0$ and $G(w)=G(z)\ne0$. In~\eqref{paircurve}
+the first equation has nonzero $z$-derivative and zero $t$-derivative
+there. The second has nonzero $t$-derivative by oddness of $m$.
+Thus $w$ is a local parameter, and $dz/dw=t^{q^2}\ne1$ since
+$\gcd(q,N)=1$. In particular the generic point on this branch belongs
+to the off-diagonal open.
+
+Up to rescaling the lists, these points have
+\[
+      x=(1,\alpha,t,\alpha t),\qquad
+      y=(1,\gamma,t^{-q},\gamma t^{-q}).
+\]
+All four entries in each list are distinct by coprimality. Also
+the slopes in the two rows are $y$ and $x^{2r}$. This gives points
+of the smooth collision open of~\cite{periods}, after dividing by
+the fourth point. Choose $\gamma=\alpha^r$. The shift then gives
+another such point on the same curve, with parameters determined by
+\[
+              (t')^r=t^{-q},\qquad \gamma'=\alpha^{2r}.
+\]
+In fact $(t')^{-q}=t^{2r}$ since $t^{q^2}=t^e$. Neither $t'$
+nor $\gamma'$ is one. Thus both points lie on the same irreducible
+component of the smooth collision open. Since each belongs to exactly
+one component, the shift preserves this component.
+
+If $N=1$ we must have $q=3$ and $e=8$, since $q^2+1$ is two modulo
+eight and $(q-1)(q+1)$ can be a power of two only for $q=3$.
+For completeness the following two regular collisions suffice.
+In the field with modulus $X^n+f$ encode a polynomial by the integer
+with its constant coefficient in the low bit. The last column is the
+common derivative at $x$ and $y$ in direction one for the exponent
+$d=(3+2\cdot 2^{(n+1)/2})/3\bmod (2^n-1)$.
+\[
+ \begin{array}{c|c|c|rr|r}
+  n&f&d&x&y&\text{value}\\\hline
+  11&X^2+1&726&58&88&1859\\
+  13&X^4+X^3+X+1&5547&236&326&6790
+ \end{array}
+\]
+Here $\gcd(d-1,2^n-1)=1$, so the slopes are distinct. The product
+$11\cdot13=143$ exceeds the bound
+$(9^2+2\cdot6^2-1)/2=76$ on the unordered degree
+of~\cite{projective}, giving stability by~\cite{periods}.
+\end{proof}

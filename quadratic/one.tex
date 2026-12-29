@@ -1,0 +1,83 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Multiplicity when the common odd part is one}
+
+\begin{theorem}\label{onecritical}
+Theorem~\ref{repeatedthird} remains valid for $|m_2|=1$ except
+possibly when
+\[
+     \frac P Q=\frac{L+2^j\theta}{1+2^j\theta},\qquad
+     L=\frac{U^{2i+1}+1}{U+1},\qquad
+     U=2^u,\quad u\ge2,\quad i\ge1.
+\]
+In this last family each invariant occurs on $U(U-1)$ critical rows.
+\end{theorem}
+\begin{proof}
+Keep the notation of Theorem~\ref{repeatedthird}. Now $B=1$,
+$g=q$, $L=1-(e-1)r/q$ and $[L-1]_2=U$. All the geometric
+arguments there still apply. Indeed $L\ne1$ and $L\ne0$,
+the three binomial directions are independent in pairs,
+and the toric comparison for $R>D_0$ would imply $0<L<1$,
+so that case does not occur. It suffices to prove $D=1$
+outside the stated exception.
+
+The proof of Lemma~\ref{repk} at $w=0$ and $w=1$ applies.
+Thus $D=1$ for $L<0$. For $L>0$ use $v=w/(1+w)$, and put
+\[
+  F_l(v)=v^l+(1+v)^l,\quad Z=v+v^U,\quad
+  K=\frac{Z^{U+1}}{(v(v+1))^U},\quad x=v(v+1).
+\]
+Then $F=F_L$. The point $x=0$ is unramified over the common
+field $k(F,K)$, since $K$ has a simple zero there.
+All its companions must be other zeros of $K$, of index $U+1$
+over that field. Consequently $D\equiv 1\bmod U+1$ and
+$D$ divides $U(U-1)/2$, the degree of $K$ in $x$.
+The complementary divisor is also congruent to one modulo
+$U+1$. They cannot both exceed one. If $D>1$ then $U\ge4$
+and $F\in k(K)$.
+
+We now classify all odd $L>1$ with $F_L\in k(K)$, allowing
+$[L-1]_2$ to vary during induction. Comparing degrees shows
+$U(U-1)\mid L-1$. Write $L=1+Uh$ with $h>0$. Since $K'=F_{U-1}^U$
+and $K/K'=Z$ (derivatives in $v$), the functions
+\[
+    H=\frac{F_h}{F_{U-1}},\qquad F_{h+1}
+\]
+also belong to $k(K)$. Indeed $H^U=F'/K'$ and
+$F_{h+1}^U=F+Z F'$, and $k(v)/k(K)$ is separable.
+In fact $h$ is odd. Otherwise $F_h$ vanishes to order at least
+two at each $a\in\F_U\setminus\F_2$, by $U-1\mid h$,
+whereas $F_{U-1}$ has simple zeros there. This would give
+$H(a)=0\ne H(0)=1$ at two zeros of $K$.
+Write $h+1=2^c l$ with $l$ odd. Then $F_l\in k(K)$.
+Comparing polynomial degrees in $v$ shows that $U-1$ divides
+both $h$ and $l-1$ (including $l=1$). Thus $2^c\equiv1\bmod U-1$
+and $2^c\ge U$.
+
+Use the identity
+\[
+              ZH=v^{h+1}+v F_{h+1}.
+\]
+If $2^c>U$, then $H+1$ has order $U-1$ at zero. At any
+$a\in\F_U\setminus\F_2$ the numerator of
+\[
+          H+1=(v^{h+1}+v^U+v(F_{h+1}+1))/Z
+\]
+also has order exactly $U$, by $U-1\mid h$ and the $2^c$th
+powers. Thus $H+1$ has order $U-1$ there as well, impossible
+for a rational function of $K$ since the zero orders of $K$
+at these two points are $1,U+1$ respectively.
+
+Hence $2^c=U$. Write $F_l=g_0(K)$. Using
+$v^l+vF_l=v(v+1)F_l'$ in the identity for $ZH$ gives
+\[
+          H=F_l^U+K^{U-1}g_0'(K)^U .
+\]
+Conversely for any odd $l$ with $F_l\in k(K)$ this identity
+makes $H$ a function of $K$, so $F_L=F_l^{U^2}+K H^U$
+also belongs to $k(K)$. Thus the possible indices are generated
+from $l=1$ by the recursion $L=1-U+U^2 l$. These are precisely
+the displayed indices. For them $k(F,K)=k(K)$, so each
+invariant occurs on $U(U-1)$ ordered rows, and the number of
+different invariant values is $(L-1)/(U(U-1))$.
+Finally the ratio is $1+(L-1)/(1+2^j\theta)$ by the definition of $L$.
+\end{proof}

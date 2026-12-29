@@ -1,0 +1,91 @@
+\section{Separation from the shifted critical curves}
+\label{sec:directions}
+
+\begin{theorem}\label{directions}
+Condition 3 may be omitted from Theorems~\ref{test}, \ref{sharp} and~\ref{goldexception}.
+\end{theorem}
+\begin{proof}
+Its only use is to distinguish the image of $C_1$ from those of
+components of $t^{P-Q}=1$. Throughout, the $|m_i|$ are pairwise
+distinct and greater than one. Write $B=\overline{\Phi(C_1)}$.
+The curve $B$ has at least four order directions by the primitive
+roots argument of Theorem~\ref{sharp}. It cannot equal $D(B)$.
+Otherwise the degree of $D$ on $B$ would have square two, since
+$D^2$ squares the two coordinates and this has degree two on a
+curve over the perfect field $k$.
+
+Suppose that $B=D(B')$ where $B'$ is the image closure of a
+different component $C'$ of $t^{\theta(P-Q)}=1$. Put
+$g_P=\gcd(a,b)$ and $g_Q=\gcd(c,d)$. On $C'$ the third binomial
+cannot vanish together with the first. Indeed a common zero
+satisfies $t^P=t^{\theta P}=t^{\theta Q}=1$. The kernel of these
+three characters has order $g_P$ by the gcd of the three minors.
+For detail, each prime dividing $\gcd(A,E,2\Delta)$ is prime to $C$ by
+primitivity, and the identities $Ca=cE-2d\Delta$,
+$Cb=dE-c\Delta$ give
+$\gcd(A,E,2\Delta)=g_P$ since $A,E$ are odd. Also $g_P$ is
+coprime to $h=\gcd(a-c,2(b-d))$ by primitivity. Thus the point
+must lie in $C_1$, since the component group is killed by $h$.
+The same argument with $P,Q$ exchanged excludes the second and
+third binomials vanishing together.
+
+Consequently all directions on $B'$ come from
+\[
+                      l_1,\quad l_2,\quad l_3,\quad l_1+l_2 .
+\]
+Here we have used that the orders at zero and infinity, when
+nonzero, are parallel to a singleton. Since $\mathcal T$ carries
+the directions of $B'$ bijectively onto those of $B$, all four
+listed directions must occur. The transformation $\mathcal T$
+also carries the directions of $B$ onto those of $B'$, as
+$\mathcal T^2=2I$. It never sends a singleton direction to a
+singleton direction. Indeed it has no rational eigenline, and
+the determinants $\det(\mathcal T R_i,R_j)$ for
+$(i,j)=(1,2),(1,3),(2,3)$ have absolute values $2|E|$,
+$2|\Delta|$, $2|\Delta|$.
+
+Thus $B$ has at most one singleton direction. The index $k$ with
+largest $|m_k|$ does give a singleton at a primitive root. Each
+of the two other absolute values must divide some larger one,
+hence both divide $|m_k|$. If $k=1$, the overlap of the first
+two binomials on $C'$ and $|m_2|\mid |m_1|$ imply that every zero
+of the second there is also a zero of the first. Indeed their root
+sets are cosets of the corresponding groups of roots of unity.
+The singleton direction $l_2$ on $B'$ would then have to come from
+zero or infinity. This would give the same singleton direction
+on $B$, since these orders are independent of the translate,
+contrary to uniqueness. The case $k=2$ is symmetric.
+
+It follows that $k=3$. Now $\mathcal T R_3=R_1+R_2$ must be parallel
+to $l_1+l_2$, the only nonsingleton direction on $B'$. Thus
+$[n_1]_2=[n_2]_2=v$, say, and put $z=[n_3]_2$. The full sum $W$
+on $B$ has direction different from $l_3$, so
+\[
+                   \mathcal T W=2vR_3+z(R_1+R_2)
+\]
+must be parallel to a singleton on $B'$. It cannot be parallel
+to $R_3$ since $R_3$ and $\mathcal T R_3$ are independent.
+Parallelism with $R_1$ or $R_2$ would give
+$z^2m_3=2v^2m_2$ or $z^2m_3=2v^2m_1$, respectively, by
+$\sum_i m_i l_i=0$. The two sides have opposite parities of their
+$2$-adic valuations. This contradiction proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{finaltest}
+Assume that the $n_i$ are nonzero, the $|m_i|$ are pairwise
+distinct and exceed one, and the extra-pair exception in
+Theorem~\ref{goldexception} does not occur. If at least one of
+\[
+               N_*>1,\qquad
+               \min([E-C]_2,2[\Delta]_2^2)>2
+\]
+holds, then the ratio is stable.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{directions} uses only the assumptions
+on $n_i$ and $|m_i|$. Thus no determinant test is required.
+The other separation and local calculations of
+Theorem~\ref{goldexception} use $N_*>1$ only at the very end,
+to exclude a block of size two. The second inequality already
+precludes such a block by Lemma~\ref{inertia}.
+\end{proof}

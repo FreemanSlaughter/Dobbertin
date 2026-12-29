@@ -1,0 +1,88 @@
+\begin{corollary}\label{lower}
+For every primitive irrational quadratic ratio,
+\[
+               \frac23 H^2\le d_Y\le 4H^2.
+\]
+The lower constant is attained at $3-\theta$. The upper constant is asymptotically attained at $1-2^j\theta$ as $j\to\infty$ by Theorem~\ref{degree}. The geometric collision
+space $V$ is empty precisely for $1+\theta$ and its reciprocal. They
+have $d_Y=2$. All other classes have $d_Y\ge6$.
+\end{corollary}
+\begin{proof}
+Write $m=\min(E^2,2\Delta^2)$, so $H^2=m+|AC|$.
+Negative ratios already satisfy the bounds and $d_Y\ge6$ by
+Theorem~\ref{degree}. Suppose the ratio is positive. Put
+$g_P=\gcd(a,b)$, $g_Q=\gcd(c,d)$, $g_*=g_Pg_Q$ and
+\[
+ A_0=A/g_P^2,\quad C_0=C/g_Q^2,\quad
+ E_0=E/g_*,\quad \Delta_0=\Delta/g_*.
+\]
+The four quantities are integers.
+
+In the original row order, either triple containing rows $1,2$ has
+index $g_P$. Indeed the index is $\gcd(A,E,\Delta)$ since $A$ is odd.
+It is prime to $C$ by primitivity and divides both $Ca$ and $Cb$
+by $Ca=cE-2d\Delta$, $Cb=dE-c\Delta$. Conversely $g_P$ divides
+this gcd. Similarly either triple containing $3,4$ has index $g_Q$.
+Only one point lies on all four binomial curves. At a point on just
+two curves of odd determinant the crossing is transverse and contributes
+the absolute complementary minor for $w$ in the open cone of the two
+$r$ vectors, by Theorem~\ref{exactformula} and the explicit columns
+of the relation basis.
+
+If $H^2=E^2$, choose $w$ generic in the cone for rows $1,4$.
+The number of points on these two curves alone is
+$|E|-g_P-g_Q+1$. Thus
+\[
+ d_Y\ge |E|(|E|-g_P-g_Q+1)
+ \ge E^2(1-1/|E_0|)\ge 2H^2/3,
+\]
+using $g_P+g_Q-1\le g_*$ and the fact that $|E_0|$ is odd and
+greater than $\sqrt2|\Delta_0|$.
+
+Suppose $H^2=2\Delta^2$. Order the rows by angle as in the proof of
+Theorem~\ref{degree}, permuting the $r_i$ with them. On the cone of
+functionals negative on the first two and positive on the last two,
+$L$ is linear of absolute determinant $m$. Indeed its matrix is a
+sum of the first two outer products $r_i u_i^{\mathsf T}$ in column
+notation, giving the product of the corresponding two-row minors in
+the two lists. These are complementary absolute minors of the $u$
+list, with product $m$ in this order. Since
+$\sum_i r_i u_i^{\mathsf T}=0$, we have $L(-v)=L(v)$.
+Choose generic $w$ in the image of this cone, so two opposite cones
+contribute $m$ each to $B_w$.
+
+This image lies in the positive cone of $r_2,r_3$. In fact, on its
+two boundary rays the images are positive multiples of $-r_1$ and
+$-r_4$, respectively, by the formula for $L$ and its evenness.
+Both vectors are positive combinations of $r_2,r_3$ by the signs of
+the complementary minors. Explicitly the determinants of the $r$
+pairs in order $12,13,14,23,24,34$ have signs $+,-,+,+,-,+$
+up to simultaneous reversal, since all increasing $u$ minors are
+positive.
+
+Let $N$ be the absolute norm belonging to the inner pair $2,3$,
+and $g$ its coefficient gcd. There are $N-2g+1$ points on this pair
+alone. Consequently the same choice of $w$ gives
+\[
+          d_Y\ge 2m+|AC|(1-(2g-1)/N).
+\]
+If $N/g^2>1$ this odd integer is at least seven by reduction modulo
+eight. Since $2g-1\le g^2$, this proves the claimed bound.
+Otherwise the inner normalized norm has absolute value one. We are
+done if $2m\ge 2H^2/3$. In the remaining case
+$2\Delta_0^2-3E_0^2>0$ is congruent to $5$ or $7$ modulo eight,
+so it is at least five. Choose $w$ anew for the outer pair alone.
+The same pure intersection count for that pair, whose normalized
+absolute norm is $|A_0 C_0|$, gives
+\[
+ d_Y\ge |AC|\bigl(1-1/|A_0 C_0|\bigr)
+ =g_*^2(2\Delta_0^2-E_0^2-1)>2H^2/3.
+\]
+
+At $3-\theta$ Theorem~\ref{exactformula} gives $d_Y=6$ and $H^2=9$.
+For $d_Y<6$, evenness forces $H^2\le6$, hence $|E|=|\Delta|=1$.
+The two positive ratios are $1+\theta$ and $\theta-1$, with degree
+two by Theorem~\ref{degree}. Finally $V$ is nonempty exactly when
+the generic ordered sheets admit a pair that is neither equal nor
+reversed, equivalently $d_Y>2$, by~\cite{periods}.
+\end{proof}

@@ -1,0 +1,43 @@
+\section{The reversed negative offset}\label{sec:reverse-negative}
+
+The same conclusion holds for $P=1-rT^u$, $Q=1$, with $r\ge3$ odd, $\ell\ge2$ and $\gcd(u,\ell)=1$. In the reordered indexing the derivative is now $H_i(z)=F_{z_i}(z_{i+1})$, with $z_{L+1}=z_0^U$. Prescribe $H_i=b_i^U$ for $1\le i\le L$ with independent $b_i$, and write $X=z_0$. Solving backwards gives
+\[
+ S=R_{b_1}\circ\cdots\circ R_{b_L},\qquad z_1=S(X)^U,\qquad
+ \Phi(X)=F_X(S(X)^U)=\phi(X^2+X).
+\]
+As before the change of target parameters is purely inseparable. A zero denominator of a recursion row would prescribe a constant parameter, and input values at an intermediate pole propagate to infinity and cannot give a generic solution. Translation by one exchanges the two sheets over each letter of the quotient.
+
+At $X=0,1$ the order of pole in $\Phi$ is $a=U r^\ell-1$. Indeed $S$ has order $r^L$ at zero and $X/S(X)^{Ur}$ is the singular term. All other poles are finite, with orders $U r^j$, $1\le j\le L$, by counting nonbinary points first reaching a binary value. At the first such step the new preimages are simple, since $R_c(Z)=0$ has the additional roots $(Z+1)^r=1/c$, simple and transcendental over the preceding parameters. The preimages of one are translates. Each subsequent step multiplies the multiplicity by $r$. Infinity is a zero, since $S$ has pole order $(r+1)^L$. Thus $\Phi$ is separable and the translation quotient has degree
+\[
+ N=2^L U r^\ell-1,
+\]
+counting the zeros of $S$ and $S+1$ and subtracting one at each binary input before dividing by two. It has one pole of odd order $a$ and every other pole order is prime to $a$.
+
+The enlarged group preserving each ordered-pair orbit contains a single $a$-cycle on the base, acting on the binary cluster. Indeed fix any sheet $Y$ approaching another pole of order $m$. Over the Laurent series field of its local parameter $w$, with algebraically closed coefficients, the increments near zero have leading terms $\xi C w^{m/a}$ with $C\ne0$ and $\xi^a=1$. They lift uniquely by Hensel's lemma, and the conjugates of $w^{1/a}$ give a full cyclic rotation since $\gcd(m,a)=1$. A fixed primitive rotation can therefore be realized fixing any specified sheet outside the cluster, as in Section~\ref{sec:rotation}.
+
+Apply the proof of Lemma~\ref{lem:specialcycle} in this enlarged group. The $J$-orbit containing the exceptional cycle has size $b_*>a$, since $a\nmid N$ by $N\equiv 2^L-1\bmod a$ and $a>2^L-1$. This orbit is preserved by inertia at the pole, so $U r\mid b_*-a$. As each maximal proper part has size dividing $a$, the number of fixed parts of an inducing cycle is at least $Ur\ge6$. The same primitive cycle and lifting arguments yield the invariant ordered-pair orbit.
+
+In the passage back to $U_3$, equality up to translation in one row propagates backwards, and the difference of the two slopes in the first translation pair in an original row $i$ is $z_{i+u}^{-r}+(z_{i+u}+1)^{-r}$, nonzero generically. Thus the orbit again gives a shift-stable component.
+
+\section{A uniform bound in both directions}
+Put $h_j(Z)=Z^j+(Z+1)^j$. In the original indexing let $(Z_i,c_i)=(z_i,z_{i+u})$ for $T^u-r$ and $(Z_i,c_i)=(z_{i+u},z_i)$ for $1-rT^u$. Use $(W_i,d_i)$ for a second list $w$. Write
+\[
+ H_i(z)=\frac{Z_i^r+c_i h_r(Z_i)}{(Z_i(Z_i+1))^r},\qquad
+ L_i=\begin{cases}
+ Z_i^{r+1}+c_i h_{r+1}(Z_i),&P=T^u-r,\\
+ h_r(Z_i),&P=1-rT^u.
+ \end{cases}
+\]
+Use the direct equations $H_i(z)=H_i(w)$ with denominators cleared and the open conditions
+\[
+ Z_i(Z_i+1)W_i(W_i+1)L_i\cdot(z_i+w_i)(1+z_i+w_i)\ne0.
+\]
+The Jacobian in the $z$ variables is upper triangular with nonzero diagonal, since $L_i$ is the numerator of $\partial H_i/\partial z_i$. This smooth open of dimension $\ell$ contains the shift-stable component furnished by the generic ordered-pair construction.
+
+Set $M=3r+2$. Adjoining $2u$ additional coordinates by squaring and inverting each displayed product yields a closed affine complete intersection with $2u$ quadratics and $2\ell$ other equations of degree at most $M$. Indeed the cleared derivative equations have degree at most $3r$ and the inverse equations at most $r+8\le M$. The Betti and shift estimate of~\cite{templates} with evaluation parameter $1/(2M)$ then gives the sufficient condition for a collision
+\[
+ 2^n>B^2,\qquad B=\ell+1+(8M^3)^\ell(20/9)^{2u},
+ \qquad \gcd(n,\ell)=1,\quad n\ge\ell .
+\]
+The open and its equations are defined over $\F_2$ and preserved by shift because the next row after a full turn is obtained by squaring. The first fixed-point row gives the desired collision, since it is the equality of the derivatives at $z_0$ and $w_0$, with $z_0+w_0$ neither zero nor one. Indeed each list in a $D^n$-fixed point is generated from its first entry by iterating the $2^{\ell^{-1}\bmod n}$ power, with first entry in $\F_{2^n}$. This proves Theorem~\ref{thm:negative-offset}.\hfill$\square$
+

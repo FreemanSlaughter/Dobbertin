@@ -1,0 +1,294 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{The remaining equal first two rows}
+\label{sec:unitrepeat}
+
+\begin{theorem}\label{unitrepeat}
+Suppose the $n_i$ are nonzero and $m_1=m_2$ with $|m_1|=1$.
+After inversion if necessary, write
+\[
+           \frac P Q=\frac{b_*+TW\theta}{b_*+T\theta},
+               \qquad b_*\text{ odd},\quad
+        T,W\text{ powers of two},\quad W>1
+\]
+as in Theorem~\ref{repeat}. The ratio is stable unless
+$b_*=1$ and $W=2T^2$, in which case it is a Kasami ratio.
+\end{theorem}
+
+We first dispose of $b_*=1$. For $T=2^i,W=2^k$ the exponent
+is a ratio of Gold powers with indices
+$a'=(n+1)/2+i$ and $a'+k$. For sufficiently large prime $n$
+the denominator is a unit and the indices are nonzero modulo $n$.
+By~\cite{gold} APN requires one index to be congruent to plus
+or minus three times the other. For all sufficiently large primes
+the only possibility is $k=2i+1$, by multiplying the congruences
+by two and comparing the positive integers $2i+1$ and $2i+1+2k$.
+In that case the ratio is $1-T\theta+2T^2$. Otherwise the
+product bound for bad prime degrees in~\cite{periods} forces
+stability.
+
+For the rest of the proof put $b=b_*$, so that $b\ne1$.
+We shall use the local invariant on a critical image having only
+one order direction. An examination of boundary corners and a
+comparison of rational functions will replace the former tests.
+
+\subsection{A critical image with one constant coordinate}
+Use the presentation and coordinates of Theorem~\ref{repeat} with
+$r=1$, so $P_*=b+TW\theta$, $Q_*=b+T\theta$.
+On the component $x=\xi$, $\xi^{W-1}=1$, choose the unique
+$\lambda\in\mu_{W-1}$ with $\lambda^T=\xi^b$. Put
+\[
+    v=\lambda y,\quad z=\frac{v}{1+v},\quad
+    \rho=\xi^{2T}\lambda^{-b},\quad
+    P_\rho(z)=(1+z)^b+\rho z^b .
+\]
+Here $P_\rho$ is a rational function, unrelated to the character
+$P$. The formulas of Theorem~\ref{repeat} become
+\[
+       (\Phi_*)_1=P_\rho(z)^{-T(W-1)},\qquad
+       (\Phi_*)_2=1 .
+\]
+Each $P_\rho$ has nonzero derivative since $b$ is odd and different
+from one. For $\rho=1$ the component in the primitive torus is
+$C_1$. Indeed $(\xi,\lambda^{-1})$ is then in the kernel of all
+four monomials. The parameter $z$ is birational on each such
+component, since on a fixed $x$ the exponents $T,b$ on $y$ are
+coprime. In particular on $C_1$ reversal acts by $z\mapsto z+1$.
+The shift makes all images of the first critical locus vertical
+in the target of $\Phi_*$, so none can compete with $C_1$.
+Both target coordinates $A',B'$ on the normalized line problem
+of Lemma~\ref{inertia} are nonconstant along a lift of this
+image, since $(A')^{2T}(B')^b=1$ and the lift maps to a curve.
+
+\paragraph{Boundary.}
+No boundary branch maps to the generic horizontal value above.
+We can check this upstairs on the parameter torus of $P_*,Q_*$,
+since the isogeny of tori is finite. Use the resolution of
+Lemma~\ref{boundary} with the four row labels
+\[
+             (b,2T),\quad(T,b),\quad(-b,-2TW),\quad(-TW,-b).
+\]
+These are the corresponding orders of the two functions $\Phi_*$
+on the strict binomial transforms. In particular no such label
+is horizontal. On any zero-label toric divisor we may assume that
+all four character rows pair nonnegatively with its ray. Indeed
+any negative subset must have size at least three, by pairwise
+independence of the labels, and inversion interchanges positive
+and negative pairings without changing the label. In this
+orientation at most one perpendicular row contributes, so the
+restriction is constant or has a nonhorizontal order direction.
+
+In the torus there are no points on exactly three binomial curves.
+Indeed any triple of character rows generates the same lattice
+as all four. For the primitive presentation this follows from
+$g_P=g_Q=1$ and the minors, and changing by $L$ carries both
+lattices to their images. At fourfold points all exceptional
+labels are positive combinations of the first plus third and
+the second plus fourth labels, the former vertical and the latter
+horizontal. They are nonzero and nonhorizontal. Over an exact
+double point exceptional labels are positive multiples of the
+sum of the two initial labels.
+
+At a corner, specialization to the generic horizontal curve
+requires two opposite horizontal labels or two zero labels, as
+in Lemma~\ref{boundary}. Two zero labels give a constant value.
+Over a double point the exceptional labels cannot point in
+opposite directions. For two adjacent toric rays in the resolved
+fan, the label map between them is linear, using the subset of
+rows pairing negatively with an interior ray. If both labels
+were horizontal, the sum of the character rows in that subset,
+weighted by the second coordinates of their labels, would vanish.
+A nonempty proper subset cannot have this property. All weights
+are nonzero, any two rows are independent, and the full weighted
+sum is zero. Both the empty and full subsets give two zero labels.
+This proves the boundary claim.
+
+\subsection{Three rational functions}
+Put $m=2T^2$ and $M=mW$. These notations are local to this
+section. Here $J=T$ and $U=m$ in Lemma~\ref{inertia}, since
+$[h_0]_2=T$ and $h=2h_0$. At the ramified points
+\[
+ X=z^T,\qquad Z=z^{TW},\qquad Y=\rho z^b/P_\rho(z).
+\]
+Although $Z=X^W$, the coefficients of that lemma are still
+nonzero. Indeed $X\ne Z$, $Y\ne z$ and $Y\ne z^M$, by $b\ne1$
+and oddness of $b$ (compare the monomials after applying $p$).
+Thus each row has $m$ sheets, and the invariant for the change
+in $B'$ divided by its value at the branch is
+\[
+          I=\frac{(Y+z^M)^{m+1}(z+Y)^m}
+                   {(Y(Y+1))^m(z^W+z)^m}.
+\]
+
+Suppose there is a competing row with the same invariant as a
+row on $C_1$, over the same target value. The two values of
+$P_\rho$ agree up to a constant in $\mu_{W-1}$. Work in a common
+finite separable extension of the field generated by one such
+value, which is possible by the nonzero derivatives. Equality of
+$I$ implies equality of two further rational functions
+\[
+       K=\frac{d\log P_\rho}{d\log I},\qquad
+       H=\frac{I}{K^m}.
+\]
+Write $u=z(1+z)$ and $V=\rho z^b+z^M P_\rho$. Since
+$Y'=Y(Y+1)/u$ and $d\log I=dY/(Y+z^M)$, direct substitution gives
+\[
+                K=\frac{P_\rho' V}{\rho u^{b-1}},
+        \qquad H=\frac{V}{P_\rho(z^W+z)^m}
+                  =\frac{Y+z^M}{(z^W+z)^m}.
+\]
+For a positive integer $d$ let $L_d(u)=z^d+(1+z)^d$.
+It has degree $(d-[d]_2)/2$ as a polynomial in $u$. Indeed it
+is invariant under $z\mapsto z+1$ and the degree in $z$ follows
+by first removing the two-part of $d$. Write $S_W(u)=z^W+z$,
+also a polynomial in $u$, equal to $\sum_{2^j<W}u^{2^j}$ with
+$j\ge0$. On the component $\rho=1$ all three rational functions
+$P_1,K,H$ belong to $k(u)$.
+
+\subsection{Separation for positive exponents}
+We first show
+\[
+                         k(P_1,K,H)=k(u)
+\]
+except possibly for $b=m+1$, $W=2$. Here $P_1=L_b$ has degree
+$(b-1)/2$, value one and derivative one at zero. Moreover
+\[
+   V=u^{\min(b,M)}L_{|M-b|}(u),\qquad
+   H=\frac{u^{\min(b,M)}L_{|M-b|}(u)}{L_b(u)S_W(u)^m}.
+\]
+Thus $\ord_0 H=\min(b,M)-m$.
+
+First let $b\ne m+1$. Consider any other point over the same
+place of the intermediate field. It is finite, with $P_1=1$.
+The same analysis below works if $P_1$ merely has a finite
+nonzero value. At a finite $u\ne0$ the order of $H$ there can
+only be $0,1,-m,1-m$: the denominator $z^W+z$ has simple zeros,
+and so does $Y+z^M$ since $Y'$ is nonzero there.
+If $b>m+1$ the order at zero is greater than one, so no other
+point can lie above that place, since the original point is
+unramified by $P_1'(0)=1$.
+
+If $1<b<m$, a second preimage of index $d$ would have
+$d(m-b)=m$ or $m-1$. In the first case $m-b$ is odd so $d=m$,
+larger than the degree of $P_1$. In the second $d>1$ is odd.
+Then the order of the change of $P_1$ there is exactly $d$
+since $P_1$ is unramified at zero. Its derivative has order $d-1$.
+But the zeros of
+$P_1'=z^{b-1}+(1+z)^{b-1}$ away from zero and one in the $z$-line
+all have multiplicity $[b-1]_2$. Thus
+$d=1+[b-1]_2$ divides $m-1$, impossible. Modulo any prime factor
+of $d$ the order of two is even, whereas $m$ is two raised to an
+odd power. This proves the asserted field equality for $b\ne m+1$.
+
+If $b=m+1$, then
+\[
+       P_1=1+z+z^m=1+S_m(u),\qquad
+       H+1=\frac{1}{P_1}\left(\frac{u}{S_W(u)}\right)^m.
+\]
+When $W>2$, the separable Galois extension $k(u)/k(P_1)$ has
+translation group $\ker S_m$. No nonzero translation $c$ can
+preserve $S_W(u)/u$, since it would give
+$S_W(c)u=cS_W(u)$ with $\deg S_W>1$. This proves the field
+equality also in this case.
+
+\paragraph{Comparing two parameters with $\rho=1$.}
+Continue to exclude $b=m+1,W=2$. Equality of $I$ at the same
+target implies that $K,H$ agree and $P_1$ is scaled by a constant.
+By the field equality the two $u$-parameters differ by a fractional
+linear transformation. It is affine since $P_1$ has only one pole.
+For $b\ne m+1$ the order comparison at zero just made also shows
+this transformation must fix zero. In fact the image of zero
+has finite nonzero $P_1$ and the same order of $H$, which no other
+point with such $P_1$ has. Thus the scaling of $P_1$ is trivial
+since $P_1(0)=1$, and the transformation is the identity by the
+field equality.
+
+For $b=m+1$, $W>2$, write $u'=a u+c$, $P_1(u')=\gamma P_1(u)$.
+If $m>2$ the linear and quadratic coefficients give $a=a^2=\gamma$,
+so again $\gamma=1$. If $m=2$ we have $P_1=1+u$ and
+$u'=\gamma u+1+\gamma$. The identity for $H+1$ implies that the
+transformation permutes the zeros of $S_W(u)/u$, namely the
+nonzero elements of $\ker S_W$. When $W>4$ this set has odd
+cardinality and sum zero, being the nonzero part of a binary
+vector space of dimension at least two. Thus $1+\gamma=0$.
+We defer $m=2,W=4,b=3$.
+
+\paragraph{Comparison with $\rho\ne1$.}
+For the same range of parameters, the field equality gives an
+inclusion $k(u)\subset k(z')$ on a competing branch, where
+$P_\rho(z')=\gamma P_1(u)$. Since $\deg P_\rho=b$ and
+$\deg P_1=(b-1)/2$ in the respective parameters, the latter
+divides the former. Hence $b=3$ and the extension has degree three.
+Now
+\[
+     K=\frac{u' P_\rho'(z')}{\rho}
+             \left(\rho(1+z')^{M-3}+(z')^{M-3}\right),
+                  \qquad u'=z'(1+z').
+\]
+This has degree $M+1$ in $z'$, whereas $K=u L_{M-3}(u)$ has
+degree $(M-2)/2$ on the first branch. Thus
+$M+1=3(M-2)/2$, forcing $M=8$, so $m=2,W=4$ since $\log_2 m$
+is odd. This is the same deferred case.
+
+The deferred ratio is $(3+4\theta)/(3+\theta)$. The pair is
+primitive since $A=-23$ and $C=7$ are coprime. Its height is
+$9\sqrt2<1024$ and both absolute norms exceed one, so the
+height census of~\cite{projective} proves stability.
+
+\paragraph{The case $b=m+1,W=2$.}
+There is only one critical component of the second kind, since
+$\xi=1$. The pair is primitive because its difference is $T\theta$
+and the constant coefficients are odd. Here $(\Phi_*)_1=P_1^{-T}$
+and $P_1=1+z+z^m$ has separable degree $m$ in $z$. Hence there
+are exactly $m$ rows. For $m\ge8$ Lemma~\ref{rowcount} proves
+stability, and for $m=2$ there is a single inverse pair.
+
+\subsection{Separation for negative exponents}
+Write $\ell=-b$, odd and positive. Then
+\[
+       P_1=L_\ell/u^\ell,\qquad
+       H=\frac{L_{M+\ell}}{L_\ell S_W^m}.
+\]
+The unique pole of $P_1$ is zero, of order $\ell$, and $H$
+has a pole of order $m$ there. These orders are coprime. Hence
+$k(P_1,H)=k(u)$, since the place below zero has a single preimage
+and index one. For two parameters with $\rho=1$, the induced
+fractional linear transformation fixes zero, and also infinity.
+Indeed the latter zero of $P_1$ has order $(\ell+1)/2$, and all
+finite zeros are simple, with no finite zeros when $\ell=1$.
+The transformation is therefore a scaling. The leading term
+$u^{-m}$ of $H$ at zero forces this scaling to be the identity.
+
+For $\rho\ne1$ a competing branch would give an inclusion
+$k(u)\subset k(z')$ of degree two, by comparing $P_1$ with
+$P_\rho(z')$, whose poles at zero and one both have order $\ell$.
+At infinity $P_\rho$ vanishes to order $\ell$. Its image in the
+$u$-line cannot be a finite zero of $P_1$, since this would give
+$\ell\le2$ and $\ell=1$ gives no finite zeros. Thus
+$(\ell+1)/2$ divides $\ell$, forcing $\ell=1$. But then
+$P_\rho$ also vanishes at $z'=\rho/(1+\rho)$, distinct from zero
+and one. Here $Y$ has a pole, so $H$ has a pole as well. This
+is impossible since $P_1=1/u$ forces $u=\infty$ there, and
+$H=L_{M+1}/S_W^m$ is finite at infinity by the degree formula.
+
+\subsection{Conclusion}
+Except where stability was already obtained, $I$ distinguishes
+a selected row on $C_1$ up to reversal. Indeed $u=z(1+z)$
+identifies exactly the reversal pairs there. In applying
+Lemma~\ref{rows}, its last assertion is needed only for rows on
+$C_1$, so the same proof applies even if there are also rows on
+other components. More explicitly, for $m>2$ use the argument of
+Lemma~\ref{rowcount} with $k=2$. The orbit $\mathcal O$ need
+only include pairs within the selected row and its reverse, and
+the intersection bound is needed only for rows of the same $I$.
+For $m=2$ apply the supported permutation argument following that
+lemma. Failure of stability then requires a nonidentity deck
+transformation fixing $C_1$ pointwise, since the remaining
+ramified rows are distinguished from this inverse pair by $I$.
+
+In fact deck transformations commute with inertia, and the
+stabilizer assertion of Lemma~\ref{rows} precludes carrying a
+sheet to a row of different $I$. For a positive ratio the
+transformation is excluded by Theorem~\ref{nodeck}. Its numerical
+hypotheses hold because $n_1n_2n_3\ne0$ and $m_3$ differs from
+both $m_1$ and $m_2$, by $b\ne1$. Negative ratios are already
+stable by~\cite{negative}. This proves Theorem~\ref{unitrepeat}.

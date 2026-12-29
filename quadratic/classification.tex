@@ -1,0 +1,93 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Proof of the classification}\label{sec:classification}
+\begin{proof}[Proof of the classification in Section 1]
+The negative case is Theorem 2 of~\cite{negative}. For a positive
+ratio use
+\[
+       P/Q=(E-\theta\Delta)/C,\qquad
+       Q/P=(E+\theta\Delta)/A .
+\]
+Inversion preserves the geometric question by interchanging the
+two lists of sums. Because $\Delta\ne0$, the following cases
+are exhaustive.
+
+\begin{enumerate}
+\item If $E=C$ or $E=A$, the ratio up to inversion is
+$1+(b_0/q)\theta$, with $b_0$ nonzero, $q$ positive odd and the
+fraction reduced. For $q>1$ apply Corollary 1 of~\cite{fermat}.
+Otherwise positivity requires $b_0>0$. Write $b_0=2^j s$ with
+$s$ odd. The case $s=1$ gives the Gold entry. For $s>1$,
+Theorem 2 of~\cite{positions} with order two and shift $2j+1$
+gives stability except at $(s,j)=(3,0)$, the Welch entry.
+
+\item Suppose all $n_i$ are nonzero. If the signed odd parts
+are distinct, use Theorem~\ref{distinct}. If $m_1=m_2$, use
+Theorems~\ref{repeat} and~\ref{unitrepeat}. The latter includes
+all three equal and leaves only the Kasami entry.
+
+\item Otherwise exactly one of $m_1,m_2$ equals $m_3$. Invert
+if needed so $m_2=m_3$ (the triple becomes $-m_2,-m_1,-m_3$).
+Then $(E-C)/\Delta$ is a power of two with integer
+exponent. If it is $2^{-j}$, $j\ge0$, apply
+Theorems~\ref{repeatedthird}, \ref{onecritical} and~\ref{grid}.
+If it is $2^{j+1}$, $j\ge0$, use Theorem~\ref{opposite}.
+\end{enumerate}
+
+Conversely each listed ratio gives APN powers in all sufficiently
+large prime dimensions by the standard family formulas
+of~\cite{projective,templates}. In fact the Gold and Kasami
+indices are $(n+1)/2+j$ modulo $n$, nonzero for large primes,
+and multiplication of the Welch exponent by $2^{(n+1)/2}$ gives the third
+entry. The three powers are permutations there, and taking the
+inverse preserves APN. Fixed nonzero numerator and denominator
+characters are units in these prime dimensions, since their
+norms are fixed nonzero integers and every prime divisor of
+$2^n-1$ has order $n$ for the base two. Hence a stable component
+is impossible by the fixed point estimate.
+
+For the explicit bound use the estimate of~\cite[Section 3]{templates}
+for the three-tuple space with $\ell=2$, maximum degree one
+and maximum coefficient sum $H_1$. A stable component contributes
+to the main term for every odd $n$. Its lower bound is positive
+when $2^n$ exceeds the square of the stated constant, yielding
+a regular collision whenever the denominator is a unit.
+A simpler sufficient inequality is
+\[
+                     n>74+16\log_2 H_1 .
+\]
+Indeed $H_1\ge2$, so $4H_1+14\le11H_1$ and
+$3+3^{12}22^4<2^{37}$. Thus $B_1<2^{37}H_1^8$.
+This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{heightthreshold}
+With primitive height $H=\max(|E|,\sqrt2|\Delta|)$ a nonstandard
+ratio fails APN for every odd $n$ with unit denominator and
+\[
+                         n>90+16\log_2 H .
+\]
+\end{corollary}
+\begin{proof}
+Take the representative of~\cite{projective} with
+$C>0$, $c>0$, $|2d|<c$ and $C\le H$, allowing inversion.
+Then $c+|d|<3\sqrt{2H}/2\le2H$ since $H\ge\sqrt2$.
+Using $Ca=cE-2d\Delta$ and $Cb=dE-c\Delta$,
+\[
+     |a|+|b|\le H\frac{c+|d|+(c+2|d|)/\sqrt2}{C}\le2H .
+\]
+For the last inequality use $c=1,d=0$ or $c\ge3$ and $C>c^2/2$.
+Apply the preceding fixed point estimate with $H_1\le2H$.
+A common unit acts by an invertible monomial change of parameters
+commuting with the shift, and swapping the lists preserves the
+collision equations. More explicitly, one may keep the common
+unit chosen here, since its value modulo $2^n-1$ is a unit.
+If the lists were swapped, swap them back before applying the
+estimate. This does not change $H_1$ or stability and ensures
+the denominator condition in the original orientation.
+\end{proof}
+
+The density estimates below are retained as separate arguments.
+They show how much of the classification follows from the earlier
+tests alone. For the full stability question the classification
+now gives only $O(\log(2B))$ exceptional classes through height
+$B$, by the standard list in~\cite{projective}.

@@ -1,0 +1,61 @@
+\section{Reversing the shift}
+\begin{theorem}\label{thm:reverse}
+For $\ell\ge2$, $u\ge1$, $\gcd(u,\ell)=1$ and $m\ge3$ odd, the formula $P=mT^u-1$, $Q=1$ has a shift-stable geometric component of $U_3$. Its ordered secant degree is $2^u m^\ell-2$.
+\end{theorem}
+\begin{proof}
+Set $q=2^u$, $r=q/2$, $L=\ell-1$. After normalizing as before, the original derivative coordinates for lists $y$ are
+\[
+ H_j=\frac{y_{j+u}^m}{y_j}+\frac{(y_{j+u}+1)^m}{y_j+1},\qquad y_{j+\ell}=y_j^2 .
+\]
+Put $x_i=y_{(L-i)u}$, $X=x_0$, $Z=x_L$. Use targets $a_i=H_{(L-1-i)u}$ for $0\le i<L$ and $t=H_{Lu}$. This change consists of permutations and purely inseparable powers on source and target. We obtain exactly the same quadratic tower~\eqref{eq:minus-quads} over $M=k(a_0,\ldots,a_{L-1})$, but now
+\[
+ t=\frac{Z^{mq}+X h_m(Z)^q}{X(X+1)} .
+\]
+The map is separable by the triangular Jacobian, taking the columns in the order $X,x_1,\ldots,x_L$ and rows $t,a_0,\ldots,a_{L-1}$. The simultaneous translation by one is still the partner involution. No distinct unordered generic sheets share an entry. The proof in Theorem~\ref{thm:minus} applies directly after extracting a $q$th root of the last target over the algebraic closure of the coefficients and earlier variables. It is then a polynomial of odd degree $m$ in the final variable. With $X$ fixed the new polynomial still changes under translation by one, since its change is a nonzero multiple of $h_m(Z)$.
+
+Over $\overline M$ all switched branches over $X=0,1$ are simple poles of $t$. The unswitched branches have value one. These are all possibilities for finite $X$ with a binary entry, since a binary output in the tower forces the same binary input. All entries are integral at finite $X$ by the tower equations. At infinity, a branch with $j$ second choices has order of pole
+\[
+                        mq(m-1)^j-2.
+\]
+Indeed $Z^{mq}$ dominates the other numerator term. Each such branch is preserved by translation, so the order on the unordered quotient is half this. The sum of all ordered pole orders is
+\[
+  2(2^L-1)+\sum_{j=0}^L\binom Lj\big(mq(m-1)^j-2\big)=q m^\ell-2.
+\]
+
+If $\ell=2$, inertia at the target infinity fixes a sheet from a simple pole and is transitive on the sheets at the unique largest pole. This latter set has size $mq(m-1)-2>(qm^2-2)/2$. Thus an ordered sheet stabilizer has an orbit of size greater than half the degree. The corresponding orbit on ordered pairs is unique with this valency, hence invariant under every normalizer. Since the orbit avoids equality and partner pairs, the secant correspondence gives the conclusion.
+
+
+\subsection*{Separating the critical images}
+Take $\ell\ge3$. Write $C(z)=z^m/h_m(z)$. With all entries finite and nonbinary, the critical locus is the union of the row loci
+\[
+       x_{i+1}^2=C(x_i)\quad (0\le i<L),\qquad X=C(Z)^r .
+\]
+This follows from the diagonal derivatives. In the original coordinates these are the $\ell$ loci $y_j^2=C(y_{j+u})$ and are permuted cyclically by the shift. Consider the last locus, which is irreducible and parametrized by $x_1,\ldots,x_L$ on a dense open.
+
+At its generic point the first $L$ rows solve successively for $x_{i+1}$ with invertible derivatives, since no other row condition holds identically. With the $a_i$ fixed, the derivative $Z'=dZ/dX$ is the product of the factors in~\eqref{eq:minus-derivative}. We have
+\[
+                       1+(C^r)'(Z) Z'\ne0 .
+\]
+Only $q=2$ needs checking. There let $x_1$ tend to zero, keeping $x_2,\ldots,x_L$ independent. The first factor tends to zero because $a_0$ has a pole. The next factor stays finite since $a_1+h_m(x_1)$ tends to $1/(x_2+1)+1\ne0$. The others are unchanged, and $C'(Z)$ stays finite. This proves the inequality. Therefore the projection of the last critical locus to $(a_i)_{i<L}$ has invertible differential generically, by adjoining the equation $X=C(Z)^r$ to the first $L$ rows. Its image closure in the full target is an irreducible hypersurface and it dominates the space of the first $L$ parameters.
+
+In fact the $\ell$ critical images are distinct. Work first in the original affine target with coordinates $H_0,\ldots,H_{\ell-1}$. They are translates of one irreducible hypersurface under the one-step shift. No such hypersurface is preserved by $D^v$ for $0<v<\ell$. Otherwise, for its irreducible defining polynomial $f$, the pullback $f\circ D^v$ would be a scalar times $f^b$ for an integer $b\ge1$ by unique factorization and bijectivity on geometric points. Iterating $\ell$ times and comparing degrees gives $b^\ell=2^v$, impossible. Permutations and separate squarings preserve distinctness of the images.
+
+\subsection*{Exactly one unordered critical point}
+At a generic value on the last critical image, all critical points therefore satisfy $X=C(Z)^r$ and
+\[
+                              t=h_m(Z)^q .
+\]
+All entries are finite and nonbinary by the pole and boundary computation, since $t$ is nonconstant on this locus. Consider another such tuple, writing $Y,W$ for its first and last entries and $y_i'$ for the intermediate entries. Then $h_m(W)=h_m(Z)$, so $W$ is algebraic over $k(Z)$ and $Y=C(W)^r$.
+
+Over the algebraic closure of $k(Z,x_1,\ldots,x_{L-2})$ all the second tuple's entries before the penultimate one are fixed coefficients, by the tower recursion. The penultimate entries $x_{L-1}$ and $y_{L-1}'$ are transcendental. In either variable $a_{L-2}$ has degree two with simple poles at zero and one, and $a_{L-1}$ is a polynomial of odd degree $m$. Their common field is the full rational function field in either variable, since its index divides both degrees. Hence the variables differ by a linear fractional transformation fixing infinity and preserving $\{0,1\}$. After translating the second tuple if needed they agree. The coefficient of degree $m-1$ in the polynomial $a_{L-1}$ is $1/(Z+1)$, so comparison gives $W=Z$. Comparing the residues in earlier rows successively now gives equal entries, by the same argument as in Theorem~\ref{thm:minus}. At each step the common output remains transcendental over the preceding coefficients. Thus the two ordered critical points are partners.
+
+At either point $X-X_0$ is a uniformizer with the $a_i$ held fixed. The linear term of $t$ vanishes. For $q>2$ the quadratic coefficient is $t_0/(X_0(X_0+1))$, where subscripts zero denote the critical values. For $q=2$, expanding the numerator and denominator shows that one must add
+\[
+       \frac{(Z_0^{2m-2}+X_0 h_{m-1}(Z_0)^2)(Z')^2}{X_0(X_0+1)} .
+\]
+This still leaves a nonzero coefficient generically by the same limit $x_1\to0$. Thus each point has index two. All other points above this value are unramified by the Jacobian. Inertia gives a transposition on unordered sheets with a lift supported on just the two corresponding pairs.
+
+
+\subsection*{Blocks of size two}
+The unordered degree is $r m^\ell-1$, odd if $q>2$. If $q=2$, a block system with two letters per block would give an involution of the unordered function field over $M(t)$. But its unique largest pole, obtained by taking all second choices, has odd order $m(m-1)^L-1$ on the quotient. This pole is rational over $M$ by the expansions at infinity and has to be fixed. Its index in the quotient by such an involution would be two, which is impossible. The transposition and the exclusion of blocks of size two now give the invariant orbit by the same lifting argument as in Theorem~\ref{thm:minus}. This proves the theorem.
+\end{proof}

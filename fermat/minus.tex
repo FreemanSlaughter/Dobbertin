@@ -1,0 +1,132 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Negative coefficients of odd magnitude greater than one}
+
+\begin{theorem}\label{negativecoeff}
+Let $s,q>1$ be coprime odd integers and $e=2^{2j+1}$ for $j\ge0$.
+If $q^2>es^2$, the ratio $1-(2^js/q)\theta$ has a shift-stable
+regular collision component.
+\end{theorem}
+
+Use the same equations as in Theorem~\ref{main}, with $p=-s$,
+and interpret $\mu_p$ as $\mu_s$. Two changes are necessary.
+The degrees on the parameter line change and boundary sheets can
+ramify at the selected value. We verify separation in both cases.
+
+\subsection{Orders on the parameter line}
+The local expansion and differential calculation at a point with
+all entries finite and nonzero still hold. We claim that
+Lemmas~\ref{field} and~\ref{distinguish} continue to hold there.
+Indeed
+\[
+ R_z(t)=\frac{(z+(1+z)t^s)^q(1+t^q)^s}{t^{sq}}
+\]
+has degree $2sq$. Its zeros are $\mu_q$ of order $s$ and the
+roots of $t^s=\eta$ of order $q$, disjoint by coprimality.
+Among these zeros $K_z$ has order $e+1$ at one, order one
+at the remaining points of $\mu_q$, and order $-e$ at the
+other $q$-fold zeros. In the last assertion the denominator
+$(1+z^e)t^q+z^e$ cannot also vanish, since $t^s=\eta$ and
+$t^q=\eta^e$ would give $s\mid q$. Consequently $t=1$ is
+again alone over its image and $D\mid\gcd(s,e+1)$.
+
+The argument with $t_c,t_0$ in Lemma~\ref{field} now applies
+unchanged. In particular the remaining zeros of $K_z$ with
+$R_z$ finite and nonzero are exactly $\mu_s\setminus\{1\}$.
+In the last case $e=2,D=3$, the two normalized linear coefficients
+at one are unchanged, since $p$ is odd and
+$t^p=1+(t+1)+O((t+1)^2)$. For the final translation argument the
+roots of $h(U)$ still form full fibers of $B$. They are precisely
+the zeros of $R_z$ where $K_z$ has order one, and are unramified
+for $B$. No other point can occur in such a fiber, since $K_z$
+has a pole at the second type of zero and one is alone over
+its own image. This proves the field assertion. Comparing the
+equal degrees $2sq$ in place of $pq$ proves the second assertion.
+
+\subsection{The boundary on the line}
+Take $c$ transcendental as above. Consider values $M\in k^*$.
+If $y,v$ are finite and nonzero, neither $x$ nor $u$ can vanish,
+since that would give a pole of $M$. Poles of $x,u$
+give $M=0$. At a pole of $v$, normalize orders by $\ord v=-1$.
+If $y/v$ tends to $\lambda\in\mu_q$, then $X$ has a pole of
+order $l=s$ when $\lambda\ne1$ and $l=q+s$ otherwise, by
+$X=(c+v^{-s})/(y^{-s}+v^{-s})$. Thus $u^{-es}$ has positive
+order. The order of $x^{-s}+u^{-s}$ is $sl/q$ if $x/u$ tends
+to a nonidentity root and $sl/q+l$ if it tends to one, by
+$(x/u)^q=1+u^{-q}$. Neither order multiplied by $e$ equals
+$q$, since $q$ is odd. Therefore $M$ cannot have order zero.
+
+It remains to treat $y=0$ and its reversal. Here $v^q=1$ in
+the residue field, $X$ vanishes to order $s$ in $y$, and
+$u^q=1+X$. Extraction of $x$ has ramification index $q$ by
+coprimality. In a uniformizer $T$ with $y=T^q$, we have
+$\ord x=s$ and $u$ differs from its limit by a term of order
+$a=sq$. Put
+\[
+             f=q^2-es^2>0,\qquad S=M-M(0).
+\]
+Since $M=u^{-es}+y^q(x^{-s}+u^{-s})$, we obtain
+\[
+           S=T^{ea}V(T^e)+T^f W(T)
+\]
+for units $V,W$ in the indicated variables. If $f<ea$ this
+is tame. For $f>ea$ take the common tame base change
+$S=z^{a(e-1)}$. Each branch from $y=0$ then splits into $a$
+branches of degree $e$. Taking the $a$th root of the unit
+and changing uniformizer by a unit absorbs the entire initial
+series in powers of $T^e$. More explicitly $S^{1/a}$ has first
+summand $T^e V(T^e)^{1/a}$ and first correction of order
+$e+f-ea$. We can thus write, up to a constant scaling,
+\[
+         z^{e-1}=T_1^e+\beta T_1^{e+d}+O(T_1^{e+d+1}),
+                  \qquad d=f-ea>0,\quad\beta\ne0.
+\]
+Here $d$ is odd and $d\ne a$ since $s\nmid f$.
+
+\begin{lemma}\label{break}
+Over an algebraically closed constant field of characteristic two,
+a branch of the last displayed form, with $e$ a power of two
+greater than one and $d>0$ odd, gives a Galois extension of
+the $z$-series field with elementary abelian group of order $e$
+and a single ramification break $d$.
+\end{lemma}
+\begin{proof}
+Write $T=T_1$. The degree is $e$ by Weierstrass preparation
+and coprimality of $e,e-1$. In the extension use normalized
+orders $\ord T=e-1$, $\ord z=e$. For another root $T(1+h)$,
+subtract the two equations and divide by $T^e$. The result has
+terms $h^e+\beta T^d h$ and higher terms divisible by $T^dh^2$
+or $T^{d+1}h$. Choose $b^{e-1}=\beta T^d$ in the extension
+by Hensel's lemma. Substituting $h=bu$ and dividing by $b^e$
+gives reduction $u^e+u$. All $e$ roots lift, proving normality,
+and every nonidentity conjugation has $\ord h=d$. Since $z/T$
+is a uniformizer, its difference under any such automorphism
+has order $1+d$. This is the single lower and upper break.
+The group is elementary abelian, also seen by the injective
+additive map taking an automorphism to the residue of $h/b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{negativecoeff}]
+Choose the same ramified point as in Theorem~\ref{main}, using
+$\eta$ of order $s$. Over the common tame field above, its
+degree-$e$ extension has a single break $a$. In fact its
+simple-pole additive equation after the first tame change of
+degree $e-1$ now has a pole of odd order $a$, and so does every
+quadratic trace equation. Distinct interior invariants still
+give disjoint extensions by their distinct leading coefficients.
+Each wild boundary branch has break $d\ne a$ by
+Lemma~\ref{break}. Thus its field intersects the chosen one
+trivially, since a common quadratic quotient would have both
+breaks by compatibility of upper ramification groups with
+quotients. Tame boundary branches likewise have trivial intersection
+with the chosen wild extension.
+
+Hence for any other sheet outside the chosen row and its reverse
+the stabilizer of that sheet is transitive on the chosen row.
+Only pairwise disjointness is used. The full inertia still acts
+doubly transitively on the chosen row, so the supported action
+in the two-closure follows as before. The matching argument
+of Theorem~\ref{main} applies with the same intersection
+$(\alpha,\alpha^2)$. For $j=0$ the displayed first coordinate
+there on $t_0=\alpha$ now has a zero of order $s$ at $t_1=1$,
+so is again nonconstant. This proves the claim.
+\end{proof}

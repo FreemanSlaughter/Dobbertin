@@ -1,0 +1,14 @@
+\begin{proposition}\label{single-run-offset}
+For $P=T^u-1$, $Q=1$, $\ell\ge2$, $u\ge1$, $\gcd(u,\ell)=1$, a shift-stable component of $U_3$ exists exactly when $(\ell,u)\ne(2,1)$. Under the same assumptions on $\ell,u$, for $P=1-T^u$ such a component always exists.
+\end{proposition}
+\begin{proof}
+For arbitrary sufficiently large odd primes $n$ take $0\le b<n$ with $\ell b\equiv u\bmod n$. Outside the exceptional case, $b\notin\{0,1,2,(n+1)/2,n-1\}$, since each equality would give divisibility by $n$ of a fixed nonzero integer from $u,u-\ell,u-2\ell,2u-\ell,u+\ell$. By the prime-dimensional Moore triples theorem~\cite{moore}, the support $\{0,1,b\}$, which is not an arithmetic progression, gives $x,y$ in $\F_{2^n}$ such that $1,x,y$ are binary linearly independent and
+\[
+  (x^2+x)(y^{2^b}+y)=(x^{2^b}+x)(y^2+y).
+\]
+This makes the derivatives of $X^{2^b-1}$ at $x,y$ equal in direction one, by dividing by $(x^2+x)(y^2+y)$. The power fails APN at all sufficiently large primes. The finite decision theorem of~\cite{templates} therefore forces a shift-stable component of $U_3$, since no other obstruction can occur at arbitrarily large primes.
+
+In the exceptional case $b=(n+1)/2$. The power is APN for every odd $n\ge3$, since $(2^b-1)(2^b+1)\equiv1\bmod(2^n-1)$ and the second exponent is Gold with $\gcd(b,n)=1$. Graph interchange preserves APN. Hence there can be no such component, by the fixed point estimate.
+
+Finally multiplying $1-2^b$ by $2^{n-b}$ yields $2^{n-b}-1$ modulo $2^n-1$. The previous exclusion of the five indices applies with $-u$ in place of $u$, now without exception. This proves the assertion for $1-T^u$.
+\end{proof}

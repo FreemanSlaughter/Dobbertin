@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Shift stability for quadratic ratios}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Shift stability for quadratic ratios}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Shift stability for quadratic ratios\par}
+\vspace{5pt}
+{\large\color{teal} Classification for fixed irrational ratios in the quadratic field\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+We classify fixed irrational quadratic ratios by the existence
+of a shift-stable component of their regular collision space.
+A signed odd-part test handles almost all ratios. For the
+remaining infinite families we compare local ramification,
+separate translated critical curves and use two compatible
+specializations of one set of generic sheets. The final
+argument joins two orbits that the shift exchanges.
+This is a research draft. The result concerns fixed formulas,
+and leaves the classification of arbitrary APN powers open.
+
+\section{Statement}
+Let $\theta=\sqrt2$, $\OO=\mathbb Z[\theta]$. Write
+\[
+ P=a+b\theta,\quad Q=c+d\theta,\qquad a,c\text{ odd},\quad
+ (P,Q)=\OO,\quad P/Q\notin\mathbb Q .
+\]
+Here $(P,Q)$ denotes the ideal. Put
+\[
+ A=a^2-2b^2,\quad C=c^2-2d^2,\quad E=ac-2bd,\quad
+ \Delta=ad-bc,\qquad H=\max(|E|,\sqrt2|\Delta|).
+\]
+Use the height of the primitive presentation, invariant under common
+units and inversion. We call the ratio stable if the shift preserves
+a geometric component of the regular collision space of~\cite{periods}.
+Equivalently some element of the shift coset fixes at least four ordered
+secant sheets. For stable ratios the powers with exponent
+\[
+      (a+b2^{(n+1)/2})/(c+d2^{(n+1)/2})\pmod{2^n-1}
+\]
+fail APN for all sufficiently large odd $n$ with unit denominator,
+by~\cite{templates}. The threshold can depend on the ratio.
+
+\begin{mainresult}
+The ratio is stable if and only if neither it nor its inverse
+is one of
+\[
+  1+2^j\theta,\qquad 1+2^{2j+1}-2^j\theta\quad (j\ge0),
+                   \qquad 1+3\theta .
+\]
+These are the Gold, Kasami and Welch entries respectively.
+For a stable ratio put
+\[
+      H_1=\max(|a|+|b|,|c|+|d|),\qquad
+      B_1=3+3^{12}(2H_1)^4(4H_1+14)^4 .
+\]
+For every odd $n\ge3$ with unit denominator and $2^n>B_1^2$
+the indicated power fails APN.
+\end{mainresult}
+
+The proof is assembled in Section~\ref{sec:classification}.
+Theorem~\ref{distinct} settles the distinct signed odd parts,
+Theorems~\ref{repeat} and~\ref{unitrepeat} the first two equal,
+and Sections~\ref{sec:repk}--\ref{sec:opposite} the other repetitions.
+For a vanishing critical exponent see the companion paper~\cite{fermat}.
+The earlier sufficient tests and their counts give the following
+weaker statement independently of the last case analysis.
+
+\begin{theorem}\label{density}
+Among the irrational quadratic ratios above, counted up to inversion
+with $H\le B$, the proportion that are stable tends to one as
+$B\to\infty$. The same holds separately for each real sign.
+It also holds in boxes $\max(|a|,|b|,|c|,|d|)\le B$, for presentations
+or distinct ratios, with or without the primitivity restriction on the
+presentations.
+\end{theorem}
+
+Here is the sufficient test. For a nonzero integer $x$ put
+$[x]_2=2^{v_2(x)}$. Define
+\[
+ h_0=\gcd(a-c,b-d),\quad h=\gcd(a-c,2(b-d)),\qquad
+ N_*=\frac{|A+C-2E|}{h_0 h}.
+\]
+Use the following three integers and vectors in the indicated order:
+\[
+ (n_1,n_2,n_3)=\frac1h(A-E,E-C,2\Delta),\qquad
+ R_1=(c,2d),\quad R_2=(-a,-2b),\quad R_3=(d-b,c-a).
+\]
+When the $n_i$ are nonzero define
+\[
+ l_i=[n_i]_2 R_i,\quad m_i=n_i/[n_i]_2,\quad
+ W=\sum_i l_i,\quad G_*=\gcd(W_1,W_2),\quad
+ \mathcal T(x,y)=(y,2x).
+\]
+\begin{theorem}\label{test}
+The ratio is stable if the following hold.
+\begin{enumerate}
+\item $N_*>1$ and all three $n_i$ are nonzero.
+\item The absolute values $|m_i|$ are pairwise distinct, and no one
+divides another.
+\item For each nonempty $S\subseteq\{1,2,3\}$,
+$\det(W,\mathcal T\sum_{i\in S}l_i)\ne0$.
+\item $\min_i |m_i|>G_*(1+\max_{i<j}[m_i-m_j]_2)$.
+\end{enumerate}
+\end{theorem}
+We first prove Theorem~\ref{test}. The last condition will only be used
+to force degree one for a separable parametrization.
+
+\section{A critical curve of the quotient map}
+Over $k=\overline{\F}_2$ let $u_R$ denote the coefficient row of $R\in\OO$.
+Write $t^R$ for the corresponding character of the two-dimensional torus.
+Use the four rows
+\[
+ u_P,\quad u_{\theta P},\quad u_Q,\quad u_{\theta Q}
+\]
+and the relation vectors $r_1=(c,2d)$, $r_2=(d,c)$,
+$r_3=(-a,-2b)$, $r_4=(-b,-a)$. Thus $R_1=r_1,R_2=r_3,R_3=r_2+r_4$.
+The ordered secant map takes parameters $x,y$ to the four sums
+$x^{u_i}+y^{u_i}$. Put $t=x/y$. As in~\cite[exact formula]{projective},
+quotienting by simultaneous multiplication eliminates $y$ and gives
+\[
+          \Phi(t)=\prod_{i=1}^4(1+t^{u_i})^{r_i}
+\]
+on the open where none of the factors vanishes. Indeed the four rows
+generate $\OO$ and the columns of the relation matrix form a basis of
+the integral relations, from $(Q,-P)$ and $(\theta Q,-\theta P)$.
+The target torus splits as the product of the parameter torus and the
+quotient. Adjoining two independent scale variables to this problem
+recovers the original generic fibers. The sheet action and reversal
+are therefore unchanged. Reversal on $t$ is $\tau(t)=t^{-1}$, and
+$D(t_0,t_1)=(t_1,t_0^2)$ commutes with $\Phi$.
+
+The only critical curves on the open are
+\[
+            t^{P-Q}=1,\qquad t^{\theta(P-Q)}=1,
+\]
+by the two determinant factors of the secant Jacobian. Denote their
+reduced identity components by $C_0,C_1$ respectively, using the same
+names before removing the excluded points. The shift exchanges them.
+On $C_1$ take the primitive parametrization $t^R=w^{\det(u_R,u_{\theta(P-Q)})/h}$.
+It gives
+\[
+ t^P=w^{n_1},\qquad t^Q=w^{n_2},\qquad
+ t^{\theta P}=t^{\theta Q}=w^{n_3},\qquad
+ \Phi=\prod_{i=1}^3(1+w^{n_i})^{R_i}.
+\]
+In particular $\sum n_iR_i=\sum m_i l_i=0$.
+The three $R_i$ are pairwise independent by $\Delta\ne0$ and
+$n_1n_2n_3\ne0$. Also $\gcd(n_1,n_2,n_3)=1$ by the row lattice.
+Each other component of the second critical curve has the same
+parametrization with nonzero constants multiplying the three monomials.
+
+\begin{lemma}\label{separation}
+The image of $C_1$ is a curve whose generic geometric fiber on $C_1$
+consists of one inverse pair. No other critical component has this image.
+\end{lemma}
+\begin{proof}
+For a map to a two-dimensional torus, record the vector of signed
+orders of its two coordinates at each place. Directions of nonzero
+vectors are intrinsic to the normalized image curve, since passage to a
+cover multiplies both orders by the same ramification index.
+
+At nonzero finite $w$ the nonzero vectors are sums of subsets of
+the $l_i$. The seven nonempty subset sums are nonzero and have
+pairwise distinct directions. Indeed the only relation up to scaling
+has coefficients $(m_1,m_2,m_3)$. Parallelism of a singleton with
+the complementary pair or with the full sum, or of a pair with the
+full sum, would require two equal coefficients. Parallelism of two
+different pairs requires one coefficient to be the sum of the other
+two, impossible by oddness. The other comparisons use independence
+of two vectors. At zero and infinity the vector is the same,
+$\sum_{n_i<0} n_iR_i$. It is zero if all signs agree and otherwise
+parallel to one singleton.
+
+Only $w=1$ on $C_1$ gives $W$ among all components of the second
+critical curve. In fact all three factors must vanish, forcing all
+four characters to be one, hence $t=\mathbf1$. This is a place of
+the parametrization, not a point of the open. Moreover, on $C_1$
+each singleton occurs at a primitive $|m_i|$th root by condition 2.
+Thus the image has at least four different directions. The images
+from the first critical curve have directions obtained by applying
+$\mathcal T$ to those for the second. Condition 3 excludes $W$ from
+all of them.
+
+
+Let $e$ be the largest power of two dividing every entry of the three
+$l_i$. Taking $e$th roots of both functions on $C_1$ gives
+\[
+           \Psi=\prod_i(1+w^{m_i})^{l_i/e}.
+\]
+This map is invariant under inversion, so its field $L$ is in
+$k(s)$ with $s=w+1/w$. At least one coordinate has nonzero logarithmic
+derivative. Indeed choose a coordinate with an odd coefficient among
+the $l_i/e$. There are precisely two odd coefficients by the relation
+with odd $m_i$, and the logarithmic derivative with respect to $w$ is
+\[
+ \frac1w\,\frac{w^{m_i}+w^{m_j}}{(1+w^{m_i})(1+w^{m_j})}
+ \qquad(i\ne j).
+\]
+This is nonzero. Hence $k(s)/L$ is separable. Its degree $D_*$ is
+at most $G_*$, since $s=0$ is the only place over its image and the
+orders at $w=1$ before taking roots are the entries of $W$.
+
+We claim that $s=\infty$ is also alone over its image. If the signs
+are mixed, the order vector at $w=0$ is $\pm m_i l_i/e$ for some
+$i$. Any other preimage would have to be a singleton of that type
+with vector $l_i/e$. Comparing orders would require $D_*\ge|m_i|$
+since $w=0$ is unramified over $s=\infty$. This is impossible.
+If all signs agree, replace $w$ by $1/w$ if needed to make the
+exponents positive. The two functions have value one at zero, and
+their changes there have order at least $\min_i|m_i|$. At any other
+preimage in the $s$-line all three factors must be nonzero. At a lift
+to the $w$-line the displayed derivative has vanishing order at most
+$[m_i-m_j]_2$. The change of that coordinate thus has order at most
+$1+[m_i-m_j]_2$. Comparison of ramification indices contradicts
+condition 4. This proves the claim.
+
+By L\"uroth's theorem a generator of $L$ can be chosen with zero
+at the image of $s=0$ and pole at the image of $s=\infty$. It is a
+constant times $s^{D_*}$. Separability makes $D_*$ odd, and all
+scalings by $D_*$th roots of unity must preserve each of the sets
+\[
+             \{w+1/w:w^{m_i}=1,\ w\ne1\}.
+\]
+Indeed each set is recognized by the subset directions containing
+$i$, omitting zero and infinity. Each is nonempty and has sum one,
+by pairing the nonidentity roots with their inverses. Therefore the
+only scaling is the identity, and $D_*=1$. Restoring the purely
+inseparable powers gives exactly the claimed geometric fiber.
+\end{proof}
+
+\begin{lemma}\label{boundary}
+No branch at the boundary maps to the generic point of $\Phi(C_1)$.
+\end{lemma}
+\begin{proof}
+Use the smooth toric compactification and point blowups of
+\cite[exact formula]{projective}. The toric fan refines the rays
+normal to the four $u_i$. The boundary together with the four
+binomial curves $1+t^{u_i}=0$ is resolved to normal crossings.
+Each row has odd content, so these curves are smooth, possibly
+disconnected. Distinct rows are nonparallel since the minors are,
+up to signs, $A,C,\Delta,2\Delta,E,E$.
+
+Label each divisor by the two orders of $\Phi$ along it. At a corner
+with labels $v,z$, a specialization to the target torus would require
+$\alpha v+\beta z=0$ for positive orders of the local parameters.
+If at least one label is nonzero, a nonzero integral linear form
+annihilates both. The corresponding target monomial then specializes
+to a constant, impossible for our curve with four directions. If both
+labels are zero both functions are units there, giving a constant
+image. At a smooth point of just one divisor a zero label is necessary.
+Thus we need only examine the rational maps on the zero-label divisors.
+
+A toric divisor has a coordinate $u$ on its open orbit. All factors
+with nonzero pairing with the ray have monomial leading terms there.
+At most one row is perpendicular, contributing $1+u^{\pm g_i}$ where
+$g_i$ is its content. Thus there are at most three order directions,
+from zero, infinity and the roots of that binomial. The strict
+binomial transforms have nonzero labels $r_i$. For an exceptional
+divisor created by blowing up a point, restriction when its label
+is zero is given by products of the linear tangent forms at that
+point raised to the previous labels, times constants. This follows
+by substituting the two blowup charts in the local equations.
+There are at most three distinct tangent directions at every such
+center. At an initial fourfold point the two rows $\theta P,\theta Q$
+have the same tangent in characteristic two. All tangent groups have
+size at most two since minors other than the pairs $(1,3),(2,4)$
+are odd. Subsequent centers involve at most two strict branches and
+the newest exceptional divisor, as in~\cite{projective}. Thus the
+orders on a zero-label exceptional divisor have at most three
+directions as well. Properness ensures every limiting branch has a
+center in this calculation. Lemma~\ref{separation} excludes them all.
+\end{proof}
+
+\section{The local group}
+Scale a generic secant so that both $Q$ sums are one. This only
+makes a finite \'etale change on the quotient target. Indeed the
+torus of targets with $Q$ sums one maps onto the quotient by an
+isogeny of degree $|C|$ (the projection degree to the $Q$ list),
+which is odd. After that change the source is the problem of ordered
+pairs with those prescribed sums. The two missing scale parameters
+are uniquely recovered from the four sums and the ratio $t$, since
+the four rows span $\mathbb Z^2$.
+
+Write $X,Y$ for the $Q,\theta Q$ entries of the first summand.
+Those of the other are $X+1,Y+1$. Denote the two $P$ sums by
+$A',B'$ and the first summand's $P$ entry by $ZA'$. Over $C_1$
+its $\theta P$ entry is $YB'$. If $p(x)=x/(1+x)$, then on the
+selected branch
+\[
+ p(Z)=w^{n_1},\qquad p(X)=w^{n_2},\qquad p(Y)=w^{n_3}.
+\]
+In particular no two of $X,Y,Z$ are equal or related by a power of
+Frobenius by condition 2. Each target coordinate is nonconstant
+on a component over the image curve, since independence of its
+order directions excludes a constant target monomial.
+
+
+\begin{lemma}\label{inertia}
+Put $U=[E-C]_2$, $J=[\Delta]_2$, $m=\min(U,2J^2)$. The geometric
+group on ordered sheets contains a subgroup supported on $m$
+reversal pairs which is doubly transitive on those pairs and
+preserves a choice of one sheet on each of them.
+\end{lemma}
+\begin{proof}
+Fix $A'$ transcendental and work over the algebraic closure of
+$k(A')$ on the line with coordinate $B'$. Take a value on a lift
+of the generic image of $C_1$. There are only two possible ramified
+points, interchanged by reversal. Indeed the base change is \'etale,
+all competing critical curves are excluded by Lemma~\ref{separation},
+and no point at the boundary can intervene by Lemma~\ref{boundary}.
+The geometric line group acts inside the original geometric group by
+extension of the target field. We allow a disconnected line cover.
+
+For clarity we give the local expansion. Write $a'=E/C$, $b'=-\Delta/C$.
+The exponents are rational with odd denominator. For each $(X,Y)$
+entry the two numerator coordinates are locally monomials with
+exponents $(a',b')$ and $(2b',a')$, since
+$P/Q=a'+b'\theta$. This means that on changing the coordinates by
+unit factors with constant term one, the corresponding numerator
+changes by their indicated powers, using the unique formal $C$th
+roots with constant term one. These are legitimate local coordinates
+by the \'etale $Q$ projection. A power of two dividing an exponent
+therefore gives the usual Frobenius power in the expansion.
+
+At the point in question, the partial derivative of $A'$ in $X$ is
+$A'(X+Z)/(X(X+1))\ne0$. With $T$ the increment of $Y$ we may solve
+for $X(T)$ keeping $A'$ fixed. Then
+\[
+ \frac{X(T)-X}{X(X+1)}=L T^J+O(T^{J+1}),\qquad
+ L=\frac{Z+Y^J}{(X+Z)(Y(Y+1))^J}.
+\]
+Indeed the change in $A'$ from $Y$ alone has first coefficient
+$A'(Z/Y^J+(1+Z)/(1+Y)^J)$ in degree $J$. In the second sum the
+change in $X$ thus enters in degree $2J^2$. The change from $Y$
+alone begins in degree $U$ after the linear term cancels, since
+$(1+t)^{a'}=1+t+t^U+t^{U+1}+O(t^{U+2})$.
+Write $B'(T)/B'=1+C_1' T^m+C_2' T^{m+1}+O(T^{m+2})$.
+Expansion gives, with brackets denoting indicators,
+\begin{align*}
+ C_1'&=[m=U]\frac{Y+Y^U}{(Y(Y+1))^U}
+      +[m=2J^2](Y+X^{2J})L^{2J},\\
+ C_2'&=[m=U]\frac{1}{(Y(Y+1))^U}+[m=2J^2]L^{2J}.
+\end{align*}
+For the second summand in each line use the initial weights $Y,1+Y$.
+The $2J$th powers from the change of $X$ have no next term of
+degree $2J^2+1$, so only the cross with the linear $Y$ increment
+contributes there. With unequal thresholds both coefficients are
+nonzero. At equality they simplify to
+\[
+ C_2'=\left(\frac{X+Y^J}{X+Z}\right)^{2J}(Y(Y+1))^{-U},
+ \qquad C_1'/C_2'=Y+Z^{2J},
+\]
+again nonzero by condition 2.
+
+Thus the line map has both ramification index and derivative order
+$m$ at either point. If $f(T)$ is its series, the polynomial in the
+local difference variable given by Weierstrass preparation for
+$(f(T+V)-f(T))/V$ has a single lower edge from $(0,m)$ to $(m-1,0)$.
+Indeed the leading $m$th power has no mixed terms, the constant
+coefficient has order $m$ and all intermediate coefficients lie
+strictly above this edge. The remaining $m-1$ local sheets have
+difference valuation $m/(m-1)$, so the stabilizer of one sheet is
+transitive on them. This gives the asserted inertia subgroup, since
+the two ramified points are exchanged by reversal and all other
+sheets are unramified.
+\end{proof}
+
+\section{Two intersecting critical curves}
+Let $\mathcal G$ be geometric monodromy, and $\sigma$ the permutation
+implementing the shift after undoing the generic target shift as
+in~\cite{periods}. It normalizes $\mathcal G$ and commutes with $\tau$.
+Call a reversal pair a letter. We give the group reduction explicitly
+to allow for arbitrarily many orbits elsewhere.
+
+Take the group $J_*$ generated by all conjugates of the subgroup in
+Lemma~\ref{inertia} under $\langle\mathcal G,\sigma\rangle$. Join letters
+in a common support. Each connected block has the same size $b_*\ge m$
+by transitivity. On each block $J_*$ is doubly transitive on letters:
+one can enlarge an initial support by successive intersecting supports.
+A point in the old union outside the new support has stabilizer
+transitive on the remaining union by overlap, and the combined group
+is transitive. Here the old union always has at least as many letters
+as the new support.
+
+Suppose there is no stable component. Then there is no $\sigma$-stable
+$\mathcal G$-orbit on ordered pairs of sheets over distinct letters.
+We recall why $b_*\ge3$ is impossible, following~\cite{positive}.
+If the relation on sheets over distinct letters of the same block is
+one orbit we are done. Otherwise give the two sheets over each letter
+binary labels. Inside one block, the subgroup fixing any two letters
+individually induces a proper subgroup of the two label flips, invariant
+under their interchange. It is contained in the diagonal. For any one
+orbit over ordered distinct letters the label sum $s_{ij}$ is therefore
+well-defined. It changes by the sum of the two label changes under
+a permutation from the block stabilizer in $\mathcal G$.
+
+On a chosen support label the sheets so its supported group preserves
+labels. Then $s_{ij}$ is constant within the support and $s_{it}$ with
+$t$ outside is independent of $i$ inside. Hence $s_{ij}=s_{ji}$ and
+$s_{it}+s_{jt}$ is independent of the third letter $t$, first for
+$i,j$ in the support and then throughout the block by double
+transitivity. Consequently every triangle has the same sum $d_0$.
+Fix $i_0$ and add $s_{i_0i}+d_0$ to each other letter's labels.
+All entries are now $d_0$. Thus every group element preserving the
+block flips all its labels or none. Each generator of $J_*$ preserves
+labels since a proper support fixes sheets and a full support has its
+own invariant labeling with constant entries. Two constant-entry
+labelings differ by at most a global flip when $b_*\ge3$. Hence $J_*$
+has two sheet orbits on each block, each bijective to the block.
+Belonging to the same $J_*$-orbit in distinct letters is one
+$\mathcal G$-orbit by transitivity on sheets and double transitivity
+within each $J_*$-orbit. It is $\sigma$-stable by normality, a contradiction.
+
+It remains that $b_*=m=2$. The relation of lying over the other letter
+of the same block has outdegree two. If it is not one orbit, it is
+the union of two graphs of permutations commuting with $\mathcal G$.
+They differ by reversal and must be exchanged by $\sigma$. By the
+centralizer description of the automorphisms of a separable extension,
+they give two deck transformations $f,\tau f$ of $\Phi$ with
+\begin{equation}\label{twist}
+                      Df=\tau fD .
+\end{equation}
+Indeed on generic sheets the shift acts by $\gamma^{-1}D$ with
+$\gamma$ extending the shift of the target field and fixing $k$.
+Deck transformations are rational maps over $k$ and commute with
+$\gamma$, giving the identity. This argument does not require
+any deck transformation to be regular on the whole torus.
+
+Use the normalization of the quotient target torus in the source
+function field. Both deck transformations act regularly on this
+normalization. By Zariski's main theorem the quasi-finite locus of
+$\Phi$ embeds as an open therein, since the source is normal.
+The generic point of $C_1$ belongs to that locus. Above its generic
+image the two ramified points are the ones of Lemma~\ref{inertia}.
+A deck transformation permutes these two points. More explicitly
+one can base change to the line used there, on which deck permutations
+commute with inertia and carry a place of index two to one of index
+two. The places in the open are smooth and each has a unique center
+in the normalization. The two deck transformations differ by
+reversal, so one, say $f$, fixes the generic point of $C_1$ pointwise.
+Equation~\eqref{twist} then makes $f$ act as inversion on $C_0$.
+
+The intersection $C_0\cap C_1$ has order $N_*$ by the determinant
+of the primitive character rows. It is cyclic since the first row
+is primitive. Its order is odd: after dividing $P-Q$ by $h_0$, the
+norm of a primitive row is odd if its first entry is odd, and twice an
+odd integer otherwise. The latter factor of two is removed by $h/h_0$.
+Choose a generator $t_*$, distinct from its inverse by condition 1.
+It belongs to the open. Indeed the $P,Q$ values agree on this
+intersection and so do the $\theta P,\theta Q$ values. If one
+entry at $t_*$ were one, the corresponding character would be
+trivial on the whole intersection. The shift permutes the intersection,
+so all entries would be one, contradicting the row lattice.
+
+At $t_*$ the map is quasi-finite. Any contracted curve there must lie
+in the critical locus. The only reduced critical curves through the
+point are $C_0,C_1$, both nonconstant under $\Phi$. The same holds
+at $t_*^{-1}$. By separatedness in the normalization the two identities
+on $C_1$ and $C_0$ specialize to
+$f(t_*)=t_*$ and $f(t_*)=t_*^{-1}$, which is impossible in the embedded
+open. This proves Theorem~\ref{test}. \hfill$\square$
+
+\input{sharp}
+\input{goldexception}
+\input{directions}
+\input{noblocks}
+\input{deck}
+\input{small}
+\input{local}
+\input{affine}
+\input{distinct}
+\input{repeated}
+\input{unitrepeat}
+\input{repeatedthird}
+\input{one}
+\input{translatedone}
+\input{grid}
+\input{opposite}
+\input{classification}
+\input{quantitative}
+
+\input{search}
+\begin{thebibliography}{9}
+\bibitem{projective} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/projective}{Quadratic ratios and secant degrees}, height, quotient map and boundary resolution.
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}, shift and image torus.
+\bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}, uniform fixed point estimate.
+\bibitem{positive} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/positive}{The middle interval for two moving blocks}, local test and label argument, following the CypherStack \texttt{babb-astra} approach.
+\bibitem{orbitals} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/orbitals}{Symmetry of the secant test}, coefficient box count.
+\bibitem{negative} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/negative}{Negative quadratic ratios}, Sections 6--8.
+\bibitem{gold} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/gold-duality}{Gold ratios}, Corollary 2.
+\bibitem{fermat} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/fermat}{Fractional coefficients on the moving term}. Uses the local and group lemmas above, independently of the classification.
+\bibitem{positions} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/positions}{Every position of one moving bit}.
+\end{thebibliography}
+\end{document}

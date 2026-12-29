@@ -1,0 +1,29 @@
+\section{Small signed fractions in the shorter interval}
+\label{sec:shortfractions}
+Take $\ell=1$ and constant numerator and denominator $a,b$ with
+\[
+ 1\le |b|<a\le127,\quad a,b\text{ odd},\quad \gcd(a,b)=1.
+\]
+The ordering uses simultaneous negation and exchange of numerator and denominator. For the dimensions checked here both are units modulo $2^n-1$, so exchanging them preserves APN status by interchanging the two graph coordinates. Omit the standard ratios of~\cite{templates}. In this orientation the only omissions are $b=1$ with $a=1+2^j$ or $a=1-2^j+2^{2j}$, $j\ge1$. Use the shorter search interval of~\cite{cutoff} with $t=\lceil 1+\log_2 a\rceil$.
+
+\begin{proposition}
+For each of the $3318$ remaining fractions the first prime $n$ in $(4t,8t]$ gives a nonstandard exponent $d=a/b\bmod(2^n-1)$ that fails APN. For $a\le63$ or $|b|\le31$ this holds at every prime in the interval. All $3318$ formulas have shift-stable geometric components.
+\end{proposition}
+\begin{proof}
+The file \texttt{short.csv} gives decimal certificates $(a,b,n,x,y)$. The verifier \texttt{verify\_short.py} regenerates the list of fractions and prime samples, tests the field polynomials, and checks membership in the standard families directly. At each sample it verifies
+\[
+ x,y,x+y\notin\{0,1\},\qquad
+ x^d+(x+1)^d=y^d+(y+1)^d
+\]
+and checks that the four slopes are not all equal. These are the fixed-point certificates of~\cite{secants}. The complete interval check covers $1662$ fractions and $11348$ samples. For the other $1656$ fractions the interval sample is $n=37$. We also use $3310$ auxiliary samples in degrees $31$ and $29$, below those intervals. For each fraction the product of the distinct prime samples is at least $K/2$, with the secant degree bound $K=a|b|$ for $b>0$ and $K=2a|b|$ for $b<0$. The cyclic quotient criterion of~\cite{periods} therefore proves the component assertion. The next section treats the remaining individual primes.
+\end{proof}
+
+The search used direct derivative collisions through degree $37$. For larger primes it used the polynomials $H_0=0$, $H_1=1$, $H_j=H_{j-1}+T H_{j-2}$, so $H_j(z(z+1))=z^j+(z+1)^j$. For $c=|b|$ form
+\[
+ S(T)=
+ \begin{cases}
+ H_a(T)^c/H_c(T)^a,& b>0,\\
+ H_a(T)^c H_c(T)^a/T^{ac},& b<0.
+ \end{cases}
+\]
+At $T=z(z+1)$ for $z\ne0,1$, this is the $c$th power of the derivative at $x=z^b/(z^b+(z+1)^b)$, by $bd\equiv a$. Thus two distinct such $T$ with equal $S(T)$ give a collision since $c$ is a unit. Indeed changing $x$ to $x+1$ corresponds to changing $z$ to $z+1$, which leaves $T$ fixed. Given a trial $T_0$, take the gcd of the cleared equation $S(T)=S(T_0)$ with $T^{2^n}-T$. Split its linear factors by binary traces and keep a nonzero trace-zero root other than $T_0$. Solving $z^2+z=T$ gives the second input. The certificates check the derivatives independently of this search.

@@ -1,0 +1,28 @@
+\section{Verified coefficient ranges}
+\label{sec:boxes}
+\begin{theorem}
+Reduce $P,Q$ modulo $T^\ell-2$, use representatives of degree below $\ell$, and suppose each coefficient has absolute value at most $b$ and each polynomial has sum of absolute coefficients at most $h$. As above assume odd constant terms and $P(\theta)\ne Q(\theta)$. In each of the following ranges every formula failing the number field test has a $D$-stable geometric component of $U_3$. All its admissible dimensions $n\ge N$ are bad.
+\[
+\begin{array}{rrrrrr}
+\hline
+\ell & b & h & \text{standard representatives} & \text{certified representatives} & N\\
+\hline
+2&9&18&203&8822&131\\
+3&2&6&45&580&173\\
+4&1&4&57&672&222\\
+5&1&3&57&1032&270\\
+\hline
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Reduction leaves every row unchanged, including its slopes. Simultaneously negating $P,Q$ gives an isomorphic collision space by inverting all list entries, commuting with $D$. Interchanging $P,Q$ leaves the space unchanged. To enumerate representatives, let $p,q$ run over the length-$\ell$ coefficient lists in the range with positive odd constant term. Take $p\ge q$ in lexicographic order. Use $(p,q)$ and $(p,-q)$ if $p>q$, and only $(p,-q)$ for equality. These operations cover the full range, with any common factors retained.
+
+The verifier \texttt{verify.py} applies the number field test of \texttt{standard.py} and checks the following certificates for the remaining $11106$ representatives.
+\begin{enumerate}
+\item Each decimal row in \texttt{cases.csv} contains $\ell$, the two signed coefficient lists in increasing degree, the bound $K$ and a row-major integer matrix $A$. The verifier checks $|\det A|=1$ and recomputes $K$ using $u_{R,i}A$.
+\item The file \texttt{moduli.txt} lists $(n,f)$ representing the field polynomial $X^n+f(X)$, where bit $j$ of an integer gives the coefficient of $X^j$. The verifier checks irreducibility by Frobenius and gcd tests. The $49848$ rows of \texttt{witnesses.csv} contain $(n,d,a,b)$ in decimal with field elements in the same bit convention. The verifier checks all four powers, distinctness, and inequality of some pair of slopes, using multiplication modulo the field polynomial.
+\item For each representative, specialize at listed odd prime powers $n=r^a$ coprime to $\ell$, interchanging numerator and denominator if needed to obtain a unit denominator. Use a prime $r$ at most once, and only if a verified witness exists at the resulting $(n,d)$. For all cases the product of the primes used exceeds $(K/2)^2$. The largest sample degree is $43$.
+\end{enumerate}
+Theorem~\ref{thm:primeproduct} and its prime-power extension now give the stable components. The thresholds in the table are $1+\lfloor\log_2 B^2\rfloor$ for $s=\ell-1$ and $H=h$, using the fixed point estimate. There is no claim about the individual dimensions below those thresholds.
+\end{proof}

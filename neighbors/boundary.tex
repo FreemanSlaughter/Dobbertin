@@ -1,0 +1,156 @@
+Note that $p,r,s$ are all nonzero odd integers, that
+\[
+ \gcd(p,r)=\gcd(r,s)=1,\qquad r^2-ps=4q,\qquad br-ap=-2q,
+\]
+and that $|r|>1$. Indeed $r=1$ would give $q=(b+1)^2$, impossible since $u$ is odd. For $r=-1$ we would have $q=(b+1)^2-2>2$ congruent to two modulo four.
+
+Different unordered generic secants have no entry in common in either row. To see this, $x$ and the two target values determine $y$. Over $k(x)$ the functions $A,B$ of $y$ have poles at $y=x$ with orders $(2b,2a)$. Other poles can only occur at $0,\infty$. Suppose first that $r>0$. Then $A$ has one additional pole, at infinity of order $r$. If $s>0$ the pole orders there are $(r,s)$, with different ratio from $(2b,2a)$ and coprime. If $s<0$, $B$ has a finite value at infinity and its change from that value has order $\min(2,-s)$ there. This follows on writing
+\[
+ B=\frac{x^r(1+1/y)^{2a}+y^s(1+x)^{2a}}{(1+x/y)^{2a}}.
+\]
+Again the two orders are coprime. If $r<0$, use instead $y=0$, where $B$ has order of pole $-r$. For $p<0$ the pole orders are $(-p,-r)$, coprime and with ratio different from $b/a$ since $ap-br=2q$. For $p>0$ the change of $A$ from its finite value has order $\min(2,p)$ by the original formula. In each case the chosen point is alone above its image on the smooth model of the joint image and has index one. Hence $k(x,A,B)=k(x,y)$. The second row follows by cyclic shift and purely inseparable coordinate changes.
+
+\subsection{Critical values and the boundary}
+
+Hold $A$ generic. Use the map to the $B$-line on the normalization of the curve defined by the first equation of~\eqref{eq:neighbor-map} over $k(A)$, taking the closure in $\mathbb P^1_t\times\mathbb P^1_c$ from the open where the formulas are defined. We will also use this curve after extending coefficients to $\overline{k(A)}$. The interchange of the two lists acts by simultaneous inversion. We refer to the quotient by this involution as the unordered curve. All local indices below are first computed on the ordered curve.
+
+Write $h_j(z)=z^j+(1+z)^j$. On the open $t,c\ne0,\infty$, $c\ne1$, $t\ne c$, and $A,B\ne0,\infty$, differentiation gives
+\[
+ \frac{A_c}{A}=\frac{B_c}{B}=\frac{t+1}{(1+c)(t+c)},\qquad
+ \frac{A_t}{A}+\frac{B_t}{B}
+ =\frac{t^{r-1}c^{2b}(t^b c^2+1)^2}
+ {(t^p+c^{2b})(t^r+c^{2a})}.
+\]
+The map is separable. Its only possible critical loci in this open are $t=1$ and $t^b c^2=1$. Their images have parametrizations
+\[
+ \mathcal C_0:\quad A=h_b(z)^2,\quad B=h_a(z)^2,\qquad z=\frac1{1+c},
+\]
+\[
+ \mathcal C_1:\quad A=\frac{(1+w^b)^r(1+w)^{2q}}{(1+w^a)^p},
+ \quad B=\frac{(1+w^b)^s(1+w)^{2q}}{(1+w^a)^r},
+ \qquad t=w^2,\quad c=w^{-b}.
+\]
+They are distinct. On $\mathcal C_0$ both coordinates have poles only at infinity, with order ratio $(b-1)/(a-1)$. On $\mathcal C_1$ for $r>0$ use a nonidentity $a$th root of unity for $w$, giving pole ratio $p/r>1$. For $r<0$ use a nonidentity $b$th root, giving ratio $r/s$, different since $r(a-1)-s(b-1)=2(q-a)\ne0$.
+
+
+We will need exactly one further image curve
+\[
+ \mathcal M:\quad
+ \begin{cases}
+ A^s=B^r,& r>0,\\
+ A^r=B^p,& r<0 .
+ \end{cases}
+\]
+It is irreducible on the target torus by coprimality, and distinct from both critical images. On $\mathcal C_0$ the respective ratios $A^s/B^r$ and $A^r/B^p$ are nonconstant, since $h_b,h_a$ have disjoint nonempty sets of roots by $\gcd(a,b)=1$. On $\mathcal C_1$ these ratios are respectively
+\[
+ \left(\frac{1+w^a}{(1+w)^a}\right)^{4q},\qquad
+ \left(\frac{1+w^b}{(1+w)^b}\right)^{4q},
+\]
+also nonconstant.
+
+We record all boundary branches that could give generic points of $\mathcal C_0$ or $\mathcal M$, so both target values must be nonzero, finite and nonconstant. At $t=\infty$ with $c$ finite and different from zero and one, the limiting values are
+\[
+ (A,B)=((1+c)^r,(1+c)^s)\quad\text{if }r>0.
+\]
+If $r<0$ then $B$ has a pole. Simultaneous inversion treats $t=0$. For $c=0,\infty$ away from $t=0,\infty$, $A$ is one. For $c=1$ away from $t=1$, a nonzero finite value of each coordinate is impossible. Indeed $r>0$ forces $A=0$, while $r<0$ would require $t^p=t^r=1$ for a finite nonbinary $t$, impossible. Direct substitution in $1/t$ excludes $(\infty,1)$ since $A$ tends to zero for $r>0$ and has a pole otherwise. Inversion excludes $(0,1)$. At $t=c$ away from zero, one and infinity, $r<0$ gives $B=0$, while $r>0$ requires $c^r=c^s=1$, again impossible.
+
+Use a branch valuation $v$ at the remaining points. At $(0,\infty)$ put $z=1/c$. Then
+\[
+ A=(1+z)^r\frac{1+t^p z^{2b}}{(1+tz)^p},\qquad
+ B=(1+z)^s\frac{1+t^r z^{2a}}{(1+tz)^r}.
+\]
+For generic $A$ we need $p<0$ and $2b v(z)=-p v(t)$, giving a pole of $B$ since $br-ap<0$. Inversion treats $(\infty,0)$.
+
+At $(0,0)$ suppose $r>0$, so $p>2b$. Generic $A$ requires $v(c)>v(t)$ and $2b v(c)=p v(t)$ by comparing numerator and denominator. Then $B$ tends to one. If $r<0$, we have $p<2b$, and comparison gives
+$v(t)=v(c)=v(t+c)$, since smaller $v(t)$ gives $A=1$ in the limit, and larger $v(t)$ or cancellation in $t+c$ gives zero or a pole. With $h=(t+c)/t$ the formulas are
+\begin{align}
+ A&=h^{-p}(1+c)^r(1+c^{-r}(h+1)^p),\notag\\
+ B&=h^{-r}(1+c)^s(1+c^{-s}(h+1)^r).\label{eq:neighbor-corner}
+\end{align}
+Thus these points map to $\mathcal M$, as do their inverses at $(\infty,\infty)$.
+
+
+Finally at $(1,1)$ write $T=t+1$, $C=c+1$, $m=v(C)$, $d=v(T+C)$. If $A,B$ are both finite and nonzero,
+\[
+ v(t^p+c^{2b})=pd-rm,\qquad v(t^r+c^{2a})=rd-sm .
+\]
+If $v(T)\le m$, the two left sides are both $v(T)$. Hence $bd=am$, which forces $d>m$ and $v(T)=m$. Substitution gives $1=pa/b-r=2q/b$, impossible. If $v(T)>m$ then $d=m$ and the two orders are $2bm,2am$. Raising the units in the first difference to power $r$ and those in the second to power $p$ preserves the respective orders. Subtracting then gives $2bm=v(c^{2br}+c^{2ap})=4qm$, again impossible.
+
+It follows that no boundary branch maps to the generic point of $\mathcal C_0$. Over the generic point of $\mathcal M$ the boundary consists of one point on the unordered curve. Indeed for $r>0$ use $t=\infty$, and for $r<0$ use the chart~\eqref{eq:neighbor-corner} with $c=0$, together with their distinct translates under inversion. In both charts the parameter of the boundary is uniquely determined by the limiting values of $A,B$ by coprimality of the two exponents. The first coordinate $A$ has nonzero derivative in this parameter because its exponent is odd. Thus the curve with $A$ held fixed is smooth in the indicated chart and the transverse coordinate is a uniformizer. The inversion exchanges the two ordered points, so it does not change the local indices in passing to the unordered curve.
+
+\subsection{One transposition}
+
+On $t=1$ the generic fiber over $\mathcal C_0$ has exactly two geometric points, interchanged by inversion of $c$. Indeed $h_b,h_a$ are polynomials in $z^2+z$ of consecutive degrees $(b-1)/2,(a-1)/2$. Hence they generate $k(z^2+z)$, and squaring both values does not affect the geometric point count.
+
+At either point $A_t\ne0$, so $c-c_0$ is a parameter on the curve with $A$ fixed. Write $A_2,B_2$ for the quadratic Taylor coefficients of the two coordinates in $c-c_0$ at $t=1$. At this point, suppressing the subscript on $c_0$,
+\[
+ A_t=\frac{c(1+c^{2b-1})}{(1+c)^{2b+1}},\qquad
+ A_2=\frac{1+c^{2b-2}}{(1+c)^{2b+2}},
+\]
+and the formulas for $B$ have $a$ in place of $b$. The linear coefficients in $c-c_0$ vanish. The quadratic change of $B$ along $A$ fixed has coefficient $B_2+B_t A_2/A_t\ne0$. Indeed $A_t B_2+B_t A_2$ after clearing denominators has numerator $c(1+c)c^{2b-2}(1+c^4)$. Thus each index is two. All other points of this fiber are unramified by the Jacobian and the boundary check. Inertia induces a single transposition on unordered pairs, with a lift fixing every sheet outside those two pairs. This permutation is available in the full geometric Galois group since extending the coefficient field can only restrict the permutations.
+
+
+\subsection{Excluding blocks of size two}
+
+We claim that the unordered cover has no nontrivial involution over $k(A,B)$. Such an involution $\kappa$ acts on $k(t,c)^{\iota}$ for $\iota(t,c)=(1/t,1/c)$ and also on the unordered curve over $\overline{k(A)}$. It cannot fix a geometric point with odd ramification index over the $B$-line. Indeed a fixed point would have index two in the degree-two quotient by $\kappa$, by the inertia description over an algebraically closed field. The action is nontrivial on the function field of any component it preserves, since that field contains the original function field.
+
+First take $r>0$. At the boundary point $t=\infty$ put $T=1/t$. Then
+\[
+ \frac{A^s}{B^r}=(1+cT)^{4q}
+ \frac{(1+c^{2b}T^p)^s}{(1+c^{2a}T^r)^r}.
+\]
+Since $1<r<p$ and $r<4q$, the change from one has order $r$. This is the index over the $B$-line since $r$ is odd and $A$ is fixed. This unique ramified point over the value in question would have to be fixed by $\kappa$, impossible.
+
+Now let $r<0$ and write $R=-r$, $S=-s$, $k_0=4q$. At the unique boundary point over the generic point of $\mathcal M$, equation~\eqref{eq:neighbor-corner} gives
+\[
+ \frac{A^r}{B^p}=(1+c)^{k_0}
+ \frac{(1+c^R(h+1)^p)^r}{(1+c^S(h+1)^r)^p}.
+\]
+Here $S>R>1$, so the index is $\min(k_0,R)$, again the sole ramification over that value. If $R<k_0$ this is odd and we are done.
+
+Suppose $R>k_0$. The unique ramified place must be fixed. Work before extending $k(A)$, with residue field $k(h_0)$, where $h_0$ is the residue of $h$. The target residues $h_0^{-p},h_0^{-r}$ generate this field, so $\kappa$ acts trivially on it. The completion is $k(h_0)((c))$: in the ordered chart the implicit equation for $A$ has invertible derivative in $h$, and the two ordered places are exchanged by inversion, so the unordered completion is the same. The coefficient field may be taken fixed by $\kappa$, by lifting $h_0$ as the unique root of $Z^{-p}=A$ with that residue. In this field the last display reads
+\[
+ \frac{A^r}{B^p}=1+c^{k_0}+(h_0+1)^p c^R+O(c^{R+1}).
+\]
+A nontrivial involution has $\kappa(c)=c+L c^j+\cdots$ for $j>1$ and $L\in k(h_0)^*$, since its linear coefficient squares to one. On substitution the two possible first changes have orders $k_0j$ and $R-1+j$ with coefficients $L^{k_0}$ and $(h_0+1)^p L$. They must cancel. Thus
+\[
+ (k_0-1)j=R-1,\qquad L^{k_0-1}=(h_0+1)^p .
+\]
+The valuation at $h_0=1$ now gives $k_0-1\mid p$, whence $4q-1\mid R-1+p=2b-1$. In particular $b>2q$, since $b$ is odd.
+
+
+\paragraph{An odd pole when $b>2q$.}
+Put $P_0=-p=b^2-q>0$. We show that the unordered curve has a unique pole of $B$ of order $a-2q$, odd. This will complete the contradiction. The ordered formulas are
+\[
+ A=\frac{(t+c)^{P_0}(1+t^{P_0}c^{2b})}{t^{P_0}(1+c)^R},
+\qquad
+ B=\frac{(t+c)^R(1+t^R c^{2a})}{t^R(1+c)^S}.
+\]
+The poles must be on $t=0,\infty$ or $c=1$. Away from the corners the following list follows from these equations.
+\begin{itemize}
+\item At $t=\infty$ with $c\ne0,1,\infty$, $A$ has a pole since $P_0>0$. Thus there is no such point, nor its inverse at $t=0$, on the curve with generic $A$.
+\item At $c=1$, $t\ne1$, the first equation requires $t^{P_0}=1$. These roots are simple and $t^R\ne1$ by coprimality, so the pole order is $S$.
+\item At $(0,0)$ the previous boundary calculation gives finite $B$. At $(0,\infty)$ use $z=1/c$. The orders satisfy $2b v(z)=P_0 v(t)$ and $\gcd(P_0,2b)=1$. The sum of $v(t)$ over the local branches is $2b$, by setting $t=0$ in the cleared first equation in these coordinates. Thus there is a single branch with $v(t)=2b$, and the order of pole is $2bR-2aP_0=4q$. The inverse points give the same orders.
+\end{itemize}
+Inversion acts freely at all these points and none of these orders equals $a-2q$.
+
+At $(1,1)$ use $T,C,d,m$ as before. The first equation becomes
+\[
+ (T+C)^{P_0}(1+t^{P_0}c^{2b})=A t^{P_0} C^R.
+\]
+The case $v(T)<m$ is impossible since $(P_0+1)v(T)<Rm$. There is precisely one branch with $v(T)>m$. Indeed the equation forces $v(T)=2m$ since $R-P_0=2b>2$. Substituting $T=C^2 Z$ and dividing by $C^{P_0+2}$ gives $Z+1=0$ at $C=0$, a simple root. Thus $m=1$. Here $v(t^p+c^{2b})=2b>4q$ and comparing powers as before gives $v(t^r+c^{2a})=4q$. This branch has pole order $S-R-4q=2(a-2q)$, and is preserved by inversion by uniqueness. Its image on the unordered curve has pole order $a-2q$.
+
+On every remaining branch, $v(T)=m$ and $P_0d=(R-1)m$. Therefore the order of pole is
+\[
+ Sm-Rd-m=\frac{2b-4q}{P_0}m.
+\]
+The sum of $m$ on these branches is $P_0$, since setting $C=0$ in the cleared equation gives total order $P_0+1$ and the preceding branch accounts for one. Their combined contribution to the unordered pole divisor is $b-2q<a-2q$. This proves uniqueness and excludes $\kappa$.
+
+\subsection{A shift-stable orbit}
+Let $G$ denote the generic geometric monodromy on ordered secants and $\overline G$ its action on the $N$ unordered letters. It acts transitively by irreducibility of the source. Take $J$ generated by all transpositions in $\overline G$. Its orbits are the connected components of the graph of these transpositions, all of the same size $m\ge2$. If $m=2$, the blocks would give a degree-two intermediate extension of the unordered generic function field over the corresponding block field by the Galois correspondence. This separable quadratic extension gives an involution over $k(A,B)$, just excluded. Thus $m\ge3$. On each component $J$ induces the full symmetric group. The partition is preserved by every normalizer of $\overline G$. Thus ordered pairs of distinct letters in a common component form a single $\overline G$-orbit $\mathcal R$, and triples of distinct letters in a common component also form one orbit.
+
+Lift $\mathcal R$ to ordered pairs of ordered secants. The subgroup fixing two given base letters acts on their two fibers by a subgroup of the two binary flips. This subgroup projects onto each factor. Indeed the stabilizer of the first base letter acts transitively on its two sheets and transitively on the other letters of its component. The kernel of its action on the two sheets is still transitive on those other letters because of the supported transposition lift above. To see this, choose a transposition in that component avoiding the first letter, and realize it with support on just its two fibers by conjugating the given lift. One can thus undo any movement of the second letter while fixing both sheets of the first. This proves the projection claim and the other projection follows by symmetry.
+
+The lift is therefore either one orbit or two orbits, in which case changing either sheet reverses the orbit. Color the two orbits by zero and one in the latter case. On any cyclic triple of distinct letters in a component, the sum of the three edge colors is independent of the chosen lifts and constant by triple transitivity. Exchanging the two orbits would change this constant. Thus each orbit is preserved by every normalizer of $G$ preserving the double cover.
+
+In particular the shift preserves such an orbit. Explicitly, let $\gamma$ extend the shift on the original independent targets to their algebraic closure while fixing $k$. This is possible since the shifted subfield has purely inseparable finite index. On the generic secant fiber $\gamma^{-1}D$ normalizes $G$ and preserves the cover since $D$ commutes with field automorphisms and the group fixing the target field fixes its purely inseparable roots. The preserved orbit therefore gives a shift-stable component of the secant fiber product dominating the target. Its generic entries are pairwise distinct in each row by the earlier field calculation. The secant Jacobian is generically invertible on each pair. Dividing all four lists by the fourth list now gives a shift-stable component of $U_3$, by the product identification of~\cite{secants}. This proves Theorem~\ref{thm:neighbors}.\hfill$\square$

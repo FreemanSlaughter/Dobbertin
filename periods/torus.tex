@@ -1,0 +1,142 @@
+\section{Removing the common kernel}
+\label{sec:image-torus}
+The period argument can be applied to the image of the parametrization. This gives a smaller secant degree that depends only on $P(\theta)/Q(\theta)$ for fixed $\ell$. Care is needed because two distinct parameters can give the same image.
+
+For $R=P,Q$ let $u_{R,i}$ be the coefficient row of $T^iR$ reduced modulo $T^\ell-2$, in increasing powers of $T$. Stack the rows for $0\le i<\ell$ in a $2\ell\times\ell$ matrix $U$. For $|S|=\ell$ write $U_S$ for the submatrix on those rows. Put
+\[
+ g=\gcd_{|S|=\ell}|\det U_S|,\qquad
+ Y=F(X)\subset\mathbb G_m^{2\ell},\qquad M=\ker F .
+\]
+For a polynomial $W$ put $N_W=|\operatorname{Norm}_{\mathbb Q(\theta)/\mathbb Q}W(\theta)|$. The matrix with rows $u_{W,i}$ is the multiplication matrix of $W(\theta)$ in the power basis, up to transpose. In particular the minor on the $Q$ rows has absolute value $N_Q$, odd since the matrix is triangular with unit diagonal modulo two. Thus $g$ is positive and odd. By Smith normal form $Y$ is a torus of dimension $\ell$, $M$ has order $g$, and $X\to Y$ is a finite \'etale torsor under $M$. We use the same symbol for a finite \'etale group and its geometric points.
+
+The equations of $Y$ in the ambient torus are the monomial relations specified by the integer kernel of $U^{\mathsf T}$. Equivalently two lists of exponents, written as polynomials $C,E$ of degree less than $\ell$, give a relation exactly when
+\[
+ C(\theta)P(\theta)+E(\theta)Q(\theta)=0.
+\]
+This follows from the power basis and proves the assertion on dependence only on the ratio. The shift on the two ambient lists preserves $Y$, and we denote it again by $D$. The ordered secant map
+\[
+ \pi_Y:Y^2\longrightarrow\mathbb A^{2\ell},\qquad (u,v)\longmapsto u+v
+\]
+is dominant, generically finite and separable, since $\pi=\pi_Y\circ(F\times F)$. Its degree is
+\[
+                         d_Y=d/g^2 .
+\]
+
+\subsection{Lifting stable components}
+Write $u=(u^P_i,u^Q_i)_i$ for the coordinates of a point of $Y$, using superscripts to distinguish the two lists of scalar entries. Let $V\subset Y^3$ consist of triples $(u,v,w)$ satisfying
+\[
+ u+v=w+\mathbf1,\qquad
+ J_i(u,v)=u^P_iv^Q_i+u^Q_iv^P_i\ne0\quad(0\le i<\ell),
+\]
+where $u,v,w,\mathbf1$ must be pairwise distinct as points of $Y$. We impose no separate distinctness condition within a row. The differential of $\pi_Y$ is invertible at the indicated $(u,v)$ by pullback along the \'etale map $F\times F$ and the Jacobian calculation for $\pi$. Thus $V\to Y$ by projection to $w$ is \'etale. In particular $V$ is smooth of pure dimension $\ell$ when nonempty. All component assertions below are geometric.
+
+\begin{proposition}\label{prop:torus-lift}
+Suppose $n\ge1$, $\gcd(n,\ell)=1$ and $M^{D^n}=\{1\}$. Then $V$ has a component preserved by $D^n$ if and only if $U_3$ does. The kernel condition holds for $n=1$ and also in every admissible dimension with $Q(\rho_n)$ a unit.
+\end{proposition}
+\begin{proof}
+On $X$, a $D$-fixed tuple has equal entries equal to their own squares, so all are one. A $D^n$-fixed tuple for admissible $n$ has $x_0\in\F_{2^n}^*$ and $x_i=x_0^{2^{[i\ell^{-1}]_n}}$, by $D^\ell$ acting as squaring. Then $Q_0(x)=x_0^{Q(\rho_n)}$, proving the unit assertion.
+
+Let $W\subset X^3$ be the inverse image of $V$ under $F^3$. Both $U_3$ and $W$ are open in the same smooth space cut out by the normalized secant equations and the nonvanishing Jacobian factors. All three spaces are preserved by $D$, which permutes their components since $D^\ell$ is squaring and their equations are defined over $\F_2$. The map $W\to V$ is an $M^3$-torsor.
+
+If a $D^n$-stable component of $U_3$ missed $W$, two of the four images would be equal identically on it, by irreducibility. The quotient of the corresponding parameters would be a constant member of $M$, necessarily nontrivial by distinctness on $U_3$. Stability makes this member fixed by $D^n$, impossible. Thus the component meets $W$, and its intersection lies densely in a $D^n$-stable component of $W$. This gives a stable component of $V$ by finite \'etaleness.
+
+Conversely take a component $C$ of $W$ above a $D^n$-stable component of $V$. Each component above the latter maps onto it, since the map is finite and open and the components are disjoint. Hence $M^3$ permutes these components transitively by its action on any one fiber. Write $D^n C=hC$ for $h\in M^3$. The homomorphism $t\mapsto t/(D^n t)$ of $M^3$ has trivial kernel and so is bijective. Choose $t$ with $t/(D^n t)=h$. Then $tC$ is preserved by $D^n$.
+
+If two of the four parameters on $tC$ agreed identically in any one row, the equality would propagate by the shift to all rows, since $n$ is coprime to $\ell$ and squaring is injective. Their images would coincide, contrary to membership in $V$. All the rowwise inequalities therefore hold on a dense open of $tC$. Its closure in $U_3$ gives the required stable component.
+\end{proof}
+
+\subsection{The prime product on the image}
+For the nonempty space $V$, Theorem~\ref{thm:allperiods} applies with $d_Y$ in place of $d$. Indeed multiplying $u,v,w,\mathbf1$ coordinatewise by a free fourth point of $Y$ identifies $V\times Y$ with an open of the fiber square of $\pi_Y$. The inequalities are preserved under this multiplication. The components dominate the target because of the \'etale projection to $w$, and distinctness of points ensures that the unordered sheets in each relation differ. In particular $d_Y/2>1$ in this case. The construction commutes with $D$, so the proof by the permutation $\gamma^{-1}D$ and the cyclic quotient is unchanged.
+
+\begin{theorem}\label{thm:intrinsic-product}
+Suppose $U_3$ has no component preserved by $D$. Put $m_Y=\max(1,d_Y/2-1)$.
+\begin{enumerate}
+\item The product of the distinct odd primes $p$ for which some admissible $n=p^a$ with unit $Q(\rho_n)$ has a regular collision is at most $m_Y$.
+\item The product of all bad admissible odd prime degrees is at most
+\[
+                   N_Q\,\frac{N_{P-Q}}{g}\,m_Y.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By Proposition~\ref{prop:torus-lift} at $n=1$, $V$ has no shift-stable component. Each collision in the first claim gives a $D^n$-stable component upstairs by smoothness and therefore one on $V$ by the same proposition. Its period is a positive power of $p$ greater than one. The first assertion follows from the period bound on $V$, with the empty product understood to be one if $V$ is empty.
+
+For the second assertion consider the two homomorphisms from $Y$ to $X$ given by
+\[
+ u\longmapsto (u^Q_i)_i,\qquad
+ u\longmapsto (u^P_i/u^Q_i)_i.
+\]
+Their composites with $F$ have degrees $N_Q$ and $N_{P-Q}$, respectively, by the multiplication matrices and Smith normal form. Thus their kernels on $Y$ have scheme orders $N_Q/g$ and $N_{P-Q}/g$. By Smith normal form the numbers of geometric points divide the respective scheme orders.
+
+If $Q(\rho_p)$ is a nonunit, some prime $l$ dividing $M_p$ divides $N_Q$, by specialization of the norm identity as in~\cite{templates}. Now assume the denominator is a unit. If $P(\rho_p)-Q(\rho_p)$ is a nonunit, choose a prime $l$ common to this difference and $M_p$. A tuple fixed by $D^p$ with first entry of order $l$ belongs to the kernel of the composite slope map on $X$. Its image in $Y$ still has order $l$, because $M^{D^p}=\{1\}$. Hence $l\mid N_{P-Q}/g$. In both cases the order of two modulo $l$ is $p$, so $l>p$ and distinct $p$ require distinct $l$. This bounds the product of these exceptional primes by $N_QN_{P-Q}/g$.
+
+At every remaining bad prime the slope exponent $d_p-1$ is a unit modulo $M_p$. As in~\cite[Section 2]{secants}, failure of APN gives a regular collision. In detail, scale to direction one. If one input pair is $0,1$, a nonbinary input $x$ with derivative one gives a second such input $x^2$, with $x+x^2\notin\{0,1\}$ since $p$ is odd. Thus we have two disjoint nonzero pairs. Their slopes are distinct because the slope exponent is a unit. The construction in~\cite[Section 1]{secants} now gives a $D^p$-fixed point of $U_3$. The first part of this theorem bounds the product of these remaining primes.
+\end{proof}
+\section{A degree bound from complementary minors}
+\label{sec:torus-degree}
+For $Z=\sum_{j=0}^{\ell-1}c_j\theta^j\in\mathbb Z[\theta]$ define
+\[
+ |Z|_*=\left(\sum_{j=0}^{\ell-1}c_j^2\theta^{2j}\right)^{1/2},
+ \qquad \alpha=|P(\theta)|_*,\qquad \beta=|Q(\theta)|_* .
+\]
+
+\begin{theorem}\label{thm:minor-degree}
+The ordered degree on the image satisfies
+\[
+ d_Y\ \le\ \frac{1}{g^2}\sum_{|S|=\ell}|\det U_S\det U_{S^c}|
+ \ \le\ \frac{(2\alpha\beta)^\ell}{g^2}.
+\]
+The sum after division by $g^2$ depends only on the ratio for fixed $\ell$.
+\end{theorem}
+
+\begin{proof}
+Let $\overline Y$ be the closure of $Y$ in $(\mathbb P^1)^{2\ell}$. Write $H_i$ for the pullback of the point class from ambient factor $i$, indexing all $2\ell$ factors by the rows of $U$. The multidegrees are
+\[
+ \int_{\overline Y}\prod_{i\in S}H_i=\frac{|\det U_S|}{g},
+ \qquad |S|=\ell .
+\]
+Indeed the left side is the degree of projection to the indicated factors if dominant and zero otherwise, by the projection formula. The projection on $Y$ composed with $F$ is the monomial map with matrix $U_S$. It is dominant exactly for nonzero determinant and then has degree $|\det U_S|$, including any inseparable multiplicity. This gives the formula since $F$ has degree $g$. In particular each displayed multidegree is intrinsic to $Y$.
+
+On $\overline Y\times\overline Y$ use $H_i,H_i'$ for the respective pullbacks. For a generic target $a$, the equation $u_i+v_i=a_i$ homogenizes to a section of bidegree $(1,1)$ in the two copies of ambient factor $i$, of divisor class $H_i+H_i'$. The $d_Y$ points of the generic secant fiber are simple points of this system in the open torus. Replacing each equation independently by a general section of this bidegree gives at least $d_Y$ points counted with multiplicity.
+
+To justify the comparison, the systems of sections have no base points, so successive general choices cut properly or give empty intersection, and avoid the boundary after all $2\ell$ cuts by its smaller dimension. To compare with the given system, work over an algebraically closed field containing the generic target. Add to each section a common formal parameter times a new section, with independent transcendental coefficients for all the new sections. Over the Laurent series field the coefficients are generic. By the invertible Jacobian at each of the original simple points, formal implicit lifting gives distinct solutions in the deformed fiber, one through each such point. This argument requires no properness of the original intersection on the boundary.
+
+The degree of the general intersection is therefore an upper bound. Expanding its divisor classes gives
+\[
+ \int_{\overline Y\times\overline Y}\prod_i(H_i+H_i')
+ =\sum_{|S|=\ell}
+   \left(\int_{\overline Y}\prod_{i\in S}H_i\right)
+   \left(\int_{\overline Y}\prod_{i\notin S}H_i\right).
+\]
+Only terms with exactly $\ell$ classes on each copy contribute, proving the first inequality.
+
+For the second inequality, form a real matrix $C$ by
+\[
+ C_{(R,i),j}=U_{(R,i),j}\frac{\theta^{j-i}}{|R(\theta)|_*},
+ \qquad R=P,Q,\qquad 0\le i,j<\ell .
+\]
+Each row has Euclidean length one because multiplication by $\theta$ cyclically shifts the weighted coefficients and scales them by $\theta$. For two complementary minors all the powers of $\theta$ in the scaling cancel, since each row index $i$ occurs twice and each column index $j$ occurs twice. Consequently
+\begin{align*}
+ \frac{\sum_{|S|=\ell}|\det U_S\det U_{S^c}|}{(\alpha\beta)^\ell}
+ &=\sum_{|S|=\ell}|\det C_S\det C_{S^c}|\\
+ &\le\sum_{|S|=\ell}(\det C_S)^2
+ =\det(C^{\mathsf T}C)\le 2^\ell .
+\end{align*}
+Here we used $2|xy|\le x^2+y^2$, Cauchy--Binet, and the arithmetic-geometric mean bound on the eigenvalues, whose sum is $2\ell$.
+\end{proof}
+
+\begin{corollary}\label{cor:torus-total}
+If $U_3$ has no shift-stable component, the product of all bad admissible odd prime degrees satisfies
+\[
+ \prod_{p\ \mathrm{bad}}p
+ \ \le\ \frac{2^{2\ell-1}\max(\alpha,\beta)^{4\ell}}{g^3}
+ \ \le\ 2^{4L+2\ell-1}.
+\]
+\end{corollary}
+\begin{proof}
+The positive degree $d_Y$ is even by interchange of the two generic points. Hence $m_Y\le d_Y/2$. The same row and column scalings applied to a single multiplication matrix, followed by Hadamard's inequality, give $N_W\le|W(\theta)|_*^\ell$. Thus Theorems~\ref{thm:intrinsic-product} and~\ref{thm:minor-degree} bound the product by
+\[
+ \frac{\beta^\ell(\alpha+\beta)^\ell(2\alpha\beta)^\ell}{2g^3}.
+\]
+This gives the first inequality. For the second use $\max(\alpha,\beta)\le H\theta^s=2^{L/\ell}$ by the triangle inequality and $g\ge1$.
+\end{proof}

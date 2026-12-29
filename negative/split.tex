@@ -1,0 +1,290 @@
+\section{The remaining positive norm products}
+\label{sec:split}
+\begin{theorem}\label{positivecomplete}
+Every negative irrational ratio with $AC>0$ is stable.
+\end{theorem}
+
+By Theorem~\ref{walltheorem} we need only handle
+$|A_0C_0|=1$ and $|E_0|\mid g$. Retain the orientation of
+Section~\ref{sec:walls}. Multiplication by a common unit allows us
+to take
+\[
+ P=g(-w+v\theta),\qquad Q=h,\qquad
+ w^2-2v^2=1,\qquad w\mid g,\qquad \gcd(g,h)=1.
+\]
+Indeed $Q/h$ is a unit, the quotient of the two normalized units has
+norm one and is negative, and $E\Delta>0$ selects $v>0$. Thus $w\ge3$
+is odd and $\gcd(w,v)=1$. The row order of Section~\ref{sec:walls}
+can now be taken to be
+\[
+ u_j=(2gv,-gw),\quad u_i=(-gw,gv),\quad
+ u_k=(h,0),\quad u_l=(0,h).
+\]
+Suppose that stability fails. We first identify a noncyclic group
+on the blocks. A specialization with last target zero then forces
+a polynomial decomposition contradicting the first and last terms
+of a Laurent expansion.
+
+\subsection{The regular group on blocks}
+The argument of Section~\ref{sec:walls} through the equality
+$b_*=g^2h^2$ applies without the final hypothesis of
+Theorem~\ref{walltheorem}. Thus $U$ is one block and $V$ consists
+of $w^2$ blocks. The regular abelian action on the central $V$
+labels induces a regular abelian group $\mathcal H$ of order $w^2$ on
+these blocks, fixing the $U$ block. On the labels this action
+factors, after passage to blocks, through
+\[
+   \mu_g^2,\qquad
+   R_j=(x')^{u_j/g},\quad R_i=(y')^{u_i/g}.
+\]
+More precisely, the two coordinates are taken on the central
+residues and are $g$th roots of $z_j,z_i$ respectively. After
+choosing reference roots, their multipliers in $\mu_g^2$ determine
+the block by a quotient homomorphism $\mu_g^2\twoheadrightarrow \mathcal H$.
+Indeed on the two factors $K_{jk},K_{il}$ the maps to $\mu_g$
+are surjective with kernels $M_j,M_i$, respectively. Both kernels
+lie in the subgroup defining the blocks by the small-support argument.
+
+\begin{lemma}\label{noncyclicH}
+The group $\mathcal H$ is not cyclic.
+\end{lemma}
+\begin{proof}
+The matrix $S$ in Lemma~\ref{movingblocks} has orthogonal rows.
+The sign $S_{DE}S_{ED}$ on distinct blocks is constant by double
+transitivity, so $S$ is symmetric or skew-symmetric. Normalize the
+row of $U$ to be positive off the diagonal by switching signs.
+Deleting that row and column gives a matrix with zero row sums.
+If skew-symmetric, two of its rows $a,b$ have
+\[
+ \frac14\sum_{c\ne a,b}(1+S_{ac})(1+S_{bc})
+        =\frac{w^2-3}{4}
+\]
+common positive entries. Indeed the linear sums cancel and the
+product sum is $-1$ by orthogonality. This is impossible since
+$w^2\equiv1\bmod4$. Thus $S$ is symmetric. Every element of $\mathcal H$
+lifts to a signed permutation preserving it. The normalized row
+of $U$ forces all signs of such a lift to agree, so $\mathcal H$ acts
+by ordinary permutation symmetries of $S$. If cyclic, its generator
+would be a $w^2$-cycle fixing one block, contrary to
+Lemma~\ref{no-circ}.
+\end{proof}
+
+\subsection{Continuing the labels to zero in the last row}
+In the second specialization of Section~\ref{sec:walls}, reduce
+in $T$ and undo the $S$ scalings. Use independent target variables
+$(Z_j,T^{-N}Z_i,Z_k,L)$, with $N$ as there. Write the two original
+points in $V$ as $X$ and $(T^{N/(gw)}Y_1,Y_2)$, respectively.
+Here and below numerical subscripts $1,2$ denote torus coordinates,
+and $X_j,Y_j$ and so forth denote row monomials. The system is
+\[
+ X_j+T^{2vN/w}Y_j=Z_j,\quad T^N X_i+Y_i=Z_i,\quad
+ X_k+T^{hN/(gw)}Y_k=Z_k,\quad X_l+Y_l=L.
+\]
+All the exponents are integral by $w\mid g$ and $g^2\mid N$.
+At $T=0$ the two root labels for blocks are
+$X^{u_j/g},Y^{u_i/g}$. Indeed putting $Z_j=S^{-N}z_j$,
+the two roots $S^{N/g} X^{u_j/g}$ and $Y^{u_i/g}$ have $g$th
+powers $z_j,Z_i$ and specialize to the central roots. Multiplying
+the first root by $S^{N/g}$ leaves its ratios between any two
+letters unchanged, and these ratios are constant roots of unity.
+
+At $T=L=0$, we have
+\[
+             X_j=Z_j,\quad X_k=Z_k,\quad
+             Y_i=Z_i,\quad Y_l=X_l .
+\]
+There are $(ghw)^2$ simple solutions, all torus points, by the two
+odd determinants of absolute value $ghw$. Each lifts uniquely in
+the rescaled coordinates to series in $T,L$ over the algebraic
+closure of $k(Z_j,Z_i,Z_k)$. Reading the series first modulo $T$
+recovers all the second-wall labels by simple lifting, with root
+ratios unchanged since their $g$th powers are constant in $L$.
+Reading them first modulo $L$ instead therefore labels the same
+$V$ letters on the specialization $L=0$. This uses the common
+formal power series ring embedded into the two iterated series
+fields, so both comparisons can be made with the same generic
+solutions. In comparing with Section~\ref{sec:walls}, one may
+identify the algebraic closures of the generic target field by
+first matching the algebraic second-wall solutions at $T=0$,
+then lifting coefficientwise in $T$. Any two such identifications
+differ on generic letters by an element of $B$ and hence preserve
+the block equivalence. Distinctness even up to reversal follows from the
+$T$-orders of the first coordinates of the two points.
+
+Write $x,y$ for the original points after setting $L=0$ and
+consider the subset with $x_2/y_2=1$. This means $X_2=Y_2$ on
+the central residues, since the quotient is an $h$th root of
+unity. The subset meets every $V$ block. In fact, for any two
+prescribed roots $R_j,R_i$, choose $X$ from
+$X^{u_j/g}=R_j$, $X_k=Z_k$, with $hw$ choices. Set $Y_2=X_2$
+and solve $Y^{u_i/g}=R_i$, with $w$ choices for $Y_1$. This gives
+$g^2 h w^2$ letters in this subset.
+
+
+\subsection{The polynomial on the specialization}
+Denote the three independent targets at $L=0$ by
+$a_j=Z_j,\ a_i=T^{-N}Z_i,\ a_k=Z_k$.
+Write $x/y=(r,1)$ and $s=r+r^{-1}$.
+Then
+\[
+ y_j=\frac{a_j}{1+r^{2gv}},\qquad
+ y_i=\frac{a_i}{1+r^{-gw}},\qquad
+ y_k=\frac{a_k}{1+r^h}.
+\]
+The only primitive relation up to sign on these rows is
+$hv u_j+hw u_i+g u_k=0$, since $\gcd(g,h)=\gcd(v,w)=1$.
+The index of the three rows is
+$\gcd(g^2,ghv,ghw)=g$, and the kernel is
+$\{(1,\zeta):\zeta\in\mu_g\}$. Thus by the torus image and
+kernel description, solutions exist exactly when
+\[
+ \lambda:=a_j^{hv}a_i^{hw}a_k^g
+      =(1+r^{2gv})^{hv}(1+r^{-gw})^{hw}(1+r^h)^g=:F(s).
+\]
+The product is invariant under $r\mapsto r^{-1}$ by the norm
+identity. As a Laurent polynomial it has poles only at zero and
+infinity, both of order $M=ghw^2$. Hence it is a monic polynomial
+in $s$ of degree $M$, which is odd. The generic equation
+$F(s)=\lambda$ has $M$ distinct roots. Each gives a reciprocal
+pair $r,r^{-1}$ and exactly $g$ unordered letters, so together they
+account for precisely the $g^2hw^2$ letters just constructed.
+In particular all these specialized letters are simple, by their
+construction over the series field in $T$.
+
+The Galois group over $k(a_j,a_i,a_k)$ acts on these letters
+preserving their block equivalence. Indeed adjoining the extra
+indeterminate $T$ does not change the Galois group. Inside an
+algebraic closure of the coefficient field for the $L$-series,
+extend the automorphisms of the specialized splitting field over
+$k(a_j,a_i,a_k,T)$. Apply the extensions coefficientwise to the
+$L$-series and extend further to an algebraic closure. By simple
+lifting, the resulting permutations of these letters are restrictions
+of generic permutations in $B$. No assertion about the other
+letters on the divisor $L=0$ is needed.
+
+Fix a root $s$. Its $g$ letters are obtained from one by multiplying
+both points by $(1,\zeta)$ for $\zeta\in\mu_g$. This preserves the
+orientation distinguished by the $T$-orders. On the $T$-residues the
+root multipliers of $(R_j,R_i)$ are exactly
+$(\zeta^{-w},\zeta^v)$. Hence the blocks meeting these $g$ letters
+form a coset in $\mathcal H$ of the cyclic subgroup
+\[
+ D_0=\operatorname{im}\bigl(\{(\zeta^{-w},\zeta^v):\zeta\in\mu_g\}
+                              \longrightarrow \mathcal H\bigr).
+\]
+This calculation requires the simultaneous multiplications only
+on the specialized letters. Two roots of $F(s)=\lambda$ therefore
+have letters in a common block exactly when their cosets agree.
+This defines a Galois-invariant equivalence on the roots. All cosets
+occur since the specialized subset meets every $V$ block, and the
+number of classes satisfies
+\[
+ b=|\mathcal H/D_0|>1,\qquad b\mid w^2,\qquad b\mid g.
+\]
+Here the strict inequality follows from Lemma~\ref{noncyclicH},
+and the last divisibility follows because
+$\mu_g^2/\{(\zeta^{-w},\zeta^v)\}$ has order $g$.
+
+The target field $k(a_j,a_i,a_k)$ is purely transcendental over
+$k(\lambda)$, since the primitive exponent vector of $\lambda$
+extends to an integral basis. The equivalence is therefore invariant
+under the full Galois group over $k(\lambda)$. This group is transitive
+since $[k(s):k(F(s))]=M$. The stabilizer of the class containing
+$s$ gives an intermediate field between $k(F(s))$ and $k(s)$
+of degree $b$ over $k(F(s))$. By L\"uroth's theorem and the unique
+pole at infinity we get a decomposition
+\[
+              F(s)=A_1(B_1(s)),\qquad
+              \deg A_1=b,\qquad \deg B_1=J=M/b .
+\]
+Indeed choose a generator for the intermediate rational field so
+that the place below infinity is its pole. Its pullback has no
+other poles, nor does $F$ have any other pole as a function of
+this generator. Thus both functions are polynomials, and by rescaling
+the generator both may be taken monic.
+
+\subsection{The contradiction at infinity}
+Put $z=1/r$ and take the $b$th root at infinity with leading
+coefficient one. This is unique since $b$ is odd. As
+$A_1(Y)^{1/b}=Y+c+O(Y^{-1})$ at infinity for some $c\in k$,
+we have
+\[
+ z^J F(z+z^{-1})^{1/b}
+      =z^J\bigl(B_1(z+z^{-1})+c\bigr)+O(z^{2J}).
+\]
+In particular the coefficients at $h$ and $2J-h$ agree by
+reciprocity, as $0<h<J$. But the left side equals
+\[
+   (1+z^{gw})^{hw/b}
+   (1+z^{2gv})^{hv/b}
+   (1+z^h)^{g/b}.
+\]
+The first two factors lie in $k[[z^g]]$, by uniqueness of the
+constant-one $b$th roots there. The last factor is a polynomial
+with $g/b$ odd, and $g/b<g-1$ since $b\ge3$. Thus the coefficient
+at $h$ is one by $\gcd(g,h)=1$. On the other hand $g\mid J$
+since $b\mid w^2$, so a term of degree $2J-h$ would require
+$j\equiv-1\bmod g$ for some $0\le j\le g/b$ in the last factor.
+This is impossible. The contradiction proves
+Theorem~\ref{positivecomplete}. \hfill$\square$
+
+\subsection{What the shift alone detects}
+There is a shorter obstruction on the regular blocks that illustrates
+why the additional specialization helps. Under the hypothetical
+failure above, identify the $V$ blocks with $\mathcal H$ and denote the $U$
+block by $\infty$. A representative of the shift fixes $\infty$
+and acts affinely on $\mathcal H$ with linear part $\tau$ satisfying
+$\tau^2=2$ in additive notation.
+
+To see the twist explicitly, use the central variables of
+Section~\ref{sec:walls}. On the parameter torus the shift is
+$D(x_1,x_2)=(x_2,x_1^2)$. Its action on the four target entries
+in order $j,i,k,l$ is $(a_i^2,a_j,a_l,a_k^2)$. Choose $\gamma$
+fixing $k$ and acting by
+\[
+  (S,T)\longmapsto (T^2,S),\qquad
+  (z_j,z_i,z_k,z_l)\longmapsto (z_i^2,z_j,z_l,z_k^2).
+\]
+First extend the latter substitution to an automorphism of the
+algebraic closure of the coefficient field. Then use the former
+substitution on power series and extend to an automorphism of
+the algebraic closure of their fraction field. This is possible
+since the fraction field is purely inseparable over its image.
+As in~\cite{periods}, $\gamma^{-1}D$ represents the shift.
+For $q=N/(gw)$ the two $V$ points are of the form
+$(X_1,S^q X_2)$ and $(T^q Y_1,Y_2)$ with all entries of $X,Y$
+units. Applying $D$ and interchanging these two points gives
+\[
+       (Y_2,T^{2q}Y_1^2),\qquad (S^q X_2,X_1^2).
+\]
+These are precisely the scalings for $\gamma(S),\gamma(T)$.
+Consequently the shift preserves $V$, and on ratios of the two
+root labels it sends $(\xi,\eta)$ to $(\eta^2,\xi)$, since
+$\gamma$ fixes roots of unity. This descends to $\mathcal H$ by invariance
+of the block equivalence. It gives the asserted affine action and
+the square of its linear part.
+
+Write the normalized matrix on the finite blocks as
+$S_{xy}=f(x-y)$ by translation invariance. The shift negates
+the colors, and normalization of the row at $\infty$ forces
+all switching signs on the finite blocks to agree. Hence
+$f(\tau x)=-f(x)$. On the other hand the character sums of $f$
+are $0$ or $\pm w$ by orthogonality, just as in
+Lemma~\ref{no-circ}. Cyclotomic conjugation and inversion give
+$f(tx)=f(x)$ for every integer $t$ prime to $|\mathcal H|$. If $p\mid w$
+and $2$ is a square modulo $p$, then $\tau$ has an eigenvector
+in the nonzero space $\mathcal H[p]$, since its polynomial $X^2-2$ splits
+there. Its nonzero eigenvalue lifts to an integer prime to $|\mathcal H|$,
+contradicting $f(\tau x)=-f(x)$ on that vector.
+
+At $p=3$ this test alone permits the Paley example. Take
+$\mathcal H=(\F_9,+)$, $w=3$, and $f$ the quadratic character extended by
+$f(0)=0$. The matrix with the extra normalized row and column
+is symmetric conference. Indeed $f(-1)=1$, the character sum
+vanishes and for $x\ne y$ the sum
+$\sum_z f(x-z)f(y-z)=-1$ follows by the substitution
+$(x-z)/(y-z)$ for $z\ne y$. For a primitive $a\in\F_9^\times$
+the map $x\mapsto a x^3$ negates $f$ and squares to
+$x\mapsto a^4x=2x$. This example satisfies the abstract shift
+conditions. The specialized polynomial argument excludes it from
+the hypothetical failure for the secant map.

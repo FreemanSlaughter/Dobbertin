@@ -1,0 +1,53 @@
+\section{One bounded period for all admissible dimensions}
+\label{sec:eventual}
+
+Combining Theorem~\ref{thm:allperiods} with two norm calculations bounds the eventual period of the sequence of good and bad dimensions on admissible inputs. We first remove the separate periods coming from the zero-dimensional collision space $U_2$. This space uses the equations and open conditions of $U_3$ with $z$ omitted and $F(z)$ replaced by zero.
+
+\begin{lemma}\label{lem:zeroreduction}
+Let $n\ge2$ be coprime to $\ell$. If $D^n$ has a fixed point on $U_2$, then it has a fixed point on $U_3$ or both of the following conditions hold.
+\[
+ 2\mid n,\qquad P(2)\equiv -Q(2)\not\equiv0\pmod3 .
+\]
+In the latter case $D^n$ always has a fixed point on $U_2$.
+\end{lemma}
+\begin{proof}
+Write $a=P(\rho_n)$ and $b=Q(\rho_n)$ modulo $2^n-1$. A fixed point on $U_2$ gives distinct $x,y\in\mathbb F_{2^n}^*\setminus\{1\}$ with
+\[
+ x^a+y^a=x^b+y^b=1,\qquad x^{a-b}\ne y^{a-b}.
+\]
+If a common Frobenius translate of $x,y$ is disjoint from $\{x,y\}$, the resulting four parameters give both sums zero and the first two slopes are different. Divide by the fourth parameter and form the conjugate rows to obtain a fixed point on $U_3$.
+
+If $x,y$ have different Frobenius orbits, squaring works because neither member is fixed. In a common orbit of size $h$ write $y=x^{2^t}$. The only forbidden shifts modulo $h$ are $0,t,-t$, so $h\le3$ if no translate works. For $h=3$ taking the absolute trace in $\mathbb F_8$ contradicts $x^b+y^b=1$. The only remaining case is $h=2$, giving the two primitive cube roots. Here $n$ is even and $\ell$ is odd, so $\ell^{-1}\bmod n$ is odd and $\rho_n\equiv 2\pmod3$. The two sums and slope inequality for these cube roots are exactly the stated congruences.
+\end{proof}
+
+Write $W$ for the odd part of
+\[
+ \left|\operatorname{Norm}_{\mathbb Q(\theta)/\mathbb Q}
+ \big(Q(\theta)(P(\theta)-Q(\theta))\big)\right|
+\]
+and take $U=\operatorname{ord}_W(2)$, with $U=1$ if $W=1$. Put $R=1$ if $U_3$ is empty and otherwise use the period from Theorem~\ref{thm:allperiods}.
+
+\begin{theorem}\label{thm:period}
+For $L=s+\ell\log_2 H$ and the original degree bound $K$, put
+\[
+ C=\operatorname{lcm}(2,U,R).
+\]
+Then
+\[
+ C\le dW\le K W\le 2^{4L+3\ell}.
+\]
+For all admissible $n\ge N_0$ of \emph{Fractional Frobenius exponents}, the good or bad status of $n$ depends only on $\gcd(n,C)$. If there is no shift-stable component, every admissible $n\ge2$ prime to $C$ is good, without the lower bound $N_0$.
+\end{theorem}
+\begin{proof}
+We have $U\le W$, and the conjugate bounds give $W\le 2^{2L+\ell}$. Since $d\ge2$ by the swapping involution, $K\ge2$. If $U_3$ is nonempty, then $\operatorname{lcm}(2,R)\mid 2k_0$ and $2k_0\le d-2\le K$. If it is empty then $\operatorname{lcm}(2,R)=2$. The claimed bound follows.
+
+Both $\gcd(Q(\rho_n),2^n-1)$ and $\gcd((P-Q)(\rho_n),2^n-1)$ divide $W$ by the norm identity. Set
+\[
+ g_n=\gcd(W,2^n-1)=\gcd(W,2^{\gcd(n,U)}-1).
+\]
+The two gcds are unchanged on replacing $2^n-1$ by $g_n$. If $g_n>1$ then $\rho_n\bmod g_n$ is determined by $g_n$ alone, since $\operatorname{ord}_{g_n}(2)$ divides $n$ and $\ell$ is invertible modulo that order. Thus both gcds depend only on $\gcd(n,U)$. The first decides denominator failure. When the denominator is a unit, the second determines the diagonal test, which is the Sidon property of zero together with the roots of unity of that order inside $\overline{\mathbb F}_2$.
+
+By the exact collision criterion of \emph{Fractional Frobenius exponents} and Lemma~\ref{lem:zeroreduction}, the only remaining tests are the displayed even-degree exception and the existence of a $D^n$-fixed point on $U_3$. The former depends only on parity. For $n\ge N_0$ the latter is equivalent by the fixed point estimate to divisibility of $n$ by some component period. All those periods divide $R$, proving the gcd assertion. Finally if $\gcd(n,C)=1$ then $n$ is odd and $g_n=1$. A fixed point on $U_3$ would belong to a unique component, whose period would divide both $n$ and $R$, forcing it to be shift-stable. This proves the last claim.
+\end{proof}
+
+The factor two in the all-period bound cannot simply be dropped. For $\ell=1$, $P=5$ and $Q=1$, the ordered secant degree is four. After scaling the first input sum to one the derivative is $X^4+X+1$, a separable polynomial of degree four. Equality of two derivative values is equivalent to $y=x+\lambda$ for $\lambda\in\mathbb F_4$. The two nontrivial possibilities $\lambda\notin\mathbb F_2$ give two components exchanged by squaring. Indeed the standard normalization by the fourth input is invertible on the distinct nonzero open by summing the first two normalized inputs. Hence $R=2$ whereas $m-1=1$.

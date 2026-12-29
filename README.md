@@ -2,7 +2,7 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/)
+[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Quadratic classification](quadratic/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |
@@ -27,6 +27,27 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [All cubic powers](cubic-classification/classification.pdf) | Weight-three classification in every dimension, including composite degrees | [Proof, software and certificates](cubic-classification/) |
 | [All triples](all-triples/affine.pdf) | Full affine invariance for triples over any finite base field and the binary Moore triple classification in every degree | [Proof and checks](all-triples/) |
 | [Fractional Frobenius](templates/templates.pdf) | Effective dichotomy for fixed formulas, standard-family test and an exclusion for a moving binary position | [Proof, classifier and 59 certificates](templates/) |
+| [Small fields](secants/secants.pdf) | A product criterion for stable components and a linear search interval for new APN powers | [Proof and 11,106 certificates](secants/) |
+| [One moving position](moving/moving.pdf) | Stable components for m + T^a with every odd m > 1 and every positive a coprime to ℓ ≥ 2 | [Proof and explicit bound](moving/) |
+| [All positions](positions/positions.pdf) | APN classification of m + 2^b for every b, odd m ≥ 3, gcd(n,210) = 1 and n > 100 log₂(2m+4) | [Proof](positions/) |
+| [Two moving blocks](blocks/blocks.pdf) | Geometric integrality for a + bT^k with odd a,b ≥ 3 and ℓ ≥ 3 coprime to positive k, plus part of ℓ = 2 | [Proof and integer verification](blocks/) |
+| [Local test](poles/poles.pdf) | A single prime can force stability. All positions for odd a,b from 3 through 15 in the stated dimension range | [Proof and 113,314 triples](poles/) |
+| [Signed shifts](signed/signed.pdf) | Stable components in both directions and classification of 2^b − r for every position in large degrees coprime to 210 | [Proof and explicit bound](signed/) |
+| [Stability checker](stability/) | Apply the results to a supplied ratio and test signed triples through denominator eight | [Code and 434 certificates](stability/) |
+| [A shared fractional shift](neighbors/neighbors.pdf) | Stable components for (a + T^u)/(b + T^u) with ℓ = 2, u odd and a power of two between odd constants a > b ≥ 3 | [Files](neighbors/) |
+| [Periods of secant components](periods/periods.pdf) | Cyclic quotient, intrinsic degree bound and an exact fixed-sheet test | [Files](periods/) |
+| [A sharp cutoff for standard powers](cutoff/cutoff.pdf) | Optimal leading constant 4 and a conditional search in (4t,8t] | [Files](cutoff/) |
+| [Two searches for nonstandard APN powers](intervals/intervals.pdf) | Every prime dimension for signed fractions through height 127, and six further collisions in dimensions 1,543 to 2,741 | [Files](intervals/) |
+| [Subtracting a moving power of two](subtraction/subtraction.pdf) | All positions for m − 2^b with odd m ≥ 3, including prime n > 32 log₂(2m+16) | [Proof and calculator](subtraction/) |
+| [Derivative densities from secants](density/density.pdf) | The complete histogram for fixed formulas and a Poisson limit for two moving blocks | [Files](density/) |
+| [The middle interval for two moving blocks](positive/positive.pdf) | All positions for positive odd a,b ≥ 3 when gcd(n,210) = 1 and n > 100 log₂(2a+2b+2) | [Files](positive/) |
+| [Quadratic ratios and secant degrees](projective/projective.pdf) | Exact degree for irrational quadratic ratios and stability certificates through height 1,024 | [Files](projective/) |
+| [Symmetry of the secant test](orbitals/orbitals.pdf) | Conference matrix obstruction and a density theorem for cycles of components in every fixed order | [Files](orbitals/) |
+| [Walsh residues and the APN test](walsh/walsh.pdf) | Formal code distributions, a low-bit inequality and 4,895 exclusions in two valuation ranges | [Files](walsh/) |
+| [Negative quadratic ratios](negative/negative.pdf) | Pointwise stability for every negative irrational quadratic ratio with odd constant coefficients | [Files](negative/) |
+| [Higher fractional shifts](higher/higher.pdf) | 1,452,955 nonstandard classes in orders three through seven | [Files](higher/) |
+| [Shift stability for quadratic ratios](quadratic/quadratic.pdf) | Classification for fixed irrational quadratic ratios with odd constant terms, including the final repeated cases | [Files](quadratic/) |
+| [Fractional coefficients on the moving term](fermat/fermat.pdf) | Stability for 1 + (b/q)√2 with either sign of b and reduced odd denominator q > 1 | [Files](fermat/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

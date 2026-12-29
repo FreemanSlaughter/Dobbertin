@@ -1,0 +1,456 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Quadratic ratios and secant degrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Quadratic ratios and secant degrees}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Quadratic ratios and secant degrees\par}
+\vspace{5pt}
+{\large\color{teal} An exact degree formula and a height census\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+For the fractional Frobenius formulas of~\cite{templates}, consider all
+irrational ratios in $\mathbb Q(\sqrt2)$ with odd numerator and denominator
+norms. We give a mixed volume bound for the ordered secant degree which
+is exact on the negative real half of this family. A resolution of four binomial curves computes the degree for either sign. We count these ratios
+by an intrinsic height and check the permutation criterion of~\cite{periods}
+through height $1024$. The count is asymptotic. The verification of
+shift stability is finite.
+
+\section{The ratio and its height}
+Let $\theta=\sqrt2>0$, $K=\mathbb Q(\theta)$, $\OO=\mathbb Z[\theta]$,
+and write $P=a+b\theta$, $Q=c+d\theta$ for numerators and denominators
+in $\OO$ with $a,c$ odd. We require $P/Q\notin\mathbb Q$. In particular
+none of $P,Q,P-Q$ vanish. We may assume $(P,Q)=\OO$, since the ring is
+Euclidean for the absolute norm. Indeed rounding both coefficients of a
+quotient to nearest integers leaves error of absolute norm at most $1/2$.
+Canceling common factors preserves oddness since neither entry is
+divisible by $\theta$.
+
+Write
+\[
+ A=a^2-2b^2,\quad C=c^2-2d^2,\quad
+ \Delta=ad-bc,\quad E=ac-2bd,\quad
+ H=\max(|E|,\sqrt2\,|\Delta|).
+\]
+Then $P\overline Q=E-\theta\Delta$ and $AC=E^2-2\Delta^2$. A common
+unit scales $P\overline Q$ by $\pm1$. Interchanging $P,Q$ conjugates it.
+Thus $H$ is well defined on primitive ratios up to inversion. It differs
+from the coefficient bound denoted by $H$ in~\cite{periods}.
+
+Let $u_R$ be the coefficient row of $R$ in the power basis. The four
+rows of the parametrization are
+\[
+ u_P=(a,b),\quad u_{\theta P}=(2b,a),\quad
+ u_Q=(c,d),\quad u_{\theta Q}=(2d,c).
+\]
+Their integer span is the ideal $(P,Q)$. The gcd of the absolute maximal
+minors, equal to its index, is $\gcd(A,C,\Delta,E)$. No two rows are
+parallel since $\Delta\ne0$ and $A,C,E$ are odd. A primitive pair
+therefore parametrizes its image torus $Y$ isomorphically.
+
+Over $k=\overline{\F}_2$, the parametrization sends $x\in\mathbb G_m^2$
+to the four monomials $x^{u_R}$ on these rows. Write $d_Y$ for the degree
+of $(u,v)\mapsto u+v$ on $Y\times Y$. It is even by reversal and the
+map is generically separable. Indeed modulo two the first and third rows
+start in $1$ and the second and fourth rows equal $(0,1)$, so the
+logarithmic Jacobian determinant factors, up to sign, as
+\[
+ (x^{u_P}y^{u_Q}+y^{u_P}x^{u_Q})
+ (x^{u_{\theta P}}y^{u_{\theta Q}}+y^{u_{\theta P}}x^{u_{\theta Q}}).
+\]
+The image and its shift $D$, acting by $(s,t)\mapsto(t,s^2)$ on each
+of the two lists, depend only on $P/Q$. Common factors can affect the
+finite specializations at which a denominator is a unit. Here we use
+primitive pairs to study the image and component question.
+
+\section{Mixed volume of the four triangles}
+\begin{theorem}\label{degree}
+For a primitive irrational ratio as above,
+\[
+ \begin{array}{ll}
+ d_Y\le E^2+2\Delta^2-1 & \text{if }P/Q>0,\\[2pt]
+ d_Y=2\bigl(|AC|+H^2\bigr)& \text{if }P/Q<0.
+ \end{array}
+\]
+\end{theorem}
+The complementary minor bound in~\cite{periods} gives
+$d_Y\le 2(|AC|+E^2+2\Delta^2)=4H^2$ in both cases.
+For instance $P=3+\theta$, $Q=1$ gives the new bound $10$ in place
+of $36$. Negating $P$ gives exact degree $32$.
+
+\subsection{A support formula}
+For a row $u$ put
+$T(u)=\operatorname{conv}\{0,(u,0),(0,u)\}\subset\mathbb R^4$.
+Use mixed volumes normalized as the coefficient of the product of all
+parameters in ordinary Euclidean volume of a Minkowski sum. For four
+pairwise nonparallel rows $u_i$ set $[ij]=\det(u_i,u_j)$ and
+$t_+=\max(t,0)$. Write $T_i=T(u_i)$.
+
+\begin{lemma}\label{mixed}
+If $[12],[13],[23]>0$ then
+\[
+ \operatorname{MV}(T_1,T_2,T_3,T_4)
+ =[23]\bigl(|[14]|+(-[14])_+\bigr)
+ +[12]\bigl(|[34]|+([34])_+\bigr).
+\]
+\end{lemma}
+\begin{proof}
+By first variation of volume for polytopes~\cite[Ch.~5]{schneider},
+sum over outward unit facet normals $v$ of $T_1+T_2+T_3$ the support
+$h_{T_4}(v)$ times the mixed three-volume of the exposed faces of the
+first three triangles in $v^\perp$ after translations. With our
+normalization this follows by taking the coefficient of $t_1t_2t_3$ in
+the variation for $\sum_{i=1}^3t_iT_i$. The sum is full dimensional
+already with the first two terms.
+
+Each of the three faces must have positive dimension to contribute.
+Writing $v=(x,y)$, this means that each $u_i$ for $1\le i\le3$ maps by
+$u\mapsto(u\cdot x,u\cdot y)$ to zero or a positive multiple of one of
+\[
+ (-1,0),\quad (0,-1),\quad (1,1).
+\]
+If the map is invertible all three rays must occur. This contradicts
+the fact that $u_1,u_2,u_3$ lie in an open half-plane. In rank one,
+all the nonzero images lie on the same ray. If none is zero the three
+edges are parallel to a common two-plane and give zero mixed
+three-volume. A zero is possible only at the extreme $i=1$ or $3$.
+Let $j,k$ be the other two indices in increasing order. Define
+$n_i\cdot u=-\det(u_1,u)$ at $i=1$ and
+$n_i\cdot u=\det(u_3,u)$ at $i=3$. These vectors have length
+$\|u_i\|$ and are negative on $u_j,u_k$. The candidate normals are
+proportional to
+\[
+ (n_i,0),\qquad (0,n_i),\qquad (-n_i,-n_i).
+\]
+
+At the first normal the two edges generate parallelogram area $[jk]$
+in the second coordinate plane. The width of the projected triangle
+$T_i$ in the remaining direction is $\|u_i\|$. Their product is the
+mixed three-volume, by applying the extrusion formula for a segment
+twice. Multiplying by the unit-normal support gives
+$[jk](n_i\cdot u_4)_+$. The second normal contributes the same amount.
+At the last normal the edges run in the anti-diagonal plane and generate
+area $2[jk]$. The projected width of $T_i$ is $\|u_i\|/\sqrt2$ and the
+support is $(-n_i\cdot u_4)_+/(\sqrt2\,\|u_i\|)$. Summing yields the
+formula.
+\end{proof}
+
+\subsection{Signs and the characteristic}
+\begin{proof}[Proof of Theorem~\ref{degree}]
+The ordered secant fiber has Laurent equations
+$x^{u_i}+y^{u_i}=z_i$ with algebraically independent targets $z_i$.
+Its degree is at most the mixed volume of the $T_i$ by Bernstein's
+theorem~\cite{bernstein}. If no nonzero weight exposes faces of positive
+dimension on all four triangles, the degree equals that mixed volume.
+
+Here is a justification using the characteristic-zero version. Lift
+the targets as units in the Witt ring of an algebraic closure of
+$k(z_1,\ldots,z_4)$. All the simple characteristic-two solutions lift
+by Hensel's lemma. Over characteristic zero one may apply Bernstein's
+theorem over $\mathbb C$ by embedding a finitely generated coefficient
+field, with isolated solutions counted over its algebraic closure.
+When the stated face condition holds, every nonzero weight gives at
+least one monomial initial form. Bernstein's equality applies, and
+every solution over an algebraic closure of the fraction field has
+coordinate valuations zero. Otherwise an extremal term would have to
+tie in every equation at a nonzero weight. Thus every solution reduces
+to one of the simple solutions, and Hensel uniqueness over finite
+extensions gives exactly one lift of each, again simple.
+
+For angular order only, use the real embedding coordinates
+$u_R\mapsto (R/Q,\overline R/\overline Q)$, reflecting the second axis
+if necessary to preserve orientation. The two rows for each of $P,Q$
+now lie on rays symmetric about the horizontal axis, since multiplication
+by $\theta$ reverses the second sign and rescales by $\sqrt2$.
+The half-angles about their respective horizontal directions lie
+strictly between $0$ and $\pi/2$ and are distinct by nonparallelism.
+In any labeling, the three absolute complementary products are
+\[
+ |AC|,\quad E^2,\quad 2\Delta^2.
+\]
+Their largest value is $H^2$, and
+$|AC|=H^2-\min(E^2,2\Delta^2)$.
+
+For $P/Q>0$ order the four rays by angle in $(-\pi/2,\pi/2)$.
+All increasing brackets are positive. The outer pair belongs to one
+entry and the inner pair to the other, so $[14][23]=|AC|$. By the
+Pl\"ucker identity $[13][24]=[12][34]+[14][23]$, the left side
+is $H^2$. Lemma~\ref{mixed} gives mixed volume
+$|AC|+2[12][34]=E^2+2\Delta^2$. This is odd, so reduce the degree bound
+by one.
+
+For $P/Q<0$ the two pairs lie about opposite horizontal directions.
+They positively span the plane. Hence no nonzero weight exposes four
+positive-dimensional faces. Indeed an invertible map in the proof of
+Lemma~\ref{mixed} could place at most three rays on the listed rays,
+and a rank-one map must have images of both signs, which the list
+does not allow. Rotate the axes so that the narrower pair has
+angles $-\alpha,\alpha$ and the wider pair $\pi-\beta,\pi+\beta$,
+where $0<\alpha<\beta<\pi/2$. In this order $[12],[13],[23],[34]$
+are positive and $[14],[24]$ are negative. Now
+$[12][34]=|AC|$ and the Pl\"ucker identity gives
+$|[14][23]|=H^2$. Lemma~\ref{mixed} gives twice their sum, as claimed.
+\end{proof}
+
+\input{exact}
+\input{lower}
+
+\section{Density by height}
+Call a ratio standard if it passes the number-field test of~\cite{templates}.
+For the irrational ratios here the list up to inversion is
+\[
+ 1+2^j\theta,\qquad 1+2^{2j+1}-2^j\theta\quad(j\ge0),
+ \qquad 1+3\theta .
+\]
+These are the odd-index Gold and Kasami entries and the Welch entry.
+A nonstandard ratio can have a standard specialization at a small
+dimension.
+
+\begin{theorem}\label{count}
+Let $N(B)$ count irrational ratios in this setting up to inversion with
+$H\le B$. Put $\epsilon=1+\sqrt2$ and let
+$\zeta_K^{(2)}(2)=\sum_{\mathfrak a}(\operatorname{N}\mathfrak a)^{-2}$,
+over nonzero integral ideals coprime to $\theta$. Then
+\[
+ N(B)=\frac{\log\epsilon}{2\zeta_K^{(2)}(2)}\,B^2\log B+O(B^2).
+\]
+Exactly half the classes are negative. The standard classes number
+$O(\log B)$.
+\end{theorem}
+
+\begin{proof}
+Choose the orientation with $|C|\le |A|$, breaking ties by $E\Delta>0$.
+This is unambiguous since inversion negates $E\Delta$, which is nonzero.
+Represent once modulo common units by
+\[
+ C>0,\qquad c>0,\qquad |2d|<c.
+\]
+To see this, multiply both entries by $\epsilon$ if necessary to get
+$C>0$, then by $-1$ if needed to make both denominator embeddings
+positive. Powers of $\epsilon^2$ adjust the quotient of the embeddings
+by factors $\epsilon^4$, bringing it between $\epsilon^{-2}$
+and $\epsilon^2$. This is precisely $|2d|<c$ with no equality since
+$c$ is odd. Uniqueness follows because $\epsilon^2$ is the smallest
+totally positive unit greater than one, by $x^2-2y^2=1$.
+In this domain $c^2<2C$, and $C^2\le |AC|\le H^2$.
+
+With $\mathfrak q=(Q)$, write $J(X)$ for the number of possible
+denominators with $C\le X$. These are exactly the ideals of norm at
+most $X$ coprime to $\theta$. In embedding coordinates
+$(t e^s,t e^{-s})$ with $0<t\le\sqrt X$ and $|s|<\log\epsilon$,
+area has element $2t\,dt\,ds$. Dividing by the embedding determinant
+$2\sqrt2$ and allowing only odd $c$ gives
+\[
+ J(X)=\rho X+O(\sqrt X),\qquad \rho=\frac{\log\epsilon}{2\sqrt2}.
+\]
+Here and below the planar lattice error is bounded by a constant times
+one plus the boundary length in lattice coordinates. For our bounded
+number of rectifiable arcs this follows by covering each arc by unit
+disks along successive unit lengths. Only cells touching the boundary
+can contribute error.
+
+Fix $\mathfrak q$ with $C\le B$ and first ignore the orientation and
+irrationality restrictions on $P$. The region $H\le B$ is a
+parallelogram of area $2\sqrt2 B^2/C$ in $(a,b)$ coordinates. To impose
+coprimality sum with the ideal M\"obius function over
+$\mathfrak h\mid\mathfrak q$. Put $h=\operatorname{N}\mathfrak h$.
+Odd elements of $\mathfrak h$ are a translate of $\theta\mathfrak h$,
+of covolume $2h$. The parallelogram has perimeter $O(B/\sqrt C)$.
+The error for that translate is $O(1+B/\sqrt{Ch})$ since multiplication
+by the normalized generator of $\mathfrak h$ has both singular values
+comparable to $\sqrt h$. This bounded distortion follows directly from
+the bounds on its two embeddings and applies also to $Q$.
+The main term per denominator is therefore
+\[
+ \frac{\sqrt2 B^2}{C}\sum_{\mathfrak h\mid\mathfrak q}
+          \frac{\mu(\mathfrak h)}{h}.
+\]
+Writing $\mathfrak q=\mathfrak h\mathfrak t$ and
+$m=\operatorname{N}\mathfrak t$, the total error is
+$O(B\log B+B^{3/2})$, since $J(X)=O(X)$ gives
+$\sum_{m\le X}m^{-1/2}=O(\sqrt X)$ over ideals and the weighted
+error is bounded by a constant times
+$B\sum_{h\le B}h^{-1}\sqrt{B/h}$ over ideals.
+
+Removing $\Delta=0$ costs $O(1+B/\sqrt C)$ per denominator.
+For the orientation restriction it suffices to bound all points with
+$|A|\le C$, ties included. In $(E,\Delta)$ coordinates the region
+$|E^2-2\Delta^2|\le C^2$ within the rectangle has area
+$O(C^2(1+\log(B/C)))$, by using the two linear factors as coordinates
+and integrating under a hyperbola. Its boundary consists of a bounded
+number of monotone arcs of total length $O(B)$. In $(a,b)$ coordinates
+this gives
+$O(C(1+\log(B/C))+1+B/\sqrt C)$ points. Summing, for example over
+dyadic ranges of $C$, costs $O(B^2)$.
+
+Finally $\sum_{m\le X}1/m=\rho\log X+O(1)$ over ideals by partial
+summation. Hence
+\[
+ \sum_{hm\le B}\frac{\mu(\mathfrak h)}{h^2m}
+ =\frac{\rho}{\zeta_K^{(2)}(2)}\log B+O(1),
+\]
+using the absolutely convergent Euler product and
+$\sum_{\mathfrak h}(\log h)/h^2<\infty$. This proves the asymptotic.
+Negation of the ratio is a fixed-point-free involution preserving
+height and reversing the sign. Finally the displayed standard list
+has $2^j\le B$ whenever the indexed entry occurs.
+\end{proof}
+
+\section{Testing the permutation criterion}
+For the geometric generic ordered sheets let $G$ be their geometric
+monodromy group and $\sigma$ realize one shift on $G$-orbits of pairs
+as in~\cite{periods}. The image-torus collision space $V$ parametrizes
+$u,v,w\in Y$ with $u+v=w+\mathbf1$, all four points distinct, and
+invertible differential of addition at $(u,v)$. The permutation
+criterion of~\cite{periods} says that $V$ has a $D$-stable geometric
+component exactly when some member of $G\sigma$ fixes at least four
+ordered sheets. This is also equivalent to shift stability for the
+original normalized collision space.
+
+\begin{theorem}\label{finite}
+There are $3\,523\,036$ irrational classes with $H\le1024$, of which
+$16$ are standard. For each of the $3\,523\,020$ nonstandard classes
+the coset $G\sigma$ contains an element fixing at least four ordered
+sheets.
+\end{theorem}
+
+\begin{proof}[Computer-assisted proof]
+Use the unique representatives in Theorem~\ref{count} with $B=1024$.
+For each $c,d$ the finite loops for $a,b$ follow from
+\[
+ Ca=cE-2d\Delta,\qquad cb=ad-\Delta,
+\]
+using $|E|,|\Delta|\le B$ and then testing the exact height.
+Oddness, primitivity, orientation, irrationality and membership in the
+standard list are checked in integers.
+
+For each odd prime power $n=p^j$ used below, put $M=2^n-1$,
+$\rho=2^{(n+1)/2}$ and take the positive exponent
+$e\equiv (a+b\rho)/(c+d\rho)\pmod M$ when the denominator is a unit.
+We also allow the exchanged entries when the other denominator is a
+unit. This is legitimate separately for each sample, because exchanging
+the two lists preserves the collision space and commutes with $D$.
+Count the prime $p$ once if we have a regular collision. Concretely
+the four inputs $x,x+1,y,y+1$ must be nonzero and distinct, with
+\[
+ x^e+(x+1)^e=y^e+(y+1)^e,
+ \qquad \#\{z^{e-1}:z\in\{x,x+1,y,y+1\}\}>1
+\]
+over $\F_{2^n}$. By~\cite{secants} this gives a $D^n$-fixed point.
+In the absence of a stable component the product of such distinct
+primes is at most $\max(1,d_Y/2-1)$ by~\cite{periods}. Thus we can
+remove a class once the product reaches
+\[
+ T=\begin{cases}
+ (E^2+2\Delta^2-1)/2 & (P/Q>0),\\
+ |AC|+H^2 & (P/Q<0)
+ \end{cases}
+\]
+by Theorem~\ref{degree}. The verifier checks $T\ge2$ on the
+nonstandard list.
+
+The certificate stores $757\,761$ rows $(n,k,x,y)$ in
+\texttt{witnesses.csv.xz}. Here $k$ is the least cyclic rotation of
+the $n$-bit word of the chosen exponent. An output Frobenius preserves
+the power-sum equality. It can change the slope condition, so
+\texttt{verify.cpp} checks slopes at $e$ itself whenever
+$\gcd(e-1,M)>1$. Otherwise distinctness suffices. Checking just the
+first three slopes is enough since equal slopes there and the
+power-sum equality imply equality at the fourth point as well.
+Field elements are binary polynomial coefficient vectors with the
+constant term in the low bit. The field polynomials are verified
+irreducible by Frobenius and gcd tests. The resulting counts are
+\[
+\begin{array}{rrr@{\hspace{2em}}rrr}
+\toprule
+ n&\text{Rows}&\text{Remaining} & n&\text{Rows}&\text{Remaining}\\
+\midrule
+ 7&4&3523017&23&186211&422790\\
+ 9&29&3523010&25&422503&99349\\
+ 11&88&3522887&27&67915&63031\\
+ 13&302&3520828&29&62843&247\\
+ 17&3838&3476793&31&245&5\\
+ 19&13778&2633505&37&5&0\\
+\bottomrule
+\end{array}
+\]
+Read down the left side first. All classes reach the indicated
+threshold, proving the component and hence the permutation assertion.
+\end{proof}
+
+\paragraph{The last five.}
+The remaining classes at the end of the $n=31$ pass are
+\[
+ -1+576\theta,\quad 1-252\theta,\quad
+ \frac{-527-279\theta}{3+\theta},\quad
+ \frac{1+32\theta}{9},\quad \frac{1+64\theta}{9}.
+\]
+This is a property of the supplied witnesses and the thresholds.
+For example the first class has product $310155$ at that stage,
+short of $331776$. For $n=37$ the exponent is $301989887$ and the
+two inputs $47566896266$ and $29652150201$ work modulo
+$X^{37}+X^5+X^4+X^3+X^2+X+1$. This contributes the needed factor $37$.
+
+\paragraph{A separate prime-interval search.}
+For the normalized representatives with
+$h=\max(|a|+|b|,c+|d|)\le8$, put
+$t=3+\lceil 2\log_2 h\rceil$. This is the lower choice of $t$ for
+the linear polynomials here in the interval theorem of~\cite{cutoff}.
+For every one of the $391$ nonstandard irrational classes in this
+range, the first prime in $(4t,8t]$ gives a regular collision.
+There is one sample at $23$, $29$ at $29$, and $361$ at $37$.
+Both specialized entries are units. The direct check is in
+\texttt{interval.py} with \texttt{interval.csv}. These are
+nonstandard specializations by the prime cutoff of~\cite{cutoff}.
+
+Theorem~\ref{count} measures the size of the family tested and gives
+density one for failing the number-field test. Theorem~\ref{finite}
+does not establish a limiting proportion for shift stability.
+Even for a fixed class, shift stability need not settle the APN
+question at every small odd prime dimension.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{bernstein} D. N. Bernshtein, \emph{The number of roots of a
+system of equations}, Functional Analysis and Its Applications
+\textbf{9} (1975), 183--185.
+\bibitem{schneider} R. Schneider, \emph{Convex Bodies: The
+Brunn--Minkowski Theory}, 2nd ed., Cambridge University Press, 2014.
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents},
+\texttt{templates/templates.tex}.
+\bibitem{secants} F. Slaughter, \emph{Small fields and stable components},
+\texttt{secants/secants.tex}.
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components},
+\texttt{periods/periods.tex}.
+\bibitem{cutoff} F. Slaughter, \emph{A sharp cutoff for standard powers},
+\texttt{cutoff/cutoff.tex}.
+\end{thebibliography}
+\end{document}

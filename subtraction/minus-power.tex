@@ -1,0 +1,85 @@
+\section{All negative moving terms \texorpdfstring{$m-T^u$}{m minus T to the power u}}
+\label{sec:minus-power}
+
+\begin{theorem}\label{thm:minus-power}
+Let $\ell\ge2$, $u\ge2$, $\gcd(u,\ell)=1$, $q=2^u$ and $m\ge3$ odd. For $P=m-T^u$, $Q=1$ there is a shift-stable geometric component of $U_3$, except when $\ell=2$ and $m=q+1$. At that exception the formula is Kasami. The ordered generic secant degree, with $L=\ell-1$ and $D_j=(m-1)^j$, is
+\[
+ 2q(2^L-1)+2\max(0,q-m^\ell)+
+ \sum_{j=0}^L\binom Lj\max\big(0,mD_j-2q,(m-1)D_j-q\big).
+\]
+\end{theorem}
+
+\begin{proof}
+When $\ell=2$, $m=q+1$, one has $m-\theta^u=1-\theta^u+\theta^{2u}$. These powers are Kasami at all primes larger than $u$ and thus admit no stable component. We include this case in the degree calculation.
+
+Reorder the coordinates by $0,u,\ldots,Lu$. This is a permutation and separate squarings. Thus the setup of Theorem~\ref{thm:minus}, including the quadratic tower, coordinate separation and the description of the branches over zero, one and infinity, applies with the change $x_{L+1}=X^q$. The last target is now
+\[
+ t=\frac{Z^m+X^q h_m(Z)}{X^q(X+1)^q}.
+\]
+In particular each switched branch at zero or one is a pole of order $q$. The unswitched one is a pole of order $q-m^\ell$ only if this is positive. At infinity the branches again have $Z\sim C X^{D_j}$ for a choice of $j$ second steps. Their pole orders are the maxima inside the sum. If $D_j=q$ then the leading coefficient is $C^{m-1}(1+C)$, nonzero since $j>0$ and $C$ is a nonconstant monomial in the parameters. These are all the poles, proving the degree formula.
+
+
+\subsection*{A local extension of degree $q$}
+Over $K=\overline M$ choose an immediately switching branch at $X=0$, and write
+\[
+ Z=z+z'X+O(X^2),\qquad
+ t=\alpha X^{-q}+\beta X^{1-q}+O(X^{2-q}),\quad
+ \alpha=z^m,\quad\beta=z^{m-1}z'.
+\]
+Define
+\[
+ I=\alpha^{q-1}/\beta^q=\frac{z^{q-m}}{(z')^q}.
+\]
+This is nonzero and transcendental over $k$, and the different immediately switching branches have distinct $I$. Indeed $d\log I=dz/z$, so the identical logarithmic differentiation argument in Theorem~\ref{thm:minus} applies.
+
+After the tame change $s^{q-1}=1/t$ the local extension has equation
+\[
+ V^q+V=\lambda/s,\qquad \lambda^{q-1}=I .
+\]
+To check this, write $1/t=aX^q+b X^{q+1}+O(X^{q+2})$ with $a=1/\alpha$, $b=\beta/\alpha^2$. The element $W=X/s$ has valuation $-1/q$ in the normalization $v(s)=1$. Then $a W^q+(b/a) W-1/s$ has positive valuation: the next terms have valuation at least $1-2/q>0$, using $sW^q=1/a+O(X)$. Correct by Hensel's lemma and scale by $\gamma$ with $\gamma^{q-1}=b/a^2$, obtaining the stated equation with $\lambda=1/(a\gamma^q)$. The valuation forces degree $q$, hence this is the entire local extension after the change. Its Galois group over $K((s))$ acts by the translations of $\mathbb F_q$. Before the base change its action is doubly transitive since $s\mapsto \omega s$, $V\mapsto\omega^{-1}V$ supplies the full scalar group for $\omega\in\mathbb F_q^*$.
+
+
+To realize the translations while fixing one other sheet, it suffices to check that after passing to that sheet and adjoining $s$, none of the elements $\mu/s$, $\mu^{q-1}=I$, is an Artin--Schreier difference. Indeed a proper subgroup of the translations is killed by a nonzero trace character with coefficient $c\in\mathbb F_q^*$, giving a fixed element $\sum_{i=0}^{u-1}(cV)^{2^i}$ whose square plus itself is $c\lambda/s$.
+
+Let $w$ be a parameter at another pole, not the chosen one or its translate. We may work over $K((v))$ with $w=v^{q-1}$, which contains $s$. At a switched branch with coefficients $\alpha_1,\beta_1$ as above, allowing $\beta_1=0$, the principal part is, up to choice of the root,
+\[
+ \mu\, t^{1/(q-1)}
+   \ \equiv\ \mu\alpha_1^{1/(q-1)}
+          \big(v^{-q}+(\beta_1/\alpha_1)v^{-1}\big)
+       \pmod{K[[v]]}.
+\]
+To test an Artin--Schreier difference, reduce each even pole term $C v^{-2j}$ to $\sqrt C v^{-j}$. Here the reduced coefficient at $v^{-1}$ vanishes precisely when $\beta_1\ne0$ and $I=\alpha_1^{q-1}/\beta_1^q$. This is excluded by the distinction of the immediate branches, and the later switches have $\beta_1=0$. At an unswitched pole the pole order is odd and remains so for $1/s$, which suffices.
+
+\subsection*{Branches at infinity}
+Take $w=1/X$ at infinity. We use a second valuation, on the coefficient field. Suppose there is a place where $I$ has positive valuation, while the leading coefficient of $t$ on this branch is a unit and the coefficients of the remaining polar terms are integral. Then the same coefficient assertions hold for $t^{1/(q-1)}$ as a series in $v$, by extraction of a simple unit root. If the pole order is $2^h j$ with $j$ odd, reduction of the leading term of $\mu/s$ contributes to the coefficient at $v^{-j}$ with valuation $v_{\rm coeff}(\mu)/2^h$. Every other contribution there has strictly greater valuation. Thus the reduced odd coefficient is nonzero.
+
+
+Suppose first that $L\ge2$. Let $y$ be the residue of $x_{L-1}$ at the chosen immediately switching branch over zero. In the coefficient field specialize
+\[
+ a_{L-1}\longrightarrow h_m(y)
+\]
+over the algebraic closure of the preceding parameters. Here $y$ is transcendental over $k$, and $h_m(y)\ne0$. At this place $z$ tends to a nonzero value $z_*$ with $z_*^2=y^m/h_m(y)$. In~\eqref{eq:minus-derivative} for the last step the denominator vanishes, and the numerator tends to a nonzero value. Indeed $y^{m-1}+z_* h_{m-1}(y)$ cannot vanish identically in $y$, as $y^m/h_m(y)$ has odd order at zero and is not a square in $k(y)$. The preceding derivative factors are units, so $z'$ has a pole and $I$ has positive valuation.
+
+At infinity all Laurent coefficients of the tower are integral at this specialization. The first choice is obtained by simple-root lifting after division by $x_i^m$, with linear coefficient one in the residue equation. The second uses the sum of the roots and requires only division by $a_i$, a unit. This argument iterates since each leading coefficient is a unit. The sole possible loss of the leading coefficient of $t$ occurs if $D_j=q$ and $C$ specializes to one. If the last choice is first, $C$ is a nonconstant monomial in preceding parameters and cannot become one here. Otherwise $C=C_0^{m-1}/a_{L-1}$ for a monomial $C_0$ in preceding parameters. We claim $h_m(y)\ne C_0^{m-1}$. Indeed we may use the transcendental $y$ in place of $a_{L-2}$ over the earlier parameters and their algebraic extensions involved in the chosen branch. With $y_0$ the preceding residue,
+\[
+ a_{L-2}=\frac{y_0^m+y h_m(y_0)}{y(y+1)}.
+\]
+At any root of $h_m(y)$, this is a unit: the root is nonbinary and $y_0$ is either zero or transcendental over $k$. All earlier parameters remain units too. The asserted inequality follows. This finishes the coefficient test for $L\ge2$.
+
+
+For $L=1$ the chosen branch has $z=1+1/a_0$, $z'=1/a_0$, hence $I=(1+a_0)^{q-m}a_0^m$. If $q>m$, specialize $a_0$ to one. The same integrality argument works and $D_j=q$ is impossible.
+
+Suppose $q<m$. Excluding the Kasami equality, we have $q<m-1$. On the first choice at infinity the polar part of $t$ is independent of the parameter by the same replacement $Z=X^m/h_m(X)+O(X^{3-m})$ as in Theorem~\ref{thm:minus}. Its $(q-1)$st root also has polar coefficients in $k$, so multiplication by the transcendental $\mu$ prevents cancellation in the odd-part reduction. On the second choice write $D=m-1$, $e=2^{v_2(D)}$. The pole order is $n=mD-2q$, and the highest odd exponent in $X$ is $n-(e-1)$. Indeed $Z'$ has degree $D-e$, and differentiating $t$ gives leading term $Z^{m-1}Z'/X^{2q}$ since $eD>q$. Under $X=v^{-(q-1)}$ the highest odd exponent in the polar part of $t^{1/(q-1)}$ is therefore $n-(q-1)(e-1)$, since after removing the even leading power the first odd correction survives the odd root. This exceeds $n/2$, since
+\[
+ n-2(q-1)(e-1)=mD-2e(q-1)-2>0.
+\]
+Here if $e=D$ then $q\le D/2$, and otherwise $e\le D/3$. The odd correction cannot be eliminated by Artin--Schreier reduction.
+
+
+\subsection*{Ordered pairs}
+The chosen pole and its translate give two sets of $q$ sheets, matched by translation. Local inertia preserves each set and acts doubly transitively on the $q$ matched pairs. Moreover its subgroup fixing any prescribed sheet outside the two sets acts transitively on these pairs, by the preceding Artin--Schreier test.
+
+Enlarge the generic group as in Theorem~\ref{thm:minus}, preserving all its ordered-pair orbits. The enlargement contains the full symmetric group on the $q$ pairs acting identically on the two matched sets and fixing every outside sheet. Indeed the effect of any such permutation on an ordered pair inside the sets is realized by local double transitivity, or ordinary transitivity if the projections coincide. For one inside and one outside sheet use transitivity fixing the latter. For two outside sheets use the identity.
+
+The subgroup generated by single transpositions on the unordered base thus has orbit size at least $q\ge4$. Its supported lifts and the same argument as before give an invariant nontrivial orbit, hence the required shift-stable component.
+\end{proof}

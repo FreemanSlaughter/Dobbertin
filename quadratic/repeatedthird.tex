@@ -1,0 +1,272 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A repeated odd part and a monomial critical image}
+\label{sec:repk}
+
+\begin{theorem}\label{repeatedthird}
+Suppose $P/Q>0$ and, after possibly inverting the ratio,
+\[
+             E-C=\Delta/2^j\quad(j\ge0),\qquad |m_2|>1.
+\]
+Then the ratio is stable. Equivalently the result applies to
+\[
+       P/Q=1+(r/q)(1-2^j\theta)>0,
+       \quad \gcd(q,r)=1,\quad q>0\ \text{odd},\quad r\ne0\
+       \text{even},\quad q\nmid 2^{2j+1}-1 .
+\]
+\end{theorem}
+The difficulty here is that $\Phi(C_1)$ is a one-dimensional
+subtorus. Many ramified points on $C_1$ can have a common
+image, and even the toric boundary can map to this same curve.
+
+\subsection{Reduction and the invariant}
+Use $r/q=(E-C)/C$ in lowest terms. Set
+\[
+ e=2^{2j+1},\quad g=\gcd(q,e-1),\quad
+ B=q/g,\quad L=(q-(e-1)r)/g,\quad
+ U=[r]_2,\quad J=2^jU.
+\]
+The common ideal of $q+r-2^jr\theta$ and $q$ has norm $g$.
+Indeed the gcd of the row minors for these two
+elements and their $\theta$ multiples is the gcd of
+\[
+         q^2,\quad q(q+r),\quad q2^jr,\quad (q+r)^2-er^2,
+\]
+which is $g$. Dividing by a common generator of norm $g$ (choose
+the unit sign of the norm) gives primitive $P,Q$ with
+\[
+    C=qB,\quad E=(q+r)B,\quad \Delta=2^jrB,\quad
+    A=E+rL.
+\]
+The contents of $P,Q$ are $1,B$ respectively. The first follows
+from the primitive numerator before division. For the second, a
+generator $W$ of the common ideal has content one for the same
+reason, and $Q=B\overline W$. Since $L$ and $B$ are coprime odd
+integers, the triple $(n_1,n_2,n_3)$ up to a simultaneous sign is
+$(L,B,2^{j+1}B)$. Thus $B>1$, and $L$ is nonzero and different
+from $B$.
+
+Choose $w$ on $C_1$ with parameter exponents $(L,B,2^{j+1}B)$.
+By the relation between the three direction vectors,
+\[
+         \Phi|_{C_1}=F(w)^{r_1/B},\qquad
+         F(w)=\frac{(1+w^L)^B}{(1+w^B)^L}.
+\]
+Here $r_1/B$ is primitive, as the content $B$ of $Q$ is odd.
+The function $F$ is separable by logarithmic differentiation
+since $L\ne B$. The image is the subtorus defined by
+\[
+     H=\frac{(1+t^{\theta P})^{C/B}(1+t^Q)^{2\Delta/B}}
+                {(1+t^{\theta Q})^{E/B}}=1 .
+\]
+In the normalized target with both $Q$ sums one, take
+$A'$ transcendental and $B'=1$ at this subtorus. The parameter
+$w$ satisfies $F(w)=(A')^B$ and $H=(B')^q$. The same line
+calculation as in Lemma~\ref{inertia} applies at each such point.
+In fact $X\ne Z$ because $B\ne L$, and $U<2J^2$ so only the
+$Y$ terms contribute to the first two orders. With $s=H-1$ as
+base parameter in place of $B'-1$ the initial coefficients do not
+change, as $q$ is odd and $2U>U+1$. The index is $U$ and the invariant is
+\[
+ I=\frac{(Y+Y^U)^{U+1}}{(Y(Y+1))^U}
+    =K(w^B)^{2^{j+1}},\qquad
+ K(z)=\frac{z(1+z^{U-1})^{U+1}}{(1+z)^{U^2+1}},
+\]
+by $Y/(1+Y)=w^{2^{j+1}B}$. The two coefficients are nonzero
+by transcendence.
+
+\begin{lemma}\label{repk}
+Put $x=w/(1+w)^2$. Then
+\[
+         D=[k(x):k(F(w),K(w^B))]
+\]
+is one unless $U\ge4$ and $B\mid U+1$, and always
+$2D\le U$.
+\end{lemma}
+\begin{proof}
+The two functions are invariant under inversion and the extension
+from their field to $k(x)$ is separable. At $w=1$ their order pair is
+$(B-L,-U(U-1))$. At the remaining $B$th roots it is
+$(-L,-U(U-1))$. There are no other poles of $K(w^B)$, so $x=\infty$
+is alone over its image, giving
+\[
+                    D\mid (B-L)/2,\qquad D\mid U(U-1)/2 .
+\]
+By L\"uroth's theorem the field is $k(G(x))$ for a polynomial
+$G$ of degree $D$. At the remaining $B$th roots every ramification
+index of $G$ divides $|L|$, and the indices in any one fiber
+are identical by the order pair. Thus such an index divides $D$,
+and must equal one since $\gcd(L,B-L)=1$. These points form full
+fibers, so $D\mid (B-1)/2$.
+
+At $w=0$ the order of $K(w^B)$ is $B$. If $L<0$, then $F$ has
+a pole there and cannot have a pole at any other zero of $K(w^B)$
+in the $x$-line. Thus $x=0$ is alone above its image, giving
+$D\mid B$ and $D=1$.
+
+Suppose $L>0$. The point $x=0$ is unramified for $G$.
+Indeed in the completion at $w=0$ the series $K(w^B)$
+starts with $w^B$ and is a series in $w^B$.
+Thus $k[[G(x)-G(0)]]$ contains $w^B$ by formal inversion.
+It also contains $w^L$ by multiplying $F$ by $(1+w^B)^L$
+and taking the unique $B$th root with constant term one.
+The asserted index follows by coprimality.
+
+If $D>1$, another point above $G(0)$ has a lift $w_0\ne0,\infty$
+with $w_0^B\in\mu_{U-1}\setminus\{1\}$. Hence $U\ge4$ and
+$K(w^B)$ has order $U+1$ there. At $x=0$ its order is $B$.
+As $x=0$ is unramified, $B\mid U+1$, giving
+$2D\le B-1\le U$ as required.
+\end{proof}
+
+\subsection{The other branches}
+No other critical curve maps to the generic point of $H=1$.
+Indeed on a nonidentity component of $t^{\theta(P-Q)}=1$,
+a zero of the third binomial cannot be a zero of either of the
+first two by the kernel argument of Theorem~\ref{directions}.
+Thus the order direction $R_3$ occurs, which cannot be parallel
+to $R_1$. On the shifted component the direction is
+$\mathcal T R_3=R_1+R_2$, again impossible. Finally
+$\mathcal T R_1$ is not parallel to $R_1$.
+
+We check the compactification of~\cite{projective} at this
+generic point. The check is important here since the target
+curve has only one order direction. In the torus there are no
+zero-label exceptional divisors by the parity and independence
+argument in Theorem~\ref{signedtest}, which uses only
+$\Delta(A-E)(E-C)\ne0$. Nor can a corner have opposite
+proportional labels. For a corner with a strict binomial
+transform of index $i$, the determinant with $r_i$ reduces
+to a sum over the other branches at the center. For one other
+branch it is nonzero. If $i$ lies in a tangent pair and there
+are additional branches, the last label has the contribution
+from its partner multiplied by the contact order. Directly from
+the table in Lemma~\ref{excluded}, cancellation with all the
+other branches could occur only at $E-C=2J\Delta$ or
+$A-E=2J\Delta$, impossible since $E-C=rB$, $A-E=rL$ have
+two-part $U<2J^2$. With just two other branches the two terms
+are either of different parity or two odd terms with nonzero sum
+by $A\ne E\ne C$. For consecutive exceptional divisors along a
+chain separating a tangent pair, their difference is the sum of
+the pair's two labels. For a triple or quadruple point this sum
+is independent of the remaining label or sum of labels by
+$\Delta(A-E)(E-C)\ne0$. For only the pair, the two labels
+are positive multiples of the same sum.
+
+On the toric part, the order label at a ray $v$ is
+$\sum_i\min(0,u_i\cdot v)r_i$. On a sector with two negative
+pairings this is an invertible linear function of $v$, while
+for one or three negative pairings all nonzero labels are
+negative multiples of a single row label by the two relations.
+With none or four they vanish. At a meeting with a strict
+binomial transform the ray is perpendicular to its row.
+The nonzero ray label, if present, is a multiple of a different
+row label by the same relations. Thus no opposite corner arises
+here either. At any zero-label toric divisor we may use inversion
+to make the row pairings nonnegative. The limiting map can be
+nonconstant only for a perpendicular row, and the order direction
+is its label. Hence only the two inverse rays normal to $P$ can
+contribute, and this requires $E\Delta>0$ by the signs of
+$A,\Delta,E$ at such a ray.
+
+\subsection{The possible toric contribution}
+Assume $E\Delta>0$. Use inversion to take the ray at which the
+last three characters have respective positive orders
+$|A|,|\Delta|,|E|$. The first character $h_*=t^P$ is a primitive
+coordinate since $P$ has content one. With a suitable toric
+parameter $T$, each of the other characters is $T$ raised to its
+indicated order times a Laurent monomial in $h_*$. The limiting
+value $h_{*0}$ satisfies
+\[
+                       (1+h_{*0})^B=F(w).
+\]
+Since $B$ is odd, this boundary coordinate maps separably to the
+target curve. On the line with $A'$ fixed we can solve for $h_*$
+as a series in $T$, with
+\[
+       h_*=h_{*0}+O(T^{\min(|A|,|\Delta|,|E|)}).
+\]
+Indeed the target change with the $Q$ sums one is \'etale, and the
+coordinate $A'$ restricts separably to the lift $B'=1$ of $H=1$.
+In the toric formulas all changes at fixed $h_*$ have at least
+the indicated order. Thus $T$ is a local parameter on the line.
+
+Put $D_0=2J|\Delta|$ and $R=\min(|A|,|E|)$. These two odd
+candidates for $R$ are distinct since $E\Delta>0$ implies
+$P$ is extremal and $E/A>0$, and $A\ne E$.
+The initial orders of the three factors of $H$ after subtracting
+one are $|A|,D_0,|E|$, by oddness of $C/B,E/B$ and
+$[2\Delta/B]_2=2J$. Thus if $R<D_0$ the branch is tame.
+Suppose $R>D_0$. Then $|q+r|>eU|r|$ by $|E|>D_0$.
+As $E\Delta>0$, $q+r$ and $r$ have the same sign, forcing
+$r>0$. In particular $0<L<B$ and $A>E>0$.
+
+Here the first change from the middle factor has coefficient a
+Laurent monomial in $h_{*0}$, and all subsequent changes in that
+factor have order at least $2D_0$ since $h_*-h_{*0}=O(T^{|\Delta|})$
+and the exponent has two-part $2J$. Rescaling $T$ by a constant,
+the series has the form
+\[
+           s=T^{D_0}+c_* T^R+O(T^{\min(2D_0,R+1)}),
+\]
+with $c_*$ a nonzero constant times a rational power of $h_{*0}$.
+Here constants and exponents are understood in the algebraic
+closure of the residue field, and the scalar apart from the
+indicated power lies in $k^*$. In particular $c_*$ is a unit
+at every place over $w=1$, since $F$ is zero there, giving $h_{*0}=1$.
+
+We now show that even the stabilizer of any toric sheet is
+transitive on each critical row. After the tame substitution
+$s=z^{U-1}$, every quadratic subextension of a critical row has
+the form $Y_*^2+Y_*=\lambda/z$, $\lambda^{U-1}=I$, by
+Lemma~\ref{rows}. For a toric place extend its field further by
+putting $T=V^{U-1}$, so it contains all the possible choices of
+$z$. In this extension the right side, up to multiplication by
+a constant root of unity absorbed in $\lambda$, starts with
+\[
+               \lambda V^{-D_0}
+          \big(1+c_* V^{(U-1)(R-D_0)}+\cdots\big).
+\]
+When $R\ge2D_0$ only the first term has negative order.
+Write $D_0=d D_2$ with $d$ odd and $D_2=[D_0]_2$. Modulo
+Artin--Schreier differences the first term reduces to
+$\lambda^{1/D_2}V^{-d}$. If there is a second polar term, its
+pole order $D_0-(U-1)(R-D_0)$ is odd. Hence the largest
+remaining pole after reduction has odd order and cannot occur
+in an Artin--Schreier difference unless the two indicated terms
+cancel. That cancellation would require
+\[
+                  \lambda^{1/D_2}=\lambda c_* .
+\]
+But $\lambda$ has a pole at every place over $w=1$ by the
+formula for $I$, whereas $c_*$ is a unit. This is impossible.
+Consequently the toric extension contains no such quadratic
+subextension. Since the critical extension after tame base change
+is elementary abelian, its action remains transitive, as claimed.
+
+\subsection{Conclusion}
+The rows over the critical image have invariant multiplicity
+$2D$, by Lemma~\ref{repk} and the purely inseparable power in
+the invariant formula. Their ordered-pair orbit is common by
+the same coefficient-field argument as in Lemma~\ref{rows}:
+the line in the quotient target is described by the class
+$F^{r_1/B}(1+s)^{r_2/q}$, with the constant-one $q$th root,
+so all conjugates of $w$ over $k(F)$ give the same generic target.
+The ramified points outside these rows can only be those on the two
+toric rays just treated, whose sheet stabilizers have the required
+transitivity.
+
+For $U>2$, Lemma~\ref{rowcount} applies since $2D\le U$.
+For $U=2$ the invariant distinguishes the row up to reversal.
+The supported transposition in the group preserving the geometric
+orbits of ordered pairs then gives stability unless the two
+matchings exist, as after Lemma~\ref{rowcount}. The two matched sheets
+coalesce at a generic point of $C_1$, so one of the matchings
+fixes that point, contradicting Theorem~\ref{nodeck} directly.
+Indeed $A-E$ and $E-C$ have two-part $U<2J^2$, so the hypotheses
+hold. The supported transposition together with its reverse
+commutes with the matchings, and one matching takes the chosen sheet
+to its partner in the same row. The map is quasi-finite at the
+generic point of $C_1$ since $F$ is nonconstant. The normalization
+argument of the intersection proof therefore specializes the matching
+there. This completes the proof of Theorem~\ref{repeatedthird}.
+\hfill$\square$

@@ -1,0 +1,169 @@
+\section{A critical-curve test for all negative ratios}
+\label{sec:units}
+
+We use the critical-curve argument of~\cite{quadratic}. On the
+negative half the signed orders separate the poles from every other
+place. As a result, the hypotheses there reduce
+to a nonvanishing and a distinctness test.
+
+Choose the common unit of $P,Q$ so that $a,b\le0$ and $c,d\ge0$.
+This is possible by taking sufficiently high powers of $1+\theta$
+after fixing the real sign of $Q$. Use the notation
+\[
+ \delta=\gcd(a-c,2(b-d)).
+\]
+Put
+\[
+ (n_1,n_2,n_3)=(A-E,E-C,2\Delta)/\delta,\qquad
+ R_1=(c,2d),\quad R_2=(-a,-2b),\quad R_3=(d-b,c-a).
+\]
+For $n_i\ne0$ write $n_i=u_i' m_i$ with $u_i'$ a positive power
+of two (possibly $1$) and $m_i$ odd. Set $l_i=u_i'R_i$.
+
+\begin{theorem}\label{negcritical}
+If all $n_i\ne0$ and the three signed $m_i$ are pairwise
+distinct, then the ratio is stable.
+\end{theorem}
+\begin{proof}
+We verify the hypotheses used in the local group and deck
+transformation arguments of~\cite{quadratic}. For the quotient map
+\[
+ \Phi(t)=\prod_{i=1}^4(1+t^{u_i})^{r_i},\qquad
+ (r_1,r_2,r_3,r_4)=((c,2d),(d,c),(-a,-2b),(-b,-a)),
+\]
+all four relation vectors are nonzero in the closed first quadrant.
+On the identity component $C_1$ of $t^{\theta(P-Q)}=1$, take a
+primitive parameter $w$ giving
+\[
+ \Phi(w)=\prod_i(1+w^{n_i})^{R_i},\qquad
+ \sum_i m_i l_i=0.
+\]
+The $R_i$ are pairwise independent by $\Delta\ne0$ and the relation.
+There are both signs among the $n_i$. On each other component
+the same formula holds with nonzero constants multiplying $w^{n_i}$.
+
+\paragraph{Separation.}
+At $w=0,\infty$ on every such component the signed order vector is
+\[
+                  v=\sum_{n_i<0}n_iR_i.
+\]
+It has a strictly negative coordinate. Every other place has
+nonnegative orders. Thus the only pole direction on the image is that
+of $v$. On the images of the components of $t^{P-Q}=1$ the sole pole
+direction is that of $(v_2,2v_1)$ by the shift. This is different,
+since $v\ne0$ is integral and $\sqrt2$ is irrational.
+
+At finite nonzero places with a nonzero order the vector is the sum
+of a nonempty subset of the $l_i$. The seven sums have distinct
+directions. Indeed the only relation up to scaling has coefficients
+$(m_1,m_2,m_3)$. Parallelism of a singleton with the complementary
+pair or the full sum, or of a pair with the full sum, would force
+two equal coefficients. Parallelism of two pairs would force one
+coefficient to be the sum of the other two, impossible by oddness.
+The remaining comparisons follow from pairwise independence.
+Thus the direction of $W=\sum l_i$ with positive sign identifies
+the place where all factors vanish. It occurs precisely at $w=1$
+on $C_1$ since the rows generate $\mathbb Z^2$. It cannot occur on
+another component. Furthermore $v$ is parallel to a singleton, hence
+independent of $W$. The image is a curve with no constant target
+monomial of nonzero exponent.
+
+\paragraph{Degree.}
+Divide every $l_i$ by the largest power of two $e$ dividing all their
+entries and consider the coordinate functions of
+$\prod_i(1+w^{m_i})^{l_i/e}$. They generate a field $L\subset k(s)$
+where $s=w+1/w$, since inversion fixes them. As in~\cite{quadratic}
+at least one coordinate has exactly two odd coefficients, and its
+logarithmic derivative is nonzero since the corresponding $m_i$
+differ. Thus $k(s)/L$ is separable. The places $s=0$ and $s=\infty$
+are each unique over their respective images by the signed orders
+above. By L\"uroth's theorem $L=k(s^D)$ for an odd integer $D>0$.
+Every scaling by a $D$th root of unity must preserve the sets
+\[
+          \{w+1/w:w^{m_i}=1,\ w\ne1\},
+\]
+since each is recognized among the finite nonzero places by the
+subset directions containing $i$. At least one of these sets is
+nonempty, since three distinct odd integers cannot all have absolute value one. Its sum is one by pairing
+the nonidentity roots with their inverses. Hence $D=1$. Restoring
+the purely inseparable power, the generic geometric fiber on $C_1$
+is one reversal pair.
+
+\paragraph{Boundary and local group.}
+In the normal-crossings compactification of~\cite{projective}, every
+strict binomial transform has label $r_i$. All exceptional divisors
+from resolving intersections in the torus have nonzero labels in the
+closed first quadrant, since their labels add the preceding ones.
+A toric ray $z$ has label
+$\sum_i\min(0,\langle z,u_i\rangle)r_i\ne0$ because the rows span
+and have a strictly positive linear relation (add the two columns
+of the relation matrix). At the toric boundary at most one binomial
+meets a given open orbit, transversely, and none meets a toric corner.
+Thus no divisor of label zero intervenes. At a corner a limiting
+branch to the target torus would force opposite labels, so a nonzero
+target monomial annihilating them has constant value there, impossible
+at the generic image of $C_1$.
+
+These are exactly the separation and boundary conclusions needed
+in~\cite{quadratic}. In its local expansion the three parameters
+$X,Y,Z$ cannot be related by powers of Frobenius since the three
+signed $m_i$ differ. Thus the local group lemma and the argument
+with overlapping supports apply unchanged. In the absence of
+stability the only remaining possibility is an invariant partition of
+the unordered sheets into blocks of size two.
+
+Exchanging the two letters in each such block would give a
+fixed-point-free involution commuting with $B$. This involution must
+preserve both orbits of the subgroup in Lemma~\ref{local}, since
+$|AC|<H^2$. This is impossible on its orbit of odd size $|AC|$.
+No condition on the intersection of the critical curves is needed.
+\end{proof}
+
+\subsection{A second proof for positive norm products}
+Orient $E\Delta>0$ as in Section~\ref{sec:walls}. For $AC>0$ make
+$A,C>0$ by a common unit of suitable norm, and choose the
+coefficient signs above using further units of norm one. Then
+$E,\Delta<0$ since $P/Q=(E-\theta\Delta)/C<0$ and
+$|E|>\theta|\Delta|$. Thus $n_1>0$ and $n_2,n_3<0$.
+If the critical-curve test fails, the signed odd parts of
+$E-C$ and $2\Delta$ are equal. Any prime dividing $g_P$ is odd
+and divides $A,E,\Delta$ but not $C$, which makes this equality
+impossible. Hence $g_P=1$. Since $|E_0|\ge3$ by
+$E_0^2>2\Delta_0^2$, Theorem~\ref{walltheorem} proves stability.
+
+\subsection{The range missed by the shorter argument}
+For comparison, the following describes what would remain if we
+used only Theorem~\ref{main}, Theorem~\ref{walltheorem} and the
+critical-curve test, omitting Section~\ref{sec:minus}.
+
+\begin{corollary}\label{residual}
+Suppose none of those three tests gives pointwise stability for
+a negative irrational ratio, even allowing common units and inversion. After inversion
+and multiplication by a common unit, assume $E\Delta>0$ and $A>0$.
+Then
+\[
+ C<0,\qquad E<0,\qquad \Delta<0,\qquad g_P=1,\qquad g_Q>1.
+\]
+Furthermore, either $E=C$ or $E-C=2^{-j}\Delta$ for an integer $j\ge0$.
+\end{corollary}
+\begin{proof}
+The orientation $E\Delta>0$ is possible by inversion, and multiplication
+by a unit of norm $-1$ changes the signs of $A,C,E,\Delta$ simultaneously.
+The preceding argument gives $C<0$. Since
+$P/Q=(E-\Delta\theta)/C<0$ and $|E|<\theta|\Delta|$, both $E,\Delta$
+are negative. We may take further common units of norm one to arrange
+the coefficient signs used in Theorem~\ref{negcritical}.
+
+Now $A-E>0$ and $2\Delta<0$. If $E-C\ne0$, two of the signed odd
+parts of $A-E,E-C,2\Delta$ must coincide by Theorem~\ref{negcritical}.
+For positive $E-C$ they must be the first and second. This forces
+both contents to be one. Indeed every prime dividing $g_P$ divides
+$A,E,\Delta$ but not $C$ by primitivity, and every prime dividing
+$g_Q$ divides $C,E,\Delta$ but not $A$. These primes are odd.
+Thus Theorem~\ref{main} excludes this case. For negative $E-C$, the
+second and third odd parts must agree, forcing $g_P=1$ for the
+same reason. Since $|E-C|<|E|<2|\Delta|$, we obtain
+$E-C=2^{-j}\Delta$ with $j\ge0$. If $E=C$ then $g_P=1$ again,
+since no prime dividing it can divide $C$. Finally $g_Q>1$ follows
+from Theorem~\ref{main}.
+\end{proof}

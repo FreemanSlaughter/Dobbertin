@@ -1,0 +1,73 @@
+\section{Bounding an entire cyclic quotient}
+\label{sec:cyclic}
+
+We strengthen the prime product criterion of \emph{Small fields and stable components} by bounding a single integer divisible by the odd parts of all component periods. The group theoretic input is Guralnick's theorem on cyclic quotients of transitive groups~\cite{gur}. We explain the strict inequality needed when the kernel is also transitive.
+
+\begin{theorem}\label{thm:cyclicindex}
+Suppose $A$ is a faithful transitive permutation group of degree $m>1$, $G\triangleleft A$ is transitive, and $A/G$ is cyclic. Then
+\[
+ [A:G]\le m-1 .
+\]
+\end{theorem}
+
+Use the following invariant $\mu(P)$ of a finite group, as in~\cite{gur} and~\cite[Section 1.1]{gmp}. A chief factor of $P$ is a section $U/V$ with $U,V$ normal in $P$ and $U/V$ minimal normal in $P/V$. It is central if $[P,U]\le V$. Take a series
+\[
+ 1=P_0\le P_1\le\cdots\le P_l=P
+\]
+of normal subgroups of $P$ where each successive section either has no central chief factors or is elementary abelian. Multiply the exponents of just the sections having a central chief factor. The minimum of this product over such series is $\mu(P)$. Guralnick proved $\mu(P)\le b$ when $P$ is a transitive permutation group of degree $b$. He also proved that if $P$ is primitive and $P''\ne 1$, the exponent of $P/P'$ is at most $2\sqrt b$.
+
+\begin{lemma}\label{lem:subdirect}
+Let $N$ be a subgroup of a direct product of copies of $P$, projecting onto every copy. Every cyclic quotient of $N$ has order dividing $\mu(P)$.
+\end{lemma}
+\begin{proof}
+Use a series attaining $\mu(P)$. For $N\le P^t$ put $N_i=N\cap P_i^t$. In a cyclic quotient the images of $N_i$ give a series. When $P_i/P_{i-1}$ is elementary abelian of exponent $p$, the corresponding step increases the image order by a factor dividing $p$.
+
+Suppose $P_i/P_{i-1}$ has no central chief factors. Then that step cannot increase the image order. Otherwise there would be a nontrivial $N$-invariant homomorphism $N_i/N_{i-1}\to C_p$ for some prime $p$, since the cyclic quotient has trivial conjugation action. View $N_i/N_{i-1}$ inside $(P_i/P_{i-1})^t$ and successively require the first coordinates to be the identity. On the last subgroup where the homomorphism is nontrivial it factors through the next coordinate. Its image there is a subgroup of $P_i/P_{i-1}$ invariant under all of $P$, with a nontrivial $P$-invariant homomorphism onto $C_p$, because $N$ projects onto $P$ in this coordinate. The subgroup modulo the kernel would give a central chief factor, a contradiction. Multiplying the bounds for the steps proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:cyclicindex}]
+First suppose $A$ is primitive. If $A''\ne 1$, Guralnick's exponent bound gives $[A:G]\le 2\sqrt m<m$ for $m\ge5$. In degrees two and three all subgroups are metabelian. In degree four an index at least four would imply $|A|\ge16$ by transitivity of $G$, forcing $A=\mathfrak S_4$, whose abelianization has order two.
+
+If $A$ is abelian, it is regular and $G=A$. If $A''=1$ and $A'\ne 1$, then $V=A'$ is a transitive abelian normal subgroup, hence regular. A point stabilizer $A_0$ is abelian since $A=V\rtimes A_0$. It acts faithfully by conjugation on $V$ and preserves no proper nontrivial subgroup, since the cosets of such a subgroup would be blocks. For any nonidentity member of $A_0$ its fixed subgroup in $V$ is proper and $A_0$-invariant, hence trivial. Thus $A_0$ acts freely on $V\setminus\{1\}$ and $[A:G]\le |A_0|\le m-1$ because $G$ contains $A'$.
+
+Otherwise take a smallest nontrivial block $B$ of size $b$ and let $n=m/b>1$ be the number of translates. The setwise stabilizer induces a primitive action on $B$. Write $N$ for the kernel of the action on blocks. Induction applied on the $n$ blocks gives $[A:GN]\le n-1$. The image $P=N^B$ is normal in the primitive action, hence trivial or transitive, so $\mu(P)\le b$. The restrictions of $N$ to the blocks identify it with a subgroup of a direct product of copies of $P$ projecting onto each copy. Lemma~\ref{lem:subdirect} gives
+\[
+ [GN:G]=[N:N\cap G]\le b,\qquad
+ [A:G]\le b(n-1)\le m-1 .
+\]
+\end{proof}
+
+The bound is attained by the affine group on a finite field with its translation subgroup as $G$. The cyclic quotient has order exactly $m-1$, with a single cycle on the nondiagonal $G$-orbits of ordered pairs, indexed by the nonzero differences. This concerns abstract permutation groups and does not assert their realization by secant maps.
+
+\section{All periods of the one-step shift}
+Write $d$ for the separable degree of the ordered secant map $\pi$ in \emph{Small fields and stable components}, and put $m=d/2$. Suppose $U_3$ is nonempty. Then $m>1$, since every geometric component yields two sheets whose underlying unordered sheets differ. Let $R$ be the least common multiple of all one-step shift periods of the geometric components of $U_3$.
+
+\begin{theorem}\label{thm:allperiods}
+There is a positive integer $k_0\le m-1$ with $R\mid 2k_0$. In particular,
+\[
+ \frac{R}{\gcd(R,2)}\le m-1.
+\]
+This holds with no primes excluded, even those dividing $\ell$.
+\end{theorem}
+\begin{proof}
+Let $k=\overline{\mathbb F}_2$ and take the target coordinates $a$ of $\pi$ to be algebraically independent over $k$. Let $\Omega$ be the $d$ ordered sheets and $G$ the image on $\Omega$ of the Galois group over $k(a)$. This is a transitive group. By the normalization in the secant criterion, each component $C$ gives a nonempty $G$-invariant relation $E_C\subset\Omega^2$ and distinct components give disjoint relations.
+
+We can realize the one-step shift itself. Let $\gamma$ be an automorphism of the algebraic closure of $k(a)$ fixing $k$ and extending $a\mapsto Da$, with $D$ acting on each of the two target lists. Such an extension exists since $k(a)/k(Da)$ is finite and purely inseparable. Then $g=\gamma^{-1}D$ permutes $\Omega$ and normalizes $G$. Indeed $D$ is bijective on geometric points and commutes with field automorphisms, and the automorphism groups fixing $k(a)$ and $k(Da)$ agree. The normalization defining $E_C$ commutes with $D$, and $\gamma$ fixes the coefficients of every geometric component. Hence $gE_C=E_{DC}$.
+
+Put $A=\langle G,g\rangle$. Since each $G$-invariant relation $E_C$ is fixed by $g^{[A:G]}$, disjointness shows $R\mid[A:G]$. The unordered sheets form a system of $m$ blocks of size two for $A$, as all these permutations commute with swapping the two entries. Write $\overline A,\overline G$ for the induced actions. The kernel of $A/G\to\overline A/\overline G$ is an image of the block kernel, a subgroup of $C_2^m$. Its order therefore divides two since $A/G$ is cyclic. Theorem~\ref{thm:cyclicindex} applied in degree $m$ now gives $k_0=[\overline A:\overline G]\le m-1$ and $R\mid 2k_0$.
+\end{proof}
+
+\begin{corollary}\label{cor:product}
+If $U_3$ is nonempty and there is no shift-stable component, the product of all odd primes $p$ such that some $D^{p^a}$ has a fixed point on $U_3$ is at most $m-1$.
+\end{corollary}
+\begin{proof}
+Assume $U_3$ is nonempty. Each such point lies on a unique component by smoothness. Its period must be a nontrivial power of $p$, so $p$ divides $k_0$.
+\end{proof}
+
+Write $K$ for the affine degree bound of~\cite[Section 1]{secants}. Thus in the original criterion a product at least $K/2$ already suffices when $d\le K$ is the available degree bound and there is at least one witness. For composite samples one can use the stronger common constraint. If $D^{n_i}$ has a fixed point for each member of a nonempty list of odd integers $n_i$, the absence of a stable component implies that there is an odd integer $b\le m-1$ with $\gcd(b,n_i)>1$ for every $i$. One may take the odd part of $R$.
+
+Writing $L=s+\ell\log_2 H$ as in the linear search interval, the product of all bad admissible odd prime degrees in the absence of a stable component is now bounded by
+\[
+ 2^{2L+\ell}(K/2)\ \le\ 2^{4L+3\ell-1}.
+\]
+Indeed the norm bound for exceptional denominator and diagonal primes is unchanged, and at every remaining bad prime the secant criterion supplies a fixed point on $U_3$.

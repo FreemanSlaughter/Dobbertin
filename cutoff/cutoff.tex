@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A sharp cutoff for standard powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A sharp cutoff for standard powers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} A sharp cutoff for standard powers\par}
+\vspace{5pt}
+{\large\color{teal} Integral carries and a short interval of prime degrees\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+
+
+\section{Standard powers in finite dimension}
+The number field test of~\cite{templates} determines which fixed formulas can yield standard APN exponents in large dimensions. We sharpen its threshold using one algebraic integer for each of at most four shifts. In prime dimension the leading constant falls from $96$ to $4$. Examples in every sufficiently large prime dimension show that $4$ cannot be lowered in a uniform estimate of this kind.
+
+Let $\ell\ge1$, $\theta=2^{1/\ell}$, and let $P,Q\in\mathbb Z[T]$ have odd constant coefficients and distinct values at $\theta$. For $n\ge2$ with $\gcd(n,\ell)=1$ write
+\[
+ M_n=2^n-1,\quad \rho_n=2^{[\ell^{-1}]_n}\bmod M_n,\quad
+ R=P(\theta)/Q(\theta),\quad d_n=P(\rho_n)/Q(\rho_n)\bmod M_n.
+\]
+The last expression requires a unit denominator. A standard exponent belongs to one of the six standard families up to powers of two and modular inversion. Use the power basis in $\mathcal O=\mathbb Z[\theta]$. For $Z=\sum_{0\le i<\ell}z_i\theta^i$ put
+\[
+ |Z|_*=\left(\sum_{0\le i<\ell}z_i^2\theta^{2i}\right)^{1/2}.
+\]
+Choose any $A,B\in\mathcal O$ with $A/B=R$ and neither divisible by $\theta$. In particular we may take $A=P(\theta)$, $B=Q(\theta)$. Put
+\[
+ Y=\max(2,|A|_*,|B|_*),\qquad \lambda=\ell\log_2(1+Y),\qquad
+ j=\max\{i:\theta^i\mid A-B\}.
+\]
+Here $j$ is positive and independent of the chosen pair. Indeed $\mathcal O/(\theta)=\F_2$, and $Q(\theta)(A-B)=B(P(\theta)-Q(\theta))$. The exponent of divisibility of a nonzero $Z$ is $\min_{z_i\ne0}(i+\ell v_2(z_i))$ by the distinct residues of these exponents modulo $\ell$.
+
+\begin{theorem}\label{main}
+Assume $Q(\rho_n)$ is a unit and $n>4\lambda$. Then $d_n$ is standard exactly when $R$ or $1/R$ equals a value in this table satisfying the indicated conditions.
+\[
+\begin{array}{lll}
+\toprule
+\text{Family}&\text{Value}&\text{Conditions}\\
+\midrule
+\text{Gold}&1+\theta^j&\gcd(j,n)=1\\
+\text{Kasami}&1-\theta^j+\theta^{2j}&\gcd(j,n)=1\\
+\text{Welch}&1+3\sqrt2&2\mid\ell\\
+\text{Niho}&1+2^{1/4}-\sqrt2&4\mid\ell\\
+\text{Inverse}&-1&2\nmid n\\
+\bottomrule
+\end{array}
+\]
+There is no match with the Dobbertin family in this range.
+\end{theorem}
+
+For the original pair put
+\[
+ s=\max(\deg P,\deg Q),\qquad H=\max(\|P\|_1,\|Q\|_1),\qquad
+ L=s+\ell\log_2 H .
+\]
+If $H\ge2$ we have $Y\le H\theta^s$ by the triangle inequality. Thus $n>4(L+\ell)$ suffices in every admissible dimension. More precisely $\lambda\le L+\ell\log_2(1+2^{-L/\ell})$. If $H=1$ the ratio is already $-1$. In prime dimension the additional index condition is automatic under the theorem's bound, since $\theta^j\le|A-B|_*\le2Y$.
+
+\paragraph{Short representatives.}
+The freedom to replace the pair includes cancellation of common nonunits without checking the new denominator modulo $M_n$. Necessity uses only the consequence $A\equiv d_n B$ under specialization, which follows from $A Q(\theta)=B P(\theta)$ and the original unit condition. Sufficiency will use the original pair. One may find a minimizing pair by a finite lattice search. With any initial bound $Y$, the coefficient at $i$ in either entry has absolute value at most $Y\theta^{-i}$. Test the ratio by cross multiplication. Computing the quadratic length uses the reduced coefficients directly and permits comparisons in the real algebraic number field. The accompanying \texttt{cutoff.py} computes the least integer strictly above the threshold, including for a user-supplied alternative pair. It compares algebraic numbers using integer arithmetic.
+
+\section{A cyclic carry calculation}
+The map $\theta\mapsto \rho_n$ induces
+\[
+ \mathcal O/(\theta^n-1)\ \simeq\ \mathbb Z/M_n.
+\]
+Indeed it is surjective, and the norm of $\theta^n-1$ has absolute value $M_n$ because raising to the $n$th power permutes the $\ell$th roots of unity. The norm gives the index by the multiplication matrix in the power basis. We will use two properties of the length above. A nonzero algebraic integer in $\mathcal O$ has length at least one, and $|\theta Z|_*=\theta|Z|_*$ by $\theta^\ell=2$.
+
+\begin{lemma}\label{carry}
+Suppose a nonempty sum $\sum_i C_i\theta^{t_i}$ vanishes modulo $\theta^n-1$, with $C_i\in\mathcal O$ and $t_i$ residues modulo $n$. If
+\[
+ 2^{n/\ell}>\prod_i (1+|C_i|_*),
+\]
+there is an occupied residue $v$ for which
+\[
+ \sum_i C_i\theta^{[t_i-v]_n}=0
+ \qquad\text{in }\mathcal O,
+\]
+where brackets indicate representatives in $[0,n-1]$.
+\end{lemma}
+\begin{proof}
+Combine terms at the same residue, keeping even zero sums. The product can only decrease. List the occupied residues $u_i$ in circular order, with coefficients $E_i$ and positive gaps $g_i$ to the next residue, so $\sum_i g_i=n$. With a single residue the gap is $n$. Form integral carries
+\[
+ Z_i=\frac{\sum_j E_j\theta^{[u_j-u_i]_n}}{\theta^n-1}.
+\]
+The numerator is divisible because $\theta$ is invertible in the quotient. Consecutive carries satisfy
+\[
+ \theta^{g_i} Z_{i+1}= Z_i+E_i .
+\]
+If none vanishes, $\theta^{g_i}|Z_{i+1}|_*\le(1+|E_i|_*)|Z_i|_*$. Multiplication around the circle contradicts the hypothesis.
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+For sufficiency, specialize the equality using the original pair. In the reciprocal case the product of the specialized $P$ and the representative equals the unit $Q(\rho_n)$, so modular inversion is available. The Gold and Kasami index is $[j\ell^{-1}]_n$. For odd $n=2t+1$ the Welch and Niho representatives have binary indices $t=-1/2$ and, in the Niho case, also $-1/4$ modulo $n$. Multiplication of the usual exponents by $2^{[1/2]_n}$ gives the stated representatives. This is the same specialization as in~\cite{templates}.
+
+Conversely suppose a standard occurrence is given, interchanging $A,B$ if inversion is required. The left side $A$ equals $B$ times a shifted representative under specialization. Every power of two is a power of $\rho_n$ since $\ell$ is coprime to $n$.
+\paragraph{The Dobbertin case.}
+Suppose $5\mid n$. Put $m=n/5$, $z=\theta^m$ and
+\[
+ E=1+z+z^2+z^3+z^4=\frac{\theta^n-1}{z-1}.
+\]
+The Dobbertin exponent is represented by $E-2$, since multiplication by $\ell$ permutes the residues $0,m,2m,3m,4m$ modulo $n$. Such an occurrence would give
+\[
+ A\equiv B\theta^k(E-2)\pmod{\theta^n-1},
+ \qquad E\mid A+B\theta^{k+\ell}
+\]
+for an integer shift $k$. Since $\theta^n\equiv1\bmod E$, multiplying by the inverse shift if needed gives $E\mid A'+B'\theta^u$ with $\{A',B'\}=\{A,B\}$ and $0\le u\le n/2$, $u\equiv\pm(k+\ell)\bmod n$.
+
+For nonzero $C\in\mathcal O$ the length satisfies
+\[
+ (z+1)|EC|_*\ge |(z-1)EC|_*
+ = |(\theta^n-1)C|_*\ge(\theta^n-1)|C|_*\ge\theta^n-1.
+\]
+But $z>(1+Y)^{4/5}$, and $(z^{5/2}-1)/(z+1)$ is increasing for $z>1$. At $z=(1+Y)^{4/5}$ its numerator is $Y(Y+2)$ and its denominator is at most $Y+2$. Hence
+\[
+ |A'+B'\theta^u|_*\le Y(1+z^{5/2})<\frac{z^5-1}{z+1}.
+\]
+It follows that $A'+B'\theta^u=0$. Reduction modulo $\theta$ forces $u=0$, so $A=-B$ and $k+\ell\equiv0\bmod n$. Thus $R=-1$ and the original unit denominator gives $d_n=-1$ modulo $M_n$. Its inverse is also $-1$. The assumed occurrence now gives $-1\equiv\theta^k(E-2)\bmod(\theta^n-1)$, hence $E\equiv0$ there. This is impossible since $z-1$ has absolute norm $2^m-1>1$ by $\gcd(m,\ell)=1$ and $m>1$.
+
+\paragraph{The other five cases.}
+In the quotient by $\theta^n-1$ the representative, before an arbitrary common shift, can be written as one of
+\[
+ -1,\qquad 1+\theta^I,\qquad 1-\theta^I+\theta^{2I},\qquad
+ 1+3\theta^I,\qquad 1+\theta^I-\theta^{2I}.
+\]
+For Gold and Kasami, $I$ is $\ell$ times a family index, hence coprime to $n$. For Welch and Niho take $2I\equiv\ell$ and $4I\equiv\ell\bmod n$, respectively. The last two families require odd $n$.
+
+In each case the exponents of the copies of $B$ are distinct. Including $A$ at zero, the product in Lemma~\ref{carry} is at most $(1+Y)^4$, using $1+3Y\le(1+Y)^2$ for Welch. We get an exact equality after cutting the circle. Reduction modulo $\theta$ forces the initial residue to contain both $A$ and a copy of $B$, since all coefficients of the representatives are odd. In particular the initial residue is zero. We now have an exact equality
+\[
+ A=B\left(c_0+\sum_{i>0}c_i\theta^{v_i}\right),
+ \qquad 0<v_1<v_2<\cdots<n .
+\]
+With no positive exponent this gives the inverse entry. For Gold it gives $1+\theta^{v_1}$, with $v_1\equiv\pm I\bmod n$.
+
+For Welch write $x=\theta^{v_1}$. The triangle inequality gives $x\le Y+3$ since $|B|_*\ge1$. Thus $2x^2\le 8(1+Y)^2<(1+Y)^4$, so $2v_1+\ell<n$. As $2v_1\equiv\pm\ell\bmod n$, only the positive order of the two terms is possible and $2v_1=\ell$. This gives the Welch entry.
+
+For a three-term representative write $i=v_1$, $h=v_2$, $x=\theta^i$, $y=\theta^h$. All three signs are units. The nonzero difference $A-c_0B$ is divisible by $\theta^i$ and has length at most $2Y$, so $x\le2Y$. Also
+\[
+ y|B|_*\le |A|_*+(1+x)|B|_*,
+ \qquad y\le Y+1+x\le 3Y+1\le(1+Y)^2 .
+\]
+Consequently $2h<n$. The three exponents are an arithmetic progression modulo $n$. Every possible second difference has absolute value at most $2h$, so the progression is exact over the integers. In particular $h=2i$ and the original order is either increasing or decreasing. For Kasami this gives $1-\theta^i+\theta^{2i}$ with $i\equiv\pm I\bmod n$.
+
+For Niho we additionally have $y=x^2\le Y+1+x$, forcing $x\le Y+1$ since $Y\ge2$. Hence $y\le2(1+Y)$ and $2y^2\le8(1+Y)^2<(1+Y)^4$. Now $4i+\ell<n$, so the congruence $4i\equiv\pm\ell\bmod n$ forces the increasing original order and $4i=\ell$. This gives the Niho entry.
+
+In the Gold and Kasami cases the positive index recovered is exactly $j$, by taking the order of divisibility of $A-B$ by $\theta$. This index is coprime to $n$ by the congruence with $\pm I$. This proves the theorem.\hfill$\square$
+
+\section{Sharpness in prime degree}
+\begin{proposition}
+In prime degree the coefficient $4$ of $L$ cannot be lowered, even allowing an additive $O(\ell)$ and restricting to $\ell=1$.
+\end{proposition}
+\begin{proof}
+For each prime $n\ge11$, let $h$ be the nearest integer to $n/4$ and write $k=n-3h=h\pm1$. Take constant polynomials
+\[
+ P=1+2^k,\qquad Q=1+2^h,\qquad \ell=1 .
+\]
+These two odd integers are coprime since twice the smaller exceeds the larger by one. Both exceed one, so neither ratio is an integer and the number field test fails. The denominator is a unit modulo $2^n-1$, since a prime dividing both would give order of two dividing both $2h$ and $n$. But
+\[
+ 2^k(1-2^h+2^{2h})(1+2^h)=2^k+2^n\equiv P\bmod M_n .
+\]
+Thus the specialization is a rotation of a Kasami exponent, and $L=\log_2\max(P,Q)=n/4+O(1)$.
+\end{proof}
+
+For the subfamily of Gold occurrences the same argument is sharp with $3$ in place of $4$. In fact the proof above requires only $n>3\lambda$ to recognize Gold. For primes $n>7$ take $h$ nearest to $n/3$, $k=n-2h=h\pm1$, $P=2^k-1$, $Q=1-2^h$, $\ell=1$. The two magnitudes are coprime and both exceed one. The denominator is a unit and $2^k(1+2^h)Q=2^k-2^n\equiv P\bmod M_n$.
+
+
+\section{A shorter search interval}
+We separate the search for a nonstandard APN specialization from the size of the uniform fixed point estimate. We use the bound on the product of bad prime degrees proved in~\cite[Section 4]{periods}.
+
+\begin{theorem}\label{interval}
+Suppose the number field test fails and the geometric collision space $U_3$ of~\cite{templates} has no component preserved by the shift $D$. Write $t_0=\lceil L+\ell\rceil$. For every integer $t\ge t_0$, some prime
+\[
+                 4t<p\le 8t
+\]
+gives a nonstandard APN power. At most $(4L+2\ell-1)/\log_2(4t)$ primes in this interval fail to do so.
+\end{theorem}
+
+Here failure of the number field test means that neither $R$ nor its reciprocal is any entry of the table with its field condition ($2\mid\ell$ for Welch and $4\mid\ell$ for Niho), ignoring conditions on $n$. The theorem makes no assertion that the two hypotheses are ever simultaneously satisfied. Its contrapositive gives a finite way to certify a stable component. It does not require the fixed point estimate to be effective at any test prime. For example, a collection of bad primes in this interval can certify stability without implying that every other prime in the interval is bad.
+
+\begin{proof}
+We have $H\ge2$, $t\ge2$. Every prime in the interval is coprime to $\ell$, exceeds five and exceeds $4\lambda$ for the original pair. By Theorem~\ref{main} every such prime with a unit denominator gives a nonstandard exponent. The product of all admissible odd primes with a nonunit denominator or failure of APN is at most $2^{4L+2\ell-1}\le2^{4t-2}$ by~\cite[Section 4]{periods}. The second inequality of Lemma~\ref{prime} below forces some prime in the interval to avoid these exceptions. Taking logarithms gives the bound on their number.
+\end{proof}
+
+\paragraph{Remark.}
+Using just the earlier product bound $2^{6L+5\ell-2}\le2^{6t-3}$ of~\cite[Section 2]{secants}, the same proof gives a prime in $(4t,9t]$ by the first inequality of Lemma~\ref{prime}.
+
+\paragraph{Choosing test degrees adaptively.}
+One can also include smaller primes after testing standard membership directly by~\cite{templates}. With no stable component, any set of admissible odd primes with defined nonstandard exponents and product greater than the available bad-prime bound includes a nonstandard APN specialization. Standard membership and invertibility require only integer operations on the exponents. Testing APN may still involve enumeration over a large field.
+
+\paragraph{Transfer between representatives.}
+For fixed $\ell$, existence of a shift-stable component is itself invariant under replacing the normalized pair by another with the same ratio. Indeed the two denominators are units at all sufficiently large primes by their nonzero norms. The specializations agree there by cross multiplication. A stable component for one pair and none for the other would give opposite APN decisions at every sufficiently large prime by~\cite[Theorem 1 and its proof]{templates}. This permits the whole search, including the size parameter $L$, to use a shorter pair. At a small test prime a nonunit original denominator can still prevent specialization of the original formula. In that case the shorter pair defines the exponent being tested.
+
+\begingroup\small
+\begin{lemma}\label{prime}
+For integer $t\ge2$, letting $\vartheta_2(x)=\sum_{p\le x}\log_2 p$ over primes, we have
+\[
+ \vartheta_2(9t)-\vartheta_2(4t)>6t-3,\qquad
+ \vartheta_2(8t)-\vartheta_2(4t)>4t-2.
+\]
+\end{lemma}
+\begin{proof}
+We include an elementary argument with short finite checks. Use one of two lists of signed denominators. A positive denominator $d$ contributes $c_d=1$ and a negative one contributes $c_d=-1$ at its absolute value, adding repeated contributions.
+\[
+\begin{array}{c|rr|l}
+ k & a & m & \text{signed denominators}\\
+\midrule
+ 9 &36 &2520 & 4,18,24,40,60,84,126,140,360,504,2520,\\
+   &&        & -8,-9,-12,-20,-42,-72,-120,-180\\
+ 8 &8  &120  & 1,4,6,10,15,24,60,120,-2,-2,-3,-5,-12,-30
+\end{array}
+\]
+In each row $\sum c_d/d=0$, so $f(x)=\sum c_d\lfloor x/d\rfloor$ is periodic of period $m$. On $0\le x<m$ it is at most the indicator of $[a/k,a/4)$. This is an integer check at $0,\ldots,m-1$ as the endpoints and all jumps are integers. Also
+\[
+ C=-a\sum_d c_d\frac{\log_2 d}{d}>
+ \begin{cases}311/50&k=9,\\23/5&k=8.\end{cases}
+\]
+Both inequalities can be checked by clearing denominators in the exponents and comparing integers, as in \texttt{verify.py}.
+
+The factorial valuation formula gives
+\[
+ W=\sum_d c_d\log_2\big(\lfloor at/d\rfloor!\big)
+   =\sum_{p^j\le kt} f(at/p^j)\log_2 p .
+\]
+For $j=1$ the right hand side contributes at most
+$\vartheta_2(kt)-\vartheta_2(4t)+2at/m$. Indeed the extra primes have $p\le at/m$ by periodicity, and $\vartheta_2(x)\le2x$ by the central binomial coefficient induction in~\cite{secants}. For $j\ge2$ the contribution is at most $3\sqrt t\log_2(9t)$, since each prime up to $3\sqrt t$ contributes at most $\log_2(9t)$.
+
+Conversely, for $t\ge2^{17}$ each $x=at/d$ is at least one. Comparison with the integral of the logarithm gives
+\[
+ \big|\log_2(\lfloor x\rfloor!)-x\log_2 x+x\log_2\exp(1)\big|
+ \le2+2\log_2 x .
+\]
+Consequently $W\ge Ct-38(1+\log_2(9t))$. In both rows $C-2a/m>2(k-6)+19/100$, and
+\[
+ 3\sqrt t\log_2(9t)+38(1+\log_2(9t))<19t/100
+\]
+from $t=2^{17}$ onwards. Indeed $\log_2(9\cdot2^{17})<21$ and both error ratios decrease thereafter. This proves the inequalities in that range.
+
+For $2\le t<2^{17}$ sieve up to $9(2^{17}-1)$. In each interval replace $\log_2 p$ by $\lfloor\log_2(p^{32})\rfloor/32$ using bit length. The minimum resulting margins are $47/32$ at $t=3$ for $k=9$ and $36/32$ at $t=2$ for $k=8$. The accompanying verifier checks these assertions with integer arithmetic.
+\end{proof}
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, \texttt{templates/templates.tex}.
+\bibitem{secants} F. Slaughter, \emph{Small fields and stable components}, \texttt{secants/secants.tex}.
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components}, \texttt{periods/periods.tex}.
+\end{thebibliography}
+\endgroup
+\end{document}
