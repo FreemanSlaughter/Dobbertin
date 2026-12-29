@@ -8,7 +8,7 @@ finite verification and questions under investigation.
 |---|---|---|
 | [cfsg-cosets](cfsg-cosets/) | Which lifts of the action on unordered secants can have the [two fixed sheet counts](../../periods/cosets.tex)? | [Paper](cfsg-cosets/cosets.pdf) and 112 fiber checks |
 | [digital-discrepancy](digital-discrepancy/) | Which binary carry patterns and higher Walsh residues obstruct the prescribed spectra? | [Paper](digital-discrepancy/discrepancy.pdf) and 227 masks |
-| `terwilliger-sdp` | Which additional correlations distinguish the [formal enumerators](../../walsh/walsh.tex) from power rows? | Planned |
+| [terwilliger-sdp](terwilliger-sdp/) | Which additional correlations distinguish the [formal enumerators](../../walsh/walsh.tex) from power rows? | [Paper](terwilliger-sdp/terwilliger.pdf) and six complete censuses |
 | `birational-symmetries` | What do relative norms and the affine symmetries of monomial graphs force? | Planned |
 | `lean4` | Which algebraic and discrete steps can be checked independently in Lean? | Planned |
 
@@ -55,3 +55,16 @@ every dimension from 31 through 257. Theorem 9 and Proposition 10 yield
 Proposition 11 and Theorem 12 apply proper subfields to high-weight
 units, including four explicit examples in dimensions 51 and 57.
 Detecting small valuation alone does not settle the APN question.
+
+## Trace correlations and formal Walsh spectra
+
+[Theorem 1](terwilliger-sdp/terwilliger.pdf) characterizes labeled power
+rows by two additive correlation identities. Theorems 3 and 5 constrain
+trace labels and assignments in every prime degree from 17 on. Theorem 6
+excludes **all** assignments with the prescribed unit-trace bit and
+histogram in degrees 17, 19, 23, 29, 31 and 37.
+The [census](terwilliger-sdp/classes.csv) and [exact dual](terwilliger-sdp/dual.csv)
+include the degree-17 survivor of the first sieve. Its signed correlation
+is 1,664 and the histogram requires 2,752. The Gram certificate uses the
+power phases. Exclusion by Hamming constraints alone and full exclusion
+at larger primes remain open here.

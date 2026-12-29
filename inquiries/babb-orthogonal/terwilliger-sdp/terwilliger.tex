@@ -1,0 +1,613 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Trace correlations and formal Walsh spectra}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Trace correlations and formal Walsh spectra}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\vord}{\operatorname{ord}_2}
+\newcommand{\calC}{\mathcal C}
+\begin{document}
+{\huge\bfseries\color{ink} Trace correlations and formal Walsh spectra\par}
+\vspace{5pt}
+{\large\color{teal} Three-point identities, a binary weight restriction and exact dual certificates\par}
+\vspace{4pt}
+{\large Orthogonal inquiries \quad / \quad Coding theory\par}
+
+A formal profile can satisfy every ordinary MacWilliams constraint and still
+give the wrong signed correlation with its prescribed first bit.
+For Slaughter's profiles~\cite[Theorem 3]{walsh}, we exclude every
+assignment with the prescribed unit trace in the six prime degrees from
+$17$ through $37$. At $n=17$ the only candidate up to symmetry predicts
+a signed correlation of $1664$, whereas the profile requires $2752$.
+For all primes $n\ge17$ we prove an explicit restriction on both digit
+weights at a possible minimum. The fraction of surviving labels tends to zero. For every label we also bound the proportion of assignments passing a further necessary test. We also characterize a genuine row by
+additive correlations of orders two and three.
+
+\section{The data retained by the test}
+Let $K=\F_q$, $q=2^n$, $M=q-1$, $n=2k+1$, $s=2^k$,
+and $\chi(x)=(-1)^{\Tr_{K/\F_2}(x)}$. Define
+\[
+ U_d(a,b)=\sum_{x\in K}\chi(ax+b x^d),\qquad
+ W_d(a)=U_d(a,1),\qquad t_d(a)=W_d(a)/s .
+\]
+Here $d$ is positive. The equation $W_d(0)=0$ by itself forces
+$\gcd(d,M)=1$, since the contribution from nonzero inputs is a multiple
+of this gcd and the contribution from zero is one. We write $D=d^{-1}$
+modulo $M$ in that case. For $b\ne0$, substitution gives
+$U_d(a,b)=W_d(a b^{-D})$.
+
+The words $(\Tr(ax+bx^d))_{x\in K^*}$ have weight $(q-U_d(a,b))/2$.
+Thus the list of weights with parameter multiplicities consists of one
+zero, $M$ copies of $q/2$, and $M$ copies of each weight from the row.
+An ordinary binary MacWilliams transform uses this list only through its
+multiplicities. The word sum for parameters $(a,b),(a',b')$
+has parameters $(a+a',b+b')$. This puts conditions on the labeling.
+The proposed positive weights off the zero parameter force injectivity for the profiles below.
+
+\paragraph{The formal input.}
+For a prime $n\ge17$, take $T=\pm(n-2)$ with $sT\equiv2\pmod n$.
+In the construction of~\cite{walsh} the integer row $t$ has $t(0)=0$,
+$t(1)=T$ and all other entries in $\{0,\pm1,\pm2,\pm3\}$. Put
+\begin{align*}
+ h&=q/2,& A_0&=(T^2-1)(T^2-3)/3,\\
+ N_3&=(h-A_0)/16,& N_1&=h-1-N_3,\\
+ N_2&=h-(h+8N_3+T^2-1)/4,& D_3&=n(N_3\bmod 2),\\
+ D_2&=s-(T^3-T)/6-4D_3,& D_1&=(T^3-4T)/3+5D_3 .
+\end{align*}
+The counts at $i$ and $-i$ are $(N_i+D_i)/2$ and $(N_i-D_i)/2$
+for $1\le i\le3$. There is one entry $T$ and the other positions are
+zero. We retain the condition
+\begin{equation}\label{parity}
+               t(a)\bmod2=\Tr(a^e),\qquad \gcd(e,M)=1 .
+\end{equation}
+Slaughter proves feasibility for the ordinary code inequalities and
+gives Frobenius-constant assignments for every such $e$. Our exclusion
+allows arbitrary assignments subject to the counts and~\eqref{parity}.
+It does not address all labelings of the histogram with unrelated
+first bits.
+
+The signed trace is now independent of the assignment. Substitution gives
+\begin{equation}\label{formalA}
+ A=\sum_{a\in K}t(a)\chi(a^e)=2s-2F,\qquad
+ F=T+D_1+3D_3=\frac{T(T^2-1)}{3}+8D_3.
+\end{equation}
+Indeed $\sum t=2s$ and $F$ sums the odd entries. We also have
+$\sum t^2=2q$ by inserting the counts.
+
+\section{Three-point characterization of a power row}
+Here the characterization works for any odd $n\ge3$ and any unit $d$.
+The parameter $\lambda$ below runs through $K\setminus\{0,1\}$.
+It represents a ratio of the two nonzero output coefficients of
+the words to their sum.
+
+\begin{theorem}\label{char}
+A real function $W$ on $K$ with $W(0)=0$, $W(a^2)=W(a)$ is $W_d$
+if and only if it satisfies
+\begin{align}
+ \sum_a W(a)W(a+c)&=q^2\mathbf1_{c=0} && (c\in K),\label{two}\\
+ \sum_{a,b} W(a)W(b)W(\alpha a+\beta b)&=q^3
+ && (\alpha=\lambda^D,\ \beta=(1+\lambda)^D).\label{three}
+\end{align}
+For prime $n\ge5$, only $(q-2)/(6n)$ choices in~\eqref{three} are
+needed, one from each orbit under $\lambda\mapsto1+\lambda$,
+$\lambda\mapsto1/\lambda$ and squaring.
+\end{theorem}
+\begin{proof}
+Put $Z(z)=q^{-1}\sum_a W(a)\chi(az)$. Additive character orthogonality
+gives $W(a)=\sum_z Z(z)\chi(az)$ and identifies~\eqref{two} with
+$Z(z)^2=1$ for every $z$. The left side of~\eqref{three} is
+\[
+                  q^2\sum_{z} Z(z)Z(\alpha z)Z(\beta z).
+\]
+For $W_d$ we have $Z(z)=\chi(z^d)$ and the product equals one.
+Conversely the equality in~\eqref{three} forces every product to be
+one since all the factors are signs. In particular $Z(0)=1$.
+
+Set $H(u)=Z(u^D)$, with $H(0)=1$. Taking
+$z=(u+v)^D$, $\lambda=u/(u+v)$ for distinct nonzero $u,v$ yields
+$H(u)H(v)H(u+v)=1$. This also holds when $uv(u+v)=0$.
+Thus $H$ is an additive character $\chi(cu)$ for some $c\in K$.
+Indeed the trace pairing is nondegenerate since $\Tr(1)=1$ and these
+$q$ characters exhaust all sign choices on a binary basis.
+Now $W(0)=0$ excludes $c=0$, while Frobenius invariance passes to $Z$
+and $H$. It gives $\Tr(cu^2)=\Tr(c^2u^2)$ for all $u$, so $c^2=c$
+and $c=1$.
+
+The product condition concerns the unordered triple $u,v,u+v$.
+Permuting its entries generates the two stated fractional transformations.
+Frobenius preserves the signs. A nonidentity permutation can fix a ratio
+only at $0,1$ or a root of $X^2+X+1$, as seen from the six expressions
+\[
+ \lambda,\quad1+\lambda,\quad 1/\lambda,\quad1+1/\lambda,
+ \quad1/(1+\lambda),\quad1+1/(1+\lambda).
+\]
+The quadratic has no root in odd degree. If a nontrivial Frobenius power
+carried a ratio to one of these six images, iteration by the order of
+the permutation would fix the ratio under a nontrivial Frobenius power
+since $n$ is prime above three. That would put the ratio in $\F_2$.
+All the orbits therefore have size $6n$.
+\end{proof}
+
+\paragraph{A multiplicative test.}
+For $u,v\ne0$ let $R_{u,v}$ count projective points $[y:z]$ over $K$
+such that $(uy+vz)^d+y^d+z^d=0$. The genuine normalized row satisfies
+\begin{align}
+ \sum_a t_d(a)t_d(ua)&=2q\mathbf1_{u=1},\label{cyclic}\\
+ \sum_a t_d(a)t_d(ua)t_d(va)&=4s(R_{u,v}-1).\label{projective}
+\end{align}
+For the first formula, summing the additive character in $a$ gives
+$q\sum_y\chi((1+u^d)y^d)/s^2$. For the second it gives
+$q\sum_{y,z}\chi((uy+vz)^d+y^d+z^d)/s^3$. In the last sum the
+origin contributes one and each projective direction contributes
+$q-1$ or $-1$ according as its form vanishes or not. This proves
+both identities. For $u=1$ one point at infinity is present, and the
+remaining points solve $(y+v)^d+y^d=1$. For APN powers they number
+zero or two, so the triple sum is $0$ or $8s$. Here APN means every
+derivative in a nonzero direction has at most two preimages per value.
+Equation~\eqref{cyclic} gives a scalar Gram matrix for the multiplicative
+translates.
+
+\section{The signed trace in binary digits}
+Write $w(u)$ for the binary weight of the representative in
+$[0,M-1]$ of a residue. All subsequent exponent arithmetic is modulo
+$M$. We give the phase calculation to specify the signs and the exact
+valuation needed.
+
+\begin{lemma}\label{phase}
+For a unit $d$ realizing~\eqref{parity} with the formal counts, define
+$j=-eD$. Then
+\begin{equation}\label{cost}
+ P(x)=w(jx)+w(ex)\ge k \quad(0\ne x\bmod M),
+ \qquad P(x)=k\quad\Longleftrightarrow\quad x=2^i\bmod M .
+\end{equation}
+Let $L=\sum_a t_d(a)\chi(a^e)$. The nonconstant summands of its
+multiplicative Fourier calculation have valuations
+\begin{equation}\label{hcost}
+ V(h)=w(h)+w(-jh)+w(-eh)-k,\qquad 0<h<M.
+\end{equation}
+The constant term has valuation $k+1$. If $m$ is the minimum of these valuations,
+$2^{-m}L\bmod2$ is the parity of the number of terms attaining it.
+\end{lemma}
+
+\begin{proof}
+Use the ring obtained by lifting any degree-$n$ irreducible binary
+polynomial to a monic polynomial over $\mathbb Z_2$ and adjoining
+a root. Its residue field is $K$. Each nonzero residue $x$ lifts uniquely
+to $[x]$ satisfying $[x]^M=1$, since the derivative is a unit and each
+successive binary digit is determined by the linearized equation.
+Uniqueness gives multiplicativity. For
+$G(a)=\sum_{x\ne0}\chi(x)[x]^{-a}$ we have $G(0)=-1$ and
+\[
+              G(a)=2^{w(a)}g_a,\qquad g_a\equiv1\pmod2
+              \quad (a\ne0).
+\]
+To see this, $G(1)/2=-\sum_{\Tr(x)=1}[x]^{-1}$ by cancellation
+of all inverse lifts. Modulo two, expanding $\Tr(x)$ as the sum of its
+Frobenius powers leaves just the constant monomial after division by $x$
+and summation. Rotation preserves $G$. Rotate a word of weight at least
+two to $1+v$ with $v>0$ even. Grouping the two inputs by their sum gives
+\[
+ G(1)G(v)=G(1+v)\sum_{x\ne0,1}[x]^{-1}[1+x]^{-v}.
+\]
+The input sum zero contributes zero by multiplicative orthogonality.
+The Jacobi factor reduces to the coefficient of $X$ in
+$(1+X)^{M-v}$, which is one since $M-v$ is odd. This proves the formula
+by induction.
+
+For $a\ne0$ multiplicative character inversion now gives
+\begin{equation}\label{fourier}
+ MW_d(a)=q+\sum_{0<i<M}G(i)G(-di)[a]^{-di}.
+\end{equation}
+Indeed the input zero contributes $M$ and the two constant Gauss
+coefficients give one. The frequencies $-di$ are all distinct, and
+$M$ is odd. Hence divisibility of the row by $s$ forces every
+$w(i)+w(-di)\ge k$ by Fourier inversion. Dividing by $s$ and reducing
+modulo two leaves exactly the frequencies attaining equality.
+The polynomial for $\Tr(a^e)$ has the $n$ distinct frequencies
+$2^r e$. Uniqueness on $K^*$ follows by the degree bound below $M$.
+This proves~\eqref{cost} after writing $i=jx$.
+
+Finally pair~\eqref{fourier} with $\chi(a^e)$ and substitute
+$i=-jh$. The change of variable $a\mapsto a^e$ gives
+\begin{equation}\label{signed}
+ MsL=-q+\sum_{0<h<M}G(-jh)G(-eh)G(h).
+\end{equation}
+After division every leading unit reduces to one, giving the claimed
+leading bit even when several summands tie.
+\end{proof}
+
+\begin{theorem}\label{obstruction}
+For every prime $n\ge17$ let $A$ be the integer in~\eqref{formalA}
+and $v=\vord A$. Then $A\ne0$ and $v\le k$.
+A realization requires
+\begin{equation}\label{rbound}
+ v\ge5,\qquad
+ r:=\min(w(e),w(j))\ \ge\
+           \left\lceil\frac{k+1}{v-1}\right\rceil .
+\end{equation}
+More precisely there has to be some $h$ with $3\le w(h)\le v-1$
+and $V(h)\le v$. If $w(e)=r$ then
+$w(-jh)\le r(v-1)-k$ for every such $h$.
+The same conclusion with $j,e$ interchanged holds if $w(j)=r$.
+\end{theorem}
+\begin{proof}
+The counts give $F\equiv 2s\pmod n$, since
+$s^2\equiv1\pmod n$, $T\equiv 2s\pmod n$ and $n\mid D_3$.
+This rules out $F=0,\pm s$. For $n\ge23$,
+\[
+                |F|\le (n-2)^3/3+8n<2s .
+\]
+The strict inequality holds at $23$ and persists in steps of two,
+since the ratio of each term at $n+2$ to its value at $n$ is less
+than two. Hence $\vord F<k$. For $n=17,19$ the values of $F$
+are $-1120,1632$, both of order five. Thus $A\ne0$ and
+$v=1+\vord F\le k$. In fact $v\ge5$ holds even before testing
+realizability. Since $\vord(T^2-3)=1$, the formula for $N_3$
+shows it is odd precisely when $\vord(T^2-1)=3$. In this case the
+two terms of $F/8$ are both odd. Otherwise they are both even.
+
+The identity $w(-x)=n-w(x)$ holds for nonzero residues. Also
+$w(ab)\le w(a)w(b)$ since adding binary rotations and replacing
+two copies of a bit by one at the next cyclic position never increases
+the count. The replacements terminate by strict decrease, and a
+remaining all-ones word represents zero. Consequently for $t=w(h)$,
+\[
+ V(h)=t+2n-P(h)-k\ge t+2n-(t+1)k .
+\]
+For $t=1,2,3$ the lower bounds are $2k+3,k+4,5$. For $t\ge4$,
+$V(h)=t+P(-h)-k\ge t+1$ unless $-h$ is a power of two.
+In that case $t=n-1>k$.
+
+In a realization $L=A$, so the constant term of~\eqref{signed}
+has valuation strictly above $v$, and some $V(h)\le v$.
+The preceding bounds force $v\ge5$ and $3\le t\le v-1$.
+Suppose $w(e)=r$. Then $w(-eh)\ge n-rt$, so
+\[
+ 1\le w(-jh)\le v+k-t-(n-rt)
+       \le v-k-1+(r-1)(v-1)=r(v-1)-k.
+\]
+The proof for $w(j)=r$ is identical after exchanging the factors.
+\end{proof}
+
+\begin{corollary}\label{density}
+The number of unit labels $e$ for which even one assignment of the
+formal counts might be realized is at most
+\[
+       2^n\exp\!\left(-\frac{n}{18(\log_2 n)^2}\right).
+\]
+Their proportion among units tends to zero through prime degrees.
+\end{corollary}
+\begin{proof}
+Since $|F|<n^3$, we have $v-1<3\log_2 n$. By~\eqref{cost}
+and~\eqref{rbound} a possible label satisfies
+$w(e)\le k-r<n/2-n/(6\log_2 n)$.
+For a uniformly random binary word the probability of being $b$
+or more below mean weight is at most $\exp(-2b^2/n)$.
+Indeed for $n$ independent signs the moment generating function is
+$(\cosh u)^n\le\exp(nu^2/2)$, by the power series. Apply Markov's
+inequality at $u=2b/n$ to the sum of signs with threshold $2b$.
+Finally every prime $p\mid M$ satisfies $p\ge2n+1$ by the order
+of two. There are at most $n/\log_2(2n+1)$ such primes. The fraction
+of nonunits among residues is at most their reciprocal sum, which
+tends to zero.
+\end{proof}
+
+Every label of weight one fails~\eqref{rbound}, as does every label
+of weight at least $k-1$. Even within this interval one may test the
+label alone. Using $w(j)=k-w(e)$ and $V(h)\le v$ gives
+\[
+ w(eh)+\min\{n-1,(k-w(e))w(h)\}\ge 2n-k+w(h)-v
+\]
+for some $h$ with $3\le w(h)\le v-1$.
+
+\section{An exclusion within each prescribed trace}
+The preceding bound counts possible trace labels. A different argument
+applies inside each labeling problem. Consider the finite set of assignments
+constant on Frobenius orbits, with $t(0)=0$, $t(1)=T$, the formal counts
+and the given trace~\eqref{parity}. Give this set the uniform measure.
+
+\begin{theorem}\label{perlabel}
+In every prime degree $n\ge17$ and for every prescribed unit $e$,
+test $2\le w(e)\le k-2$ and
+\begin{equation}\label{firstinput}
+                    \sum_a t(a)\chi(a)=-2s .
+\end{equation}
+Both conditions are necessary. The fraction passing both is
+$O(\sqrt n\,2^{-n/4})$, with an absolute constant. Starting from
+any assignment one can force a failure by changing at most two
+Frobenius orbits.
+\end{theorem}
+\begin{proof}
+The weight restriction follows from Theorem~\ref{obstruction}.
+Equation~\eqref{firstinput} is additive inversion at input $1$,
+since $\Tr(1)=1$. Assume the weight test passes.
+
+Both $b(a)=\Tr(a^e)$ and $c(a)=\Tr(a)$ are balanced. The Boolean
+polynomials $b+c$ and $1+b+c$ are nonzero. For the former use
+the distinct exponent orbits as in Lemma~\ref{phase}, and for the
+latter evaluate at zero. Their degrees in binary coordinates are at
+most $w(e)$ by linearity of squaring. A nonzero Boolean polynomial
+of degree at most $d$ in $n$ variables has weight at least $2^{n-d}$.
+Indeed, if it uses a variable, its difference in that variable is nonzero,
+has degree at most $d-1$ and depends on at most $n-1$ variables.
+Each one of this difference contributes one on that pair to the original
+weight. Induct from constant polynomials, using the multilinear form.
+By balance each of the four joint bins of $b,c$ thus contains at least
+$2^{n-w(e)-1}\ge4s$ elements.
+
+Work in the bin $b=0$ with the origin removed. Its $N=(h-1)/n$ orbits
+all have size $n$. Split them by $c$ and let $m$ be the smaller of
+the two sizes, so $m\ge(4s-1)/n$. Their labels are $0,2,-2$.
+Since $q/4\le N_2\le3q/8$, there are at least $N/4-1$ zero labels
+and at least $N/2$ nonzero labels. The bounds on $N_2$ follow from
+$0\le N_3\le h/16$ and $T^2-1\le q/4$.
+There must be two orbits from opposite sides with different labels.
+If~\eqref{firstinput} holds, exchange their labels. Its left side
+changes by twice $n$ times a nonzero integer. This proves the
+constructive assertion without changing the formal data.
+
+For the quantitative bound pair $l=\lfloor m/8\rfloor$ orbits from one
+side with distinct orbits from the other. Expose the labels pair by
+pair. Each time, the conditional probability of two different labels
+is at least $1/16$. Indeed at most $2l\le N/8$ labels have already
+been exposed, and
+$2(N/8-1)(3N/8)/N^2\ge1/16$ since $N\ge24$.
+For the number $J$ of unequal pairs, iterated conditioning yields
+$\mathbb E 2^{-J}\le(1-1/32)^l$. Hence
+$\Pr(J<l/32)\le\exp(-(1-\log 2)l/32)$, using the natural logarithm.
+
+Given the unordered pairs and all remaining labels, the $J$ orientations
+are independent fair bits. Changing a pair from the smaller contribution
+to the larger strictly increases~\eqref{firstinput}'s left side.
+The sets of changes giving equality form an antichain, containing at most
+$\binom J{\lfloor J/2\rfloor}$ subsets. Indeed the prefixes of a random
+permutation contain at most one member, and each subset of size $a$
+occurs with probability $1/\binom Ja$. The central binomial probability
+is $O((J+1)^{-1/2})$, by the product
+$\prod_{i=1}^u(1-1/(2i))\le(u+1)^{-1/2}$ for $J=2u$
+and the bound for $2u$ when $J=2u+1$.
+Combining the two ranges gives $O(m^{-1/2})$ and proves the theorem.
+\end{proof}
+
+\clearpage
+\section{All unit labels in six degrees}
+\setlength{\parskip}{2.75pt}
+\begin{theorem}[Finite certificate]\label{finite}
+For $n=17,19,23,29,31,37$ no positive power over $K$ realizes the
+formal counts and~\eqref{parity} together with $t(0)=0$. Equivalently,
+no Frobenius-invariant assignment of these data passes all of
+\eqref{two}--\eqref{three} for a unit $d$.
+\end{theorem}
+
+\begin{proof}
+A binary rotation is
+multiplication by two modulo $M$. Consider the pairs
+$(i,u)$ of nonzero residues with $u=-di$. For a unit $d$ these
+pairs are exchanged by inversion of $d$, sending $(i,u)$ to $(u,i)$.
+Rotating $d$ rotates $u$. The requirement of exactly one simultaneous
+rotation orbit of minimum pairs of cost $k$, with both entries units,
+is therefore invariant. The signed calculation~\eqref{signed} is
+also unchanged, by symmetry in $j,e$ and invariance of the Gauss sums
+under rotation.
+
+We test each least rotation of $1\le d<M$. In a first pass use only
+one $i$ per rotation of words of weights one through four. When $d$
+is a unit, $w(i)+w(u)\le k$ is equivalent to $w(di)\ge k+1+w(i)$.
+Discard $d$ on strict inequality or on a second equality. In this
+initial pass use the test as written even for nonunits, then remove
+all nonunits and all $d$ whose least rotated inverse failed the test.
+
+\begin{center}
+\small
+\begin{tabular}{r r r r r r}
+\toprule
+$n$&Classes$^*$&Pass through four&Inverse retained&$\lambda>k$&One orbit$^\dagger$\\
+\midrule
+17&7,710&131&89&85&1\\
+19&27,594&159&99&99&0\\
+23&364,722&423&141&141&0\\
+29&18,512,790&1,524&219&219&0\\
+31&69,273,666&4,262&249&249&0\\
+37&3,714,566,310&21,440&351&351&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small $^*$One representative per rotation class throughout the first
+four counts. $^\dagger$One minimizing orbit of cost $k$, counted up to
+inversion of $d$ as well. No such orbit has a nonunit entry.}
+
+For each remaining $d$, test $1\le w(i)\le\lfloor k/2\rfloor$
+in both orientations. Every pair of cost at most $k$ has one side
+in this range. If $d'=2^b d^{-1}$ is the least rotated inverse and
+$u'=-d'i'$, the corresponding pair for $d$ is $(u',2^b i')$.
+We identify duplicates by taking the least rotation of the first
+coordinate. Reject any lower cost or two distinct orbits of cost $k$.
+Here $\lambda$ denotes the least cost. This reduces the finite check to masks of at most nine bits.
+
+The sole remaining candidate up to symmetry is
+\[
+                  n=17,\quad d=41,\quad j=8741,\quad e=34832.
+\]
+Direct enumeration of~\eqref{hcost} gives minimum six attained
+just on the two rotation orbits represented by $41,865$. Their weight
+triples $(w(h),w(-jh),w(-eh))$ are $(3,3,8)$ and $(5,5,4)$.
+The constant has valuation nine. Thus the $34$ leading terms cancel
+modulo $128$ in $L$, while $A=2752\equiv64\pmod{128}$. This
+contradiction proves the claim. The equivalence follows from
+Theorem~\ref{char}.
+\end{proof}
+
+\subsection{Completeness and independent checks}
+Both programs use the following elementary binary enumeration.
+Begin a word with zero. Maintain a prefix of length $u$ cut from the
+infinite repetition of a primitive least rotation of length $p\le u$.
+The next bit can equal the periodic bit, keeping $p$, or exceed it,
+setting $p=u+1$. A smaller bit would make the suffix starting $p$
+places later smaller than the corresponding prefix, which excludes
+every completion. To justify the larger choice, each shift of the old
+infinite repetition is lexicographically at least the repetition.
+When an old suffix still ties the corresponding prefix, the next
+periodic bit on that suffix is at least the compared prefix bit.
+Increasing it makes the comparison strict. Thus the new word is
+strictly smaller in every comparison with a proper suffix and is primitive
+and least among its rotations.
+
+At length $n$ retain exactly $p=n$. For $p<n$, divisibility $p\mid n$ makes the word periodic. If $p<n$ and $p\nmid n$, rotating by $p$ makes a strictly smaller word.
+Indeed the common first $n-p$ bits are followed, on the rotated side,
+by the least length-$p$ word and on the original side by its shift by
+$n\bmod p$. Since $n$ is prime, the two constant words are the only
+excluded periodic ones. All other classes have size $n$.
+This proves the enumeration and gives $(2^n-2)/n$ classes.
+
+The C++ program uses this recursion also for the shorter masks. Python
+generates masks independently by subsets of bit positions, requiring
+the wrap gap of a least rotation to be maximal and comparing all
+rotations ending in one. Indeed a larger gap gives more initial zeros,
+and an even positive rotation can be shifted right to a smaller one.
+It checks $\binom{n}{r}/n$ representatives of each weight $r$.
+For $d$, Python divides the recursion by prefixes and takes iterative
+lexicographic successors. The last zero is the last place where an
+increase is possible. Switch it and fill the tail by repetition.
+Switching the very last bit is exactly the case $p=n$.
+
+The default Python check of \texttt{classes.csv} covers $17$ through
+$31$. Add \texttt{-{}-extended} for the last row.
+
+\paragraph{A distinction about divisibility.}
+Without an APN assumption the bound $\lambda\ge k+1$ alone is
+insufficient for almost bentness. At $n=17$, $d=11$ the exact minimum
+is nine, yet the frequencies of $t_d$ at $-4,-2,0,2,4$ are respectively
+$1377,27132,73798,27388,1377$. This certified example has values outside
+$0,\pm2$. The verifier builds $\F_{2^{17}}$ with $X^{17}+X^3+1$,
+checks the full multiplicative cycle of $X$, and uses a direct binary
+Walsh transform. The same computation for $41$ gives $t_d(1)=-15$,
+the required leading trace, and $L=1664$. For the transform a field
+label $a$ corresponds to the bit mask with bit $i$ equal to
+$\Tr(aX^i)$, by linearity of the trace.
+
+\section{Exact dual certificates}
+Write $R=t_{41}$ in degree $17$ and $b(a)=\Tr(a^{34832})$.
+In the assignment equations $x_{a,u}$ places value $u$ at $a$,
+with $u\bmod2=b(a)$. Let $C_u$ denote the formal count. Two necessary
+families of equalities are
+\[
+       \sum_a x_{a,u}=C_u,\qquad
+       \sum_{a,u}(-1)^{b(a)}u x_{a,u}=L.
+\]
+Multiply the first family by $-(-1)^u u/(A-L)$ and the second
+by $1/(A-L)$. Every permitted variable cancels. The right side is
+$-1$. This separates even the rational relaxation. The complete
+multipliers are recorded in \texttt{dual.csv}.
+
+For every prime $n\ge17$, take $e=2^i$ and replace $L$ by $-2s$ using
+\eqref{firstinput}. Now $A-L\ne0$ by Theorem~\ref{obstruction},
+since $\vord A\le k$ while $\vord L=k+1$. The verifier checks these duals in all $48$ prime degrees from $17$ through $251$.
+
+There is also a rank-one positive-semidefinite dual for the phase
+constraints. A proposed row $t$ with the genuine phases has
+$\langle t,R\rangle=2q$ by Fourier inversion and Parseval.
+The three vectors $t,R,((-1)^{b(a)})_a$ must therefore have Gram matrix
+\[
+ G=\begin{pmatrix}
+ 2q&2q&A\\2q&2q&L\\A&L&q
+ \end{pmatrix}.
+\]
+For $z=(1,-1,(L-A)/q)^{\mathsf T}$, the rational matrix $zz^{\mathsf T}$
+is positive semidefinite and
+$\operatorname{tr}(Gzz^{\mathsf T})=-(A-L)^2/q=-289/32$.
+This certificate uses the phase relation. The modular contradiction in Theorem~\ref{finite} only uses the lowest terms of one phase sum.
+
+\clearpage
+\section{Three-point blocks in the Hamming cube}
+\setlength{\parskip}{3pt}
+For clarity we record separate coding constraints of the type introduced
+by Schrijver~\cite{schrijver}. They can be combined with the labeled
+conditions above. We make no claim that these Hamming blocks alone
+reject the formal ordinary enumerator.
+
+For a binary code $\calC$ of length $M$ and center $x$ in the cube,
+let $B_{ijk}(x)$ count ordered pairs $y,z\in\calC$ with distances
+$i,j,k$ from $x$ to $y$, from $x$ to $z$, and from $y$ to $z$.
+Only triples with $h=(i+j-k)/2$ a possible intersection size occur.
+Fix $0\le r\le\lfloor M/2\rfloor$ and set
+\[
+ c_r=1,\qquad c_a=-\frac{r-a}{M-r+1-a}c_{a+1}\quad(0\le a<r).
+\]
+\begin{proposition}
+For $i,j\ge r$ the matrix with entries
+\[
+ \sum_k B_{ijk}(x)\sum_{a=0}^r
+       c_a\binom ha\binom{i-a}{r-a}\binom{j-a}{r-a}
+\]
+is positive semidefinite. This holds also after summing over all
+centers in the code, or all centers outside it.
+\end{proposition}
+\begin{proof}
+Index a matrix $P$ by $r$-subsets $E,F$ of the coordinate set and
+put $P_{EF}=\sum_{a=0}^r c_a\binom{|E\cap F|}{a}$. For $r=0$ this
+is $[1]$. For $r>0$ let $D$ sum a vector on $r$-subsets over the
+supersets of each $(r-1)$-subset $A$. If $u=|A\cap F|$, summing
+$\binom{|E\cap F|}{a}$ over $E\supset A$ gives
+\[
+ (M-r+1-a)\binom ua+(r-a+1)\binom u{a-1},
+\]
+with out-of-range binomial coefficients zero. The recursion makes
+$DP=0$. For a vector in $\ker D$, the sums over supersets of any subset
+of size below $r$ vanish by repeated summation. Consequently only the
+identity term $a=r$ acts on this kernel. The symmetric matrix $P$ is
+its orthogonal projection.
+
+For each $y$ let $v_y(E)$ indicate containment in the support of $y+x$.
+The inner product $\langle Pv_y,Pv_z\rangle$ is precisely the inner sum
+in the proposition. In the term for $a$, choose an $a$-subset in the
+intersection and then extend it independently in the two supports.
+Finally sum the vectors $Pv_y$ separately in each distance bin before
+forming their Gram matrix.
+\end{proof}
+
+For a linear code the inside counts per center are $B_{ijk}(0)$.
+If $A_k$ counts codewords of weight $k$, the sum over all cube centers
+divided by $|\calC|$ is
+$A_k\binom{k}{i-h}\binom{M-k}h$ by coordinate choice.
+Subtracting the inside counts gives the outside sum with the same
+normalization. The verifier checks all $32$ inside and outside blocks
+by rational elimination for the length-$31$ trace code with $d=3$.
+It also checks every instance of~\eqref{two}, \eqref{cyclic},
+\eqref{projective} and the additive triple identity for every pair
+of nonzero scalars, including the zero value when $\alpha^d+\beta^d\ne1$.
+
+\textbf{Scope.}
+A uniform exclusion for the remaining trace weights in prime degrees
+above $37$ is open here. The finite tests do not classify arbitrary
+APN powers or arbitrary binary codes with the formal weight enumerator.
+
+\begin{thebibliography}{9}
+\small
+\bibitem{walsh} F. Slaughter, \emph{Walsh residues and the APN test},
+research draft, \texttt{walsh/walsh.tex}, repository revision
+\texttt{32ce757}.
+\bibitem{schrijver} A. Schrijver,
+\href{https://homepages.cwi.nl/~lex/files/codes.pdf}{New code upper
+bounds from the Terwilliger algebra and semidefinite programming},
+IEEE Trans. Inform. Theory \textbf{51} (2005), 2859--2866.
+\end{thebibliography}
+\end{document}
