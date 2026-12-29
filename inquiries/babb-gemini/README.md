@@ -54,6 +54,7 @@ The table records the individual steps. Later results strengthen earlier bounds 
 | A local branch for paired positions and three of the six splittings of cubic powers | [PDF](quartic-lift-pairs/liftpairs.pdf) | [Proof and checks](quartic-lift-pairs/) | 165 Betti comparisons, 80,036 shifts and 1,800 initial forms |
 | A positive and negative approximation test for an adjacent carry over a subfield | [PDF](quartic-lift-single/single.pdf) | [Proof and checks](quartic-lift-single/) | 144 Betti checks, 2,475 initial forms, 7,461 cycles and 5,268 differentials |
 | Two splittings of the cubic Kasami support in odd prime index | [PDF](quartic-split-lifts/split.pdf) | [Proof and checks](quartic-split-lifts/) | 254 cutoffs, 430 tangent cones and 2,354 trinomials |
+| Three positions over one subfield residue and the fourth over its successor | [PDF](quartic-triple-rise/triple.pdf) | [Proof and checks](quartic-triple-rise/) | 159,240 certificates and 318,480 Jacobian tests through index 113,401 |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -128,5 +129,7 @@ For odd extension index p, the paired-position theorem gives a signed test for t
 For four positions 0, Am, 1 + Bm and t in degree pm with odd p and A coprime to p, either sign of a short relation lt ≡ ±r modulo m now gives an exclusion with explicit costs. The negative orientation uses a chart at infinity and checks the missing differentials after taking purely inseparable roots.
 
 For odd prime index p, splitting the middle or last bit of {0,2,3} into two copies of its predecessor cannot give an APN lift when the subfield degree is at least 15p. Together with the paired-position calculation this covers all three splittings of the cubic Kasami support for subfield degree greater than 39p.
+
+For three coincident residues with the last position one step ahead, two smooth points specialize from different irreducible families and lie on a common component. The certificate set covers prime, prime-power and two-prime index ranges with 17 explicit omissions. The strict bound on the subfield degree is eight times the extension index.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
