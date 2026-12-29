@@ -19,6 +19,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Four-term arithmetic progressions in the support | [PDF](quartic-progressions/progressions.pdf) | [Proof and checks](quartic-progressions/) | 196 collisions and 19,503 degree lists |
 | One-parameter weight-four supports with four distinct slopes | [PDF](quartic-lines/lines.pdf) | [Proof and checks](quartic-lines/) | 4,455 approximation boxes, 33,990 paths and 14 full Jacobians |
 | Fixed paired coefficients, including equal and unequal Gold pairs | [PDF](quartic-pairs/pairs.pdf) | [Proof and checks](quartic-pairs/) | 1 overlap witness, 3,204 triangles and 2,040 degree lists |
+| Three slopes with one fixed rational gap | [PDF](quartic-three-slopes/three.pdf) | [Proof and checks](quartic-three-slopes/) | 1,860 approximation boxes, 177,120 characters and 72 Jacobian tests |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -39,5 +40,7 @@ For a support {0,t,2t,3t}, all composite degrees n ≥ 4 are excluded. Outside [
 When all four positions move at distinct rates, APN requires the parameter to be a fixed rational from an effectively bounded list. Together with the congruence theorem, this gives at least one bounded rational difference between two positions in every weight-four APN support of sufficiently large prime degree.
 
 For paired Gold exponents with fixed gaps r and s, the shift is restricted to an explicit finite list in large prime degree. For equal gaps r ≥ 2 and n > 25(10+5r), the APN shifts are exactly zero modulo n with gcd(r,n) = 1. The paired-coefficient paper also treats unequal odd fixed coefficients greater than one in composite degree.
+
+For three distinct slopes among the four positions the same conclusion on the parameter holds for every fixed nonzero rational gap, with an explicit bound of 2²⁴H⁷ in terms of the denominator and coefficient ranges.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
