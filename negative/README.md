@@ -4,13 +4,13 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 [Paper](negative.pdf) · [Source](negative.tex) · [Integer checks](verify.py)
 
-For primitive irrational ratios (a + b√2)/(c + d√2) with odd a,c and negative real value, the draft gives a geometric bound of 2(gcd(a,b) gcd(c,d))² − 1 on the number of orbits on ordered pairs of distinct unordered secants. This is independent of the sizes of the coefficient pairs after dividing out their respective gcds.
+**Theorem 2 of the draft proves stability for every negative irrational ratio** (a + b√2)/(c + d√2) with a,c odd, after cancellation in the quadratic ring. This excludes the resulting powers from being APN in all sufficiently large odd dimensions with unit denominator. The threshold may depend on the ratio. This does not resolve all positive ratios or classify the powers in any one dimension.
 
-* If both gcds are one, the formula has a shift-stable component.
-* For AC positive, [two simultaneous specializations](walls.tex) prove stability even with arbitrary contents unless both entries divided by their contents are units and |E|/(g_P g_Q) divides g_P in the orientation EΔ positive. Here A and C are the norms, E = ac − 2bd and Δ = ad − bc.
-* In every case a single regular collision at a prime above that bound suffices. A sum criterion handles several smaller coprime dimensions.
-* The proportion with a stable component tends to one among negative irrational quadratic ratios ordered by [quadratic height](../projective/), up to inversion, by combining the bound with the [density dichotomy](../orbitals/).
+Theorem 1 bounds the number of geometric orbits on ordered pairs of distinct unordered secants by 2(gcd(a,b) gcd(c,d))² − 1 for primitive presentations. This gives a shorter argument for coprime coefficient pairs and an independent density proof.
 
-The statement concerns formulas. The field-size threshold for excluding APN powers can depend on the formula.
+* [Two specializations](walls.tex) force a single orbit across two sets of letters. A hypothetical failure then requires a signed conference matrix on the blocks.
+* [The remaining unit multiples](split.tex) would force a polynomial decomposition incompatible with the coefficients at the two ends of a Laurent expansion. This section includes an abstract example showing why the shift alone is insufficient.
+* [Negative norm product](minus.tex) requires counting inseparable residual degrees. An odd number of blocks makes the orthogonality condition impossible.
+* [An alternative proof](units.tex) uses the [critical-curve test](../quadratic/) and the odd size of a local orbit to handle the unit multiples as well.
 
-Run `python3 verify.py` for exact arithmetic checks of the valuation inequalities and integer identities on 113,320 primitive negative presentations. Run `python3 -B wallcheck.py` to check the specialization arithmetic on 11,194 further oriented tuples within that box. The calculations count presentations, before dividing by units and inversion, and do not verify the general monodromy proofs. Rebuild the paper with three runs of `pdflatex negative.tex`.
+Run `python3 verify.py` for exact arithmetic checks of the valuation inequalities and integer identities on 113,320 primitive negative presentations. Run `python3 -B wallcheck.py` to check the specialization arithmetic on 11,194 further oriented tuples of positive norm product and all 26,260 oriented tuples of negative norm product within that box. The calculations count presentations, before dividing by units and inversion, and do not verify the general monodromy proofs. Rebuild the paper with three runs of `pdflatex negative.tex`.

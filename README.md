@@ -44,7 +44,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Quadratic ratios and secant degrees](projective/projective.pdf) | Exact degree for irrational quadratic ratios and stability certificates through height 1,024 | [Files](projective/) |
 | [Symmetry of the secant test](orbitals/orbitals.pdf) | Conference matrix obstruction and a density theorem for cycles of components in every fixed order | [Files](orbitals/) |
 | [Walsh residues and the APN test](walsh/walsh.pdf) | Formal code distributions, a low-bit inequality and 4,895 exclusions in two valuation ranges | [Files](walsh/) |
-| [Negative quadratic ratios](negative/negative.pdf) | Orbit bound by coefficient contents and pointwise stability for coprime coefficient pairs | [Files](negative/) |
+| [Negative quadratic ratios](negative/negative.pdf) | Pointwise stability for every negative irrational quadratic ratio with odd constant coefficients | [Files](negative/) |
 | [Higher fractional shifts](higher/higher.pdf) | 1,452,955 nonstandard classes in orders three through seven | [Files](higher/) |
 | [Stability for almost all quadratic ratios](quadratic/quadratic.pdf) | Density one for both signs and an integer criterion allowing arbitrarily many orbits | [Files](quadratic/) |
 

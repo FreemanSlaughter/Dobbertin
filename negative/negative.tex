@@ -31,20 +31,18 @@
 \begin{document}
 {\huge\bfseries\color{ink} Negative quadratic ratios\par}
 \vspace{5pt}
-{\large\color{teal} Two local orbits, a uniform rank bound and density one for stability\par}
+{\large\color{teal} Two local orbits and a shift-stable component for every negative ratio\par}
 \vspace{4pt}
 {\large Freeman Slaughter\par}
 {\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
 
 A single valuation of the generic target gives exactly two local orbits on
 unordered secants. Their sizes force a bound on the number of geometric
-orbitals by the contents of the numerator and denominator. This turns
-the density dichotomy of~\cite{orbitals} into an unconditional density-one
-result on the negative half of the quadratic family. We also prove stability
-pointwise when both coefficient pairs are coprime. For $AC>0$ a
-two-parameter specialization goes further, leaving only certain
-rational multiples of units as possible exceptions
-(Theorem~\ref{walltheorem}).
+orbitals by the contents of the numerator and denominator. Two
+specializations then put every pair crossing between those orbits
+in one global orbital. A signed matrix on blocks, together with a
+polynomial decomposition argument in the unit case, gives a stable
+component for every negative irrational quadratic ratio.
 
 \section{Setting and results}
 Use the setup of~\cite{projective}. Put $\theta=\sqrt2>0$,
@@ -87,6 +85,16 @@ There are at most $2g_P^2g_Q^2-1$ base orbitals. In particular:
 the proportion with a stable component tends to one as $X\to\infty$.
 \end{enumerate}
 \end{theorem}
+
+\begin{theorem}\label{complete}
+Every negative irrational quadratic ratio in this setting is stable.
+For each such fixed ratio, all sufficiently large odd dimensions
+with unit denominator give non-APN powers.
+\end{theorem}
+
+Sections~\ref{sec:walls}--\ref{sec:minus}
+prove Theorem~\ref{complete} without density estimates.
+Section~\ref{sec:units} gives a second way through the unit case.
 
 All the ratios considered here are nonstandard in the number-field test.
 The density assertion concerns this family of formulas. It is not a density
@@ -362,9 +370,20 @@ The script \texttt{wallcheck.py} checks the two specializations,
 indices and numerical inequalities on the $11\,194$ additional
 oriented tuples meeting Theorem~\ref{walltheorem} in the same box.
 
+\input{split}
+\input{minus}
+
+Theorem~\ref{complete} follows from Theorems~\ref{positivecomplete}
+and~\ref{minus}, since $AC\ne0$. The field interpretation is the
+stable component implication of~\cite{periods,templates}.
+
+\input{units}
+
 \begin{thebibliography}{9}
 \bibitem{projective} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/projective}{Quadratic ratios and secant degrees}, mixed volume and height census.
 \bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}, image torus and coset test.
 \bibitem{orbitals} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/orbitals}{Symmetry of the secant test}, conference obstruction and density theorem for cycles.
+\bibitem{quadratic} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/quadratic}{Stability for almost all quadratic ratios}, critical curves and local groups.
+\bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}, effective fixed point estimate.
 \end{thebibliography}
 \end{document}
