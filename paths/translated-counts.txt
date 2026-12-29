@@ -1,0 +1,10 @@
+Input: 12938
+Identity intersection: 1438
+Common label 1: 6635
+Three labels: 704
+Four labels: 12
+Two-step shift: 8
+Forced equality: 4129
+Unresolved graph: 12
+New successes: 8797
+Remaining: 4141

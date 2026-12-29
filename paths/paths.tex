@@ -79,6 +79,12 @@ multiplicity gives the following upper bounds on failures.
 In both conventions the proportion of stable formulas tends to one.
 \end{theorem}
 
+Theorem~\ref{thm:sharper} below removes the logarithmic loss
+for distinct ratios. In particular, for connected graphs it
+bounds their number of failures by $O_\ell(B^4)$, and for
+cubic ratios it bounds even the number of failed presentations
+by $O(B^4)$ out of order $B^6$.
+
 For every stable presentation put
 \[
  H=\max(\|P\|_1,\|Q\|_1),\qquad
@@ -349,7 +355,10 @@ for a set of $j$ generating $\zm/\ell$.
 
 \input{paths-test}
 \input{count}
+\input{sharper}
 \input{cubic}
+\appendix
+\input{translates}
 \begin{thebibliography}{9}
 \bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}, image-torus lifting and pair orbits.
 \bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}, Section 3.
