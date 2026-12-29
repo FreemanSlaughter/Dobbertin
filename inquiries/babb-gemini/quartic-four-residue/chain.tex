@@ -1,0 +1,107 @@
+\section{Two consecutive arrows}
+
+\begin{theorem}\label{thm:divisor}
+Suppose $a\mid e$. If $a\ge3$ or if $a=2$ and $r$ is odd,
+then $d_S$ fails APN.
+\end{theorem}
+
+\begin{proof}
+Use the same additive chart as in Proposition~\ref{prop:fan}.
+First suppose $a\ge3$. We claim that either
+Proposition~\ref{prop:fan} or~\cite[Proposition~6]{infinity}
+applies, or there is a $d\in\{r,s\}$ such that
+\begin{enumerate}
+\item $\gcd(d,a)=1$ and $d$ occurs once in $r,s,b,c$,
+\item the only sum of these gaps, with repetitions allowed,
+at most $2d$ and congruent to $2d$ modulo $e$ is $d+d$.
+\end{enumerate}
+
+Indeed write $g=\gcd(a,r)$. If $1<g<a$, then $\gcd(g,s)=1$
+by normalization. Thus $0,r,s$ are distinct modulo $a$, and
+$s$ is exposed since every smaller gap is divisible by $g$,
+whereas $s$ is not. This gives Proposition~\ref{prop:fan}.
+If $g=a$, use $d=s$. It is coprime to $a$, and a sum as
+in the claim must contain two occurrences from $\{s,c\}$
+by reduction modulo $a$. Indeed the number of such occurrences
+is at most two, and is congruent to two modulo $a$.
+The only possibility is $s+s$.
+
+Suppose $g=1$ and try $d=r$. Since $r$ is the least gap
+a competing sum would be a single gap. The empty sum is
+impossible since $a\nmid2r$. Neither $r$ nor $b$ can be a
+competitor by reduction modulo $a$. If $s$ or $c$ competes
+then $s\equiv 2r\bmod a$ and $s\le2r$. For $s=2r$ apply
+\cite[Proposition~6]{infinity}. Otherwise $s<2r$, so it is
+exposed since it differs from $r,b$ modulo $a$ and no sum
+of two gaps is small enough. This gives
+Proposition~\ref{prop:fan}, proving the claim.
+
+With $d$ as in the claim, keep the two arrows from $a$
+to $a+d$ and from $a+d$ to $a+2d$. They have distinct
+vertices even modulo $a$. As in~\cite[Lemma~5]{infinity},
+decrease every other cost by $1/(2e)$ and use distances
+to the final endpoint. The chosen path stays shortest by
+the uniqueness condition. With $l_i$ these distances
+extended periodically, assign $X_i$ weight $2^{(i+l_i)/e}$.
+Only the two chosen ratios have weight zero, and they are
+independent by their endpoints.
+
+Write $P=X_{a+d}/X_a$ and $Q=X_{a+2d}/X_{a+d}$.
+On the face where only these ratios survive, the only
+altered rows are $0,d$ modulo $e$. Keep the other cycles
+fixed with $U_{a+2d}=1$, and take $U_0=z,\ U_d=t$.
+The unaltered rows give $U_a=z^2,\ U_{a+d}=t^2$.
+For example from $d+a$ through $d+e$ the lifted entries at
+increments of $a$ agree because all those links are unaltered.
+The same holds even if $d\ge e$.
+The lifted rows at $0,d$ now give
+\[
+               z+z^2+P(z+t^2)=0,\qquad
+               t+t^2+Q(t+1)=0.
+\]
+Here $d$ occurs only in the row of gaps with subtracted offset
+$a$. Thus all terms containing ratios of lengths $b,c$ vanish.
+Using lifted variables does not change the underlying topology.
+The original entries and ratios are uniquely recovered from
+the lifted ones by powers and roots of Frobenius. One can
+adjoin the required roots by finite radicial surjections.
+
+Take $t=Q$. The surface
+\[
+                        z+z^2+P(z+Q^2)=0
+\]
+is irreducible since the two coefficients of this linear
+polynomial in $P$ are coprime in $\kk[z,Q]$. It contains
+both $z=0,1$ at $P=Q=0$. Thus we can flip bit zero when
+the two next bits in step $d$ are zero and one. Complementing
+all colors gives the reverse ordering as well, since the
+second list may be translated by $\one$. By shifting, we
+can flip site $i$ when sites $i+d,i+2d$ differ. The singleton
+argument of Proposition~\ref{prop:fan} applies with steps
+$d,2d$ generating $\Z/a$ and distinct from zero and each
+other. This proves the conclusion for $a\ge3$.
+
+Now let $a=2$ with $r$ odd. Choose an odd $h$ between one
+and $e-1$ avoiding $\pm r\bmod e$, possible since $e\ge8$.
+Keep the two cost-$r$ arrows starting at $a$ and $h+a$.
+Their heads are distinct from both tails. In weights
+$2^{(i+l_i)/e}$ take $l_i=r$ at the two tails modulo $e$
+and zero elsewhere. Only the two indicated ratios have
+weight zero since $r$ is the unique least gap. Their
+exponent vectors are independent, so we again have a plane.
+
+With $U_0=z,\ U_h=t$ the unchanged rows determine every
+other entry by powers and roots of Frobenius on its own
+cycle. The altered rows are
+\[
+ z+z^2+P(z+U_{a+r})=0,\qquad
+ t+t^2+Q(t+U_{h+a+r})=0
+\]
+with $P=X_{a+r}/X_a,\ Q=X_{h+a+r}/X_{h+a}$.
+The two coefficients of $P,Q$ are nonzero at both
+$(z,t)=(0,1),(1,0)$ because the targets lie on the opposite
+cycles. On the open where both are nonzero, solve for
+$P,Q$. This gives an irreducible family, using the same
+purely inseparable extensions as above, through the two
+labels. They are shifts of each other as required.
+\end{proof}

@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Four distinct residues in weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Four distinct residues in weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\den}{\operatorname{den}}
+\begin{document}
+{\huge\bfseries\color{ink} Four distinct residues in weight four\par}
+\vspace{5pt}
+{\large\color{teal} A gap bound and two constructions on a collision variety\par}
+
+\section{Bounds for an APN support}
+
+Let $e\ge2$ and $0<a<b<c$ be integers with
+$\gcd(e,a,b,c)=1$. Use the positions
+\[
+     S=\{0,a/e,b/e,c/e\}\subset\Z/n,\qquad
+     \gcd(n,e)=1,\qquad n>14e+6c.
+\]
+For the power with exponent $d_S=\sum_{i\in S}2^i$ take the
+representatives between zero and $n-1$. Its almost perfect
+nonlinearity (APN) over $\F_{2^n}$ means the derivative
+$x^{d_S}+(1+x)^{d_S}$ is injective on the unordered pairs
+$\{x,1+x\}$, since scaling gives the other nonzero steps.
+
+By~\cite[Theorem~1]{three} and~\cite[Theorem~3]{infinity},
+APN in this setting forces $e\ge8$ with four different residues
+of $0,a,b,c$ modulo $e$. Thus it suffices to treat this case.
+Put
+\[
+       r=b-a,\qquad s=c-a,\qquad \delta=s-r,\qquad
+       \theta=2^{1/e}.
+\]
+On columns indexed by $0,\ldots,e-1$ take the left shift $T$
+appending twice the first entry, so $T^e=2I$. Set
+\[
+          G=I+T^r+T^s,\qquad N=|\det G|.
+\]
+Here $N$ is odd by reduction modulo two.
+\begin{theorem}\label{thm:gap}
+If $d_S$ is APN, then
+\[
+   a<2e,\qquad \theta^s-\theta^r\le3+2\theta^a<11.
+\]
+Either $a\mid e$, or $\gcd(a,e)=1$ and for some $t\in\{0,1,2\}$
+\[
+                  a\mid r,\qquad a\mid s-te,\qquad \delta>te .
+\]
+Every prime factor of $N$ is at most $2e$.
+\end{theorem}
+
+\begin{theorem}\label{thm:finite}
+For $2\le e\le128$, under the stated normalization and
+dimension hypotheses, $d_S$ is never APN. This holds in
+prime and composite dimensions.
+\end{theorem}
+
+Corollary~\ref{cor:coprime} and
+Theorem~\ref{thm:ratio} below force $\gcd(a,e)=1$ and
+$b\in\{2a,3a,4a\}$ for $e\ge25$ if $d_S$ is APN.
+The finite verification uses this reduction. All its
+enumeration bounds are independent of $n$.
+
+\input{gaps}
+\input{fan}
+\input{chain}
+\input{bridge}
+\input{faces}
+\input{torus}
+\input{finite}
+\begin{thebibliography}{9}\raggedright
+\bibitem{infinity}
+\emph{Weight four at infinity}, companion draft in
+\path{inquiries/babb-gemini/quartic-infinity/}.
+\bibitem{three}
+\emph{Three residues in weight four}, companion draft in
+\path{inquiries/babb-gemini/quartic-three-residue/}.
+\bibitem{progressions}
+\emph{Four-term progressions in binary APN powers},
+companion draft in \path{inquiries/babb-gemini/quartic-progressions/}.
+\end{thebibliography}
+\end{document}

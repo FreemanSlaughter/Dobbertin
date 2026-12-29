@@ -1,0 +1,115 @@
+\section{The inverse in a weighted norm}
+
+Call an occurrence $d$ in a list of positive integers
+\emph{exposed} if $e\nmid d$ and the only sum of list entries
+of total at most $d$ congruent to $d$ modulo $e$ is that singleton
+occurrence. Repetitions are allowed in a sum. In particular $a$ is exposed in
+$a,b,c$. We recall two implications of the constructions
+in~\cite{infinity}. Assume APN holds.
+\begin{enumerate}
+\item If $a\nmid e$, every exposed occurrence of $r,s,b,c$
+is divisible by $a$ by the first test of Theorem~1 there.
+\item Put
+\[
+          V=(T^a-I)G^{-1}=\sum_{i=0}^{e-1} v_i T^i .
+\]
+If some $v_i$ is nonintegral then
+\begin{equation}\label{eq:rho}
+              \sum_{i:\,v_i\notin\Z}\frac{1}{\den(v_i)}\ge\frac12 ,
+\end{equation}
+where $\den$ denotes positive reduced denominator.
+Indeed apply the second test in Proposition~10 there with
+$d=a$. In the first row of $V$ the entries are $v_i$.
+A column has these entries in a different order, possibly
+multiplied by powers of two. All denominators are odd.
+For $\Delta=\den(G^{-1})$ the test uses the column of
+$\Delta VT^{-a}$ modulo $\Delta$, where powers of two act
+by units. Its nonzero entries therefore give exactly the
+terms of~\eqref{eq:rho}.
+\end{enumerate}
+
+In the real algebra with basis $I,T,\ldots,T^{e-1}$ use
+\[
+               \left\|\sum_i z_i T^i\right\|
+                   =\sum_i |z_i|\theta^i .
+\]
+The displayed matrices are independent by the first row.
+The norm is submultiplicative since $T^e=2I$, and
+$\|T^j\|=\theta^j$ for every integer $j$.
+If $L=\theta^s-\theta^r-1>0$, factor
+\[
+               G=T^s(I+T^{r-s}+T^{-s}).
+\]
+The last two terms inside parentheses have combined norm
+less than one. The convergent geometric series gives
+$\|G^{-1}\|\le 1/L$.
+If $L>2(1+\theta^a)$ then
+\[
+                  0<\|V\|\le(1+\theta^a)/L<1/2 .
+\]
+The first inequality uses $T^a\ne I$.
+Some coefficient is nonintegral, and
+$1/\den(v_i)\le|v_i|$ for each such coefficient.
+This contradicts~\eqref{eq:rho}, proving
+$\theta^s-\theta^r\le 3+2\theta^a$.
+
+Suppose $a\nmid e$. The least gap $r$ is exposed in $r,s,b,c$,
+so $a\mid r$ and $a\mid b$. When $a\mid s$ put $t=0$.
+Otherwise $s$ is not exposed. It is distinct from $b$,
+and $e\nmid s$. Hence
+\[
+                 s=ir+jb+te,\qquad i,j,t\ge0,
+\]
+where $t>0$ since $a\nmid s$. The sum $ir+jb$ cannot be
+zero or $r$ because $s$ and $\delta$ are nonzero modulo $e$.
+It is therefore at least $\min(2r,b)=r+a$. The bound
+$s-te\ge r+a$ holds also when $t=0$ by divisibility.
+Now $a\mid r,\ a\mid s-te$ imply $\gcd(a,e)=1$ by normalization.
+Writing $x=\theta^a$ gives
+\[
+ x(x-1)\le\theta^r(x-1)\le\theta^s-\theta^r\le3+2x ,
+ \qquad
+ 2^t x\le \theta^{s-r}\le 1+\frac{3+2x}{\theta^r}\le6.
+\]
+Thus $x<4$ and $t\le2$. If $a\mid e$, then $a<e$ already.
+This proves the asserted size and divisibility conditions.
+
+\subsection{Large prime factors}
+
+Let $p>2e$ be a prime dividing $N$. The integer $\Delta$
+above has the same prime factors as $N$, since the inverse
+is integral at a prime exactly when the determinant is a unit
+there. Over $\F_p$ use
+\[
+                         H=\Delta G^{-1}T^{-a}\bmod p.
+\]
+Then $H\ne0$ by minimality of $\Delta$ and $GH=0$.
+We claim $(T^a-I)H\ne0$. Otherwise $T^aH=H$.
+When $a\mid e$ this would give $2H=H$. In the other case
+the divisibilities already shown imply $T^rH=H$ and
+$T^sH=2^tH$. Thus $0=GH=(2+2^t)H$, impossible for $p>3$.
+
+Every row of $(T^a-I)H$ is nonzero by commutation with $T$.
+Choose $z\in\F_p^e$ with every entry of $(T^a-I)Hz$ nonzero,
+avoiding $e$ hyperplanes. The same conditions hold for $Tz$.
+Replace one coordinate at a time in both lists by a common
+value preserving the conditions. A row forbids at most one
+value for each list, so $p>2e$ suffices. Once all coordinates
+have been replaced, the two lists agree. At every step the
+label $Hz$ changes by a multiple of a column of $H$. By
+\cite[Lemmas~7--8]{infinity} with $d=a$, a nonzero label
+and its shift thus belong to the same geometric component.
+This excludes APN by the incidence estimate there, finishing
+the proof of Theorem~\ref{thm:gap}.
+
+\subsection{Integer bounds for enumeration}
+
+The gap bound and $1-2^{-u}\ge\min(1,u)/2$ for $u\ge0$
+by concavity on $[0,1]$ give
+\begin{equation}\label{eq:pairs}
+   2^{\lfloor s/e\rfloor}\min(e,\delta)<22e,
+   \qquad 1\le\delta<5e .
+\end{equation}
+Indeed $\theta^s-\theta^r=\theta^s(1-2^{-\delta/e})$.
+If $\delta\ge5e$, then $s>5e$ contradicts the first inequality.
+These bounds involve only integers.
