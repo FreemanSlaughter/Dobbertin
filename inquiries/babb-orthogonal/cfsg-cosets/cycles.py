@@ -129,6 +129,7 @@ def profiles9():
             f = al.Field(n, MOD[n])
             prng = Random(100*ell+n)
             found = 0
+            seen = set()
             for _ in range(500):
                 if shift:
                     a = prng.randrange(2, f.q)
@@ -148,7 +149,8 @@ def profiles9():
                         counts = cartesian(x, y)
                 else:
                     counts = nine(f, args, shift)
-                if counts:
+                if counts and tuple(args) not in seen:
+                    seen.add(tuple(args))
                     assert not shift or counts[1] in (0, 2)
                     yield family, ell, 0, shift, n, args, counts
                     found += 1

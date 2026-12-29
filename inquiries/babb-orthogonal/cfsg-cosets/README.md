@@ -4,8 +4,9 @@
 
 * Theorem 1 classifies support for a thin signed lift by three finite tests on a given primitive permutation action and its normalizer. The alternating obstruction includes zero and diagonal flip kernels and all smaller exceptions. A named list of permutation groups alone would not describe the lifts.
 * Theorem 3 proves shift stability for the order-three difference $a-bT^u$ for $a\ge5$ congruent to one modulo four, odd $b\ge3$, $\gcd(a-1,b)=1$, $u\ge2$ and $3\nmid u$. The argument separates a single critical component and controls the boundary and the lift to ordered sheets.
-* Sections 3 and 4 determine ordered degrees, projected group orders, flip ranks and shift fixed counts for the standard entries in orders three and four, for arbitrary positive Gold and Kasami index. The degree-nine projections for the two-row Welch and four-row Niho maps have flip ranks eight and nine. Four-row Welch is a product.
-* The finite checks enumerate 66 labelled small lifts, verify the Niho polynomial identities and replay 112 ordinary and twisted cycle profiles. No sample is used to infer a generic group. The question of which abstract actions can be realized by other higher-order secant maps remains open.
+* Sections 3 and 4 determine ordered degrees, projected group orders, flip ranks and shift fixed counts for the standard entries in orders three and four. The formulas for Gold and Kasami cover every $\ell\ge3$ and positive index. The degree-nine projections for the two-row Welch and four-row Niho maps have flip ranks eight and nine. Four-row Welch is a product.
+* [Theorem 5](tangent.tex) eliminates a doubly transitive thin action on $N\ge4$ letters for every order $\ell\ge3$ when the coefficient of $\theta$ in $P-Q$ is odd. The proof uses a tangent map at the diagonal and a determinant test over the character lattice. The [supplementary checks](tangent.py) include a degree-seven regular collision and determinant examples.
+* The finite checks enumerate 66 labelled small lifts, verify the Niho polynomial identities and replay 112 distinct inputs for ordinary and twisted cycle profiles. No sample is used to infer a generic group. The question of which abstract actions can be realized by other higher-order secant maps remains open.
 
 From this directory with Python 3.10 or later and TeX Live, run
 

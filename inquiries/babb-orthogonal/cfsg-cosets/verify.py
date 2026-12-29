@@ -5,6 +5,7 @@ from functools import lru_cache
 from collections import Counter
 import algebra
 import cycles
+import tangent
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled.")
@@ -109,6 +110,7 @@ def small(n):
 
 
 if __name__ == '__main__':
+    tangent.check()
     assert algebra.check() == 3
     print('Niho symbolic identities, good reduction and trace in F32 verified')
     counts = [small(n) for n in range(1, 5)]
@@ -116,5 +118,5 @@ if __name__ == '__main__':
     with open('samples.csv', newline='') as src:
         data = list(csv.reader(src))
     assert data == list(cycles.rows())
-    assert len(data) == 113
+    assert len(data) == len({tuple(row[:-1]) for row in data}) == 113
     print('112 regular fiber cycle types replayed')

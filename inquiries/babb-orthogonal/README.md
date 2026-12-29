@@ -6,7 +6,7 @@ finite verification and questions under investigation.
 
 | Package | Research question | Status |
 |---|---|---|
-| [cfsg-cosets](cfsg-cosets/) | Which lifts of the action on unordered secants can have the [two fixed sheet counts](../../periods/cosets.tex)? | [Paper](cfsg-cosets/cosets.pdf) and 112 fiber checks |
+| [cfsg-cosets](cfsg-cosets/) | Which lifts of the action on unordered secants can have the [two fixed sheet counts](../../periods/cosets.tex)? | [Paper](cfsg-cosets/cosets.pdf) and 112 distinct fiber inputs |
 | [digital-discrepancy](digital-discrepancy/) | Which binary carry patterns and higher Walsh residues obstruct the prescribed spectra? | [Paper](digital-discrepancy/discrepancy.pdf) and 227 masks |
 | [terwilliger-sdp](terwilliger-sdp/) | Which additional correlations distinguish the [formal enumerators](../../walsh/walsh.tex) from power rows? | [Paper](terwilliger-sdp/terwilliger.pdf) and six complete censuses |
 | [birational-symmetries](birational-symmetries/) | What do relative norms and the affine symmetries of monomial graphs force? | [Paper](birational-symmetries/norm_splitting.pdf) and 2,035 graph orders |
@@ -20,8 +20,8 @@ ones is essential throughout. A sampled cycle type alone cannot identify a
 geometric monodromy group.
 
 All generated files belong in local ignored build directories. Package checks
-will use `sha256sum -c SHA256SUMS` and `python3 -B verify.py` with assertions
-enabled. Each package will record any further reproduction commands.
+use `sha256sum -c SHA256SUMS` and `python3 -B verify.py` with assertions
+enabled. Each package records any further reproduction commands.
 
 ## Signed secants and cubic differences
 
@@ -34,11 +34,17 @@ includes the zero and diagonal kernels. An exhaustive check enumerates
 Theorem 3 proves shift stability for $a-bT^u$ in order three when
 $a\ge5$ is one modulo four, $b\ge3$ is odd, $\gcd(a-1,b)=1$,
 $u\ge2$ and $3\nmid u$. Sections 3 and 4 give geometric groups and
-coset distributions for the standard templates. Two-row Welch and
+coset distributions for the standard templates, including Gold and
+Kasami at all positive indices in every order $\ell\ge3$. Two-row Welch and
 four-row Niho have the same projected group of order 72 with respective
 flip ranks eight and nine. The [cycle data](cfsg-cosets/samples.csv)
-illustrate the formulas. Determining which other primitive actions
-arise from secant maps remains open.
+illustrate the formulas.
+
+[Theorem 5](cfsg-cosets/tangent.tex) proves shift stability in every
+order $\ell\ge3$ with $v_\theta(P/Q-1)=1$ if the action on $N\ge4$
+unordered secants is doubly transitive. Its [arithmetic checks](cfsg-cosets/tangent.py)
+replay 7,749 determinant tests and a regular collision in degree seven.
+Determining which other primitive actions arise from secant maps remains open.
 
 ## Digital discrepancy and higher Walsh layers
 
