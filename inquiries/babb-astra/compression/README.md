@@ -1,6 +1,6 @@
 # Short coprime multipliers for four points on a circle
 
-[Read the paper](weight-four.pdf) · [All large dimensions](projection.md) · [Descent](descent.md) · [Subfield restriction](subfield.md) · [Lift inputs](inputs.md)
+[Read the paper](weight-four.pdf) · [Prime cover](weighted/) · [All large dimensions](projection.md) · [Descent](descent.md) · [Subfield restriction](subfield.md) · [Lift inputs](inputs.md)
 
 **Proposed classification for every $n\ge9\,000\,000$.** Assuming
 the [cited inputs](inputs.md), a four-position support is APN exactly
@@ -10,6 +10,14 @@ indices and directed lattice rounding with weighted lift costs at
 smaller indices. The [previous estimate](ordered.md) gives
 $20\,620\,000$ without the new weighted lift bound. The [earlier descent](descent.md)
 gives $n\ge10\,000\,000\,000$ without the large-index estimate.
+
+**Weighted cover in prime degree.** The [two subdivisions](weighted/)
+and a [mixed-volume estimate](weighted/sparse.py) give the classification
+from prime 2003. Both calculations give 2,959 exceptions to the
+weighted simplex test. Retaining the common simplex of size three
+and three separate coordinate triangles resolves every one. This
+proof is independent of the [fourth-moment argument](https://git.cypherstack.com/math-research/dobbertin/src/commit/115bc3af62d97c01ed85bb54343a91bc32fcd05e/inquiries/babb-gemini/quartic-dyadic/dyadic.tex)
+of Babb and Gemini, which reaches all primes above 1459.
 
 **Proposed consequence for weight four.** Write $n=2^j m$, $m$ odd.
 In any of the ranges below the only APN supports of four binary
@@ -238,6 +246,7 @@ python3 -B descent.py
 python3 -B subfield.py
 python3 -B ordered.py
 python3 -B projection.py
+python3 -B weighted/verify.py
 ~~~
 
 For a second verification use Bash with pipeline failure detection.

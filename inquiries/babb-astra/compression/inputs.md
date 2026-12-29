@@ -83,6 +83,18 @@ constants independently. The new projection argument uses the
 earlier paper's method and gives its own bounds for the prescribed
 multipliers. It does not require the numerical result of its Theorem 2.
 
+## Three positions and the comparison with fourth moments
+
+The [prime proof through the two subdivisions](weighted/) uses the
+component input and full-dimensional specialization of the weighted
+degree paper, with a different mixed-volume bound. The three
+triangles in (8) retain the cancellation in each row. The proof
+works with all coordinate cuts, including both lists. The numerical
+tests of this section are independent of the
+[fourth-moment paper](https://git.cypherstack.com/math-research/dobbertin/src/commit/115bc3af62d97c01ed85bb54343a91bc32fcd05e/inquiries/babb-gemini/quartic-dyadic/dyadic.tex).
+We reran that verifier separately on 11,336,395 cubes, 1,318,911
+prime points, 1,991 scalar certificates and six grouped certificates.
+
 ## Verification record
 
 The local review included the verification scripts for the four-residue,
