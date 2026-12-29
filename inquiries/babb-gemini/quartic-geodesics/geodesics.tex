@@ -1,0 +1,613 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Three residues and shortest paths}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Three residues and shortest paths}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Three residues and shortest paths\par}
+\vspace{5pt}
+{\large\color{teal} A denominator bound for weight-four APN templates\par}
+\vspace{8pt}
+
+\begin{theorem}\label{thm:main}
+Let $0=u_0<u_1<u_2<u_3$ and $e\ge1$ be integers with
+$\gcd(e,u_1,u_2,u_3)=1$. Suppose the four numerators have
+exactly three residues modulo $e$. Take $n>14e+6u_3$ with
+$\gcd(n,e)=1$. For $s_i$ the least nonnegative representatives
+of $u_i/e\bmod n$, if
+\[
+                    x\longmapsto x^{\sum_i 2^{s_i}}
+\]
+is almost perfect nonlinear on $\F_{2^n}$, then $e\le24$.
+\end{theorem}
+
+This replaces $98\,571$ in the three-residue part of
+\cite[Theorem 1]{rep}. We show that almost every displacement
+between two sites suffices to compare the corresponding
+components of a collision variety. The two steps may have
+arbitrarily large costs, and different walks can have the same
+minimum cost. We control their sum by differentiating on a
+torus after choosing Frobenius powers from shortest distances.
+A two-dimensional lattice argument bounds the number of
+directions lost to the ends of the shortest paths.
+
+\section{The local construction}
+
+Assume $e\ge25$ throughout. Use $G=\Z/e$ and
+$k=\overline{\F}_2$. Let $0=a_0<a_1<a_2$ be the least
+numerators among the three represented classes. Write
+$a=a_1,\ b=a_2$ and $b_i=a_i\bmod e$. We use $a,b$ also
+as steps in $G$, always of costs the positive integers
+$a,b$ in that order. Put
+\[
+ \cB=\{0,b_1,b_2\},\qquad D=\cB-\cB,\qquad E=D+D .
+\]
+The steps generate $G$. One of the three numerators, say
+$a_\kappa$, has a second occurrence $a_\kappa+fe$ with
+$f>0$. Put $m_\kappa=1+Q$ where $Q=2^f$, and $m_i=1$
+at the other two indices.
+
+We recall the construction from~\cite[Sections 1--4]{rep}.
+In lists $Z,W$ of length $e$ use $Z_{x+e}=Z_x^2$ and
+$W_{x+e}=W_x^2$, allowing unique square roots on geometric
+points. For $P_x=(1,Z_x,1+W_x,Z_x+W_x)$ take the incidence
+\begin{equation}\label{eq:row}
+             \sum_{j=1}^4\prod_{i=0}^2 P_{x+a_i,j}^{m_i}=0
+                                   \qquad(0\le x<e).
+\end{equation}
+Write $\D$ for the shift appending the square of the first
+entry in each list. By~\cite[Proposition 2]{rep} it suffices
+to find a $\D$-stable geometric component off the two trivial
+sections $W=0$ and $W=\one+Z$, with
+\[
+                  1+Z_x,\qquad 1+\prod_{i=1}^3 Z_{x+u_i}
+\]
+nonzero generically at each site. The incidence and degree
+estimate are unchanged. In particular the bound for the
+compactly supported Betti number on the smooth open chart in
+that proposition is at most
+$(243/2)^e(144/25)^{u_3}<2^{n/2}$, and $\gcd(n,e)=1$
+suffices for the twisted trace estimate.
+
+A singleton $\{v\}$ or a pair $\{v,w\}$ with $w-v\notin E$
+is called separated. For a separated set $\cA$ use active
+sites in $\cA$, setting $W$ to zero elsewhere. Write
+\[
+ R_w=w-\cB,\qquad
+ C_{w,i}=\prod_{j\ne i}Z_{w+a_j-a_i}^{m_j},\qquad
+ M_{w,i}=Z_w^{m_i-1}C_{w,i}.
+\]
+The rows $R_w$ meeting $w$ involve only the window $w+D$.
+The windows are disjoint and a row meets at most one active
+site. On nonzero $Z$ coordinates write $T_\cA$ for the reduced
+identity component of
+\begin{equation}\label{eq:torus}
+             M_{w,i}=1\qquad (w\in\cA,\ 0\le i\le2).
+\end{equation}
+For each such set take the irreducible family $\Sfam_\cA$
+of~\cite[Lemma 3]{rep}. In each window $Z_w,W_w$ are free
+on an open set and
+\[
+             C_{w,i}=\frac{1+(1+W_w)^{m_i}}
+                                  {Z_w^{m_i}+(Z_w+W_w)^{m_i}} .
+\]
+When $W_w$ specializes to zero the closure of the selected
+family contains the torus in that window.
+Only disjoint windows are needed for the construction in
+that lemma. Its treatment of coincidences among differences
+uses just the description below and $e>4$. The families
+are equivariant for $\D$, which subtracts one from their sites.
+
+\subsection{Characters in a window}
+
+The six ordered differences of distinct elements of $\cB$
+are distinct unless $\cB$ is a progression or there is an
+order-two difference. Indeed two coincident differences
+either reverse a pair or give a midpoint among the three
+residues. The step of a progression generates $G$, so those
+exceptions are disjoint. In the second exception there is
+only one unordered pair at order two.
+
+\begin{lemma}\label{lem:characters}
+On $T_\cA$ no $Z$ coordinate is constant, and
+$M_{v,i}\ne1$ generically for every $v\notin\cA$ and
+$0\le i\le2$. If $b-a$ does not have order two in $G$, then
+$Z_{x+a}\ne Z_{x+b}$ generically at every $x$. In all cases
+the latter inequality holds at an active $x$.
+\end{lemma}
+
+\begin{proof}
+Use the rational vector space of characters of the torus.
+The relations are the span of the rows of~\eqref{eq:torus}
+by Smith normal form. Each occurrence after wrapping has
+coefficient multiplied by a positive power of two or its
+reciprocal. The active coordinate occurs only in row
+$\kappa$, there with positive coefficient $Q$ in unwrapped
+addresses. Eliminate it. Each of the two remaining equations
+relates two noncentral coordinates by a negative rational
+ratio. Think of the three original equations as three edges
+on the nonzero differences $b_j-b_i$, each joining the two
+differences with fixed subtracted index $i$.
+
+If the differences are all distinct, the edges are disjoint.
+For a progression of step $d$ they form a path with vertices
+\[
+                         2d,\ d,\ -d,\ -2d
+\]
+in that order. With an order-two difference the edges form
+a path of length two through that difference and one disjoint
+edge. Thus deleting edge $\kappa$ leaves a forest, with one
+free character on each connected component. The deleted
+edge has endpoints in different components. The eliminated
+active character is a linear combination with nonzero
+coefficients on both these components. In particular each
+site character is nonconstant.
+
+Two distinct noncentral characters in the window can be
+positively proportional only at the ends of a remaining
+length-two path. In the progression their difference is
+$\pm3d$, outside $D$. In the other case it is the order-two
+difference, and the deleted edge must be the disjoint one.
+This proves the claimed inequalities unless $b-a$ has
+order two and $x$ is active. Then the only possible offending
+endpoints at its window are the sites $x-a,x-b$.
+These cannot equal the pair $x+a,x+b$ as a set, since that
+would give a progression or both steps of order two.
+This also proves the last assertion. Characters in different
+windows, or at unused sites, are independent.
+
+If a proposed $M_{v,i}$ is one, its support has two or three
+distinct sites. They must lie in one window. Otherwise a
+single site would contribute a nonconstant character
+independent of all the others. This observation allows the
+smaller forbidden set $E=D+D$ used here.
+
+When all six differences are distinct, a positive relation
+on two sites must be a multiple of one of the two remaining
+edges. Its unordered difference determines the complementary
+index $i$, and the orientation of that difference is unique.
+Thus the center $v$ must be the active site. A positive
+relation with exactly three sites must be the original
+three-site relation, since the other two relations have
+disjoint supports from it and each other. Its support is a
+translate of $\cB$. That set has no nonzero period, because
+a nonzero translation preserving three points would make
+them a coset of a subgroup of order three, contrary to
+generation of $G$. Again $v$ must be active.
+
+In the other two cases use the single-window character
+calculation of~\cite[Lemma 4]{rep}. We specify why its label
+requirements hold here. For a progression use integer labels
+$0,1,2$ in progression order, translated to give label zero
+to $b_0$. These are distinct and preserve every relation of
+length at most eight since the corresponding sums of labels
+have absolute value at most $16<e$ and the step generates
+$G$. The three-label Laurent polynomial argument applies.
+For an order-two difference use the two-label argument
+directly with $H$ generated by the difference. The two cosets
+are distinct, and their displacement generates $G/H$ of
+order $e/2>6$. The projections, unit argument and comparisons
+there use only these conditions. In both cases that lemma
+excludes $M_{v,i}=1$ outside the active site.
+\end{proof}
+
+\section{Comparisons along shortest paths}
+
+For sites $v,w$ with $w-v\notin E$ let $\delta(x)$ be the
+minimum cost from $v$ to $x$ using steps $a,b$. The distances
+are finite by generation and satisfy $\delta(x)\equiv x-v\bmod e$.
+In particular they are all distinct. A positive step is
+tight if
+\[
+                   \delta(x+a_i)=\delta(x)+a_i .
+\]
+It belongs to a shortest path from $v$, and every step in a
+shortest path is tight. We call the direction $w-v$ usable
+if some tight path starting at $w$ leaves $R_w$.
+
+\begin{lemma}\label{lem:exit}
+Suppose there is a tight exit from $w$ out of $R_w$. Its
+endpoint at first exit can be reached by just one tight path
+from $w$ with all earlier vertices in $R_w$. There is always
+a tight exit from $v$ out of $R_v$.
+\end{lemma}
+\begin{proof}
+If neither step has an opposite among the steps, both leave
+at once. For opposite steps the orders are $e$ and the
+only exits repeat one step twice, with different endpoints.
+When one step $q$ has order two and the other is $d$, the
+order of $d$ is at least $e/2$. Exits are by $d$ or $q,d$,
+again with distinct endpoints. Indeed $q+d$ could belong
+to $\{0,q,-d\}$ only for order of $d$ at most four.
+A return is never tight.
+
+At $v$ the step $a$ is tight by minimum cost. When the steps
+are opposite two copies of $a$ are tight since a single
+$b$ cannot reach $2a$. If $a$ has order two, $a,b$ is a
+tight path. A cheaper path has at most one $b$, so would
+need $a+b$ in the subgroup generated by $a$, or with one
+$b$ it would have to be just $b$. Both are impossible.
+In all other cases $a$ leaves immediately.
+\end{proof}
+
+\subsection{Two Jacobian tests}
+
+At the generic point of $\Sfam_\cA$ the proof in
+\cite[Section 4]{rep} gives a unique geometric component
+$V_\cA$. Indeed the generic-family test uses only disjoint
+windows, Lemma~\ref{lem:characters} and uniqueness of the
+path to a first exit, as in Lemma~\ref{lem:exit}.
+The generic test there starts with zero heights and
+modifies them on the active rows by minimum cost to leave.
+The same exit list proves uniqueness in that test since
+positive tight steps cannot return. At least one step has order greater
+than three by generation and $e\ge25$.
+
+For a usable direction take the specialization from the
+pair $\{v,w\}$ setting $W_v=0$, leaving $W_w$ active.
+It lies in both the closed families for $\{v,w\}$ and $\{w\}$.
+Use the heights
+\[
+                 p(x)=L-\delta(x),\qquad
+          L\ge\max_x\delta(x),\qquad L+v\equiv0\bmod e .
+\]
+We take $v$ in $[0,e-1]$ here. At $0\le x<e$ put
+$s_x=(x+p(x))/e$, a nonnegative integer. Replace
+$Z_x=X_x^{2^{s_x}}$, $W_x=Y_x^{2^{s_x}}$ and take the
+$2^{s_x}$-th root of row $x$. The new exponent at a slot
+$x+a_i$ with site $y=x+b_i$ is $2^{d(x,i)}$ with
+\[
+            d(x,i)=\frac{\delta(x)+a_i-\delta(y)}e\ge0 .
+\]
+This integer in the exponent is zero exactly at the central
+slot and at tight positive steps. Thus the equations stay
+polynomial, with underlying spaces identified up to universal
+homeomorphism. In particular full row rank proves uniqueness
+of the original component at the specialization.
+
+As in~\cite[Section 4]{rep}, the rows outside $R_w$ have
+zero $X$ derivatives. In a row of $R_w$, each tight $X$
+entry away from column $w$ is nonzero at the generic
+specialization. In fact the factor
+$Z_w^{m_i}+(Z_w+W_w)^{m_i}$ is nonzero in the original
+equation for this row, and the remaining variables are
+nonzero with odd multiplicities. On the columns of
+$R_w\setminus\{w\}$ together with one tight first exit
+from $w$, the three rows therefore have nonzero determinant.
+Each term must use a path to the indicated exit and central
+entries elsewhere. Positive steps increase $\delta$ so no
+cycle is possible, and Lemma~\ref{lem:exit} gives just one
+path.
+
+For the $Y$ columns of the remaining rows we can test at
+$T_{\{v,w\}}$ where both active $W$ entries have gone to
+zero. This proves rank at the generic specialization, since
+the torus lies in its closure. In what follows we write $T$
+for this torus in the $X$ coordinates, again using the reduced
+identity component. For every $x$ put
+\[
+ D_{x,i}=X_{x+b_i}^{2^{d(x,i)}},\qquad
+ P(x)=X_x^{m_0-1}D_{x,1}^{m_1}D_{x,2}^{m_2}.
+\]
+This is the transformed monomial for $M_{x,0}$. At $x\notin
+R_w$ the $Y$ derivative is zero at a nontight occurrence.
+At the central slot and at each tight positive step it is,
+respectively,
+\[
+                 1+P(x),\qquad
+                 1+X_xP(x)/X_{x+b_i}.
+\]
+These are the transformed expressions $1+M_{x+a_i,i}$ up
+to the row Frobenius root. At a central slot only $x=v$
+gives zero by Lemma~\ref{lem:characters}. At any positive
+tight step with target different from $v,w$ the entry is
+nonzero.
+
+\subsection{Derivations on the torus}
+
+We use the ordinary function field $k(T)$ before adjoining
+any further square roots. The six equations for $T$ in these
+coordinates can be written
+\begin{equation}\label{eq:six}
+       \prod_{j=0}^2 D_{x,j}^{m_j}/D_{x,i}=1,\qquad
+               x=u-b_i,\quad u\in\{v,w\}.
+\end{equation}
+Indeed these are the original monomial equations with the
+corresponding row roots. At each window their logarithmic
+Jacobian in characteristic two has ones exactly at the
+central and tight slots other than the omitted active slot.
+On $R_u\setminus\{u\}$ and a tight exit column the same
+unique-path determinant is one, by Lemma~\ref{lem:exit}.
+The windows are disjoint. Thus the six equations cut out
+a smooth subtorus up to disjoint translates, and tangent
+vectors satisfying their differentials over $k(T)$ give
+derivations of $k(T)$. Equivalently the nonzero minor
+permits a separating transcendence basis given by the
+remaining columns.
+
+Let $r$ minimize $\delta$ in $R_w$. It differs from $w$,
+since the last step of a shortest path to $w$ leaves from
+another site of $R_w$.
+We need the following derivations.
+\begin{enumerate}
+\item The assignment $\partial X_v=1$, $\partial X_y=0$
+for $y\ne v$ is a derivation since column $v$ is zero in
+the logarithmic Jacobian.
+\item Suppose neither step has order two, they are not
+opposite, and
+\[
+         a<\delta(x)<\delta(r),\qquad x\notin R_v.
+\]
+There is a derivation $\partial$ with $\partial X_x=1$
+and $\partial X_y=0$ whenever $\delta(y)>\delta(x)$.
+Indeed leave the window at $w$ uncorrected. Its rows
+start at distances at least $\delta(r)$ and use no earlier
+columns in the differential. For the window at $v$ use
+the columns $v-b_1,v-b_2,v+b_1$ as pivots and set all
+other derivatives except that at $x$ to zero. The last
+pivot is the exit by $a$, at distance $a$. Each of the
+two noncentral rows has its own central pivot and can use
+only later columns besides that pivot. Solve them in
+decreasing distance and then solve the row at $v$. Neither
+noncentral row can involve $v+b_1$, since the least
+positive distance is $a$ and that site is outside $R_v$.
+Thus all pivot corrections strictly later than $x$ vanish.
+The windows are disjoint so no correction changes the
+other three equations.
+\end{enumerate}
+
+\subsection{The path sum}
+
+Consider the $Y$ minor on rows outside $R_w$ and the same
+columns with $r$ replacing $v$. Every determinant term uses
+a tight path from $v$ to $r$ and central entries elsewhere.
+No such path meets $R_w$ before $r$, by its minimum distance.
+All off-diagonal entries on the path are nonzero, because
+the path cannot return to $v$ and $r\ne w$.
+
+For every site $x$ on a shortest path to $r$, let $I_x$
+be its allowed positive steps, those on such a path from
+$v$ to $r$. Put $F_r=1$ and define in decreasing distance
+\begin{equation}\label{eq:transfer}
+ (1+P(x)) F_x
+    =\sum_{i\in I_x}\big(1+X_xP(x)/X_{x+b_i}\big) F_{x+b_i}
+                             \qquad (v\ne x\ne r).
+\end{equation}
+With $P(v)=1$, we need
+\begin{equation}\label{eq:start}
+     \sum_{i\in I_v}(1+X_v/X_{v+b_i})F_{v+b_i}\ne0 .
+\end{equation}
+Indeed the left side is the determinant divided by the
+product of central entries at all its rows except $v$.
+The path expansion follows from~\eqref{eq:transfer} in
+characteristic two.
+
+When $I_x$ is a singleton, vanishing at $x$ implies vanishing
+at its successor, by the nonzero entry. Here vanishing at
+$v$ means failure of~\eqref{eq:start}. When both steps
+are allowed, suppose one of our two derivations at $x$
+is available. It kills $P(x)$ since $m_0-1$ is even and
+nontight slots are proper Frobenius powers. For the same
+reason it kills all $F$ at later distances by descending
+induction. Thus vanishing at $x$, by differentiation and
+the equation itself, gives
+\[
+       \sum_{i\in I_x}F_{x+b_i}=0,\qquad
+       \sum_{i\in I_x}F_{x+b_i}/X_{x+b_i}=0 .
+\]
+Distinctness of the two successor values forces both
+successor terms to vanish. The distinctness test of
+Lemma~\ref{lem:characters} applies here since both steps
+are tight, so the original unwrapped $Z$ values are the
+same Frobenius powers of the respective $X$ variables.
+
+We show these rules suffice for at least one path to $r$.
+If only one first step occurs, every shortest path repeats
+that step, because a permutation of the letters of a shortest
+path remains shortest. Then the single-step rule suffices.
+Otherwise at $v$ the first derivation and the last assertion
+of Lemma~\ref{lem:characters} give both vanishings under
+failure of~\eqref{eq:start}.
+\begin{itemize}
+\item If the steps are opposite, no shortest path uses
+both, so after its first step each path has just one possible
+continuation at each interior site.
+\item If a step has order two, follow a shortest path
+beginning with it. It cannot occur twice on any shortest path.
+When $b-a$ has order two, follow a shortest path beginning
+with $b$. Two occurrences of $b$ could be replaced by two
+of $a$ at smaller cost. Thus in either case only one
+continuation can occur along the chosen path.
+\item In all other cases choose a shortest path beginning
+with $b$. At each interior branching site $x$ one has
+$\delta(x)\ge b>a$ and $x\notin R_v$, since at a noncentral
+site of $R_v$ one step goes back to $v$. Thus the second
+derivation and the distinctness test give both vanishings.
+\end{itemize}
+In each case vanishing propagates to $F_r=1$, a contradiction.
+We have proved~\eqref{eq:start}, hence full row rank at the
+generic intersection. This proves the comparison
+\begin{equation}\label{eq:compare}
+            V_{\{w\}}=V_{\{v,w\}}\qquad
+                      (w-v\text{ usable outside }E).
+\end{equation}
+
+\section{Counting usable directions}
+
+Write $\mathcal L$ for the directions in $G$ from which
+a tight exit fails, using source zero and allowing any target
+for this count. By translation both the cost calculation
+and these tests depend only on the displacement.
+
+For each residue choose one pair $(i,j)$ of nonnegative
+counts reaching it with least cost $ia+jb$, breaking ties
+by smaller $i$. The selected pairs form a set $\mathcal H$
+of $e$ points closed under decreasing coordinates. Indeed
+any improvement of a smaller pair would give one of a
+larger pair by adding back the difference. Each step to
+another selected pair by increasing a coordinate is tight.
+
+\begin{lemma}\label{lem:corners}
+The set $\mathcal H$ is a rectangle, possibly with one
+upper right rectangle removed. If the two steps are not
+opposite, $|\mathcal L|\le2$. For opposite steps
+$|\mathcal L|\le4$.
+\end{lemma}
+\begin{proof}
+Consider a minimal excluded pair $(h,j)$ with both entries
+positive. Its chosen replacement must be $(0,0)$, since
+a common positive entry could be decreased on both sides,
+contradicting minimality. Hence $ha+jb=0$ in $G$.
+There cannot be two such pairs $(h,j),(h',j')$ with
+$h>h'$ and $j<j'$. The points $(h-h',0),(0,j'-j)$ would
+both be selected but would give the same residue. This
+proves the shape assertion, with at most two maximal points
+in the coordinatewise order.
+
+If neither step has an opposite among the steps, every first
+step leaves the target block. Directions without a tight exit
+can occur only at the maximal points. When one step has
+order two, its count is at most one. The other step exits
+immediately, so at most the last point of each of two lines
+can fail. For opposite steps the chosen pairs are on the two
+axes since a cancelling pair costs more than zero. Two
+successive steps along either axis give an exit, leaving
+at most the last two points on each axis.
+\end{proof}
+
+Let
+\[
+           \mathcal U=G\setminus(E\cup\mathcal L\cup(-\mathcal L)).
+\]
+We show $\mathcal U$ generates $G$. Otherwise for some prime
+$p\mid e$ all of $\mathcal U$ is in $pG$. Thus
+\begin{equation}\label{eq:gcd}
+        e-e/p\le |E\setminus pG|+2|\mathcal L| .
+\end{equation}
+For opposite steps $E$ consists of the multiples from $-4$
+through $4$ of a generator. At $p=2$ the right side is
+at most $4+8=12<e/2$. At $p\ge3$ it is at most $8+8=16$
+whereas $e-e/p\ge 2e/3>16$.
+
+Otherwise $2|\mathcal L|\le4$. Every element of $E$ has
+the form $ia+jb$ with
+\[
+                \max(|i|,|j|,|i+j|)\le2 .
+\]
+There are $19$ pairs. For small primes, direct enumeration
+of these pairs gives
+\[
+\begin{array}{c|cccc}
+ \toprule
+ p & 2 & 3 & 5 & \ge7\\
+ \midrule
+ \text{upper bound for }|E\setminus pG|&8&14&16&18\\
+ \bottomrule
+\end{array}
+\]
+Indeed in the first three columns normalize one nonzero
+step to one modulo $p$, swapping steps as needed, and
+count pairs with $i+tj\ne0\bmod p$ for $0\le t<p$.
+In the last column just discard the zero pair. At $p\ge7$
+and $e\ge26$ we have $e-e/p\ge 6\cdot26/7>22$.
+All comparisons in~\eqref{eq:gcd} therefore fail except
+possibly at $(e,p)=(25,5),(27,3)$.
+
+For these cases again one step is a unit, and we may
+scale the residues by a unit and exchange their names,
+preserving their respective costs and tie convention.
+Write the normalized residues as $1,t$, $2\le t\le e-2$.
+Put $B=G\setminus(E\cup pG)$. At $e=25$ we have $|B|\ge6$.
+At $e=27$ the only cases with $|B|\le4$ are in the table.
+The last column gives all possible pairs of maximal residues
+allowed by the shape tests when there are two maximal points.
+\[
+\begin{array}{c|c|l}
+\toprule
+ t & B & \text{pairs of maximal residues}\\
+ \midrule
+ 6 & 8,13,14,19 & (23,26)\\
+ 12& 7,8,19,20 &(17,20),\ (20,23),\ (23,26)\\
+ 16& 7,8,19,20 &(11,12),\ (12,13),\ (13,14),\ (14,15),\ (15,26)\\
+ 22& 8,13,14,19 &(5,6),\ (6,11),\ (11,16),\ (16,21),\ (21,26)\\
+ \bottomrule
+\end{array}
+\]
+Here are complete instructions for checking the enumeration.
+For each $t$ form $E$ from the $19$ pairs above, or directly
+from the two sums of differences of $\{0,1,t\}$. For
+the last column, a rectangle has just one maximal point,
+so use only the cut shapes
+\[
+ 0\le x<r,\quad 0\le y<s,\qquad x<h\ \text{or}\ y<j .
+\]
+Run $2\le r,s\le27$ and $1\le h<r,\ 1\le j<s$.
+Require $rs-(r-h)(s-j)=27$, $h+tj\equiv0\bmod27$,
+and $27$ distinct residues $x+ty$ in the shape.
+Record the sorted pair of residues at $(r-1,j-1)$
+and $(h-1,s-1)$. These tests use necessary conditions
+only, so give a superset of the possibilities.
+None of the pairs together with its negatives covers $B$.
+This excludes~\eqref{eq:gcd} also in the last cases.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+For $w-v\in\mathcal U$ both applications of
+\eqref{eq:compare} give $V_{\{v\}}=V_{\{w\}}$. Since
+$\mathcal U$ generates $G$, all singleton components agree.
+Their common component is $\D$-stable by equivariance.
+On a singleton family an unused site has $Z$ free.
+At every inactive $x$ we have $1+M_{x,0}\ne0$ generically
+by specializing to its torus and using
+Lemma~\ref{lem:characters}. Since
+$M_{x,0}=\prod_{i=1}^3 Z_{x+u_i}$, stability gives both
+required nonvanishings at all sites. The free pair $Z_w,W_w$
+at the active site excludes the two trivial sections.
+The incidence estimate of Section~1 now contradicts APN.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{rep}
+\emph{Repeated residues in weight four},
+companion draft in \path{quartic-repeated/}.
+\end{thebibliography}
+\end{document}
