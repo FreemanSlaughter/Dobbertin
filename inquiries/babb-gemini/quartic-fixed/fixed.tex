@@ -1,0 +1,588 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Rational templates in weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Rational templates in weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+\begin{document}
+{\huge\bfseries\color{ink} Rational templates in weight four\par}
+\vspace{5pt}
+{\large\color{teal} Cycles of separated sites and two shortest-path arguments\par}
+\vspace{8pt}
+
+Let
+\[
+ u_0=0<u_1<u_2<u_3,\quad e\ge1,\quad
+ \gcd(e,u_1,u_2,u_3)=1
+\]
+be integers. For $n$ coprime to $e$ consider the support
+\[
+              S=\{u_j/e:0\le j\le3\}\pmod n
+\]
+using division modulo $n$. When these are distinct, take the
+least nonnegative representatives and call the support APN if
+the power with exponent $\sum_{s\in S}2^s$ is almost perfect
+nonlinear over $\F_{2^n}$. Equivalently its derivative in
+direction one is injective on the pairs $\{x,x+1\}$, by scaling
+any nonzero difference to one. Write $\den$ for the positive
+denominator of a rational number in lowest terms.
+
+\begin{theorem}\label{thm:fixed}
+Put $K=1328$. Suppose $n>14e+6u_3$ and $\gcd(n,e)=1$.
+If $S$ is APN then at least one of the following holds.
+\begin{enumerate}
+\item $e\le K^3=2342039552$.
+\item For some $0\le i<j\le3$,
+$\den((u_j-u_i)/e)\le64$.
+\item For some $1\le i<j\le3$, both numerator and denominator of
+$u_j/u_i$ in lowest terms are at most $K^2=1763584$.
+\end{enumerate}
+\end{theorem}
+
+This restricts the rational templates that can occur in the
+prime-degree finite reduction of~\cite{two}. It applies also to
+composite degrees coprime to the denominator. Theorem~\ref{thm:strong} below removes the
+third alternative at the cost of replacing $K^3$ by $2^{108}$.
+We do not classify the templates meeting these conditions.
+
+The proof uses the multiplicative families of~\cite{lines} on
+the original $e$ sites. We activate several separated sites at a
+time. A cycle of such sites lets us compare components using
+only short paths in one direction. The paths governing the
+derivatives in the two coordinate lists require different
+arguments. In one list a short path is the only one of its cost.
+In the other, we choose a shortest exit from a set of four
+vertices, and rule out cancellation at its endpoint.
+
+\section{A step with no short replacement}
+
+Use $G=\Z/e$ and let $b_i=u_i\bmod e$, $\cB=\{b_0,b_1,b_2,b_3\}$.
+For the proof assume that all three alternatives of
+Theorem~\ref{thm:fixed} fail. In particular every difference
+$b_i-b_j$ with $i\ne j$ has order greater than $64$.
+Regard $G$ as a directed graph with steps $b_i$ of cost $u_i$
+for $i>0$. Every site is reachable from every other site,
+since the $b_i$ generate $G$ and a semigroup in a finite group
+containing the generators reaches the entire group.
+
+\begin{lemma}\label{lem:step}
+There is a step $m=b_i$, of cost $c=u_i$, such that for every
+$1\le p\le K$ the only walk of cost at most $pc$ from $0$
+to $pm$ consists of $p$ steps $m$. The order of $m$ exceeds $K$.
+\end{lemma}
+\begin{proof}
+If a step $b_i$ fails the property, cancel occurrences of that
+step in the competing walk. This leaves
+\[
+  p_i b_i=\sum_{j\ne i}q_{ij}b_j,\qquad
+  p_i u_i\ge\sum_{j\ne i}q_{ij}u_j,\qquad
+  1\le p_i\le K,\qquad q_{ij}\in\Z_{\ge0},
+\]
+where indices run from one to three. The empty walk is allowed.
+Suppose all three steps fail and choose such a relation for
+each. Let $L$ be the integer matrix with diagonal $p_i$ and
+off-diagonal entries $-q_{ij}$. Its determinant is divisible
+by $e$, since $L(u_1,u_2,u_3)^{\rm t}=0\bmod e$ and the $u_i$
+generate $G$, by applying the adjugate.
+
+Set $A_{ii}=0$ and $A_{ij}=q_{ij}u_j/(p_i u_i)$ for $i\ne j$.
+The nonnegative matrix $A$ has row sums at most one and
+\[
+      \det L=p_1p_2p_3\det(I-A),\qquad 0\le\det(I-A)\le1 .
+\]
+Indeed $I-tA$ is invertible for $0\le t<1$ by the maximum
+norm, and expansion of the three-by-three determinant at $t=1$
+gives one minus nonnegative terms. Since $e>K^3$ we must have
+$\det L=0$.
+
+Take a nonzero real vector fixed by $A$. Among the indices where
+its absolute value is maximal every row has sum one, and all its
+positive entries lead to other such indices. There are at least
+two indices in this set since the diagonal vanishes.
+If any two rows point exclusively to one another with row sums
+one, the two equalities $p_i u_i=q_{ij}u_j$ and
+$p_j u_j=q_{ji}u_i$ give both reduced ratio terms at most $K$.
+Otherwise all three rows have sum one, so $L(u_1,u_2,u_3)^{\rm t}=0$
+over the integers. Each principal two-by-two minor is positive
+and at most $K^2$, since $A_{ij}A_{ji}<1$. Fixing $u_i$ as
+the free coordinate and applying Cramer's rule to the other two
+rows bounds the reduced denominator of $u_j/u_i$ by $K^2$.
+Reversing $i,j$ bounds the numerator as well. Both cases contradict
+our assumptions. This proves the property, which also implies
+the order bound by considering the empty walk.
+\end{proof}
+
+\section{Cycles with separated vertices}
+
+Write $D=\cB-\cB$, $E=D+D+D$. Call a subset of $G$ separated
+if no two different vertices have difference in $E$.
+We have $|E|\le147$. Indeed formal differences of triples from
+a four-element set have coefficient sum zero. After cancellation,
+the positive coefficient sum is $0,1,2$ or $3$, giving at most
+$1,12,42,92$ vectors respectively. For a positive sum $k$ the
+count is
+\[
+ \sum_{\substack{r,s\ge1\\r+s\le4}}
+  \binom4r\binom{4-r}{s}
+  \binom{k-1}{r-1}\binom{k-1}{s-1},
+\]
+by choosing the two disjoint supports and the compositions of $k$.
+
+\begin{lemma}\label{lem:cycle}
+Suppose an equivalence relation on $G$ is preserved by all
+translations. Suppose also that all vertices of any separated
+cyclic list are equivalent whenever every consecutive difference,
+including the last to first, has the form
+\[
+               km+b_j,\qquad 1\le k\le K-4,\qquad 0\le j\le3 .
+\]
+Then the relation has only one class.
+\end{lemma}
+\begin{proof}
+Put $J=442=3\cdot147+1$, so $3J-2=K-4$.
+Write $L$ for the order of $m$, greater than $K$.
+Identify a coset of $\langle m\rangle$ with a circle of $L$
+integer positions in steps of $m$. In disjoint blocks of $J$
+consecutive positions, on one or several such circles, we can
+select one vertex per block so the selected set is separated.
+Indeed process the blocks successively. For each forbidden
+difference the translate of the current block meets at most two
+of the previous blocks, since it has their common length.
+Thus at most two positions per difference are ruled out.
+We can even prescribe two adjacent alternatives in the very first
+block and choose the remaining points compatible with both,
+since this rules out at most three positions per difference.
+
+On one circle take $\lfloor L/J\rfloor$ consecutive blocks
+and use the last observation. Either choice in the first block
+gives a separated cyclic list with steps $km$, $1\le k\le3J-2$,
+since there are fewer than $J$ unused positions at the end.
+The two lists share vertices. Thus two adjacent alternatives
+are equivalent, proving equivalence throughout each coset.
+
+Fix $j>0$. Let $d$ be the order of $b_j$ modulo
+$\langle m\rangle$, and suppose $d>1$. Choose
+\[
+          dJ\le P<dJ+L,\qquad Pm=-d b_j .
+\]
+Write $P=\sum_{s=0}^{d-1}P_s$ with the $P_s$ differing by at
+most one. Then $J\le P_s\le L$ since $d\ge2$ and $L>3J$.
+In coset $s b_j+\langle m\rangle$ start at
+\[
+            s b_j+\left(\sum_{t<s}P_t\right)m
+\]
+and take $\lfloor P_s/J\rfloor$ consecutive blocks of size $J$.
+These blocks are disjoint. Make a separated selection and traverse
+the blocks in the indicated order. Within a coset the gaps are
+$km$ with $1\le k\le2J-1$, and between cosets they are
+$b_j+km$ with $1\le k\le3J-2$. The last transition has the
+same form by the identity for $P$. This proves equivalence
+across the shift $b_j$ as well, using translation invariance
+and equivalence within each coset. The $b_j$ generate $G$.
+\end{proof}
+
+\section{Local character calculations}
+
+Use lists of length $e$ over $\overline{\F}_2$ with convention
+$Z_{x+e}=Z_x^2$, and similarly for $W$. A site can denote
+an element of $G$ or its lift in $[0,e-1]$. In the arguments
+of list entries all signed offsets are integer offsets, with
+negative indices interpreted on geometric points using unique
+square roots. Put
+\[
+ P_x=(1,Z_x,1+W_x,Z_x+W_x)
+\]
+and let $\V$ be the affine scheme given by
+\begin{equation}\label{eq:rows}
+       \sum_{d=1}^4\prod_{i=0}^3 P_{x+u_i,d}=0
+                 \qquad(0\le x<e).
+\end{equation}
+The shift $\D$ appending the square of the first entry of each
+list satisfies $\D^e=\Fr_1$. It is a universal homeomorphism
+and permutes geometric components.
+
+We recall the size criterion of~\cite{prime,three}. If $\V$
+has a geometric component stable under $\D$, on which all
+\[
+       1+Z_x,\qquad 1+\prod_{i=1}^3 Z_{x+u_i}
+\]
+are generically nonzero, and neither $W=0$ nor $W=\one+Z$
+holds identically, then the support in Theorem~\ref{thm:fixed}
+fails APN. Indeed dividing $P_x$ by $1+Z_x$ gives the chart
+$(X_x,1+X_x,Y_x,1+Y_x)$ with $X_x\ne0$, compatibly with
+the shift. Taking the closure of the component in the incidence
+for $X,Y$ gives the component required in
+\cite[Section 2]{three}.
+That proof uses only $u_0=0<u_1<u_2<u_3$, $n>14e+6u_3$
+and $\gcd(n,e)=1$, with primality used there to give this
+coprimality. In particular the smooth Jacobian open before
+removing the translation sections has total compactly supported
+Betti number minus one at most
+$(243/2)^e(144/25)^{u_3}<2^{n/2}$. The twisted trace
+therefore gives a fixed point of $\D^n$ off both sections.
+
+For a separated set $\cA$ call its sites active. Set $W_x=0$
+elsewhere and leave $W_x$ free at active sites. Require all
+$Z_x\ne0$, and take the reduced identity component $T_\cA$
+of the monomial equations
+\begin{equation}\label{eq:torus}
+       C_{w,j}:=\prod_{i\ne j}Z_{w+u_i-u_j}=1
+                     \qquad(w\in\cA,\ 0\le j\le3).
+\end{equation}
+Write $\Sfam_\cA$ for the resulting irreducible family in $Z,W$.
+It belongs to $\V$. Each row meets at most one active site,
+and if it meets $w$ at offset $u_j$, the equation lifted to
+initial site $w-u_j$ reads $W_w(1+C_{w,j})=0$.
+The shift takes $\Sfam_\cA$ to $\Sfam_{\cA-1}$, including
+the specified identity components.
+
+We use $C_{w,j}$ also at inactive $w$. A monomial is identically
+one on $T_\cA$ if and only if its exponent vector in $\Q^e$
+belongs to the rational span of the constraint vectors. This
+follows from Smith normal form after clearing Frobenius roots.
+A coordinate raised to any nonzero integer power in the diagonal
+system is fixed to one on the reduced identity component, even
+if this power is inseparable.
+
+\begin{lemma}\label{lem:non}
+If $v\notin\cA$, none of the four $C_{v,j}$ is identically
+one on $T_\cA$.
+\end{lemma}
+\begin{proof}
+We first choose auxiliary integer labels $\beta_0=0,\beta_1,
+\beta_2,\beta_3$ which are all different and satisfy
+\[
+ \sum_{i=1}^3 r_i\beta_i=0\quad\text{whenever}\quad
+       \sum_{i=1}^3r_i b_i=0\text{ in }G,\qquad
+       r_i\in\Z,\qquad\sum_i|r_i|\le8 .
+\]
+The indicated relations span a space of dimension at most two
+over $\Q$. Otherwise three independent rows have determinant
+of absolute value at most $8^3$ by Hadamard's inequality, and
+$e$ divides this determinant as in Lemma~\ref{lem:step}.
+Their span contains no vector $\mathbf e_i-\mathbf e_j$ for
+$i\ne j$, with $\mathbf e_0=0$. Indeed for a basis of at most
+two of the rows, clear a nonzero maximal minor to express an
+integer multiple of that difference as an integral combination
+of the rows. The multiplier has absolute value at most $8^2$,
+contradicting the order of $b_i-b_j$. Thus the common nullspace
+is contained in none of the six equality hyperplanes. Avoiding
+their union and clearing denominators gives the labels.
+
+Suppose the character of $C_{v,j}$ is in the indicated span.
+The active equations have supports in windows $w+D$, pairwise
+disjoint by separation. Every site of the proposed character
+must be in one of these windows. Its sites have pairwise
+differences in $D$, so they all lie in one window, say $w+D$.
+Indeed meeting two windows would put two active sites at a
+difference in $E$. We may discard the constraints from all
+other windows.
+
+Assign label $\beta_i-\beta_h$ to site $w+b_i-b_h$. This is
+well defined by the relations of length at most four.
+Similarly $v-w\in D-D$ has a well-defined label $\eta$ by
+the relations of length at most eight. Each of the three sites
+$v+b_i-b_j$ has label $\eta+\beta_i-\beta_j$, again by those
+relations. On exponent vectors send the basis element at site
+$x\in[0,e-1]$ in this window to $2^{x/e}X^{\operatorname{label}(x)}$
+in $\R[X,X^{-1}]$. Put
+\[
+       a_h=2^{u_h/e},\qquad G_0=\sum_h a_h X^{\beta_h},
+                 \qquad F_h=X^{-\beta_h}G_0-a_h .
+\]
+The four constraints at $w$ project to nonzero scalar multiples
+of the four $F_h$. Indeed a wrap by $qe$ contributes $2^q$ to
+the exponent, converting $2^{x/e}$ to $2^{(x+qe)/e}$.
+The proposed character projects to a nonzero scalar multiple
+of $X^\eta F_j$.
+
+Subtract the least label, reorder by label and divide the
+weights by the weight at the least label. This changes the $F_h$
+only by a common scalar and reindexing. We may thus use
+\[
+          G_1=1+pX^A+qX^B+rX^C,\qquad 0<A<B<C .
+\]
+The four $F_h$ are linearly independent since their least
+exponents are $A,-A,-B,-C$. If $\eta=0$, only the constraint
+$C_{w,j}$ can occur in the original dependence. The individual
+sites in its support must agree with those in $C_{v,j}$ since
+the three labels are distinct. This forces $v=w$.
+
+Otherwise reduction modulo $G_1$ shows that $X^\eta$ is scalar
+there. It is a unit, so $G_1$ divides $X^{|\eta|}-L$ for
+some nonzero scalar $L$. As $G_1$ has four terms,
+$|\eta|>C$. This is impossible for an interior label of $j$,
+since then the support of $X^\eta F_j$ includes both
+$\eta-\beta_j$ and $\eta+C-\beta_j$ in the shifted labels,
+and must fit in $[-C,C]$.
+
+For the least label we must have $C<|\eta|\le C+A$ by
+the extreme terms $\eta+A,\eta+C$. The quotient of
+$X^{|\eta|}-L$ by $G_1$ has degree at most $A$ and its
+coefficients of degrees $1$ through $A-1$ vanish. The coefficient
+at $A$ in the product therefore forces this quotient to be a
+nonzero multiple of $1-pX^A$. Cancellation at $B$ gives
+$B=2A$ and $q=p^2$, and cancellation at $C$ gives
+$C=3A$ and $r=p^3$. The greatest label reduces to this case
+by replacing $X$ by $X^{-1}$ and $G_1$ by $X^CG_1(X^{-1})/r$.
+In either order the original four weights are in geometric
+progression. Thus $0,u_1,u_2,u_3$ in increasing order are
+in arithmetic progression, contrary to the ratio assumption.
+\end{proof}
+
+\section{Two blocks of the Jacobian}
+
+Give the vertices nonnegative real heights $p(x)$ such that
+\begin{equation}\label{eq:height}
+            p(x)\le u_i+p(x+b_i)\qquad (0\le i\le3).
+\end{equation}
+Call an occurrence tight if equality holds. Every central
+occurrence is tight. For $0\le x<e$ put
+\[
+       s_x=\left\lfloor\frac{x+p(x)}e\right\rfloor .
+\]
+Replace $Z_x,W_x$ by $\widetilde Z_x^{2^{s_x}},
+\widetilde W_x^{2^{s_x}}$ and take the $2^{s_x}$-th root
+of row $x$ in~\eqref{eq:rows}. Indeed if $x+u_i=y+qe$
+with $0\le y<e$, the new Frobenius exponent of this occurrence
+is $q+s_y-s_x\ge0$, so all the new equations are polynomial.
+These changes preserve the underlying spaces up to universal
+homeomorphism. In particular full Jacobian rank in the new
+equations proves uniqueness of the component at the original
+point.
+
+In the new Jacobian retain only entries at tight occurrences,
+which all have new exponent zero. Full row rank of the retained
+matrix implies full row rank of the whole Jacobian. In fact
+every additional nonzero entry strictly increases the fractional
+part of $(x+p(x))/e$ from row to column, whereas the retained
+entries preserve it. In a maximal minor with a retained matching
+the sums of these fractional parts across rows and columns are
+equal. No determinant term using a strict increase can contribute.
+
+Work at the generic point of $\Sfam_\cA$ or at the specialization
+obtained from $\Sfam_{\cA\cup\{v\}}$ by setting $W_v=0$,
+where $v\notin\cA$ and $\cA\cup\{v\}$ is separated. In both
+cases $W_w\ne0$ for $w\in\cA$. Write
+\[
+                 R_w=w-\cB,\qquad R=\bigcup_{w\in\cA}R_w .
+\]
+These are the rows meeting still active sites. The columns
+they can meet have sites in the disjoint windows $w+D$.
+In particular no step from $R_w$ goes directly to a different
+$R_{w'}$.
+
+At any row $x\notin R$ every $Z$ derivative vanishes. Its
+retained $W$ derivative at $y=x+b_j$ is
+\[
+             (1+C_{x+u_j,j})^{2^{-s_x}} .
+\]
+By Lemma~\ref{lem:non} this is nonzero unless $y$ belongs
+to the set defining the torus, respectively $\cA$ or
+$\cA\cup\{v\}$. At $x\in R_w$ with $x+b_j=w$, the $Z$
+derivative at $w$ is zero. Every other retained $Z$ entry,
+say at $y$, equals
+\[
+                 W_{x+u_j}^{2^{-s_x}}/\widetilde Z_y
+\]
+because the product of the other three $Z$ entries in the
+original row is one. This description permits separate rank
+tests on the $Z$ columns for $R$ and the $W$ columns for
+$G\setminus R$.
+
+\begin{lemma}\label{lem:exit}
+Let $p_0$ be any nonnegative heights satisfying~\eqref{eq:height}.
+Leave them unchanged off $R$. For $x\in R$ put
+\[
+             p(x)=\min_{P:x\to y}\bigl(\wt(P)+p_0(y)\bigr),
+\]
+using all directed walks to a first exit $y\notin R$, and
+writing $\wt$ for total cost. Then $p\ge p_0$ satisfies
+\eqref{eq:height}. The retained $Z$ matrix on rows of $R$
+has full row rank.
+\end{lemma}
+
+\begin{proof}
+Exit is possible within four steps by using $m$ throughout,
+since its order exceeds $K$. The inequalities for $p_0$
+give $p\ge p_0$ by summing along the walk. Partitioning by
+first step proves~\eqref{eq:height} on $R$, and off $R$
+the right sides can only have increased.
+
+Fix $w\in\cA$. Choose an optimal exit walk $P$ from $w$ with
+as few steps as possible, ending at $y$. It is tight throughout
+by summing~\eqref{eq:height} with equality between its endpoints.
+Every positive tight step strictly decreases the height. Thus
+$P$ has no repetition and uses at most four steps.
+On rows $R_w$ use the four $Z$ columns
+\[
+                   (R_w\setminus\{w\})\cup\{y\}.
+\]
+Nonzero determinant terms correspond exactly to tight paths
+from $w$ to $y$ with internal vertices in $R_w$. In fact
+the off-diagonal entries in any term give such a path and
+possibly directed cycles, but cycles are excluded by the
+height decrease. The other rows use their central entries.
+
+We prove uniqueness of this path. Any other contributing path
+$Q$ has at most four steps and the same cost. Neither walk can
+use a pair of opposite steps. Deleting both would reduce the
+cost without changing the endpoint, and truncating at the
+first exit could only lower the cost plus $p_0$ at the endpoint,
+by the inequalities for $p_0$. Also, every permutation of the
+steps of either walk has cost plus $p_0(y)$ equal to the
+minimum. Its first exit cannot occur earlier than the number
+of steps in $P$, since truncation would then give a shorter
+optimal exit.
+
+Among the three steps there is at most one opposite pair,
+and none is its own opposite. A step from $w$ exits immediately
+exactly when it has no opposite among the steps. If $P$ uses
+at least two steps, the permutation argument forces every
+step in either walk to belong to the opposite pair. Thus each
+walk consists of repetitions of just one step. Opposite choices
+would force that step to have order at most eight because the
+endpoints agree. For the same choice the costs determine the
+same length and the walks agree.
+
+If $P$ exits in one step, any different path of equal cost to
+the same endpoint would have to be longer. It cannot use that
+first step because of the cost. Its own first step stays in
+$R_w$, so the other two steps form an opposite pair. The path
+therefore repeats one step two to four times. Equality of costs
+contradicts the reduced ratio assumption. This proves uniqueness
+also in this case. The minor has one nonzero term, and disjointness
+of the windows proves the lemma.
+\end{proof}
+
+Taking $p_0=0$ gives full rank at the generic point of each
+$\Sfam_\cA$. Indeed away from $R$ only central $W$ entries
+are retained, and they are nonzero by Lemma~\ref{lem:non}.
+Write $V_\cA$ for the unique geometric component containing
+$\Sfam_\cA$.
+
+\section{Adding one site}
+
+\begin{lemma}\label{lem:add}
+Suppose $\cA\cup\{v\}$ is separated, $v\notin\cA$, and
+\[
+              w-v=km+b_j,\qquad w\in\cA,\qquad
+                   1\le k\le K-4,\qquad 0\le j\le3 .
+\]
+Then $V_\cA=V_{\cA\cup\{v\}}$.
+\end{lemma}
+\begin{proof}
+At the specialized point described above, $W_v=0$ and the
+$Z$ coordinates are generic on $T_{\cA\cup\{v\}}$.
+The point lies in both families, since this torus lies in
+$T_\cA$ by connectedness and the identity. It suffices to
+show uniqueness of its component.
+
+Starting at $v\notin R$, take steps $m$ until the first site
+$r=v+hm\in R$. We have $h\le k$ because $v+km=w-b_j$.
+The terminal site $r$ is not itself active. If it were,
+$r-m$ would belong to $R$, contrary to the first contact.
+Let $\delta(x)$ be the minimum cost from $v$ to $x$ and use
+\[
+                 p_0(x)=\max(0,(h+4)c-\delta(x)).
+\]
+These heights satisfy~\eqref{eq:height} by the triangle
+inequality for minimum cost. By Lemma~\ref{lem:step},
+$\delta(v+im)=ic$ through $0\le i\le h+4$.
+In particular the walk from $v$ to $r$ remains tight after
+the modification of Lemma~\ref{lem:exit}. Indeed continuing
+in step $m$ reaches the first exit from $R$ in at most four
+further steps, tight for $p_0$, so $p(r)=p_0(r)$.
+
+In the retained $W$ matrix on rows $G\setminus R$ use columns
+\[
+                   ((G\setminus R)\setminus\{v\})\cup\{r\}.
+\]
+As before every nonzero determinant term is a tight path from
+$v$ to $r$ and central entries elsewhere. Its cost is exactly
+$p(v)-p(r)=hc$. By Lemma~\ref{lem:step} the only possible path
+is the one just constructed. Each of its steps has a nonzero
+entry by Lemma~\ref{lem:non}, since none of its targets is
+$v$ or an active site. The other central entries are nonzero
+for the same reason. Thus the $W$ minor is invertible. Together
+with Lemma~\ref{lem:exit} this gives full row rank and proves
+the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Define $x\sim y$ when $V_{\{x\}}=V_{\{y\}}$. The relation is
+translation invariant by the action of $\D$. For any separated
+cyclic list as in Lemma~\ref{lem:cycle}, start with one vertex
+and add all its predecessors in reverse cyclic order.
+Lemma~\ref{lem:add} shows that the singleton component equals
+the component for the whole list. Starting from any other
+vertex gives the same component. Lemma~\ref{lem:cycle} now
+shows that all singleton components coincide. Their common
+component is stable under $\D$.
+
+On a singleton family the active $W$ is free, excluding the
+two translation sections. A $Z$ coordinate outside the one
+window is free, and $1+C_{v,0}$ is generically nonzero at
+every inactive site $v$ by Lemma~\ref{lem:non}. Stability
+under $\D$ gives all the indicated nonvanishings on the
+component. The size criterion contradicts APN, proving
+the theorem.
+\end{proof}
+
+\input{stronger}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{prime}
+\emph{Short relations for weight-four APN powers},
+companion draft in \path{quartic-prime/}.
+\bibitem{lines}
+\emph{Weight four with four distinct slopes},
+companion draft in \path{quartic-lines/}.
+\bibitem{three}
+\emph{Three slopes and a fixed rational gap},
+companion draft in \path{quartic-three-slopes/}.
+\bibitem{two}
+\emph{Two slopes in weight four},
+companion draft in \path{quartic-two-slopes/}.
+\bibitem{prog}
+\emph{Four-term progressions in binary APN powers},
+companion draft in \path{quartic-progressions/}.
+\end{thebibliography}
+\end{document}

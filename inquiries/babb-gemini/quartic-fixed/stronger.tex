@@ -1,0 +1,643 @@
+\section{Removing the small ratio alternative}
+
+\begin{theorem}\label{thm:strong}
+Suppose $n>14e+6u_3$ and $\gcd(n,e)=1$. If $S$ is APN, then
+\[
+           e\le 2^{108}
+ \quad\text{or}\quad
+           \min_{0\le i<j\le3}\den((u_j-u_i)/e)\le64 .
+\]
+\end{theorem}
+
+For this theorem assume $e>2^{108}$ and every nonzero pair
+difference has order greater than $64$ in $G$. We no longer
+impose any restriction on ratios. If the $u_i$ form an arithmetic
+progression, use the exclusion for $n>300$ in~\cite{prog}.
+Otherwise Lemma~\ref{lem:non} holds with its proof unchanged.
+In particular we can still use the same irreducible families.
+We first extend the exit argument, then handle ties between
+shortest paths in the other block of the Jacobian.
+
+\subsection{An extra column for an exit tie}
+
+The exit construction of Lemma~\ref{lem:exit} works with any
+of the three steps in place of $m$ for the existence of an
+exit in four steps. Its minor argument has just one possible
+exception. In the final paragraph of that proof the direct
+step could have cost $k d$ and a competing path could repeat
+a step of cost $d$ exactly $k$ times, with $2\le k\le4$.
+The third step $b$ must be opposite to $d$ in $G$. But the
+rows at $w$ have sites $w,w-d,w-kd,w+d$, and $w+2d$ is
+outside this set since $d$ has order greater than $64$.
+So $k=2$, and the exceptional list of positive offsets is
+\begin{equation}\label{eq:exit-tie}
+                      d,\ 2d,\ b=qe-d,\qquad q\ge1 .
+\end{equation}
+
+Call a block $R_w$ deficient if its retained $Z$ matrix
+fails to have rank four. The rows other than $w$ always have
+independent central $Z$ pivots in order of decreasing height.
+Thus in a deficient block the two paths from $w$ to $w+2d$
+just described are tight. There is no tight step $b$ at $w$.
+Indeed it would have a tight continuation to a first exit by
+the minimizing construction. After the first step the next
+cannot be $d$, which would return to $w$, or $2d$, which
+would reach $w+d$ at greater cost than $d$. From $w-2d$
+the steps $d,2d$ would revisit an earlier vertex. The resulting
+path of three steps $b$ to $w-3d$ would be the only path there
+of at most four steps. Its exit minor would be invertible.
+Also there is no tight step $2d$ at $w+d$, since the path
+through $w+d$ to $w+3d$ would give an invertible exit minor.
+To see uniqueness here, any step $b$ would increase the cost
+above $3d$ for a walk of at most four steps reaching $w+3d$,
+using $b=qe-d$ and the order bound. With steps $d,2d$ alone,
+one must avoid the earlier exit at $w+2d$.
+
+Use unwrapped coordinates based at $w$, writing subscripts
+$0,1,2$ for $w,w+d,w+2d$. The two rows at $0,1$ may be
+computed in these coordinates up to a common field automorphism
+since the step between them is tight. Indeed along any tight
+step with $x+u_i=y+ae$ we have $s_y+a=s_x$. The active entries
+in the two rows are respectively $(Z_0,W_0)$ and
+$(Z_0^Q,W_0^Q)$ with $Q=2^q$. Divide the rows by their active
+$W$ entries and add. Their $Z$ entries cancel, since in both
+rows those entries after division are just $1/Z_1,1/Z_2$ at
+the two indicated columns. Their active $W$ entries in the
+Jacobian are zero. Only the $W$ columns at $1,2$ can remain,
+and the entry at $1$ is
+\[
+                 \frac{1+Z_0/Z_1}{W_0}
+                    +\frac{1+Z_0^Q/Z_1}{W_0^Q}\ne0 .
+\]
+Indeed $Z_0$ does not occur in any constraint and $W_0$ is free.
+The same formula follows directly from the four products in
+\eqref{eq:rows}.
+
+Thus after eliminating the $Z$ rows, add a row to the $W$
+test centered at each such $w+d$, with a nonzero central
+entry and at most one further entry, on a tight step $d$.
+Use its central column as well. This proves full rank at
+a generic singleton or any separated family with $p_0=0$,
+since the $W$ matrix so enlarged is triangular in height
+order. Hence $V_\cA$ is again well defined.
+
+If there is a step satisfying the conclusion of
+Lemma~\ref{lem:step}, the proof of Lemma~\ref{lem:add} works
+with these added rows. The first contact $r$ cannot be
+an added center $w+d$. Continuing in the same step from
+$r$ through the first exit was tight. A first contact
+at $w+d$ is impossible for step $d$ as the predecessor
+would be $w$, and step $2d$ cannot satisfy
+Lemma~\ref{lem:step}. Step $b$ would continue by a tight
+step $b$ at $w$, excluded above. The enlarged determinant
+therefore still exchanges distinct columns $v,r$. Any term
+gives a path of the same minimum cost, hence the original
+unique path. Lemma~\ref{lem:cycle} finishes in this case.
+
+\subsection{Arithmetic of tied steps}
+
+Assume from now on that all three steps fail the property
+at $K$ in Lemma~\ref{lem:step}. Put
+\[
+                      H=2^{52},\qquad N=2^{41}.
+\]
+Write the three positive offsets as a positive integer
+times a primitive triple, meaning one with gcd one.
+We will use the following alternatives.
+
+\begin{lemma}\label{lem:small}
+Either all three entries of the primitive triple are at
+most $H$, or the offsets in some order are
+\begin{equation}\label{eq:mixed}
+        hd,\ jd,\ b,\qquad 1\le h<j\le K,\qquad \gcd(h,j)=1,
+              \qquad \gcd(e,d)\le K .
+\end{equation}
+In the second alternative, for every $1\le s\le 2^{40}$,
+a walk of cost at most $sd$ from $0$ to $sd$ in $G$ must
+use only $hd,jd$ and have cost exactly $sd$.
+\end{lemma}
+\begin{proof}
+Choose the matrix $L$ of three replacements as in
+Lemma~\ref{lem:step}. It is singular. If there is no closed
+two-element class with both row sums one in $A$, then all
+rows have sum one and all principal minors of order two
+are positive and at most $K^2$. The primitive triple lies
+in the one-dimensional kernel. Each column of the adjugate
+is an integer multiple of it by primitivity, so the diagonal
+entries of the adjugate bound each primitive coordinate by
+$K^2$.
+
+Otherwise the two mutually replacing offsets have the form
+$hd,jd$ in~\eqref{eq:mixed}, as in Lemma~\ref{lem:step}.
+Put $g=\gcd(e,d)$. The replacement relation for the remaining
+step $b$ gives $g\mid p_b b$ and $\gcd(g,b)=1$, so $g\mid p_b$
+and $g\le K$. In particular the order of $d$ in $G$ is
+$e/g>2^{97}$. This proves the walk assertion when $b$ is
+not used.
+
+If a walk as stated uses $b$, add fewer than $h$ copies of
+$jd$ to make $s$ plus the added multiple of $j$ divisible
+by $h$. This gives a replacement for $p$ copies of $hd$,
+with $p\le 2^{40}+j\le N$. Cancel occurrences of $hd$,
+leaving a positive diagonal coefficient at most $N$ and a
+replacement still using $b$. Use this as the first row of
+a new $L$, use the exact replacement of $h$ copies of $jd$
+by $j$ copies of $hd$ as the second row, and keep the original
+replacement of $b$ as the third. The determinant is again
+divisible by $e$ and bounded between zero and $NK^2<e$.
+
+In the new matrix $A$ any nonempty set of rows of sum one
+closed under outgoing positive entries must contain both
+the first and third indices. Indeed the second points only
+to the first and the first points to the third, while the
+third cannot point only to itself. Such a set exists by
+singularity, and the second row already has sum one. Thus
+all three relations are equalities in cost. If all principal
+minors of order two are nonzero, the adjugate argument gives
+the bound $NK<H$. Otherwise the first and third rows point
+exclusively to one another. Then $b/(hd)$ in lowest terms
+has numerator at most $N$ and denominator at most $K$.
+Clearing that denominator gives a triple proportional to
+$(hd,jd,b)$ with every coordinate at most $NK$. Hence the
+first alternative holds in either case.
+\end{proof}
+
+\section{The determinant along a segment}
+
+We give the common transfer calculation, extending the one
+in~\cite{lines}. In the first alternative of Lemma~\ref{lem:small}
+write the offsets as $hd,jd,ld$ with $1\le h<j<l\le H$,
+$\gcd(h,j,l)=1$, and put $I=\{h,j,l\}$. Here $\gcd(d,e)=1$.
+In the second use~\eqref{eq:mixed} and put $I=\{h,j\}$.
+Set $L=\max I$.
+
+We compare $V_\cA$ with $V_{\cA\cup\{v\}}$ as in
+Lemma~\ref{lem:add}, using the same specialization $W_v=0$.
+Suppose $r$ is the first positive integer with $v+rd\in R$,
+and that
+\begin{equation}\label{eq:segment}
+\begin{array}{ll}
+ r\ge L^2+L,\quad r+4L<e & (|I|=3),\\
+ r\ge 2K^2,\quad r+4L\le 2^{40} & (|I|=2).
+\end{array}
+\end{equation}
+In the case of equal exit costs~\eqref{eq:exit-tie} we will also ensure
+that the terminal site $v+rd$ is not an added center.
+Every integer at least $L^2$ is a sum of steps in $I$.
+Indeed the steps generate all residues modulo $L$ as a
+semigroup. A shortest walk in number of steps to any residue
+uses at most $L-1$ steps, so a sum of at most $(L-1)L$ suffices
+in that residue. Add copies of $L$.
+
+Use minimum costs $\delta$ from $v$ and the heights of
+Lemma~\ref{lem:exit} starting with
+\[
+                 p_0(x)=\max(0,(r+4L)d-\delta(x)).
+\]
+The modification applies also with the extra column
+just given. Every walk from $v$ to $v+rd$ of cost at most
+$rd$ consists of steps from $I$ in units of $d$, summing to $r$.
+This follows in the three-step case by the order of $d$, and
+in the two-step case by Lemma~\ref{lem:small}.
+The same assertion holds with $r$ replaced by any integer
+from $r$ to $r+4L$. Thus from $v+rd$ one can continue in
+steps of $hd$ through a first exit from $R$ within four steps,
+tight for $p_0$. The height at $v+rd$ stays unchanged.
+Every walk with steps in $I$ summing to $r$ is therefore tight,
+by its total cost and the endpoint heights.
+The terminal site is not active. Otherwise $v+(r-h)d$
+would be an earlier row in $R$.
+
+Use all central $W$ columns for the rows of the $W$ test,
+including any added centers, except replace $v$ by $v+rd$.
+Each contributing determinant term is a path of cost $rd$
+and central entries elsewhere. It must use the indicated steps
+and cannot meet $R$ before its end. This applies even with
+added rows, since their only possible noncentral entry is
+a tight step of the original cost. Conversely each walk with
+steps in $I$ summing to $r$ uses the available rows.
+
+In unwrapped coordinates write
+\[
+ Z_s^*=Z_{v+sd},\qquad
+ P_s=\prod_{i\in I}Z_{s+i}^*
+       \begin{cases}
+          1 & (|I|=3),\\
+          Y_s & (|I|=2),
+       \end{cases}
+       \qquad Y_s=Z_{v+sd+b}\quad (|I|=2).
+\]
+For each $0<s<r$ define $F_s$ in decreasing order by
+\begin{equation}\label{eq:transfer}
+ (1+P_s)F_s=\sum_{\substack{i\in I\\s+i\le r}}
+                    (1+Z_s^*P_s/Z_{s+i}^*)F_{s+i},
+                  \qquad F_r=1 .
+\end{equation}
+The denominators are nonzero by Lemma~\ref{lem:non}, since
+these sites are outside $R$ and different from $v$.
+At $s=0$ we have $P_0=1$. Full rank follows if
+\begin{equation}\label{eq:first}
+               \sum_{i\in I}(1+Z_0^*/Z_i^*)F_i\ne0 .
+\end{equation}
+Indeed divide the path expansion of the determinant by the
+product of all central entries other than that at $v$, all
+nonzero. Each internal step contributes its forward entry
+divided by its central entry. Along every path the tightness
+identity $s_y+a=s_x$ for a wrap by $ae$ puts all these
+expressions in unwrapped coordinates up to the same field
+automorphism, given by the initial site $v$. The resulting sum
+is exactly the left side of~\eqref{eq:first}, by the recurrence.
+Positions not reached from zero do not affect this expansion.
+
+\subsection{Three steps}
+
+Take two sites with difference $kd$ for either
+$k=\lfloor e/2\rfloor$ or $k=\lfloor e/2\rfloor-1$.
+For either direction of the comparison let the first site be
+$v$ and the other $v+k'd$, where $k'=k$ or $e-k$. These are
+separated since $E$ uses displacements of at most $3L$ in
+either direction, and $r=k'-L$ satisfies~\eqref{eq:segment}.
+There are no opposite steps here.
+
+Use the integer coordinate $s$ from $-L$ to $k'+L$.
+These sites are distinct. At the source the least coordinates
+of the four constraint supports are
+\[
+                        -L,-j,-h,h ,
+\]
+and at the other site they are the translates by $k'$.
+Thus at $s=0$ or $h<s<r$, $Z_s^*$ is transcendental over the
+later variables in this interval. In fact a rational relation
+on their exponent vectors modulo the constraints, leading at
+$s$, is impossible by the distinct least coordinates of those
+constraints. Independence of characters gives the assertion
+on the torus, also allowing Frobenius roots. This is the
+triangular calculation of~\cite{lines}.
+
+For $h<s<r$, if $F_s=0$, separating the constant and linear
+coefficients in $Z_s^*$ gives
+\begin{equation}\label{eq:zero}
+               \sum_i F_{s+i}=0,\qquad
+               \sum_i F_{s+i}/Z_{s+i}^*=0
+\end{equation}
+over the allowed successors. With one or two successors
+they all vanish, by distinctness of the variables for two
+successors. For three, eliminate $F_{s+h}$ in the second
+equation and multiply by $Z_{s+h}^*$. Its constant and linear
+coefficients in that variable give the same two equations
+for the other two successors. Hence all three vanish.
+Since $r-L$ is a sum of steps, following such a path shows
+$F_L\ne0$.
+
+If~\eqref{eq:first} failed, the same equations would hold
+at zero. Write $U=Z_j^*$ and $V=Z_L^*$, so $Z_h^*=1/(UV)$.
+Eliminate $F_h$ and multiply by $U$ to get
+\[
+             (U^2V+1)F_j+(U^2V+U/V)F_L=0 .
+\]
+Here $F_j$ is affine in $U$ over the field of later variables
+by~\eqref{eq:transfer}, and $F_L$ lies in that field.
+The cubic and constant coefficients force $F_j=0$ and then
+$F_L=0$, a contradiction. This proves full rank in both
+directions, so the two singleton components agree. Using
+the two consecutive choices of $k$ gives equivalence under
+translation by $d$, which generates $G$. As at the end of
+Theorem~\ref{thm:fixed}, a stable component contradicts APN.
+
+\subsection{Two steps}
+
+Here is a sufficient condition for~\eqref{eq:first}.
+For each $0\le s<r$, with at most one exception $0<\sigma<r$,
+consider the field generated by the symbols
+\[
+                 Z_t^*\ (s\le t\le r+j),\qquad
+                 Y_t\ (s\le t<r)
+\]
+on the torus. Suppose there is a derivation such that
+\begin{equation}\label{eq:diff}
+ \partial_s Z_s^*=1,\qquad
+ \partial_s Z_t^*=0\quad(t>s),\qquad
+ \partial_s Y_t=0\quad(t\ge s).
+\end{equation}
+The derivations are on this indicated field, or on a larger
+field containing the symbols with the same prescriptions.
+One must not take a perfect closure before differentiating.
+Suppose also that the two successors have distinct $Z^*$ values
+when both are present, and that any exception has
+$\sigma+j+j^2\le r$.
+
+Indeed if $F_s=0$ at a nonexceptional interior site,
+differentiating~\eqref{eq:transfer} and then using the equation
+itself gives~\eqref{eq:zero}, since all later expressions
+are killed and $P_s\ne0$. Failure of~\eqref{eq:first} gives
+the same result at zero. With at most two successors all their
+$F$ values must vanish. But there is a walk from $0$ to $r$
+avoiding $\sigma$. If needed, take steps avoiding that one
+integer until first exceeding it, then use $r-\sigma-j\ge j^2$
+and the semigroup bound. Along this walk vanishing would
+propagate to $F_r=1$. This contradiction proves the condition
+sufficient.
+
+\section{An additional offset in the two-step case}
+
+Assume the second alternative of Lemma~\ref{lem:small}.
+Translate the initial site $v$ to zero when writing addresses.
+For the rest of the proof put
+\[
+ T_0=2^{24},\qquad M=2^{32},\qquad T_1=4M .
+\]
+Call a relation local if
+\begin{equation}\label{eq:local}
+             a b=P d\bmod e,\qquad a=1,2,\qquad |P|\le M .
+\end{equation}
+If one exists choose $a$ least and use $T=T_1$. Otherwise
+use $T=T_0$. Replace the forbidden set $E$ in the selection
+argument by the symmetric set
+\[
+           E_T=E\ \cup\
+            \{\,\mu b+td:\mu=-1,0,1,\quad |t|\le T\,\}.
+\]
+Its size is at most $6T+150$. Use the proof of
+Lemma~\ref{lem:cycle} with $d$ in place of $m$, with
+$J'=3(6T+150)+1$ in place of $J$, and with the only
+additional generator $b$, since $d,b$ generate $G$.
+The order of $d$ exceeds $2^{97}>3J'$. Thus to deduce that
+all singleton components coincide, it suffices to compare
+$V_\cA$ and $V_{\cA\cup\{v\}}$ whenever this union is
+separated with the larger forbidden set and
+\[
+        w-v=kd\quad\text{or}\quad w-v=b+kd
+        \qquad (w\in\cA,\ 1\le k\le 3J'-2<55T).
+\]
+
+The first positive $r$ with $v+rd\in R$ satisfies
+\[
+             T-j<r\le k<55T,\qquad r+4j<2^{40}.
+\]
+Indeed a row at index $s$ meets an active site only at
+positions $sd,(s+h)d,(s+j)d,b+sd$ relative to $v$.
+The asserted bounds follow from separation and the row at
+index $k$. Hence~\eqref{eq:segment} holds. A terminal site
+cannot be one of the added centers of~\eqref{eq:exit-tie}.
+In this case the two steps $hd,jd$ must be the two with
+cost ratio two and the remaining step must be their smaller
+one's opposite. To see this, these two steps cannot be opposite
+by the order of $d$, and if they are the opposite step and
+the double step, their residues would give a relation
+$(h+2j)d=0$ or $(j+2h)d=0$, also impossible.
+Thus $h=1,j=2$ and the row three steps before an added center
+already belongs to $R$.
+
+We verify~\eqref{eq:diff} and the accompanying conditions
+case by case. For brevity write $Z_s$ for $Z_s^*$ in this
+section only. The word window continues to mean the set of
+sites of constraints at one active site, together with that
+site. Windows are disjoint. A window disjoint from the
+displayed variables can be omitted. In using a projection of
+the torus to some coordinates we retain exactly the rational
+character relations on those coordinates, by the identity
+component criterion above. In particular an equation with a
+private variable can be discarded if that variable is outside
+the projection. All calculations with unwrapped addresses
+use the indicated Frobenius powers on characters.
+
+\subsection{No local relation}
+
+Consider addresses
+\[
+                       \mu b+td,\qquad -3j\le t\le r+4j .
+\]
+For any fixed $\mu$ they are distinct. Two such lists whose
+$\mu$ differ by one or two are disjoint, since
+$r+7j<55T_0+7K<M$. The symbols $Z_t,Y_t$ use lists $0,1$
+respectively. A window meeting those symbols must have its
+active site on a list $\mu=-1,0,1,2$ at a coordinate
+$-j\le t\le r+2j$, since a window uses differences of the
+four offsets.
+
+An active site on list $0$ or $1$ in this range is either
+the source or has $t> T$ and lies at or beyond the first
+contact. For list $0$ the first row of the horizontal
+segment it could meet is at $t-j$, so $t-j\ge r$.
+For list $1$ its first row is at $t$, so $t\ge r$.
+The same lists cannot represent a site of lists $-1,2$
+in these ranges.
+
+At the source the three equations omitting one of the offsets
+$0,hd,jd$ determine $Y_0,Y_{-h},Y_{-j}$ respectively.
+Of these only $Y_0=1/(Z_hZ_j)$ occurs in the field of the
+transfer calculation. At any other active site on list $0$
+the three analogous $Y$ indices are all at least $r$.
+The fourth equation uses only list $-1$.
+At an active site on list $1$ the same three equations solve
+for three distinct entries of list $2$, and the fourth imposes
+$Z_t Z_{t+h}Z_{t+j}=1$ with $t\ge r$.
+
+For a site on list $-1$ the three equations omitting a
+horizontal offset each use two variables from list $-1$,
+and one from list $0$. Their projections on list $-1$ are
+independent. Their edges have endpoint pairs
+\[
+       (t+h,t+j),\qquad(t-h,t+j-h),\qquad(t-j,t+h-j).
+\]
+The first has the private endpoint $t+j$, the last has the
+private endpoint $t-j$, and the middle is nonempty.
+Thus these equations impose no condition on the transfer
+variables. The fourth equation uses list $-2$, which can
+coincide locally with list $1$ but not with $0$ or $-1$.
+It therefore constrains at most the $Y$ variables.
+If an active site is on list $2$ and also on list $-1$
+in the stated range, use this same analysis. Otherwise its
+equation omitting $b$ uses only list $1$. Any meeting with
+list $0$ in its other three equations would be through a
+list $3$ entry. Such a meeting gives a representation of the
+active site on list $-1$ in the stated range, already covered.
+The remaining equations here do not involve $Z$.
+
+Consequently the $Z_s$ for $0\le s<r$ are independent of
+one another, the later $Z$ symbols and all the indicated
+$Y_t$ except $Y_0$. Indeed the equation defining $Y_0$ is
+in the source window, disjoint from all other constraints.
+Differentiating in $Z_s$ gives~\eqref{eq:diff}, including at
+$s=0$, since $Y_0$ is independent of $Z_0$. This also
+distinguishes each pair $Z_{s+h},Z_{s+j}$ for $s+j\le r$
+by differentiating in the earlier variable. There is no
+exceptional site.
+
+\subsection{Local relations and unwrapped coordinates}
+
+Suppose now~\eqref{eq:local} holds. Write
+\[
+                   ab=Pd+qe,\qquad Q=2^q,\qquad\theta=P/a .
+\]
+Here $P\ne0$ and $\theta\notin\{h,j\}$ by the order conditions
+on differences. We have $q>0$ since this is immediate for
+$P<0$, and for $P>0$ a nonpositive $q$ would give a walk
+using $a$ copies of $b$ contradicting Lemma~\ref{lem:small}
+at $s=P$.
+
+When $a=1$, use one list $Z_t$, with $Y_t=Z_{t+P}^Q$ on
+geometric points. When $a=2$, use two lists $Z_t,Y_t$.
+Thus an entry at address $2b+td$ is $Z_{t+P}^Q$,
+and one at $-b+td$ is $Y_{t-P}^{1/Q}$. These lists are
+disjoint throughout the local calculation. More explicitly
+take $-4M\le t\le r+4M$. A coincidence in one list is
+impossible by the order of $d$. A coincidence between two
+lists would give $b=\nu d$ in $G$ with $|\nu|\le r+8M$.
+Then $P=2\nu$ as integers, again by the order of $d$, which
+contradicts minimality of $a$.
+
+Only the source and the site met at the terminal row can
+have windows meeting the symbols of~\eqref{eq:diff} and
+the transfer calculation. For $a=1$ a meeting puts the
+active site on the same list at $-2M-j\le t\le r+2M+2j$.
+For $a=2$ it places the site on one of the two lists in
+this range, since adding a difference of offsets and reducing
+a coefficient $-1$ or $2$ of $b$ costs at most $M$ in the
+index. A site other than the source in this range has $t>T$
+by separation, and $t\ge r$ by first contact because a row
+at $t$ reaches either list there. The interval from $r$ to
+$r+2M+2j$ has length less than $T$, so at most one such site
+occurs. It exists since a terminal meeting puts its site at
+most $M+j$ past $r$ in these lists. The two full windows
+fit in the enlarged range just specified.
+
+\subsection{Positive local displacement}
+
+If $P>0$ give the variables $Z_t$ labels $t$, and $Y_t$
+labels $t+\theta$. For $a=1$ this agrees with the coordinate
+of the site raised to the indicated power. The four slots
+of a row use the four different displacements $0,h,j,\theta$
+in these labels. Write $m_0=\min(h,\theta)$. At a site of
+label $u$ the least labels of the four constraints are
+\[
+                    u-h,\quad u-j,\quad u-\theta,\quad u+m_0 .
+\]
+They are all distinct within one window and across the two
+windows. Every least label has exactly one site in its row.
+Thus any $Z_s$ that is not such a starting variable is
+transcendental over the later labels, by the same rational
+character argument as for three steps. This still holds if
+an unrelated variable in the other list has the same label,
+since only the actual starting variable can lead the relation.
+
+At the source only the variable of label $m_0$ can be an
+exception in $[0,r)$. In the terminal window each starting
+variable from a negative displacement is at one of the row
+centers meeting its site. None of these can be a $Z_s$ for
+$0\le s<r$ by first contact. The positive displacement gives
+a label strictly beyond $r$. Indeed the terminal site itself
+has label at least $r$.
+
+This proves~\eqref{eq:diff} with at most the stated exception,
+by differentiating a transcendental variable over the field
+of later labels. Here it suffices to take the derivation of the
+subfield generated by that variable and later symbols, since
+only that subfield occurs at this stage of the recurrence.
+Every required $Y_t$ is strictly later than $s$ for $t\ge s$.
+For $s+j\le r$, the two successor variables are distinct
+by independence at $s+h$, unless $s=0$ and $m_0=h$.
+In that case $Z_h Z_jY_0=1$ and $Z_j,Y_0$ are algebraically
+independent, since neither starts a constraint. The exception
+has $m_0\le h$ and hence satisfies the required bound.
+
+\subsection{Negative local displacement with two lists}
+
+Let $P=-l<0$ and $a=2$. At any site on list $0$ of coordinate
+$t$ the equations are
+\begin{align*}
+ Z_{t+h} Z_{t+j}Y_t&=1,&
+ Z_{t-h} Z_{t+j-h}Y_{t-h}&=1,\\
+ Z_{t-j} Z_{t+h-j}Y_{t-j}&=1,&
+ Y_{t+l}Y_{t+l+h}Y_{t+l+j}&=1 .
+\end{align*}
+The last equation is obtained by clearing a common Frobenius
+root. At the source these equations solve for $Y_0,Y_{-h},
+Y_{-j}$, with just one more condition involving positive
+$Y$ indices alone. At a terminal site on list $0$ we have
+$t-j=r$, so the $Y$ indices there are at least $r$ and can be
+solved for without conditioning any transfer symbol.
+
+For a terminal site on list $1$ we have $t=r$ and the equations
+are
+\begin{align*}
+ Y_{t+h} Y_{t+j}Z_{t-l}^Q&=1,&
+ Y_{t-h} Y_{t+j-h}Z_{t-h-l}^Q&=1,\\
+ Y_{t-j} Y_{t+h-j}Z_{t-j-l}^Q&=1,&
+ Z_t Z_{t+h} Z_{t+j}&=1 .
+\end{align*}
+The first three can be solved for $Y_{t-h}$ and then
+$Y_{t+j},Y_{t-j}$. In particular all $Z$ symbols before
+$r$ occur there only by $Q$th powers. The fourth equation
+uses $Z$ indices at least $r$.
+These descriptions give~\eqref{eq:diff} without an exception.
+Indeed each $Z_s$ for $s<r$ is a free variable, and the
+only $Y$ symbol in the recurrence that can see a nonzero
+derivative in such a variable is $Y_0=1/(Z_hZ_j)$.
+Its derivative is zero for $s=0$. The earlier successor
+therefore again distinguishes any two successors.
+
+\subsection{Negative local displacement with one list}
+
+Let $P=-l<0$ and $a=1$. Now $Y_t=Z_{t-l}^Q$.
+At a site of coordinate $t$ the four constraints are
+\begin{align}
+ Z_{t+h}Z_{t+j}Z_{t-l}^Q&=1,&
+ Z_{t-h}Z_{t+j-h}Z_{t-h-l}^Q&=1,\nonumber\\
+ Z_{t-j}Z_{t+h-j}Z_{t-j-l}^Q&=1,&
+ Z_{t+l}Z_{t+l+h}Z_{t+l+j}&=1 .\label{eq:negative}
+\end{align}
+At the source the first three constraints have distinct least
+coordinates $-l,-h-l,-j-l$. Discard the latter two by
+projection, since their pivots are below $-l$. For the
+first replace $Y_0$ by $1/(Z_hZ_j)$ and omit $Z_{-l}$,
+which occurs nowhere else in the projected calculation.
+The last constraint solves for
+\[
+                       Z_l=1/(Z_{l+h}Z_{l+j}) .
+\]
+This gives one exceptional coordinate $\sigma=l$.
+
+At the terminal site $t=r+j$, all occurrences before $r$ in
+\eqref{eq:negative} are raised to the $Q$th power. Choose
+the four columns
+\[
+                      t-j,\quad t-h,\quad t+h,\quad t+l+j .
+\]
+Their exponent minor is odd. Indeed the first three equations
+in reverse order give an upper triangular matrix with diagonal
+one modulo two on the first three columns, and have zero in
+the last column. The fourth equation has one in that column.
+This odd minor is essential. It allows us to extend derivations
+of the remaining independent coordinates while differentiating
+the four equations. In detail, the remaining coordinates are
+independent on the torus by rational independence of the four
+pivot columns. The pivot variables are algebraic and separable
+over their field by applying the adjugate of the minor to
+the monomial equations, giving an odd power for each.
+For the derivative in $Z_s$ at $s<r$, $s\ne l$, logarithmic
+differentiation now gives zero on all four terminal pivots
+because $Q$ is even.
+
+Take the independent coordinates in this unwrapped system,
+including the negative indices strictly above $-l$.
+The discarded source pivots need never be adjoined.
+Then~\eqref{eq:diff} follows, since all $Y_t$ with $t>0$
+are $Q$th powers and $Z_l$ depends only on higher indices.
+For two successors with $s+j\le r$ we can differentiate at
+$s+h$, unless $s+h=l$. In that case $Z_l$ is the reciprocal
+product displayed above, and $Z_{s+j}=Z_{l+j-h}$ is a free
+coordinate. Equality would give an impossible monomial
+relation on free coordinates, even if $l+j-h=l+h$.
+All three indices above $l$ involved here lie far below the
+terminal window since $r>T_1-j$. This also gives
+$l+j+j^2\le r$, completing the transfer test.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:strong}]
+In every case the comparison gives full rank and identifies
+the relevant components. In the two-step case the enlarged
+forbidden set and the cycle argument give a common singleton
+component, just as in the three-step case. The nonvanishings
+and the size test used at the end of
+Theorem~\ref{thm:fixed} give the same contradiction.
+\end{proof}
