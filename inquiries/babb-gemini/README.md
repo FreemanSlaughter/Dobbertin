@@ -6,13 +6,14 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | --- | --- | --- | --- |
 | Odd offsets for every fractional Frobenius order, all derivative moments and rank comparison | [PDF](offset-all-odd/offset.pdf) | [Proof and checks](offset-all-odd/) | 346 witnesses and 28 APN cases |
 | Positive odd moving coefficients at half Frobenius, including the two Welch components | [PDF](half-frobenius/half.pdf) | [Proof and checks](half-frobenius/) | 315 witnesses and 36 APN cases |
+| Positive odd half-Frobenius binomials with both coefficients at least three | [PDF](binomial-families/positive.pdf) | [Proof and checks](binomial-families/) | 4,916 collisions and 489 APN cases |
 | Signed half-Frobenius binomials with one coefficient of absolute value one | [PDF](binomial-signed/signed.pdf) | [Proof and checks](binomial-signed/) | 1,315 collisions and 138 APN cases |
 | The weight-four product of two Gold exponents in every dimension | [PDF](weight-four-structured/product.pdf) | [Proof and checks](weight-four-structured/) | 194 collisions and 7 rank-900 matrices |
 | Weight-four powers with a bit added to 7 or 13 in every dimension, plus an effective theorem for general fixed non-Gold offsets | [PDF](moving-offset/moving.pdf) | [Proof and checks](moving-offset/) | 737 collisions through degree 171 |
 | Composite ranks, exact secant formulas and cubic-character classification | [PDF](admissible-ranks/ranks.pdf) | [Proof and checks](admissible-ranks/) | 26,305 orbit rows and 7 collisions |
 | Signed rational exponents, exact double fibers and a Poisson limit for growing coefficients | [PDF](signed-ranks/signed.pdf) | [Proof and checks](signed-ranks/) | 3,043 collisions and 529 APN cases |
 
-The two positive half-Frobenius tables with a unit coefficient run through 31. The signed table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
+Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
 The two weight-four papers cover all three proposed structured families. In degrees at least 14 their only APN case is a rotation of 57, attained by adding a bit at position n−3 to 7 when 3 does not divide n. The moving-offset appendix extends the exclusion to every fixed odd non-Gold coefficient greater than one, with an explicit bound and a finite test for surviving signed shifts.
 

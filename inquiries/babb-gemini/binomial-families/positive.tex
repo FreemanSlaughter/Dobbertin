@@ -1,0 +1,1140 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Positive binomials in the square root of Frobenius}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Positive binomials in the square root of Frobenius}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lo}{\mathcal L}
+\newcommand{\ordtwo}[1]{2^{v_2(#1)}}
+\begin{document}
+{\huge\bfseries\color{ink} Positive binomials in the square root of Frobenius\par}
+\vspace{5pt}
+{\large\color{teal} Collision surfaces for two odd coefficients greater than one\par}
+\vspace{4pt}
+
+\section{Statement}
+
+Fix odd integers $a,b\ge3$, with no coprimality conditions.
+For odd $n\ge3$ put $q=2^n$, $\sigma=2^{(n+1)/2}$ and $d_n=a+b\sigma$.
+Thus $\sigma^2\equiv2\bmod(q-1)$. A map on $\F_q$ is almost perfect
+nonlinear (APN) if each derivative at a nonzero step has fibers of
+size at most two. For monomials it suffices by scaling to take step one.
+For a degree list $\mathbf d=(d_i)_i$ put
+\[
+ \mathcal B(\mathbf d)=\left(\prod_i d_i\right)
+ \left(1+\sum_{i\le j}(d_i-1)(d_j-1)\right),\qquad
+ B_2=\mathcal B(a+b-1,a+2b-1,5).
+\]
+
+\begin{theorem}\label{thm:main}
+The power $x^{d_n}$ is not APN whenever $q>(B_2-1)^2$.
+The normalized collision surface $U_3$ of~\cite{templates} for
+$\ell=2$, $P(T)=a+bT$, $Q(T)=1$ is geometrically irreducible.
+\end{theorem}
+
+The cases with a coefficient equal to one use different covers.
+For $b=1$ the result on moving offsets in~\cite{offset} applies.
+For $a=1$ the coefficients $b=1,3$ give Gold and Welch, and~\cite{half}
+treats all positive odd $b$. Together these statements single out the two
+positive odd binomials giving APN powers in unbounded odd dimensions.
+No conclusion for arbitrary signed coefficients is needed here.
+
+Our two equations are
+\[
+ \begin{aligned}
+ A(x,z)&=(x+1)^a(z+1)^b+x^az^b,\\
+ B(x,z)&=(x+1)^{2b}(z+1)^a+x^{2b}z^a .
+ \end{aligned}
+\]
+Write $\HH=(A,B)$, $\tau(x,z)=(x+1,z+1)$ and $D(x,z)=(z,x^2)$.
+We have $\HH\tau=\HH$ and $\HH D=D\HH$.
+We study $B$ on a generic level curve of $A$ and on its quotient by
+$\tau$. The main point is to separate quadratic branches over a common
+value. Most branches separate directly by their images in the
+$(A,B)$-plane. In the remaining cases the leading Artin--Schreier
+coefficients on the curve give the separation.
+
+\section{The generic curve and its quotient}
+
+Throughout the geometric argument set $k=\overline{\F}_2$. Use the notation
+\begin{equation}\label{eq:notation}
+ t=\frac{a-1}{2},\quad d=\gcd(a,b),\quad g=\gcd(t,b),\quad
+ P=t/g,\quad R=b/g,\quad Q=2^{v_2(P)},\quad p=P/Q .
+\end{equation}
+Here $P,Q$ without an argument are integers. In particular $p,R$
+are odd and $\gcd(P,R)=1$. Put
+\[
+ \delta=aP-bR,\qquad s=2^{v_2(\delta)},\qquad
+ N=2t(t+1)+b^2-d+1 .
+\]
+We have $\delta\ne0$. Otherwise $b^2=t(2t+1)$, so the two coprime
+factors are odd squares. This would give $2t+1\equiv3\bmod 8$.
+Note that $N$ is odd.
+
+\begin{lemma}\label{lem:curve}
+Take $\alpha$ transcendental over $k$ and
+$K=\overline{k(\alpha)}$. In $\PP^1\times\PP^1$ the curve
+$X$ given by $A=\alpha$ over $K$ is smooth and irreducible of genus
+$2t(b-1)$. The quotient $Y=X/\langle\tau\rangle$ has genus $t(b-1)$.
+The map $B$ induces separable covers of the projective line on $X,Y$
+of degrees $2N,N$, respectively. At least one pole on $X$ has odd
+order. The affine map $\HH$ over $k$ has finite fibers.
+\end{lemma}
+\begin{proof}
+On the open where both coordinates avoid $0,1$, put
+$u=x/(x+1)$ and $v=z/(z+1)$. There
+\[
+ A=\frac{1+u^av^b}{(1+u)^a(1+v)^b},\qquad
+ B=\frac{1+u^{2b}v^a}{(1+u)^{2b}(1+v)^a}.
+\]
+The equations $A_x=A_z=0$ give $u^{a-1}v^b=u^av^{b-1}=1$,
+hence $u=v$ and $u^{a+b-1}=1$. These are constant points and
+miss the level $\alpha$. If one coordinate is $0$ or $1$, the
+other is transcendental and $A_x,A_z,B_z$ are all nonzero.
+
+Write $h_j(T)=(T+1)^j+T^j$, of degree $j-1$ with simple roots
+for odd $j>1$. The map $T\mapsto T/(T+1)$ identifies the roots
+with $\mu_j\setminus\{1\}$. At $x=\infty$, $z$ finite, one has
+$h_b(z)=0$. The equation with $w=1/x$ is
+\[
+ (1+w)^a(z+1)^b+z^b=\alpha w^a.
+\]
+Both partials are nonzero at $w=0$, so $z$ changes to first order
+in $w$. The pole order of $B$ is $2b$ unless $h_a(z)=0$, when
+it is $2b-1$ by simplicity and the absence of a linear term in
+$(1+w)^{2b}$. At $z=\infty$, $x$ finite we have $h_a(x)=0$
+and both partials again nonzero. The pole order is $a$ unless
+$h_b(x)=0$, when it is $a-1$ because $(1+1/z)^a$ has a linear
+term and $h_b(x)^2$ changes only to second order.
+At $(\infty,\infty)$, the equation in $w=1/x$ and $w'=1/z$ has
+linear term $w+w'$. The pole order there is $2b+a-1$ since
+$(1+w)^{2b}(1+w')^a+1$ has leading term $w'$.
+
+This proves smoothness. A reducible smooth divisor of bidegree $(a,b)$
+would have disjoint components. Intersection of bidegrees $(i,j)$ and
+$(i',j')$ is $ij'+i'j$, so this is impossible for $a,b>0$.
+Adjunction gives the stated genus of $X$.
+The boundary calculation holds even on replacing $\alpha$ by a
+constant. A positive-dimensional affine fiber would contain a curve
+whose projective closure meets the boundary. There $B$ would have
+a pole on that curve, a contradiction.
+
+The pole orders sum to
+\[
+ (b-1)2b+(a-1)a+2b+a-1-2(d-1)=2N.
+\]
+If $d>1$ there is a pole of order $2b-1$, and otherwise there is
+one of order $a$. In particular $B$ is separable.
+The only fixed point of $\tau$ is $(\infty,\infty)$. Its different
+exponent in $X\to Y$ is two, since $w\mapsto w/(1+w)$ differs
+from $w$ to order two. Here we use the local different formula for
+a totally ramified quadratic extension, equivalently the derivative
+of the minimal polynomial of a uniformizer at that uniformizer.
+Riemann--Hurwitz with the different gives the claimed genus of $Y$.
+The remaining degree assertion follows from $\tau$-invariance.
+\end{proof}
+
+\section{Finite critical curves}
+
+Since $B_x=0$, the critical locus in the affine plane is given by
+$A_xB_z=0$. On the $(u,v)$-open its reduced equations are
+\begin{equation}\label{eq:crit}
+ \cc_0:\quad u^{2t}v^b=1,\qquad
+ \cc_1:\quad u^b v^t=1 .
+\end{equation}
+In $B_z$ the second equation occurs squared. The two curves meet only
+at constant points, since $2t^2-b^2\ne0$. On the generic level of $A$
+the only finite critical points come from~\eqref{eq:crit}, by the
+partial derivative checks in Lemma~\ref{lem:curve}. They lie over
+generic points of irreducible components of these curves over $k$
+since $\alpha$ is transcendental.
+
+For $c\in\mu_b$ parametrize $\cc_0$ by
+\[
+ u=r^R,\qquad v=c\,r^{-2P},\qquad T=r^2,\qquad C=c^{1/Q}.
+\]
+These parametrizations are birational onto their components because
+$\gcd(R,2P)=1$. Replacing $r$ by $\eta r$ for $\eta^R=1$ replaces
+$c$ by $\eta^{2P}c$ without changing the point. Thus the $g$ components
+are indexed by $c$ modulo $\mu_R$. Use $c=1$ for the identity class.
+Translation acts by $(r,c)\mapsto(1/r,1/c)$.
+Applying $D$ gives the parametrizations $(c T^{-P},T^R)$ of $\cc_1$,
+birational in $T$.
+
+The two image coordinates on $\cc_0$ are
+\begin{equation}\label{eq:criticalmap}
+ \begin{split}
+ L_c(T)&=(1+T^R)^p(1+C/T^p)^R,\\
+ A_c(T)&=L_c(T)^{-Qg},\\
+ B_c(T)&=\frac{T^{aP}+c^aT^{bR}}
+                 {(T^P+c)^a(1+T^R)^b}.
+ \end{split}
+\end{equation}
+Indeed $1+u^av^b=1+u$ on $\cc_0$. On $\cc_1$ the two coordinates
+are $B_c(T),A_c(T)^2$.
+Call the class of $c$ exceptional if $B_c=L_c^{-j}$ for a positive
+integer $j$, and ordinary otherwise.
+
+\subsection{A field calculation on a parameter line}
+
+\begin{lemma}\label{lem:fields}
+For an ordinary class,
+\[
+ k(A_c,B_c)=
+ \begin{cases}
+  k(T+1/T)&c=1,\\
+  k(T)&c\notin\mu_R.
+ \end{cases}
+\]
+The image of an ordinary component of $\cc_0$ determines its class
+up to inversion. It is distinct from every exceptional image.
+The analogous assertions hold for $\cc_1$.
+No image from $\cc_0$ equals an image from $\cc_1$.
+\end{lemma}
+\begin{proof}
+First work with $E=k(L_c,B_c)\subseteq k(T)$. The two poles of
+$L_c$ are $0,\infty$, each of odd order $pR$. Thus $L_c$ is separable.
+Its zeros consist of the groups
+\[
+ T^R=1 \text{ with multiplicity }p,\qquad
+ T^p=C \text{ with multiplicity }R.
+\]
+The groups are disjoint for $c\notin\mu_R$ and intersect just at
+$1$ for $c=1$.
+
+By L\"uroth's theorem $E=k(j_0)$ for some rational function $j_0$.
+If the two poles lie over distinct places of $E$, each is totally
+ramified with index $D_0=[k(T):E]$ dividing $pR$. Sending the
+two places to zero and infinity shows $E=k(T^{D_0})$. For $c=1$
+the two places agree, since $L_c,B_c$ are invariant under inversion.
+Otherwise the group of scalings by $\mu_{D_0}$ preserves the zero
+groups separately. Their multiplicities distinguish them unless
+$p=R=1$, when $D_0=1$ already. This gives $D_0\mid p,R$, so $D_0=1$.
+
+If the poles lie over one place, take it as the pole of $j_0$.
+The indices above it are equal, giving $D_0=2e$ with $e\mid pR$,
+and $L_c$ is polynomial in $j_0$. For $c\notin\mu_R$ some fiber of
+$j_0$ over a zero of this polynomial meets both zero groups. Otherwise
+each such fiber would have only odd indices and hence even cardinality,
+whereas the first group has odd cardinality $R$.
+For $c=1$ and $e>1$ the fiber through $1$ contains another point,
+since $2e\nmid p+R$ by $\gcd(pR,p+R)=1$. In both situations the
+zero on the $j_0$-line is simple, since its multiplicity divides
+two coprime multiplicities in the fiber. Summing the indices gives
+\[
+ 2e=i p+jR,\qquad i,j\ge1 ,
+\]
+counting $1$ in both groups if present. Factor $e=e_p e_R$ with
+$e_p\mid p$ and $e_R\mid R$. Then $e_R\mid i$ and $e_p\mid j$.
+On dividing by $e$, both summands are positive integers. Each
+equals one, forcing $e_p=p$ and $e_R=R$.
+Thus $E=k(L_c)$, apart from $c=1,e=1$ when $E=k(T+1/T)$.
+
+We record when $B_c\in k(L_c)$ is possible. Every pole of $B_c$
+is a zero of $L_c$, and $B_c$ vanishes at $0,\infty$. Hence such
+a $B_c$ is polynomial in $1/L_c$, with no constant term. At
+infinity the order of $B_c$ is $\min(aP,bR)$, so the lowest
+power of $1/L_c$ must be $j=\min(aP,bR)/(pR)$, an integer.
+Its coefficient is $1$ by the leading terms at infinity for
+$\delta>0$ and at zero for $\delta<0$. Direct multiplication gives
+\begin{equation}\label{eq:ratio}
+ B_c L_c^j=
+ \begin{cases}
+ (T^\delta+c^a)/(T^p+C)^{\delta/p}
+    &\delta>0,\quad j=b/p,\\[2pt]
+ (1+c^a T^{-\delta})/(1+T^R)^{-\delta/R}
+    &\delta<0,\quad j=aQ/R .
+ \end{cases}
+\end{equation}
+If this polynomial in $1/L_c$ is nonconstant, its poles must occur
+at every zero of $L_c$ in proportion to the zero multiplicities.
+For $c\notin\mu_R$ one of the groups is omitted. For $c=1$ and
+$pR>1$, either a zero is omitted or all poles have equal orders
+by~\eqref{eq:ratio}, whereas the order of $L_c$ at $1$ is larger
+than at every other zero. Therefore $B_c=L_c^{-j}$ in those cases.
+For $c=1,pR=1$ we already have $k(L_c)=k(T+1/T)$.
+
+We next pass from $E$ to $k(A_c,B_c)$. For $Q=1$ logarithmic
+differentiation gives $B_c'/B_c=A_c'/A_c\ne0$. For $Q>1$ one gets
+\[
+ \frac{T B_c'}{B_c}=
+ \frac{1+c^{-a}T^{\delta+R}}
+ {(1+c^{-a}T^\delta)(1+T^R)}.
+\]
+If this vanishes identically, $\delta=-R$ and $c^a=1$, so
+$R\mid a$ and~\eqref{eq:ratio} gives an exceptional class.
+Thus for ordinary $c$ the extension $k(T)/k(A_c,B_c)$ is separable
+and the $Q$th root $L_c^g$ of $A_c^{-1}$ belongs to $k(A_c,B_c)$.
+Adjoining $L_c$ is cyclic of odd degree dividing $g$, since all
+$g$th roots of unity are constants.
+
+For $c\notin\mu_R$, an automorphism of $E=k(T)$ in this cyclic
+group preserves both poles individually by odd order. Thus it
+is a scaling, trivial by the zero groups of $L_c$ as before.
+If $p=R=1$, the two distinct zeros are fixed by odd order, giving
+the same conclusion. For $c=1$ write $S=T+1/T$. On the $S$-line
+$L_1$ has its only pole at infinity. For $pR>1$ its zero at $S=0$
+has multiplicity $(p+R)/2$ distinct from $p,R$, so again the
+automorphisms are scalings. For either of $p,R$ larger than one,
+the sum of the corresponding nonzero roots $S=\zeta+\zeta^{-1}$,
+with inverse pairs taken once, is one. It is the sum of all
+nonidentity roots of unity of that order. Hence the scaling is
+trivial. For $p=R=1$, $L_1=S$, $\delta>0$ and
+\[
+ B_1 S^g=\frac{T^\delta+1}{(T+1)^\delta}.
+\]
+For an ordinary class this is nonconstant and differs from one to
+order $s$ at $T=0$, since $\delta>s$. Equivalently this order is $s$
+at $S=\infty$. A scaling preserving this function has order dividing
+$s$, so a scaling of odd order is trivial.
+This proves the asserted fields.
+
+For two ordinary classes with the same image, the normalizations
+identify with matching functions $A_c,B_c$. The point count over
+$A=0$ on the normalization is one for the identity class and two
+otherwise. In the two-point case the isomorphism on parameter lines
+is $T\mapsto\lambda T$ or $T\mapsto\lambda/T$. Composing with
+translation, which inverts $c$, reduces to the scaling case.
+Matching the poles of $A_c$ matches the two zero groups of $L_c$.
+Unless $p=R=1$, we get $\lambda^R=1$ and $C'=\lambda^p C$,
+giving the same class. For $p=R=1$ the unordered zero sets
+$\{1,C\}$ match up to scaling, giving $C'=C$ or $C^{-1}$.
+An exceptional image has multiplicatively dependent $A_c,B_c$.
+For an ordinary class such dependence would force $B_c$ to be a
+power of $L_c$ times a constant, since the gcd of all divisor
+multiplicities of $L_c$ is one. The leading terms at infinity
+for $\delta>0$ or zero for $\delta<0$ would then give an exceptional
+class.
+
+Finally on every $\cc_0$ image the differential of the second
+coordinate on its normalization is nonzero. This was checked
+directly for ordinary classes. In the exceptional case, dividing
+the exponents $Qg,j$ by their gcd gives a monomial parametrization
+whose second exponent is odd, by~\eqref{eq:ratio}. The map
+$(A,B)\mapsto(B,A^2)$ is a universal homeomorphism on the affine plane.
+It preserves distinctions between image curves. On the image after
+this map the second differential vanishes, since the first
+coordinate $B$ is separating and thus the intervening extension
+of function fields, purely inseparable and separable, is trivial.
+This distinguishes the two sets of images.
+\end{proof}
+
+\begin{lemma}\label{lem:exceptional}
+Exceptional classes occur in just the following cases.
+\begin{enumerate}
+\item If $\delta=p s$, then $p\mid g$ and exactly $g/p$ classes
+are exceptional, those with $c^{b/p}=1$.
+\item If $\delta=-R s$, then $R\mid a$ and only the identity
+class is exceptional.
+\end{enumerate}
+In the first case, over a common branch value from the exceptional
+classes, there are at most $M=(g/p)b$ critical points of $Y$.
+In the second case there are at most $M=pR$.
+\end{lemma}
+\begin{proof}
+A constant in~\eqref{eq:ratio} requires respectively
+$\delta/p$ or $-\delta/R$ to be a power of two. Indeed a positive
+integer exponent gives a two-term binomial expansion over $k$
+only for powers of two. If $\delta=p s$ then $p\mid bR$ and
+$p\mid g$ by $\gcd(p,R)=1$. The identity needed is
+$c^a=C^{\delta/p}$, equivalently $C^{Rb/p}=1$. Since $C^b=1$
+and $\gcd(p,R)=1$, this is exactly $c^{b/p}=1$.
+If $\delta=-Rs$, we have $R\mid a$ and need $c^a=1$.
+Since $\gcd(a,g)=1$ this gives exactly the identity class.
+
+At fixed nonzero values of $A_c,B_c$, the number of possible values
+of $L_c$ is at most the odd part of $\gcd(Qg,j)$. This also holds
+on $\cc_1$, since the second coordinate there is squared.
+These odd parts are $g/p$ and one, respectively. The degree of
+$L_c$ is $2pR$, and passing from $r$ to $T$ is bijective on
+geometric points. Multiply by the number of exceptional classes
+and divide by two for the free translation on finite points.
+This gives the stated bounds, since the two types of critical
+curve have distinct images.
+\end{proof}
+
+\section{Local expansions and counts with the different}
+
+For the rest of the geometric argument consider the maps $B:X\to\PP^1$
+and $B:Y\to\PP^1$ over $K$. They have identical local expansions at
+corresponding finite points because $X\to Y$ is unramified there.
+Subscripts on a polynomial denote partial derivatives except that
+$A_{x^i z^j}$ for a higher partial denotes the coefficient of
+$h^i k^j$ in $A(x+h,z+k)$, and likewise for $B$.
+
+\begin{lemma}\label{lem:local}
+At every ordinary finite branch value, $Y$ has just one ramified
+point, of index two. Its different exponent is $2Q$ for $\cc_0$
+and two for $\cc_1$. The same indices and different exponents
+hold at exceptional finite critical points when $Q=1$ or $\delta>0$.
+For all parameters, the contributions to the finite different
+sum on $Y$ from each class, counted before summing over classes
+and with the factor $1/2$ for translation already applied, are
+\begin{equation}\label{eq:counts}
+ 2gPR\quad\text{from $\cc_0$},\qquad
+ \deg B_c\quad\text{from $\cc_1$}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Uniqueness at an ordinary value follows from Lemma~\ref{lem:fields}
+and the parametrizations. The generic $A$-level sees the generic
+point of the relevant image curve, so there are no special
+intersections to consider.
+
+Along a critical point of $\cc_0$, $x$ is a local coordinate,
+$A_z B_z\ne0$, and $dB/dx=B_z A_x/A_z$. The order of $A_x$
+on $X$ equals the intersection multiplicity with the reduced
+critical curve, since the latter has nonzero partial in $v$.
+It is $2Q$ by the inseparable degree of $A_c(r^2)$, the factor
+$L_c$ being separable. Thus the different exponent is $2Q$.
+There are $2gpR$ such points per class before quotienting.
+Along $\cc_1$, use $z$ as coordinate, with $A_x\ne0$. The derivative
+is $B_z$, whose order is twice the intersection multiplicity with
+the reduced critical curve. That multiplicity is the inseparable
+degree of $B_c(T)$. It is one in the individual cases specified
+in the assertion. In general summing multiplicities before the
+quotient gives $\deg B_c$ for this reduced intersection.
+The local different formula $\dd=\ord(dB/dx)$ or $\ord(dB/dz)$
+now gives~\eqref{eq:counts}.
+
+We give the index check explicitly. Write $X_0=x+1$, $Z_0=z+1$.
+Locally, $B_i$ denotes a series coefficient, independent of the Betti bound. At $\cc_0$ use the coefficient of $(\Delta x)^i$ in the
+expansion of $B$ along $X$. Since $A_x=0$,
+\[
+ B_2=B_{x^2}+B_z\,A_{x^2}/A_z .
+\]
+For $\cc_1$ expand instead in $\Delta z$, put
+\[
+ \lambda=\frac{1+u^a v^{b-1}}{1+u^{a-1}v^b},\qquad
+ x_1=A_z/A_x=(X_0/Z_0)\lambda ,
+\]
+and get $B_2=B_{z^2}+B_{x^2}x_1^2$. On the respective critical
+curves these formulas give
+\begin{equation}\label{eq:second}
+\begin{aligned}
+\cc_0:\quad \frac{B_2}{X_0^{2b-2}Z_0^a}
+ &=\begin{cases}
+ \dfrac{(u^2+v)(1+u^{2b-1}v^a)}{u(u+v)}&Q=1,\\[5pt]
+ 1+u^{2b-2}v^a&Q>1,
+ \end{cases}\\[3pt]
+\cc_1:\quad \frac{B_2}{X_0^{2b}Z_0^{a-2}}
+ &=\begin{cases}
+ \dfrac{(u+v)^2(1+u^{2a}v^{2b-1})}
+       {u^2 v(1+u^{a-1}v^b)^2}&Q=1,\\[5pt]
+ (1+v/u^2)\lambda^2&Q>1.
+ \end{cases}
+\end{aligned}
+\end{equation}
+For instance, when $Q=1$, $\binom a2$ is odd and on $\cc_0$ we have
+$A_{x^2}/A_z=(Z_0/X_0^2)(1+1/u)/(1+u/v)$.
+When $Q>1$, $\binom a2$ is even and both $A_{x^2}$ and $B_{z^2}$
+vanish. These give the two rows by clearing denominators.
+For $Q=1$, the potentially constant monomials in the second factors
+have parameter exponents $-(2\delta+R)$ in $r$ and $T$, respectively,
+which are odd. For $Q>1$ the corresponding obstruction is the identity
+$1+c^a T^{-\delta-R}=0$, possible only for an exceptional class
+with $\delta=-R$. The factors $u+v,u^2+v$ are nonzero generically
+on the relevant curves by their parametrizations. Thus in the
+asserted cases $B_2\ne0$, proving index two.
+\end{proof}
+
+\subsection{Degrees on the second critical curve}
+
+Define $h_x=\min(aQ,s)$, $h_z=\min(b,s)$ and $h=\min(aQ+b,s)$.
+Then
+\begin{equation}\label{eq:degrees}
+ \sum_{c\bmod\mu_R}\deg B_c=at+b^2-(g-1)h_x-(d-1)h_z-h .
+\end{equation}
+Here and below the sum runs over representatives in $\mu_b$.
+The denominator in~\eqref{eq:criticalmap} has degree $aP+bR$
+before cancellation, larger than the degree of the numerator.
+At a root $T^R=1$, cancellation requires $(T^P/c)^a=1$.
+This forces $c^{aR}=1$ and thus the identity class because
+$\gcd(a,g)=1$. For $c=1$ there are $d$ such roots, using
+$\gcd(P,R)=1$ and $\gcd(a,R)=d$.
+At a root $T^P=c$, cancellation requires $T^{bR}=1$,
+equivalently $T^b=1$ because $T^{bP}=1$.
+Write $j=\gcd(P,b)$. There are $j$ such roots in a class with
+$c^{b/j}=1$, and no such roots otherwise. Since $j\mid g$,
+there are $g/j$ matching classes. The two root groups meet only
+at $T=1,c=1$. At any canceled point the numerator has multiplicity
+$s$. The denominator has multiplicity $b$ or $aQ$ at a point in
+one group only, and $aQ+b$ at the common point.
+This proves~\eqref{eq:degrees}.
+
+In particular the total finite different sum on $Y$ is
+$2tb+\sum_c\deg B_c$. As a consequence of Riemann--Hurwitz with
+the different, the sum over the poles of $B$ is $N+\rho$, where
+\begin{equation}\label{eq:rho}
+ \rho=-t+(g-1)h_x+(d-1)(h_z-1)+h-2.
+\end{equation}
+This counts the wild contribution at infinity without assigning
+tame indices to wild poles.
+
+\begin{lemma}\label{lem:rho}
+For all the positive odd coefficients under consideration, $3\rho<N$.
+\end{lemma}
+\begin{proof}
+For $Q>1$ we have $s=1$ and $\rho=-t+g-2<0$.
+Let $Q=1$, so $P$ is odd. Since $h\le h_x+h_z$,
+$\rho\le ga+db-t-d-1$. Hence
+\[
+ N-3\rho\ \ge\ 2t(t-3g)+b(b-3d)+5t-3g+2d+4.
+\]
+This is positive if $P\ge3$ and $b/d\ge3$.
+If $b=d$, then $g=1$. For $a\ge3b$ we have $t\ge b+1$ and the
+right side is $2t^2-t+1-2b^2+2b>0$. Otherwise $a=b=2t+1$.
+Then $\delta=-b(t+1)$ gives $s\le t+1$, so $\rho\le2t^2-1$
+and $N=6t^2+4t+1$.
+
+It remains to take $P=1$, $t=g$, $b/d\ge3$. Here $d\mid R$.
+If $R=1$, $\delta=g+1$, $d=1$, and
+$\rho\le g^2-2<N/3$. If $R\ge3$ and $g\ge5$, then
+$b(b-3d)\ge gR^2(g-3)\ge9g(g-3)$. Substitution gives
+$N-3\rho\ge5g^2-25g+2d+4>0$.
+For $g=1$ the displayed lower bound is positive since $b\ge3d$.
+For $g=3$ and $d<R$ one has $d\le R/3$ and
+$b(b-3d)\ge6R^2\ge54$, which suffices. The last possibility
+$g=3,d=R\ge3$ forces $a=7$, $d=7$, $b=21$. Here $\delta=-140$
+gives $s=4$ and~\eqref{eq:rho} gives $\rho=25$, with $N=459$.
+\end{proof}
+
+\section{When every class is exceptional}
+
+Suppose now that there are no ordinary classes. By
+Lemma~\ref{lem:exceptional}, the positive $\delta$ case requires
+$p=1$ and $\delta=s$. If $Q=1$ this says
+$g(2-R^2)+1=s>0$, so $R=1$ and $g+1$ is a power of two.
+If $Q>1$ then $\delta=1$.
+For negative $\delta$ we must have $g=1$ and $\delta=-Rs$.
+Write $a=RU$ for an odd positive integer $U$. From
+$R=UP+s$ and $a=2P+1$ we obtain
+$(2-U^2)P+1=Us$. Thus $U=1$ and $s=P+1$, so $P$ is odd.
+The only remaining cases are the following.
+\begin{center}
+\begin{tabular}{cl}
+\toprule
+I & $a=b=m$ with $m+1$ a power of two,\\
+II & $a=2m+1$, $b=m$ with $m+1$ a power of two,\\
+III & $Q>1$, $P=Q$, $\delta=1$.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{lem:characters}
+In cases I and II, over each finite branch value of $B$ on $Y$,
+the ramified points give pairwise distinct quadratic extensions
+of the completed target field. In case III the same is true over
+each finite branch value from $\cc_1$.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:local} each point in the assertion has a local
+expansion $\beta=B_2 w^2+B_3 w^3+O(w^4)$, with $\beta$ a target
+uniformizer, $w$ a source uniformizer and $B_2B_3\ne0$.
+The quadratic extension has Artin--Schreier equation
+\[
+ Z^2+Z=\frac{E}{\beta},\qquad E=B_2^3/B_3^2 .
+\]
+Indeed the right side differs from
+$(B_2/(B_3w))^2+B_2/(B_3w)$ by a power series soluble under
+$Z\mapsto Z^2+Z$ by Hensel's lemma over $K$. A simple pole
+cannot be of this form in $K((\beta))$. Coincidence of extensions
+would force equality of coefficients, since the sum of two roots
+in a common quadratic extension is invariant under its involution.
+
+We compare the coefficients on $\cc_0$ and $\cc_1$ separately,
+using the common parameter $(u,v)=(r^R,c r^{-2P})$ on $\cc_0$.
+The corresponding point of $\cc_1$ has coordinates $(v,u^2)$.
+Write $J$ for $E/B$ on $\cc_0$ and $K_1$ for the square root
+of $E/B$ at the corresponding point of $\cc_1$. Dividing by
+the branch value $B$ preserves equality over a common nonzero
+value. All the branch values under consideration are nonzero
+because the image coordinates are nonconstant.
+When $Q=1$, the expressions are
+\begin{equation}\label{eq:jk}
+\begin{aligned}
+ J&=\frac{u(u+v)(v+u^2)(1+u^{2b-1}v^a)^3}
+ {(1+u)^2v^2(1+u^{2b}v^{a-1})^2(1+u^{2b}v^a)},\\
+ K_1&=\frac{u(v+u^2)(1+u^{2b-1}v^a)^3}
+ {v(1+u)(1+u^{2b}v^{a-1})(1+u^{2b}v^a)^2}.
+\end{aligned}
+\end{equation}
+For verification, at $\cc_0$ the cubic change of $z$ in $\Delta x$
+on the level of $A$ is
+\[
+ z_3=\frac{A_{x^3}+A_{xz}A_{x^2}/A_z}{A_z}
+ =\frac{Z_0}{X_0^3}\frac{(1+u)(v+u^2)v}{u^2(u+v)^2}.
+\]
+Then $B_3=B_z z_3$. At $\cc_1$, using its own coordinates $u,v$
+before substitution, one has
+\[
+ B_3=B_{z^3}+B_{x^2z}x_1^2
+ =X_0^{2b}Z_0^{a-3}\!
+ \left(\frac{(u+v)(1+u^av^b)}{uv(1+u^{a-1}v^b)}\right)^2.
+\]
+Together with~\eqref{eq:second}, these give~\eqref{eq:jk}.
+When $Q>1$ we use only $\cc_1$, where the cubic coefficient is
+$X_0^{2b}Z_0^{a-3}(1+1/u^2)\lambda^2$ in its own coordinates,
+since $\binom a3$ is even. Thus after substitution
+\begin{equation}\label{eq:klarge}
+ K_1=\frac{(1+u/v)^3(1+u^{2b-2}v^a)}
+ {(1+u)(1+1/v)^2(1+u^{2b}v^{a-1})}.
+\end{equation}
+
+\paragraph{Case I.}
+Here $u=r^m$, $v=r^{1-m}$ and
+$A_c=B_c=(1+u)^{1-m}(1+v)^{-m}$ with $c=1$.
+In~\eqref{eq:jk} one has
+$u^{2b-1}v^a=u^m$ and $u^{2b}v^a=u^{m+1}$.
+For either $L=J$ or $K_1$ the expansions at zero are therefore
+\[
+ L=r^m(1+O(r^m)),\qquad
+ A_c=r^{m(m-1)}(1+r^{m-1}+O(r^m)).
+\]
+The field $k(A_c,L)$ contains an element of order $m$ and
+$L^{m-1}/A_c+1$ of order $m-1$. The place at $r=0$ has
+index one. Since the only zeros of $A_c$ are $0,\infty$,
+which are interchanged by $r\mapsto1/r$ preserving $A_c,L$,
+the degree of $k(r)$ over this field is two. This uses the
+degree formula for places with algebraically closed constants.
+Thus the coefficients distinguish points modulo translation on
+each curve. In using $K_1$ we use that the first image coordinate
+on $\cc_1$ is $B_c=A_c$.
+
+\paragraph{Case II.}
+Here $u=r,v=c/r^2$, $c^m=1$. Put $d_0=\sqrt c$ and
+\[
+ y=\frac{r}{(1+r)(1+r/d_0)}.
+\]
+Then $A_c=B_c=y^{2m}$. To compare generic points with the same
+target, expand near the place $y^{2m}=0$. By translation we may
+take $r$ near zero, since the other zero is at infinity.
+The series $y=r+O(r^2)$ is invertible there.
+For a common parameter $w$ with $w^{2m}=y^{2m}$ the branches
+near zero are labelled by $c$ and $\xi\in\mu_m$ with $y=\xi w$.
+This accounts for all the translated pairs, also on $\cc_1$
+where passing from $r$ to $T=r^2$ preserves geometric points.
+Using~\eqref{eq:jk} gives
+\[
+ J=c^2 y^{-6}\big(1+c^{-1}y^2+c^{-1}y^3+O(y^4)\big),\qquad
+ K_1=c y^{-4}\big(1+y+O(y^2)\big).
+\]
+Indeed in $r$ the parenthesis for $J$ is
+$1+r^2+c^{-1}r^3+O(r^4)$ and $1/r=1/y+1+1/d_0+r/d_0$.
+Equality of the coefficients in degrees $-4,-3$ recovers $\xi$
+for either expression, and the leading coefficient recovers $c$.
+Thus equal rational values at generic points can occur only on
+the same translated pair.
+
+\paragraph{Case III.}
+Take $d_0=c^{1/(2Q)}$, so $d_0^b=1$, and put
+\[
+ y=\frac{r}{(1+r^R)^{1/R}(1+r/d_0)}
+\]
+near $r=0$, using the unique series root with constant term one.
+Here $R\ge3$, since $g(R^2-2Q^2)=Q-1>0$.
+The two image coordinates on $\cc_1$ are $L_c^{-b}$ and
+$L_c^{-2Qg}$. Their equality at two points is equivalent to
+equality of $L_c^{-g}$ since $\gcd(b,2Qg)=g$.
+By~\eqref{eq:criticalmap} this is $y^{2b}$, as $d_0^b=1$.
+Again the poles of $L_c$ are just zero and infinity and translation
+interchanges them. At zero we write $y=\xi w$ with $\xi\in\mu_b$
+for a common $w$. In~\eqref{eq:klarge} we have
+\[
+ K_1=
+ \frac{(1+c^{-1}r^{R+2Q})^3(1+c^a r^{-2R-2})}
+ {(1+r^R)(1+c^{-1}r^{2Q})^2(1+c^{a-1}r^{2Q-2})}.
+\]
+The leading term in $w$ is $c^a\xi^{-2R-2}w^{-2R-2}$.
+After dividing by it, the first odd term has degree $R$ with
+coefficient $\xi^R$. Indeed $(y/r)^{2R+2}$ has only even terms
+and the first odd correction in $r$ comes from $1/(1+r^R)$.
+Substitution of the inverse series $r=y+O(y^2)$ preserves this
+first odd term. Thus equality requires the same $\xi^R$.
+Replacing $r$ by $\eta r$ and $c$ by $\eta^{2Q}c$ with $\eta^R=1$
+changes $\xi$ to $\eta\xi$ without changing the point.
+We can therefore take identical $\xi$. Equality of the leading
+terms now gives identical $c$ since $\gcd(a,b)=1$ by $\delta=1$.
+
+In both series arguments, equality of algebraic functions over the
+generic target would persist after embedding their compositum into
+an algebraic closure of the corresponding Laurent series field.
+All branches there were included by the two places and the invertible
+local series. This proves the claim.
+\end{proof}
+
+\section{Primitivity and the two sheets above a pair}
+
+\begin{proposition}\label{prop:prim}
+The geometric monodromy of $B:Y\to\PP^1$ over $K$ is primitive.
+\end{proposition}
+\begin{proof}
+Otherwise a block system gives a factorization through a smooth
+projective curve $Z$, with degrees $C$ for $Y\to Z$ and
+$A_0$ for $Z\to\PP^1$. Both covers are separable. Since
+$A_0 C=N$ is odd, $A_0,C\ge3$.
+
+If the outer map is unramified over finite values, its different
+over infinity has degree at least $2A_0-2$ by Riemann--Hurwitz.
+In a tower the local different exponent is the inner different
+exponent plus the inner index times the outer different exponent.
+Thus $N+\rho\ge C(2A_0-2)\ge4N/3$, contrary to
+Lemma~\ref{lem:rho}.
+
+Over a finite value where there is a single ramified point of
+index two, ramification of the outer map is impossible. It would
+require $C$ unramified preimages of its ramified point under the
+inner map. The same conclusion holds if every ramified point
+has index two and their quadratic local extensions are pairwise
+distinct. Indeed the $C$ preimages would give the same extension
+of the completed target. This accounts for all ordinary values
+and all finite values in cases I and II.
+
+For any remaining outer ramification over a finite value where
+all indices on $Y$ are one or two, we have $C\le M$ with $M$
+from Lemma~\ref{lem:exceptional}. Indeed all preimages of the
+outer ramified point have inner index one and are ramified on $Y$.
+The only unaccounted case with possibly higher index is
+$\delta=-R$, $Q>1$, $g>1$ and $c=1$. We treat it separately below.
+
+Let $F$ be the sum of different exponents on $Y$ over finite values
+where we have already ruled out outer ramification. Those exponents
+are entirely due to the inner map. Riemann--Hurwitz for the inner
+map gives
+\begin{equation}\label{eq:inner}
+ F\le 2t(b-1)-2+2C .
+\end{equation}
+
+For $\delta=ps$ and $p>1$, the ordinary fraction of classes is
+$1-1/p$. Here $d=1$ since $d\mid\delta$ and $\gcd(a,p)=1$.
+Also $\gcd(P,b)=p$. In the cancellation count for
+\eqref{eq:degrees} only exceptional classes have cancellations.
+By~\eqref{eq:counts} the ordinary contribution is
+\[
+ F\ge(1-1/p)(2tb+at+b^2).
+\]
+This is larger than $2tb+2M$. In fact $M=gb/p\le tb/p$ and
+$(1-1/p)(at+b^2)>4tb/p$ by $p\ge3$ and $at+b^2>2tb$.
+This contradicts~\eqref{eq:inner}.
+In case III we use just $\cc_1$, where $B_c=L_c^{-b}$ has degree
+$2Rb$ for every class. By Lemma~\ref{lem:characters} this gives
+$F\ge2b^2$. Since $R>Q$, $b\ge t+g$ and $M=gb$.
+Again~\eqref{eq:inner} fails.
+
+For $\delta=-Rs$ and $g>1$, there are $g-1$ ordinary classes.
+Here $\gcd(P,b)=1$, since an odd common divisor divides $Rs$
+and is coprime to $R$. Each ordinary class loses just $h_x$ in the
+cancellation count for~\eqref{eq:degrees}. We obtain
+\begin{equation}\label{eq:negdelta}
+ F\ge (1-1/g)2tb+(g-1)(aP+bR-h_x).
+\end{equation}
+If $Q=1$, then $C\le M=pR$ as above.
+Since $bR>aP\ge h_x$, the second term of~\eqref{eq:negdelta}
+exceeds $(g-1)g(2P^2+R^2)/2$. This is greater than
+$2(g+1)PR=2tb/g+2M$ because $\sqrt{2}\,g(g-1)>2(g+1)$
+for $g\ge3$. This contradicts~\eqref{eq:inner}.
+
+Finally suppose $\delta=-R$ and $Q>1$. At each exceptional
+critical point the different exponent on $Y$ is $2Q$.
+For $\cc_0$ this follows from the intersection calculation in
+Lemma~\ref{lem:local}. For $\cc_1$ it follows from
+$B_c=L_c^{-aQ/R}$ with $a/R$ odd. Thus the index is at most
+$2Q+1$, since the different exponent is at least the index
+minus one. Above an outer ramified point the inner index is at
+most $Q$ at every preimage. Consequently $C\le QM=PR$.
+The same comparison with $2(g+1)PR=2tb/g+2QM$ now applies
+to~\eqref{eq:negdelta}. This ends the proof.
+\end{proof}
+
+\begin{proposition}\label{prop:group}
+The geometric monodromy group $G$ of $B:X\to\PP^1$ over $K$
+is transitive on ordered pairs of sheets from different
+translation pairs. If an ordinary class exists, $G$ contains
+all even flips within the $N$ pairs and induces $S_N$ on the pairs.
+\end{proposition}
+\begin{proof}
+First there is no separable quadratic intermediate extension of
+the target field in $K(X)$. Such an extension would be normal and
+hence stable under $\tau$. The induced involution is nontrivial,
+since $K(Y)$ has odd degree over the target. The image of the
+$\tau$-fixed point $(\infty,\infty)$ on the intermediate curve
+would therefore be a ramified point above infinity. This forces
+every pole on $X$ to have even order, contradicting
+Lemma~\ref{lem:curve}.
+
+Choose a finite branch value of $Y$ whose ramified points all
+have index two with distinct quadratic extensions. If an ordinary
+class exists, we take an ordinary value by Lemma~\ref{lem:local}.
+Otherwise Lemma~\ref{lem:characters} supplies such a value.
+The inertia in the splitting field is the Galois group of the
+compositum of the corresponding quadratic extensions, since the
+residue field is algebraically closed. Each ramified point on $Y$
+lifts to two translated points on $X$ with the same extension.
+The corresponding nontrivial character of inertia occurs on
+exactly those two points of $X$.
+
+Use the complex permutation representation on the $2N$ sheets.
+Translation commutes with $G$ and the representation decomposes
+into the constants, the symmetric augmentation space of dimension
+$N-1$, and the antisymmetric space of dimension $N$.
+For sheets $i,j$ interchanged at a chosen ramified point and
+their translates $i',j'$, the chosen inertia character has
+multiplicity one in each of the last two spaces, with respective lines
+\[
+ \mathbb C((e_i+e_{i'})-(e_j+e_{j'})),\qquad
+ \mathbb C((e_i-e_{i'})-(e_j-e_{j'})).
+\]
+Draw an edge between the two pairs and take every $G$-translate.
+The graph on the pairs is connected by Proposition~\ref{prop:prim},
+since otherwise connected components form a nontrivial block system.
+Thus translates of the first line span the symmetric augmentation.
+A vector in the antisymmetric space orthogonal to all translates
+of the second line has coefficients agreeing up to a prescribed
+sign along each edge in the pair-difference basis. This gives a
+space of dimension at most one by connectedness. If it is nonzero,
+it is an invariant line, with a spanning vector taking values
+$1,-1$ on the two members of each pair after rescaling.
+Its level sets would give two blocks and a quadratic intermediate
+extension, already excluded.
+
+Consequently each of these two spaces is irreducible. In a direct
+sum of irreducibles, just one summand can contain the character
+line, and that summand contains its full $G$-span. The three
+constituents have distinct dimensions. Hence the commuting algebra
+has dimension three, which also counts the orbits on ordered pairs
+by constancy of a commuting matrix on each orbit. Two orbits are
+the diagonal and translated diagonal. The third is the one asserted.
+
+For an ordinary value the inertia itself is generated by the double
+transposition $(i\,j)(i'\,j')$. For its conjugates the connected
+graph above the pairs admits a spanning tree. Orient each pair
+along that tree so tree transpositions preserve the orientations.
+Their subgroup gives every permutation of the pairs preserving
+these orientations. If all conjugates preserved them, the graph
+on the $2N$ sheets given by the transposed edges would have two
+connected components, again giving two blocks. Thus some conjugate
+interchanges two pairs reversing their orientations. Composing with
+the ordinary swap of those pairs gives a flip in exactly those two
+pairs. Conjugation and multiplication give every even flip.
+\end{proof}
+
+\section{Incidence surfaces and finite fields}
+
+Take $j=2$, or $j=3$ when an ordinary class exists. In $\A^{2j}$
+use $j$ ordered lists $(x_i,z_i)$ with common $\HH$ value. Impose
+\[
+ \Delta=\prod_{i<r}
+ (x_i+x_r)(x_i+x_r+1)(z_i+z_r)(z_i+z_r+1)\ne0.
+\]
+Write $V_j$ for the resulting variety over $\F_2$.
+The simultaneous shift $D$ acts on it with $D^2=\Fr_1$,
+coordinatewise squaring.
+
+\begin{lemma}\label{lem:incidence}
+The varieties $V_j$ in the stated ranges are geometrically
+irreducible surfaces. The open $U_3$ in Theorem~\ref{thm:main}
+identifies with a nonempty $D$-stable open in $V_2$.
+\end{lemma}
+\begin{proof}
+The calculation over $K(B)$ implies the same transitivity on the
+geometric generic fiber over $k(A,B)$, since the extension of
+constants only restricts monodromy. The generic $\HH$ fiber
+consists of the $2N$ sheets of $X$ and is separable, by
+Lemma~\ref{lem:curve}. For $j=2$, ordered choices from distinct
+translation pairs give a single orbit by Proposition~\ref{prop:group}.
+For $j=3$, the permutation and even-flip assertion suffices since
+$N>3$ and a spare pair absorbs the parity condition.
+
+There can be no coincidence in just one row up to translation for
+generic sheets from distinct pairs. If any such pair agreed up
+to translation in its first row, all such pairs would by transitivity,
+so the first row would have at most two possible values. For each
+of them the equation $A=\alpha$ has at most $b$ possible second
+entries, since each list is generic and the leading coefficient
+$h_a(x)$ is nonzero. But $2N>2b$. For the second row use $2N>2a$
+in the same way. Thus $\Delta$ removes exactly the unwanted generic
+choices. Each component has dimension at least two by the $2(j-1)$
+equations, and has finite fibers over the common target by
+Lemma~\ref{lem:curve}. Hence each dominates and has dimension two.
+The generic orbit proves geometric irreducibility. This also excludes
+any extra components over singular or exceptional fibers.
+
+For $V_2$ take the four columns formed by the first list, its
+translate, the second list and its translate. Restrict to the open
+where all entries are nonzero and where $A_x,B_z$ are nonzero on
+the first list. This is nonempty by genericity. Divide each row by
+its fourth entry. In both rows the four entries sum to zero,
+and so do their images by $(x,z)\mapsto(x^az^b,z^a x^{2b})$,
+since the scaling is common to the columns. They are all distinct
+by $\Delta\ne0$. The slope differences of the first two columns
+before scaling equal $A_x,B_z$, respectively, and scale by
+nonzero factors. These are exactly the defining conditions for
+$U_3$ in~\cite{templates}, with last column $(1,1)$.
+Dividing each normalized row by the sum of its first two entries
+inverts the construction. Both maps commute with $D$.
+\end{proof}
+
+For each $v\in\F_q$, let $r_v$ be the number of unordered pairs
+$\{x,x+1\}$ with $x^{d_n}+(x+1)^{d_n}=v$.
+Put $A_j=\#\Fix(D^n\mid V_j)$ and
+\[
+ \mathbf d_j=\big(
+ \underbrace{a+b-1,\ldots,a+b-1}_{j-1},
+ \underbrace{a+2b-1,\ldots,a+2b-1}_{j-1},
+ 1+2j(j-1)\big),\qquad B_j=\mathcal B(\mathbf d_j).
+\]
+
+\begin{lemma}\label{lem:estimate}
+For the allowed $j$ and odd $n\ge3$,
+\[
+ A_j=2^j j!\sum_{v\in\F_q}\binom{r_v}{j},
+ \qquad |A_j-q|\le(B_j-1)\sqrt q .
+\]
+\end{lemma}
+\begin{proof}
+On a fixed point, $D^{2n}=\Fr_n$ gives entries over $\F_q$, and
+$D^{n+1}=\Fr_{(n+1)/2}$ gives $z_i=x_i^\sigma$.
+Conversely every such list is fixed. Hence the first coordinate
+of $\HH$ is the derivative at one and the second is its $\sigma$th
+power. All second-row inequalities are conjugates of first-row
+inequalities. Selecting $j$ pairs, ordering them and choosing one
+element of each gives the stated formula, including pairs
+containing zero.
+
+For the estimate, add one variable inverting $\Delta$.
+The equation degrees are $\mathbf d_j$ because the top monomials
+cancel in characteristic two. The dimension count gives an affine
+complete intersection of dimension two. For $\mathbb Q_\ell$
+coefficients with $\ell$ an odd prime, its total geometric
+compactly supported Betti number is at most $B_j$. Indeed, put
+$P_0=\prod_{d'\in\mathbf d_j}d'$ and
+$\sum_{i\ge0}H_i z^i=\prod_{d'\in\mathbf d_j}(1-(d'-1)z)^{-1}$.
+The Wan--Zhang complete intersection bound
+\cite[Theorem 4.2.1(ii)]{wan} gives the three terms
+\[
+ P_0,\qquad P_0(H_1-1)+1,\qquad P_0(H_2-H_1+1)-1
+\]
+in the total bound, allowing singularities. In fact for codimension
+$r$ their coefficient in degree $i$ is
+$[z^i](1-z)^{r+i}\prod_{d'}(1-d'z)^{-1}$ before the factor
+$P_0$ and constant correction. Expanding in $z/(1-z)$ gives
+$\sum_{h=0}^i(-1)^{i-h}H_h$. Summation gives $B_j$.
+
+We use the fixed point lemma of~\cite[Section 3]{moore} with
+dimension and shift length two, for $\Psi=D^n=D\Fr_{(n-1)/2}$.
+For clarity, embed the graph of $(1,D)$ in the square of a projective
+compactification over $\F_2$ and take its closure. The shift
+$(x,y)\mapsto(y,\Fr_1 x)$ extends $D$, with square Frobenius.
+It is finite by properness and finite fibers and preserves the
+boundary in both directions. Every positive power of $\Psi$ has
+finitely many fixed points by squaring that power and is contracting
+at them by the positive Frobenius factor. The contracting local
+term theorem~\cite{varsh} for the constant sheaf extended by zero
+gives the fixed point counts as alternating compactly supported
+traces by Lefschetz--Verdier. The top eigenvalue is $q$ by geometric
+irreducibility and generic degree, since $\Psi^2=\Fr_n$ has degree
+$q^2$. For example, remove the closed locus where $A_xB_z$
+vanishes on at least one list. The remaining dense open is smooth
+by the block Jacobian and is preserved in both directions by $D$
+since the two factors are interchanged up to squaring.
+The complement has dimension at most one, so the top cohomology
+is unchanged and pullback there is computed by the generic degree.
+
+In lower degree all conjugates of a nonzero eigenvalue $\lambda$
+have modulus $r_0=2^{nw/4}$ for an integer weight $w\le3$, as
+$\lambda^2$ is a Frobenius eigenvalue~\cite{deligne}.
+Signed multiplicities are Galois invariant by the Vandermonde
+identity on the integer power sums for every positive power.
+If $w=3$, $r_0^2$ is irrational. The monic minimal polynomial
+$f(X)=\sum_{i=0}^u f_iX^i$ satisfies
+$X^u f(r_0^2/X)=f_0 f(X)$ by complex conjugation.
+Thus $f_i\ne0$ requires $r_0^{2i}$ rational, so only even indices
+occur and the conjugate sum vanishes. The remaining lower
+contributions have modulus at most $\sqrt q$ per eigenvalue.
+This proves the estimate.
+\end{proof}
+
+In particular $q>(B_2-1)^2$ gives $A_2>0$, and a nontrivial
+derivative collision follows. This proves Theorem~\ref{thm:main}.
+\hfill$\square$
+
+\begin{corollary}\label{cor:rank}
+Assume at least one ordinary class exists, equivalently the
+coefficients are outside cases I--III. For the binary moment
+rank $W(d_n)=\sum_v(r_v\bmod 2)$ one has
+\[
+ W(d_n)\le\frac q3+
+ \left(\frac{B_2-1}{4}+\frac{B_3-1}{12}\right)\sqrt q.
+\]
+In particular $W(d_n)<0.39q$ for
+$\sqrt q>\frac{300}{17}((B_2-1)/4+(B_3-1)/12)$.
+\end{corollary}
+\begin{proof}
+For an integer $r\ge0$ one has
+$r\bmod2\le r-2\binom r2+4\binom r3$. This is equality through
+$r=3$ and the polynomial increases thereafter.
+Since $\sum_v r_v=q/2$, Lemma~\ref{lem:estimate} gives
+$W(d_n)\le q/2-A_2/4+A_3/12$, proving both inequalities.
+\end{proof}
+
+\clearpage
+\section{A finite classification in every odd dimension}
+
+Write $N_0$ for the least integer with $2^{N_0}>(B_2-1)^2$
+and $N_W$ for the corresponding integer from the last inequality
+of Corollary~\ref{cor:rank}. Each bound applies in odd dimensions
+at least that large. The table gives eight examples.
+Dashes indicate that the rank corollary was not used.
+The last two examples have both ordinary and exceptional classes,
+one for each sign of $\delta$.
+
+\begin{corollary}\label{cor:finite}
+For every pair of odd coefficients $3\le a,b\le31$, and also for
+$(a,b)=(51,35)$, the file \texttt{classifications.csv} gives
+exactly the odd $n\ge3$ for which $x^{a+b\,2^{(n+1)/2}}$ is APN.
+The counts of coefficient pairs giving APN powers in these dimensions are
+\[
+\begin{array}{c|rrrrrrrrr}
+ n&3&5&7&9&11&13&15&17&19\\ \hline
+ \#&96&184&136&46&17&7&1&1&1.
+\end{array}
+\]
+No pair in this finite list gives an APN power in any odd $n\ge21$.
+\end{corollary}
+\begin{center}
+\begin{tabular}{rrrrrrl}
+\toprule
+$a$ & $b$ & $B_2$ & $N_0$ & $N_W$ & Witnesses & APN dimensions\\
+\midrule
+3 & 3 & 30\,800 & 30 & --- & 12 & $5,7$\\
+3 & 5 & 129\,360 & 34 & 55 & 14 & $5,7$\\
+5 & 3 & 86\,800 & 33 & --- & 12 & $3,5,7$\\
+5 & 5 & 275\,940 & 37 & 58 & 15 & $5,7$\\
+7 & 3 & 197\,640 & 36 & --- & 15 & $3,9$\\
+11 & 7 & 2\,705\,040 & 43 & 68 & 18 & $5,7$\\
+21 & 15 & 48\,755\,000 & 52 & 81 & 24 & $5$\\
+51 & 35 & 1\,634\,142\,000 & 62 & 96 & 29 & $5$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Theorem~\ref{thm:main} covers $n\ge N_0$. Below $N_0$ the
+standard-library verifier \texttt{verify.py} checks all $489$ positive
+entries by exhaustive evaluation of one derivative representative
+per translation pair, using the power table of a full multiplicative
+cycle in a verified field. For each of the $4916$ other cases a row
+$(a,b,n,f,x,y)$ of \texttt{witnesses.csv} uses the polynomial basis
+modulo $T^n+f(T)$, in decimal with low bits for low degrees.
+The verifier checks the modulus by the Frobenius and polynomial
+gcd criteria, checks $x+y\notin\F_2$ and evaluates the four powers
+giving equal derivatives. Rows with $x=0$ are allowed.
+The ordered list of triples $(a,b,n)$ is checked for exact coverage.
+\end{proof}
+
+\paragraph{The largest positive dimensions.}
+The endpoint examples have simple explanations. At $n=4k-1$,
+$k\ge2$, setting $a=b=2^k-1$ gives
+\[
+ (a+b\sigma)(1+2^k)=(1+\sigma)(2^{2k}-1)
+ =\sigma^2-1\equiv1\pmod{q-1}.
+\]
+At $n=4k+1$, $k\ge2$, take $a=2^{k+1}-1,b=2^k-1$.
+Then $\sigma\equiv2^{-2k}\bmod(q-1)$ and
+\[
+ (a+b\sigma)(\sigma-1)\equiv2^k\sigma-1
+ \equiv2^{-k}-1\pmod{q-1}.
+\]
+Since $\sigma-1$ is a unit with inverse $\sigma+1$, multiplication
+by $1+2^{-k}$ gives $(a+b\sigma)(1+2^{-k})\equiv1$.
+In both cases the powers are inverse Gold, as $\gcd(k,n)=1$.
+Indeed the Gold derivative has kernel of differences $\F_2$, and
+inversion of a permutation preserves APN by exchanging graph
+coordinates. These specializations include the dimension-$19$ and
+dimension-$17$ entries at $k=5$ and $k=4$, respectively.
+
+\subsection{Reproducing the finite search}
+
+For $n\le19$ the generator compares derivative values directly.
+For larger $n$ choose an input $x$ with derivative value $\alpha$
+and set $\beta=\alpha^\sigma$. Eliminate $Z$ to obtain
+\[
+ R(Y)=\operatorname{Res}_Z(A(Y,Z)+\alpha,\ B(Y,Z)+\beta).
+\]
+The Sylvester determinant has degree at most $a^2+2b^2$ in $Y$
+by homogeneity in the two coefficient lists.
+Replacing $Y$ by $Y+1$ amounts to translating $Z$ by one, so
+$R$ is polynomial in $S=Y^2+Y$ of degree at most
+$(a^2+2b^2-1)/2$. The generator interpolates it from one more
+than this many distinct $S$-values, using the fixed input degrees
+in each resultant evaluation.
+
+In the quadratic algebra $Y^2+Y=S$ we have
+$Y^\sigma=Y+L(S)$ where $L(S)=\sum_{i=0}^{(n-1)/2} S^{2^i}$.
+The polynomials $P_j=Y^j+(Y+1)^j$ satisfy
+$P_0=0$, $P_1=1$ and $P_j=P_{j-1}+S P_{j-2}$. Therefore the
+derivative equation needed in the finite field becomes
+\[
+ \alpha+\sum_{i=0}^b \binom bi P_{a+b-i} L^i=0 .
+\]
+Reduce this expression modulo the interpolated polynomial and take
+the gcd. Remove the known factor at $S=x^2+x$. For multiple
+remaining candidates use the field trace polynomial to retain only
+trace-zero elements of $\F_q$, then split using traces of basis
+multiples. These linear forms separate field elements by nondegeneracy
+of the trace pairing. Recover $Y$ by the half-trace in odd degree and
+check the original equation. No completeness assumption on the search
+algorithm enters Corollary~\ref{cor:finite}.
+
+The verifier also computes the displayed bounds from both coefficient
+formulas, checks local series identities using exact Laurent arithmetic,
+and checks the cancellation counts on a finite grid of parameters.
+These are cross-checks of the unrestricted geometric proof.
+
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents},
+research draft, Section 2.
+\bibitem{half} \emph{Half-Frobenius powers in odd dimension},
+companion draft in \path{inquiries/babb-gemini/half-frobenius/}.
+\bibitem{offset} Companion draft on the offsets $m+2^e$ in
+\path{inquiries/babb-gemini/offset-all-odd/}.
+\bibitem{moore} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/moore-triples}{Moore triples in prime dimension},
+research draft, Section 3.
+\bibitem{varsh} Y. Varshavsky, Lefschetz--Verdier trace formula and
+a generalization of a theorem of Fujiwara, \emph{Geometric and Functional
+Analysis} 17 (2007), 271--319.
+\bibitem{deligne} P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980), 137--252.
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025), Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}
