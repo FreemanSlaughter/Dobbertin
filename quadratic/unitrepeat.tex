@@ -230,9 +230,26 @@ $M+1=3(M-2)/2$, forcing $M=8$, so $m=2,W=4$ since $\log_2 m$
 is odd. This is the same deferred case.
 
 The deferred ratio is $(3+4\theta)/(3+\theta)$. The pair is
-primitive since $A=-23$ and $C=7$ are coprime. Its height is
-$9\sqrt2<1024$ and both absolute norms exceed one, so the
-height census of~\cite{projective} proves stability.
+primitive since $A=-23$ and $C=7$ are coprime. The following
+certificate makes this step independent of the height census.
+In the binary field modulo $X^n+t$, where $t$ and field elements
+are encoded by low-bit-first coefficient vectors, the entries
+$x,y$ give two disjoint pairs in direction one. Their four
+slopes are distinct. The final column is the derivative at both
+arguments for the exponent $d$.
+\[
+\begin{array}{r|r|r|r|r|r}
+ n&t&d&x&y&\text{value}\\\hline
+ 11&5&1837&22&60&1238\\
+ 13&27&2505&48&374&655\\
+ 17&9&113005&336&1186&112628
+\end{array}
+\]
+The complementary-minor bound on the unordered degree
+is $|AC|+2\Delta^2+E^2=324$. The product
+$11\cdot13\cdot17=2431$ therefore gives stability
+by~\cite{periods}. The accompanying script
+\texttt{quadratic-audit/deferred.py} checks the certificate.
 
 \paragraph{The case $b=m+1,W=2$.}
 There is only one critical component of the second kind, since

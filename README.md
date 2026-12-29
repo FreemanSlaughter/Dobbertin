@@ -48,6 +48,8 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Higher fractional shifts](higher/higher.pdf) | 1,452,955 nonstandard classes in orders three through seven | [Files](higher/) |
 | [Shift stability for quadratic ratios](quadratic/quadratic.pdf) | Classification for fixed irrational quadratic ratios with odd constant terms, including the final repeated cases | [Files](quadratic/) |
 | [Fractional coefficients on the moving term](fermat/fermat.pdf) | Stability for 1 + (b/q)√2 with either sign of b and reduced odd denominator q > 1 | [Files](fermat/) |
+| [Quadratic proof audit](quadratic-audit/) | Signed critical fibers, simultaneous specializations and a short independent certificate | [Checks](quadratic-audit/) |
+| [Cyclic grids](grids/grids.pdf) | Two simultaneous specialization tests in every fixed order, including a cubic congruence test | [Files](grids/) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

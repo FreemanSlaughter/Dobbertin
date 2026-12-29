@@ -53,6 +53,8 @@ In [signed.csv](signed.csv), each row gives height, sign, number covered by the 
 
 The first two theorems together cover 3,514,215 of 3,523,020 nonstandard classes through height 1,024. The translated case adds 928. The categories describe the input to further proofs, with no implication of instability.
 
+The [proof audit](../quadratic-audit/) includes degree checks for 2,416 triples, examples with many critical pairs, and a three-witness certificate for the deferred ratio in Section 15.
+
 ## Reproduction
 
 From this directory, keep assertions enabled and run

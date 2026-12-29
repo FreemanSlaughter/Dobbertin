@@ -1,0 +1,638 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Cyclic grids for fractional Frobenius exponents},pdfauthor={Freeman Slaughter}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Cyclic grids for fractional Frobenius exponents}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Gm}{\mathbb G_m}
+\begin{document}
+{\huge\bfseries\color{ink} Cyclic grids for fractional Frobenius exponents\par}
+\vspace{5pt}
+{\large\color{teal} Two tests for a stable secant component in every order\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+We extend the two specializations of~\cite{quadratic} to a cycle of
+arbitrary length. A common family of formal solutions produces a
+permutation action for each edge. To recognize the resulting pairs
+in the original cover we prove uniqueness of a local branch of the
+fiber square along each critical divisor. This also handles critical
+images whose transverse coordinate varies with the other sums.
+A second choice of scales gives independent cyclic rotations
+and a further test in Theorem~\ref{rotations}.
+
+\section{A divisibility test}
+Fix $\ell\ge2$, $\theta=2^{1/\ell}$ and $\OO=\mathbb Z[\theta]$.
+Take $1\le h<\ell$ coprime to $\ell$, $j\ge0$ and put
+\[
+             S=2^j\theta^h,\qquad e=S^\ell=2^{j\ell+h}.
+\]
+Let $C(Z)=\sum_{\nu=0}^{\ell-1}c_\nu Z^\nu$ be an integral polynomial
+of content one with $c_0,c_1$ odd. Take $r\ne0$ even and $q>0$ odd
+with $\gcd(r,q)=1$. Put
+\[
+ R=1+\frac rq C(S),\qquad U=2^{v_2(r)},\qquad
+ d=\gcd(e-1,C(1)).
+\]
+The ratio $R$ is irrational because the powers of $S$ in this range
+are nonzero rational multiples of different members of the power basis.
+
+\begin{theorem}\label{main}
+Suppose
+\begin{equation}\label{condition}
+              \gcd\left(U-1,\frac{d}{\gcd(d,q)}\right)>1 .
+\end{equation}
+Then $R$ has a geometric component of the regular collision space
+preserved by the one-step shift. This also holds for $1/R$.
+\end{theorem}
+
+For example it suffices to have an odd prime dividing $U-1,e-1,C(1)$
+and prime to $q$. For $C(Z)=Z-1$ another sufficient condition is
+$v_2(r)\mid j\ell+h$, $U\ge4$ and $q\mid(e-1)/(U-1)$. At $\ell=2$
+this includes the final family in~\cite{quadratic}.
+
+For a presentation $P/Q$ in $\OO$ with odd constant coefficients,
+use the polynomials in the power basis, and put
+$H=\max(\|P\|_1,\|Q\|_1)$ and
+\[
+   B=\ell+1+3^{9\ell-6}(2H)^{2\ell}(4H+14)^{2\ell}.
+\]
+In dimension $n\ge\ell$ coprime to $\ell$, write
+$\rho=2^{[\ell^{-1}]_n}\bmod (2^n-1)$ with the exponent reduced
+modulo $n$. For any such presentation of a ratio in Theorem~\ref{main},
+the power of exponent $P(\rho)/Q(\rho)$ modulo $2^n-1$ fails to be
+almost perfect nonlinear over $\F_{2^n}$ whenever $Q(\rho)$ is a unit
+and $2^n>B^2$. This follows from the image-torus lifting proposition
+of~\cite{periods} and the fixed-point estimate of~\cite{templates}
+with degrees at most $\ell-1$.
+
+\begin{corollary}\label{classes}
+In every order the test covers a positive lower proportion of the
+presentations with odd constant terms in coefficient boxes
+$\max_i(|P_i|,|Q_i|)\le L$ as $L\to\infty$.
+Here $P_i,Q_i$ denote coefficients. For instance in order three
+it covers
+\[
+ P\equiv 1+4(\theta^2-1),\qquad Q\equiv1\pmod{48\OO}.
+\]
+\end{corollary}
+\begin{proof}
+Choose $h,j$ as above with $u=j\ell+h\ge2$, and a prime $p\mid e-1$.
+Set $U=e$, $b_\nu=j\nu+\lfloor\nu h/\ell\rfloor$ and
+$M=p2^{u+1+\max b_\nu}$. Impose
+\[
+       P\equiv1+U(S-1),\qquad Q\equiv1\pmod{M\OO}.
+\]
+Write $N$ for the signed norm of $Q$, so $N\equiv1\pmod M$ and
+$N/Q\in\OO$ by the adjugate matrix. In particular $N/Q\equiv1$
+modulo $M\OO$. Then
+\[
+          (P-Q)N/Q=U\widetilde C(S)
+\]
+with an integral polynomial of degree below $\ell$ satisfying
+$\widetilde C(Z)\equiv Z-1\pmod{2p}$ coefficientwise. Indeed each
+power $S^\nu$ contributes $2^{b_\nu}$ on a different basis element.
+Removing the content of $\widetilde C$ and reducing the scalar
+fraction gives the required form with two-part $U$ and
+$p\nmid q$, $p\mid C(1)$. The displayed congruences on $P,Q$ have
+limiting proportion $4/M^{2\ell}$ among the indicated presentations.
+The cubic example uses $(h,j,p)=(2,0,3)$. This count concerns
+presentations, without identifying different presentations of one ratio.
+\end{proof}
+
+\section{The quotient and its critical divisors}
+Work over $k=\overline{\F}_2$. Use $P=q+rC(S)$ and $Q=q$.
+For $x\in\Gm^\ell$ set $x_{i+\ell}=x_i^2$, $(Dx)_i=x_{i+1}$.
+The character $x^W$ for $W\in\OO$ uses its power-basis coefficients.
+Write $Y$ for the image torus of the map
+\[
+ x\longmapsto (x^{\theta^i P},x^{\theta^i Q})_{0\le i<\ell}.
+\]
+Its character lattice is $\Lambda=q\OO+C(S)\OO$ by coprimality of
+$r,q$. Projection onto the $Q$ list and the map onto $Y$ from
+the parameter torus are finite \'etale, since their composite is
+the $q$th power map. The shift acts on each list.
+
+For $u,v\in Y$ with all entries of $u+v$ nonzero, set $t=u/v$.
+Quotienting by simultaneous multiplication gives
+\[
+      \Phi(t)=[\mathbf1+t]\in\mathbb T=\Gm^{2\ell}/Y .
+\]
+For a given target list $a$ lifting this class, the ordered pair
+is recovered by $v=a/(\mathbf1+t)$, $u=tv$. Reversal is $t\mapsto t^{-1}$.
+The target with all $Q$ sums one maps to $\mathbb T$ by a finite
+\'etale isogeny, since its kernel identifies with the kernel of the
+$Q$ projection of $Y$. We may therefore work in such a chart.
+No connectedness of the base-changed cover is required.
+
+Write $X_i,1+X_i$ for the two $Q$ entries on this chart. The $X_i$
+are \'etale coordinates on the source. Write $A_i$ for the $P$ sums
+and $r_0=r/U$. Put $W_i=\theta^i C(S)\in\Lambda$ and write
+$L_i(u)=u^{r_0 W_i}$, using characters of $Y$. Then
+\[
+ A_i=L_i(v)^U+X_i\big(L_i(u)+L_i(v)\big)^U,\qquad
+ dA_i=\big(L_i(u)+L_i(v)\big)^U dX_i .
+\]
+The map is generically separable and finite over a dense open.
+Consider the critical divisors
+\[
+                    \Gamma_i=\{t^{W_i}=1\}
+\]
+in the source of $\Phi$, whenever nonempty. Each $W_i$ is primitive
+in $\OO$ and hence in $\Lambda$. Indeed the coefficients are a
+permutation of the $c_\nu$ multiplied individually by powers of two,
+and $c_0$ remains odd. Thus each $\Gamma_i$ is irreducible.
+The shift sends $\Gamma_i$ to $\Gamma_{i-1}$ with indices modulo
+$\ell$, as follows from the character formula and injectivity of
+squaring on geometric points.
+
+Let $\GG$ be the geometric group of the generic ordered sheets of
+$\Phi$. Its orbits on ordered pairs of sheets correspond to the
+dominant components of the fiber square. A shift-stable orbit of
+distinct sheets avoiding reversal gives the conclusion of the theorem.
+Indeed the exact sequence of split tori with quotient $\mathbb T$
+splits by a choice of lattice basis. Restoring the simultaneous
+scale adds a free torus factor. The natural quotient map commutes
+with the shift, independently of this choice. Generically the two
+ordered pairs then give four distinct points of $Y$ with distinct
+slopes in each row of the first pair. Dividing all four points by
+the last identifies this open with the corresponding open in
+$V\times Y$ of~\cite{periods}. The lifting proposition there applies
+at the one-step shift, and exchanging the two lists handles inversion.
+
+\subsection{A unique local branch}
+We record how to recognize a pair orbit geometrically. At a point
+of $\Gamma_i$ assume that the other rows have nonzero differential.
+Take $w=(A_j)_{j\ne i}$ and $V=L_i(u)+L_i(v)$ as local coordinates.
+Indeed with $X_j$ for $j\ne i$ fixed, the derivative of $V$ in
+$X_i$ at the point is
+\[
+           L_i(u)\big(X_i^{-1}+(1+X_i)^{-1}\big)\ne0
+\]
+because $r_0c_0/q$ has odd numerator and denominator and the
+other powers of $S$ use other coordinates. Near the point,
+$V=0$ defines the chosen component. On fixing $w$ write
+\[
+       A_i(w,V)-A_i(w,0)=V^U H(w,V),\qquad
+       H=X_i+\left(\frac{L_i(v)(w,V)-L_i(v)(w,0)}{V}\right)^U .
+\]
+The derivative of $H$ in $V$ is nonzero at the point.
+
+\begin{lemma}\label{germ}
+If $H(w,0)\ne0$ at such a point, there is a unique component of
+the fiber square other than the diagonal through its diagonal point.
+It dominates the target, contains the diagonal copy of $\Gamma_i$,
+and is the same for all points satisfying these conditions.
+The assertion also holds after extending the algebraically closed field.
+\end{lemma}
+\begin{proof}
+Use the same $w$ for the two sheets, with last coordinates $V,V+\delta$.
+The equation of the completed fiber square is divisible by $\delta$.
+After division the lowest terms in weights
+$\mathrm{wt}(V)=U-1$, $\mathrm{wt}(\delta)=U$ are
+\[
+             H(w,0)\delta^{U-1}+ H_V(w,0)V^U.
+\]
+Here the increments of $w$ may be given positive weight, evaluating
+both coefficients at the point. Indeed the $U$th power has no mixed
+terms, and all further terms have larger weight. The initial
+binomial is irreducible by coprimality of $U-1,U$ and nonvanishing
+of the coefficients. Multiplicativity of initial forms proves
+irreducibility in the complete local ring. Thus the residual
+equation defines just one branch. It contains $V=\delta=0$,
+which locally is the diagonal copy of $\Gamma_i$.
+
+The map is quasi-finite here by the displayed expansion of $A_i$.
+The residual branch has dimension $\ell$, so it dominates the target.
+Faithful flatness of completion and the \'etale chart give the same
+uniqueness on the original fiber square. The branch contains the
+diagonal copy of the irreducible $\Gamma_i$ by closure. Thus the
+component is independent of the point. Geometric components over $k$
+remain irreducible upon extension of algebraically closed fields.
+\end{proof}
+
+Write $\PP_i$ for this component and the associated pair orbit
+once a point as in Lemma~\ref{germ} has been exhibited.
+It avoids reversal since $t=t^{-1}$ is impossible on the open.
+The shift sends $\PP_i$ to $\PP_{i-1}$ by uniqueness, as the shift
+commutes with $\Phi$ and is a universal homeomorphism.
+
+\section{One set of labels}
+For an index $0\le i<\ell$ let $i_\nu$ denote the representative of
+$i+\nu h$ modulo $\ell$ in this range. Put
+\[
+ i^+=i_1,\qquad d_{i\nu}=2^{j\nu+\lfloor(i+\nu h)/\ell\rfloor},
+ \qquad D_i=d_{i1}.
+\]
+Thus $x^{\theta^i S^\nu}=x_{i_\nu}^{d_{i\nu}}$,
+$d_{i\ell}=e$, and $d_{i,\nu+1}=D_i d_{i^+,\nu}$.
+
+\subsection{The center}
+By~\eqref{condition} there is a $b\ne1$ in $\F_U^*$ which is the
+$q$th power of some $\xi\in\mu_d$. This follows from cyclicity
+since $(\mu_d)^q$ has order $d/\gcd(d,q)$. Starting at $\xi_0=\xi$,
+define $\xi_i=\xi_{i^+}^{D_i}$ around the cycle. This is consistent
+by $\xi^e=\xi$, and all entries lie in $\mu_d$. Set
+\[
+                 b_i=\xi_i^q,\qquad a_i=\frac{b_i}{1+b_i}.
+\]
+Then $a_i\in\F_U\setminus\F_2$ and $a_i=a_{i_\nu}^{d_{i\nu}}$
+for every $\nu$. Choose the second raw summand with $q$th powers
+$1+a_i$, and multiply it coordinatewise by $(\xi_i)$ to get the
+first. Their images $u,v$ have $Q$ entries $a_i,1+a_i$. Moreover
+$t=u/v$ satisfies $t^{W_i}=\xi_i^{C(1)}=1$ for all $i$.
+At this point all slopes agree within each row, so every
+$A_i$ has nonzero value $A_i^*=L_i(v)^U$. This establishes
+nonemptiness of the $\Gamma_i$. The two sheets at this center
+and its reversal are distinct.
+
+\subsection{Formal equations}
+Write $x_i=X_i-a_i$ and $s_i=A_i/A_i^*-1$.
+In row $i$ divide $L_i(u),L_i(v)$ by their common value at the center
+and denote the results by $1+f_i,1+g_i$. Put
+$y_{i\nu}=x_{i_\nu}^{d_{i\nu}}$. The monomial formulas give
+\[
+       1+f_i=\prod_{\nu=0}^{\ell-1}
+               (1+y_{i\nu}/a_i)^{r_0c_\nu/q},
+ \qquad 1+g_i=\prod_{\nu=0}^{\ell-1}
+               (1+y_{i\nu}/(1+a_i))^{r_0c_\nu/q}.
+\]
+The formal roots have constant term one and exist uniquely by
+oddness of $q$. Put
+\[
+ K_i=f_i+g_i,\qquad F_i=a_if_i+(1+a_i)g_i,\qquad
+ \beta_i=\frac1{a_i(1+a_i)}.
+\]
+Using $a_i^U=a_i$ yields the exact equation
+\[
+ s_i=F_i^U+x_i K_i^U,\qquad
+ F_i\in(y_{i\nu})_\nu^2,\qquad
+ K_i\equiv\beta_i\sum_{\nu=0}^{\ell-1}\overline c_\nu y_{i\nu}
+                      \pmod{(y_{i\nu})_\nu^2}.
+\]
+Here $(y_{i\nu})_\nu^2$ denotes the square of the ideal generated by
+all the $y_{i\nu}$ in this row, and the bar means reduction modulo two.
+The linear terms in $F_i$ cancel separately for every $\nu$.
+
+Let $l=U+1$ and take independent indeterminates $M_i,B_i$.
+Scale by
+\[
+ z_i=\prod_{\nu=0}^{\ell-1}M_{i_\nu}^{d_{i\nu}},
+ \qquad x_i=z_i Z_i,\qquad s_i=\beta_i^U z_i^l B_i.
+\]
+The target is generic. The basic identities are
+\[
+ \frac{z_{i^+}^{D_i}}{z_i}=M_i^{e-1},\qquad
+ \frac{z_{i_\nu}^{d_{i\nu}}}{z_i}
+       =\prod_{a=0}^{\nu-1} M_{i_a}^{(e-1)d_{ia}} .
+\]
+Consequently $V_i=K_i/(\beta_i z_i)$ and
+$G_i=F_i/(\beta_i z_i^2)$ are power series in the $M_i$
+with polynomial coefficients in all the $Z_i$. The equations become
+\begin{equation}\label{scaled}
+                  B_i=Z_i V_i^U+ z_i^{U-1}G_i^U .
+\end{equation}
+At $M=0$ these reduce to $B_i=Z_i^l$. Choose $l$th roots of
+the $B_i$. All $l^\ell$ simple solutions lift uniquely to
+$\overline{k(B)}[[M]]$, with labels
+\[
+                  \omega\in\mu_l^\ell,\qquad
+           Z_i\bmod(M)=\omega_i B_i^{1/l}.
+\]
+They give actual ordered generic sheets in the chart at the center.
+They are distinct and none is another's reversal. All calculations
+below use these same solutions, including when the series are
+regrouped by different subsets of the variables.
+
+\subsection{The edge actions}
+Fix $i$ and write $\mathbf m=(M_j)_{j\ne i}$. Reduce modulo
+$\mathbf m$ with $M_i$ generic. Since $\ell\ge2$, all $z_j$ vanish.
+For the higher terms $\nu\ge2$ the displayed product includes a
+variable other than $M_i$. Thus
+\begin{equation}\label{edge}
+ Z_j^l=B_j\quad(j\ne i),\qquad
+ Z_i(Z_i+M_i^{e-1}Z_{i^+}^{D_i})^U=B_i .
+\end{equation}
+Divide $Z_i$ by $\kappa=M_i^{e-1}Z_{i^+}^{D_i}$. For every choice
+of the other labels the resulting variable $W$ satisfies
+\[
+          W(W+1)^U=\frac{B_i}{M_i^{(e-1)l}B_{i^+}^{D_i}} .
+\]
+Over $K(B_i)$, where $K=k(M_i,(B_j^{1/l})_{j\ne i})$, the group of this
+equation is doubly transitive. The degree-$l$ polynomial map is
+separable and gives transitivity. Inertia at zero fixes the simple
+root and acts transitively on the $U$ roots specializing to the
+multiple root, as that place has index $U$. These statements also
+hold after algebraically closing $K$.
+
+All roots at generic $B_i$ are simple. The action lifts by extending
+coefficient automorphisms to the series in $\mathbf m$ with those
+variables fixed. In detail, the reductions of the original lifts
+are simple roots of~\eqref{edge} in $\overline{k(B)}((M_i))$.
+The successive coefficients of the $\mathbf m$-series are algebraic
+over $K(B_i)$ by unique implicit lifting. Thus we can work in an
+algebraic closure of $K(B_i)$ containing these residual roots.
+The common equation for $W$ labels its roots by
+$\omega_i/\omega_{i^+}^{D_i}$, as seen from the leading term in
+$M_i$. The same root therefore occurs for each choice of the
+remaining labels with the same ratio.
+
+These permutations are in $\GG$. Indeed the common series realize
+the labeled subset over the fraction field of $\overline{k(B)}[[M]]$.
+Regrouping the series embeds this field into the corresponding
+iterated series field. For each order of regrouping one can extend
+the embedding to the generic splitting field in an algebraic closure
+of the enlarged field. The coefficient action fixes the original
+target and hence restricts to its geometric group. In conclusion,
+for every $i$ we have an action fixing all labels except $\omega_i$
+and acting doubly transitively on
+\[
+                           \omega_i/\omega_{i^+}^{D_i}
+\]
+by the same permutations across all choices of the fixed labels.
+No assertion is needed about sheets outside this set.
+
+\section{Identification of the pair components}
+We prove that any pair of labels differing only in coordinate $i$
+belongs to $\PP_i$. This step requires a comparison of two orders
+of specialization because the critical value need not be constant
+along the critical divisor.
+
+Fix $i$ and fix the labels for $j\ne i$. Use $K,\mathbf m$ from above
+and let $\kappa$ take the corresponding nonzero value. At
+$\mathbf m=0$, $Z_i=\kappa$, solve the equations of~\eqref{scaled}
+for $j\ne i$ by the implicit function theorem in
+$K[[\mathbf m,Z_i-\kappa]]$. Their residual equations are
+$Z_j^l=B_j$ and the derivative matrix is invertible. Now $V=V_i$
+is a coordinate in place of $Z_i-\kappa$ since it reduces to that
+increment. In this coordinate put
+\[
+     b_*=z_i^{U-1}G_i(0)^U,\qquad
+     B_i-b_*=V^U\left(
+       Z_i(V)+z_i^{U-1}
+         \left(\frac{G_i(V)-G_i(0)}V\right)^U\right).
+\]
+The factor in parentheses reduces to $\kappa+V$ modulo $\mathbf m$.
+Thus its constant and linear coefficients in $V$ are both units.
+Over $\Frac K[[\mathbf m]]$, the point at $V=0$ satisfies the
+hypotheses of Lemma~\ref{germ}. Indeed $K_i=0$ there and
+$t^{W_i}=1$, since the series specialize at $\mathbf m=0$ to the
+chosen center and $r_0$ is odd. For $j\ne i$ the $V_j$ have nonzero
+reductions $Z_j$, so the other differentials are nonzero. All scales
+$z_j$ are nonzero in this field. The coordinates and target change
+used here thus rescale the transverse expansion of the lemma by
+nonzero constants with the other sums fixed.
+
+For precision put $\mathcal R=K[[\mathbf m,B_i]]$.
+The completed equation in $V$ defines a finite free algebra of
+rank $U$ over $\mathcal R$ by Weierstrass preparation, since
+$V^U(\kappa+V)$ has order $U$ at zero. Over $\Frac\mathcal R$
+it is separable, as is also seen in either of the following
+extensions.
+\begin{enumerate}
+\item Use $B_i-b_*$ as the last series variable over
+$\Frac K[[\mathbf m]]$. This is a field extension of
+$\Frac\mathcal R$ since $b_*\in(\mathbf m)$. All $U$ sheets
+specialize to the point just considered. Each pair of distinct
+sheets therefore belongs to $\PP_i$ by Lemma~\ref{germ}.
+Indeed the closure of its dominant pair component contains the
+specialization, and it cannot be the diagonal.
+\item Embed $\mathcal R$ into $K((B_i))[[\mathbf m]]$. At
+$\mathbf m=0$ the prepared polynomial selects the $U$ roots of
+$V^U(\kappa+V)=B_i$ specializing to zero as $B_i$ tends to zero,
+omitting the simple root near $\kappa$. All are simple over
+$K((B_i))$. Their $\mathbf m$-lifts are among the labeled sheets
+with the fixed remaining labels. To compare them, identify the
+residual roots in algebraic closures over $K(B_i)$ and use
+uniqueness of the simple lifts of~\eqref{scaled}. The coefficients
+of those lifts are algebraic over $K(B_i)$ as in the edge action.
+\end{enumerate}
+The two conclusions concern the same finite separable algebra of
+ordered distinct pairs over $\Frac\mathcal R$. In fact the idempotent
+for $\PP_i$ in the original generic fiber square pulls back to one
+in this algebra since it does so after the first extension.
+It remains one after the second. Thus all pairs among the selected
+$U$ labels belong to $\PP_i$. The doubly transitive action now gives
+every pair with the chosen other labels, proving the assertion.
+
+\subsection{Joining adjacent directions}
+Take the first label to be all ones and denote the second by $\rho$.
+Suppose $\rho_i\ne1$ with all other coordinates one. The action for
+an index $a$ can replace $\rho_a$ by any specified value, fixing the
+first label, provided both the old and new values differ from
+$\rho_{a^+}^{D_a}$. This is precisely double transitivity on the
+displayed ratio.
+
+Starting with the predecessor of $i$ in the cycle, proceed backwards
+through all indices other than $i$. At each step set the entry to
+a nonidentity value different from the indicated power of its
+successor. At the last step, for $a=i^+$, additionally require
+$\rho_i\ne\rho_{i^+}^{D_i}$. At most three values are forbidden
+because raising to a power of two permutes $\mu_l$.
+By~\eqref{condition}, $U\ge4$, so $l\ge5$. All entries now differ
+from one and every adjacent ratio differs from one. In forward
+order starting at $i$, reset the entries to one until just the
+predecessor of $i$ remains. At each reset the successor has yet to
+be changed, so the action is allowed.
+
+This joins a pair differing only at $i$ to one differing only at its
+predecessor. As $h$ is coprime to $\ell$, all $\PP_i$ coincide.
+Their common component is preserved by the shift. This proves
+Theorem~\ref{main}. \hfill$\square$
+
+
+\section{A second test using independent rotations}
+The center in Section 3 made all linear terms of $F_i$ vanish.
+A different choice makes the first off-diagonal linear term
+nonzero in every row. We now modify the scales and the comparison
+of specializations for this case. Use the notation of Section 1,
+without assuming~\eqref{condition}.
+
+\begin{theorem}\label{rotations}
+Suppose
+\begin{equation}\label{ineq}
+                         eU^\ell>(U+1)^\ell .
+\end{equation}
+Suppose there is a parameter tuple $\xi$ with
+\[
+ \xi^{W_i}=1,\qquad b_i=\xi_i^q\in\F_U^*\setminus\{1\},\qquad
+                b_i\ne b_{i^+}^{D_i}\qquad(0\le i<\ell).
+\]
+Then the conclusions of Theorem~\ref{main} hold.
+One sufficient condition for such a tuple is a prime $p\mid U-1$,
+$p\nmid q$ and $\lambda\in\F_p$ with
+\begin{equation}\label{eigen}
+ \lambda^\ell=2,\qquad z=2^j\lambda^h\ne1,\qquad C(z)=0
+                       \quad\text{in }\F_p .
+\end{equation}
+\end{theorem}
+
+Indeed for~\eqref{eigen} take a primitive $p$th root $\zeta$ and set
+$\xi_i=\zeta^{\lambda^i}$. In exponent coordinates the shift acts
+on this tuple by multiplication by $\lambda$, which verifies all
+the stated conditions.
+
+\begin{corollary}\label{cubic}
+Let $\ell=3$, $U=2^{v_2(r)}$ with $v_2(r)$ positive and even,
+and $q$ odd and prime to $3r$. Let
+$C(Z)=c_0+c_1Z+c_2Z^2$ have content one with $c_0,c_1$ odd.
+Then $1+(r/q)C(\theta)$ and its inverse are stable if
+$3\mid c_0-c_1+c_2$.
+\end{corollary}
+\begin{proof}
+Take $j=0$, $h=1$, $p=3$, $\lambda=-1$ in~\eqref{eigen}.
+Inequality~\eqref{ineq} follows from $U\ge4$ and $2\cdot4^3>5^3$.
+\end{proof}
+
+\subsection{New scales}
+Choose the center in the same way as in Section 3 with
+$a_i=b_i/(1+b_i)$, using the tuple $\xi$ in the theorem as
+the ratio of raw summands. Now $a_i\in\F_U\setminus\F_2$
+and $a_i\ne a_{i^+}^{D_i}$. In the formulas for $1+f_i,1+g_i$,
+the denominators in the $\nu$th factors are now $a_{i_\nu}^{d_{i\nu}}$
+and $(1+a_{i_\nu})^{d_{i\nu}}$ respectively. We still have
+$s_i=F_i^U+x_i K_i^U$ and the same pure $x_i$ terms of degree one.
+Writing $a'=a_{i^+}^{D_i}$, this gives
+\[
+ \begin{split}
+ F_i&=\alpha_i y_{i1}+O(\mathfrak a_i),\qquad
+ K_i=\beta_i x_i+\gamma_i y_{i1}+O(\mathfrak a_i),\\
+ \alpha_i&=\frac{a_i+a'}{a'(1+a')}\ne0,\qquad
+ \gamma_i=\frac{1}{a'(1+a')}\ne0,
+ \end{split}
+\]
+where $\mathfrak a_i=(y_{i\nu}:\nu\ge2)+(y_{i\nu}:\nu\ge0)^2$
+and $O$ denotes membership in this ideal.
+
+Put $l=U+1$, $N=eU^\ell-l^\ell>0$ and replace the earlier scales by
+\[
+      z_i=\prod_{\nu=0}^{\ell-1}
+             M_{i_\nu}^{U^\nu l^{\ell-1-\nu}d_{i\nu}},
+ \qquad x_i=z_i Z_i,\qquad s_i=\beta_i^U z_i^l B_i.
+\]
+Then
+\[
+     z_{i^+}^{UD_i}=z_i^l M_i^N,\qquad
+     \delta_i=z_{i^+}^{D_i}/z_i,\qquad
+     \delta_i^U=z_i M_i^N .
+\]
+In particular $\delta_i$ is a monomial divisible by every $M_j$.
+For $\nu\ge2$ the ratio $z_{i_\nu}^{d_{i\nu}}/z_i$ is $\delta_i$
+times a monomial divisible by all $M_j$, by iteration.
+
+Put $V_i=K_i/(\beta_i z_i)$ as before. The scaled equations are
+\begin{equation}\label{kummer}
+ B_i=Z_i V_i^U+\frac{F_i^U}{\beta_i^U z_i^l},\qquad
+ V_i\equiv Z_i,\qquad
+ \frac{F_i^U}{\beta_i^U z_i^l}
+       \equiv \lambda_i M_i^N Z_{i^+}^{UD_i}
+                         \pmod{\prod_j M_j},
+\end{equation}
+where $\lambda_i=(\alpha_i/\beta_i)^U\ne0$, and both congruences
+use the indicated modulus. In fact the terms of degree at least two
+in the $y_{i\nu}$ are divisible by $z_i^2$, and $2U>l$.
+Thus the equations again have power series coefficients with
+polynomial dependence on the $Z_j$, and yield the same labeling
+by $\mu_l^\ell$ at $M=0$.
+
+\subsection{Permutations and identification}
+Use $K,\mathbf m$ as in Section 3. Reduction modulo $\mathbf m$ gives
+\[
+ Z_j^l=B_j\quad(j\ne i),\qquad
+ Z_i^l=B_i+\lambda_i M_i^N Z_{i^+}^{UD_i}.
+\]
+The $l$ choices of $Z_{i^+}$ give different translated right sides
+since $UD_i$ is a power of two. Inertia over each simple zero
+in the $B_i$-line acts by all cyclic rotations of the $l$th roots
+in that copy and fixes all other copies. Indeed the latter have
+distinct unramified roots there over algebraically closed residue
+field. Multiplication by an $l$th root of unity acts on the label
+$\omega_i$ by the same multiplication, by reducing at $M_i=0$.
+By the lifting argument of Section 3, for each specified value of
+$\omega_{i^+}$ we can rotate $\omega_i$ by any factor on exactly
+the labels with that value, fixing the remaining coordinates.
+
+We check the link to $\PP_i$ because the residual index here is
+$l$, while the actual ramification index at a general point of
+$\Gamma_i$ is $U$. Fix all the other labels and put
+$b_0=\lambda_i M_i^N Z_{i^+}^{UD_i}\in K^*$ using the residual
+value of $Z_{i^+}$. Solve for the other $Z_j$ near
+$\mathbf m=0$, $Z_i=0$, as before. Use $V=V_i$ in place of $Z_i$.
+The resulting series $B_i=\mathcal F(V)$ over $K[[\mathbf m]]$
+reduces to $b_0+V^l$.
+
+Over $\Frac K[[\mathbf m]]$ the point $V=0$ is on $\Gamma_i$
+and has the other differentials nonzero by the same argument as
+in Section 4. At this point $Z_i$ is nonzero. Indeed at $Z_i=0$
+the series $V_i$ is $\delta_i$ times a unit with leading coefficient
+$(\gamma_i/\beta_i)Z_{i^+}^{D_i}$, by the expansion of $K_i$ and
+the divisibilities for $\nu\ge2$. Hence $X_i=a_i+z_i Z_i$ differs
+from $a_i$ by a nonzero element of the maximal ideal, so $X_i\notin\F_U$.
+In the original coordinates of Lemma~\ref{germ}, the value of
+$H$ at this point is exactly $X_i+X_i^U$. Indeed the derivative
+of $L_i(v)$ in $L_i(u)+L_i(v)$ with the other sums fixed is
+$X_i$, by dividing its $X_i$ derivative by that of the latter
+coordinate. Consequently the point is as required in the lemma
+and $\mathcal F(V)-\mathcal F(0)$ has order $U$.
+
+Weierstrass preparation now gives rank $l$ over
+$K[[\mathbf m,B_i-b_0]]$. Using $B_i-\mathcal F(0)$ as last series
+variable is allowed since $\mathcal F(0)-b_0\in(\mathbf m)$.
+Exactly $U$ of the $l$ sheets then specialize to $V=0$, so
+all distinct pairs within this subset belong to $\PP_i$.
+In the other order, over $K((B_i-b_0))[[\mathbf m]]$ all $l$
+residual roots are simple and give the full line of labels with
+the other coordinates fixed. To transfer the subset assertion,
+use the algebra of ordered $U$-tuples of distinct sheets of
+this rank-$l$ algebra over the fraction field. The product of the
+$\PP_i$ idempotents for all pairs of different positions in the tuple
+is nonzero after the first extension, and hence after the second.
+Therefore some $U=l-1$ labels on the line have all their distinct
+pairs in $\PP_i$. Every nonidentity ratio occurs between two of
+these labels, since a subset of $l-1$ elements meets every translate
+of itself. Cyclic rotation now gives every ordered pair on the line.
+
+Finally take a pair differing only at $i$. Rotate the predecessor
+of $i$ on the second label alone, which is possible since the
+two $i$ entries differ. Continue backwards until all entries
+differ. Reset entries in forward order from $i$ until just its
+predecessor differs. At every step the two successor entries differ,
+which permits the desired rotation on just the second member of
+the pair. Thus all $\PP_i$ coincide as before.
+This proves Theorem~\ref{rotations}. \hfill$\square$
+
+\begin{thebibliography}{9}
+\bibitem{quadratic} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/quadratic}{Shift stability for quadratic ratios},
+section on two simultaneous specializations at a critical intersection.
+\bibitem{periods} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components},
+image torus and lifting of stable components.
+\bibitem{templates} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents},
+Section 3, uniform fixed-point estimate.
+\end{thebibliography}
+\end{document}
