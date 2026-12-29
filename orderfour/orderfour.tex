@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries The order-four comparison failures\par}
+\vspace{5pt}
+{\large\color{teal}An exact list for the additive test on the identity intersection\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\section{Normalization and statement}
+Take $\theta^4=2$ and $R=P(\theta)/Q(\theta)$ with integral
+coefficients and odd constant terms. Assume $R-1=\sum a_i\theta^i$
+has a nonzero coefficient at an odd index. Write $\nu$ for the
+valuation with $\nu(\theta)=1$ and $[a]=2^{v_2(a)}$ for rational
+$a\ne0$, $[0]=\infty$. The finite lengths $i+4v_2(a_i)$ are
+positive and distinct. Indeed reduction modulo $\theta$ gives
+$R=1$ and $Q$ is a unit. Let $u$ be the smaller finite odd
+length, or the only one. Put
+\[
+ S=\theta^u,\qquad m=S^4=2^u,\qquad
+ R-1=\sum_{i=0}^3 A_i S^i,\qquad B=[A_2],\qquad C=[A_3].
+\]
+Then $[A_1]=1$, $[A_0]\ge2$, $2u+4v_2(B)>0$ and
+$3u+4v_2(C)>u$, with the evident convention at infinity.
+Set $h=\min(1,B,C)$,
+$Y=(R-1)^{-1}$ and $K=(1-S)Y$.
+
+We classify exactly when at least one of the two directed additive
+shortest-path coefficients for adjacent rows in the $S$ ordering
+vanishes on the reduced identity intersection. The comparison is
+defined explicitly in Section~2. The two possible generator
+separations in order four are the same unordered comparison up to
+shift. Failure here only means that this test does not conclude.
+
+\begin{theorem}\label{classify}
+If $h<1$, failure requires $C=B^2<1$. In that stratum failure
+is equivalent to at least one of
+\[
+  K\in\langle1,S\rangle_{\Q},\qquad
+  (S-mC)Y\in\langle1,S\rangle_{\Q}.
+\]
+In particular there is no failure when the two-step paths are
+shortest and $h<1$.
+
+If $h=1$, invert $R$ when needed so that $B>1$, recomputing the
+other data. The shorter odd length stays $u$. Write
+\[
+                  K=r+sS+tS^2+v/S.
+\]
+For $C>1$, failure is equivalent to
+\[
+                s=t=0\qquad\text{or}\qquad r=-1,\ s=0 .
+\]
+For $C=1$, failure is equivalent to membership in the following
+list, in coordinate order $(s,t,r,v)$:
+\[
+ (1,t,-1,1),\quad (1,0,-1,v),\quad
+ (0,1,0,v),\quad (0,1,-1,1).
+\]
+Free coordinates in this list are rational, subject throughout
+to the stated normalization and valuation conditions.
+\end{theorem}
+
+The line $(1,0,-1,v)$ gives $R^{-1}=1-S/v+S^2/v$.
+It contains the Kasami value at $v=1$ and, for $u=1$, the Niho
+value at $v=-1$. Indeed for odd $n=2k+1$ and
+$S=2^{[4^{-1}]_n}$ modulo $2^n-1$,
+$S^{-2}(1+S-S^2)=2^k+S^{-1}-1$. Here $S^{-1}$ is
+$2^{k/2}$ for even $k$ and $2^{(3k+1)/2}$ for odd $k$.
+The plane $s=t=0$ contains $R=1+S$ at $(r,v)=(-1,1)$.
+
+\section{The exact polynomial comparisons}
+Use additive character notation for $P_i=S^iP,Q_i=S^iQ$ and
+$D_i=P_i-Q_i$. The ratio of the two summands has characters
+$z_i$ and $q_i$ corresponding to $P_i$ and $Q_i$. Reindexing by
+$S$ permutes ordinary rows and applies Frobenius powers.
+Rational powers of two in the formulas are interpreted as unique
+roots in characteristic two. The prefix weight from row $i$ to
+row $j$ along a path of length $L$ is $2^{(L+ui-uj)/4}$, allowing
+the final row to be row four. This follows by using the
+$S$ ordering in the step lengths, or by raising the entire
+ordinary comparison to the Frobenius power on its starting row.
+The additive coefficient is the sum over shortest paths of the
+product of
+\[
+       1+z_i^{p_i}/q_j^{p_j}
+\]
+over their directed edges $i\to j$, divided by the product of
+$1+z_i^{p_i}/q_i^{p_i}$ over internal vertices, where $p_i$
+are the prefix weights. Work on the identity component of
+$z_0=q_0,z_1=q_1$. Two characters agree there exactly when
+their difference belongs to the rational span of $D_0,D_1$.
+Indeed this span cuts out the saturated lattice of the connected
+kernel. In particular the internal denominators are nonzero.
+
+The forward link $0\to1$ is direct, since any path with odd
+displacement contains an odd step and length $u$ is shortest
+among these. Its failure is therefore $K\in\langle1,S\rangle$.
+For the reverse link $1\to4$ the possibilities are direct,
+two paths with steps $1,2$ in either order, and three successive
+single steps. Their respective final weights are $C,B,1$.
+Every shortest path is simple, and the other simple possibility
+$2,3,2$ is longer than the direct step when present.
+
+Write $Y=\sum y_i S^i$ and $p=mh$. Divide reverse characters by
+$D_1$ in additive notation and retain the coefficients at $S,S^2$,
+since the two critical directions are $1,S^3$ in these coordinates.
+The exponents of $q_1,q_2,q_3^h,q_4^h$ become
+\[
+ (y_1,y_2),\quad(y_0,y_1),\quad
+ (p y_3,h y_0),\quad(p y_2,p y_3).
+\]
+Define
+\[
+ s=y_1-y_0,\quad t=y_2-y_1,\quad r=y_0-p y_3,\quad
+ v=p(y_3-y_2),\quad w=(1-h)y_0 .
+\]
+For $h=1$ these are exactly the coordinates in the theorem, with
+$w=0$. Use the same letters for monomials and their exponent
+vectors in the following table, adding vectors for products:
+\[
+ \begin{array}{c|ccccc}
+   & a & b & c & x & y \\
+ \hline
+   & (s,t) & (r,s+w) & (v,r-w) & (1,0) & (0,h)
+ \end{array}
+\]
+The first three are the successive ratios in the four-entry
+list, and $x,y$ represent the two internal slope characters.
+Thus the reverse test is the sum of the terms of weight $h$
+in this table.
+\[
+\begin{array}{c|c|l}
+ &\text{weight}&\text{contribution}\\\hline
+ D&C& 1+abc\\[2pt]
+ E&B& (1+a)(1+xbc)/(1+x)+(1+ab)(1+yc)/(1+y)\\[2pt]
+ F&1& (1+a)(1+xb)(1+yc)/((1+x)(1+y))
+\end{array}
+\]
+When $F$ occurs $h=1$. Formally the sum of all three expressions
+is $(x+a)(y+b)(1+c)/((1+x)(1+y))$.
+
+Inverting $R$ exchanges the two lists. The odd minimum $u$ is
+unchanged, since in the expansion of $R^{-1}-1$ in $R-1$
+any product of at least two steps of odd total displacement costs
+more than $u$. When $B<1$, the second step of length strictly
+less than $2u$ is unchanged in weight by the same argument.
+If $C\le B$ and $C<1$ the third weight also stays unchanged,
+since in the tie with steps $1,2$ the two orders cancel in the
+leading bit. If $B<\min(C,1)$ the third weight remains greater
+than $B$. When $B,C\ge1$, inversion toggles each of the
+coefficient parities of $A_2,A_3$ by expansion modulo two with
+$S^4=0$. This verifies the claimed normalization. The comparison
+itself is unchanged up to a monomial factor under exchange in
+the tied reverse cases. Explicitly $Y$ becomes $-1-Y$, so that
+$a,b,c$ become $x/a, y/(xb),1/(yc)$ respectively. The reverse
+expressions $D,E,D+E$ go to themselves divided by $abc$.
+The expression $F$ goes to $(D+E+F)/(abc)$, so also $D+F$
+and $E+F$ are exchanged up to this factor. The forward condition
+is unchanged since $K$ goes to $S-1-K$.
+
+\section{Direct and integral cases}
+If the forward comparison fails, or the reverse comparison
+fails with $D$ alone, write
+\[
+            R-1=(d+eS)/(f+gS).
+\]
+For the reverse case this follows from $q_1=q_4^h$, giving
+$(S-p)Y\in\langle1,S\rangle$ with $p=mh$. Thus $(d,e)$ is
+$(1,-1)$ or $(-p,1)$. Necessarily $f\ne0$ since $A_1\ne0$.
+With $\delta=g/f$, comparison of coefficients gives
+$A_2=-\delta A_1$, $A_3=\delta^2 A_1$. In the reverse case
+$C<1$ already. In the forward case, if $[\delta]\ge1$, then
+\[
+ A_0=\frac{1+m\delta^3}{f(1-m\delta^4)},\qquad
+ A_1=-\frac{1+\delta}{f(1-m\delta^4)}
+\]
+contradict $[A_0]>[A_1]$. This proves the required restriction
+$C=B^2<1$ and the equivalence for those two tests.
+
+For $h=1$ normalize by inversion to $B>1$. If $v=0$ and $r$
+is integral at two, then $K$ cannot occur. Indeed
+$\nu(K)=-\nu(R-1)<0$, and its least term must be at index zero
+or three, since the least term of $R-1$ is at zero or one.
+If $C>1$ only $F$ occurs. Its vanishing is equivalent to
+$(s,t)=(0,0)$, $(r,s)=(-1,0)$ or $(v,r)=(0,-1)$.
+The last case has just been excluded.
+
+For $C=1$ the expression is $D+F$. To treat this and the
+remaining cases, the following finite calculation is useful.
+After clearing denominators in any of $D+F,E,D+E$, twelve
+terms remain before evaluating the exponent vectors. They
+occur in pairs $U,T-U$ in additive notation, with
+$T=a+b+c+x+y$. Representatives of the six pairs are
+\[
+\begin{array}{c|llllll}
+ D+F & a&x+b&y+c&a+b+c&x&y\\
+ E & a&x+b+c&y&a+b&y+c&x\\
+ D+E &0&a&y+c&x+y&a+y&x+y+c .
+\end{array}
+\]
+The polynomial is zero exactly when these six entries can
+be partitioned into three pairs, each pair equal or adding to
+$T$. Indeed each noncentral complementary class must occur an
+even number of times, and the central class then also occurs
+evenly since there are six entries. Conversely every such
+pairing cancels the polynomial. This takes $15\cdot 2^3=120$
+linear systems per row. The accompanying \texttt{compare.py}
+performs the rational row reductions and checks all inclusions
+in the following lists.
+
+For $D+F$ with $h=1,w=0$ the solutions are precisely the four
+sets in the theorem together with
+$(s,t,r,v)=(0,t,0,0),(1,0,0,0)$. The latter two are excluded by
+the least-term argument. This proves the integral case.
+
+\section{Excluding the two-step ties below weight one}
+Assume $B=h<1$ and $C\ge h$, so $h\le1/2$, $p=mh$ and
+$hp=mh^2>1$. For clarity, $h,p$ in this section are rational
+powers of two with integral exponents. In particular $p$ is an
+even integer. The coordinates satisfy
+\begin{equation}\label{relation}
+  (p-1)w+(1-h)(r+v+p(s+t))=0 .
+\end{equation}
+For $E$ or $D+E$, solve the six-entry test first with $w$
+independent and $h$ a variable. The complete output up to the
+involution $(s,t,r,v,w)\mapsto(1-s,-t,-1-r,-v,h-1-w)$ is
+as follows. Each row includes its inverse, and letters not
+specified by numbers are free subject to the conditions above.
+\[
+\begin{array}{c|rrrrr}
+ &s&t&r&v&w\\\hline
+ E& v+1&-v-w-1&-v-1&v&w\\
+ &0&0&0&v&0\\
+ &0&t&0&0&0\\
+ &0&0&-h+w&0&w\\
+ &1/2&0&-1/2&0&(h-1)/2\\
+ &0&h&0&1&h\\\hline
+ D+E&v&-v-w&-v&v&w\\
+ &0&0&0&v&h\\
+ &0&0&w&0&w\\
+ &0&t&0&0&h\\
+ &1/2&0&-1/2&0&(h-1)/2\\
+ &0&-h&0&1&0
+\end{array}
+\]
+
+For $E$, rows two and three give $Y=0$ by \eqref{relation}.
+Row four gives $Y=(1+S+S^2+S^3)/(m-1)$, hence $R=S$, a
+nonunit. Row five gives $Y=-1/2$, a rational value.
+Row six requires $hp(2-h)+1-2h=0$, impossible.
+In row one the relation gives $w=(1-h)/(hp-1)$, so
+\[
+ Y=\frac{1+hS^2}{hp-1}+b S(1+S^2/p),\qquad b=y_1 .
+\]
+Consequently $(hS^2-1)Y=1+d S^3$ for a rational $d$.
+Since $\nu(Y)<0$ and $\nu(hS^2)>0$, one has $\nu(d S^3)<0$.
+Putting $\delta=1/(md)$ gives
+\[
+ R-1=\frac{\delta(h S^3-S)}{1+\delta S}.
+\]
+Here $\nu(\delta S)>0$. The least term is at position one,
+so $[\delta]=1$ by $[A_1]=1$. This expression is integral
+in the $S$ basis at position two, since its second coefficient
+is $\delta^2(1-mh\delta^2)/(1-m\delta^4)$. This contradicts
+$B=h<1$.
+
+For $D+E$, rows three and five give $Y=0,-1/2$ respectively,
+and row six requires $(h-1)(hp-1)=0$. In row one
+$w=0$ and $Y=vS(1+S^2/p)$. Its reciprocal has only odd terms,
+contrary to $B=h$. In rows two and four put $d=h/(1-h)$, a
+two-adic unit. Row two gives
+$Y=d(1+S+S^2+S^3/p)$. Only the final term can have negative
+valuation. Its valuation is $-u-4v_2(h)>-u$, whereas a least
+term at index three would require exactly $-u$ by $[A_1]=1$.
+Finally row four gives $Y=d(1+S)(1+S^2/p)$, so
+\[
+ R-1=\frac{(1-h)(h S^2-1)}{(hp-1)(1+S)}.
+\]
+The coefficient of $S$ has two-adic weight $h$ since it equals
+$(1-h)(1-p)/((hp-1)(1-m))$, again impossible. This completes
+the comparison list.
+\input{labels4}
+\end{document}

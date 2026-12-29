@@ -2,7 +2,7 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
+[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |
@@ -52,6 +52,10 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Cyclic grids](grids/grids.pdf) | Two simultaneous specialization tests in every fixed order, including a cubic congruence test | [Files](grids/) |
 | [Local intersections](paths/paths.pdf) | Density one for shift stability in every fixed order at least three, with explicit cubic tests | [Files](paths/) |
 | [Cubic ratios at a short return](short/short.pdf) | Repeated ramification invariants, including 340 double failures in the earlier box | [Files](short/) |
+| [Fixed order five](fifth/fifth.pdf) | Classification of irrational ratios with odd constant coefficients. Gold and Kasami are the exceptions up to inversion | [Proof and 258 collisions](fifth/) |
+| [Order-four reduction](orderfour/orderfour.pdf) | Exact list of failures of the adjacent comparison and dyadic restrictions from translated intersections | [Symbolic checks and samples](orderfour/) |
+| [Scaled Kasami differences](scaled/scaled.pdf) | Classification of $1+c(S^2-S)$ for rational two-adic units in every order from four onward | [Proof and derivative checks](scaled/) |
+| [High Walsh divisibility](divisibility/divisibility.pdf) | All almost bent powers through odd dimension 39, a quartic family in every odd dimension and a carry criterion for fixed ratios | [Census and 46 collisions](divisibility/) |
 | [Two-coefficient test](cross/cross.pdf) | A local criterion at every order, including tied shortest paths and zero sums | [7,788 coefficient checks](cross/) |
 | [Exceptional lines](lines/lines.pdf) | Connected orders at least five have at most $O_{\ell,\varepsilon}(B^{1+\varepsilon})$ distinct failures of the translated test | [Proof and finite comparisons](lines/) |
 | [A shortest cycle of arbitrary order](cycle/cycle.pdf) | Two classifications, including every single moving coefficient with odd numerator and denominator in orders at least three | [Proof and 9,249 collisions](cycle/) |
