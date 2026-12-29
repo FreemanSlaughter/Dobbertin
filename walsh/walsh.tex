@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Walsh residues and the APN test}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Walsh residues and the APN test}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} Walsh residues and the APN test\par}
+\vspace{5pt}
+{\large\color{teal} Exact moment certificates and formal code enumerators\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+A divisibility constraint on the Walsh spectrum can leave room for
+formal distributions passing all the ordinary MacWilliams inequalities,
+including integrality. We construct these in every prime dimension from
+$17$ on for one specific leading-bit profile. A polynomial inequality
+using one additional bit rejects an actual exponent with that same
+profile. The tests concern binary power functions, with APN meaning
+that each nonzero derivative direction gives at most two preimages
+per value.
+
+\section{The distance and the Sidon condition}
+Write $q=2^n$, $M=q-1$, $F(x)=x^d$ for $d\ge1$, and
+$\chi(x)=(-1)^{\operatorname{Tr}(x)}$ on $\mathbb F_q$. Let $C_d$
+be the binary cyclic code of length $M$ with prescribed zeros $\alpha$
+and $\alpha^d$, where $\alpha$ generates $\mathbb F_q^*$. Explicitly,
+a check matrix has columns $(x,F(x))$ for $x=\alpha^j$,
+$0\le j<M$, expanded in any binary basis. We require just these checks
+and their binary consequences.
+
+\begin{theorem}\label{distance}
+For $n\ge4$, $F$ is APN if and only if $C_d$ has minimum distance
+five. In this case its number $A_5$ of words of weight five satisfies
+\[
+                 A_5\ \ge\ (q-1)(q-14)/30 .
+\]
+\end{theorem}
+
+\begin{proof}
+The graph of $F$, including $(0,0)$, is Sidon precisely when all sums
+of distinct unordered pairs are different. This is the APN condition.
+The only possible violations correspond to binary dependencies on
+three or four distinct nonzero columns, according as the graph
+quadruple contains zero or not. This proves the equivalence with
+absence of nonzero codewords of weight at most four in every dimension.
+
+For the remaining assertion assume APN. Use the full Walsh transform
+\[
+ U(a,b)=\sum_x\chi(ax+bF(x)),\qquad
+ S_j=\sum_{(a,b)\ne(0,0)}U(a,b)^j .
+\]
+Orthogonality gives $q^2$ times the number of ordered $j$-tuples of
+graph points with zero sum on adding $q^j$ to $S_j$. For $j=2,3,4$
+these counts are $q,3q-2,3q^2-2q$ by the Sidon condition. Hence
+\[
+ S_2=q^2(q-1),\qquad S_3=2q^2(q-1),\qquad S_4=2q^3(q-1).
+\]
+For $a\ne0$ scaling the input produces $q-1$ equal Walsh entries, so
+$|U|\le(2q^3)^{1/4}$. For $a=0$, $b\ne0$, put $g=\gcd(d,M)$.
+The $g-1$ nontrivial roots of unity of order dividing $g$ give
+$g-1$ distinct solutions of $F(x)=F(x+1)$ via $x/(x+1)$, so
+$g\le3$. Parseval gives
+$\sum_{b\ne0}U(0,b)^2=q(g-1)(q-1)$ by the multiplicities of the
+values of $F$. The scaling orbit has length $M/g$, so
+$|U(0,b)|\le\sqrt{6q}$. These bounds give $|U|\le q/2$ off the
+origin for $q\ge32$, and also at $q=16$ by evenness.
+
+The polynomial $(U+q/2)U^2(U-6)^2$ is therefore nonnegative. Summing
+gives $S_5\ge(q-1)(-q^4+18q^3-72q^2)$. Among the zero-sum ordered
+quintuples those with repetitions must reduce to the single point
+$(0,0)$ after cancellation of pairs. There are
+$1+15(q-1)+30\binom{q-1}{2}=1+15(q-1)^2$ such tuples. Five distinct
+points cannot include zero. Thus
+\[
+ 120 A_5=q^3+S_5/q^2-1-15(q-1)^2\ \ge\ 4(q-1)(q-14).
+\]
+\end{proof}
+
+At $n=3$ the Gold exponent $3$ gives the repetition code of distance
+seven, since its two zeros lie in disjoint binary orbits of size three.
+In odd dimensions $g=1$ is necessary for APN since $3\nmid M$. We
+will use the Sidon property only. Inclusion-maximality would additionally
+say that every point outside the graph is a sum of three graph points.
+The distance criterion needs no assertion about that covering property.
+
+\section{A certificate on low Walsh residues}
+For the rest of this note assume $n=2k+1\ge7$ and $d$ is a unit
+modulo $M$. Put $s=2^k$, $W(a)=U(a,1)$ and $t_a=W(a)/s$. For APN
+the full Walsh moments above and scaling the second argument give
+\begin{equation}\label{moments}
+ \sum_a(t_a,t_a^2,t_a^3,t_a^4)=(2s,2q,8s,8q).
+\end{equation}
+Indeed $U(a,0)=0$ for $a\ne0$, all nonzero $b$ give the same row
+histogram and $\sum_a W(a)=q$ by orthogonality. Here $W(0)=0$ by
+bijectivity.
+
+\begin{theorem}\label{lp}
+Define $\psi(t)=t^2(10-t^2)$, and let $z_a\in[0,4)$ represent
+$t_a$ modulo four. APN implies
+\[
+ 12q\ \le\ \sum_a\max\{\psi(z_a),\psi(4-z_a)\}.
+\]
+For prime $n$ the term at $a=1$ may be replaced by $\psi(t_*)$, where
+$t_*$ is the least absolute representative in $z_1+4\mathbb Z$
+satisfying $st_*\equiv2\bmod n$.
+In particular, if all $t_a$ are integers, with
+$H=\#\{a:t_a\text{ odd}\}$ and $L=\#\{a:t_a\equiv2\bmod4\}$,
+\[
+                     3H+8L\ge4q .
+\]
+If $H=q/2$ this requires $L\ge5q/16$.
+\end{theorem}
+\begin{proof}
+The moments give $\sum_a\psi(t_a)=12q$. At least one of $z_a,4-z_a$
+lies in $[0,2]$, and every other absolute value in the class is at
+least four, with negative score. For $a=1$ in prime dimension all
+summands of $W(1)$ outside $x=0,1$ occur in orbits of size $n$ and
+those two contribute $2$. The possible $t_a$ in this bin have spacing
+$4n$. Among them the least absolute value maximizes the score since
+$\psi$ decreases beyond $\sqrt5$ and is nonnegative below that point.
+For integral arguments the maximum in the three unsigned classes
+$0,1,2$ is respectively $0,9,24$.
+\end{proof}
+
+The additional information from the second bit can matter even if the
+first bit is known exactly. For example, at prime $n$ with integral
+$t_a$ and $H=q/2$, one has $H\equiv1\bmod n$. As $W(a^2)=W(a)$
+and $W(0)=0$, this forces $t_1$ odd. Fermat gives $s\equiv\pm1\bmod n$,
+so $|t_1|\ge n-2$. But $\sum_a t_a^2(t_a^2-4)=0$ and every even
+argument contributes nonnegatively. Each odd argument contributes at
+least $-3$, so
+\begin{equation}\label{outlier}
+ H\ge ((n-2)^2-1)((n-2)^2-3)/3 .
+\end{equation}
+This already excludes $n=7,11,13$ with $H=q/2$. We next give an
+example at $17$ where the second bit excludes a profile which the
+first bit and all the ordinary code inequalities allow.
+
+\section{Computing the certificate from binary weight layers}
+Let $\operatorname{wt}$ be the binary weight on residues $0,\ldots,M-1$.
+For $1\le j<M$ put
+\[
+ e_j=[-dj]_M,\qquad
+ \ell_j=\operatorname{wt}(j)+\operatorname{wt}(e_j),\qquad
+ \lambda=\min_j\ell_j .
+\]
+We record an elementary version of the McEliece--Stickelberger
+calculation, including the precision required here. Work in the ring
+of integers of the unramified extension of $\mathbb Q_2$ with residue
+field $\mathbb F_q$. Denote the Teichm\"uller lift by $[x]$ and set
+\[
+ G(j)=\sum_{x\ne0}\chi(x)[x]^{-j},\qquad
+ g_j=G(j)/2^{\operatorname{wt}(j)} .
+\]
+Nonzero lifts form the group of $M$th roots of unity. All the $G(j)$
+are in $\mathbb Z_2$ since shifting the lifts by Frobenius leaves the
+sum invariant. Multiplicative Fourier inversion gives for $a\ne0$
+\begin{equation}\label{fourier}
+ MW(a)=q+\sum_{j=1}^{M-1}2^{\ell_j}g_jg_{e_j}[a]^{e_j}.
+\end{equation}
+Indeed the constant term from the product of the two character
+expansions is $G(0)^2=1$, and the input zero contributes $M$.
+
+Every $g_j$ is a unit. For a direct proof, $g_1=-\sum_{\operatorname{Tr}(x)=1}
+[x]^{-1}$ is odd by reducing the trace polynomial modulo two and
+summing powers. Cyclic rotation leaves $g_j$ unchanged. Rotate a
+weight above one to $j=1+v$ with $v>0$ even. The Jacobi identity gives
+\[
+ g_j=g_1g_v/J,\qquad
+ J=\sum_{x\ne0,1}[x]^{-1}[1+x]^{-v}.
+\]
+Indeed in the product of the two Gauss sums group the nonzero inputs
+by their sum and divide by that sum, with zero-sum pairs contributing
+zero. Modulo two the Jacobi sum selects the coefficient of $x$ in
+$(1+x)^{M-v}$, which is one. This proves the claim by induction.
+It follows that the exact common valuation of $W$ is $\lambda$
+when $\lambda<n$: the distinct monomials $a^{e_j}$ at the minimum
+in~\eqref{fourier} cannot cancel identically modulo two. A single
+binary orbit of minimum indices with $\gcd(j,M)=1$ gives
+$W(a)/2^\lambda\bmod2=\operatorname{Tr}(a^{e_j})$, of weight $q/2$.
+
+For the test modulo $4s$, when $\lambda=k$ or $k-1$, only the indices
+with $\ell_j\le k+1$ are needed, and the units need at most three
+bits. One can compute the recursion by
+\[
+ J\equiv M\!\!\!\sum_{\substack{0\le i\le4(M-v)\\ i\equiv4\bmod M}}
+              \binom{4(M-v)}i\pmod8 .
+\]
+In fact $[1+x]\equiv(1+[x^{1/4}])^4\bmod8$ since the quantities
+before fourth powering agree modulo two. Substitution and summation
+over fourth roots give the formula. The program uses polynomial
+arithmetic modulo eight and a lifted primitive polynomial. Raising
+any representative of $x$ to $q$ gives $[x]$ modulo eight by the
+same squaring argument. Within each binary orbit, summing the powers
+in~\eqref{fourier} is just the trace of a lift.
+
+\input{second}
+
+\section{Formal spectra passing the full ordinary code test}
+Here a formal spectrum is just a list of integers proposed as $W(a)$.
+Its formal dual code enumerator has one word of weight zero,
+$M$ words of weight $q/2$ from the row $b=0$, and for every entry
+$W(a)$ another $M$ words of weight $(q-W(a))/2$. Set
+\[
+ K_j(w)=[X^j](1+X)^{M-w}(1-X)^w,\qquad
+ A_j=q^{-2}\sum_w B_w K_j(w)
+\]
+for this enumerator $B$. These are the ordinary binary MacWilliams
+constraints. A nonnegative integral transform does not imply existence
+of a code.
+
+\begin{theorem}\label{fake}
+For every prime $n=2k+1\ge17$ there is a formal spectrum with the
+following properties.
+\begin{enumerate}
+\item It has the four moments~\eqref{moments}, $W(0)=0$, common
+valuation exactly $k$, and $W(1)\equiv2\bmod n$. The entries can
+be assigned constantly on Frobenius orbits with
+$W(a)/s\bmod2=\operatorname{Tr}(a^e)$ for any prescribed unit $e$
+modulo $M$.
+\item Every $A_j$ is a nonnegative integer, with $A_0=1$,
+$A_1=\cdots=A_4=0$ and $A_5>0$. Each $A_j$ agrees with the Gold
+code count modulo $M$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Take the sign of $T=\pm(n-2)$ such that $sT\equiv2\bmod n$.
+Use one entry $t_1=T$, and $N_j$ entries of absolute value $j$ for
+$j=1,2,3$, where
+\[
+\begin{gathered}
+ h=q/2,\qquad A=(T^2-1)(T^2-3)/3,\\
+ N_3=(h-A)/16,\quad N_1=h-1-N_3,\quad
+ N_2=q/2-(h+8N_3+T^2-1)/4.
+\end{gathered}
+\]
+All other entries are zero. Let $D_j$ be the excess of positive over
+negative entries in bin $j$. Set
+\[
+ D_3=n(N_3\bmod2),\qquad
+ D_2=s-(T^3-T)/6-4D_3,\qquad
+ D_1=(T^3-4T)/3+5D_3 .
+\]
+Direct substitution gives~\eqref{moments}. The integer $A$ is
+divisible by sixteen for odd $T$. Both $N_2$ and $D_2$ are even,
+and $D_1,N_1$ have parity opposite to $N_3$. Also
+$A\le n^4/3\le q/4$, so $q/64\le N_3\le q/32$ and
+$N_1,N_2>q/4$. Both $n^3/3+5n$ and $s+n^3/6+4n$ are below $q/4$,
+bounding $|D_1|,|D_2|$ respectively. These estimates hold at $17$
+and persist by comparing growth rates termwise. Thus all the counts
+$(N_j\pm D_j)/2$ are nonnegative integers. There are positive
+numbers of zeros and odd entries. Since $h\equiv1$, $s\equiv\pm1$
+and $T\equiv2s\bmod n$, all $N_j,D_j$ are divisible by $n$. The
+zero count is one modulo $n$. Set the values at $0,1$ as specified.
+The other Frobenius orbits have size $n$, and the prescribed trace
+function has weight $h$ and takes values $0,1$ at $0,1$. Thus we can
+fill all its orbits as claimed.
+
+For integrality compare to the genuine Gold exponent $3$. This is an
+APN permutation as its derivative in direction one is $x^2+x+1$.
+Its Walsh entries in the row $b=1$ are divisible by $s$. Indeed
+squaring the sum and differencing in direction $u$ makes the inner
+character sum vanish unless $u^{2^{n-1}}+u^2=0$, i.e. $u^4=u$
+and hence $u=0,1$ for odd $n$. The square is then $0$ or $2q$.
+Both enumerators agree in moments through degree four. For each
+entry $W$ the polynomial generating its Krawtchouk values is
+\[
+ (1+X)^{q/2-1}(1-X)^{q/2}
+ \exp\left(W\sum_{\substack{j\ge1\\ j\ {\rm odd}}}X^j/j\right).
+\]
+In the difference of the two sums, terms through the fourth power
+of $W$ cancel. Each remaining power $W^i/i!$ has valuation at least
+$(k-1)i+1\ge2n$ for $i\ge5$, and the inner series has odd
+denominators. Thus every numerator difference is divisible by $q^2$.
+It is divisible by $M$ as well, by the row multiplicities. This gives
+integrality and the claimed residues. The coefficients through weight
+four agree with Gold, in particular $A_0=1$.
+
+For positivity, put $P_j(w)=K_j(w)/\binom Mj$. We show for
+$5\le j\le M/2$ that the absolute contributions of all nonzero dual
+words to the normalized sum total less than one. This gives strict
+positivity since the zero word contributes one. The symmetry
+$P_{M-j}(w)=(-1)^w P_j(w)$ then suffices since every dual weight is
+even.
+
+For each nonzero dual word set $x=|M-2w|/\sqrt q$. The recurrence
+\[
+ (M-j+1)P_j=(M-2w)P_{j-1}-(j-1)P_{j-2}
+\]
+with $P_0=1$, $P_1=(M-2w)/M$, gives
+$q^{j/2}|P_j|\le1.01\,F_j(x)$ for $j\le6$, where $F_0=1,F_1=x$
+and $F_j=x F_{j-1}+(j-1)F_{j-2}$. Indeed the total multiplier
+is at most $(1-6/q)^{-6}<1.01$. Averaging over nonzero dual words
+gives $\mathbb E x^2\le1$ and $\mathbb E x^4\le2$ by expanding
+$(W-1)^2,(W-1)^4$ with the four moments, including the $M$ extra
+words with $W=0$. Also $x\le n$. Thus
+\[
+ \mathbb E F_5\le2n+10\sqrt2+15,\qquad
+ \mathbb E F_6\le2n^2+90 .
+\]
+The recurrence preserves the bound $\max(|P_5|,|P_6|)$ for
+$7\le j\le M/4$, since $|M-2w|\le n\sqrt q<M/2$. Throughout
+$5\le j\le M/4$ the sum over the nonzero words is bounded by
+\[
+ 1.01\left(\frac{2n+10\sqrt2+15}{\sqrt q}
+                 +\frac{2n^2+90}{q}\right)<1 ,
+\]
+with maximum at $n=17$.
+
+Finally $M/4\le w\le3M/4$. For $M/4\le j\le M/2$, Krawtchouk
+orthogonality gives
+\[
+ |P_j(w)|\le
+ \sqrt{\frac{2^M}{\binom Mw\binom Mj}}\le(M+1)2^{-M/4}.
+\]
+Here $\binom Mi\ge2^{3M/4}/(M+1)$ in the middle half, by using
+the mode $i$ of the binomial distribution of parameter $i/M$ and
+the binary entropy bound $H_2(1/4)>3/4$. Orthogonality itself
+follows by summing the product of the two generating polynomials
+with weights $\binom Mw$, giving $2^M(1+XY)^M$. Even multiplying
+by $q^2$ leaves a bound below one. This finishes the proof.
+\end{proof}
+
+\section{Finite checks and what the certificate distinguishes}
+For each indicated prime dimension, \texttt{layers.cpp} enumerates all
+unit exponents up to cyclic rotation and inversion with $\lambda=k$
+or $\lambda=k-1$. Rotating $d$ simply applies an output Frobenius.
+Inversion exchanges the two coordinates of the graph. Both preserve APN
+and the multiset of the row $W$ by the full Walsh transform and scaling.
+The minimum $\lambda$ is unchanged by these operations, directly from
+the binary weights. In the following table each pair gives the number
+of classes tested and the number excluded by Theorem~\ref{lp}, before
+using the extra congruence at $1$.
+\[
+\begin{array}{r|rr|rr}
+ \toprule
+ &\multicolumn{2}{c|}{\lambda=k}&\multicolumn{2}{c}{\lambda=k-1}\\
+ n&\text{tested}&\text{excluded}&\text{tested}&\text{excluded}\\
+ \midrule
+ 7&3&3&1&0\\
+ 11&38&38&21&21\\
+ 13&111&111&134&134\\
+ 17&166&166&1652&1652\\
+ 19&66&66&2704&2704\\
+ \bottomrule
+\end{array}
+\]
+The one survivor is the inverse, with $\lambda=2$ at $n=7$.
+The program uses the Jacobi recursion on precisely the weight layers
+$\lambda,\ldots,k+1$ of the exponent sum in~\eqref{fourier}. It
+computes all entries on one representative per Frobenius orbit.
+The optional direct Walsh--Hadamard transform checks these residues
+independently. In the default run it checks all classes through $13$
+and selected classes in $17$ and $19$. These are checks of a method
+in dimensions already covered by finite searches.
+
+In particular, $n=17,d=41$ has just one minimizing orbit represented
+by $j=8741$, giving $e_j=34832$ a unit modulo $131071$. The three
+unsigned residue bins $0,1,2$ have counts
+\[
+              38200,\qquad 65536,\qquad 27336 .
+\]
+Thus $H=q/2$, but $L=27336<40960$. This rejects the profile even
+though Theorem~\ref{fake} matches the entire first-bit function,
+the divisibility, the first four moments, the Frobenius constraints
+and the ordinary MacWilliams test. The distinction applies to the
+specified data. It does not exclude other uses of the code or imply
+a classification of all exponent families.
+\end{document}

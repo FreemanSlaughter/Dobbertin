@@ -1,0 +1,77 @@
+\section{Two obstructions on the next weight layer}
+\begin{theorem}\label{profile}
+Suppose $\lambda=k$ and that the minimizing indices form one binary
+orbit with representative $j_0$ a unit modulo $M$. Take one
+representative $j$ per orbit with $\ell_j=k+1$, and for each take
+$\nu_j$ to be the least positive cyclic rotation of $j/j_0$ modulo
+$M$. Form
+\[
+             P(X)=X^3+X+\sum_j (X^2+X)^{\nu_j}
+             \quad\text{in }\mathbb F_2[X].
+\]
+APN requires
+\[
+                    \sum_{u\in\mathbb F_q}\chi(P(u))\le -q/4.
+\]
+Consequently either of the following conditions rules out APN.
+\begin{enumerate}
+\item The polynomial obtained by repeatedly replacing even powers
+$X^{2r}$ by $X^r$ and collecting terms is zero or has degree
+at most $1+\sqrt q/4$.
+\item The dimension $n$ is prime and every $\nu_j$ has binary
+weight at most two.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $x=a^{e_{j_0}}$, which permutes the field. Write
+$T(x)=\sum_{i=0}^{n-1}[x]^{2^i}$. Each orbit contributes the trace
+of a lift in~\eqref{fourier} modulo two after stripping its power
+of two, since its length divides $n$ with odd quotient. The first
+orbit has full length since $j_0$ is a unit. Thus
+\[
+              t_a\equiv c\,T(x)+2\sum_j\operatorname{Tr}(x^{\nu_j})
+                    \pmod4
+\]
+for a fixed odd integer $c$. This also holds at zero. On the hyperplane
+$\operatorname{Tr}(x)=0$, $T(x)$ is even and squaring it gives
+\[
+ T(x)/2\bmod2=\operatorname{St}(x)
+           :=\sum_{0\le i<j<n}x^{2^i+2^j}.
+\]
+In fact the sum of the squares of its summands is $T(x)$, and
+$T(x)^2=0\bmod4$. Therefore $L$ is the number of points on that
+hyperplane at which
+$B(x)=\operatorname{St}(x)+\sum_j\operatorname{Tr}(x^{\nu_j})$
+takes the value one. Write $x=u^2+u$ to parametrize the hyperplane
+twice. Polarization gives
+$\operatorname{St}(u^2+u)=\operatorname{Tr}(u^3+u)$, since the
+polar form of $\operatorname{St}$ is
+$\operatorname{Tr}(v)\operatorname{Tr}(w)+\operatorname{Tr}(vw)$.
+Thus the displayed character sum equals $q-4L$. Now $H=q/2$,
+so Theorem~\ref{lp} proves the requirement.
+
+Reduction of even powers preserves absolute trace. If the reduced
+polynomial is zero, the sum is $q$. Otherwise its degree $D$ is odd
+and the Weil bound for additive polynomial sums gives absolute value
+at most $(D-1)\sqrt q$. This is strictly less than $q/4$ under the
+degree condition since $\sqrt q$ is irrational.
+
+For the second condition work directly with $B$ on the
+$(n-1)$-dimensional trace-zero space. It is a Frobenius-invariant
+quadratic form. The polar rank $r$ is even and divisible by
+$\operatorname{ord}_n(2)$. Indeed its radical is invariant under
+Frobenius, and on this space Frobenius has order dividing $n$ with
+no nonzero fixed point. Every simple constituent therefore has
+dimension $\operatorname{ord}_n(2)$ by the factorization of
+$X^n-1$ over $\mathbb F_2$. For prime $n\ge7$ neither $2$ nor $4$
+is possible as $r$, since $n$ cannot divide $2^4-1$.
+If $r=0$ the form is linear and its sign sum is nonnegative.
+If $r\ge6$ the absolute sign sum on the hyperplane is at most
+$2^{n-1-r/2}$, by squaring it and summing the differences over the
+radical. Doubling this gives at most $q/8$, again impossible.
+\end{proof}
+
+These are sufficient obstructions on a binary weight profile.
+They do not assume that every combinatorially specified profile
+is realized by an exponent.
