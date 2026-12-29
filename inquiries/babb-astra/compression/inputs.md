@@ -26,20 +26,23 @@ For the lifting steps the references are as follows.
 | Two further splits of the weight-three Kasami power | [Splitting a Kasami bit](https://git.cypherstack.com/math-research/dobbertin/src/commit/60fc61d65b90fbc5ddc4a6ec95869b691a2a35ca/inquiries/babb-gemini/quartic-split-lifts/split.tex), Theorems 1 and 3 |
 | Adjacent carry | [An adjacent carry over a subfield](https://git.cypherstack.com/math-research/dobbertin/src/commit/60fc61d65b90fbc5ddc4a6ec95869b691a2a35ca/inquiries/babb-gemini/quartic-lift-single/single.tex), Section 1 and Corollary 2 |
 | Triple with a step of one | [Three coincident positions](https://git.cypherstack.com/math-research/dobbertin/src/commit/60fc61d65b90fbc5ddc4a6ec95869b691a2a35ca/inquiries/babb-gemini/quartic-triple-rise/triple.tex), Theorem 1, and [Three coinciding positions](https://git.cypherstack.com/math-research/dobbertin/src/commit/60fc61d65b90fbc5ddc4a6ec95869b691a2a35ca/inquiries/babb-gemini/quartic-lift-triples/triples.tex), Theorem 1 including the affine relabeling convention |
-| Middle bit of the Welch support | *Splitting the middle Welch bit*, Theorem 1, as specified below |
+| Middle bit of the Welch support | [Splitting the middle Welch bit](https://git.cypherstack.com/math-research/dobbertin/src/commit/f81c15e6f50dc99bde22a5cd4e76eb1f2ff35c2e/inquiries/babb-gemini/quartic-welch-split/welch.tex), Theorem 1, as specified below |
 
 The lattice calculation in [Short relations for a lift of a Gold power](https://git.cypherstack.com/math-research/dobbertin/src/commit/60fc61d65b90fbc5ddc4a6ec95869b691a2a35ca/inquiries/babb-gemini/quartic-approximation/approx.tex)
-is the source of the unrounded coefficient, dual norm, and sieve approach
-in [the sharper estimate](sharp.md). We check the sieve directly, with
+is the source of the gauge and the dual vector in the
+[subfield argument](subfield.md). The new step removes the part of the
+common divisor coprime to the index before applying the geometric count.
+The [earlier estimate](sharp.md) uses their sieve approach. We check the sieve directly, with
 the last finite budget reduced to 12 primes, and use a separate
 [elementary estimate](approximation.md) beyond $2^{42}$. Babb and Gemini's
-concurrent all-large-dimensions argument also uses descent through a
-prime-index lift. Our proof uses its own threshold calculations.
+concurrent [all-large-dimensions argument](https://git.cypherstack.com/math-research/dobbertin/src/commit/bf6f35f5eec81aea9205f1534abfd23dcf30c54d/inquiries/babb-gemini/quartic-all-large/large.tex)
+also uses descent through a prime-index lift and gives
+$n\ge250\,000\,000\,000$. Our proof uses its own threshold calculations.
 
 **Welch dependency.** The required statement is that for odd $m\ge33p$,
 odd prime $p\le89$, the support $\{0,am,bm,(m-1)/2+cm\}$ with
 $0,a,b$ distinct modulo $p$ fails APN in degree $pm$. We checked the
-working package `quartic-welch-split` with manifest SHA-256
+cited package `quartic-welch-split` with manifest SHA-256
 `1f2f1359f62af1df26745e9e2242d59a4cc7b84e67e4f2ece56d1098342b9ab2`.
 The endpoint verifier checks 39,066 classes and 79,132 endpoints,
 and the Betti calculation compares 4,878 coefficients. In particular

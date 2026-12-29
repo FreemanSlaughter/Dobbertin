@@ -39,7 +39,7 @@ preserving APN.
 Under the geometric inputs in the
 \href{\notesurl/inputs.md}{companion inventory}, for every
 \[
-                \boxed{n\ge56\,000\,000\,000}
+                \boxed{n\ge10\,000\,000\,000}
 \]
 $S$ is APN exactly when $3\nmid n$ and $S$ is a translate of
 $\{0,3,4,5\}$. The exponent of this support is $57$, a Kasami power.
@@ -55,10 +55,10 @@ presentation of every support within the existing counting bound.
 degree. A first exceptional lift would have prime index at most 89.
 The lift arguments of Babb and Gemini then leave a moving position,
 treated by Section 3, and short cyclic configurations.
-\item Section 3 bounds a signed approximation with a penalty for common
-divisors. The shortest lattice vector and the other vectors on a parallel
-line have different roles. Appendix A gives a separate estimate for the
-largest base degrees.
+\item Section 3 restricts to a subfield before applying a signed
+approximation. Only the lift prime can still contribute to the
+common divisor in the cost. A shortest lattice vector and a neighboring
+basis vector then suffice.
 \end{enumerate}
 \subsection*{Scope and verification}
 The result concerns only binary weight four. The
@@ -72,8 +72,5 @@ geometric theorems. The full claim is conditional on the cited drafts.
 \clearpage
 \input{build/descent.tex}
 \clearpage
-\input{build/sharp.tex}
-\clearpage
-\appendix
-\input{build/approximation.tex}
+\input{build/subfield.tex}
 \end{document}

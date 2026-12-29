@@ -105,8 +105,10 @@ def sharp():
 
 
 def indices():
+    # Use the larger range q <= 5p for the alternative signed estimate.
     assert 560000000 > 445*8*89*445
-    assert max(q for h in range(1,100) if h != 97
+    assert 100000000 > 8*89*(F(21,5)*89)**2
+    assert max(q for h in range(1,99) if h != 97
                for q in primes(h) if h % q == 0) == 89
     powers = pairs = prime_cases = 0
     for p in primes(89)[1:]:
@@ -118,6 +120,8 @@ def indices():
                 while q % (r*p) == 0:
                     r *= p
                 assert r == p or (r == p*p and p in (3,5))
+                if 5*q <= 21*p:
+                    assert r == p or (r == p*p and p == 3)
                 assert gcd(q//r,p) == 1 and gcd(q,p*r) == r
                 powers += 1
             else:

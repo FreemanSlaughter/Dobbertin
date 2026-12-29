@@ -13,7 +13,7 @@ if not __debug__:
 
 ROOT = Path(__file__).resolve().parent
 D = 1 << 25
-CASES = [(5100, 5100, 470), (12769, 113, 250), (13000, 109, 450), (23000, 107, 450), (50000, 101, 450), (200000, 97, 99)]
+CASES = [(5100, 5100, 470), (12769, 113, 250), (13000, 109, 450), (23000, 107, 450), (50000, 101, 450), (125000, 97, 98)]
 
 
 def upper(a, b):
@@ -83,7 +83,27 @@ def check(rows, write=False):
     assert len(residual) == 244 and residual[-1][0] == 4817
 
 
+def obstructions():
+    # For an arc strictly shorter than 1/4, lift about the point at 0.
+    for n,a,b,expected in [
+            (89,7,40,[(2,14,-9),(11,-12,-5),(13,2,-14)]),
+            (98,20,32,[(6,22,-4),(9,-16,-6),(15,6,-10),
+                       (19,-12,20),(24,-10,-16)])]:
+        inside = []
+        widths = []
+        for h in range(1,n):
+            r = sorted({h*u%n for u in (0,1,a,b)})
+            widths.append(n-max(y-x for x,y in zip(r,r[1:]+[n])))
+            vals = tuple((h*u+n//2)%n-n//2 for u in (1,a,b))
+            if vals[0]>0 and 4*max(map(abs,vals))<n:
+                inside.append(vals)
+        assert inside == expected
+        assert min(widths) == n//4+1
+        print(f"Grid of order {n}: minimum width {min(widths)}/{n}.")
+
+
 def run(write):
+    obstructions()
     jobs = [(*row[:3], 0, *row[3:]) for row in parameters()]
     source = "".join(" ".join(map(str, row))+"\n" for row in jobs+list(grid_input()))
     result = subprocess.run([ROOT / "build/circle"], text=True, input=source,

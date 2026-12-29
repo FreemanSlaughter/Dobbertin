@@ -1,10 +1,10 @@
 # Short coprime multipliers for four points on a circle
 
-[Read the paper](weight-four.pdf) · [All large dimensions](descent.md) · [Signed approximation](sharp.md) · [Lift inputs](inputs.md)
+[Read the paper](weight-four.pdf) · [All large dimensions](descent.md) · [Subfield restriction](subfield.md) · [Lift inputs](inputs.md)
 
 The [separate descent](descent.md) uses the last row of the circle
 cover and additional geometric results on lifts. It proposes the
-classification for **every** $n\ge56\,000\,000\,000$, including
+classification for **every** $n\ge10\,000\,000\,000$, including
 degrees with small prime factors. In that wider statement there are
 no APN supports of weight four when $3\mid n$.
 
@@ -15,7 +15,7 @@ power $57$. All ranges have $3\nmid n$.
 
 * $m$ prime and **$m\ge4831$**.
 * $m$ composite with **least prime factor at least $113$**.
-* $m\ge13000$, $23000$, $50000$ or $200000$ with all prime factors at least
+* $m\ge13000$, $23000$, $50000$ or $125000$ with all prime factors at least
   $109$, $107$, $101$ or $97$, respectively.
 
 For the 71 primes $4500\le m<5100$ the supports still needing a
@@ -91,7 +91,7 @@ lie on an arc of length strictly less than $T_h/D$.
 | 13000 | 109 | 450 | 4,670,428 | 20 |
 | 23000 | 107 | 450 | 2,368,899 | 14 |
 | 50000 | 101 | 450 | 2,050,718 | 16 |
-| 200000 | 97 | 99 | 1,927,216 | 14 |
+| 125000 | 97 | 98 | 1,967,072 | 20 |
 
 Take $n\ge N$ with all prime factors at least $p$.
 Scale the four positions by $1/n$. The lemma gives $h$ coprime to $n$.
@@ -145,6 +145,27 @@ would be in $[\delta,1-\delta]$, contradicting the distance test on
 its endpoints. Thus this test also certifies an arc of the required
 length. The programs share the same integer thresholds.
 
+### Why the last row needs 98 and the prime 89
+
+Both restrictions are sharp for this approach. The bound always
+requires an arc shorter than $1/4$. For the points
+$\{0,1,7,40\}/89$ any such multiplier must be divisible by 89.
+Indeed, up to sign and modulo 89, a nonzero multiplier must have
+$1\le h\le22$ since zero belongs to the arc. Center $7h,40h$
+modulo 89. Requiring both to be in $[-22,22]$ leaves just the
+triples $(2,14,-9),(11,-12,-5),(13,2,-14)$. Including zero, all
+three have span at least 23.
+
+For $\{0,1,20,32\}/98$ the same calculation in $[-24,24]$ leaves
+$$
+ (6,22,-4),\ (9,-16,-6),\ (15,6,-10),\ (19,-12,20),\ (24,-10,-16).
+$$
+Every span is at least 25. Thus a uniform cover must allow $H\ge98$.
+The [checker](verify.py) also computes the minimum width by taking
+the complement of the largest cyclic gap for every nonzero residue.
+These examples concern the continuous cover, independently of the
+APN property.
+
 ## 3. The finite prime interval
 
 For $4500\le n<5100$ prime, use $N=p=4500,\ H=560$ in the
@@ -186,6 +207,14 @@ Combining this calculation with the continuous cover, then applying
 the cited doubling argument to each classified odd base, proves the
 proposed ranges.
 
+## Other estimates
+
+An earlier [signed approximation](sharp.md), with a separate
+[elementary argument](approximation.md) for the largest degrees,
+gives $n\ge56\,000\,000\,000$ using $q\le5p$ in the small-order
+step. The [subfield restriction](subfield.md) dispenses with that
+sieve and uses $q\le21p/5$ instead.
+
 ## Reproduction
 
 Run from this directory with a C++17 compiler and Python 3.10 or later,
@@ -197,6 +226,7 @@ mkdir -p build
 g++ -std=c++17 -Wall -Wextra -O3 circle.cpp -o build/circle
 python3 -B verify.py
 python3 -B descent.py
+python3 -B subfield.py
 ~~~
 
 For a second verification use Bash with pipeline failure detection.

@@ -6,7 +6,7 @@ The general Dobbertin conjecture remains open. The updated notes use the reposit
 
 [Read the paper](compression/weight-four.pdf) · [Circle cover](compression/) · [Descent](compression/descent.md) · [Lift inputs](compression/inputs.md) · [244 remaining triples](compression/remaining.csv)
 
-**Conditional on the cited geometric results**, for every $n\ge56\,000\,000\,000$ the only APN powers of weight four are translates of the Kasami exponent 57 when $3\nmid n$. There are none when $3\mid n$. The [signed approximation](compression/sharp.md) controls the most expensive lifts. The bound uses work by Babb and Gemini on four distinct residues, fiber squares and lifts. This is a research draft.
+**Conditional on the cited geometric results**, for every $n\ge10\,000\,000\,000$ the only APN powers of weight four are translates of the Kasami exponent 57 when $3\nmid n$. There are none when $3\mid n$. The [subfield restriction](compression/subfield.md) removes all prime factors other than the lift index from the approximation cost. The bound uses work by Babb and Gemini on four distinct residues, fiber squares and lifts. This is a research draft.
 
 A shorter argument covers prime dimensions from 4831 on and composite odd parts with least prime factor at least 113. It also applies after successive doublings. Two exact subdivision programs certify the circle cover in different coordinates. Across the 71 primes from 4500 through 5099, the compression test leaves 244 triples in 30 dimensions, up to translation and reflection.
 
