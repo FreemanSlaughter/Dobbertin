@@ -1,6 +1,12 @@
 # Dobbertin research notes for review
 
-The general Dobbertin conjecture remains open. The new work uses the repository through revision `7e480dd` and the unfinished Mythos experiments. The original two-block and rank notes below use the earlier revision `1f71b95`.
+The general Dobbertin conjecture remains open. The progression note uses the repository through revision `1e8bf2f` and the CypherStack progression draft at `ac0276f`. The moving-bit and closing-polynomial notes use revision `7e480dd` and the unfinished Mythos experiments. The original two-block and rank notes use revision `1f71b95`.
+
+## Four-term progressions
+
+[Read the paper](progressions/progressions.pdf) · [Proofs and verification](progressions/) · [Coverage](progressions/coverage.csv) · [Open cases](progressions/remaining.csv)
+
+**Proposed reduction from 229 to 75 pairs.** For exponents with positions $0,t,2t,3t$, the [uniform bound](progressions/geometry/cutoff.md) excludes all steps in every dimension above 127. Two geometric estimates and 25 explicit derivative collisions together account for 154 pairs from the earlier table. The direct witnesses cover every entry in dimension 67 and every listed smaller step through seven. A [fourth-moment congruence](progressions/parity/) independently confirms three exclusions. The remaining pairs have prime dimensions from 71 to 127. The new geometric arguments rely on the earlier progression draft's dimension and stable component results.
 
 ## One moving bit
 

@@ -1,0 +1,137 @@
+#!/usr/bin/env python3
+"""Check the direct witnesses, bound inequalities and union of the case lists."""
+import argparse
+import csv
+import hashlib
+import io
+from collections import Counter, defaultdict
+from functools import cache
+from math import gcd, isqrt
+from pathlib import Path
+
+from parity.verify import CASES
+
+ROOT = Path(__file__).resolve().parent
+SOURCE = "geometry/remaining.csv"
+# ac0276fb160c259711b9bc7a36237ddfef3334c5, quartic-progressions/remaining.csv
+DIGEST = "dbc88f63150a9d3d0fd678b9238772662160f588e816b647aafd58bc1cf574ae"
+
+if not __debug__:
+    raise SystemExit("Run with assertions enabled.")
+
+
+def records(name, header):
+    with (ROOT / name).open(newline="") as stream:
+        rows = csv.reader(stream)
+        assert next(rows) == header.split(",")
+        yield from rows
+
+
+@cache
+def field(n, tail):
+    """Return ordinary binary exponentiation in the certified field."""
+    assert 0 < tail < 1 << n
+    modulus = (1 << n) | tail
+
+    def times(a, b):
+        result = 0
+        while b:
+            bit = b & -b
+            result ^= a << (bit.bit_length() - 1)
+            b ^= bit
+        while result.bit_length() > n:
+            result ^= modulus << (result.bit_length() - 1 - n)
+        return result
+
+    def power(a, exponent):
+        result = 1
+        while exponent:
+            if exponent & 1:
+                result = times(result, a)
+            a = times(a, a)
+            exponent >>= 1
+        return result
+
+    # The input list has prime dimensions. Divisors of Z^(2^n)+Z
+    # have irreducible factors only in degrees 1 and n. Exclude 0,1.
+    assert power(2, 1 << n) == 2
+    assert modulus & 1 and modulus.bit_count() & 1
+    return power
+
+
+def output(name, header, rows, write):
+    data = io.StringIO()
+    writer = csv.writer(data, lineterminator="\n")
+    writer.writerow(header.split(","))
+    writer.writerows(rows)
+    expected = data.getvalue().encode("ascii")
+    if write:
+        (ROOT / name).write_bytes(expected)
+    assert (ROOT / name).read_bytes() == expected, name
+
+
+def main(write):
+    assert hashlib.sha256((ROOT / SOURCE).read_bytes()).hexdigest() == DIGEST
+    source = [tuple(map(int, row)) for row in records(SOURCE, "n,t")]
+    assert source == sorted(set(source)) and len(source) == 229
+    methods = {p: [] for p in source}
+    for n, t in source:
+        assert n >= 5 and all(n % j for j in range(2, isqrt(n) + 1))
+        assert 1 <= t <= n//2
+
+    direct = set()
+    for name in ("short", "orbits"):
+        for a, b, c, u, v in records(name + "/witnesses.csv", "n,t,tail,x,y"):
+            n, t, tail = int(a), int(b), int(c)
+            pair = (n, t)
+            assert pair in methods and pair not in direct
+            power = field(n, tail)
+            x, y = int(u, 16), int(v, 16)
+            assert 0 <= x < 1 << n and 0 <= y < 1 << n and x ^ y > 1
+            d = sum(1 << (j*t % n) for j in range(4))
+            assert power(x, d) ^ power(x ^ 1, d) == power(y, d) ^ power(y ^ 1, d)
+            methods[pair].append(name)
+            direct.add(pair)
+    assert all(p in direct for p in source if p[0] == 67 or p[1] <= 7)
+    print(f"Verified {len(direct)} explicit derivative collisions.")
+
+    # These checks audit the use of each bound. The companion programs
+    # in geometry/ and newton/ independently recompute the coefficients.
+    for name, path in (("flags", "geometry/flags.csv"), ("newton", "newton/bounds.csv")):
+        for row in records(path, "n,t,ell,s,bound"):
+            n, t, ell, s, bound = map(int, row)
+            pair = (n, t)
+            assert pair in methods and name not in methods[pair]
+            assert 2 <= ell < n and 0 < s and gcd(ell, s) == 1
+            assert s == min(ell*t % n, -ell*t % n)
+            q = 1 << n
+            if name == "flags":
+                assert bound >= 4 and (bound-4)**2 * q < (q-1)**2
+            else:
+                assert 0 <= bound and bound**2 < q
+            methods[pair].append(name)
+
+    # parity/verify.py regenerates these parities with the transfer program.
+    for (n, t), (k, odd) in CASES.items():
+        assert (n, t) in methods and k*t % n in (1, n-1) and odd in (0, 1)
+        if odd:
+            methods[n, t].append("parity")
+
+    remaining = [p for p in source if not methods[p]]
+    print("By method, including overlaps:", dict(Counter(m for ms in methods.values() for m in ms)))
+    print("By exact combination:", dict(Counter("+".join(ms) for ms in methods.values() if ms)))
+    print(f"{len(source) - len(remaining)} of {len(source)} covered, {len(remaining)} remaining.")
+    steps = defaultdict(list)
+    for n, t in remaining:
+        steps[n].append(t)
+    for n, ts in steps.items():
+        print(n, len(ts), ts)
+    output("coverage.csv", "n,t,methods",
+           [(n, t, "+".join(methods[n, t]) or "open") for n, t in source], write)
+    output("remaining.csv", "n,t", remaining, write)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--write", action="store_true", help="regenerate both summary CSV files")
+    main(parser.parse_args().write)
