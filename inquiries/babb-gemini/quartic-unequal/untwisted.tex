@@ -1,0 +1,238 @@
+\section{Rotation in untwisted cycles}
+
+\begin{proposition}\label{prop:untwisted}
+For $m\ne v$ and $\ell\ge3$, $W(\ell,0)$ has a third
+component preserved by $T,F$.
+\end{proposition}
+
+We extend the switches of~\cite{pairs} and explain the rank
+checks that change when the wrap derivative survives.
+Here $T$ is ordinary rotation. Put
+\[
+ \rho(x)=x/(1+x),\quad
+ \Delta_j(x)=x^j+(1+x)^j,\quad Z_j=\{x:\Delta_j(x)=0\}.
+\]
+For odd $j$ the ratios on $Z_j$ are exactly the nonidentity
+$j$th roots of unity. In particular $\Delta_M=\Delta_V=1$.
+The two partial derivatives $P_i,G_i$ in the left and right
+slots of edge $i$ on list $X$ are
+\[
+ P_i=X_i^M X_{i+1}^v+(X_i+1)^M(X_{i+1}+1)^v,\qquad
+ G_i=X_i^m X_{i+1}^V+(X_i+1)^m(X_{i+1}+1)^V .
+\]
+Use primes for list $Y$. At points used below all entries
+are outside $\{0,1\}$, and up to nonzero factors the two
+expressions are $1+z_i^M z_{i+1}^v,1+z_i^m z_{i+1}^V$
+with $z_i=\rho(X_i)$. Row dependence with coefficients
+$\lambda_i$ requires
+\begin{equation}\label{eq:dep}
+ \lambda_i P_i+\lambda_{i-1}G_{i-1}
+ =\lambda_i P'_i+\lambda_{i-1}G'_{i-1}=0
+\end{equation}
+at every site, with indices cyclic. We apply the Jacobian
+criterion to the full incidence. At a point with independent
+rows the component through it is unique.
+
+Set $Y_i=X_i+\delta_i$ for a cyclic binary word $\delta$.
+An equal-letter edge holds automatically, with
+$P_i=P'_i,\ G_i=G'_i$. At a boundary the equation is
+$\Delta_m(X_i)\Delta_v(X_{i+1})=0$, so we may fix a left root
+$X_i\in Z_m$ or a right root $X_{i+1}\in Z_v$. There
+\[
+ P_i+P'_i=\Delta_v(X_{i+1}),\qquad
+ G_i+G'_i=\Delta_m(X_i).
+\]
+If both roots are present then $P_i,G_i\ne0$. Both derivatives
+are also generically nonzero on any edge with an independent
+free endpoint.
+
+\subsection{A singleton letter}
+
+Suppose a singleton has preceding, central and following sites
+$L,I,B$. Use the affine families with the following fixed roots:
+\[
+\begin{array}{c|l}
+ LL&X_L\in Z_m,\ X_I\in Z_m\\
+ LR&X_L\in Z_m,\ X_B\in Z_v\\
+ RR&X_I\in Z_v,\ X_B\in Z_v.
+\end{array}
+\]
+Intersections of the middle family with the first or last
+impose all three roots. Write $\alpha=z_L,\ \beta=z_B$.
+For $\ell\ge4$ every such intersection is generically smooth.
+For $\ell=3$ it suffices to treat those with $\alpha^v\ne1$.
+
+First suppose $X_I$ is not a common root. Then one boundary
+has a single root, the other has both. In the $LL$ switch
+comparison in~\eqref{eq:dep} at $L$ kills the coefficient
+of edge $L$, and $P_I\ne0$ kills the coefficient at $I$.
+In the $RR$ switch compare at $B$ and then use $G_L\ne0$.
+For $\ell\ge4$ the remaining edges all have free endpoints,
+so the vanishing propagates. For $\ell=3$ the remaining
+edge has derivatives proportional to $1+\beta^M\alpha^v$
+and $1+\beta^m\alpha^V$. These cannot both vanish since
+that would give $\alpha=\beta$ and then $\alpha^v=1$.
+
+Now suppose $X_I$ is a common root. The cyclic determinant
+in the $X$ columns is the sum of the products of the $P_i$
+and of the $G_i$. Cancelling the same nonzero factor from
+the two products gives
+\[
+ \prod_i(1+z_i^M z_{i+1}^v)+\prod_i(1+z_i^m z_{i+1}^V).
+\]
+For $\ell\ge4$ choose a free ratio $u$ with neighbors
+$A,B'$ in cyclic order. The two products in $u$, up to
+nonzero factors, are
+\[
+ (1+A^M u^v)(1+u^M (B')^v),\qquad
+ (1+A^m u^V)(1+u^m (B')^V).
+\]
+All factors away from $u$ are nonzero by the double-root
+or free-site test. The displayed polynomials cannot be
+proportional since their constant terms agree and the
+intermediate powers $\{v,M\}$ and $\{V,m\}$ differ.
+For $\ell=3$, after removing $1+1/z_I$ the determinant is
+\[
+ (1+\alpha^{-1})(1+\beta^M\alpha^v)
+ +(1+\beta^{-1})(1+\beta^m\alpha^V)
+ =\frac{(\alpha+\beta)(1+\alpha^v\beta^m)}{\alpha\beta}.
+\]
+Both numerator factors are nonzero under $\alpha^v\ne1$,
+since the orders of $\alpha^v$ and $\beta^m$ divide the
+coprime integers $m/\gcd(m,v),v/\gcd(m,v)$.
+
+These switches identify the components through all the listed
+families for the word, restricting to $\alpha^v\ne1$ when
+$\ell=3$ in the first two families. Indeed in the middle
+family one can change $\beta$ through the first family and
+$\alpha$ through the last. All central roots are included
+by the intersections. In the triangle we will choose the
+orientation with $m\nmid v$ so that the restricted set is
+nonempty. The common component is preserved by $F$, since
+squaring permutes these choices. The nonconstant word
+distinguishes it from the two translation planes.
+
+\subsection{Length at least four}
+
+Take a word with a run of length two and its complement of
+length at least two. Use two left roots at the boundaries.
+To change either one, switch it to a right root, keeping the
+other boundary fixed. If the new right root $B$ immediately
+precedes the retained left root $A$, require
+\begin{equation}\label{eq:allow}
+                    \rho(B)^M\rho(A)^v\ne1.
+\end{equation}
+This is possible since the $V$ choices of $\rho(B)$ have
+distinct $M$th powers. At the intersection of the two families
+the switched boundary has both roots. The other has just its
+left root and a free right endpoint. Comparison at this left
+site kills the coefficient of that row. All $P_i$ are
+generically nonzero, using~\eqref{eq:allow} for the possible
+adjacent pair on an equal-letter edge. Thus all coefficients
+vanish. The return switch changes the first left root
+arbitrarily. This proves that the two-left families and the
+allowed switched families are on one component.
+
+To connect a singleton to a run of length two vary site zero,
+with sites $L=\ell-1,1$ having different letters. Let the other
+boundary be $j\to j+1$. For $j=1$ fix $X_2\in Z_v$.
+For $j=\ell-2$ fix $X_j\in Z_m$. Use the irreducible
+family of~\cite[Section on changing a single letter]{pairs}
+with $R=1$. Namely take $x=X_0,y=Y_0$ independent and impose
+\[
+ z_L^m=\Phi_v(x,y+\delta_L),\qquad
+ z_1^v=\Phi_m(x,y+\delta_1),\qquad
+ \Phi_d(x,z)=\frac{((1+x)^d+(1+z)^d)/(x+z)}
+                    {(x^d+z^d)/(x+z)} .
+\]
+All remaining sites are translated, free except for the
+specified root. The divided linear factors in these Kummer
+equations are simple and disjoint across the two equations
+since $\delta_L\ne\delta_1$. Hence each radical has full degree
+even over the other, by the valuation at a simple zero.
+The free monic algebra on the unit open embeds in its generic
+field. At the two matches with transcendental $x$ one has
+\[
+\begin{array}{r|cc}
+ y=x+\delta_L&z_L^m=\rho(x)^{-V}& X_1\in Z_v\\
+ y=x+\delta_1&X_L\in Z_m&z_1^v=\rho(x)^{-M}.
+\end{array}
+\]
+The divided polynomials are nonzero at each match. We choose
+the free root at that match to satisfy~\eqref{eq:allow}
+whenever two fixed roots are adjacent on an equal-letter edge.
+For $j=1$ one may choose the fixed $X_2$ as well to meet
+this requirement. The first match for $j=1$ gives a singleton
+with two right roots, the second a length-two family with
+one root of either type. For $j=\ell-2$ the roles reverse,
+with two left roots on the singleton.
+
+At the first match $P_L\ne0$: its vanishing would imply
+$z_L=\rho(x)$, contrary to transcendence. All other $P_i$
+are nonzero generically by the free endpoint tests or
+\eqref{eq:allow}, including $P_1$ when $j=1$ since
+$z_2^v=1$ and $z_1^M\ne1$. For $j=1$ comparison at site one
+kills $\lambda_0$ since $P_1=P'_1$ and $G_0+G'_0\ne0$.
+For $j=\ell-2$ comparison at $j$ kills $\lambda_j$ since
+the preceding edge has equal letters and $X_L$ is
+transcendental. Thus all coefficients vanish.
+
+At the second match $P_0=0$ but $G_0\ne0$, since simultaneous
+vanishing would give $z_1=\rho(x)$ and
+$\rho(x)^{m+v-1}=1$. For $j=1$ comparison at site two
+kills $\lambda_1$. Then $\lambda_0=0$ by $G_0\ne0$.
+The other $P_i$ are nonzero generically, again using
+\eqref{eq:allow} if needed, so we propagate forward from
+site two. For $j=\ell-2$ compare at $L$: $G_j=G'_j$ and
+$P_L+P'_L\ne0$, killing $\lambda_L$. The other $G_i$ are
+nonzero generically, including $G_j$ since $z_j^m=1$ and
+$z_L^V\ne1$. Propagate backwards from $L$.
+This proves uniqueness at both matches. Extending a singleton
+by one letter and then removing its original letter rotates
+it by one, proving stability under $T$ as well.
+
+\subsection{The triangle}
+
+Reversing the cycle interchanges the two exponents.
+By the divisibility argument in~\cite[Section on three sites]{pairs},
+choose the orientation so that $m\nmid v^2$ or $(m,v)=(9,3)$.
+In particular $m\nmid v$. Use the rational curve from that
+section, whose equations on the two varying edges are independent
+of the wrap exponent. We specify the construction and the
+new rank tests. Choose $z_1=c$ primitive of order $m$, and put
+$Y_1=X_1,\ Y_2=X_2+1$. For a parameter $w$ set
+\[
+ A=(1+c^v)^{-1},\quad D=(w^M+w+1)^{-1},
+\]
+\[
+ x=X_0=A+1+wD,\quad y=Y_0=x+D,\quad z_2^m=\Phi_v(x,y+1).
+\]
+As proved there, these equations give an irreducible family:
+the radical has a simple pole in the defining rational
+function for $m\nmid v^2$, and a pole of order seven coprime
+to nine for $(9,3)$. Its two specializations below belong
+to the closure by the finite free radical presentation.
+
+At $w\in\F_M$ one has $D=1$, and $x$ ranges over $Z_m$
+since $A^M=1+A$. Choose $z_0$ primitive of order $m$.
+Here $z_2^m=z_0^{-V}\ne1$ and we choose $z_2^v\ne1$,
+possible since $m\nmid v$. This gives the two-left family
+for $(1,0,1)$ with $z_0^v\ne1$. Edge two has equal letters.
+Comparing at site zero in~\eqref{eq:dep} kills $\lambda_0$
+since $z_1^v\ne1$. At site one we then obtain $\lambda_1=0$
+since $z_2^v\ne1$. Finally $P_2\ne0$ since otherwise
+$z_2=z_0$, impossible. Thus the rank is three.
+
+At $w=\infty$ one has $D=0$, $z_0=c^v$, and $z_2^m=1$
+by the same rational curve calculation. Choose $z_2^v\ne1$.
+This gives the two-left family for $(0,0,1)$ with
+$z_1^v\ne1$. Edge zero has equal letters. Comparison at
+site one kills $\lambda_1$, and $G_0\ne0$ since $z_0^m=1$,
+so $\lambda_0=0$. Now $G_2\ne0$ since $z_2^m=1$,
+giving rank three again.
+
+Thus the components for these two words agree. Rotation and
+complementation give the six edges of the cycle on the six
+nonconstant words: one may change either end of the two-letter
+run. This proves Proposition~\ref{prop:untwisted}.
+\hfill$\square$

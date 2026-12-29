@@ -26,6 +26,7 @@ These drafts extend the [upstream results](../../RESULTS.md). All work here is p
 | Half-Frobenius binomials with arbitrary nonzero signed integer coefficients | [PDF](binomial-valuations/valuations.pdf) | [Proof and checks](binomial-valuations/) | 4,284 collisions and 420 APN cases for 192 additional pairs |
 | A finite test for the weight-four classification in every degree | [PDF](quartic-decision/decision.pdf) | [Proof and checks](quartic-decision/) | 1,984 Betti bounds, 172,584 cycle actions and 79,280 finite-field inputs |
 | Denominator restrictions on fixed rational weight-four templates | [PDF](quartic-fixed/fixed.pdf) | [Proof and checks](quartic-fixed/) | 900 Betti series, 2,080 exit graphs, 231 Jacobian checks and 6,084 minors |
+| Classification for two unequal Gold gaps in every sufficiently large degree | [PDF](quartic-unequal/unequal.pdf) | [Proof and checks](quartic-unequal/) | 7,821 conjugate collisions, 196,896 shifts and 1,275 Betti bounds |
 
 Among positive odd half-Frobenius coefficients, only (1,1) and (1,3) give APN powers in unbounded odd degrees. The positive tables cover all odd coefficients through 31. The signed unit table runs through 21. For odd signed coefficients with one of absolute value one and at least one negative, precisely 3−T and −1+T are APN in unbounded odd degrees, where T is the half Frobenius. The powers with offsets 7 and 11 and the half-Frobenius power with moving coefficient 5 are each APN in precisely the odd dimensions 5 and 7, starting at dimension 3.
 
@@ -60,5 +61,7 @@ All fixed half-Frobenius binomials with nonzero integer coefficients are now cov
 The **all-degree decision theorem** reduces the entire predicted weight-four classification for n ≥ 14 to a finite test in odd degrees. It allows common factors of the denominator and n and treats singular intersection strata. The theoretical upper bound is far beyond enumeration. The test remains unexecuted.
 
 For normalized numerators 0 < u₁ < u₂ < u₃ with common denominator e coprime to n and n > 14e + 6u₃, an APN support requires e ≤ 2¹⁰⁸ or some pairwise difference of reduced denominator at most 64. A sharper threshold applies in the absence of short ratios.
+
+For unequal positive gaps r,s and n > 36(10+5 max(r,s)), the only APN support with four distinct positions {0,r,t,t+s} is the usual Kasami orbit when 3 does not divide n. The paper also classifies the shifts with overlaps and proves a separate criterion for collisions between conjugates outside the quadratic subfield in the stated ranges.
 
 The [initial synthesis](00-frontier-synthesis-and-attack-map.md) and [diagnostic code](code/) record the starting point. The proposed Poisson ceiling in that synthesis is false. In the odd-offset paper, the coefficient for offset 3 at order two is 77/240. In twice-prime degrees a cubic character gives the larger limiting ratio 1501/4374. The general comparison outside single runs, the full weight-four classification and the stable-component question for general fractional Frobenius templates remain open.
