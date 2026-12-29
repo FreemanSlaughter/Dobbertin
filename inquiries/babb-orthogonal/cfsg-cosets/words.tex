@@ -1,0 +1,278 @@
+\section{Lengths of words of nonzero trace}
+In this section $k=\overline{\F}_2$. A tuple of matrices is indexed
+by a finite alphabet. Its value at a word is the ordered product.
+A tuple is irreducible if it has no proper nonzero common invariant
+subspace. The zero tuple will be discarded when taking traces of
+positive lengths.
+
+\begin{theorem}\label{T:words}
+Let a tuple of order at most $D$ over $k$ be given. Use a composition
+series for its action and group the nonzero irreducible factors up
+to simultaneous similarity and multiplication of the whole tuple
+by a common nonzero scalar. For each class choose a representative
+$Y$ of order $d$, and let the factors in that class be similar
+to $\lambda_1 Y,\ldots,\lambda_m Y$, with multiplicity.
+There is a positive integer $a=a(Y)\le d$ with the following property.
+A word of positive length $n$ with nonzero trace can exist only if
+for at least one class
+\begin{equation}\label{E:rule}
+              a\mid n,\qquad \sum_{i=1}^m\lambda_i^n\ne0.
+\end{equation}
+For $n\ge L(D)$ this condition suffices.
+\end{theorem}
+
+This is an exact-length span question, related to the matrix
+Wielandt problem \cite{wielandt}. We give the argument over $k$
+including the interaction of different simple factors.
+The elementary density fact used below is that a unital algebra
+acting on a finite list of pairwise nonisomorphic simple modules of
+finite dimension over $k$ induces their full product of endomorphism
+algebras. Indeed the endomorphisms commuting with the action on one
+simple module are scalar, by taking an eigenspace, and maps between
+different simples vanish. List basis vectors of all modules, and
+consider the tuples of their simultaneous images under the algebra.
+Inductively projection onto all but the last is surjective. The
+kernel in the last coordinate is either the whole last module or
+zero, by simplicity. In the latter case the image is the graph of
+a module map from the earlier coordinates. This map can use only
+scalar multiples of earlier coordinates of the same type. Evaluation
+at the identity would express the last basis vector in terms of
+its predecessors. This contradiction proves density.
+
+\subsection{Words in a fixed residue class}
+
+Use one representative per class. Write $V_Y$ for its space.
+For any integer $t\ge1$ unfold $Y$ on a circle of $t$ vertices.
+There is one copy of $V_Y$ at each vertex $i$ modulo $t$.
+The generators are the vertex projections and, for each letter
+and each $i$, the arrow from $i$ to $i+1$ given by its matrix
+and zero on other vertices. All unfolded tuples use the same
+generator names.
+
+\begin{lemma}\label{L:unfold}
+For each $Y$ there is a decomposition
+$V_Y=\bigoplus_{j\bmod a} V_{Y,j}$ into nonzero subspaces,
+where $a\mid t$. The letters take part $j$ into part $j+1$.
+For every $r$ the simultaneous span on the representatives of
+words of lengths congruent to $r\bmod t$ (including length zero
+when appropriate) consists of all tuples of maps
+\[
+                    V_{Y,j}\longrightarrow V_{Y,j+r}
+\]
+with independent choices on every part.
+\end{lemma}
+\begin{proof}
+Translation by one vertex sends every submodule to a submodule,
+permuting the generators by conjugation. Choose a simple submodule
+of the unfolded $Y$. The sum of all its translates is nonzero
+and translation invariant. Its vertex spaces therefore give one
+common invariant subspace for $Y$, necessarily $V_Y$. Hence the
+unfolding is a sum of simples and is semisimple, since one can add
+simple summands one at a time whenever they are outside the current
+sum. Its simple types are permuted transitively by translation.
+
+An intertwiner from the unfolding of $Y$ to that of $Y'$ is a list
+of maps $f_i$ satisfying
+\[
+                  f_{i+1}Y_b=Y'_b f_i
+                    \quad\text{for every letter }b.
+\]
+If the space of these lists is nonzero, shifting the lists has
+an eigenvector over $k$. Thus $f_i=\xi^i f_0$ for some
+$\xi^t=1$ and $f_0\ne0$. Irreducibility makes $f_0$ an isomorphism
+from $\xi Y$ to $Y'$. Distinct representatives therefore have
+disjoint simple types. Only one eigenvector is needed in this
+argument, even for even $t$.
+
+The endomorphism algebra of the single unfolding is a product of
+full matrices, one factor per simple type, of sizes the multiplicities.
+This follows by writing maps between its simple summands.
+Its translation-fixed algebra consists only of scalars, since a
+constant list must commute with $Y$. If there are $a$ types, a
+fixed element is specified by an element of one factor fixed under
+the $a$th power of translation. On that factor the automorphism is
+inner. Indeed the images of the matrix units act as matrix units
+again, and using the images of $e_{i1}$ on a nonzero vector in the
+range of the image of $e_{11}$ gives a conjugating basis.
+For a matrix factor of size greater than one the fixed algebra
+contains a nonscalar matrix, either the conjugating matrix itself
+or every matrix if that matrix is scalar. This is impossible.
+Thus the simple summands have multiplicity one and translation
+permutes them in a cycle of length $a\mid t$.
+
+Each summand meets every vertex, since the joint kernel of the
+letters on $V_Y$ is zero by irreducibility and the tuple is nonzero.
+Number the summands so translation adds one to their indices,
+and let $V_{Y,j}$ be the part of summand $-j$ at vertex zero.
+Moving from vertex zero to vertex $r$ within a summand and identifying
+the endpoint with vertex zero therefore adds $r$ to $j$.
+By the density fact, the corner of the unfolded algebra from vertex
+zero to vertex $r$ allows arbitrary maps on just those parts,
+independently over all representatives. The corner is spanned by
+paths between these vertices, precisely the indicated words.
+This proves the lemma.
+\end{proof}
+
+\subsection{Recovering a prescribed length}
+
+\begin{proof}[Proof of Theorem~\ref{T:words}]
+Use the direct sum of the representatives, of total dimension
+at most $D$. Write $S_j$ for the linear span of words of length
+exactly $j$ on this sum, with $S_0$ the scalar matrices. We have
+$S_i S_j=S_{i+j}$, using linear spans of products.
+
+Fix a representative $Y$ of order $d$. Some positive word of length
+$b\le d^2$ has nonzero trace on $Y$. Indeed the positive words
+span the full matrix algebra there, being a nonzero two-sided ideal
+in the unital algebra, and the spans up to any positive length
+stabilize as soon as they stop growing. Let $B$ be this word on
+the whole direct sum. Let $E$ be the projection onto $\operatorname{im} B^D$
+along $\ker B^D$, using stabilization of ranks. On the image,
+$B$ acts by an invertible map $T$ of finite order $u$, since its
+entries belong to a finite field. In particular $B^D$ has nonzero
+component on $Y$, since a nilpotent matrix has trace zero.
+
+For $0\le r<b$ the spaces of maps into $\operatorname{im} E$
+\[
+                       U_j=T^{-j} E S_{jb+r}\qquad (j\ge0)
+\]
+increase, by prefixing the word $B$ and using $E B=T E$.
+They also satisfy $U_{j+1}=T^{-1}U_j S_b$. Equality once obtained
+persists. Set $c=\dim\ker B^D$. Every $U_j$ has dimension at
+most $D(D-c)$, so the sequence is constant from $j=D(D-c)$ on.
+Put $t=bu$. It follows for $m\ge bD(D-c)$ that
+\begin{equation}\label{E:saturation}
+    E S_m=E\left(\sum_{\substack{i\ge0\\i\equiv m\bmod t}} S_i\right).
+\end{equation}
+Indeed the normalized spaces for the shorter lengths are contained
+in the stable one and the normalizing powers agree.
+
+Apply Lemma~\ref{L:unfold} with this $t$, and take its $a$ on $Y$
+for $a(Y)$. We may use a different $t$ for each chosen representative.
+At any positive length $n$, a nonzero trace on $Y$ requires $a\mid n$.
+Conversely let $a\mid n$ with $n\ge D^4$. Put
+$m=n-bc\ge b(D^2-c)\ge bD(D-c)$, since $b\le D^2$.
+On $\ker B^D$ the map $B$ is nilpotent, so $B^c E=B^c$, including
+when $c=0$ and $E$ is the identity. On $Y$ the nonzero map $B^c$
+has degree $bc$ on the parts of the lemma. By the lemma the parenthesized sum in \eqref{E:saturation}
+contains a map $A$ zero on all other representatives and of
+degree $-bc$ modulo $a$ on $Y$ with $\Tr(B^c A)\ne0$.
+For example use one reversed matrix unit of a nonzero entry
+in an adapted basis. Since $B^c E=B^c$, equation~\eqref{E:saturation}
+gives $B^c A\in S_n$. Thus we can isolate a nonzero trace on
+this representative at exactly length $n$.
+
+On the original tuple the trace adds across the diagonal blocks
+of a composition series, and for length $n$ the coefficient of
+the trace on $Y$ is $\sum_i\lambda_i^n$. This proves necessity.
+When \eqref{E:rule} holds at $n\ge L(D)$, expand the isolated
+element of $S_n$ in words. Its trace with these coefficients is
+nonzero, so some actual word has nonzero trace on the original
+tuple, proving sufficiency.
+\end{proof}
+
+\section{A bound on the minimal divisors}
+
+The scalar sum in \eqref{E:rule} can have very long period.
+The following elementary Fourier estimate lets us work with the
+number of summands.
+
+\begin{lemma}\label{L:support}
+Let $G$ be a product of cyclic groups of orders $N_i=p_i^{e_i}$
+for odd primes $p_i$. In the $i$th coordinate use the truncated
+$p_i$-adic order, assigning order $e_i$ to zero.
+Let $g:G\to k$ be nonzero at $r$, of coordinate orders $h_i$.
+Assume $g$ vanishes whenever the orders are at most $h_i$ in
+every coordinate and strictly less in at least one.
+At least $\prod_i p_i^{h_i}$ characters occur in its Fourier
+expansion.
+\end{lemma}
+\begin{proof}
+Induct on the number of coordinates, starting with a nonzero
+constant on the trivial group. Write the first coordinate as $x$,
+the rest as $y$, and $r=(x_0,y_0)$. Suppress the first subscript,
+put $m=p^h$ and choose a primitive $N$th root $\xi$ in $k$.
+Write
+\[
+             g(x,y)=\sum_{j\bmod N}\xi^{jx}g_j(y).
+\]
+For any fixed $y$, support in the multiples of a divisor $l$ of
+$N$ is equivalent to the coefficients being constant on residue
+classes modulo $N/l$. Indeed multiplication by $\xi^{Nx/l}$
+acts by shifting the coefficients, and $N$ is invertible in $k$.
+
+At $y_0$ the support in $x$ is contained in the multiples of $m$.
+If $m=N$, all $N$ coefficients at $y_0$ are equal and nonzero.
+At any $y$ with the indicated weak bounds and a strict deficiency
+in the remaining coordinates, all $g_j(y)$ vanish. Apply induction
+to each $g_j$.
+
+If $m<N$, the support at $y_0$ is not contained in the multiples
+of $pm$, since $x_0$ has order exactly $h$. Two residue classes
+modulo $N/m$ within one class modulo $N/(pm)$ must therefore have
+different coefficient values at $y_0$. Pair their $m$ indices
+bijectively. For each pair $(j,j')$, $g_j-g_{j'}$ is nonzero
+at $y_0$. At any $y$ with the above strict deficiency, support
+in $x$ lies in the multiples of $pm$, so this difference vanishes.
+Apply induction to each difference. Its Fourier support size is
+at most the sum of the two support sizes. The pairs use disjoint
+indices, giving the required product.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{T:decision}]
+Apply Theorem~\ref{T:words} separately to the three tuples from
+Section~\ref{S:trace}. Consider the predicate that some class in
+some tuple satisfies \eqref{E:rule}. It is periodic at all positive
+lengths. Take a common period $T$ divisible by $\ell$, every $a$
+and every $a$ times the orders of its class scalars.
+On admissible degrees this predicate includes every bad input and
+equals badness from $L(D)$ on.
+
+Badness passes to every admissible multiple. If $n\mid n'$, the
+values of the two shifts $\rho$ agree modulo $2^n-1$ by reduction
+of the inverses of $\ell$. Denominator failure persists, and for
+unit denominators any collision embeds in the larger field.
+Thus on residues prime to $\ell$ the predicate is upward closed
+under divisibility of $\gcd(n,T)$. Indeed use a sufficiently large
+representative $n$ of a true residue. If $\gcd(n,T)$ divides $n'$,
+solve $v n\equiv n'\bmod T$ with $v$ sufficiently large and positive.
+When $n'$ is prime to $\ell$, so is $v n$. This proves truth for
+that residue. Take $\mathcal B$ to be the minimal gcds where the
+predicate holds and the residue is prime to $\ell$.
+
+Fix $b_0\in\mathcal B$. Choose a witnessing class at residue $b_0$
+itself, which is possible by the preceding argument. Write
+$b_0=a r$ and $T=a t$. At lengths $a x$ the scalar condition is
+\[
+                       g(x)=\sum_{i=1}^m(\lambda_i^a)^x\ne0 .
+\]
+This is a function modulo $t$ with at most $m$ characters. It
+is nonzero at $r$ and depends only on the odd part of $t$ since
+$k^*$ has no elements of even order. Thus $r$ is odd. Otherwise
+keeping the odd coordinates and making $x$ odd would give a true
+residue with a strictly smaller gcd dividing $b_0$.
+
+Use Chinese remainders for $t$. Vary the prime power coordinates
+for primes dividing $r$, keeping all others as in $r$. If their
+orders are at most the corresponding valuations in $r$, with
+one strictly smaller, then $\gcd(ax,T)=a\gcd(x,t)$ is a strict
+divisor of $b_0$ and still prime to $\ell$. Thus $g(x)=0$ by
+minimality. Lemma~\ref{L:support} requires at least $r$ characters
+after this restriction. It follows that
+\[
+                          b_0\le am\le dm\le D .
+\]
+
+To recover the list choose a prime $p_*$ strictly between
+$R=\max(\ell,L(D))$ and $2R$ by Bertrand's postulate.
+Test degrees $j p_*$ for $1\le j\le D$ prime to $\ell$.
+Such a degree is bad precisely when $j$ is a multiple of a list
+element, since $p_*>D$. Take the divisibility-minimal positive
+answers. Each degree test uses repeated squaring of matrix
+subspaces, starting with the span of the letters and using
+$S_i S_j=S_{i+j}$. Take all products of basis members and row
+reduce. A trace is nonzero on a word precisely when the trace
+functional is nonzero on the resulting space. The matrices in
+Section~\ref{S:trace} are binary, so these computations may all
+be performed over $\F_2$. This proves the theorem.
+\end{proof}

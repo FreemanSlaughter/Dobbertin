@@ -15,7 +15,10 @@ $W(a)/2^k\bmod 2=\operatorname{Tr}(a^e)$ for a unit $e$ modulo $2^n-1$, and $W(0
 * Theorem 6 gives the six complete finite exclusions. Section 6 gives a rational linear dual for every prime degree from 17 on with $e=2^i$, plus a linear dual and a rank-one Gram dual for the degree-17 candidate. Proposition 7 gives separate three-point Hamming constraints. The degree-17 Gram certificate uses the power phases. Whether the Hamming constraints alone suffice is open here.
 * A counterexample to using divisibility alone for almost bentness is $n=17$, $d=11$. The minimum is 9, yet the normalized row has 1,377 entries at each of $-4$ and $4$.
 
-The calculations do not exclude every assignment in every larger prime degree. They do not classify unlabeled histograms with arbitrary first bits or arbitrary binary codes.
+* [Theorem 8](cover.tex) gives a necessary covering by sums of low layers for the exceptional entry. [Theorem 9](sparse.tex) bounds the number of exponents with $\lambda\ge k$ by $2^{O(\sqrt n(\log n)^2)}$ in prime degrees.
+* [Theorem 10](bounded.tex) gives a relation with bounded signed binary weights for every unit with discrepancy at most $n/2+\delta\sqrt n$, for an absolute constant $\delta>0$. [Theorem 11](limit.tex) proves that for **all sufficiently large prime degrees**, no APN power permutation has $\lambda$ in $[n/2-\delta\sqrt n,n/2)$. This excludes even the unlabeled formal histogram in that range. [Theorem 12](cycles.tex) gives a separate explicit bound for each fixed fractional Frobenius expression.
+
+The large-prime proof has no numerical cutoff. The gap between the explicit tests through degree 37 and the asymptotic result remains open. The Python verifier covers the finite certificates. The asymptotic arguments are mathematical proofs in the research draft and have no machine formalization.
 
 ## Certificates
 

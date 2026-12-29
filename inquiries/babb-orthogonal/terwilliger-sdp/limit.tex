@@ -1,0 +1,663 @@
+\section{Exclusion in all sufficiently large prime degrees}
+\label{sec:limit}
+
+A bounded signed relation need not give a unit denominator.
+We deal with that issue by allowing an extra random input of
+vanishing weight density. Its output approaches a Haar measure.
+A strictly better periodic arrangement can then be used on a small
+positive proportion of the sites.
+
+\begin{theorem}\label{thm:limit}
+Let $\delta>0$ be the absolute constant of Theorem~\ref{thm:bounded}.
+For all sufficiently large prime $n$ every APN power permutation
+has
+\[
+        \lambda=\min_{x\ne0}\{w(x)+w(-dx)\}
+          \ \notin\ [n/2-\delta\sqrt n,n/2).
+\]
+In particular no positive power can realize the formal histogram
+in those degrees, even when no labeling or leading bit is specified.
+The argument gives no numerical threshold for the degree.
+\end{theorem}
+
+\begin{proof}
+Suppose a sequence of such APN power permutations with $\lambda$
+in that interval exists in prime degrees tending to infinity.
+We write $n,M,d$ for quantities along this sequence and pass to
+subsequences as necessary. The minimum condition gives
+\begin{equation}\label{eq:limitbound}
+  w(dx)-w(x)\le n/2+\delta\sqrt n\quad\text{for every }x,
+  \qquad
+  w(dx)-w(x)>n/2\quad\text{for some }x .
+\end{equation}
+It holds also with $d^{-1}$ by negating both digit words and
+interchanging them. The inverse of an APN permutation is APN by
+interchanging coordinates in its graph.
+
+\subsection{A ring of shifts}
+By Theorem~\ref{thm:bounded} take a nonzero $h$ with $h$ and $p=dh$
+both of bounded signed weight. Pass to a subsequence with fixed numbers
+and signs of terms. Record all their shift positions in
+$\mathbb Z/n\mathbb Z$ and also the position $1$. By diagonal
+extraction, every integral linear relation on this finite list is
+eventually always true or eventually always false.
+Let $\Gamma$ be the free abelian group on the list modulo the
+eventually true relations. It is torsion-free since $n$ runs through
+unbounded primes. The distinguished position $1$ gives a nonzero
+element $e$. By the structure theorem for finitely generated abelian
+groups we may write
+\[
+       \Gamma=\mathbb Z^s\times\mathbb Z,\qquad e=(0,\ell),
+                \qquad \ell\ge1 .
+\]
+The group of relations is finitely generated, so for every sufficiently
+late term the positions define a surjection
+$\pi_n:\Gamma\to\mathbb Z/n\mathbb Z$ sending $e$ to $1$.
+It is eventually injective on any fixed finite set.
+
+Let $\theta=2^{1/\ell}$ denote the positive real root. Use the ring
+\[
+ R=\mathbb Z[1/2,\theta][X_1^{\pm1},\ldots,X_s^{\pm1}],
+ \qquad K_0=\mathbb Q(\theta),\qquad
+ E_{(a,j)}=X^a\theta^j .
+\]
+Thus $E_{\gamma+e}=2E_\gamma$. These binary relations give the
+whole additive presentation on the monomials $E_\gamma$.
+Indeed $T^\ell-2$ is Eisenstein at two. In particular $R$ is
+a domain. We have ring maps
+\[
+        \iota_n:R\longrightarrow\mathbb Z/M\mathbb Z,\qquad
+        E_\gamma\longmapsto 2^{\pi_n(\gamma)} .
+\]
+Every fixed nonzero element has eventually nonzero image.
+To see this, clear negative powers of two and use a sum with
+distinct indices $(a,j)$, $0\le j<\ell$. Their pairwise cyclic
+distances tend to infinity, since a bounded difference would give
+a relation differing by an integral multiple of $e$.
+Split at the large gaps as in the proof of~\eqref{eq:highmoment},
+using the fixed integer coefficients. Vanishing would force every
+coefficient to vanish. We use $h,p$ also for the resulting nonzero
+elements of $R$.
+
+Pass to a further subsequence so for every $a\in R$ the quantities
+$w_{\pm}(d\iota_n(a))$ are bounded or tend to infinity.
+In the bounded case, the images $d\iota_n(a)$ can be represented
+by a \emph{fixed} element $p_a\in R$ after another extraction.
+Indeed adjoin their finitely many signed shift positions to the
+list and stabilize the relations as before. The enlarged group
+$\Gamma'$ contains $\Gamma$. Its corresponding ring $R'$ is again
+a domain, with the same eventual nonvanishing property.
+As an $R$-module $R'$ is the direct sum of copies $E_\gamma R$
+over cosets of $\Gamma$ in $\Gamma'$, since the binary relations
+stay in a coset. If $b$ is the new element, $hb=pa$ in $R'$.
+Multiplication by $h$ is injective, so $b$ belongs to $R$.
+Performing the extractions diagonally gives the assertion for all $a$.
+
+Write $I$ for the set of these bounded cases, and define $p_a$
+accordingly. It is an ideal by subadditivity and submultiplicativity
+of signed weight, since each fixed element of $R$ has bounded signed
+weight in all the finite rings. Then $h\in I$, $p_h=p$, and
+\[
+        h p_a=p a\qquad(a\in I).
+\]
+The ring $R$ is Noetherian, by the Hilbert basis theorem and
+localization. Hence for all sufficiently late terms, simultaneously
+for every $a\in I$,
+\begin{equation}\label{eq:ideal}
+                   d\iota_n(a)=\iota_n(p_a).
+\end{equation}
+Indeed $a\mapsto p_a$ is $R$-linear by the displayed identity,
+so it suffices to check finitely many generators.
+The corresponding ideal for $d^{-1}$ is
+$I'=\{p_a:a\in I\}$, by the same argument with $p,h$
+interchanged, taking the diagonal extraction for both at the outset.
+
+\paragraph{Boxes.}
+For any fixed rectangular box in the displayed coordinates on
+$\Gamma$, there are disjoint translates of its image under $\pi_n$
+covering a proportion $1-o(1)$ of the positions.
+Here and below boxes consist of integer points in products of
+half-open intervals with integer endpoints. For a proof let $D_n$
+be the Euclidean Voronoi cell of zero for the lattice $\ker\pi_n$.
+Its volume is $n$, and it contains a ball of radius $r_n\to\infty$
+since the shortest nonzero lattice vector tends to infinity.
+Tile the ambient space by translates of the given rectangle of
+diameter $b$. Those lying strictly inside $D_n$ cover
+$(1-2b/r_n)D_n$ for large $n$, by convexity and the contained ball.
+The corresponding integer points are distinct modulo the lattice,
+and their number equals the volume covered by the chosen rectangles.
+
+\subsection{A limiting inequality}
+Let $\mathbb T=\mathbb R/\mathbb Z$ and let $\Omega$ be the compact
+group of additive homomorphisms $R\to\mathbb T$.
+Equivalently its elements are arrays $(Z_\gamma)_{\gamma\in\Gamma}$
+in $\mathbb T$ satisfying $Z_{\gamma+e}=2Z_\gamma$.
+For $a\in R$ put $(aZ)(b)=Z(ab)$, so $E_\gamma$ acts by translation
+of the indices. A law of one or more such arrays is called stationary
+if it is invariant under simultaneous translations by $\Gamma$.
+Multiplication by each nonzero $a\in R$ is surjective on $\Omega$.
+Indeed prescribe a homomorphism on $aR$ using injectivity in $R$,
+then extend to $R$. To extend across a new generator one solves
+$m x=y$ in $\mathbb T$ if there is a least positive multiple $m$
+belonging to the old subgroup, and assigns any value otherwise.
+Iterate over a countable list. The same argument shows that
+homomorphisms to $\mathbb T$ separate the points of any quotient
+of the additive group of $R$, by starting on one cyclic subgroup.
+
+Write
+\[
+ \psi(Z)=\{Z_0\},\qquad D_\gamma(Z)=\lfloor 2\{Z_\gamma\}\rfloor ,
+ \qquad
+ \mathcal Z=\{Z\in\Omega:Z(a)=0\text{ for all }a\in I\},
+\]
+where braces take the representative in $[0,1)$.
+For stationary $Z$ we have $\mathbb E D_0(Z)=\mathbb E\psi(Z)$
+since $D_0(Z)=2\psi(Z)-\{Z_e\}$. For an integer residue $u$ set
+\[
+      \Phi_n(u)(a)=u\iota_n(a)/M\bmod1.
+\]
+The average of $\psi(\Phi_n(2^i u))$ over all $i\bmod n$
+equals $w(u)/n$.
+
+We will use either $Z=0$ or $Z$ with Haar probability on $\mathcal Z$.
+Both are limits of
+\begin{equation}\label{eq:randominput}
+      (\Phi_n(U),\Phi_n(dU))\ \Longrightarrow\ (0,Z)
+\end{equation}
+for inputs $U$ whose law is invariant under binary rotation.
+The zero case uses $U=0$. For the Haar case take $U$ to be a sum
+of $t_n$ independent uniform powers of two with $t_n/n\to0$ sufficiently
+slowly that
+\[
+       (t_n/n) w_{\pm}(d\iota_n(a))\longrightarrow\infty
+                    \quad(a\notin I).
+\]
+This is possible by diagonal choice. The input converges to zero by
+$\mathbb E\psi(\Phi_n(U))\le t_n/n$ and shift invariance.
+Haar probability on $\mathcal Z$ is stationary since $I$ is invariant
+under the units $E_\gamma$.
+For the output the character indexed by $a$ has expectation
+$\theta_{d\iota_n(a)}^{t_n}$, using the notation for the average of
+complex exponentials in the proof of Theorem~\ref{thm:sparse}.
+This tends to zero outside $I$ by the digit-change estimate.
+It tends to one on $I$ by~\eqref{eq:rotationcost} applied with
+$u=1$ there, since the signed weights are bounded.
+These are precisely the Haar character averages by separation of
+points of $R/I$. They imply weak convergence since the characters
+span a uniformly dense algebra of continuous functions.
+
+For $A,B\in R$ satisfying $h B=p A$, take any stationary joint law
+of $(Z,C)$ with $C\in\Omega$ and $Z$ of either specified law.
+We claim that
+\begin{equation}\label{eq:limineq}
+ \mathbb E\big[\psi(Z+B C)-\psi^+(A C)\big]\le1/2,\qquad
+ \psi^+(V)=
+ \begin{cases}
+   \psi(V)&V_0\ne0,\\
+   1&V_0=0 .
+ \end{cases}
+\end{equation}
+We give the approximation details since the law of $C$ may depend
+on the output $Z$.
+
+First use continuous functions $f_-\le\psi$ and $f_+\ge\psi$
+on the zeroth circle coordinate, with values in $[0,1]$.
+For a finite box $F\subset\Gamma$ consider the continuous function
+of $V,W\in\Omega$
+\[
+ \max_{L\in\Omega}\frac1{|F|}\sum_{\gamma\in F}
+ \left[f_-\big(E_\gamma(W+pL)\big)
+       -f_+\big(E_\gamma(V+hL)\big)\right].
+\]
+Continuity follows from compactness. Evaluate at the pair on the left
+of~\eqref{eq:randominput}, translated to the start of each of the
+disjoint boxes above. In each box choose a maximizing $L$ and prescribe
+the bits $D_\gamma(L)$, $\gamma\in F$, as the successive leading bits
+of the rotations of a single residue $v$ in the corresponding
+positions. This is possible by disjointness, using zero on uncovered
+positions. If the word is all ones take its residue zero.
+Matching $J$ consecutive bits from a position approximates the required
+circle value there to within $2^{-J}$, also in the all-ones case.
+Thus the same $v$ realizes all the displayed averages with arbitrarily
+small error away from the box boundaries, by using the finite shifts
+in $p,h$, first choosing $J$ large and then the sides of $F$ large.
+In detail, each interior term uses only coordinates at shifts in a
+fixed finite set and their first $J$ binary digits. The error in the
+two circle arguments is bounded by $2^{-J}$ times the sum of the
+absolute integer coefficients. The discarded proportion tends to zero
+as all sides grow.
+
+By~\eqref{eq:limitbound} the realized average over the whole circle
+is at most $1/2+\delta/\sqrt n$, applied to $U+\iota_n(h)v$.
+Taking expectations uses the same law at the start of every box.
+Let $n$ tend to infinity for fixed $F$. By~\eqref{eq:randominput}
+the expected maximum at $(0,Z)$ is at most $1/2$ plus the indicated
+approximation and boundary errors. For every $C$ there exists
+$L$ with $(hL,pL)=(AC,BC)$, by taking $L=A L'$ with $h L'=C$.
+Thus the maximum bounds the average for the prescribed coupling
+from above, without requiring a measurable choice of $L'$.
+By stationarity the expectation of that average equals its single-site
+expectation. Sending the errors to zero proves the desired bound for
+the continuous functions. Letting them tend boundedly and pointwise to
+$\psi,\psi^+$, respectively, proves~\eqref{eq:limineq}.
+
+\paragraph{A nonnegative input polynomial.}
+If $A$ is a nonempty sum of monomials $E_\gamma$ with positive
+integer coefficients, the stronger inequality
+\begin{equation}\label{eq:digitineq}
+         \mathbb E[D_0(Z+B C)-D_0(A C)]\le1/2
+\end{equation}
+holds with no restriction at zero.
+To prove it, add to $C$ an independent stationary array $J$
+constructed from independent bits of probability $\eta$ at all
+positions of $\Gamma$, using the binary expansion from $\gamma$
+along $\gamma,\gamma+e,\ldots$ for the coordinate $J_\gamma$.
+Then $(A J)_0$ has no atoms. On one line parallel to $e$ the
+contribution is a positive integer times a binary expansion of
+independent bits, independent of the other lines.
+Also $\mathbb E\psi(A J)\le \eta$ times the coefficient sum, and
+$J$ tends to zero in probability as $\eta\downarrow0$.
+Apply~\eqref{eq:limineq} to $C+J$. Use subadditivity of fractional
+parts for the input and lower semicontinuity of the fractional
+part for the output. Passing to the limit and using stationarity
+proves~\eqref{eq:digitineq}.
+
+\paragraph{The case of a unit in the finite rings.}
+Fix any sufficiently late term of the sequence, with degree $N$.
+Let $x,y$ be its two arrays $\Phi_N(u),\Phi_N(du)$ witnessing
+the strict inequality in~\eqref{eq:limitbound}.
+Their coordinates are all nonzero and are never dyadic rationals.
+By~\eqref{eq:ideal},
+\begin{equation}\label{eq:old}
+          a y=p_a x\quad(a\in I),\qquad
+          \operatorname{avg}(D_\gamma(y)-D_\gamma(x))>1/2 ,
+\end{equation}
+where the average is over a period, or equivalently over translations
+by $\Gamma/\ker\pi_N$. If some $\iota_N(a)$ with $a\in I$ is a unit,
+take $C=\Phi_N(u/\iota_N(a))$ and use uniform translates, $Z=0$,
+$A=a$, $B=p_a$ in~\eqref{eq:limineq}. This contradicts~\eqref{eq:old}.
+In particular $I$ contains no nonzero integer, since any fixed such
+integer is a unit modulo $2^N-1$ for large prime $N$.
+Indeed the order of two modulo an odd prime divisor of
+$2^N-1$ is $N$.
+The same conclusion holds for $I'$ by inversion.
+It follows that $I\cap\mathbb Z[1/2,\theta]=0$ and likewise for $I'$,
+by taking the algebraic norm after clearing powers of two.
+Thus $s\ge1$, and every coordinate of Haar measure on $\mathcal Z$
+is uniform on the circle by the extension argument above.
+
+\subsection{Nonnegative polynomials by finite-dimensional separation}
+
+There exist nonzero $A,B\in R$, each a sum of monomials with
+positive integer coefficients, such that
+\begin{equation}\label{eq:positiveseparation}
+                         p A=h B .
+\end{equation}
+To see this, use the rational vector space with basis
+$E_{(z,r)}$, $z\in\mathbb Z^s$, $0\le r<\ell$,
+containing $R$ via $\theta^\ell=2$.
+Fix a large integer $m$ and take the list
+\[
+       -p E_{(z,r)},\quad h E_{(z,r)}
+         \qquad (z\in\{0,\ldots,m-1\}^s,\ 0\le r<\ell).
+\]
+If zero belongs to its convex hull, the convex coefficients may
+be chosen rational by solving the rational linear system on
+their positive support. Clearing denominators gives exactly
+\eqref{eq:positiveseparation}, with both polynomials nonzero
+since the list uses nonzero multipliers in a domain and the
+monomials are positive in the real evaluation at $X_i=1$.
+
+Otherwise a linear functional $b$ is strictly positive on the list.
+Indeed in the finite coordinate space used here one can take the
+inner product with the nearest point of the convex hull to zero,
+then approximate and scale to obtain integer values
+$b_{z,r}=b(E_{(z,r)})$ on the basis.
+Extend these values periodically in $z$ with period $m+2a$
+in each direction, where $a$ bounds the absolute transverse shifts
+in $p,h$ and is fixed independently of $m$.
+All indices needed for the list lie in $[-a,m+a)^s$, so there is
+no conflict. For a large integer $L$ define $C\in\Omega$ by
+\[
+      C_{(z,\ell j+r)}=
+                 2^{[j]_L} b_{z,r}/(2^L-1)\pmod1 .
+\]
+Use its uniform translates with $Z=0$, $A=h$, $B=p$
+in~\eqref{eq:limineq}.
+At any site $(z,r)$ on the list, the two initial integer numerators
+are $b(h E_{(z,r)})>0$ for the input and
+$b(p E_{(z,r)})<0$ for the output, up to a common fixed
+power of two if clearing dyadic coefficients.
+Indeed the relations $E_{\gamma+e}=2E_\gamma$ agree with the
+doubling of the circle coordinates, with division by two read
+modulo the odd denominator.
+For each fixed nonzero numerator the average over $j$ of the
+fractional part tends to zero for a positive numerator and to
+one for a negative numerator, by the binary weight formula.
+Neither argument vanishes there for large $L$.
+Thus the limiting average difference is bounded below by
+$2(m/(m+2a))^s-1$, counting every site off the list at worst
+as $-1$. Choosing $m$ first so that this exceeds $1/2$ contradicts
+\eqref{eq:limineq}, proving~\eqref{eq:positiveseparation}.
+
+Write $p/h=P/Q$, with $P,Q\in R$ relatively prime in the Laurent
+polynomial ring over $K_0$, by cancelling common factors there
+and clearing integer denominators.
+
+
+\subsection{Using a periodic improvement on selected boxes}
+
+Suppose $Q$ is a nonunit in the Laurent ring over $K_0$,
+so it has at least two terms. Take $A,B$ from the preceding
+construction. Let $x,y$ be the fixed periodic pair in~\eqref{eq:old}.
+Take a random $C^*$ in the fiber $AC^*=x$, with the translate of
+Haar probability on $\ker A$ acting on $\Omega$.
+The fiber is nonempty by surjectivity. Put
+\[
+                       Z^*=y-B C^* .
+\]
+For $a\in I$ we have $a B=p_a A$ in $R$, whence $Z^*\in\mathcal Z$
+by~\eqref{eq:old}. Moreover every coordinate of $Z^*$ is uniform
+on the circle. Indeed there is no nonzero integer $m$ with
+$m B E_\gamma\in A R$, since $m P E_\gamma/Q$ cannot be a Laurent
+polynomial. Thus the class of $B E_\gamma$ in $R/A R$ has infinite
+order, so the corresponding coordinate of $B\ker A$ covers the whole
+circle by the extension argument.
+
+\paragraph{The stationary construction.}
+Take $Z$ with Haar probability on $\mathcal Z$. Tile $\Gamma$ by
+translates $v+F$ of $F=\{0,\ldots,L-1\}^{s+1}$ with a uniform random
+offset modulo $L$ in every coordinate. Independently of $Z$ and the
+offset use independent copies of $(C^*,Z^*)$ in the different tiles.
+Activate a tile precisely when
+\begin{equation}\label{eq:trigger}
+        \|Z_{v+\gamma}-Z^*_\gamma\|_{\mathbb T}<\eta
+                            \qquad(\gamma\in F).
+\end{equation}
+Here $\eta>0$ is fixed small enough for the digit comparisons below.
+Conditional on the offset and on the copy, this event has probability
+$\tau>0$ independent of the copy. Indeed $E_v Z-Z^*$ is Haar on
+$\mathcal Z$ and the condition selects a neighborhood of zero.
+The probability may depend on $L$.
+
+A useful further property is that conditional on the offset and
+activation of this one tile, \emph{every} coordinate of $Z$ is still
+uniform on the circle. In fact $E_v Z-Z^*$ is independent of the
+copy, also after restricting it to the event. Each coordinate of
+$Z^*$ is uniform, so adding it back proves the property.
+We require no independence between different activation events.
+
+Define bits $c_{v+\gamma}=D_\gamma(C^*)$ on an activated tile,
+and zero on every other tile. Set
+\[
+            C_\gamma=\sum_{j\ge0} 2^{-j-1}c_{\gamma+je}\pmod1 .
+\]
+The resulting $(Z,C)$ is stationary by the uniform offset.
+Remove a fixed width $b$ from each face of $F$ to form $F^\circ$.
+The width is chosen to include the shifts in $A,B$ and sufficiently
+many successive digits along $e$. On an activated tile,
+for $\gamma\in F^\circ$ we then have
+\[
+ D_{v+\gamma}(A C)=D_\gamma(x),\qquad
+ D_{v+\gamma}(Z+B C)=D_\gamma(y).
+\]
+Indeed the coordinates of $x,y$ stay a fixed positive distance
+from $0,1/2$ on the circle. Matching sufficiently many digits of
+$C^*$ gives uniformly small errors after both fixed linear operations,
+and~\eqref{eq:trigger} adds an error at most $\eta$.
+Thus $b,\eta$ can be fixed independently of $L$.
+
+Compare to the baseline $D_0(Z)$, of expectation $1/2$.
+On the union of the activated interiors the contribution to the
+expected gain
+$\mathbb E[D_0(Z+B C)-D_0(A C)-D_0(Z)]$ is
+\begin{equation}\label{eq:activegain}
+       \frac{\tau}{|F|}
+          \sum_{\gamma\in F^\circ}
+             \big(D_\gamma(y)-D_\gamma(x)-1/2\big)
+                    \ \ge\ c_1\tau
+\end{equation}
+for all sufficiently large $L$ and some fixed $c_1>0$.
+Here the conditional uniformity gives the $1/2$, and the average
+over growing boxes tends to the periodic average in~\eqref{eq:old}.
+
+\paragraph{Carries outside the activated interiors.}
+We give the details since $\tau$ can be very small. Let $R_\gamma$
+be the indicator that $\gamma$ is outside the activated interiors.
+For any fixed shift $\xi$ and $j\ge0$, the probability over the offset
+that zero is outside the interior of the tile containing $\xi+je$
+is $O((1+j)/L)$. This follows by counting the boundary layers of
+width $b+\|\xi+je\|_\infty$. Consequently
+\begin{align}
+ \mathbb E[R_0 c_{\xi+je}]&\ll \tau(1+j)/L,\label{eq:edge}\\
+ \mathbb E[R_0 c_{\xi+je}\mathbf1_{\{Z_0\}\ge1-u}]
+             &\ll \tau(1+j)u/L\qquad(0\le u\le1).
+                         \label{eq:edgecarry}
+\end{align}
+Indeed the tile containing $\xi+je$ must be activated and the
+conditional uniformity applies even at zero. We also have
+$\Pr(R_0\ne R_{-e})=O(\tau/L)$ since one of the two sites must
+belong to an activated interior within bounded distance of its edge.
+
+For a finite expansion $V=\sum_\xi v_\xi E_\xi$ with integer
+coefficients and $W=0$ or $Z$, put
+\[
+  K_\gamma=\left\lfloor
+      \{W_\gamma\}+\sum_\xi v_\xi
+           \sum_{j\ge0}2^{-j-1}c_{\gamma+\xi+je}
+          \right\rfloor .
+\]
+This carry is bounded by a constant depending only on the expansion,
+and the identity for consecutive digits gives
+\begin{equation}\label{eq:carryidentity}
+ D_\gamma(W+V C)-D_\gamma(W)
+        =\sum_\xi v_\xi c_{\gamma+\xi}+K_{\gamma+e}-2K_\gamma .
+\end{equation}
+This holds also for noncanonical all-ones tails, using fractional
+parts after taking the floor.
+By stationarity,
+$\mathbb E[R_0(K_e-2K_0)]=-\mathbb E[R_0K_0]+O(\tau/L)$.
+Using $W=0,V=A$ gives nonnegative carries since $A$ is nonnegative.
+It follows from~\eqref{eq:edge} that
+$\mathbb E[R_0 D_0(A C)]\ll\tau/L$.
+
+Use $W=Z,V=B$ next. We need only bound the positive part of the carry.
+If $K_0>0$, take the least $j\ge0$ for which some
+$c_{\xi+je}=1$ with $v_\xi\ne0$. Then
+\[
+               1-\{Z_0\}\le 2^{-j}\sum_\xi |v_\xi|.
+\]
+Apply~\eqref{eq:edgecarry} with the right side capped at one,
+and sum over $j$ and the finitely many shifts. Since
+$\sum_j (1+j)2^{-j}$ converges and the carry is bounded, this gives
+$\mathbb E[R_0\max(K_0,0)]=O(\tau/L)$.
+Thus by~\eqref{eq:carryidentity} and~\eqref{eq:edge} the gain outside
+the activated interiors is bounded below by $-O(\tau/L)$.
+Together with~\eqref{eq:activegain} this contradicts~\eqref{eq:digitineq}
+for large $L$.
+
+We conclude that $Q$ is a monomial times a scalar. Applying the same
+argument to $d^{-1}$ proves that $P$ is as well.
+
+\subsection{A single transverse position}
+
+We are left with $p/h=c X^a$. Take one nonzero transverse
+coefficient $U$ of $A$ and the corresponding coefficient
+$V=cU$ of $B$ in~\eqref{eq:positiveseparation}. Both have
+nonnegative dyadic coordinates, hence $c$ is positive.
+For $V=\sum_{j=0}^{\ell-1} v_j\theta^j$ with nonnegative integer
+coefficients define
+\[
+                       W(V)=\sum_j w_{\mathbb Z}(v_j),
+\]
+using ordinary binary weight on nonnegative integers.
+We claim that whenever $U,V$ are nonzero of this type and $V/U=c$,
+\begin{equation}\label{eq:isometry}
+                            W(U)=W(V).
+\end{equation}
+
+Use~\eqref{eq:digitineq} with $A=U$ and $B=X^a V$.
+Expand integer coefficients in binary, so both expressions are sums
+of distinct monomials. The coordinates of Haar $Z$ on $\mathcal Z$
+over any one transverse position have the full Haar distribution
+subject only to the binary relations. Indeed
+$I\cap X^a\mathbb Z[1/2,\theta]=0$ for every $a$.
+Thus characters on this additive subgroup extend through $R/I$,
+giving the stated distribution. In particular any finite collection
+of distinct binary digits on that position consists of independent
+fair bits. This last fact also follows by taking the earliest
+coordinate on each of the $\ell$ lines modulo $e$, which are
+independent uniform circle coordinates.
+
+Use the lattice $D\Gamma$ with a uniform random offset modulo
+$D$, independent of $Z$. Choose $D$ coprime to $\ell$ and greater
+than the sizes and diameters of both expanded supports. Put an input bit at such a site
+if and only if all the $W(V)$ digits of $Z$ to which it contributes
+under $B$ are zero. These positions are the translates by the
+negatives of the shifts in $B$, all at one transverse position.
+The chosen spacing makes these sets disjoint for distinct sites, and likewise for the sets under $A$. The input bit array
+defines a stationary $C$ by the binary expansion above.
+There are no carries in either $A C$ or $Z+B C$. Almost surely there
+are also no all-ones tails, since along every binary line infinitely
+many positions are left untouched by the lattice, with independent
+fair bits for $Z$. Each new bit therefore gains $W(V)-W(U)$ in
+the difference of output and input weights. More explicitly, the
+expected improvement over $D_0(Z)$ is this integer times the density
+of sites times $2^{-W(V)}$, by translation invariance and the
+activation probability at a site. The inequality yields
+$W(V)\le W(U)$. Using $d^{-1}$ reverses the inequality and
+proves~\eqref{eq:isometry}.
+
+\paragraph{Classifying the scalar.}
+Take such $U,V$ with \emph{all} coordinates positive, possible
+by multiplying the coefficient pair above by
+$1+\theta+\cdots+\theta^{\ell-1}$ and clearing denominators.
+Let $H,J$ be the matrices of multiplication by $U,V$ in the
+basis $1,\theta,\ldots,\theta^{\ell-1}$. They are invertible with
+positive integer entries. Multiplying both elements by any nonzero
+element with nonnegative integer coordinates shows that
+\[
+        \sum_i w_{\mathbb Z}((Hz)_i)=
+        \sum_i w_{\mathbb Z}((Jz)_i)
+                      \qquad(z\in\mathbb Z_{\ge0}^\ell).
+\]
+Apply this also to $2^L z-e_1$ for positive $z$, $L$ large and a
+fixed coordinate vector $e_1$. For positive $m,b$ with $b<2^L$,
+\[
+   w_{\mathbb Z}(2^L m-b)
+       =w_{\mathbb Z}(m-1)+L-w_{\mathbb Z}(b-1),\qquad
+   w_{\mathbb Z}(m-1)-w_{\mathbb Z}(m)=\vord(m)-1.
+\]
+Subtracting gives
+\[
+        \sum_i \vord((Hz)_i)-\sum_i \vord((Jz)_i)
+                        =\text{constant}
+               \qquad(z\in\mathbb Z_{>0}^\ell).
+\]
+Hence each row of $H$ is proportional to a row of $J$.
+Otherwise choose a rational vector in the kernel of one row of $H$
+off the kernels of all rows of $J$, possible since a vector space
+over an infinite field is not a finite union of proper subspaces.
+Clear denominators and approximate the vector modulo $2^L$ by
+positive integer vectors. The selected valuation tends to infinity,
+while all valuations for $J$ stay bounded, a contradiction.
+In dimension one the proportionality is automatic.
+
+The $i$th row is the functional extracting the $i$th coefficient
+of the product. With indices from zero, extraction of coefficient
+$i$ is extraction of the constant coefficient after multiplication
+by $\theta^{-i}$. The resulting pairing on $K_0$ is nondegenerate,
+since a nonzero element can be multiplied by its inverse.
+Proportionality therefore gives $c=c_0\theta^j$ for an integer
+$j$ and a positive rational $c_0$.
+Absorb powers of two into $\theta^j$ and write $c_0=p_0/q_0$
+for coprime odd positive integers. Using~\eqref{eq:isometry}
+on these scalar representatives, including the power of $\theta$
+on one side and clearing any negative exponents by rotation,
+gives $w_{\mathbb Z}(p_0 m)=w_{\mathbb Z}(q_0 m)$ for every $m>0$.
+
+If $q_0>1$ take $m=\lfloor 2^L/q_0\rfloor$. Then $q_0m$ has
+weight $L-O(1)$, whereas $p_0 m$ has weight at most
+$(1-\epsilon_0)L+O(1)$ for some fixed $\epsilon_0>0$.
+Indeed the nonterminating binary expansion of $p_0/q_0$ is
+eventually periodic with at least one zero and one one in its
+period, by ordinary long division. The number $p_0m$ differs from
+$\lfloor 2^L p_0/q_0\rfloor$ by a bounded amount, so only boundedly
+many low digits can change, since runs in the periodic part are bounded.
+This is a contradiction. Applying the equality at $m=1$ then
+forces $p_0=1$. Thus $p/h$ itself is one monomial $E_\gamma$.
+
+\paragraph{A large subgroup.}
+We finish by showing
+\begin{equation}\label{eq:gcdsmall}
+            \log\gcd(\iota_n(h),M)=o(n).
+\end{equation}
+Take the rectangular boxes in $\Gamma$ used above, of side $L$
+in the transverse directions and $\ell L$ in the last direction.
+Use arbitrary binary inputs on their interiors and zero elsewhere,
+retaining a fixed sufficiently wide margin in every coordinate.
+Choose the margin so all shifts occurring in $h$ keep these positions
+in the same box with a remaining margin of at least $b\ell$
+in the last coordinate, where $2^b$ exceeds four times the sum of
+the absolute integer coefficients of the fixed expansion of $h$.
+
+Multiplication by $\iota_n(h)$ is injective on these inputs, for
+fixed large $L$ and large $n$. Indeed if a difference maps to zero,
+the raw product is a cyclic array of integer coefficients bounded
+in absolute value by the coefficient sum. In each box the last
+coordinate splits into $\ell$ intervals of ordinary binary positions
+for each transverse position, since adding $e$ adds one binary
+position. The intervals are disjoint over all boxes and each has
+a margin of at least $b$ zero coefficients at both ends.
+Each interval must therefore sum to zero on its own as an integer
+in binary place values from its beginning. To verify this, cut at
+a margin to get an integer of absolute value less than $M$, and
+then at each further margin the lower partial sum has absolute value
+less than the least possible nonzero power of two in the upper part,
+which divides it. The geometric bound here uses the uniform bound
+on each coefficient. Thus the raw product within any one box vanishes
+in $R$, with each interval reduced by $E_{\gamma+e}=2E_\gamma$.
+Since $R$ is a domain the input difference on that box vanishes in
+$R$ too, forcing equality of the binary words by ordinary uniqueness
+on each interval.
+
+There are at least $2^{(1-O(1/L)-o(1))n}$ such inputs and the image
+of multiplication has size $M/\gcd(\iota_n(h),M)$. First let $n$
+grow and then $L$ to obtain~\eqref{eq:gcdsmall}.
+
+Now $h d=p$ in the finite rings and $p=h E_\gamma$ in $R$.
+Thus $d\equiv 2^{\pi_n(\gamma)}$ modulo
+$M/\gcd(\iota_n(h),M)$. On the multiplicative subgroup of this order
+in $\mathbb F_{2^n}^*$ the power function is a Frobenius power.
+All unordered pairs of distinct points of this subgroup must have
+distinct sums. Indeed equal sums give equal sums of their images
+by additivity of Frobenius, contradicting APN for two different
+pairs. The subgroup size $B$ therefore satisfies
+$\binom{B}{2}\le 2^n-1$, whereas
+$B=2^{n-o(n)}$ by~\eqref{eq:gcdsmall}. This final contradiction
+completes the proof.
+\end{proof}
+
+\paragraph{Why the APN hypothesis holds for the formal counts.}
+Even the unlabeled histogram forces $d$ to be a unit. Indeed if
+$g=\gcd(d,M)>1$, the row is constant on each coset of the subgroup
+of $g$th roots of unity by changing the summation variable.
+Thus the unique outlier $T$ occurs at zero. It is odd, leaving
+$q/2-1$ odd entries in a union of cosets on $K^*$. This is
+impossible since $\gcd(q/2-1,M)=1$.
+
+For any unit $d$, the number of ordered quadruples of points of
+its graph summing to zero is
+\[
+  q^{-2}\sum_{a,b} U_d(a,b)^4
+       =q^{-2}\!\left(q^4+(q-1)\sum_a W_d(a)^4\right)
+\]
+by additive orthogonality. The formal counts give
+$\sum_a t_d(a)^4=8q$ and hence the displayed number is $3q^2-2q$.
+That is exactly the number from equal pairs, including the
+all-equal quadruples counted once. Thus there are no quadruples
+of distinct points summing to zero, which is the APN condition.
+Finally the histogram gives exact common valuation $k$ by the odd
+entries. By~\eqref{fourier} and multiplicative inversion this is
+the minimum $\lambda$, placing it in the excluded interval for
+large $n$.

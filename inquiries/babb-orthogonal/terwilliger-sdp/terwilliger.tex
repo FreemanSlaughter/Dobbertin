@@ -40,7 +40,11 @@ $17$ through $37$. At $n=17$ the only candidate up to symmetry predicts
 a signed correlation of $1664$, whereas the profile requires $2752$.
 For all primes $n\ge17$ we prove an explicit restriction on both digit
 weights at a possible minimum. The fraction of surviving labels tends to zero. For every label we also bound the proportion of assignments passing a further necessary test. We also characterize a genuine row by
-additive correlations of orders two and three.
+additive correlations of orders two and three. Finally we give
+an asymptotic exclusion for the entire unlabeled histogram.
+For sufficiently large prime $n$, APN power permutations have
+a gap of order $\sqrt n$ immediately below $n/2$ in their common
+binary Walsh valuation. The proof gives no numerical cutoff.
 
 \section{The data retained by the test}
 Let $K=\F_q$, $q=2^n$, $M=q-1$, $n=2k+1$, $s=2^k$,
@@ -82,8 +86,8 @@ zero. We retain the condition
 Slaughter proves feasibility for the ordinary code inequalities and
 gives Frobenius-constant assignments for every such $e$. Our exclusion
 allows arbitrary assignments subject to the counts and~\eqref{parity}.
-It does not address all labelings of the histogram with unrelated
-first bits.
+The finite exclusions use this labeling. The large-prime
+argument in Section~\ref{sec:limit} uses only the histogram.
 
 The signed trace is now independent of the assignment. Substitution gives
 \begin{equation}\label{formalA}
@@ -595,10 +599,17 @@ It also checks every instance of~\eqref{two}, \eqref{cyclic},
 \eqref{projective} and the additive triple identity for every pair
 of nonzero scalars, including the zero value when $\alpha^d+\beta^d\ne1$.
 
-\textbf{Scope.}
-A uniform exclusion for the remaining trace weights in prime degrees
-above $37$ is open here. The finite tests do not classify arbitrary
-APN powers or arbitrary binary codes with the formal weight enumerator.
+\input{cover}
+\input{sparse}
+\input{bounded}
+\input{limit}
+\input{cycles}
+
+\paragraph{Scope.}
+Theorem~\ref{thm:limit} leaves a finite range of unknown extent
+beyond the six explicit exclusions. The resulting tests do not
+classify arbitrary APN powers or arbitrary binary codes with the
+formal weight enumerator.
 
 \begin{thebibliography}{9}
 \small

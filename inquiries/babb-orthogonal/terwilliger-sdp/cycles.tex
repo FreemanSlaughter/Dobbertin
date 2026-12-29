@@ -1,0 +1,100 @@
+\section{An exclusion for every fixed fractional Frobenius expression}
+\label{sec:cycles}
+
+Here only the exact common valuation $k$ matters.
+Write $\lambda=\min_{0<x<M}(w(x)+w(-dx))$ for a unit $d$.
+Fix $\ell\ge1$ with $\gcd(n,\ell)=1$ and let
+$\rho=2^{[\ell^{-1}]_n}\bmod M$. Take
+$P,Q\in\mathbb Z[X]$ of degree below $\ell$, reducing by
+$X^\ell=2$ beforehand if necessary. Suppose $Q(\rho)$ is a unit
+and $d=P(\rho)/Q(\rho)\bmod M$. Put
+$H=\|P\|_1+\|Q\|_1$ using the absolute coefficient sums.
+
+\begin{theorem}\label{thm:cycles}
+If $n$ is prime, $S=(4H+1)^\ell$ and
+\[
+                   n>(3S+1)(S^2+2S)+S,
+\]
+then $\lambda\ne (n-1)/2$.
+In particular no fixed choice of $\ell,P,Q$ can realize the formal
+profile in arbitrarily large prime degrees, even after binary rotation
+or inversion of the exponent.
+\end{theorem}
+
+\begin{proof}
+In the ring $R=\mathbb Z[\theta]=\mathbb Z[X]/(X^\ell-2)$ the quotient
+by $\theta^n-1$ is $\mathbb Z/M\mathbb Z$ under $\theta\mapsto\rho$.
+Indeed $2^n=1$ and $\theta=2^{[\ell^{-1}]_n}$ hold in the quotient.
+We identify $P,Q$ with their values at $\theta$.
+
+Index digits by $2^{i[\ell^{-1}]_n}$, $0\le i<n$. A pair of
+binary words $(x_i),(y_i)$ satisfies $P(\rho)x+Q(\rho)y=0\bmod M$
+precisely when there is a cyclic sequence of carries in $R$ with
+\[
+                  \theta c_{i+1}=c_i+P x_i+Q y_i .
+\]
+Multiplying by $\theta^i$ and summing gives the required congruence.
+Conversely set $c_0=\sum_i\theta^i(Px_i+Qy_i)/(\theta^n-1)\in R$.
+The rotated formula gives each $c_i$ in $R$ and verifies the equations.
+Iterating $\ell$ steps yields
+\[
+          2c_{i+\ell}=c_i+\sum_{a=0}^{\ell-1}
+                    \theta^a(Px_{i+a}+Qy_{i+a}).
+\]
+In each coordinate of the basis $1,\theta,\ldots,\theta^{\ell-1}$
+the last sum has absolute value at most $2H$.
+In fact each coefficient enters at most once, with factor one or two.
+Taking the largest absolute coordinate over the cycle shows it is
+at most $2H$. The directed graph of permitted carries thus has at
+most $S$ vertices. Give an edge the integer cost $2(x_i+y_i)-1$.
+
+If $\lambda=(n-1)/2$, some closed walk of length $n$ has cost $-1$
+and uses a nonzero digit. Decompose it into simple cycles.
+One has negative cost, length $m\le S$ and base vertex $u$ on the
+original walk. The original walk based at $u$ has length prime to $m$.
+There is a closed walk at $u$ of length at most $2S$ using a nonzero
+digit, by choosing such an edge on the original walk and shortest paths
+to and from it. At $u$ we can append a closed walk of any required
+length residue modulo $m$. Indeed repetitions of the original walk
+give all residues, and a shortest path tracking the residue as an
+extra vertex coordinate has length at most $Sm$.
+Thus there is a closed walk with a nonzero digit and length
+$L\le S^2+2S$ congruent to $n$ modulo $m$.
+Fill the remaining length with the negative cycle. The total cost is
+at most $3L-(n-L)/m<-1$ by hypothesis. Its words have fewer than
+$(n-1)/2$ ones together, so neither is all ones. Neither can be zero
+since both $P(\rho)$ and $Q(\rho)$ are units and some digit is nonzero.
+This contradicts the definition of $\lambda$.
+Rotation and inversion preserve $\lambda$ by the two weight formula.
+\end{proof}
+
+\paragraph{A smaller cutoff for ordinary positive fractions.}
+Suppose $d=p/q_0\bmod M$ with $p,q_0$ coprime positive integers
+and units modulo $M$. Put $B=p+q_0$ and
+$L=\lceil\log_2(pq_0+B)\rceil$.
+Then
+\[
+                n>(3L+1)(B-1)+L
+                   \quad\Longrightarrow\quad \lambda\ne(n-1)/2.
+\]
+In particular the exclusion applies whenever $p+q_0=o(n/\log n)$.
+
+For this case the nontrivial cycle uses carries $1,\ldots,B-1$
+since $2c_{i+1}=c_i+p x_i+q_0y_i$ and a cyclic carry at either
+endpoint would force all digits constant. Any two interior carries
+$c,c'$ can be connected in exactly $L$ steps. Indeed
+$N=2^L c'-c$ lies between $pq_0$ and $B(2^L-1)-pq_0$.
+To write $N=pX+q_0Y$ with $0\le X,Y<2^L$, complement both
+words if necessary so $N\le B(2^L-1)/2$, and interchange the
+coefficients if necessary so $p\ge q_0$. Choose $0\le Y<p$
+in the required residue class modulo $p$. Then
+$0\le X=(N-q_0Y)/p\le2^L-1$. These digits give integral carries
+by reduction modulo successive powers of two, and every carry stays
+in the interior by the recurrence.
+
+A negative simple cycle has length $m\le B-1$ and mean cost at most
+$-1/m$. Follow it for $n-L$ steps, choosing a starting vertex for
+which the cost is at most $-(n-L)/m$ by averaging. Close the walk
+in $L$ steps at cost at most $3L$. Under the stated inequality
+this gives cost below $-1$ and the same contradiction, since the
+zero words cannot form an interior cycle.

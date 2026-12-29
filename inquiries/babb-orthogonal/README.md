@@ -46,6 +46,12 @@ unordered secants is doubly transitive. Its [arithmetic checks](cfsg-cosets/tang
 replay 7,749 determinant tests and a regular collision in degree seven.
 Determining which other primitive actions arise from secant maps remains open.
 
+The [trace-word companion](cfsg-cosets/transfer.pdf) proves a divisibility
+rule from degree $D^4$ for a binary matrix representation of order at most
+$D$. For $\theta^3=2$, the power $1+\theta-\theta^2$ is APN exactly
+in degree five among $n\ge2$ coprime to three. The [certificate](cfsg-cosets/carries.py)
+uses two matrix identities and [16 smaller degrees](cfsg-cosets/cubic.csv).
+
 ## Digital discrepancy and higher Walsh layers
 
 [Propositions 1–3 and Theorems 4–7](digital-discrepancy/discrepancy.pdf)
@@ -78,8 +84,14 @@ histogram in degrees 17, 19, 23, 29, 31 and 37.
 The [census](terwilliger-sdp/classes.csv) and [exact dual](terwilliger-sdp/dual.csv)
 include the degree-17 survivor of the first sieve. Its signed correlation
 is 1,664 and the histogram requires 2,752. The Gram certificate uses the
-power phases. Exclusion by Hamming constraints alone and full exclusion
-at larger primes remain open here.
+power phases. Exclusion by Hamming constraints alone remains open.
+
+[Theorems 8–12](terwilliger-sdp/terwilliger.pdf) add a covering condition,
+a bound on the number of highly divisible exponents, a bounded relation
+in signed binary digits and a valuation gap for APN powers. In particular,
+[Theorem 11](terwilliger-sdp/limit.tex) excludes the **unlabeled** formal
+histogram for every sufficiently large prime degree. The proof gives no
+numerical cutoff, leaving an unresolved finite range above 37.
 
 ## Relative norms and graph stabilizers
 

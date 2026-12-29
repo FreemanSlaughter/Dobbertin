@@ -1,0 +1,193 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Trace words for fractional Frobenius powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Trace words for fractional Frobenius powers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\PGL}{\mathrm{PGL}}\newcommand{\Fix}{\operatorname{Fix}}\newcommand{\one}{\mathbf{1}}
+\begin{document}
+{\huge\bfseries\color{ink}Trace words for fractional Frobenius powers\par}
+\vspace{5pt}
+{\large\color{teal}Cyclic carries and a finite decision by matrix products\par}
+\vspace{6pt}
+{\small Orthogonal inquiries \quad / \quad based on revision \texttt{32ce757}\par}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\End}{\operatorname{End}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\lcm}{\operatorname{lcm}}
+
+For a fixed fractional Frobenius template we compute an eventual list
+of divisibility obstructions using only linear algebra over $\F_2$.
+We give a polynomial bound in the size of a carry representation
+both for the start of the rule and for the number of matrix products
+of subspaces needed to find the list. The representation can be
+large. Special words can nevertheless certify a negative answer for
+a whole progression of degrees at once.
+
+Slaughter's \emph{Periods of secant components} \cite{periods}
+already proves a bounded eventual gcd rule by geometric monodromy
+and point estimates. Here we give a different bound and a direct
+procedure. It uses no point estimates or factorization of algebraic
+varieties. We separate a general theorem on traces from the
+construction of the matrices. The central step is to recover
+lengths in every residue class, including classes modulo powers
+of the characteristic.
+
+\section{The decision rule}
+Fix $\ell\ge1$, write $\theta=2^{1/\ell}$ and $\OO=\Z[\theta]$,
+and take $P,Q\in\OO$. We use their power basis coefficients for
+the norm $\|\cdot\|_1$ (sum of absolute values). In an admissible
+degree $n\ge2$, meaning $\gcd(n,\ell)=1$, set
+\[
+ M=2^n-1,\qquad \rho=2^{[\ell^{-1}]_n}\bmod M,\qquad
+ p=P(\rho),\quad q=Q(\rho)\quad\bmod M.
+\]
+Call $n$ bad if $q$ is a nonunit or, for $q$ a unit, the map
+$x\mapsto x^{p/q}$ of $\F_{2^n}$ extended by zero fails APN.
+APN means that every fiber of every derivative in a nonzero
+direction has at most two points. Define
+\[
+ H=2+\|P\|_1+\|Q\|_1,\qquad D=16(4H+1)^{3\ell},\qquad
+ L(D)=D^4 .
+\]
+
+\begin{theorem}\label{T:decision}
+There is a computable antichain $\mathcal B\subseteq\{1,\ldots,D\}$
+under divisibility with all elements prime to $\ell$. Every bad
+degree is a multiple of an element of $\mathcal B$. The converse
+holds at all admissible $n\ge L(D)$. In particular a single bad
+prime $p_0>D$ forces failure at every admissible $n\ge L(D)$.
+
+One can compute $\mathcal B$ using at most $D$ degree tests. Each
+test uses $O(\log(D+\ell))$ products of pairs of matrix subspaces of
+order at most $D$ over $\F_2$. The same conclusions hold with $D$
+replaced by any bound at least two on the actual matrix orders
+in the three tests below, including after reductions over $\F_2$ preserving
+their positive-length traces.
+\end{theorem}
+
+The list concerns the eventual rule. An element of the list need
+not itself give a bad input. For instance $1$ is outside the domain
+by definition. The cost statement counts subspace products after
+constructing the matrices.
+
+\section{From collisions to traces}\label{S:trace}
+Write $K=\F_{2^n}$. For a list of $m$ variables $x_i\in K^*$ set
+$F_e=1+\sum_i x_i^e$. Treat powers modulo $M$. The following three
+functions are evaluated on $(K^*)^m$, with $m=1,2,3$ respectively.
+\begin{align*}
+ C_1&=(1+x_1^q)^M+(1+x_1)^M,\\
+ C_2&=(1+F_p^M)(1+F_q^M),\\
+ C_3&=(1+F_p^M)(1+F_q^M)
+   +\sum_{\{i,j,k\}=\{1,2,3\},\,i<j}
+       (1+(x_i+x_j)^M)(1+(1+x_k)^M).
+\end{align*}
+The first function detects a nonunit $q$ since $u^M$ indicates
+$u\ne0$ in $K$. For $q$ a unit, parametrize the nonzero graph
+by $(x^q,x^p)$. Failure of APN is equivalent to four distinct
+graph points summing to zero, by grouping them into two derivative
+pairs. Divide the nonzero parameters by any one of them so one
+parameter is $1$. With one point at the origin the two other
+parameters give $C_2=1$, and the first coordinate equation
+excludes repetitions. For four nonzero points the first product
+in $C_3$ tests both sums. On a solution, a repeated parameter
+forces a matching pair among the other two. Exactly one or all
+three pairings occur in a repeated solution. Each pairing gives
+a solution. The sum in characteristic two thus cancels just the
+repeated solutions. Consequently $n$ is bad precisely when at least
+one of $C_m$ is nonzero as a function.
+
+Each $C_m$ is a sum of at most sixteen functions $A^M$ after
+expanding the products. Here $A$ is a sum of Laurent monomials,
+with exponents from $\OO^m$ evaluated at $\rho$. For each $m$
+consider all test sums
+\begin{equation}\label{E:test}
+ \sum_{x\in(K^*)^m} x_1^{s_1}\cdots x_m^{s_m} C_m(x),
+ \qquad s=\sum_{i=0}^{n-1}\rho^i b_i,\quad b_i\in\{0,1\}^m .
+\end{equation}
+The allowed weights exhaust the residues independently in each
+coordinate since the powers of $\rho$ reorder the binary places.
+The sum of a monomial over the torus is one if every exponent
+vanishes modulo $M$ and zero otherwise, by cyclicity and odd order.
+It follows that these sums read every coefficient of the functions
+after reduction modulo $x_j^M-1$. Thus some test is nonzero exactly
+when the function is nonzero.
+
+As functions, $A^M=\prod_{i=0}^{n-1} A^{\rho^i}$, using the
+corresponding actual Frobenius powers on $A$. A term of the
+expansion amounts to an exponent $g_i$ from the monomial list
+of $A$ at each position. It contributes precisely when
+\[
+       \sum_{i=0}^{n-1}\theta^i(g_i+b_i)=0
+                   \quad \text{in }(\OO/(\theta^n-1))^m.
+\]
+Indeed $\OO/(\theta^n-1)\simeq\Z/M$ by evaluation at $\rho$.
+In that quotient $2^n=1$ and $\theta=(\theta^\ell)^{[\ell^{-1}]_n}$
+so the homomorphism from $\Z/M$ is surjective with this inverse.
+
+The congruence is equivalent to an integral cyclic carry sequence
+\begin{equation}\label{E:carry}
+        \theta c_{i+1}=c_i+g_i+b_i,\qquad c_i\in\OO^m,\qquad c_n=c_0 .
+\end{equation}
+Multiplication by $\theta^i$ and summation determines $c_0$
+uniquely in characteristic zero. Each rotation gives the integral
+value of the next carry since $\theta$ is a unit modulo
+$\theta^n-1$. The resulting formulas satisfy \eqref{E:carry}.
+Every coefficient of every carry has absolute value at most $2H$.
+Indeed after $\ell$ steps the left multiplier is two. In each
+coordinate the added vector is $\sum_{a=0}^{\ell-1}\theta^a(g_{i+a}+b_{i+a})$.
+For a given output coefficient each coefficient of $P,Q$ can
+contribute at most once each in this sum, with factor one or two.
+For the terms from the pairings each variable occurs in at most
+one selected monomial of degree one besides its weight bit.
+This bounds the added coefficient by $2H$. Take the largest
+absolute carry coefficient on the cycle.
+
+Use these carry boxes as row and column sets. For each letter $b$
+put in position $(c,c')$ the parity of the number of choices
+$g$ satisfying $\theta c'=c+g+b$. Take the direct sum across
+the expressions $A^M$ in the same function $C_m$. These matrices
+have order at most $D$, and the trace of the word $b_0\cdots b_{n-1}$
+is exactly \eqref{E:test} by uniqueness of the carries. The first
+position is marked throughout. There is no division by a rotation
+count. Deleting vertices on no directed cycle preserves all such
+traces, as does deleting edges between strongly connected components.
+
+\input{words}
+\input{certificate}
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components},
+\texttt{periods/}, especially \texttt{eventual.tex}.
+\bibitem{higher} F. Slaughter, \emph{Higher fractional shifts},
+\texttt{higher/}.
+\bibitem{wielandt} M. Micha{\l}ek and Y. Shitov,
+\href{https://arxiv.org/abs/1809.04387}{Quantum version of
+Wielandt's inequality revisited}, 2018 preprint.
+\end{thebibliography}
+\end{document}

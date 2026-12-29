@@ -6,6 +6,7 @@ from collections import Counter
 import algebra
 import cycles
 import tangent
+import carries
 
 if not __debug__:
     raise SystemExit("Run with assertions enabled.")
@@ -110,6 +111,7 @@ def small(n):
 
 
 if __name__ == '__main__':
+    carries.check()
     tangent.check()
     assert algebra.check() == 3
     print('Niho symbolic identities, good reduction and trace in F32 verified')
