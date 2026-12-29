@@ -1,0 +1,147 @@
+\section{An elementary exclusion in even dimension}
+
+\begin{proposition}\label{prop:even}
+For every even $n\ge4$ and all $t$, the power $f_t$ is not APN.
+\end{proposition}
+\begin{proof}
+It suffices to consider $\gcd(t,n)=1$ as before. If $3\mid n$,
+the restriction to $\F_8$ is linear since
+$1+2+4+1=8$ is the exponent there. If $4\mid n$ the restriction
+to $\F_{16}$ takes value one on every nonzero input, so also fails.
+Write $n=2p$ with $p\ge5$ odd and $3\nmid p$. Here $p$ need not
+be prime.
+
+\subsection*{A forced permutation}
+
+Set $K=\F_{2^p}$, $Q=2^p$ and consider the two cosets
+$x^Q+x\in\F_2$ in $\F_{Q^2}$. For these $2Q$ elements put
+$w=x+x^\sigma$ with $x^\sigma=\sigma(x)$. Then $w\in K$ and
+each $w$ is attained twice since $\sigma$ generates the Galois
+group of $\F_{Q^2}/\F_2$. Write $w_i=\sigma^i(w)$, with
+subscripts modulo $p$. Let $1\le h<2p$ satisfy $h t\equiv1\bmod 2p$
+and put $j=h\bmod p$, $1\le j<p$. Then
+\[
+ x^2+x=\sum_{i=0}^{h-1}w_i=\sum_{i=0}^{p-1}\chi_i w_i,\qquad
+ w_i^2=w_{i+j},\qquad
+ \chi_i=[i<j]+[h>p]\quad\text{in }\F_2.
+\]
+Indeed the first sum telescopes and $\sigma^h$ squares.
+
+The derivative $f_t(x)+f_t(x+1)$ belongs to $K$. As a function
+of $w$ it is
+\begin{equation}\label{eq:psi}
+ \begin{aligned}
+ \Psi(w)={}&1+w_0+w_2+w_0^2+w_1^2+w_1 w_2\\
+ &+w_0^3+w_0 w_1^2+w_0^2 w_2+w_0 w_1 w_2
+ +(w_0+w_2)\sum_i\chi_i w_i.
+ \end{aligned}
+\end{equation}
+For example, translating all four arguments of
+$\prod_i z_i+\prod_i(1+z_i)$ by $x$ adds
+$(x^2+x)\sum_i z_i$. Use the tuple
+$(0,w_0,w_0+w_1,w_0+w_1+w_2)$ to obtain \eqref{eq:psi}.
+If $f_t$ were APN, the $Q$ input pairs indexed by $w$ would
+give different values, so $\Psi$ would permute $K$.
+
+Reduce every square using $w_i^2=w_{i+j}$. The sole cubic term
+is $w_0w_1w_2$. Denote the linear coefficients by $l_i$ and the
+coefficients of $w_iw_k$ for $i\ne k$ by $q_{ik}=q_{ki}$.
+Every quadratic term uses index $0$ or $2$. Put
+\[
+ A=q_{01},\qquad B=q_{02},\qquad C=q_{12}.
+\]
+From the displayed polynomial, with $d=[h>p]$, we get
+\[
+ \begin{aligned}
+ A&=1+d,\quad B=0,\quad C=d,\\
+ q_{0k}&=\chi_k+[k=j]+[k=j+1],\quad
+ q_{2k}=\chi_k+[k=j]\qquad(k\notin\{0,1,2\}).
+ \end{aligned}
+\]
+For instance $A=\chi_1+[j=1]$ and
+$B=\chi_0+\chi_2+[j=2]+[j=1]$.
+Indices in these identities are reduced modulo $p$.
+
+\subsection*{The power sum}
+
+Put $k=\lceil p/3\rceil$ and $I=\{0,3,\ldots,3(k-1)\}$.
+We will show
+\begin{equation}\label{eq:sum}
+ \sum_{w\in K}\prod_{i\in I}\sigma^i(\Psi(w))=1 .
+\end{equation}
+For a permutation the sum would be zero, since
+$\sum_{i\in I}2^{it\bmod p}$ lies strictly between zero and $Q-1$.
+In the expansion each monomial contributes one precisely when
+after replacing repeated subscripts by $w_i^2=w_{i+j}$ its
+support is all $p$ positions. Indeed the replacements decrease
+the degree, and the resulting squarefree nonconstant monomial
+has ordinary exponent in $[1,Q-1]$, equal to $Q-1$ only for full
+support. Constants sum to zero in the even-sized field.
+Cubic terms alone give the consecutive blocks
+$\{i,i+1,i+2\}$ starting at $i\in I$.
+
+If $p=3k-1$, these blocks cover the circle with one duplicate
+at zero. Taking all cubics cannot contribute, since their
+ordinary exponent modulo $Q-1$ is one. For a degree-$p$ term
+a single quadratic must remove the duplicate without introducing
+any repeated index. Thus the first or last block supplies the
+other two indices of that block. The coefficient is $C+A=1$.
+
+Now let $p=3k-2$, so $p\ge7$. The blocks have two duplicates,
+at zero and one, shared between the first block $(0,1,2)$ and
+the last $(-1,0,1)$. The term with all cubics does not contribute,
+since its excess exponents come from two different positions and
+cannot sum to $Q-1$. A single quadratic in place of a cubic
+would require exactly one carry. Before that carry the multiset
+would have to contain a triple at one position and a gap at its
+carry destination, with all other positions single. If the
+quadratic replaces an interior block, both initial duplicates
+remain. If it replaces either end block the remaining blocks
+are disjoint, so no triple can be made by adding two distinct
+indices. Thus we need only degree-$p$ terms, with no carries.
+
+A single linear replacement contributes $l_2+l_0$. For two
+quadratic replacements, at least one must be an end block.
+Consider an interior block and one end block. The unchanged end
+still covers $0,1$. Every quadratic uses its block's initial
+or final position. Thus a replacement of the first end must
+supply $2,z$, and a replacement of the last end must supply
+$-1,z$, for some $z$ in the interior block. The coefficients from the interior block are
+identical for these two choices. They cancel because
+\[
+ q_{2z}+q_{0,z+1}
+ =\chi_z+\chi_{z+1}+[z+1=j]=0
+ \qquad(3\le z\le p-2).
+\]
+There is no other way to split the four required positions.
+If both end blocks are replaced, partitioning the indices
+$-1,0,1,2$ into two pairs gives the coefficient
+\[
+ q_{0,-1}q_{2,3}+q_{2,-1}C+Aq_{0,3}+B^2+CA.
+\]
+The sixth choice has factor $q_{-1,1}=0$.
+
+For clarity, the remaining coefficients are
+\[
+ \begin{aligned}
+ q_{0,-1}&=d+[j=p-1]+[j=p-2],&
+ q_{2,-1}&=d+[j=p-1],\\
+ q_{0,3}&=1+d+[j=1],&
+ q_{2,3}&=1+d+[j=1]+[j=2].
+ \end{aligned}
+\]
+Also
+\[
+ l_0+l_2=[j=1]+[j=2]+[j=p-1]
+             +\chi_0[j=2]+\chi_2[j=p-2].
+\]
+In this identity the first three brackets come from $w_0^2+w_1^2$,
+and the last two from the square terms in the product with
+$\sum\chi_iw_i$. Neither $w_0w_1^2$ nor $w_0^2w_2$, when reduced
+to a linear term, contributes at $0$ or $2$.
+Since $h$ is odd and $p$ odd, $d=0$ for odd $j$ and $d=1$
+for even $j$. Hence for $j\in\{1,2,p-2,p-1\}$ the linear
+contribution is one and the two-end quadratic contribution
+is zero. For all other $j$ they are zero and one respectively.
+This proves \eqref{eq:sum} and the proposition.
+\end{proof}
