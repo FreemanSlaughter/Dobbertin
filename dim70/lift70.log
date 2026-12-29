@@ -1,0 +1,26 @@
+q=34359738368 c=6 period=1419 H=122276649
+e=3 small_j=33 small_left=1 full_tests=280 full_j=15 left=1 3
+e=5 small_j=41 small_left=1 full_tests=280 full_j=19 left=1 3
+e=9 small_j=39 small_left=1 full_tests=280 full_j=17 left=1 9
+e=13 small_j=4031 small_left=1 full_tests=280 full_j=2027 left=1 21
+e=17 small_j=35 small_left=1 full_tests=280 full_j=13 left=1 15
+e=57 small_j=3989 small_left=1 full_tests=280 full_j=2183 left=1 57
+e=65 small_j=41 small_left=1 full_tests=280 full_j=21 left=1 63
+e=241 small_j=4531 small_left=1 full_tests=280 full_j=3125 left=1 273
+e=257 small_j=37 small_left=1 full_tests=280 full_j=19 left=1 255
+e=513 small_j=35 small_left=1 full_tests=280 full_j=27 left=1 513
+e=2049 small_j=33 small_left=1 full_tests=280 full_j=17 left=1 2049
+e=4033 small_j=3819 small_left=1 full_tests=280 full_j=2009 left=1 34359734208
+e=4097 small_j=37 small_left=1 full_tests=280 full_j=19 left=1 34359734274
+e=8193 small_j=35 small_left=1 full_tests=280 full_j=21 left=1 34359730176
+e=65281 small_j=3751 small_left=1 full_tests=280 full_j=1417 left=1 65793
+e=65537 small_j=37 small_left=1 full_tests=280 full_j=19 left=1 65535
+e=131073 small_j=39 small_left=1 full_tests=280 full_j=15 left=1 131073
+e=261633 small_j=4971 small_left=1 full_tests=280 full_j=2265 left=1 261633
+e=17179738113 small_j=4661 small_left=1 full_tests=280 full_j=2047 left=1 17179738113
+e=4294901761 small_j=4715 small_left=1 full_tests=280 full_j=1941 left=1 30064705536
+e=4192257 small_j=4213 small_left=1 full_tests=280 full_j=2397 left=1 4192257
+e=67100673 small_j=3987 small_left=1 full_tests=280 full_j=1631 left=1 67100673
+e=16773121 small_j=4289 small_left=1 full_tests=280 full_j=1715 left=1 16781313
+e=266354817 small_j=3703 small_left=1 full_tests=280 full_j=2325 left=1 34089189504
+e=2021346123 small_j=4223 small_left=0 full_tests=0 full_j=0 left=0
