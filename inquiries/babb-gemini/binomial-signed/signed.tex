@@ -1,0 +1,794 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Signed binomials with a unit coefficient}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Signed binomials with a unit coefficient}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\begin{document}
+{\huge\bfseries\color{ink} Signed binomials with a unit coefficient\par}
+\vspace{5pt}
+{\large\color{teal} Rational and Artin--Schreier covers for a square root of Frobenius\par}
+
+\section{The six families}
+
+Let $q=2^n$ with $n\ge3$ odd, $\sigma=2^{(n+1)/2}$ and
+$d_n=a+b\sigma$ with odd integers $a,b$. Use the positive
+representative modulo $q-1$ for the exponent and put $f(0)=0$.
+The power $f(x)=x^{d_n}$ on $\F_q$ is almost perfect nonlinear (APN)
+if each fiber of $f(x+h)+f(x)$ has at most two elements for every
+$h\ne0$. Scaling allows one to take $h=1$.
+
+For $z\in\mathbb Z$ write $z_-=\max(-z,0)$. Define
+\[
+ D_1=|a|+|b|-1+2a_-+2b_-,\quad
+ D_2=|a|+2|b|-1+2a_-+4b_-,\quad D_3=13,
+\]
+\[
+ \mathcal B=13D_1D_2\left(1+\sum_{1\le i\le j\le3}(D_i-1)(D_j-1)\right),
+ \qquad N_0=1+\lfloor\log_2((\mathcal B-1)^2)\rfloor.
+\]
+
+\begin{theorem}\label{thm:signed}
+In the six rows below $m$ is odd. The power $x^{d_n}$ fails to
+be APN for every odd $n\ge N_0$, and the normalized collision
+surface $U_3$ for $P(T)=a+bT$, $Q(T)=1$, $\ell=2$ in~\cite{templates}
+is geometrically irreducible.
+\[
+\begin{array}{c@{\quad}c@{\qquad}c|c@{\quad}c@{\qquad}c}
+\toprule
+ & P(T)&\text{range}&&P(T)&\text{range}\\
+\midrule
+{\rm I} & 1-mT &m\ge1 &{\rm II}  & -m+T &m\ge3\\
+{\rm III} & m-T &m\ge5 &{\rm IV} & -1+mT&m\ge3\\
+{\rm V}& -1-mT&m\ge3 &{\rm VI}&-m-T&m\ge3\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+The cases omitted here with a coefficient of absolute value one
+and at least one negative sign are as follows. The formula $3-T$
+is Kasami because $\sigma^2\equiv 2\bmod(q-1)$ and
+$\gcd(n,(n+1)/2)=1$. The formula $-1+T$ is the inverse of Gold
+$1+T$. Both are APN in every odd degree under consideration
+by the standard family results~\cite{standard}. Finally $-1-T$
+is reciprocal to $1-T$, so it has exactly the same APN dimensions
+as row I with $m=1$. Indeed inverse permutations preserve APN by
+interchanging the coordinates of their graphs, since APN is
+equivalent to the absence of four distinct graph points with sum
+zero. The positive unit-coefficient families are treated
+in~\cite{offset,half}.
+
+\section{Covers and a transitivity criterion}
+
+Over $k=\overline{\F}_2$ we take $x,z\notin\{0,1\}$ and put
+\[
+ A=(x+1)^a(z+1)^b+x^az^b,\qquad
+ B=(x+1)^{2b}(z+1)^a+x^{2b}z^a,\qquad \HH=(A,B).
+\]
+Then $\tau(x,z)=(x+1,z+1)$ preserves $\HH$, and
+$D(x,z)=(z,x^2)$ satisfies $\HH D=D\HH$.
+Fix $\alpha$ transcendental over $k$ and
+$K=\overline{k(\alpha)}$. We show that the generic level $A=\alpha$
+has a smooth projective model $X$ of one irreducible curve over $K$.
+Let $Y=X/\langle\tau\rangle$. We study $B$ as a separable map
+to the projective line on each curve. We use local indices and
+different exponents on the smooth models. In particular a separable
+local expansion $\beta=\beta(w)$ in uniformizers has different
+exponent $\ord_w(d\beta/dw)$, and the different in a tower has
+exponent $\dd_{\rm inner}+e_{\rm inner}\dd_{\rm outer}$ by the
+chain rule. For an index-two point with expansion
+\begin{equation}\label{eq:local}
+ \beta=c_2 w^2+c_3 w^3+O(w^4),\qquad c_2 c_3\ne0,
+\end{equation}
+the quadratic extension of the completed target has equation
+\[
+ Z^2+Z=E/\beta,\qquad E=c_2^3/c_3^2.
+\]
+Indeed $E/\beta$ differs from
+$(c_2/(c_3 w))^2+c_2/(c_3 w)$ by an integral series, soluble
+under $Z\mapsto Z^2+Z$ by Hensel's lemma over $K$. A simple pole
+in $K((\beta))$ cannot be of this form. Distinct $E$ give distinct
+extensions since the sum of two roots in a common quadratic
+extension is invariant under the nontrivial automorphism.
+
+\begin{lemma}\label{lem:criterion}
+Assume $B$ is primitive on $Y$ and admits no quadratic intermediate
+extension of the target in $K(X)$. Suppose that over a value of $B$,
+$X\to Y$ is unramified, and each ramified point of $Y$ has index
+two and gives a different quadratic extension of the completed
+target. Assume there is at least one such point. For $\deg(B|_Y)=N>2$,
+the geometric monodromy of $B$ on $X$ is transitive on ordered
+pairs of sheets outside a common $\tau$-pair.
+\end{lemma}
+\begin{proof}
+Take the complex permutation representation of the group on $2N$
+sheets. Since $\tau$ commutes with monodromy this splits into the
+constants, the symmetric augmentation space and the antisymmetric
+space, of dimensions $1,N-1,N$. The inertia group is the Galois
+group of the compositum of the local quadratic extensions over
+the algebraically closed residue field. A chosen ramified point
+on $Y$ gives a nontrivial inertia character acting by a swap on
+the sheets $i,j$ above one of its lifts and simultaneously on
+their translates $i',j'$. This character occurs exactly once on
+each of the last two spaces. Its lines are
+\[
+ \mathbb C((e_i+e_{i'})-(e_j+e_{j'})),\quad
+ \mathbb C((e_i-e_{i'})-(e_j-e_{j'})).
+\]
+The graph of all monodromy translates of the edge between the
+two pairs is connected by primitivity on $Y$. Thus translates of
+the first line span the symmetric augmentation. In the antisymmetric
+space any vector orthogonal to the translates of the second has
+its two coefficients along each edge equal up to a prescribed
+sign, in the pair-difference basis. This gives at most a line
+by connectedness. If nonzero it is invariant, with a generator
+having entries $1,-1$ within each pair after rescaling. Its two
+level sets would give a quadratic intermediate field.
+Thus each of the two lines spans its entire space under translation
+by the group. Multiplicity one of the selected inertia character
+forces each of those spaces to be irreducible, since only one
+irreducible summand can contain the line. The three constituents
+are inequivalent by dimension. Hence the commuting algebra has
+dimension three by Schur's lemma. It also counts orbits on ordered
+pairs because a commuting matrix is constant on each orbit.
+The diagonal and translated diagonal account for two orbits,
+leaving one as required.
+\end{proof}
+
+\section{The curves and all their poles}
+
+For nonzero integers $j$ let $h_j(r)=r^j+(r+1)^j$.
+For odd $m>1$, $h_m$ has $m-1$ simple zeros, corresponding by
+$r\mapsto r/(r+1)$ to $\mu_m\setminus\{1\}$. Put $L=r(r+1)$.
+In rows II, III and VI take $(r,y)=(x,z)$, and in rows I, IV and V
+take $(r,y)=(z,x)$. Thus in all rows $r$ is the variable with
+absolute exponent $m$. The three levels $A=\alpha$ take the forms
+\begin{equation}\label{eq:levels}
+\begin{array}{ll}
+{\rm I,II} & y=(\alpha L^m+r^m)/h_m(r),\\
+{\rm III,IV} & \alpha y^2+(\alpha+h_m(r))y+r^m=0,\\
+{\rm V,VI} & \alpha L^m y^2+(\alpha L^m+h_m(r))y+(r+1)^m=0.
+\end{array}
+\end{equation}
+For row I with $m=1$ we use $h_1=1$.
+
+\begin{lemma}\label{lem:models}
+Each level in~\eqref{eq:levels} is geometrically irreducible over $K$.
+On its smooth projective model $X$ the quotient by translation
+gives the following list of poles of $B$ on $Y$. A superscript
+in brackets gives the number of occurrences of the indicated order.
+\[
+\begin{array}{cll}
+\toprule
+ &\text{Pole orders on }Y &N=\deg(B|_Y)\\
+\midrule
+{\rm I}& 2m^2-1,\ (2m)^{[m]}&4m^2-1\\
+{\rm II}&m^2-2,\ m^{[m]}&2m^2-2\\
+{\rm III}&2,\ (m-3)/2,\ m(m-1)/2-2 &(m^2-3)/2\\
+{\rm IV}&1,\ m-1,\ m(m-1)-1 &m^2-1\\
+{\rm V}&2m^2,\ 2m^2-1 &4m^2-1\\
+{\rm VI}&m^2,\ m^2-2 &2m^2-2\\
+\bottomrule
+\end{array}
+\]
+All the covers $B$ are separable.
+\end{lemma}
+\begin{proof}
+The first level is rational and $h_m(r)=0$ gives no additional
+component at transcendental $\alpha$. In either quadratic write
+the equation as $f y^2+g y+j=0$, so the Artin--Schreier right side
+is $fj/g^2$ under the substitution $fy/g$. At a simple root of
+$g$ with $fj\ne0$, its double pole cannot be removed by an
+Artin--Schreier substitution if
+\[
+ ((fj)')^2\ne fj\,(g')^2
+\]
+there. This follows by comparing the two negative coefficients
+in the local variable $r-r_0$. In the first quadratic the roots of
+$g$ are transcendental over $k$ and simple since $h_m'=h_{m-1}\ne0$.
+Cancellation would give $h_m(r)r^{m-2}=h_{m-1}(r)^2$, which fails
+as an identity at $r=0$. In the second quadratic at a root of $g$
+we have $\alpha=h_m/L^m$ and $g'=h_{m+1}/L\ne0$. Again all roots
+are transcendental. Cancellation would give
+$h_m(r)(r+1)^{m+2}=h_{m+1}(r)^2$, impossible by $r=1$.
+This proves irreducibility. No root of all three coefficients
+can supply a vertical component.
+
+\paragraph{Rows I and II.}
+At $r=0$, $y$ has order $m$, and its other $m$ zeros are the
+simple roots of $\alpha(r+1)^m+1$. The points with $y=1$ are
+their translates. Row I has
+$B=(1+r)/(1+y)^{2m}+r/y^{2m}$, and row II has
+$B=(1+r)^2/(1+y)^m+r^2/y^m$. At $r=0$ these give orders
+$-(2m^2-1)$ and $-(m^2-2)$, respectively. The simple zeros of
+$y$ give pole orders $2m$ and $m$.
+At the finite poles of $y$, the simple roots of $h_m$, these
+functions vanish to orders $2m$ and $m$. At $r=\infty$, $y$ has
+pole order $m+1$ and $B$ vanishes to orders $2m(m+1)$ and
+$m(m+1)$, respectively. Indeed after extracting $y^{-2m}$ or
+$y^{-m}$, the bracket has limit one, since the error has order
+at least $2(m+1)-1$ or $(m+1)-2$ there. The only fixed point
+of $\tau$ is $r=\infty$.
+
+\paragraph{Rows III and IV.}
+Above $r=0$ the two points have $y=0$ with order $m$ and
+$y=(\alpha+1)/\alpha$. Both are unramified in the projection to
+$r$, by the middle equation in~\eqref{eq:levels}. Above $r=1$
+use translation. Here
+\[
+ B_{\rm III}=\frac{(1+y)^m}{(1+r)^2}+\frac{y^m}{r^2},\qquad
+ B_{\rm IV}=\frac{(1+y)^{2m}}{1+r}+\frac{y^{2m}}r .
+\]
+At $(0,0)$ both have value one, and at the other point the pole
+orders are two and one. At infinity $w=1/r$ is a uniformizer
+at each of two points with $y\sim r$ and $y\sim r^{m-1}/\alpha$,
+respectively. For the first, substitute $y=rY_0$ in the middle
+equation and divide by $r^m$. The equation at $w=0$ is
+$Y_0+1=0$ with simple root. The sum of the two roots of the
+quadratic gives the second expansion. The distinct growth orders
+force $\tau$ to fix each point. In row III extract $y^m/r^2$.
+The bracket has leading order one in $w$ at the first point,
+two at the second since $m\ge5$. This gives pole orders $m-3$
+and $m(m-1)-4$ on $X$. In row IV extract $y^{2m}/r$.
+The bracket has order one at both points, giving $2m-2$ and
+$2m(m-1)-2$. The orders on $Y$ are halved.
+
+\paragraph{Rows V and VI.}
+Above $r=0$ there is one point with $y+1\sim r^m$ and one with
+$1/y\sim\alpha r^m$. Above $r=\infty$ there are two points, with
+$y\sim r^{-m}/\alpha$ or its translate by one to leading order.
+These follow by substituting in the last quadratic of~\eqref{eq:levels},
+using $1/y$ at the infinite root. At $r=0$ the finite root is simple
+and the reciprocal equation has a simple root at $1/y=0$.
+At infinity division by $L^m$ gives the two simple limiting roots
+$0,1$. The involution has no fixed point. We have
+\[
+ B_{\rm V}=\frac1{(1+r)(1+y)^{2m}}+\frac1{r y^{2m}},\qquad
+ B_{\rm VI}=\frac1{(1+r)^2(1+y)^m}+\frac1{r^2y^m}.
+\]
+At $(0,1)$ these have pole orders $2m^2,m^2$, and at $(0,\infty)$
+zero orders $2m^2-1,m^2-2$. The two points above infinity give
+pole orders $2m^2-1,m^2-2$ in the respective rows.
+
+The displayed boundary points and their translates exhaust the
+places where a coordinate leaves the original open, by
+\eqref{eq:levels}. This proves the pole table. Each row has an
+odd pole order on $Y$. Both $B$ on $Y$ and the degree-two
+quotient map $X\to Y$ are separable.
+\end{proof}
+
+\begin{lemma}\label{lem:prim}
+The action of monodromy on $Y$ is primitive.
+\end{lemma}
+\begin{proof}
+A nontrivial block system would give a factorization with inner
+degree $C_0>1$ and outer degree $A_0>1$, where $C_0 A_0=N$.
+In each row choose the pole of order $H$ listed first below.
+\[
+\begin{array}{c|cccccc}
+ &{\rm I}&{\rm II}&{\rm III}&{\rm IV}&{\rm V}&{\rm VI}\\
+\midrule
+H&2m^2-1&m^2-2&m(m-1)/2-2&m(m-1)-1&2m^2&m^2
+\end{array}
+\]
+In every case $\gcd(H,N)=1$. For III, use
+$N-H=(m+1)/2$ and $N=(m-1)(m+1)/2-1$.
+If the pole were alone over the corresponding outer pole,
+$C_0$ would divide $H$, impossible. Hence the outer pole has
+order dividing $H$ and some other entry in its row.
+In I, II, IV, V and VI this forces outer order one. In I use
+$C_0\le N/3$ by oddness and $H>N/3$ for $m>1$.
+When $m=1$, $N=3$ is prime. In II we would have
+$C_0\ge H+m>N/2$. In IV, V and VI we have $H>N/2$.
+These are all impossible. In III put $j=(m-3)/2$. Then
+$H=2j^2+5j+1$ is coprime to $j$, so the outer order is at most
+two. But $C_0\ge H/2>N/3$ for $m\ge5$ and $N$ is odd.
+\end{proof}
+
+\section{Finite critical points}
+
+On the original open put $u=x/(x+1)$ and $v=z/(z+1)$.
+Critical points of $\HH$ lie on the curves
+\begin{equation}\label{eq:crit}
+ \cc_0:\ u^{a-1}v^b=1,\qquad
+ \cc_1:\ u^b v^{(a-1)/2}=1 .
+\end{equation}
+Indeed the Jacobian determinant is $A_xB_z$, with a square
+in the second factor. Vanishing of both $A_x,A_z$ would give
+$u=v$ and $u^{a+b-1}=1$, so it does not occur on the generic
+level. The exponent is odd. The two curves meet at most in
+constant points since $(a-1)^2\ne2b^2$. On each affine component
+of $\HH^{-1}(\alpha,\beta)$ with generic $\alpha$, a critical
+point on the level of $A$ comes from one of these two curves.
+We will also see that $\HH$ has finite fibers on the original open.
+In fact a positive-dimensional fiber would contain a curve on which
+both $A,B$ are constant. At a general smooth point of this curve
+the determinant must vanish, so the curve would be a component
+of~\eqref{eq:crit} with both coordinates constant on its image.
+
+\subsection{Row I}
+
+On the rational line with coordinate $r=z$ put
+\[
+ F_c(r)=(1+c)(r+1)^{-m}+c r^{-m},\qquad h=h_{-m}.
+\]
+The first level gives $y=x$ as in~\eqref{eq:levels}. The derivative
+of $B$ along the level is $h(y)^2$. Thus the critical points
+away from the boundary arise at $y=c$ with $h(c)=0$ and
+$F_c(r)=\alpha$. For each $c$ this gives $2m$ distinct roots over
+$K$ because the two poles are of odd order $m$ and $\alpha$ is
+transcendental. The branch value is $(c+1)^{-2m}$. In particular
+these curves have nonconstant first image coordinate. For the
+other critical curves ($h(r)=0$) the second image coordinate is
+nonconstant. This verifies the finite fiber assertion in I.
+
+At such a point put $\gamma=F'_c(r)/h(r)\ne0$. The local
+change of $y$ is $\gamma\,\Delta r+O((\Delta r)^2)$. Since
+$((y+1)^{-m})'|_{y=c}=c h'(c)$, expanding $B$ gives
+\[
+ c_3=h'(c)^2\gamma^2,\qquad c_2=(r+c^2)c_3,\qquad
+ E_c(r)=h'(c)^2(r+c^2)^3\left(\frac{F'_c(r)}{h(r)}\right)^2
+\]
+in~\eqref{eq:local}. Each coefficient is nonzero.
+Suppose first $m\ge3$. We claim $k(F_c,E_c)=k(r)$.
+The only poles of $F_c$ are $0,1$, of order $m$.
+At those places $E_c$ has pole order two, since $F'_c/h$ has
+a simple pole and $c\notin\F_2$. Hence the index over the
+subfield is one and the degree at most two. Degree two would
+give a separable involution swapping the two poles and preserving
+$F_c$. But $F_c$ has a unique zero of order $m$ at infinity,
+with the other zeros simple by $r\mapsto r/(r+1)$.
+The only possible involution is $r\mapsto r+1$, which changes
+$F_c$ to $F_{c+1}$. This proves the claim.
+
+If $F_c(r)=F_d(s)=\alpha$ and $E_c(r)=E_d(s)$, the two fields
+$k(r)$ and $k(s)$ therefore coincide. The fractional linear
+change must fix infinity and preserve the unordered pair $\{0,1\}$.
+The two possibilities give the same point of $Y$.
+Thus the different ramified points on $Y$ over a chosen common
+value yield distinct quadratic extensions. All boundary points
+map to zero or infinity. If $m=1$, take the branch value infinity
+instead. The pole table exhibits a single pole of order two and
+one simple pole on $Y$, with translation unramified there.
+This includes row I in the local hypothesis of
+Lemma~\ref{lem:criterion}.
+
+\subsection{Parametrizations for rows II--VI}
+
+In these rows $\cc_0$ is irreducible because
+$\gcd(a-1,b)=1$. On it write
+\[
+ u=w^b,\qquad v=w^{1-a},\qquad T=w^2.
+\]
+The parameter $w$ is birational by coprimality. On $\cc_1$ use
+the corresponding point under $D$, with ratios $(v,u^2)$,
+birationally parametrized by $T$. Translation inverts $w$.
+The two image coordinates on $\cc_0$ are
+\[
+ A_0=(1+u)^{1-a}(1+v)^{-b},\qquad
+ B_0=(1+u^{2b}v^a)(1+u)^{-2b}(1+v)^{-a}.
+\]
+On $\cc_1$ they are $B_0,A_0^2$.
+The following table records them as rational functions of $T$.
+For the first two rows of this table set $R=(m+1)/2$ in II
+or $R=(m-1)/2$ in III, $j=mR-1$ and $S=T/(1+T)$.
+In VI take $R=(m+1)/2$.
+\[
+\begin{array}{c@{\quad}ll}
+\toprule
+ & A_0&B_0\\
+\midrule
+{\rm II} &1/h_R(S) &h_R(S)^m h_{-j}(S)\\
+{\rm III} &h_R(S)&h_j(S)/h_R(S)^m\\
+{\rm IV} &(1+T^m)/(1+T)^m &(1+T^{m^2-1})(1+T)/(1+T^m)^m\\
+{\rm V} &(1+T^{-m})(1+T)^m &(1+T^{m^2-1})(1+T)(1+T^{-m})^m\\
+{\rm VI}&(1+T^{-1})^R(1+T^R)&(1+T^{1-mR})(1+T^{-1})(1+T^R)^m\\
+\bottomrule
+\end{array}
+\]
+Here $S=x^2$ in II and $S=(x+1)^2$ in III, which yield the
+same $h_i$ functions. These formulas follow by substitution.
+
+In every row $B_0'(T)\ne0$. In II and III, if $R$ is even then
+$j$ is odd and $h_R$ is a square, while $h_{\pm j}$ has nonzero
+derivative. If $R$ is odd, $R>1$ and $h_R$ has nonzero derivative
+while $h_{\pm j}$ is a square. In IV, V the logarithmic derivatives
+of $B_0$ are respectively
+\[
+ \frac{1+T^{m-1}}{(1+T)(1+T^m)},\qquad
+ \frac{1+T^{m+1}}{T(1+T)(1+T^m)} .
+\]
+In VI, $B_0$ has pole order $mR$ at zero for $R$ odd, and for
+$R$ even its logarithmic derivative times $T$ is
+$1/(1+T^{mR-1})+1/(1+T)$.
+These checks prove that the critical curves have nonconstant images,
+so all fibers on the original open are finite. They also separate
+the two images. On the normalization of the $\cc_0$ image the
+second differential is nonzero, whereas on the $\cc_1$ image it
+vanishes. Indeed $B_0$ is separating in $k(T)$, so both
+parametrizations induce separable extensions of their image fields.
+
+\subsection{Local coefficients on the second critical curve}
+
+The function $A_0$ is constant only when $R$ is a power of two
+in II or III. Then the $\cc_1$ image has second coordinate one.
+In II all boundary values are zero or infinity. In III the point
+$(r,y)=(0,0)$ and its translate give one additional point of $Y$
+over one. Its index is two and its different exponent is $m-1>2$.
+Indeed $y\sim r^m/(\alpha+1)$ and
+$B_{\rm III}+1=r^2+O(r^3)$, with derivative $B_y\,dy/dr$ of
+order $m-1$ as $B_y$ tends to one. Thus this quadratic extension
+is distinct from each of the index-two extensions of different
+exponent two obtained below. In all other cases the $\cc_1$ image
+has nonconstant second coordinate and its generic point receives
+no boundary ramification.
+On $\cc_1$ the intersection with the level of $A$ is transverse by
+$B_0'(T)\ne0$. Since $B_z$ contains the square of the reduced
+critical equation, the different exponent there is two.
+
+We check the index and compute the coefficient of
+\eqref{eq:local}. First use $u',v'$ for the two ratios at
+a point of $\cc_1$ and put
+\[
+ \lambda=\frac{1+(u')^a(v')^{b-1}}{1+(u')^{a-1}(v')^b},
+ \qquad \epsilon=\begin{cases}1&a\equiv3\bmod4,\\0&a\equiv1\bmod4.\end{cases}
+\]
+In increments $s=\Delta x/(x+1)$ and $l=\Delta z/(z+1)$ on the
+level curve, $s=\lambda l+O(l^2)$. Divide the expansion of $B$
+by $(x+1)^{2b}(z+1)^a$. The coefficients at $l^2,l^3$ are
+\[
+ b_2=\epsilon(1+1/v')+(1+v'/(u')^2)\lambda^2,\qquad
+ b_3=\epsilon(1+1/(v')^2)+(1+1/(u')^2)\lambda^2.
+\]
+Indeed $\binom a2\equiv\binom a3\equiv\epsilon$ modulo two
+even for negative odd $a$, by truncating the expansion of
+$(1+l)^a$ modulo $l^4$. Only even powers of $s$ occur in $B$.
+The different calculation gives $b_3\ne0$.
+Now substitute $(u',v')=(v,u^2)$ from the parametrization of
+$\cc_0$. Then
+\begin{equation}\label{eq:K}
+ K_1^2=\frac{b_2^3}{(1+v')b_3^2},\qquad
+ K_1=
+ \begin{cases}
+ \dfrac{u(v+u^2)(1+u^{2b-1}v^a)^3}
+ {v(1+u)(1+u^{2b}v^{a-1})(1+u^{2b}v^a)^2}&\epsilon=1,\\[9pt]
+ \dfrac{(1+u/v)^3(1+u^{2b-2}v^a)}
+ {(1+u)(1+1/v)^2(1+u^{2b}v^{a-1})}&\epsilon=0.
+ \end{cases}
+\end{equation}
+For instance when $\epsilon=1$ the two numerators after clearing
+denominators in $b_2,b_3$ are $(u'+v')^2(1+(u')^{2a}(v')^{2b-1})$
+and $(u'+v')^2(1+(u')^a(v')^b)^2$, with denominators
+$(u')^2 v'(1+(u')^{a-1}(v')^b)^2$ and $v'$ times this.
+This gives~\eqref{eq:K}. The checks below show $K_1\ne0$, hence
+$b_2\ne0$ and the index is two. In the notation of~\eqref{eq:local}
+we have $K_1^2=E/B$ since the constant term after division is
+$1+v'$. Distinguishing $K_1$ over a common pair of image coordinates
+therefore distinguishes the quadratic extensions.
+
+\begin{lemma}\label{lem:characters}
+For rows II--VI the generic geometric fibers of $(A,B,K_1)$ on
+$\cc_1$ consist of a single translation pair.
+\end{lemma}
+\begin{proof}
+It suffices to show
+$[k(w):k(A_0,B_0,K_1)]=2$. The passage $w\mapsto T=w^2$
+is bijective on geometric points and $w\mapsto1/w$ interchanges
+the translates. The functions in this field are invariant under
+that inversion. For $K_1$ this follows directly from~\eqref{eq:K},
+or from the invariance of the coefficient $E$ under translation
+and its independence of the local parameter.
+The monomial substitutions in~\eqref{eq:K} give the following
+orders at $w=0$
+\[
+\begin{array}{cccc}
+\toprule
+ & (u,v)& \text{function} & \text{order}\\
+\midrule
+{\rm II}&(w,w^{m+1})&K_1+\epsilon&1\\
+{\rm III}&(w^{-1},w^{1-m})&K_1&4-m\\
+{\rm IV}&(w^m,w^2)&K_1&m\\
+{\rm V}&(w^{-m},w^2)&K_1&-2m-2\\
+{\rm VI}&(w^{-1},w^{m+1})&K_1+1+\epsilon&1\\
+\bottomrule
+\end{array}
+\]
+In II, for instance, $u^{2b}v^a=w^{2-m(m+1)}$.
+The first expression for $K_1$ has leading constant one and
+its only linear correction comes from $1+u$. The second has
+order one. In VI the same monomial occurs and the first expression
+has order one. In the second the leading constant is one and
+the linear correction comes from $(1+u)^{-1}=w/(1+w)$.
+
+\paragraph{Rows II and VI.}
+In II the poles of $B_0$ occur only at $w=0,\infty$.
+At a pole of $S$ the degree of $h_R(S)^m$ in $S$ is at most
+$m(R-1)$ and $h_{-j}(S)$ vanishes to order at least
+$j+1=mR$. The finite poles of $h_{-j}$ are $S=0,1$.
+In VI use $A_0$, with the same two poles. In either row the
+indicated order one gives index one at zero over the subfield.
+These two places account for the whole degree.
+
+\paragraph{Row III.}
+Use inversion to take $(u,v)=(w,w^{m-1})$ for this check.
+At zero $A_0=B_0=1$. From
+\[
+ B_0=\frac{(1+w)^2(1+w^{m(m-1)-2})}{(1+w^{m-1})^m}
+\]
+we have $\ord_0(B_0+1)=2$. The order $4-m$ of $K_1$ is odd,
+so the index at zero is one. We must exclude any place other
+than infinity over the same place of the subfield.
+The point $w=1$ is excluded since $A_0=h_R(S)$ has a pole there
+unless $R$ is a power of two, in which case $B_0=h_j(S)$ has
+a pole there. At other finite nonzero $w$ with $A_0=B_0=1$,
+$v\ne1$ and $1+u^{2b}v^a\ne0$. The only possible pole of $K_1$
+then comes from $1+u^{2b}v^{a-1}=1+w^{(m-1)^2-2}$ in the
+denominator. Its zeros have multiplicity two.
+When $m\ge7$ this cannot give a pole of order at least $m-4$.
+When $m=5$ the nontrivial roots are seventh roots of unity.
+The numerator factors $1+w^{-3},1+w^{16}$ are nonzero there,
+so $K_1$ has pole order two. But $B_0=h_9(S)=1+S+S^8$
+implies $B_0+1$ has order two at any such point with $B_0=1$.
+The ratio of the two orders differs from that at zero.
+This rules out these places as well.
+
+\paragraph{Row IV.}
+At zero $A_0=B_0=1$ and $\ord_0(A_0+1)=2$, so the odd
+order $m$ of $K_1$ gives index one. At $w=1$, $A_0$ has a
+pole. At finite nonzero $w\ne1$ with $A_0=B_0=1$, a zero from
+$v+u^2$ would require $w^{2m-2}=1$. This gives
+$1+w^{2m^2-2}=0$, impossible since $1+w^m\ne0$ and $B_0=1$.
+The remaining numerator factor $1+w^{2m^2-m-2}$ has simple
+zeros and occurs cubed, so cannot give order at least $m$
+when $m>3$. For $m=3$ the equality $A_0=1$ itself gives
+$T^2+T=0$. Only zero and infinity can lie above the place
+in question.
+
+\paragraph{Row V.}
+Here $A_0$ has just the poles $0,\infty$, each of order $2m$.
+The index at zero divides $\gcd(2m,2m+2)=2$. Thus the degree
+of the field extension in question is two or four. It is separable
+since
+\[
+ K_1=w^{-2m-2}(1+w^m+O(w^{m+1})).
+\]
+Indeed $1/(1+u)$ supplies the first correction, the other normalized
+factors having first corrections of order at least
+$\min(2m+2,2m^2-4)>m$.
+If the degree were four, the intermediate rational field
+$k(W)$, $W=w+1/w$, would have a nontrivial involution fixing
+$A_0$. On the $W$-line this function has only the pole at infinity.
+From $A_0=(1+w^{-2m})(1+w^2)^m$ its zero at $W=0$ has
+multiplicity $m+1$ and every other zero has multiplicity two.
+The involution must therefore fix zero and infinity, impossible
+for a nontrivial scaling of order two in characteristic two.
+This proves the required degree in every row.
+\end{proof}
+
+\section{Excluding quadratic outer factors}
+
+\begin{lemma}\label{lem:outer}
+There is no quadratic intermediate extension of the target field
+$K(B)$ in $K(X)$.
+\end{lemma}
+\begin{proof}
+Such an extension would be separable and normal, hence preserved
+by $\tau$. If $\tau$ acted trivially on it, the extension would
+lie in $K(Y)$, impossible by primitivity and $N>2$.
+Thus $\tau$ induces the nontrivial automorphism on the intermediate
+curve. The image of a $\tau$-fixed point must be fixed by that
+automorphism, so the corresponding value of $B$ ramifies in the
+quadratic cover.
+
+In I and II the fixed point at infinity has $B=0$.
+Row II has finite zeros of odd order $m$ at poles of $y$, a
+contradiction. In I the zeros at the poles of $y$ account for
+$2m(m-1)+2m(m+1)=4m^2<2N$. The others are simple since all
+other critical values away from the poles are nonzero.
+In IV a fixed point lies over infinity, but $B$ has a simple pole.
+
+In III we must consider the wild indices. A fixed point again lies
+over infinity. Write $E=m(m-1)-4$ for the pole order at the
+point $y\sim r^{m-1}/\alpha$, and $e=2^{v_2(m-1)}$.
+The quadratic outer map would have different exponent at least
+two and inner index $E/2$ there, requiring different exponent
+at least $3E/2-1$ on $X$. In fact the different exponent is
+$E+e-2$. To check it, take $w=1/r$ and $l=1/y\sim\alpha w^{m-1}$.
+In these coordinates
+\[
+ \begin{aligned}
+ A_r&=\frac{r^{m-1}}{y}
+ \left(1+\frac{(1+w)^{m-1}}{1+l}\right),\\
+ A_y&=\frac{r^m}{y^2}
+ \left(1+\frac{(1+w)^m}{(1+l)^2}\right),\\
+ B_y&=\frac{y^{m-1}}{r^2}
+ \left(1+\frac{(1+l)^{m-1}}{(1+w)^2}\right).
+ \end{aligned}
+\]
+These have orders $e$, $m-1$, $4-(m-1)^2$, respectively.
+If $e=m-1$ the first bracket still has order $e$ because
+$\alpha\ne1$. Since $B_r=0$, the derivative $dB/dw$ has order
+$4-(m-1)^2+e-(m-1)-2=-E+e-2$.
+Taking the derivative of $1/B$ proves the claimed different
+exponent, strictly smaller than $3E/2-1$ for $m\ge5$.
+
+In V and VI the odd orders over zero and infinity exclude outer
+ramification there. All other ramification comes from the two
+critical curves. On $\cc_1$ we already proved index two.
+On $\cc_0$, $x$ is a local coordinate. Here the coefficient of
+$(\Delta x)^2$ in $B$ on the first level is
+$B_{x^2}+B_z A_{x^2}/A_z$ with subscripts of order two denoting
+Taylor coefficients. Dividing by $(x+1)^{2b-2}(z+1)^a$ gives
+\[
+ \begin{cases}
+ (u^2+v)(1+u^{2b-1}v^a)/(u(u+v)) &\epsilon=1,\\
+ 1+u^{2b-2}v^a &\epsilon=0.
+ \end{cases}
+\]
+These expressions are nonzero generically in V and VI by the
+monomial parametrizations. Thus the index is two throughout.
+The two critical images are distinct, so over each remaining
+branch value the number of ramified points on $X$ is at most
+$\max(\deg_T A_0,\deg_T B_0)$, since $w\mapsto T=w^2$ is bijective
+on geometric points. From the table these maxima are $2m^2$ in
+V and $m(m+1)$ in VI. Both are smaller than $N$. Thus each
+fiber has an unramified point and the outer quadratic cover
+would be everywhere unramified. This contradicts Riemann--Hurwitz.
+\end{proof}
+
+Lemmas~\ref{lem:prim} and~\ref{lem:outer}, together with the character
+calculations in row I and Lemma~\ref{lem:characters}, give the
+transitivity of Lemma~\ref{lem:criterion} in every row.
+
+\section{The collision space and the bound}
+
+Use two ordered lists $(x,z)$ and $(x',z')$ on the original open,
+require $\HH(x,z)=\HH(x',z')$, and also impose
+\[
+ (x+x')(x+x'+1)(z+z')(z+z'+1)\ne0 .
+\]
+Denote the resulting variety over $\F_2$ by $V$.
+Every component has dimension at least two by the two equations.
+The finite-fiber property proved using~\eqref{eq:crit} implies
+that every component dominates the common target and has dimension
+exactly two. This also excludes components over exceptional fibers.
+
+Over the geometric generic target, the two lists are chosen from
+the separable sheets on $X$. Extending constants from $k(\alpha)$
+to $K$ only restricts monodromy. The transitivity just proved
+therefore gives one orbit on ordered choices from different
+translation pairs. Equality up to translation in just one row
+cannot occur on that orbit. Otherwise it would hold for all pairs,
+so one coordinate could take at most two values. Fixing it, the
+equation $A=\alpha$ gives at most $|a|+a_-$ or $|b|+b_-$ possible
+values of the other coordinate by clearing denominators, since
+each list is generic. Both bounds are less than $N$ in every row.
+This contradicts the $2N$ distinct generic sheets. Hence $V$
+is geometrically irreducible.
+
+For the normalized space $U_3$ take the four columns
+$(x,z),\tau(x,z),(x',z'),\tau(x',z')$. Divide each row by its
+fourth entry. Before and after scaling, the four entries in either
+row are distinct, nonzero and sum to zero, and the two row sums
+after the monomial map $(x,z)\mapsto(x^az^b,z^a x^{2b})$ vanish.
+The differences of slopes of the first two columns are $A_x,B_z$
+before scaling. Their nonvanishing selects a nonempty open of $V$
+by genericity and gives precisely the two determinant conditions
+of~\cite{templates}. Dividing each normalized row by the sum of
+its first two entries gives the inverse construction. This proves
+the assertion about $U_3$.
+
+The simultaneous shift $D$ acts on $V$ with square $\Fr_1$,
+coordinatewise squaring. We estimate its fixed points using
+the entire $V$. Clearing denominators in the two common-value
+equations gives degrees $D_1,D_2$. Indeed the numerator of
+$A$ after using denominator $(x(x+1))^{a_-}(z(z+1))^{b_-}$
+has degree $|a|+|b|-1$ by cancellation of the top term and
+oddness of $a,b$. For $B$ the analogous numerator has degree
+$|a|+2|b|-1$. Add one variable inverting the product of the
+twelve linear factors from the original open and the displayed
+inequality. We obtain an affine complete intersection of degrees
+$D_1,D_2,D_3$ by the dimension count.
+
+For compactly supported geometric cohomology over $\mathbb Q_\ell$,
+$\ell$ odd, the Wan--Zhang estimate~\cite[Theorem 4.2.1(ii)]{wan}
+bounds the total Betti number by $\mathcal B$.
+Indeed for $P_0=\prod_i D_i$ and
+$H_j=[z^j]\prod_i (1-(D_i-1)z)^{-1}$ the three terms of their
+bound are $P_0$, $P_0(H_1-1)+1$, $P_0(H_2-H_1+1)-1$.
+These come from expanding
+$[z^j](1-z)^{3+j}\prod_i(1-D_i z)^{-1}$ in $z/(1-z)$,
+and apply also to singular complete intersections.
+
+The fixed point lemma of~\cite[Section 3]{moore} with dimension
+and shift length two applies to $\Psi=D^n=D\Fr_{(n-1)/2}$.
+We recall the boundary and weight argument. In the square of a
+projective compactification of $V$ over $\F_2$, take the closure of
+the graph of $(1,D)$. The map $(s,t)\mapsto(t,\Fr_1s)$ extends $D$
+on this closure, is finite by properness and finite fibers, and
+preserves the boundary in both directions since its square is
+Frobenius. Every positive power of $\Psi$ has finitely many fixed
+points by squaring that power, and is contracting at those points
+by the positive Frobenius factor. Thus Lefschetz--Verdier and
+the contracting local term theorem~\cite{varsh}, for the constant
+sheaf extended by zero, give all fixed point counts as alternating
+compactly supported traces. The top line contributes $q$ by
+geometric irreducibility and generic degree, since
+$\Psi^2=\Fr_n$ has degree $q^2$. One may compute it on the dense
+smooth open where $A_x B_z$ is nonzero on both lists. This open
+is preserved in both directions and the complement has dimension
+at most one.
+
+In lower degrees the square of each eigenvalue $\lambda$ is a
+Frobenius eigenvalue, so every conjugate of $\lambda$ has modulus
+$r=2^{nw/4}$ for an integer weight $w\le3$ by~\cite{deligne}.
+Signed multiplicities are Galois invariant by the Vandermonde
+identity for the integer power sums. For $w=3$ the monic minimal
+polynomial $f(X)=\sum_{i=0}^d f_i X^i$ satisfies
+$X^df(r^2/X)=f_0f(X)$ by complex conjugation. Since $r^2$ is
+irrational only even indices occur, giving conjugate sum zero.
+Thus all remaining lower contributions have modulus at most
+$\sqrt q$ per eigenvalue. We obtain
+\[
+ \left|\#\Fix(D^n\mid V)-q\right|\le(\mathcal B-1)\sqrt q .
+\]
+A fixed point has $x,x'\in\F_q$ by $D^{2n}=\Fr_n$ and
+$z=x^\sigma,z'=(x')^\sigma$ by $D^{n+1}=\Fr_{(n+1)/2}$.
+The first equation is a nontrivial derivative collision for $x^{d_n}$.
+Existence when $q>(\mathcal B-1)^2$ proves Theorem~\ref{thm:signed}.
+\hfill$\square$
+
+\input{finite}
+
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents},
+research draft, Section 2.
+\bibitem{offset} \emph{An odd offset and a fractional Frobenius},
+companion draft at \path{inquiries/babb-gemini/offset-all-odd/}.
+\bibitem{half} \emph{Half-Frobenius powers in odd dimension},
+companion draft at \path{inquiries/babb-gemini/half-frobenius/}.
+\bibitem{standard} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and
+N. Kaleyski, \href{https://doi.org/10.1109/TIT.2022.3147060}{On Two
+Fundamental Problems on APN Power Functions},
+\emph{IEEE Transactions on Information Theory} (2022).
+\bibitem{moore} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/moore-triples}{Moore triples in prime dimension},
+research draft, Section 3.
+\bibitem{varsh} Y. Varshavsky, Lefschetz--Verdier trace formula and
+a generalization of a theorem of Fujiwara, \emph{Geometric and Functional
+Analysis} 17 (2007), 271--319.
+\bibitem{deligne} P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980), 137--252.
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025), Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}

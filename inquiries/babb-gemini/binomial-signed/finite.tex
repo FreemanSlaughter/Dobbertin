@@ -1,0 +1,68 @@
+\section{Sixty finite classifications}
+
+\begin{corollary}\label{cor:finite}
+For the six rows of Theorem~\ref{thm:signed} with $m\le21$, the
+file \texttt{classifications.csv} lists all odd APN dimensions
+$n\ge3$. The counts of ordered coefficient pairs that are APN
+are given by
+\[
+\begin{array}{c|rrrrrrrr}
+ n&3&5&7&9&11&13&15&17\\ \hline
+ \#&26&49&38&16&5&1&2&1 .
+\end{array}
+\]
+No listed pair is APN in odd dimension $n\ge19$. The powers
+$1-\sigma$ and $-1-\sigma$ are APN precisely at $n=5$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:signed} excludes every $n\ge N_0$.
+Below $N_0$, the verifier \texttt{verify.py} checks the $138$
+positive cases by enumerating one input from each translation pair,
+using a complete multiplicative cycle for the power table.
+The other $1315$ cases have rows $(a,b,n,f,x,y)$ in
+\texttt{witnesses.csv}. All entries are decimal, with bits for
+polynomial coefficients in increasing degree. The verifier checks
+irreducibility of $T^n+f(T)$ by modular Frobenius and gcd tests,
+checks $x+y\notin\F_2$, and evaluates the four powers using the
+positive representative of $a+b\sigma$ modulo $2^n-1$.
+In particular $x=0$ is allowed. It checks ordered coverage for
+each coefficient pair and recomputes the thresholds by two exact
+coefficient formulas. For row I with $m=1$ the bound is
+$\mathcal B=62\,712$, $N_0=32$, with one positive case $n=5$
+and $14$ witnesses. Reciprocity gives the assertion for $-1-\sigma$.
+\end{proof}
+
+\subsection{Search method}
+
+In small dimensions the generator checks the derivative directly.
+For $n\ge21$ choose $x\notin\F_2$ with derivative value $\alpha$.
+In the equations $A(Y,Z)=\alpha$ and $B(Y,Z)=\alpha^\sigma$ clear
+the denominators and eliminate $Z$ by a resultant. Put
+$i=|a|+a_-$, $j=|b|+b_-$. The cleared bidegrees are bounded by
+$(i,j)$ and $(2j,i)$, so the resultant has degree at most
+$i^2+2j^2$ in $Y$ by homogeneity in the two coefficient lists.
+Translation in $Y$ translates $Z$ by one, so the resultant is
+a polynomial in $S=Y^2+Y$ of degree at most $\lfloor(i^2+2j^2)/2\rfloor$.
+The generator interpolates at one more distinct value of $S$
+than this bound, using the fixed input degrees for the Sylvester
+resultant.
+
+In $Y^2+Y=S$ write $Y^\sigma=Y+L$ with
+$L=\sum_{i=0}^{(n-1)/2} S^{2^i}$, and let $\epsilon=1$ if
+$a,b$ have opposite signs, zero otherwise. Clearing denominators
+in the derivative and translating $Y$ by one if $a<0$ gives
+\[
+ \alpha S^{a_-}(S^\sigma)^{b_-}
+ +\sum_{h=0}^{|b|}\binom{|b|}{h}
+     P_{|a|+|b|-h}\,(L+\epsilon)^h=0 ,
+\]
+where $P_j=Y^j+(Y+1)^j$ satisfies
+$P_0=0$, $P_1=1$, $P_j=P_{j-1}+S P_{j-2}$.
+Take the gcd with the interpolated polynomial by modular arithmetic,
+removing the factors at $S=0$ and $S=x^2+x$.
+For several remaining candidates the trace-zero polynomial first
+retains field elements of trace zero. Traces of basis multiples
+then separate distinct roots by nondegeneracy of the trace pairing.
+Recover $Y$ by the half-trace and check the original derivative.
+The proof uses the independently checked witnesses and does not
+assume completeness of this search.
