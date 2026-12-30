@@ -4,13 +4,15 @@
 
 Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
-**[Read the paper (PDF)](00-paper/main.pdf)** · [LaTeX source](00-paper/main.tex) · [Bibliography](00-paper/references.bib) · [Build instructions](00-paper/) · [All 73 dimensions](coverage/dimensions.csv)
+**[Read the paper (PDF)](00-paper/main.pdf)** · [LaTeX source](00-paper/main.tex) · [Bibliography](00-paper/references.bib) · [Build instructions](00-paper/) · [All 75 dimensions](coverage/dimensions.csv)
 
-The six known families account for every APN power function in dimensions 3 through 42, every even dimension through 80, and 14 further even dimensions up to 156. The paper explains how the classification extends the previously reported range from 36 to 73 dimensions.
+The paper shows that the six known families account for every APN power function in dimensions 3 through 42, every even dimension through 80, and 14 further even dimensions up to 156. The paper explains how the classification extends the previously reported range from 36 to 73 dimensions.
+
+**New exhaustive checks.** [Dimension 45](dim45/) adds 27 classes under rotation and inversion. Its [quadratic extension in dimension 90](dim90/) adds 24 rotation classes. Every survivor is standard. The current inventory contains 75 dimensions. The first gaps are 43 overall and 82 for even dimensions.
 
 ## Research reports and verification
 
-Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
+Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. The directories give the arguments, supporting data and verification instructions. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
 [Dimension coverage](RESULTS.md#which-dimensions-are-covered-for-every-exponent) · [All powers in dimension 41](dim41/) · [Full dimension table](coverage/dimensions.csv) · [All powers in dimension 39](dim39/) · [All powers in dimension 37](dim37/) · [Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order four](quartic/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
@@ -24,6 +26,8 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Dimension 37](dim37/dim37.pdf) | All exponents in prime degree 37, with 38 standard classes under rotation and inversion | [Search, collision checks and class list](dim37/) |
 | [Dimension 39](dim39/dim39.pdf) | All exponents, 26 standard classes under rotation and inversion, and a general intersection count near the inverse | [Verification and witnesses](dim39/) |
 | [Dimension 41](dim41/dim41.pdf) | All 26,815,350,378 classes under rotation and inversion, with 42 standard survivors | [Search, collision checks and class list](dim41/) |
+| [Dimension 45](dim45/) | Cubic trace witnesses and two direct collisions leave 2,385 standard powers | [Witness verifier](dim45/verify.cpp) |
+| [Dimension 90](dim90/) | All 452,088,000 admissible lifts give 24 standard survivors | [Rows and checks](dim90/) |
 | [Dimension 62](dim62/dim62.pdf) | All lifts from the independently checked degree-31 list, with 29 surviving rotation classes | [Code and results](dim62/) |
 | [Dimension 66](dim66/dim66.pdf) | All exponents, with independent checks in the three maximal subfields | [Code and results](dim66/) |
 | [Dimension 70](dim70/dim70.pdf) | All exponents via the degree-35 result and subgroups of the norm-one group | [Code and results](dim70/) |

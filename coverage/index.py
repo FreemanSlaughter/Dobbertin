@@ -17,7 +17,7 @@ BASES=(32,34,36,38,42,46,48,54,62,66,78)
 EXT={2*m:m for m in BASES}
 DOBBERTIN={100:50,140:70}
 WIDE={2*m:m for m in (40,44,52,58,60,74)}
-DIRECT={31,35,37,39,41,62,66,70,74,78}
+DIRECT={31,35,37,39,41,45,62,66,70,74,78,90}
 
 
 def source(n):
@@ -66,9 +66,9 @@ def standard(n):
 
 def inventory():
     degrees=EARLIER|REPORT|EXT.keys()|DOBBERTIN.keys()|WIDE.keys()|DIRECT
-    assert degrees==set(range(3,43))|set(range(44,81,2))|{84,88,92,96,100,104,108,116,120,124,132,140,148,156}
-    assert (len(EARLIER),len(REPORT),len(degrees))==(36,9,73)
-    sub={**EXT,**DOBBERTIN,**WIDE,62:31,66:33,70:35,74:37,78:39}
+    assert degrees==set(range(3,43))|set(range(44,81,2))|{45,84,88,90,92,96,100,104,108,116,120,124,132,140,148,156}
+    assert (len(EARLIER),len(REPORT),len(degrees))==(36,9,75)
+    sub={**EXT,**DOBBERTIN,**WIDE,62:31,66:33,70:35,74:37,78:39,90:45}
     projected={}
     for line in (ROOT/'projections/counts.txt').read_text().splitlines()[1:-1]:
         m,n,_,_,_,classes,size=map(int,line.split())
@@ -93,6 +93,10 @@ def inventory():
     assert wide.keys()==WIDE.keys()
     assert tuple(map(sum,zip(*wide.values())))==(276,31608)
     projected.update(wide)
+    rows90=(ROOT/'dim90/lift90.txt').read_text().splitlines()
+    assert len(rows90)==26 and rows90[-1]=='total=452088000'
+    assert all('tested=18837000 ' in line and ' survivors=1 ' in line for line in rows90[1:-1])
+    projected[90]=(24,2160)
     counts=Counter()
     for n in sorted(degrees):
         folder=ROOT/source(n)
@@ -102,7 +106,7 @@ def inventory():
         canonical=lambda d:min((d<<i)%M for i in range(n))
         rotations={canonical(d) for d in powers}
         classes=rotations if n%2==0 else {min(d,canonical(pow(d,-1,M))) for d in rotations}
-        if n in (35,37,39,41):
+        if n in (35,37,39,41,45):
             survivors=map(int,(folder/'survivors.txt').read_text().split())
             assert closure(n,survivors)==powers
         if n in projected:
