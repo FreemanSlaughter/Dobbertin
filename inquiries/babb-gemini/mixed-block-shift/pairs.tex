@@ -1,0 +1,211 @@
+\section{Classes of four and a trace}
+
+Retain the classes of four solutions that are
+stable under $\tau$ in Lemmas~\ref{bounded}
+and~\ref{single}. At $q=4$ choose any one slot $x$
+for each chart and use the same slot throughout
+the chart. At $q\ge8$ use the input of the unique
+high step. In each class put
+\[
+ y=x^2+x,\quad y'=\text{its value on the other letter},
+ \quad v=y+y',\quad H=\frac{yy'}{v^2}.
+\]
+All increments are integral, and the residues at the
+chosen slot run through $\F_4$. In particular
+$v$ is a unit with residue one. More precisely $v$
+is a series in the ordered chart, computed by
+$v=d^2+d$ for the increment $d$ at this slot
+to a solution with residue difference
+$\omega\in\F_4\setminus\F_2$. Indeed the Hensel
+lifts in the two lemmas take place in that chart
+field, using only constants in $k$. Translation
+shows that both choices give the same $v$.
+
+\begin{lemma}\label{pairs}
+For each of the retained charts $\mathcal C$ put
+\[
+          B_\mathcal C=
+        \ct\Tr_\mathcal C\left(\frac{x^7}{v^3}\right)
+\]
+using the ordered trace. For $\varphi$ the remaining
+sign is $\sum B_\mathcal C$ over these charts.
+For $\rho$ it is the sum over those having the high
+step at index zero.
+\end{lemma}
+\begin{proof}
+In a class the two values of $y/v$ differ by one
+and have Artin--Schreier image $H$.
+They provide a choice of labeling of its two letters.
+Summing one value per class over the retained charts
+gives $W$ with $W^2+W=\sum H$.
+An automorphism over $E$ changes $W$ by the
+sum of its swaps inside these classes, that is, by
+its sign on their letters. The other signs are
+even by the preceding lemmas. This sum therefore
+vanishes by $p(G)=0$, so $W\in E$ by separability.
+The sum of $H$ in each chart belongs to $E$ for
+the same invariance reason, without any sign
+condition.
+
+The identity $x^7+(x+1)^7=1+y+y^3$ gives for the
+four sheets
+\[
+     \sum \frac{x^7}{v^3}
+          =1+v^{-2}+H .
+\]
+The first two terms together have positive valuation,
+so the constant coefficient of the sum of $H$ in
+a chart is $B_\mathcal C$. This constant belongs to
+$\F_2$ since the chart and its sum are stable under
+$\varphi$. Thus $\ct(\varphi W+W)=\ct(W^2+W)$
+gives the assertion for $\varphi$.
+
+For $\rho$ all the retained charts have a unique
+high step. The slot used in labeling is carried to
+the corresponding slot after the shift, with a
+$q$th power exactly when the original high index
+is zero. Thus the sum of internal swaps equals
+\[
+        W+\Lambda^{-1} W+
+        \Lambda^{-1}\left(\sum_{\text{high index zero}}
+                                 \sum_{j=0}^{u-1} H^{2^j}\right)
+\]
+with the outer sum over classes. Indeed $Y^q+Y$
+for $Y=y/v$ is the inner sum displayed. Taking
+constant coefficients proves the claim, since
+$\Lambda$ preserves them and $u$ is odd here.
+\end{proof}
+
+Changing the cyclic cut, while retaining the chosen
+slot, does not change $B_\mathcal C$. Indeed the sum
+of $H$ transforms by scaling weights back and possibly
+raising to the $q$th power, both preserving its
+binary constant coefficient.
+
+\paragraph{Equality case.}
+The stable size-four classes of Lemma~\ref{single}
+give zero. Take $x=x_L$. In its notation
+$\nu(T_*/P)\ge8s$ by $8\mid K-B$ and $y/x=1+O(t^{7s})$.
+Since $c_L=P^q+(x+1)T_*^q$, the last row has
+logarithmic derivative in $x$, holding the ties'
+targets fixed, of valuation
+\[
+         \nu(xT_*^q/c_L)\ge31s .
+\]
+This is a factor of the logarithmic determinant
+in~\eqref{trace}. To see this use $Z_L$ and the
+$R_i$ instead of $Z_0$ and the $R_i$.
+Indeed $Z_L/Z_0$ has leading term one, so this
+is a unit change of chart by successive subtraction
+of leading terms. Holding $Z_L$ fixed, the tie
+targets $c_i=Z_i^{-A}Z_{i+1}^B R_i$ have logarithmic
+Jacobian in the $R_i$ with reduction the identity,
+since $Z_i/Z_L$ has leading term one.
+Eliminating those columns gives the stated derivative.
+Since $x^7/v^3$ has valuation $-7s$, this proves
+$B_\mathcal C=0$ by~\eqref{trace}.
+
+\paragraph{Removing the ties in every other chart.}
+Group successive slots into $j$ blocks, each starting
+just after an increase and ending with the input
+of the next increase. In reverse every slot is its own
+block. Cut just after an increase, numbering blocks
+$0,\ldots,j-1$. Use the reciprocal $X_i$ at the
+\emph{last} slot of block $i$, together with the $R$
+variables of its ties. These differ from the original
+chart variables by unit changes with leading term
+one. On setting all the $R$ variables to zero the
+first reciprocal in that block becomes
+\[
+ h_i(X_i)=(1+X_i)^{(B/A)^{t_i}}+1
+      =X_i+\delta_i X_i^2+O(X_i^3),
+ \qquad \delta_i=\lambda(B)t_i \quad\text{in }\F_2 ,
+\]
+where $t_i$ counts ties there. This follows by
+solving the tie equations backwards using odd roots
+and $A\equiv1\bmod4$ in forward order. Reverse has
+$t_i=0$. Set
+\[
+       Y_i=h_{i+1}(X_{i+1})\quad(i<j-1),\qquad
+       Y_{j-1}=h_0(X_0)^q .
+\]
+We always choose a last slot as our anchor $x$.
+
+No negative powers of the $R$ variables occur in
+the series for the increments or for the logarithmic
+determinant. Indeed all slots are their block
+reciprocals times units, with expansions in
+nonnegative powers of $R$ by the tie solutions of
+\cite[Section~5]{flips}. At every step the normalized
+equations~\eqref{diff} use only reciprocal slots
+and their inverses and the lifting uses an invertible
+residue matrix. For the logarithmic determinant
+each row is a monomial times a unit with this same
+nonnegativity after factoring out its leading monomial.
+Thus all $R$ can be set to zero for the constant
+coefficient. The columns for the $R$ variables then
+force their tie rows, leaving the increase rows.
+Their determinant is triangular because the wrap
+has zero derivative. We get
+\begin{equation}\label{master}
+ B_\mathcal C
+      =\ct_X x^7 v^{-3}\prod_{i=0}^{j-1} D(X_i,Y_i),
+\quad
+ D(X,Y)=\frac{1+(1+X)^{a-1}(1+Y)^b}
+              {1+(1+X)^a(1+Y)^b}.
+\end{equation}
+The factor is the logarithmic derivative of the row
+in $X$ holding $Y$ fixed. The formula applies in both
+orders, with the signed exponents. At a tie the
+increment in the first slot of a block as a function
+of the increment $d$ in the last slot becomes
+\[
+       e_i(X,d)=
+         \frac1{h_i(X/(1+dX))}+\frac1{h_i(X)}
+                        =d+O(X^4).
+\]
+In fact $1/h_i(1/z)$ commutes with $z\mapsto z+1$
+by its definition. Its difference from $z$ is a series
+in $(z^2+z)^{-1}$, regular at infinity, whose variation
+under a bounded change of $z$ has order at least four.
+This invariant series description follows also by
+successive subtraction, since $k((1/z))$ has degree
+two over $k(((z^2+z)^{-1}))$. For an increase, use
+the two increments $d_i$ and $e_{i+1}(X_{i+1},d_{i+1})$
+in~\eqref{diff}, with the latter raised to $q$ at
+the wrap.
+
+Set
+\[
+         \eta=\binom b2\bmod2,\qquad
+         \gamma=\binom a4\bmod2 .
+\]
+We record the expansions with $V=Y/X$,
+using $a\equiv1\bmod4$, $b$ odd and $\nu(Y)>\nu(X)$.
+Writing $D=\sum_{r\ge0}D_r(X)V^r$ gives
+\begin{align}
+ D_0&=\gamma X^3+O(X^4),&
+ D_1&=1+\gamma X^4+O(X^5),\notag\\
+ D_2&=1+(1+\eta)X+O(X^2),&
+ D_r&=1+O(X) \quad(r\ge1).
+ \label{expand}
+\end{align}
+Indeed with $F=(1+X)^a$ and $H_*=1+F$ one has
+\[
+ D_0=\frac{1+(1+X)^{a-1}}{H_*},
+ \qquad D_1=\frac{X^2(1+X)^{a-1}}{H_*^2},
+ \qquad D_2=D_1 X\left(\eta+\frac F{H_*}\right).
+\]
+The full expansion at $X=0$ with $V$ fixed
+has initial series $V/(1+V)$.
+
+We will use coefficient comparisons in the row
+variables $X_i,Y_i$. They refer to expansions before
+substitution of $Y_i=h_{i+1}(X_{i+1})$, with powers
+of $Y_i/X_i$ of positive valuation. When expanding
+an incoming factor $h_i(X_i)^h$ also include its
+unit $(h_i(X_i)/X_i)^h$ in row $i$, with exponent
+multiplied by $q$ if it wraps. All the nonconstant
+unit terms have positive valuation. Their substitution
+therefore preserves coefficient computations by
+successive truncation.

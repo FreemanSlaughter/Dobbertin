@@ -1,0 +1,65 @@
+\section{Consequences of connectedness}
+
+\begin{proof}[Completion of Theorem~\ref{main}]
+Propositions~\ref{far}, \ref{neighbors}, \ref{last}
+and the verification in Section~\ref{finite} show that
+$H$ is transitive on sheets. Its generating supports are
+proper since
+\[
+ N\ge q B(U^L-B^L)\ge81q>4J+15 .
+\]
+Thus the group argument of~\cite[Lemma~8]{blocks},
+also given in~\cite[proof of Theorem~1]{reverse},
+applies to $H$. Indeed its generators fix all sheets
+outside their supports, act doubly transitively on the
+moved letters and have two mutually translated orbits
+over these letters. It follows that $H$ acts transitively
+on ordered pairs of sheets over distinct letters.
+A nonidentity permutation supported on at most $J$ letters
+now gives the alternating group and all even flips by
+\cite[Lemmas~2--3]{density}. This proves the assertion
+for $G$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{density}]
+Use the normalized formula $(A-BT^u,1)$ over
+$2^{1/\ell}$. Its numerator evaluates to an irrational
+number by coprimality. The monodromy of
+Theorem~\ref{main} is available in the secant group
+of~\cite{density} since a generic input sum scales
+uniquely to one, and the reordering is purely inseparable.
+Apply the coset law and truncation of
+\cite[Sections~1--3]{density}, exactly as in
+\cite[Corollary~2]{reverse}. In particular every coset
+has $a_j(n)=1$ for each $1\le j\le N-2$,
+and the last two moments are bounded by two and four,
+respectively. This gives the displayed exponential
+comparison by the tail of the alternating series.
+Truncation at nine gives the coefficient $28673/90720$.
+
+More explicitly write $F=A+B$, $R=2F+1$ and
+\[
+ T_j=1+(A-1)^\ell+qB^\ell+
+ \sum_{i=1}^j
+ \left(\ell+1+(2R)^{(i+1)\ell}3^{(2i-1)(\ell+2u)}
+                         (2F)^{2\ell(i-1)}\right).
+\]
+The norm of $A-1-B2^{u/\ell}$ in absolute value is
+at most $(A-1)^\ell+qB^\ell$, which bounds the
+nonconstant part of the deleted-pair term.
+The same truncations as in~\cite{reverse} give
+\[
+\begin{array}{c|c|c}
+ j&\text{upper bound on }W(d_n)&
+               \text{sufficient inequality and conclusion}\\\hline
+ 3&Q/3+\sqrt Q\,T_3/2&Q>(9T_3)^2\ \Rightarrow\ W(d_n)<0.39Q\\
+ 5&19Q/60+\sqrt Q\,T_5/2&Q>(1500T_5)^2\ \Rightarrow\ W(d_n)<0.317Q\\
+ 9&28673Q/90720+\sqrt Q\,T_9/2&
+ Q>(10^6 T_9)^2\ \Rightarrow\ W(d_n)<0.316061Q
+\end{array}
+\]
+The stated growth condition makes each fixed-order
+normalized error $o(1)$. When $N$ grows every fixed
+$a_j(n)$ eventually equals one, which gives the
+Poisson limit by~\cite[Section~2]{density}.
+\end{proof}

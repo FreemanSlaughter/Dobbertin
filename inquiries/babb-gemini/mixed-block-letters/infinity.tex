@@ -1,0 +1,140 @@
+\section{Fixed places at infinity}
+
+At a full infinity place choose the tame endpoint
+identified in~\cite[Section~3]{flips}. Write $s$ for
+its odd pole order and choose $z$ so the reciprocal of
+that coordinate is $z^s$. At a fixed place
+\[
+               \tau z=z(1+z^s)^{-1/s}.
+\]
+Indeed its leading multiplier must square to one.
+Consequently $\nu(\tau z-z)=s+1$.
+We need only consider $\Delta\le7s$ by
+Lemma~\ref{quotient}. We use $\Delta=1+\nu(\psi')$
+as there, for a local target parameter $\psi$.
+
+In the forward range $A\le B$ and the reverse range
+$A>B$ the tame endpoint is $x_L$. The order of a
+local target parameter is at least
+$(qB-A+1)s$ and $(qA-B-1)s$, respectively,
+by~\cite[Section~3]{flips}. Both exceed $7s$.
+In the other two ranges use
+\[
+\begin{array}{c|ccc}
+ & C&D&\Psi\\\hline
+ \text{forward},\ A>B&A-1&B&\Phi\\
+ \text{reverse},\ A\le B&B+1&A&1/\Phi
+\end{array}
+\qquad
+ \alpha=C/D>1,\qquad \kappa=2^{v_2(C)}\ge4.
+\]
+Now $x_0$ is the tame endpoint. Use the natural order
+in which the pole orders stay equal or increase by
+the factor $\alpha$. Only forward order permits equal
+steps. With $j$ increases the initial and final orders
+are $s=(D/\gcd(C,D))^j$ and $ys$, where $y=\alpha^j$.
+
+Each of these places is fixed by $\tau$. In fact
+putting $1/x_0=z^s$, the successive reciprocal rows
+at infinity lift simply once the leading terms have
+been chosen, as detailed in~\cite{flips}. Replacing the
+reciprocal slots $Z_i=1/x_i$ by $Z_i/(1+Z_i)$ preserves
+the leading terms. It gives the same lift with parameter
+$z(1+z^s)^{-1/s}$ by uniqueness.
+
+\begin{lemma}\label{possible}
+For $j>0$, one has $\Delta>7s$ unless $q=4$ and
+the inequalities in Theorem~\ref{main} hold.
+In those remaining cases, write $v=\nu(\Psi)$.
+Then
+\[
+ v=sD(4-\alpha^{j+1})\ne0,\quad
+ e=|v|,\quad v_2(e)=2,\quad
+ \Delta=e+3s,\quad r=4,\quad\lambda=1+s .
+\]
+Here $e$ is the local degree and $r,\lambda$
+are as in Lemma~\ref{nearest}.
+\end{lemma}
+\begin{proof}
+Set $\omega=(y-1)(\min(\kappa,\alpha)-1)/(\alpha-1)$.
+We use the two logarithmic differential formulas in
+\cite[Section~3]{flips}. If $y\ge q$, then
+$\Delta/s\ge(C-D)y+\omega$. This exceeds seven for
+$C-D\ge2$. When $C-D=1$ one has $\omega=y-1$ and
+$y$ is nonintegral, so $2y-1>7$ as well.
+
+If $y<q$, then
+\[
+ v/s=D(q-\alpha y),\qquad
+ \Delta/s=|v|/s+\omega+\min(\kappa y,q)-y .
+\]
+For $\alpha>\kappa$ the right side is at least
+$(\kappa-1)y+\omega>7$ since
+$\min(\kappa y,q)\ge\kappa y-|q-\alpha y|$.
+Otherwise $\omega=y-1$ and the right side is at least
+$q-1+(D-1)|q-\alpha y|$. At $q\ge8$ equality
+with seven would require $\alpha^{j+1}=8$.
+A rational $\alpha$ then forces $j=2$, $\alpha=2$,
+contrary to $4\mid C$ and $D$ odd.
+
+At $q=4$ and $y<4$ the formula gives
+$\Delta=|v|+3s$. Also $v$ is four times an odd
+integer since
+\[
+                 v=(4D^{j+1}-C^{j+1})/\gcd(C,D)^j.
+\]
+Thus the local degree is $e=|v|$.
+Since $r\mid e$ and $r\ge4$ by
+Lemmas~\ref{nearest} and~\ref{control}, one has $r=4$.
+The different exponent is the sum of the valuations
+of the differences of $z$ from the other conjugates,
+using again the uniformizer formula for a totally
+ramified extension. Each such valuation is at least
+one, and three are $\lambda$. Hence
+\[
+              e+3s=\Delta\ge1+3\lambda+e-4 .
+\]
+Since $\tau z$ gives $\lambda\ge1+s$, equality holds.
+The bound $\Delta\le7s$ is now precisely the remaining
+inequality in the statement.
+\end{proof}
+
+\begin{lemma}\label{alone}
+The all-equal case $j=0$ contributes a nontrivial
+letter sign exactly in the first case of
+Theorem~\ref{main}. The local class then has a simple
+pole and no other place can contribute at that value.
+\end{lemma}
+\begin{proof}
+Here $s=1$ and there is one place, in forward order.
+For $C\ne qB$, the all-equal computation
+of~\cite[Section~3]{flips} gives
+\[
+            e=|C-qB|,\qquad
+            \Delta\ge e+\min(\kappa,q)-1
+\]
+with equality for $\kappa\ne q$.
+The only possibility is $e=4$ since $4\mid e$.
+Then exactly one of $\kappa,q$ equals four and
+$\Delta=7$.
+
+For $C=qB$, put $\mu=\nu(Z_L+Z_0)\ge2$.
+The same computation gives
+$e=q(\mu-1)$ and $\Delta=q\mu-1$ at value one.
+Thus $q=4$ and $\mu=2$ are required. With $A=4B+1$,
+an equal step in reciprocal coordinates is
+$Y=(1+X)^{A/B}+1+O(X^{A-B})$. Its quadratic
+coefficient equals one just when $B\equiv3\bmod4$,
+by $A/B\equiv1/B\bmod4$. Here $q=4$ forces $u=2$ and $\ell$ odd, so $L$ is even.
+The quadratic coefficients cancel in the composition,
+ruling out $\mu=2$.
+
+In the surviving case $r=4$ and $\lambda=2$ by
+Lemmas~\ref{nearest} and~\ref{control} and the same
+different comparison as in Lemma~\ref{possible}.
+Lemma~\ref{quotient} gives the simple pole.
+This case does not meet the $q=4$ list of
+Lemma~\ref{possible}, since $\alpha\ge4-4/D\ge8/3$
+implies $\alpha^2>4+4/D$. All other contributions
+are trivial.
+\end{proof}

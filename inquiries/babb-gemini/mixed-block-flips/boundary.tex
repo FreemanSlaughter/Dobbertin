@@ -1,0 +1,178 @@
+\section{Which boundary points can contribute?}
+
+Fix the first $L$ rows and work over $K$ as in
+Lemma~\ref{line}. The normalization of the projective
+path is an integral curve and $\Phi=c_L$ gives its
+separable map to the remaining target line by
+\cite[Sections~2--3]{mixed}. We use the boundary
+calculation there, spelling out the local orders needed
+for the trace. Put $Z_i=1/x_i$ at infinity.
+
+Call the forward range $A>B$ and the reverse range
+$A\le B$ the increasing ranges. Use the trace of
+$x_0^3$ in these ranges and of $x_L^3$ otherwise.
+By Lemma~\ref{line} either suffices. A pole of the trace
+can arise only at a place with the chosen coordinate
+infinite. The infinite coordinates form a prefix in the
+forward order and a suffix in the reverse order.
+
+If this segment is partial, the chosen coordinate is
+finite when $A\le B$ in either order. Otherwise let $s$ be its pole order.
+The value $\Phi$ is zero of order at least $qBs$
+in the forward case and $Bs$ in the reverse case by
+the last row. Translation pairs the places since some
+coordinate is finite. Their two traces can be computed
+together from $x^3+(x+1)^3$, of pole order $2s$, by
+identifying local fields under translation. Thus
+\eqref{res} gives no contribution.
+
+At a full infinity point outside the increasing ranges,
+$s=\ord Z_L$ and $t=\ord Z_0\ge s$. In the forward case
+$\Phi$ has order $qBt-(A-1)s>3s$.
+In the reverse case it has pole order
+$qAt-(B+1)s>3s$. Indeed the bracket in the final
+row has order $s$ in both cases. Again~\eqref{res}
+gives no contribution.
+
+\subsection{Full infinity points in the increasing ranges}
+
+For the remaining calculation set
+\[
+\begin{array}{c|cccc}
+ & C&D&\Psi&\text{allowed number $j$ of increases}\\\hline
+ \text{forward}&A-1&B&\Phi&0,\ldots,L\\
+ \text{reverse}&B+1&A&1/\Phi&L
+\end{array}
+\qquad
+ \alpha=C/D>1,\qquad \kappa=2^{v_2(C)}.
+\]
+A path step either preserves the order of $Z_i$, with
+$Z_{i+1}\sim Z_i$, or increases it by the factor $\alpha$.
+All choices of $j$ increase positions occur in the forward
+case. In the reverse case every step is an increase.
+Indeed the reciprocal-coordinate row equations on an
+edge with $X=Z_i$, $Y=Z_{i+1}$ are respectively
+\begin{align}
+ c_i X^A(1+Y)^B&=Y^B\big((1+Y)^B+(1+X)^A\big),
+                                          \label{edgep}\\
+ c_i Y^A(1+X)^B&=X^B\big((1+X)^B+(1+Y)^A\big).
+                                          \label{edgem}
+\end{align}
+Thus at an increase $Y^D\sim c_i^{\pm1}X^C$ with the
+plus sign forward. It lifts simply after a $D$th-root
+substitution since $D$ is odd.
+
+Put $r=\gcd(C,D)$ and $y=\alpha^j$. At each resulting
+place
+\[
+          s=\ord Z_0=(D/r)^j,\qquad \ord Z_L=ys.
+\]
+In fact extracting a $(D/r)$th root suffices at an
+increase, and the reduced denominator of $y$ requires
+the whole index. There are $r^j$ places per pattern
+by counting the $D^j$ lifts with this index.
+By the differential comparison of~\cite[Section~3]{mixed},
+\[
+ 1+\ord(dZ_L)=ys+s\omega,\qquad
+        \omega=(y-1)\frac{\min(\kappa,\alpha)-1}{\alpha-1}.
+\]
+Indeed $1+\ord(dZ_i)-\ord Z_i$ starts at zero and increases
+by $(\min(\kappa,\alpha)-1)\ord Z_i$ at each increase.
+In the reverse case this is the same comparison read
+backwards.
+
+Let $v=\ord\Psi$ and $\Delta=1+\ord(d\psi)$ where
+$\psi$ is a local parameter of the target pulled back to
+the curve. Thus $\Delta$ includes the full wild
+different. For $j>0$ the orders are
+\begin{align}
+ y<q:\quad
+        v/s&=D(q-\alpha y),&
+ \Delta/s&=|v|/s+\omega+\min(\kappa y,q)-y,
+                                                  \label{small}\\
+ y\ge q:\quad
+     -v/s&\ge(C-D)y,&
+ \Delta/s&=|v|/s+\omega .                         \label{big}
+\end{align}
+
+To see this, apply~\eqref{edgep} or~\eqref{edgem}
+to the closing edge with $X=Z_L$, $Y=Z_0^q$.
+The bracket has order $s\min(y,q)$. When $y\ge q$
+one gets $-v/s=Ay-(B+1)q$ or $By-(A-1)q$,
+respectively. Taking the logarithmic differential,
+the factor multiplying $dX/X$ has that bracket in the
+denominator and the same bracket with the exponent on
+$1+X$ replaced by $C$ in the numerator. The latter has
+order $s\min(\kappa y,q)$. At ties neither bracket
+cancels, since the leading coefficients at the two ends
+are related by a nonconstant monomial in the independent
+$c_i$, using the increase relations. This gives
+\eqref{small}--\eqref{big}, with $v=0$ allowed since
+$\Psi$ is then a unit.
+
+\begin{lemma}\label{short}
+For $j>0$ one has $\Delta>3s$ except in the following
+possibilities.
+\begin{enumerate}
+\item $q=4$, forward, $A=2B+1$, $j=1$.
+\item $q=2$, $1<\alpha<2$, $y<2$ and
+                  $D|2-\alpha^{j+1}|\le2$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In~\eqref{big}, $C-D\ge2$ suffices. If $C-D=1$
+then $\omega=y-1$, so $\Delta/s\ge2y-1$ and equality
+with three would need $\alpha^j=2$, impossible since
+$\alpha=(D+1)/D$ with $D\ge3$.
+
+In~\eqref{small} suppose first $\alpha>\kappa$.
+Then $y\ge\alpha>2$ and $\omega\ge1$. Since
+$\min(\kappa y,q)\ge\kappa y-|q-\alpha y|$,
+we have $\Delta/s\ge1+(\kappa-1)y>3$.
+Otherwise $\omega=y-1$ and
+\[
+     \Delta/s\ge q-1+(D-1)|q-\alpha y|.
+\]
+For $q\ge4$ the only possible failure has $q=4$
+and $\alpha^{j+1}=4$. Rationality of $\alpha$ forces
+$\alpha=2$, $j=1$, hence the forward case since $L\ge2$.
+For $q=2$, $1<\alpha\le y<2$, and the formula is
+$\Delta/s=1+D|2-\alpha^{j+1}|$.
+\end{proof}
+
+\subsection{The all-equal point}
+
+When $j=0$ we are in the forward case with $s=1$ and a
+single place. If $A-1\ne qB$ then $v=qB-(A-1)$
+and $\Delta\ge |v|+\min(\kappa,q)-1$ by the same
+calculation, with equality for $\kappa\ne q$.
+Thus $\Delta\le3$ occurs exactly at
+$|A-1-qB|=2$. Indeed in that case exactly one of
+$\kappa,q$ is two. Then $\Delta=3$, and
+\eqref{res} with $g=x_0^3$ gives a nonzero simple
+pole at $\Phi=0$ if $v>0$ and at infinity if $v<0$
+from this point. Its coefficient is one since the local
+series uses only the independent $c_i$ through higher
+orders, and both end coordinates have leading
+coefficient one in parameter $Z_0$.
+
+If $A-1=qB$, the value is one. Write
+$\nu=\ord(Z_L+Z_0)\ge2$. The calculation
+of~\cite[Section~2]{forward} gives
+$\Delta=q\nu-1$. Indeed with $X=Z_L$, $T=Z_0$ and
+$R=((1+X)/(1+T))^{qB}$ one has
+\[
+         \Phi=(T/X)^{qB}\big(R+(1+R)/X\big).
+\]
+Here $1+R$ has order $q\nu$ and only $1/X$ contributes
+to the differential. Thus $\Delta\le3$ exactly when
+$q=\nu=2$. For $q=2$, $A=2B+1$ and an equal step
+satisfies $Y=(1+X)^{A/B}+1+O(X^{A-B})$
+by~\eqref{edgep}. Fractional powers with odd denominator
+on units of constant term one always mean the unique
+formal lifts with that constant term. The quadratic
+coefficient is one precisely for $B\equiv1\bmod4$,
+since $A/B\equiv2+1/B\bmod4$ and $A-B=B+1\ge4$.
+Consequently $\nu=2$ exactly for odd $L$
+and $B\equiv1\bmod4$. This again gives a nonzero
+simple pole by~\eqref{res}, now at $\Phi=1$.

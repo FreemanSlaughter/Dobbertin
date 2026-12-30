@@ -1,0 +1,44 @@
+\section{Examples and checks}
+
+Here are instances of Corollary~\ref{law}, all with $J=2$.
+The degree formulas in Section~\ref{packets} give $N$.
+The first case has $|C^2-2D^2|=2$. In the last three
+cases the geometric sheet permutations are all even.
+\[
+\begin{array}{rrrrrrr}
+ a& b& \ell& u & N & f(\sigma)\ \text{if defined} & a_N(n)\\\hline
+ 5&-3&3&1&167&\text{--}&1\\
+ 3&-3&3&1&189&0&2\\
+ 11&-3&3&1&764&1&1+(-1)^n\\
+ -5&5&3&2&517&1&1+(-1)^n
+\end{array}
+\]
+For an example of the last condition in Theorem~\ref{box},
+take $A=7,B=5$ in forward order. Here $q=2$ and $j_*=3$.
+The geometric group has an odd sheet permutation at
+$\ell=4$ but none at $\ell=5$, by the parity of
+$\binom{\ell-1}{3}$.
+
+Besides the integer comparison the verifier checks the
+arithmetic formula by direct series multiplication on
+$4\,320$ settings, involving $56\,619$ infinity factors.
+It solves the tie equation one coefficient at a time
+and divides the two brackets of~\eqref{block} or~\eqref{rev}
+with $Y$ replaced by $XY$. This yields
+$X^hD_{b,h}$ or $X^hD_h^-$ without negative powers.
+Condition~\eqref{restrict} permits states $0\le h_i\le3$.
+
+Indeed $h_{j-1}$ is at most three, and any earlier index
+is at most $h_{j-1}$ plus the sum of later pole orders.
+For the cube all poles are at the first block. For the
+product in different blocks there is at most one later
+pole and $h_{j-1}\le2$. At the one-block wrap
+$(q-1)h_0\le q+1$ suffices.
+Multiplying the resulting four-state matrices around
+the cycle sums the contributions of every index choice.
+The verifier uses $q\le32$ and precision $48$ in $X$.
+All needed degrees are at most $q+1+3\le36$ and at
+most two terms of precision are lost from removing a
+factor $X$ or differentiating. These extra tests
+illustrate the calculation. Only the finite comparison
+of Section~\ref{finite} is used in the proofs.

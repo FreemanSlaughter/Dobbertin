@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={The sign on translation pairs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}The sign on translation pairs}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} The sign on translation pairs\par}
+\vspace{5pt}
+{\large\color{teal} Wild inertia and terminal moments for two opposite signs\par}
+\vspace{7pt}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gon}{\operatorname{gon}}
+
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\wpas}{\wp}
+
+For two blocks of opposite signs we determine the
+remaining permutation data in the main term of the
+derivative histogram. On the ordered sheets, the
+second Hasse derivative rules out nearest groups
+of just two roots. On passing to the quotient by
+translation this obstruction can disappear. We locate
+the affected branches and give a finite sign test
+at each. For the arithmetic shift a rational trace
+calculation works without local choices.
+
+\section{The result}
+
+Use odd $A,B\ge3$ and integers $\ell\ge3$, $u\ge1$
+with $\gcd(\ell,u)=1$. Put $L=\ell-1$, $q=2^u$ and
+\[
+ (a,b)=(A,-B)\quad\text{or}\quad (-B,A)
+\]
+in the forward and reverse orders respectively.
+For $k=\overline{\F}_2$ consider the derivative system
+\[
+ F(x,y)=x^a y^b+(x+1)^a(y+1)^b,\qquad
+ x_{i+\ell}=x_i^q,\qquad
+ F(x_i,x_{i+1})=c_i\quad(0\le i\le L)
+\]
+over the independent targets $c=(c_i)$.
+There are $M=2N$ ordered geometric sheets paired
+into $N$ letters by simultaneous translation $\tau$
+by one. Write $G$ for geometric monodromy, $\sigma$
+for one fractional shift as in~\cite{density,flips},
+and $p,f$ for the additive permutation signs on the
+letters and on the ordered sheets respectively.
+
+Throughout this paper assume
+\[
+      J=\min(q,2^{v_2(a-1)})\ge4 .
+\]
+Thus $q$ is divisible by four and $a\equiv1\bmod4$.
+The case $J=2$ is settled in~\cite[Corollary~2]{flips}.
+
+\begin{theorem}\label{main}
+In the forward order $p(G)=\F_2$ if $|A-1-qB|=4$.
+Outside this case $p(G)=0$ when $q\ge8$.
+At $q=4$, outside this case, $p(G)=0$ unless
+one of the following lists has an entry in the indicated
+order
+\[
+\begin{array}{c|ccc}
+ & C & D & j \\\hline
+ \text{forward}&A-1&B& 1,\ldots,L\\
+ \text{reverse}&B+1&A& L
+\end{array}
+\qquad
+     D<C,\quad C^j<4D^j,\quad
+           |4D^{j+1}-C^{j+1}|\le4D^j .
+\]
+A finite local test in Proposition~\ref{test} determines
+$p(G)$ for these entries. Whenever $p(G)=0$,
+Proposition~\ref{shift} determines $p(\sigma)$.
+\end{theorem}
+
+\begin{corollary}\label{law}
+Take $n\ge\ell$ coprime to $\ell$ and
+$\ell t\equiv u\bmod n$. For the exponent
+$a+b\,2^t\bmod(2^n-1)$ the normalized moments of
+\cite{density} are
+\[
+\begin{aligned}
+ a_j(n)&=1 &&(1\le j\le N-2),\\
+ a_{N-1}(n)&=
+    \begin{cases}
+      1&p(G)=\F_2,\\
+      1+(-1)^{n p(\sigma)}&p(G)=0,
+    \end{cases}\\
+ a_N(n)&=a_{N-1}(n)\big(1+(-1)^{n f(\sigma)}\big).
+\end{aligned}
+\]
+Here $f(\sigma)$ is the explicit sign of
+\cite[Theorem~1]{flips}.
+Together with that paper for $J=2$ this determines
+the full histogram main term for the two orders of
+opposite signs. Its period divides two.
+\end{corollary}
+\begin{proof}
+By~\cite{forward,reverse} the projected group contains
+$A_N$ and the kernel contains all even flips of letters.
+The sheet sign vanishes on $G$ by~\cite{flips} since
+its exceptional cases have $J=2$. Hence all lifts of a
+permutation have an arbitrary even set of flips in $G$.
+Counting the lifts of the identity in $G\sigma^n$
+as in~\cite[Section~3]{density} gives these formulas.
+With $a_0(n)=1$, the proportion of outputs having
+exactly $v$ unordered derivative pairs, $0\le v\le N$,
+is then
+\[
+  \frac1{v!}\sum_{j=v}^N
+        \frac{(-1)^{j-v}a_j(n)}{2^j(j-v)!}
+            + O_{A,B,\ell,u}(2^{-n/2})
+\]
+by the moment theorem and binomial inversion.
+\end{proof}
+
+\input{ordering}
+\input{neighbors}
+\input{hasse}
+\input{infinity}
+\input{test}
+\input{checks}
+\small
+\begin{thebibliography}{9}
+\bibitem{mixed} \emph{Inertia for two blocks of opposite signs},
+\path{inquiries/babb-gemini/mixed-block-density/}.
+\bibitem{forward} \emph{Monodromy with a negative moving block},
+\path{inquiries/babb-gemini/mixed-block-forward/}.
+\bibitem{reverse} \emph{Monodromy with a negative initial block},
+\path{inquiries/babb-gemini/mixed-block-reverse/}.
+\bibitem{flips} \emph{Flip parity for two blocks},
+\path{inquiries/babb-gemini/mixed-block-flips/}.
+\bibitem{density} F. Slaughter, \emph{Derivative densities from secants},
+\path{density/}.
+\end{thebibliography}
+\end{document}

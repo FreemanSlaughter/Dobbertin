@@ -1,0 +1,124 @@
+\section{The finite comparison and the surviving poles}
+
+\begin{proposition}\label{sweep}
+For $D\le2047$ the only comparison records
+apart from \eqref{standard} occur at $q=2$, $j=1$,
+$|E|=2$ or at
+\[
+                  (q,C,D,j)=(4,8,5,2).
+\]
+In the latter case every pattern has zero principal
+part in both orders.
+\end{proposition}
+
+\begin{proof}
+The file \path{records.csv.gz} lists every row
+$(q,C,D,j)$ with $3\le D\le2047$ odd, $q\mid C$,
+$D<C<2D$, $j\ge1$ and \eqref{window}.
+The sign of $E$ and depth $\lfloor qm/|E|\rfloor$
+are included. The last two columns count records
+of Lemma~\ref{comparison} in the two orders.
+A dash marks a case impossible in reverse since
+$j=L\ge2$ and $L$ is even at $q=4$.
+The letter P marks $q=2$, $j=1$, $|E|=2$, treated
+separately below. The counts of rows by column pair are
+\[
+\begin{array}{crrrrrrrr}
+ \toprule
+   q & (0,0)&(0,-)&(1,0)&(1,-)&(8,8)&(\mathrm P,-)
+                    &\max j&\max\text{ depth}\\
+ \midrule
+   2 &6041&717&1023&0&0&8&1419&47047\\
+   4 &1860&1707&257&255&1&0&2838&1593\\
+ \bottomrule
+\end{array}
+\]
+
+Here is the finite proof, executed by \path{verify.py}.
+For fixed $C,D$ the power $\alpha^j$ is strictly
+increasing and $E/m=qD-C\alpha^j$ strictly decreasing.
+Bisect for the last exponent with $\alpha^j<q$,
+using $(1+d/D)^{\lceil D/d\rceil}\ge2$ with $d=C-D$.
+Work backwards until $E/m>q$.
+For each retained row outside P and each permitted
+order, enumerate $k$ up to the depth, and $a_j$
+from $-1$ to $(qm-k|E|)/\Delta_j$.
+Reserve the cost $\Delta_j a_j$ and start from
+$w_{-1}=q(D n_j+a_j-1)$.
+At each $i<j$ with budget $b$ left, enumerate
+\[
+   0\le t_i\le (b+\Delta_i)/S_i,\qquad
+   -1\le a_i=w_{i-1}+t_i-Cn_i
+                     \le(b-S_i t_i)/\Delta_i .
+\]
+Use the local restrictions of Lemma~\ref{comparison}
+and deduct the actual cost. At $i=j$ only $t_j$
+is unknown, so \eqref{rec} determines it and
+\eqref{budget} is checked. The comparison can stop
+early whenever the closing row cannot meet its
+requirements. Every row cost in the budget is
+nonnegative, so this procedure exhausts all records.
+The independent generator \path{generate.py}
+uses the reverse direction and congruences modulo $D$.
+
+The checker confirms that every entry one is
+\eqref{standard}, occurring exactly in the forward
+rows outside P with $C=D+1$, $E<0$.
+The row $(4,8,5,2)$ has eight records in each order.
+In each record there is one $t_i=1$ and all other
+$t_l=0$. We list the indices $i$ with $a_i$ and
+their coefficients by Lemma~\ref{one}. The two columns
+on the right give the two possibilities for each triple.
+\[
+\begin{array}{ccc}
+\toprule
+ (-n_0,-n_1,-n_2)&(i,a_i,\text{coefficient})
+                           &(i,a_i,\text{coefficient})\\
+\midrule
+ (3,2,1)&(1,2,0)&(2,0,0)\\
+ (5,3,2)&(0,1,0)&(1,0,0)\\
+ (8,5,3)&(1,1,0)&(2,0,0)\\
+ (13,8,5)&(0,1,0)&(1,0,0)\\
+\bottomrule
+\end{array}
+\]
+For instance at $a_i=1$ the coefficient is $n_i+1$
+modulo two in either order. The correction therefore kills all eight records in
+each order.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Outside the all-equal cases, the reductions described
+in Section 2 require only the candidates.
+At $q=2$, $j=1$ and $|E|=2$, the contribution of
+a single increase has an odd pole of order $D$,
+with coefficient $p_0^{-C\sgn E}$
+by \cite[Section 7]{flips}. Indeed for $k=D$ the
+budget is zero, forcing every $a_i=t_i=0$, and
+$n_0=C\sgn E$. No other candidate has such a pole
+at the same target as shown there. Distinct choices
+of the increase give distinct Laurent monomials.
+This proves item 4 with no bound on $D$.
+
+Every remaining candidate is covered by
+Propositions~\ref{split}, \ref{cub} and \ref{sweep}
+under the hypotheses.
+For $(q,C,D)=(4,8,5)$ the only candidate length is
+$j=2$. Proposition~\ref{sweep} excludes any contribution
+in either order.
+
+For the constant contribution $C=D+1$ and $E<0$,
+the only length is $j=j_*$. Conversely, this length
+always satisfies \eqref{window}, since
+$\alpha^{j_*}<q$ gives $C\alpha^{j_*}-qD<q$,
+and $\alpha^{j_*+1}>q$ by nonintegrality.
+Equation \eqref{standard} then satisfies the comparison
+in the forward order. In the absence of the already
+settled item 4 it is the only record, so the coefficient
+of the simple pole is one in each pattern.
+There are $\binom{L}{j_*}$ such patterns.
+An overlap with item 1 would require $q=2$,
+$(C,D)=(4,3)$, already in item 4.
+Every surviving odd pole gives a nontrivial
+Artin--Schreier class, proving the theorem.
+\end{proof}

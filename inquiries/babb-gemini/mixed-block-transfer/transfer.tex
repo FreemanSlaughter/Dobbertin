@@ -1,0 +1,149 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Two short geometric sign tests}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Two short geometric sign tests}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Two short geometric sign tests\par}
+\vspace{5pt}
+{\large\color{teal} A coefficient comparison and a split recurrence\par}
+\vspace{7pt}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gon}{\operatorname{gon}}
+
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\ordc}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\wpas}{\wp}
+\newcommand{\ind}[1]{[\,#1\,]}
+
+We consider the derivative of a monomial with two
+blocks of opposite signs. The last geometric
+permutation sign can be found by local traces at
+infinity. For shifts two and four we replace
+the long series calculations by short integer
+comparisons. These give closed formulas for a range
+unbounded in the number of blocks along the path
+or in both signed coefficients. A two-part recurrence
+also handles every odd number of increases at shift four.
+
+\section{The formulas}
+
+Fix odd $A,B\ge3$ and $\ell\ge3$.
+Use either $q=2$, or $q=4$ with $\ell$ odd.
+Write $L=\ell-1$. For the generic system
+\[
+  x_i^a x_{i+1}^b+(x_i+1)^a(x_{i+1}+1)^b=c_i
+     \quad(0\le i\le L),\qquad x_\ell=x_0^q
+\]
+over independent $c_i$ in characteristic two, use
+\[
+  \begin{array}{lccc}
+  \toprule
+    & (a,b)& C & D\\
+  \midrule
+    \text{forward}&(A,-B)&A-1&B\\
+    \text{reverse}&(-B,A)&B+1&A\\
+  \bottomrule
+  \end{array}
+\]
+and assume $q\mid C$. Let $G$ be the geometric
+monodromy group on the ordered solutions. Simultaneous
+translation by one pairs them into letters.
+The sign under consideration is the additive sign
+in $\F_2$ on ordered solutions for $q=2$ and on letters
+for $q=4$. This is the sign needed for the derivative
+moments of~\cite{flips,letters,shift}. In particular the
+exponents in degree $n$ are $a+b\,2^t$ modulo
+$2^n-1$ with $2^{\ell t}\equiv q\bmod(2^n-1)$
+and $\gcd(n,\ell)=1$.
+
+When $C>D$, call $j$ a candidate if
+\begin{equation}\label{window}
+      C^j<qD^j,\qquad |E|\le qD^j,\qquad
+             E=qD^{j+1}-C^{j+1},
+\end{equation}
+where $1\le j\le L$ forward and $j=L$ in reverse.
+There are no candidates when $C\le D$.
+
+\begin{theorem}\label{main}
+Suppose $D\le2047$, or that every candidate satisfies
+one of the following conditions
+\[
+           j\le2,\qquad\text{or}\qquad
+                q=4\ \text{and }j\text{ odd}.
+\]
+In the forward order the sign is nontrivial on $G$
+exactly in the union of the following cases.
+\begin{enumerate}
+\item $|C-qD|=q$.
+\item $C=D+1$ and $\binom{L}{j_*}$ is odd,
+where $j_*$ is the largest nonnegative integer with
+$C^{j_*}<qD^{j_*}$. Use zero for $j_*>L$ in the binomial.
+\item $q=2$, $C=2D$, $D\equiv1\bmod4$ and $L$ odd.
+\item $q=2$ and $|C^2-2D^2|=2$.
+\end{enumerate}
+In reverse order the sign is trivial on $G$.
+\end{theorem}
+
+In particular both shifts are covered in length
+$\ell=3$ for arbitrary coefficients.
+The part for $q=2$, $D\le511$ is already
+\cite[Section 7]{flips}. We recall its comparison and
+extend it to $q=4$ including the new local correction.
+For candidates beyond the hypotheses one can use the
+integer comparison first and, if necessary, the full
+local tests of~\cite{flips,letters}.
+
+\input{local}
+\input{compare}
+\input{halves}
+\input{cubic}
+\input{finite}
+\small
+\begin{thebibliography}{9}
+\bibitem{flips}\emph{Flip parity for two blocks},
+\path{inquiries/babb-gemini/mixed-block-flips/}.
+\bibitem{letters}\emph{The sign on translation pairs},
+\path{inquiries/babb-gemini/mixed-block-letters/}.
+\bibitem{shift}\emph{The arithmetic sign on translation pairs},
+\path{inquiries/babb-gemini/mixed-block-shift/}.
+\bibitem{bennett} M.~A.~Bennett,
+\href{https://personal.math.ubc.ca/~bennett/paper7.pdf}
+{\emph{Effective measures of irrationality for certain
+algebraic numbers}}, J. Austral. Math. Soc. Ser. A
+\textbf{62} (1997), 329--344.
+\end{thebibliography}
+\end{document}

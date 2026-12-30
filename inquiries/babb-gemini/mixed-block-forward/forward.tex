@@ -1,0 +1,136 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Monodromy with a negative moving block}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Monodromy with a negative moving block}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Monodromy with a negative moving block\par}
+\vspace{5pt}
+{\large\color{teal} Controlling the different on an intermediate curve\par}
+\vspace{7pt}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gon}{\operatorname{gon}}
+
+For a positive odd integer minus a positive moving block
+the unselected ramification in a derivative calculation
+can have high different on a small number of points.
+To control an intermediate cover, we bound the wild excess
+there by comparing the total ramification indices above
+points with a prescribed excess per unit of index.
+A gonality bound supplies a first estimate of the inner
+degree. A local calculation with roots of the defining
+series strengthens it at certain binary points.
+
+\section{The result}
+
+Fix odd $A,B\ge3$ and integers $\ell\ge3$, $u\ge1$
+with $\gcd(\ell,u)=1$. Write
+\[
+ L=\ell-1,\quad q=2^u,\quad U=2B,\quad V=B+1,\quad
+ c=2^{v_2(A-1)},\qquad J=\min(q,c).
+\]
+Over $k=\overline{\F}_2$ take the derivative system
+for $A-BT^u$ in the reordered variables of~\cite{signed},
+\[
+ f(z,w)=z^A w^{-B}+(z+1)^A(w+1)^{-B},\qquad
+ H_i=f(z_i,z_{i+1})\quad(0\le i\le L),\qquad
+ z_{L+1}=z_0^q.
+\]
+Solutions at the geometric generic target are called sheets.
+Simultaneous translation $\tau$ by one pairs them into
+$N$ letters. Write $x_+=\max(x,0)$.
+
+\begin{theorem}\label{main}
+The geometric group acts transitively on ordered pairs
+of sheets on distinct letters, induces at least $A_N$
+on the letters and contains all even flips within letters.
+The ordered degree $M=2N$ is
+\[
+ q U(U^L-B^L)+2(q B^\ell-A^\ell)_++F_\infty ,
+\]
+where $F_\infty=0$ for $A\le B$ and otherwise
+\[
+ F_\infty=\sum_{j=0}^L \binom Lj
+ \big(A(A-1)^j-q B^{j+1}
+                   -\min((A-1)^j,qB^j)\big)_+ .
+\]
+\end{theorem}
+
+For $n\ge\ell$ coprime to $\ell$, put $Q=2^n$.
+Take $0\le t<n$ with $\ell t\equiv u\bmod n$ and the
+representative $1\le d_n\le Q-1$ of $A-B2^t\bmod(Q-1)$.
+For $v\in\F_Q$ write $r_v$ for the number of unordered
+pairs $\{x,x+1\}$ with $x^{d_n}+(x+1)^{d_n}=v$.
+Let $W(d_n)$ count the $v$ with odd $r_v$.
+
+\begin{corollary}\label{density}
+The normalized factorial moments $a_j(n)$ and rank density
+$p_n$ of~\cite[Sections~1--2]{density} satisfy
+\[
+ a_j(n)=1\quad(1\le j\le N-2),\qquad
+ p_n\le\frac{28673}{90720},
+\]
+\[
+ \left|p_n-\frac{1-e^{-1}}2\right|
+ \le \frac1{2(N-1)!}+\frac3{2N!}+\frac1{2(N+1)!}.
+\]
+If $u+\ell\log_2(A+B)=o(n)$ then
+$W(d_n)/Q\le28673/90720+o(1)$.
+If also $N\to\infty$ then the empirical law of $r_v$
+tends to Poisson of mean $1/2$ and
+$W(d_n)/Q\to(1-e^{-1})/2$.
+\end{corollary}
+
+\input{path}
+\input{criteria}
+\input{wide}
+\input{adjacent}
+\input{border}
+\input{finite}
+\input{density}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{mixed} \emph{Inertia for two blocks of opposite signs},
+\path{inquiries/babb-gemini/mixed-block-density/}.
+\bibitem{reverse} \emph{Monodromy with a negative initial block},
+\path{inquiries/babb-gemini/mixed-block-reverse/}.
+\bibitem{signed} \emph{Signed blocks at higher fractional orders},
+\path{inquiries/babb-gemini/signed-blocks/}.
+\bibitem{blocks} F. Slaughter, \emph{Two moving blocks},
+\path{blocks/}.
+\bibitem{density} F. Slaughter, \emph{Derivative densities from secants},
+\path{density/}.
+\end{thebibliography}
+\end{document}

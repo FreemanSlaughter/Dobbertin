@@ -1,0 +1,108 @@
+\section{A rational calculation for orderings}
+
+For any letter $r$ let $z_{i,r}=x_i^2+x_i$ on that
+letter. For each fixed $i$ these are distinct.
+Indeed equality on two distinct letters would imply
+equality on all letters by double transitivity. The shift
+$S(x)=(x_1,\ldots,x_L,x_0^q)$ would give the same
+coincidence in every slot. This would allow at most
+$2^\ell$ sheets, contradicting
+$M\ge(2^\ell-2)B^\ell$ by the degree formulas
+of~\cite{forward,reverse}.
+
+Choose an ordering of the $N$ letters and set
+\begin{align*}
+ T_i&=\sum_{r<s}\frac{z_{i,r}}{z_{i,r}+z_{i,s}},\\
+ P_i&=T_i^2+T_i
+    =\sum_{r<s}\frac{z_{i,r}z_{i,s}}{(z_{i,r}+z_{i,s})^2},\\
+ U&=T_0+T_1
+   =\sum_{r<s}\frac{z_{0,r}z_{1,s}+z_{1,r}z_{0,s}}
+                     {(z_{0,r}+z_{0,s})(z_{1,r}+z_{1,s})}.
+\end{align*}
+Interchanging adjacent letters changes every $T_i$
+by one, so $P_i$ and $U$ are rational over $\F_2(c)$.
+Write $K=\overline{k(c_0,\ldots,c_{L-1})}$.
+As before $\wpas h=h^2+h$. Use the constant coefficient
+$\ct_c$ on series in the target with real weights
+$-q^{i/\ell}$ on $c_i$.
+
+\begin{proposition}\label{shift}
+The letter sign vanishes on $G$ if and only if the
+letter sign is trivial locally at every point of the
+target line $\PP^1_K$ with coordinate $c_L$.
+When it vanishes,
+\[
+      p(\sigma)=
+       \begin{cases}
+          \ct_c P_0&\ell\text{ odd},\\
+          \ct_c U&\ell\text{ even}.
+       \end{cases}
+\]
+These are finite calculations over $\F_2$.
+\end{proposition}
+
+\begin{proof}
+Each $T_i$ changes by $p(g)$ under $g\in G$, and the
+classes of $P_i$ modulo $\wpas$ agree since $T_i+T_j$
+is rational. Exactly as in~\cite[Lemma~3]{flips},
+the criterion $P_0\in\wpas k(c)$ descends to
+$P_0\in\wpas K(c_L)$ using $P_i(Sc)=P_{i+1}(c)$,
+with $P_{\ell}=P_0^q$. In detail the one-variable
+condition rotates to every coordinate by pure
+inseparability. Subtracting from a solution its value
+at a regular constant point in the free variable descends
+that difference to the unextended coefficient field,
+since it is both purely inseparable and separable there.
+This removes one variable from the class. The other
+one-variable conditions persist since any rational
+solution over an extension of algebraically closed
+constants exists already over the smaller field by
+the Nullstellensatz on its coefficients. Induct down to
+$k$. On the line over $K$ vanishing can be tested in the
+completed fields at every point by reducing the principal
+parts modulo $\wpas$. If each is zero after reduction,
+only a constant remains and it splits.
+
+If $p(G)=0$, write $T_0=h(c)+\alpha$ with
+$h\in\F_2(c)$ and $\alpha^2+\alpha\in\F_2$.
+Indeed Frobenius on the coefficients of $T_0\in k(c)$
+changes $T_0$ by zero or one, which can be removed by
+subtracting such an $\alpha$. By the definition of $\sigma$
+the $\ell$th power acts by squaring the coordinates then
+undoing the corresponding target substitution, fixing
+the constants in that substitution. Its sign is
+$\alpha^2+\alpha=\ct_c P_0$.
+Likewise the $u$th power uses $S$ followed by the inverse
+target substitution, so its sign is
+$U+h(c)+h(Sc)$. The substitution of $Sc$ scales every
+weight by $q^{1/\ell}$ and preserves the constant
+coefficient. Hence $u p(\sigma)=\ct_c U$, which suffices
+when $\ell$ is even since $u$ is then odd.
+
+For effectiveness put $E=\F_2(c)$. Use the finite
+$E$-algebra defined by the ordered equations with all
+$x_i(1+x_i)$ inverted. This is the generic fiber of the
+graph of the derivative map. It is a field, finite and
+separable of dimension $M$ by~\cite{mixed,forward,reverse}.
+Its presentation gives multiplication matrices by
+ordinary polynomial elimination. Take the fixed subalgebra
+under $\tau$ by linear equations and tensor it with
+itself over $E$. Invert
+$z_0\otimes1+1\otimes z_0$ with $z_i=x_i^2+x_i$,
+then take invariants under exchanging the two factors,
+again by linear equations.
+
+After extension to the algebraic closure this algebra
+is a product with one factor per unordered pair of
+distinct letters, since taking these linear kernels
+commutes with field extension. The required rational
+sums are the traces of multiplication by the corresponding
+symmetric summands. This procedure avoids division by
+two. To find the constant coefficient in either rational
+function, factor its denominator by the unique least
+weight monomial and expand the rest geometrically.
+Only finitely many terms have weight at most zero,
+and comparisons of the algebraic real weights are exact.
+This proves finiteness without a claim of efficiency
+for the elimination.
+\end{proof}

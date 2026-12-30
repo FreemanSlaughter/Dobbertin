@@ -1,0 +1,206 @@
+\section{The arithmetic phase}\label{phasecalc}
+
+Write $D_b(X,Y)=\sum_{h\ge0}D_{b,h}(X)Y^h$ and
+similarly use $D_h^-$ for~\eqref{rev}.
+All coefficients in this section are in $\F_2$.
+For $h\ge1$ both Laurent coefficients have order $-h$
+and leading coefficient one. Indeed the denominator
+in each formula has leading monomials $X+Y$ and
+the numerator has linear part $Y$.
+
+\begin{lemma}\label{expansion}
+Put $\delta=b\beta$ in a block with $b$ ties and
+$K_q=\lambda+u\gamma$ for $q=2^u$. Then
+\begin{align*}
+ H_b(X)&=X+\delta X^2+\delta X^3+O(X^4),\\
+ D_{b,0}&=\lambda X+\lambda X^2+K_2 X^3+O(X^4),\\
+ D_{b,1}&=X^{-1}+O(X^2),&
+ D_{b,2}&=X^{-2}+(\delta+\beta)X^{-1}+O(1),\\
+ D_1^-&=X^{-1}+O(X),&
+ D_2^-&=X^{-2}+\beta X^{-1}+O(1).
+\end{align*}
+Also $\ord D_0^-\ge1$ and
+\[
+                  [X^{q+1}]D_{0,0}(X)=K_q .
+\]
+\end{lemma}
+
+\begin{proof}
+The first expansion follows since $(A/B)^b\equiv1+2\delta
+\bmod4$, by raising to the odd denominator power and
+comparing terms through degree three. Set $h_A(X)=1+(1+X)^A$.
+Then
+\[
+ D_{0,0}=1+\frac{X h_A'}{h_A}
+   =\sum_{\zeta^A=1,\ \zeta\ne1}\frac{X}{X+1+\zeta}.
+\]
+Writing $z=1/(1+\zeta)$, the values $z$ occur in pairs
+$z,z+1$ by inversion of $\zeta$. The coefficient of
+$X^{q+1}$ is therefore
+\[
+ \sum_{\rm pairs}(1+z+z^q)
+    =\lambda+\sum_{i=0}^{u-1}
+             \left(\sum_{\rm pairs}(z^2+z)\right)^{2^i}.
+\]
+The inner sum belongs to $\F_2$ by Frobenius symmetry.
+For $q=2$, direct division in~\eqref{block} at $b=0$
+gives the coefficients in degrees one to three as
+\[
+\begin{array}{c|rrrr}
+ A\bmod8&1&3&5&7\\ \hline
+ [X],\ [X^2]&0&1&0&1\\
+ {[X^3]}&0&0&1&1
+\end{array}
+\]
+using only the terms of $(1+X)^A$ through degree four.
+This identifies the inner sum as $\gamma$ and proves
+the assertion about $K_q$. Substitution of $H_b$ and
+multiplication by $XH_b'/H_b$ leave these first three
+coefficients unchanged.
+
+The other coefficients follow by writing $H=H_b(X)$
+and using
+\[
+\begin{aligned}
+ D_{b,1}&=\frac{XH'(1+H)^{A-1}}{h_A(H)^2},&
+ D_{b,2}&=D_{b,1}\left(\binom B2+\frac1{h_A(H)}\right),\\
+ D_1^-&=\frac{X(1+X)^{B-1}}{h_B(X)^2},&
+ D_2^-&=D_1^-\left(\binom A2+\frac1{h_B(X)}\right).
+\end{aligned}
+\]
+Here $h_B$ is defined as $h_A$ with $B$ in place of $A$.
+In particular the coefficient of $X$ in $D_{b,1}$ vanishes
+since $H'(1+H)^{A-1}$ and $(h_A(H)/X)^2$ agree through
+degree two.
+\end{proof}
+
+For an infinity factor with $j$ blocks number the block
+variables $X_0,\ldots,X_{j-1}$ in cyclic order, with
+$X_j=X_0^q$. In the reverse case $j=\ell$.
+Choose an exponent $h_i\ge0$ of $X_{i+1}$ from each
+factor~\eqref{block} or~\eqref{rev}. If the traced
+monomial has pole orders $d_i$ in $X_i$, the following
+conditions are necessary for a constant coefficient
+\begin{equation}\label{restrict}
+ h_i\ge h_{i-1}-d_i+\ind{h_i=0},\qquad
+ (q-1)h_{j-1}+\sum_{i=0}^{j-1}\ind{h_i=0}
+                   \le\sum_{i=0}^{j-1}d_i ,
+\end{equation}
+where $h_{-1}=q h_{j-1}$. These follow from the
+individual coefficient orders and summing the inequalities.
+
+\subsection{Odd order and a shift numerator at least two}
+
+Here $\ell$ is odd. Use the first expression of
+Lemma~\ref{arith}, so the traced function is $x_0^3$.
+Choose the block containing that slot first. Thus the
+function is $H_t(X_0)^{-3}$ for some $t$, or $X_0^{-3}$
+in reverse. If the cut rotates the slot past the wrap,
+this computes the $q$th power, with unchanged constant
+coefficient as explained in Section~\ref{packets}.
+
+For $j\ge2$, all $h_i$ with $i\ge1$ must be positive
+and nondecreasing. Condition~\eqref{restrict} therefore
+forces $q=4$ and every $h_i=1$. This contributes one by
+the leading terms. For $j=1$, besides the same possibility
+at $q=4$, the choice $h_0=0$ contributes $K_2$, since
+the linear and quadratic coefficients in
+$(X/H_t(X))^3$ agree and those of $D_{b,0}$ agree.
+The contribution to $N$ of a forward infinity factor is
+$\lambda\ind{j=1}$ modulo two. The corresponding reverse
+contribution is zero. Thus, after adding this part of $N$,
+each factor contributes
+\[
+              \ind{q=4}+\gamma\ind{j=1}.
+\]
+Summing over the $\binom\ell j I_j$ forward factors,
+or the $I^-$ reverse factors, gives~\eqref{phase}
+in this case.
+
+\subsection{The remaining shifts}
+
+Now $q=2$, or $\ell$ is even and $q\ge8$. In either
+case $u$ is odd. Use the second expression of
+Lemma~\ref{arith}, tracing $x_0x_1$.
+Choose the first block to contain $x_0$. For $j\ge2$
+this includes $x_1$ in the first or second block. Both
+slots acquire the same power in rotating the cut.
+
+\paragraph{At least two blocks.}
+The choice $h_{j-1}=0$ is possible only for $j=2$
+with the slots in different blocks. In that case
+$h_0=0$ is also necessary and the contribution is
+$\lambda$ by Lemma~\ref{expansion}. For $q\ge8$ this
+is the only possibility.
+
+Take $q=2$ and $h_{j-1}>0$.
+If $h_{j-1}=2$, equality holds in the summed condition
+of~\eqref{restrict}, forcing all leading terms. There is
+one choice, given by $h_i=h_{i-1}-d_i$, contributing one.
+If $h_{j-1}=1$, first suppose the two slots are together.
+Then $h_i=1$ for $i\ge1$ and $h_0$ is zero or one.
+Zero cannot contribute since $D_{b,0}$ has positive order.
+For $h_0=1$ the contribution is $\beta$, the coefficient
+of $X$ in $X^2/(H_t(X)H_{t+1}(X))$.
+
+For slots in different blocks and $h_{j-1}=1$, one has
+$h_0\ge1$, forcing $h_i=1$ for $i\ge1$. Thus $h_0=1$
+or $2$. The function is $1/(H_b(X_0)X_1)$ forward,
+or $1/(X_0 X_1)$ in reverse. For $h_0=1$ use the
+constant coefficient of $D_{b',1}$ or $D_1^-$ in the
+second block, giving zero in both orders.
+For $h_0=2$ the contribution is $[X^{-1}]D_{b,2}+\delta
+=\beta$ forward, and $[X^{-1}]D_2^-=\beta$ in reverse.
+The sum is again $\beta$.
+
+Including the share of $N$, equal to $\ind{q=2}$
+modulo two, the total for $j\ge2$ is therefore
+\[
+    \ind{q=2}\beta
+       +\lambda\ind{j=2,\ \text{edge zero is an increase}}.
+\]
+This proves~\eqref{phase} for reverse order.
+The extra term for forward order occurs
+$(\ell-1)I_2$ times by the choice of the other increase.
+
+\paragraph{One block.}
+This requires forward order and $I_1=1$. Write
+$b=\ell-1$, $\delta=b\beta$.
+For the $b$ choices with edge zero a tie, the function
+is $1/(H_t(X)H_{t+1}(X))$. Using
+Lemma~\ref{expansion} through degree two in
+$D_b(X,X^q)$ gives the contribution per choice
+\[
+                 \big(\lambda+\ind{q=2}\big)(1+\beta)
+\]
+before including the share of $N$.
+
+If edge zero is the sole increase, the cut starts at
+slot one. The $q$th power of $x_0x_1$ becomes
+$1/(H_b(X)X^q)$. Substitute $T=H_b(X)$.
+By~\eqref{block}, or the order-one change of parameter
+in Lemma~\ref{trace}, the required constant coefficient
+is
+\[
+        \res_T T^{-2} X^{-q}D(T,X^q)\,dT ,
+        \qquad X=T+\delta T^2+O(T^3).
+\]
+The terms of degrees zero and one in the second argument
+give $K_q+\delta\lambda$ and zero, respectively.
+Indeed $X^{-q}=T^{-q}(1+\delta T^q+O(T^{2q}))$
+and $[T]D_{0,1}=0$. A degree $h\ge2$ can contribute only
+if $q(h-1)-h\le1$. Thus the only other terms are at
+$q=2$, degrees two and three, contributing
+$[T^{-1}]D_{0,2}=\beta$ and one, respectively.
+Finally the contribution to $N$ per one-block factor
+is $\lambda+\ind{q=2}$ modulo two. Altogether these
+$\ell$ factors give
+\[
+ b(\lambda+\ind{q=2})(1+\beta)
+ + K_q+\delta\lambda+\ind{q=2}(\beta+1)
+ + \ell(\lambda+\ind{q=2})
+ =\gamma+\ell\beta\ind{q=2},
+\]
+where $u$ is odd. Adding the factors with $j\ge2$
+gives~\eqref{phase}. This completes the proof of
+Theorem~\ref{main}.

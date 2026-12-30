@@ -1,0 +1,79 @@
+\section{At most two increases}
+
+\begin{proposition}\label{cub}
+For $D>2047$, the comparison at $j\le2$ allows
+no record unless $q=2$, $j=1$ and $|E|=2$.
+\end{proposition}
+
+\begin{proof}
+Put $r=j+1$, write $T(X)=\sum_{i=0}^j t_i X^i$,
+and use analogous polynomials $N(X),A_0(X)$
+for $(n_i)$ and $(a_i)$. Equation \eqref{rec} is
+equivalent to
+\[
+  (C-DX)N(X)=P(X):=(X-1)A_0(X)+T(X)-q
+                      \pmod {X^r-q}.
+\]
+In the three possible cases the polynomial $X^r-q$
+is irreducible over the rationals by Eisenstein or
+the rational root test. Since $n_j\ne0$, the norm of
+$P$ is nonzero. Since the norm of $C-DX$ is $-E$,
+\[
+                 |E|\mid |\operatorname{Norm} P| .
+\]
+Here $E$ has two-part exactly $q$.
+
+The following small enumeration bounds the odd part
+of the norm. The intervals $[l,h]$ for $\alpha$
+follow by raising endpoints to the $r$th power and
+using $|\alpha^r-q|\le q/D$.
+\[
+\begin{array}{cccrrr}
+\toprule
+ q&r&[l,h]&\text{arrays}&\text{zero norms}&
+            \text{largest odd part}\\
+\midrule
+ 2&2&[1.41,1.42]&19&4&1\\
+ 2&3&[1.25,1.27]&87&5&31\\
+ 4&3&[1.58,1.60]&36&4&43\\
+\bottomrule
+\end{array}
+\]
+Use lower and upper bounds $L_i,H_i$ on $\Delta_i/m$,
+respectively
+\[
+  \begin{cases}
+    (l^i(l-1),h^i(h-1)) & i<j,\\
+    (q-h^j,q-l^j) & i=j .
+  \end{cases}
+\]
+Enumerate $a_i\ge-1$, $t_i\ge0$ with $t_i\ge q-1$
+for $a_i=-1$, and
+\[
+ a_0\equiv t_0\bmod q,\qquad
+ \sum_i\left(l^i t_i+\max(a_i,0)L_i+
+                        \min(a_i,0)H_i\right)<q .
+\]
+These are necessary by \eqref{rec} and \eqref{budget}.
+Each summand is nonnegative, and all $L_i>0$,
+$H_i<q-1$. Thus $t_i\le q$ suffices.
+For each array compute the determinant of multiplication
+by $P$ in the basis $1,X,\ldots,X^{r-1}$.
+The table is checked by \path{verify.py}.
+
+At $r=2$ this proves the claim.
+At $r=3$, one has $|E|\le62$ or $172$ respectively.
+By Bennett~\cite[inequality (4) and its consequence]{bennett},
+\[
+              |x^3-2y^3|\ge\sqrt{x}
+                           \qquad(x,y\text{ positive integers}).
+\]
+Taking $(x,y)=(C,D)$ at $q=2$ gives $D<C\le62^2$.
+Taking $(x,y)=(2D,C)$ at $q=4$ gives
+$2D\le(2\cdot172)^2$.
+For each odd $2047<D\le59168$ it suffices to test
+the two integers surrounding $\sqrt[3]{qD^3}$.
+Neither gives $|E|\le62$ for $q=2$ or
+$|E|\le172$ for $q=4$.
+The verifier uses integer bisection.
+\end{proof}

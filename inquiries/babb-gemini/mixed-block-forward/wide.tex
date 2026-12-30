@@ -1,0 +1,131 @@
+\section{Away from the middle coefficients}\label{wide}
+
+We will use a finite verification in Section~\ref{finite}
+for the rectangle
+\begin{equation}\label{box}
+                  A\le25,\qquad B\le9,\qquad
+                         L\le7,\qquad u<30.
+\end{equation}
+For the same $A,B,L$ and $u\ge30$,
+$D\le5^7P$, $S\le7\cdot5^7P/U$ and $Y<0$ since
+$qG_0\ge 2^{23}P$. We have $K\le26D$ since $q>c$
+and $cr\le A-1$. Using $E_0\le qP+24D$ and
+$-2h=2qBG_0-2AD$ in~\eqref{base} easily gives
+the strict test of Lemma~\ref{test}.
+Explicitly, subtracting
+$2(US+D+K)+E_0+2D$ still leaves at least
+$q(B-2)P-300\cdot5^7 P>0$.
+Thus in analytic reductions we can set aside all cases
+with these three size bounds, irrespective of $u$.
+
+\begin{proposition}\label{far}
+Outside the cases just set aside, $H$ is transitive
+when $|A-U|\ge5$.
+\end{proposition}
+\begin{proof}
+Put
+\[
+     C_1=(A-5)D-(8B-2)S,\qquad
+     C_2=(A-5)D-(4B-2)S .
+\]
+If $\ep=0$ it suffices by~\eqref{coarse} and~\eqref{base}
+to have
+\begin{equation}\label{ordinary}
+                 qB(P-2G_0)+P+C_1-3K>0 .
+\end{equation}
+Indeed $h\le D$, $I_1\le2D$, and $I_*\le D+K$.
+We use $K\le qU V^{L-1}+(A-1)(A-B)_+$.
+
+\paragraph{Case $A\le U-5$.}
+Here $\ep=0$ and $B\ge5$.
+The coefficient $B(P-2G_0)-3U V^{L-1}$ is positive
+already at $L=2$, so use $q=2$ as a lower bound.
+For $L\ge4$ use $S\le P/5$ and
+$(A-5)D\ge-2\cdot3^L$.
+After division by $P$, the left side of~\eqref{ordinary}
+is bounded below by
+\[
+ 2B(1-2^{1-L})-6(3/5)^{L-1}+1-(8B-2)/5
+              -2(3/10)^L-3/10^{L-2}.
+\]
+This is positive at $B=5,L=4$ and increases in each
+variable.
+
+For $L=2,3$ we can assume $B\ge11$.
+Use $S\le (P-(U-5)^L)/5$ by monotonicity
+and $(A-1)(A-B)_+\le (U-5)(B-5)$.
+The resulting lower polynomial
+\[
+ 2\big(B(P-2G_0)-3U V^{L-1}\big)+P-2\cdot3^L
+ -(8B-2)\frac{P-(U-5)^L}{5}-3(U-5)(B-5)
+\]
+has successive coefficients on $\binom{B-11}i$ for
+$i=0,\ldots,L+1$ equal to
+$(546,611,196,24)$ and
+$(68330,38595,14028,3000,288)$, respectively.
+This proves the claim.
+
+\paragraph{Case $A\ge U+5$ with $\ep=0$.}
+Now $S<D/(A-U)$, whence
+\[
+                  C_1/D\ge (2B+2)/5 .
+\]
+When $L\ge3$ or $B\ge7$, this yields $C_1>3A^2$.
+The coefficient $B(P-2G_0)-3U V^{L-1}$ is positive
+under the same hypotheses, checked at $(B,L)=(3,3)$
+and $(7,2)$ after division by $P$.
+This proves~\eqref{ordinary}. In the remaining case
+$L=2$, $B\in\{3,5\}$ we can assume $A\ge27$.
+Here $K\le qV^2+2A^2$, $B(P-2G_0)-3V^2>0$
+and $C_1/D>A-5-(8B-2)/(A-U)>6$, as required.
+
+\paragraph{Case $A=cB+1$ with $c\ge4$.}
+For $j=1,2$ we have
+\[
+            -2h+2j\min(cD,qG_0)\ge -2D+2j qG_0 .
+\]
+Indeed $h=D-B(qG_0-cD)_+$.
+Thus by~\eqref{finiteest}, \eqref{coarse} and~\eqref{base}
+it suffices to check
+\begin{align}
+ q(B-1)(P-2G_0)+P+C_1-cD-3K &>0,\label{ex1}\\
+ q(B-2)(P-2G_0)+P+C_2-2cD-K-T&>0 .\label{ex2}
+\end{align}
+In the second inequality one may add $2D-2qG_0$
+by the other bound for the minimum in~\eqref{finiteest}.
+
+If $B\ge5$, substitute $K\le qU V^{L-1}+A^2$ and
+$T\le A^2$. Both coefficients of $q$ are positive
+by division by $P$ and evaluation at $B=5,L=2$.
+Also
+\[
+ C_1/D-c>c(B-1)-4-8/(c-2)\ge8,\qquad
+ C_2/D-2c>c(B-2)-4-4/(c-2)\ge6 .
+\]
+This proves both inequalities.
+
+For $B=3,L\ge3$, add $2D-2qG_0$ to~\eqref{ex2}
+and make the same substitutions. The two coefficients
+of $q$ are already positive at $L=3$ and stay so.
+Furthermore
+\[
+ C_1/D-c>2c-4-\frac{22}{3c-5}\ge\frac67,\qquad
+ C_2/D-2c+2>c-2-\frac{10}{3c-5}\ge\frac47 .
+\]
+These absorb $3A^2$ and $2A^2$ respectively.
+
+Finally at $B=3,L=2$ we can assume $c\ge16$
+by~\eqref{box} and the discussion following it.
+Here
+\[
+ K\le\min(16q,cD)+2A^2,\qquad
+ 36q-3\min(16q,cD)\ge-3cD/4 .
+\]
+Use the latter bound in~\eqref{ex1} and
+$18q-\min(16q,cD)\ge0$ in~\eqref{ex2}.
+What remains is positive, since
+\[
+ C_1/D-7c/4>5c/4-4-\frac{22}{3c-5}>6,\qquad
+ C_2/D-2c>c-4-\frac{10}{3c-5}>3 .
+\]
+\end{proof}

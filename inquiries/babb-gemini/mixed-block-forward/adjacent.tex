@@ -1,0 +1,207 @@
+\section{The three ordinary neighbors}\label{adjacent}
+
+Consider
+\[
+                     A=U-3,\quad U-1,\quad U+3.
+\]
+Here $\ep=0$, $r=1$, $T=I_*=0$ and
+$K\le q V^L+(A-1)(A-B)_+$.
+Write $\theta=A/U$.
+
+\begin{lemma}\label{stopping}
+In~\eqref{capacity} the partial binary contribution
+is at most $2\max(P,D)$, and for $\theta>1$ it is
+at most
+\[
+           2D\max\big(1/(2\theta),1/\theta^2\big).
+\]
+The partial infinity contribution is at most
+$2(1+1/B)\max(P,D)$, with the factor $1+1/B$
+removable for $g=1$. For $\theta>1$ it is at most
+$2(1+1/B)D/\theta$.
+\end{lemma}
+\begin{proof}
+Fix a threshold $s>0$ in~\eqref{capacity}. For binary
+segments the ratio is $(A/B)^l/(qB)$. If $i$ is the
+first eligible endpoint then the product of the threshold
+and the sum of eligible indices is at most
+\[
+  (A/B)^i P\sum_{l=i}^{L-1}2^{-l}
+                  =2P\theta^i(1-2^{i-L}).
+\]
+This proves both binary estimates by separating $i=L-1$
+from $i\le L-2$.
+
+At partial infinity segments of a fixed pattern we have
+\[
+                  \sum e\le q(B+1)x,\qquad
+                   \lambda\le 2y/(qBx)
+\]
+per continuation, with the first bound improved to $qBx$
+when $g=1$. If $A\le B$, then $y\le x$ and summing
+the first bound over the segments proves the assertion.
+Otherwise stop each pattern at the first prefix, say with
+endpoint $i<L$, satisfying $2y\ge s qBx$ for the
+prefix sums $x,y$. Every eligible pattern has such a
+prefix. Its continuations to all partial infinity segments
+have total index at most
+\[
+ q(B+1)x (B-1)\sum_{h=0}^{L-i-1} V^h U^{L-i-1-h}
+        =q(B+1)x(U^{L-i}-V^{L-i}).
+\]
+Multiplying by $s$ gives at most
+$2(1+1/B)y U^{L-i}$. The sum of $y/A^i$ over the
+stopped prefixes is at most one. Indeed the two extensions
+multiply $y$ by $1$ and $A-1$ respectively, and no two
+stopped prefixes extend one another. Taking the maximum
+of $P\theta^i$ for $0\le i<L$ proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{neighbors}
+For these three choices the subgroup $H$ is transitive.
+\end{proposition}
+\begin{proof}
+Throughout, cases with $B\le9$ and $L\le7$ may be set
+aside by the discussion at~\eqref{box}.
+
+\paragraph{Case $A=U-3$.}
+Suppose $B\ge5$. In addition to the contributions in
+Lemma~\ref{stopping} the full infinity segments cost
+at most $D+K$ in either supremum. Since $I_1\le2D$
+it suffices that
+\[
+ q[B(P-2G_0)-3V^L]+P+(A-5)D-(4B-2)S
+       >4(1+1/B)P+3(A-1)(A-B).
+\]
+The coefficient of $q$ is positive for all $B\ge3$
+and $L\ge2$, by division by $P$ and checking the smallest
+pair. Thus put $q=2$ on the left.
+Using $S=(P-D)/3$, the required comparison becomes
+\[
+ \left(\frac{2B-7}{3}-\frac4B\right)P
+       +\frac{10B-26}{3}D
+        >4BG_0+6V^L+3(A-1)(A-B).
+\]
+The first coefficient is positive. For $B\ge11$ the right
+side divided by $D$ is at most $4B(11/19)^2+9$, smaller
+than $(10B-26)/3$. For $B\ge5,L\ge8$ it is at most
+$4B(5/7)^8+6(6/7)^8+3/7^6$, which also suffices.
+
+When $B=3$ we have $A=3$, $D=G_0$ and $w=0$ on
+all infinity patterns. In the calculation of
+Lemma~\ref{W}, retain the length-one infinity places and
+use $w=0$. Then
+\[
+ W'\ge q[3(P-2G_0)-V^L]+4P/3+D-8S .
+\]
+Each supremum is at most $2P+q V^L$, since the partial
+infinity cost is at most $2S$ and the full cost at most
+$qV^L$. Taking $q=2$ in the difference leaves
+$(2P-25G_0)/3-6V^L>0$ for $L\ge8$, as required.
+
+\paragraph{Case $A=U+3$.}
+We first have $W'>2qG_0$. Indeed~\eqref{base} has
+coefficient at least $B(P-2G_0)-V^L>2G_0$ on $q$ away
+from the correction. After subtracting $2D$ for $2h$
+the coefficient on $D$ is at least $(2B+2)/3$ by
+$S=(D-P)/3$, which absorbs the correction bounded by $A^2$.
+Thus $I_1<2m$, eliminating outer ramification at one,
+and we may drop the full binary cost.
+At a full infinity segment giving zero we have $y<qx$,
+so $w+b_*-t\le b_*$. By Lemma~\ref{stopping}
+\[
+ C_0\le 2(1+1/B)D/\theta+K,\qquad
+ C_\infty\le D\big(1+2\max(1/(2\theta),1/\theta^2)\big)+K .
+\]
+Subtracting twice either bound from the improved estimate
+for $W'$ leaves at least
+\[
+ q[B(P-2G_0)-3V^L]+\frac{4B+1}{3}P
+                         +\frac89D-3A^2 .
+\]
+For the $D$ coefficient, both
+$4(1+1/B)/\theta$ and $2+4\max(1/(2\theta),1/\theta^2)$
+are at most $(2B+8)/3-8/9$. Check $B=3,5$ directly
+and use the bound six for $B\ge7$. The displayed
+difference is positive for $L\ge3$ or $B\ge11$.
+
+\paragraph{Case $A=U-1$, $q\ge4$.}
+Here $g=1$. Both suprema are at most $2P+D+K$.
+Use the extra $P$ in Lemma~\ref{W}, put $S=P-D$,
+and lower $q$ to four in the positive coefficient.
+It suffices that
+\[
+       (6B-8)D>8BG_0+12V^L+3(A-1)(A-B).
+\]
+For $B\ge11$ the right side divided by $D$ is at most
+$8B(11/21)^2+12(12/21)^2+3$, which suffices.
+For $B\ge3,L\ge8$ use instead
+$8B(3/5)^8+12(4/5)^8+3/5^6$.
+
+\paragraph{Case $A=U-1$, $q=2$.}
+We restrict the excess reaching the outer map.
+At a partial binary place with endpoint $i$ the data
+are $e=2B^{i+1}$, $\xi=A^i$.
+At a partial infinity place with $j$ increases they are
+\[
+             e=2B^{j+1},\qquad
+             \xi=2(A-1)^j-B^j .
+\]
+In fact $r=1$ and $w=y-x$ for $A>B$, by
+$c\ge4$. In both cases $\gcd(e,\xi)=1$.
+If the outer point is wild the inner index is odd, hence
+the inner excess is zero. Thus $e_0\mid\xi$ by the
+tower identity and $e_0=1$.
+All other preimages on $C$ of this same outer point
+must be partial points of the same type with the same
+$i$ or $j$. Indeed the two types have different target
+values. Full binary poles have odd index, and every
+full infinity index is coprime to $B$. For the latter
+claim the all-equal pattern gives index two, while for
+$j>0$ reduce $v$ modulo $B$ and use
+$\gcd(B,A(A-1))=1$. Open points over either value
+are unramified.
+
+It follows that the respective necessary conditions for
+an outer wild point reached from the two types are
+\[
+ m\le P/U^i,\qquad
+ m\le (B-1)\sum_{l=j}^{L-1}\binom lj U^{L-1-l}
+        < P(B-1)/(U-1)^{j+1}.
+\]
+For the last inequality extend the positive series
+to infinity. By Lemma~\ref{lower}, when $B\ge5$
+these force $i,j\le2$.
+To check $j=3$ use $(U-1)^4>48U(B-1)$
+already at $U=10$ and increasing thereafter in ratio.
+For each partial place above a tame outer point the
+excess may be omitted when estimating $m\Delta'$,
+by~\eqref{tower}. The binary excess still needed is
+bounded by $P\sum_{i=0}^2\theta^i<3P$.
+The infinity excess still needed is at most
+\[
+  P\frac{B-1}{U-1}\sum_{j=0}^2
+   \left(2\left(\frac{A-1}{U-1}\right)^j
+          -\left(\frac B{U-1}\right)^j\right)<3P
+\]
+by the same infinite series. At these partial places
+$e$ equals the basic index $qB s_0$ in both types, so
+in~\eqref{base} we can replace $(4B-2)S$ by $6P$,
+without using the possible extra $P$.
+As before $C_v\le2P+D+K$ at zero and infinity.
+Since $K\le2V^L$, the resulting sufficient inequality is
+\[
+              (2B-9)P+(A-5)D>4BG_0+6V^L .
+\]
+At $B\ge11$ already $(2B-9)>B+6(V/U)^2$.
+For $B\ge5$ and $L\ge8$, use
+$2B-9>4B/2^8+6(3/5)^8$.
+
+For $B=3,L\ge8$ the height calculation in
+Lemma~\ref{lower} gives
+$m/P\ge(2-(10/3)(5/6)^L)/30>1/36$.
+Thus $i,j\le1$, giving partial excess bounds $11P/6$
+and $4P/5$, respectively. The comparison now requires
+$11P/30>12G_0+6V^L$, true at $L=8$ and thereafter.
+All remaining cases fall under the reduction at~\eqref{box}.
+\end{proof}

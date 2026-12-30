@@ -1,0 +1,138 @@
+\section{Finite checks on the sign}
+
+We give ten independent checks over $\F_{32}$.
+Each recovers the sign on a permutation of the full
+set of $N$ letters. The proofs above are uniform
+and do not depend on the checks.
+
+The field uses $u_0^5+u_0^2+1=0$, and one digit of
+\texttt{0123456789abcdefghijklmnopqrstuv} gives the
+integer whose bits are coefficients in ascending
+powers of $u_0$. The field operations and inverses
+of all nonzero elements are checked directly. In the
+table the digits of $c$ give the target entries in
+order. In \path{fibers.csv} the polynomial fields
+likewise use ascending powers of $z$.
+\[
+\begin{array}{lrrrrlrrr}
+\toprule
+\text{Order} & A&B&\ell&u&c&N&\text{rank}&p(\sigma)\\
+\midrule
+\text{reverse}&3&3&3&2&\mathtt{2bi}&103&96&0\\
+\text{reverse}&3&3&3&4&\mathtt{2bi}&265&259&1\\
+\text{forward}&5&3&3&2&\mathtt{2bi}&324&317&1\\
+\text{forward}&13&3&3&2&\mathtt{3ck}&1296&1287&1\\
+\text{reverse}&3&3&4&3&\mathtt{2gr4}&763&758&0\\
+\text{reverse}&3&7&3&2&\mathtt{4dm}&1264&1261&1\\
+\text{forward}&5&3&3&4&\mathtt{2bi}&1603&1593&1\\
+\text{forward}&13&5&3&2&\mathtt{2bi}&2180&2172&0\\
+\text{forward}&21&3&3&2&\mathtt{3ck}&4828&4821&1\\
+\text{forward}&25&3&3&2&\mathtt{2bi}&8010&8000&0\\
+\bottomrule
+\end{array}
+\]
+
+\paragraph{All simple solutions.}
+Each certificate supplies a monic squarefree polynomial
+$H$ of degree $N$ and polynomials $X_i$ of degree
+less than $N$ for $0<i<\ell$. Work in
+\[
+      R=\F_{32}[z]/(H),\quad
+      R[X]/(X^2+X+z),\qquad
+      x_0=X,\quad x_i=X+X_i(z)\quad(0<i<\ell).
+\]
+Use the indicated $q$th power for $x_\ell$.
+The checker verifies by direct substitution that all
+denominators are units, that~\eqref{equations} holds,
+and that every diagonal derivative is a unit.
+It uses the trace from the quadratic algebra, with
+conjugation $X\mapsto X+1$, and Euclidean gcd in $z$.
+For instance a forward row becomes
+\[
+   \Tr\big(x_i^A \overline{x_{i+1}^B}\big)
+                = c_i\operatorname{Norm}(x_{i+1}^B).
+\]
+Its partial derivative in $x_i$ before clearing
+denominators has numerator given by the analogous
+trace with $A-1$ replacing $A$. In reverse order
+interchange the slots and use $B+1$ in the derivative.
+
+The Jacobian is upper triangular by the inseparable
+wrap. Thus we have $2N$ distinct simple solutions.
+Lifting these to a formal neighborhood of $c$ with
+independent parameters recovers all generic sheets
+by the degree. It also rules out any further simple
+solution in this fiber. No assertion about a possible
+singular part of the special fiber is needed.
+
+\paragraph{Checking the sign by matrix rank.}
+For $\ell=3$ take the permutation $\pi$ given by
+$32$nd powers on these letters.
+For $\ell=4$, $u=3$ we have $Sc=c^4$.
+Take $\pi$ given by $S$ followed by fourth roots.
+These operations carry simple solutions into simple
+solutions by the diagonal derivative test. They
+are injective and commute with translation.
+
+Here is why each permutation must have additive
+sign $p(\sigma)$. The verifier checks that all ten
+cases are outside the exceptions and local lists of
+\cite[Theorem~1]{letters}, so $p(G)=0$.
+Use any ordering of the letters and put
+\[
+ T_i=\sum_{r<s}\frac{z_{i,r}}{z_{i,r}+z_{i,s}},
+ \qquad z_{i,r}=x_i^2+x_i\ \text{on letter }r.
+\]
+As in~\cite[Proposition~3]{letters}, over independent
+targets one has
+\[
+ T_0=g(c)+\alpha,\qquad
+ T_1=g(Sc)+\alpha+u p(\sigma),\qquad
+       \alpha^2+\alpha=\ell p(\sigma),
+\]
+with $g$ rational over $\F_2$ and $\alpha\in\F_4$.
+These identities hold also on the lifted branches.
+The $z_{0,r}$ specialize to the distinct roots of
+$H$. For the four-slot check $z_{1,r}$ are also
+distinct by the permutation just described.
+Thus each needed rational function is regular at the
+special target. Indeed it lies in the completed
+local ring by its ordering expression, hence also
+in the local ring by faithful flatness.
+
+Reordering changes $T_i$ by the sign of the permutation.
+For $\ell=3$ this gives
+$p(\pi)=T_0^{32}+T_0=\alpha^{32}+\alpha=p(\sigma)$.
+For $\ell=4$ take fourth powers of the change to get
+$p(\pi)=T_1+T_0^4=u p(\sigma)=p(\sigma)$.
+
+On the $N$ roots of $H$, the rank of the difference
+of pullback by $\pi$ and the identity on functions
+equals $N$ minus the number of cycles. Its parity
+is the sign. The checker obtains this rank over
+$\F_{32}$ by polynomial reduction and Gaussian elimination.
+For $\ell=3$ the columns are $z^{32i}+z^i$ for
+$0\le i<N$. For $\ell=4$ use
+\[
+              (z+X_1^2+X_1)^i+z^{4i}.
+\]
+Indeed the functions $z^{4i}$ form a basis by
+distinctness of fourth powers. On roots $r$ of $H$,
+$\pi(r)^4=r+X_1(r)^2+X_1(r)$.
+After scalar extension the columns in both cases
+are precisely those of the stated operator on
+functions. This proves the rank interpretation.
+
+\paragraph{Finding certificates.}
+The optional generator interpolates successive
+resultants of the cleared rows over $\F_{2^{15}}$.
+It uses square-zero perturbations in a row by $1$
+and by its second coordinate. At a simple eliminated
+root where a single solution contributes and the
+first perturbation has nonzero derivative, the
+ratio of the two derivatives recovers that coordinate.
+This is the implicit differentiation rule, since
+the linearized row changes differ by that scalar.
+The generator uses this as a search method only.
+No resultant evaluation or favorable behavior under
+specialization is needed by the checker.
