@@ -16,12 +16,15 @@ REPORT=set(range(44,61,2))
 BASES=(32,34,36,38,42,46,48,54,62,66,78)
 EXT={2*m:m for m in BASES}
 DOBBERTIN={100:50,140:70}
+WIDE={2*m:m for m in (40,44,52,58,60,74)}
 DIRECT={31,35,37,39,62,66,70,74,78}
 
 
 def source(n):
     if n in DIRECT:
         return f'dim{n}'
+    if n in WIDE:
+        return 'wide-lifts'
     if n in DOBBERTIN:
         return 'dobbertin-lifts'
     if n in EXT:
@@ -62,10 +65,10 @@ def standard(n):
 
 
 def inventory():
-    degrees=EARLIER|REPORT|EXT.keys()|DOBBERTIN.keys()|DIRECT
-    assert degrees==set(range(3,41))|set(range(42,79,2))|{84,92,96,100,108,124,132,140,156}
-    assert (len(EARLIER),len(REPORT),len(degrees))==(36,9,66)
-    sub={**EXT,**DOBBERTIN,62:31,66:33,70:35,74:37,78:39}
+    degrees=EARLIER|REPORT|EXT.keys()|DOBBERTIN.keys()|WIDE.keys()|DIRECT
+    assert degrees==set(range(3,41))|set(range(42,81,2))|{84,88,92,96,100,104,108,116,120,124,132,140,148,156}
+    assert (len(EARLIER),len(REPORT),len(degrees))==(36,9,72)
+    sub={**EXT,**DOBBERTIN,**WIDE,62:31,66:33,70:35,74:37,78:39}
     projected={}
     for line in (ROOT/'projections/counts.txt').read_text().splitlines()[1:-1]:
         m,n,_,_,_,classes,size=map(int,line.split())
@@ -82,6 +85,14 @@ def inventory():
             dob[n]=(classes,size)
     assert dob.keys()==DOBBERTIN.keys()
     projected.update(dob)
+    wide={}
+    for line in (ROOT/'wide-lifts/counts.txt').read_text().splitlines()[1:]:
+        m,n,_,_,_,classes,size=map(int,line.split())
+        assert WIDE[n]==m
+        wide[n]=(classes,size)
+    assert wide.keys()==WIDE.keys()
+    assert tuple(map(sum,zip(*wide.values())))==(276,31608)
+    projected.update(wide)
     counts=Counter()
     for n in sorted(degrees):
         folder=ROOT/source(n)

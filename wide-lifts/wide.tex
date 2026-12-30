@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries Quadratic lifts from six even dimensions\par}
+\vspace{5pt}
+{\large\color{teal}Testing Kasami restrictions on large prime factors\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+In dimensions $80,88,104,116,120,148$ every APN power is
+a rotation of a Gold, Kasami or Dobbertin power. The Dobbertin
+family occurs only for dimensions $80$ and $120$ on this list.
+\end{theorem}
+
+The proof combines Report II, two derivative image criteria
+and a new finite calculation. Rotation of the exponent means
+multiplication by two modulo the order of the multiplicative
+group. All counts remove repetitions, including the cube shared
+by the Gold and Kasami families. The Kasami columns omit the
+cube because its lifts occur among the Gold restrictions.
+
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Base rows} & \multicolumn{3}{c}{Surviving lifts}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}
+$m$ & $2m$ & Total & Kasami only & From Kasami only & Classes & Powers\\
+\midrule
+40&80&16&7&14&32&2560\\
+44&88&19&9&18&39&3432\\
+52&104&23&11&22&47&4888\\
+58&116&27&13&26&55&6380\\
+60&120&16&7&14&32&3840\\
+74&148&35&17&34&71&10508\\
+\midrule
+&&136&64&128&276&31608\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Inputs.}
+The APN condition passes to the subfield. The base classifications
+are in \emph{Smaller fields} for $40$, Report II for $44,52,58,60$,
+and the separate degree-$74$ calculation, which uses degree $37$.
+The companion paper \emph{The Dobbertin derivative and quadratic
+lifts} treats the additional Dobbertin restriction for $40$.
+We treat the corresponding restriction for $60$ here.
+There are no other standard families in the even base dimensions.
+
+\section{The tests}
+Write $q=2^m$, $M=q-1$, $N=q+1$. A positive power $d$ is APN
+if $D_d(x)=x^d+(x+1)^d$ is injective on the pairs $\{x,x+1\}$.
+This suffices by scaling the difference. Each nonidentity $d$th
+root of unity gives a zero of the derivative via $x/(x+1)$.
+Restriction to $\F_4$ forces $3\mid d$ since otherwise the power
+there is linear. Thus $\gcd(d,MN)=3$ and $t=d\bmod N$ is a unit
+since $m$ is even. The residue $e=d\bmod M$ and $t$ determine
+$d$ modulo $MN$. Multiplication by $q$ fixes $e$ and negates $t$.
+
+Let $s=2^k$, $1\le k<m/2$, $\gcd(k,m)=1$. Each Gold restriction
+has a rotation $e=s+1$. The corollary \emph{All Gold restrictions}
+of Report II gives the lifts $s+1,q+s$, and also $5-2q$ at
+$k=1$, up to rotation. For the Kasami rows take $e=s^2-s+1$,
+skipping $k=1$. Replacing $k$ by $m-k$ gives a rotation for
+both families. The audit checks the complete orbits in the base,
+each of size $m$, so the remaining rotation freedom on the lifts
+is exactly $t\mapsto-t$.
+
+For $H>1$ dividing $N$ let $w$ have order $H$ and put
+$C_j=w^j+w^{-j}$. If $H\nmid j$ then $C_j\in\F_q^*$ and
+$x=w^j/C_j$ satisfies $x^q=x+1$. Therefore
+\[
+       \frac{C_{jt}}{C_j^e}=D_d(x)\notin D_e(\F_q)
+\]
+is necessary for APN. Otherwise the derivative value on this
+pair outside the subfield occurs again inside it. The test
+depends only on $t\bmod H$ up to sign.
+
+
+\paragraph{Kasami membership.}
+We use the matrix criterion of the companion paper
+\emph{APN powers in eleven quadratic extensions}. For a value $b$ put $a=1+b$ and
+\[
+       A(u)=\begin{pmatrix}u&u\\1&0\end{pmatrix},\qquad
+       P_j=A(a^{s^{j-1}})\cdots A(a^s)A(a).
+\]
+In the present even base dimensions $b\in D_e(\F_q)$ exactly
+when $b=1$, $\operatorname{tr}(P_m)=1$, or $P_m=I_2$.
+The trace lies in $\F_2$, also checked during the computation.
+We build the products along the binary digits of $m$ by
+$P_{2j}=P_j^{(s^j)}P_j$ and $P_{j+1}=A(a^{s^j})P_j$,
+where parentheses indicate entrywise powers.
+
+\paragraph{Dobbertin membership.}
+For $m=40,60$ use the additional row $e=M/(2^{m/5}-1)-2$.
+Theorem 2 of \emph{The Dobbertin derivative and quadratic lifts}
+decides membership using the elementary symmetric functions
+of the five conjugates of $b$ over $\F_{2^{m/5}}$ and one
+absolute trace from that subfield. For $m=60$ the code uses
+the same formulas with the inverse of a nonzero denominator
+computed by raising to $4094$. The trace may be computed
+from $\F_q$ since the intervening relative degree is odd.
+
+\section{The finite calculation}
+The software uses the binary polynomial basis modulo $X^m+f$,
+recording $f$ in decimal with its constant bit first.
+For the order-$N$ generator take a root $\gamma$ of $Z^2+cZ+1$.
+The values of $c$ appear in the first line of each log.
+\begin{center}
+\begin{tabular}{rrl}
+\toprule
+$m$ & $f$ & Prime factorization of $N$\\
+\midrule
+40&57&$257\cdot4278255361$\\
+44&33&$17\cdot353\cdot2931542417$\\
+52&9&$17\cdot858001\cdot308761441$\\
+58&99&$5\cdot107367629\cdot536903681$\\
+60&3&$17\cdot241\cdot61681\cdot4562284561$\\
+74&71&$5\cdot149\cdot593\cdot184481113\cdot231769777$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The audit checks primality by trial division, the product, and
+irreducibility of the binary modulus by squaring and polynomial
+gcds. It checks $\gamma^q=c+\gamma$, $\gamma^N=1$ and
+$\gamma^{N/p}\ne1$ for each prime $p\mid N$ by direct arithmetic
+in the quadratic algebra. Thus $w=\gamma^{N/H}$ has order $H$.
+
+\paragraph{Streaming the residues.}
+For each prime $H$ dividing $N$, enumerate $1\le t\le H/2$
+and test all odd $j$ through $\min(255,H/2)$ until a hit.
+For large $H$ avoid storing $\lfloor H/2\rfloor$ field elements.
+Generate $C_t$ in blocks of $4096$ by $C_0=0$ and
+$C_{t+1}=C_1 C_t+C_{t-1}$. For each such $t$, start the
+odd-index recurrence with $C_{-t}=C_t$ and use
+\[
+                C_{(j+2)t}=C_t^2 C_{jt}+C_{(j-2)t}.
+\]
+Both identities follow by expanding in $w$. Keep $C_j^{-e}$
+for the chosen probes, and compact the list of remaining entries
+after each test. The vector arithmetic uses eight lanes.
+For the five smaller fields every element fits one 64-bit word,
+and $m+\deg f\le64$. In dimension $74$ each element needs a
+second word with ten bits. Reduction replaces $X^m$ by $f$
+twice. The Frobenius powers are binary linear maps applied in
+eight-bit blocks. The program compares these operations and
+the image tests with the scalar code on each row. For $m=60$ the largest factor
+exceeds $2^{32}$, so we use a 64-bit modulus. Its representatives
+modulo sign still fit in 32 bits.
+
+\paragraph{Recombination.}
+Process the prime factors in descending order. For each surviving
+residue modulo the running product and each survivor at the
+next factor, combine both relative signs by the Chinese remainder
+theorem. Reduce up to simultaneous sign and test at the product
+order using odd $j$ through $191$. This includes every possible
+sign combination by induction. An APN lift must occur in the
+final list regardless of how many probes were used.
+
+For every one of the $64$ Kasami rows the final list is exactly
+\[
+                      t=s^2-s+1,\quad s^2+s+1 .
+\]
+They are the expected Kasami lifts. Indeed the first has $d=e$,
+and the index $m-k$ gives the second after multiplication by
+$s^2$, since $s^2((q/s)^2-q/s+1)=q^2-qs+s^2$.
+The indices are coprime to $2m$. Each Dobbertin row leaves one
+residue up to sign. The audit reconstructs all the exponents
+by the Chinese remainder theorem and compares their rotations,
+together with the Gold-row lifts, against the full family lists
+in each extension. This proves the theorem using the classical
+positive results for the three families, as cited in the
+companion paper on Dobbertin lifts. The six logs and the
+separate $m=40$ Dobbertin calculation record the intermediate
+counts and surviving residues.
+\end{document}
