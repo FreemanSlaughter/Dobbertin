@@ -4,7 +4,7 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 [Paper](dim74.pdf) · [Source](dim74.tex) · [Projected rows](odd.log) · [Inverse Gold row](inverse.log) · [Last three exclusions](audit.log)
 
-Assuming the standard list in dimension 37, there are **35 rotation classes with 2,590 exponents**, all Gold or Kasami. The proof uses the [matrix criterion and subgroup projections](../projections/). Three extra lifts pass the chosen subgroup probes. Each fails a two-bit power sum, computed using only two binary splits in [moments.py](moments.py). For exponents of gcd three, taking all the moments gives an exact test that the derivative as a polynomial in $x^2+x$ permutes the subfield. [A direct check](test_moments.py) compares the formulas on every exponent in dimensions 4, 6, 8, 10 and 12.
+Using the [independent classification in dimension 37](../dim37/), there are **35 rotation classes with 2,590 exponents**, all Gold or Kasami. The proof uses the [matrix criterion and subgroup projections](../projections/). Three extra lifts pass the chosen subgroup probes. Each fails a two-bit power sum, computed using only two binary splits in [moments.py](moments.py). For exponents of gcd three, taking all the moments gives an exact test that the derivative as a polynomial in $x^2+x$ permutes the subfield. [A direct check](test_moments.py) compares the formulas on every exponent in dimensions 4, 6, 8, 10 and 12.
 
 ## Verification
 

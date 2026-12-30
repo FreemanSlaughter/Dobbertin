@@ -1,0 +1,127 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Coverage in dimension 37}
+Write
+\[
+ M=2^{37}-1=hr,\qquad h=616318177,\quad r=223,\quad
+ K=(h-1)/74=8328624 .
+\]
+Here $h,r$ are prime. For a nonunit $d$, put $g=\gcd(d,M)\ge223$.
+Each nonidentity $g$th root of unity gives a distinct zero
+of the derivative at one by setting $x/(x+1)$ equal to the root.
+Thus a nonunit $d$ cannot be APN.
+It remains to consider the $(h-1)(r-1)=136\,822\,635\,072$ units.
+
+\paragraph{The rows.}
+Rotation $d\mapsto 2d$ and inversion $d\mapsto d^{-1}$ preserve
+APN. Modulo $h$ the element $\beta=5^{37}=316079027$ has order
+$2K=2^5\cdot 3\cdot167\cdot1039$, coprime to the order $37$
+of $2$. All these assertions can be checked by direct powering
+and trial division. Consequently every rotation orbit of
+nonzero residues modulo $h$ contains exactly one power of
+$\beta$ with exponent in $[0,2K)$. Inverting changes that
+exponent to its negative. Use the rows
+\[
+                k=0,\ldots,K,\qquad e=\beta^k\bmod h .
+\]
+On each row keep all $222$ lifts indexed by $s=1,\ldots,222$.
+The tested exponent is
+\[
+       d=e+h\big(131(s-e)\bmod r\big),
+\]
+since $131h\equiv1\bmod r$. This lists $1\,848\,954\,750$
+lifts. The only repetitions up to rotation and inversion
+are on the two rows with $e=\pm1$. On each such row inversion
+identifies $s$ with $s^{-1}\bmod r$, fixing $s=\pm1$,
+so the number of distinct classes tested is
+\[
+                 1\,848\,954\,750-2\cdot110
+                              =1\,848\,954\,530 .
+\]
+No restriction to a proper subfield of degree greater than one
+is available in this prime dimension.
+
+\paragraph{The field and the input labels.}
+Use $\gamma$ equal to the residue of $X$ modulo
+$X^{37}+X^5+X^4+X^3+X^2+X+1$. Checking $\gamma^M=1$,
+$\gamma^h\ne1$ and $\gamma^r\ne1$ certifies both the field
+and the generator, since the powers exhaust the nonzero words.
+Put
+\[
+             i_j=\beta^j\bmod h,\qquad
+             w_j=\gamma^{r i_j},\qquad
+             x_j=w_j/(1+w_j).
+\]
+The indices $0\le j<K$ represent all nonidentity elements of
+the order-$h$ subgroup up to squaring and inversion. Indeed
+$\beta^K=-1\bmod h$. The two operations on $w_j$ square
+$x_j$ and translate $x_j$ by one, respectively.
+Consequently for $0\le j,t<K$, $0\le b<37$, the inputs $x_j$
+and $x_t^{2^b}$ give disjoint derivative pairs unless
+$j=t$ and $b=0$. For $j=t$ this uses the odd order $37$ of
+two modulo $h$.
+
+\paragraph{Checking exponents of field elements.}
+The checker \texttt{verify37.cpp} first reads $K$ little-endian
+unsigned 64-bit words $C_j$ from the coordinate file, requiring
+$0\le C_j<M$. It verifies every identity
+$\gamma^{C_j}=1+\gamma^{r i_j}$ by field multiplication with
+two tables of powers for the low $18$ and high $19$ bits.
+The rest of the $2K$-periodic list is determined exactly by
+\[
+       C_{j+K}=C_j-r i_j\bmod M,\qquad 0\le j<K ,
+\]
+since $w_{j+K}=1/w_j$. With $D_d(x)=x^d+(1+x)^d$ one has
+\[
+         D_d(x_j)=\frac{1+w_j^d}{(1+w_j)^d}
+                           =\gamma^{C_{j+k}-d C_j}.
+\]
+In particular this value is nonzero.
+
+The binary records are in increasing row order and, within
+each row, increasing $s$. The checker takes exactly one
+little-endian unsigned 64-bit word per lift. Zero reserves
+that lift for a separate test. Every nonzero word must be
+\[
+                    j+2^{24}t+2^{48}b
+\]
+with the bounds and disjointness condition above. The checker
+verifies the congruence
+\[
+       d(C_j-2^b C_t)\equiv C_{j+k}-2^b C_{t+k}\pmod M.
+\]
+By the preceding identities this is exactly the derivative
+equality at the two inputs. The checker rejects missing or
+extra bytes in either file. Its optional row arguments describe
+a half-open interval. Consecutive disjoint intervals must cover
+$[0,K+1)$. In this format each lift on rows $0$ and $K$
+uses a zero record and is checked by a separate test.
+
+\paragraph{Direct records and the positive list.}
+Each remaining collision is checked from its decimal record
+$d,x,y$ by \texttt{final37.cpp}. It requires $0\le x,y\le M$,
+checks disjointness of the pairs, and evaluates the original
+four powers by shifting and adding binary polynomials. The
+records must form an ordered subsequence of the duplicate-free
+list of exponents left by the first check. The omitted exponents
+are printed in that order for comparison against the standard
+families.
+
+For the two exceptional rows $k=0,K$, \texttt{exceptional.py}
+enumerates all $444$ lifts in order and \texttt{exceptional.csv}
+supplies $443$ direct records. For $k=0$, a single pair works for
+all $222$ lifts. Indeed, $C_{255}=130331794061$ is divisible by $r$,
+so $z=x_{255}+1=101059803408$ and $1+z$ are both $h$th roots of
+unity. Thus $D_d(z)=1=D_d(0)$ when $d\equiv1\pmod h$.
+For $k=K$ the records come from \texttt{intervals/hunt.cpp}.
+Checking the two rows this way leaves exactly $M-1$.
+
+Independently, \texttt{coverage.py} constructs the Gold and
+Kasami exponents with all indices $1,\dots,36$, the Welch and
+Niho powers $2^{18}+3$, $2^{18}+2^9-1$, and the inverse $M-1$.
+The Dobbertin family does not apply in degree $37$.
+Closing the list under rotation and inversion gives $2775$
+residues, $75$ rotation classes and $38$ classes up to both
+operations. Exactly $38$ standard lifts occur in the row
+normalization. Only $M-1$ occurs on the two inversion-fixed
+rows. The script checks equality of the full remaining list
+as a set and rejects duplicates.
