@@ -190,7 +190,7 @@ def main() -> None:
     sections.append(analyze_report_iii_censuses())
 
     all_ranks_out = run_fast_lab(["all_ranks", "5", "16"])
-    sections.append(all_ranks_out)
+    sections.append("\n".join(row.rstrip() for row in all_ranks_out.splitlines()))
 
     w4_raw = run_fast_lab(["weight4", "4", "30"])
     w4_annotated, nonstandard_w4 = annotate_weight4_output(w4_raw)

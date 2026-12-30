@@ -1,9 +1,14 @@
 # Dobbertin Conjecture — Frontier Synthesis, Diagnostic Results, and Attack Map
 
-**Authors:** Joshua Babb & Gemini Orchestrator (Carbon/Neon)  
-**Assisting:** Dr. Freeman Slaughter (University of South Florida / CypherStack)  
-**Baseline commit:** `1bde538` (`FreemanSlaughter/Dobbertin`, `main`)  
-**Branch / remote:** `babb-gemini/inquiries` (pushed exclusively to `cypherstack`; GitHub push disabled)
+**Authors:** Joshua Babb & Gemini Orchestrator (Carbon/Neon)
+
+**Assisting:** Dr. Freeman Slaughter (University of South Florida / CypherStack)
+
+**Baseline commit:** `1bde538` (`FreemanSlaughter/Dobbertin`, `main`)
+
+**Research branch** `babb-gemini/inquiries`
+
+> **Historical baseline.** This note records the original hypotheses at `1bde538`. The [current index](README.md) documents subsequent proofs and counterexamples, including the failure of the proposed Poisson ceiling.
 
 ---
 
