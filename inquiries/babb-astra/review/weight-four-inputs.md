@@ -41,7 +41,7 @@ A wrapped slot therefore contributes to the row polynomial and to the
 monomial exponents, but contributes **zero** to the partial derivative
 with respect to $Z_y$. Because $0=u_0<u_1<u_2<u_3$, every nonzero
 partial derivative $\partial f_x/\partial Z_y$ has $y=x+u_i\ge x$
-without wrap. Thus the Jacobian of $f$ is strictly upper triangular in
+without wrap. Thus the Jacobian of $f$ is upper triangular in
 index order, with diagonal
 $$
  \frac{\partial f_x}{\partial Z_x}
@@ -64,10 +64,10 @@ forcing $\theta^s-\theta^r\le3+2\theta^a$ via the exposed-entry
 denominator bound of `quartic-infinity`. When $a\nmid e$, exposedness
 of $r$ forces $a\mid r$, $a\mid b$, and $s=ir+jb+te$ with $s-te\ge r+a$.
 Writing $x=\theta^a>1$ gives $x(x-1)\le3+2x$ (so $x<4$ and $a<2e$) and
-$2^t x\le6$ (so $t\le2$). The remaining finite gap-step hypothesis
-$a\mid e$ is excluded for $e>72$ by `double.tex`, Lemma 1: for
-$B=\{0,1,s,t\}\subset\mathbf Z/e$, $D=B-B$, $E=D+D$ has $|E|\le55$,
-leaving a consecutive pair $k,k+1\in\mathcal K$ outside $E$ (and
+$2^t x\le6$ (so $t\le2$). The remaining branch $\gcd(a,e)=1$ is excluded for $e>72$ by
+`double.tex`, Theorem 1. Its direction lemma uses
+$B=\{0,1,s,t\}\subset\mathbf Z/e$, $D=B-B$, and $E=D+D$.
+The bound $|E|\le55$ leaves a consecutive pair $k,k+1\in\mathcal K$ outside $E$ (and
 inside $(e/3,2e/3)$ when $s=2$ or $t\in\{s+1,2s\}$). Because
 $\gcd(k,k+1)=1$, $\mathcal K$ generates $\mathbf Z/e$, connecting all
 singleton components under the shift $\mathcal D$. Our independent
@@ -103,12 +103,34 @@ $$
 Unlike the single-central system (where $X=0$ lies in the étale locus),
 the constant points $X=0$ and $X=\mathbf 1$ are **always singular**
 with block nullity $\delta_B=1$ for every double-central block.
-Generic étaleness therefore cannot be inferred from $X=0$. It holds
-because in torus coordinates $t_j=X_{ij}/(1+X_{ij})$ and
+To prove generic étaleness, use Lemma 4 of
+[Paired positions](https://git.cypherstack.com/math-research/dobbertin/src/commit/28034a2e1da7bc5fefedc0ff8bf58f9e44816608/inquiries/babb-gemini/quartic-lift-pairs/liftpairs.tex).
+After weighting the independent variables $t_{ij}$ by $2^{i/\ell}$,
+the initial form of the block determinant is
+$P_{i,C}=\sum_{j\in C}(t_{ij}+t_{i,j+a})Q_{ij}$, where $Q_{ij}$ is
+the product of the two future slots. Current-layer variables in
+$Q_{ij}$ have even exponents. Thus the unique odd exponent separates
+the contributions $t_{ij}(Q_{ij}+Q_{i,j-a})$ for different $j$.
+The two monomials $Q_{ij},Q_{i,j-a}$ differ, since equality would make
+their support of size at most two invariant under a permutation with
+cycles of length $p\ge3$. Hence the determinant is a nonzero
+polynomial. The supplementary checker expands these initial forms
+as characteristic-two monomials for several small arrays.
+
+For the singular-stratum calculation, in torus coordinates $t_j=X_{ij}/(1+X_{ij})$ and
 $\lambda_j=T_{i+u,j+b}T_{i+v,j+c}$, rescaling rows and columns turns
-the entries into $1+t_{j+a}\lambda_j$ and $1+t_j\lambda_j$, whose
-cyclic determinant vanishes identically only if $\lambda_j$ is
-independent of $j$ and all $t_j$ agree (or a factor vanishes).
+the entries into $1+t_{j+a}\lambda_j$ and $1+t_j\lambda_j$, whose cyclic determinant is the difference of the two products.
+At a singular point where both central entries in every row are
+nonzero, its current differential in $t_j$, divided by their common
+product, is
+$$
+ \frac{\lambda_{j-a}}{1+t_j\lambda_{j-a}}
+ +\frac{\lambda_j}{1+t_j\lambda_j}.
+$$
+It is nonzero precisely when the two neighboring $\lambda$ values
+differ. Constant nonzero $\lambda$ therefore requires the later-block
+equality argument below. Equality of all $t_j$ is forced only in the
+special case where every entry of the current block is zero.
 Direct evaluation over $\mathbf F_4$ confirms that even for $p=3,d=1,\ell=1$
 the block determinant vanishes at $X=0,\mathbf 1$ yet is nonzero on
 18 of 64 $\mathbf F_4$-points, and an exhaustive check of all 4,096
@@ -227,6 +249,147 @@ therefore requires either extending the prescribed-residue grid to
 Pattern II at $p=19$ or tightening the fourth-moment cost itself on
 conjugate arrays.
 
+## 5. Further checks of the four-residue and double-step connection
+
+The new [supplementary checker](check_weight_four.py) reads the two
+pinned CSV blobs from Git, checks their SHA-256 digests, and evaluates
+all 562 binary connections directly as sets of sites. At every step
+each four-site row is tested for the occurrence of both colors. The
+single designated flip makes exactly row zero monochrome. The path
+finishes at the cyclic shift of the starting word. This checks the
+combinatorial condition in the torus connection, including all 24
+paths not given by an interval formula. The totals of the pinned
+sieve partition are checked separately. The determinant sieve used
+to produce that partition is covered by the original package's
+verifier, already rerun in the [input record](../compression/inputs.md).
+This supplementary program does not repeat that entire sieve.
+
+There are two distinct local issues in the four-residue proof.
+For the torus at zero, the character equations are interpreted on
+the reduced identity component. Smith normal form measures the
+codimension in characteristic two even if the original monomial
+map is inseparable. In the additive charts, invert the active ratio
+generators. Their exponent vectors have coefficient $-1$ at their
+own tails and zero at other active tails. The localized algebra is
+Laurent in these ratios over the algebra of the remaining monomials.
+Those monomials have strictly positive weights at the face. Since
+the algebra is finitely generated, only finitely many of its distinct
+monomials have weight below any fixed bound. Its completed series
+ring is a domain by the least-weight term argument. An invertible
+Jacobian in the remaining variables therefore gives a unique local
+component even at this potentially singular monomial base. When a
+coordinate change takes powers or roots of Frobenius, pass through
+finite radicial maps on reduced schemes. Such changes preserve
+underlying geometric components. They do not justify differentiating
+a perfect closure. The double-step proof instead differentiates in
+the ordinary function field of its explicitly smooth torus.
+
+Here is the determinant calculation used to join the double-step
+families. Use step-$a$ labels, positive moves $(1,m,H)$, and lifts
+$(0,p,q)$. The slot in row $j$ at move $d$ has exponent
+$2^{p_d+a\lfloor(j+d)/e\rfloor}$. Keep the active site $k$ and set
+the other active difference at zero. With
+$R_k=k-\{0,1,m,H\}$ and $r=\min R_k$, delete the four rows $R_k$.
+Replace column zero in the corresponding $Y$ minor by column $r$.
+Every surviving noncentral Jacobian entry makes a strictly increasing
+tight move. Consequently its determinant, divided by the product of
+nonzero central entries, is the sum of paths from zero to $r$.
+If $P_j$ is the product of the three noncentral $X$ slots, the
+normalized recurrence is
+$$
+ (1+P_j)F_j=\sum_{d>0,\ p_d=0,\ j+d\le r}
+          (1+X_jP_j/X_{j+d})F_{j+d},\qquad F_r=1,
+$$
+with the central factor omitted at $j=0$ where $P_0=1$.
+The supplementary check evaluates the four original products,
+differentiates only exponent-one slots, and computes this determinant
+by elimination. It compares that result with the recurrence in 99
+samples over $\mathbf F_{8192}$, including $a>e$ and positive lifts.
+All samples have a nonzero determinant. They test the formulas,
+while the source proof's propagation argument establishes generic
+nonvanishing for arbitrary parameters.
+
+In the two-move proof, at the return row $j=e-H$, the current-coordinate
+derivation can fail. The wrapped $X_0^{2^{q+a}}$ in $P_j$ supplies
+an independent coefficient instead. All character equations at the
+source omit $X_0$, and the other active window is disjoint from the
+source window. Thus $X_0$ is free on their common torus. No later
+transfer row contains it: the only earlier return is by $H$, while
+$e-m,e-1>r$. Equating its constant and powered coefficients gives
+the same two successor sums as the derivation at other rows. Removing
+this wrapped slot on the grounds that its derivative vanishes would
+destroy this argument. In the three-move case, the two variables
+$X_m,X_H$ remain algebraically independent over the other coordinates
+up to $k$. The exceptional overlaps $m=2$, $H=m+1$, $H=2m$ are
+exactly the cases where the extra interval condition ensures that
+the relevant windows do not wrap. These checks support the source
+proof without imposing an isolated-critical-point hypothesis.
+
+## 6. The weighted coefficient and the prescribed multiplier
+
+For the weighted count take $\mathcal P={}^pH^0(\mathbf Q_W[e])$,
+not the whole shifted constant complex when the incidence has excess
+dimension. Specializing the general system uses only the perverse
+cosupport bound for $e$ equations, followed by affine direct image
+and the degree-$-1$ specialization injection. The supports include
+all monomials in the weighted simplex and hence all coordinate unit
+vectors. The generic system is a pure complete intersection, where
+the cut functor is concentrated. This addresses possible nonisolated
+critical loci in the special system.
+
+For $k$ removed coordinates, normalized simplex mixed volumes give
+$$
+ \frac{\prod_i d_i}{\prod_{j\notin J}w_j}
+       h_{e-k}(d_1,\ldots,d_e).
+$$
+Summing over removed sets $J$ with multiplicity $\kappa^k$ gives
+$$
+ \frac{\prod_i d_i}{\prod_jw_j}
+ [z^e]\frac{\prod_j(1+\kappa w_jz)}{\prod_i(1-d_iz)}.
+$$
+The supplementary program verifies this identity with rational
+weights and degrees by independent summation over every cut set.
+For the derivative, the fourfold monomial cancels in characteristic
+two, leaving each row with degree at most
+$d_i=\theta^i(\theta^a+\theta^b+\theta^s)$. With both lists weighted
+by $\theta^i$, the product and homogeneous factors combine into
+$C_eD_U^{2e}$. Squaring this error constant gives exactly
+$C_e^2D_U^{4e}$. The program also checks the product formula for
+$h_e(1,\theta,\ldots,\theta^{e-1})$ by arithmetic in
+$\mathbf Q[\theta]/(\theta^e-2)$ for $1\le e\le16$. No numerical
+approximation to $\theta$ enters these identities.
+
+For [the projection theorem](https://git.cypherstack.com/math-research/dobbertin/src/commit/124dadba15a8af67e312d4ac3400ccb0a9c82824/inquiries/babb-gemini/quartic-projection/projection.tex),
+write $d=\gcd(l,m)/p^{v_p(\gcd(l,m))}$, $M=m/d$, $L=l/d$.
+The exact identity is $\gcd(L,M)=p^{v_p(\gcd(l,m))}$, including
+signed $l$ and $r$. Removing $d$ does not remove any factor of $p$.
+This preserves the required nonzero coefficients modulo $p$ after
+subfield restriction. The supplementary program tests this identity
+and the divided congruence on 86,400 signed examples.
+
+For $23\le p\le127$, the multiplier is chosen modulo $p$ before
+approximating $t/m$. The inequality $m\ge2000p$ excludes every
+rational approximation denominator below 14. Centered representatives
+$h=c+pj$ in a block of $d$ consecutive integers satisfy
+$0<|h|\le pd/2\le3p^2$ and $p\nmid h$. This is a statement about
+choosing an interval containing the multiplied marks. It does not
+assume that arbitrary multiplication preserves APN. Divide by
+$f=\gcd(h,pm)=\gcd(h,m)$, restrict to degree $pM$ with $M=m/f>5$,
+and use the now invertible denominator $h/f$. The two-pair and
+adjacent-carry cubic arguments in Section 3 establish distinctness
+of these marks after restriction. The supplementary program checks
+all 1,643 ratio choices and all 795,924 integer representative
+windows, with exact rational span bounds and the final cost bound.
+
+I found no counterexample or additional gcd exception to these four
+requested inputs. The four-residue local tests still use the stated
+character and exposure results of `quartic-infinity` and
+`quartic-nonsidon`. The current argument and the finite checks here
+do not constitute a new proof of every earlier theorem cited by
+those packages. The weighted specialization also uses the standard
+perverse and torus estimates, as identified in [the geometric review](geometry.md)
+and [Wan and Zhang, Lemma 2.1.1, Lemma 3.1 and Proposition 5.4.2](https://arxiv.org/pdf/2501.12623v1).
+
 ## Checks
 
 From `inquiries/babb-astra` with Python 3.10 or newer and assertions
@@ -234,6 +397,7 @@ enabled, run
 
 ~~~sh
 python3 -B review/check_weight_four_inputs.py
+python3 -B review/check_weight_four.py
 ~~~
 
 The program independently verifies all 302,475 direction-generator
@@ -245,3 +409,10 @@ profiles, 1,602 single-central exponent matrices over $\mathbf Q$,
 $C_e$ symmetric-polynomial rate bound through $e=34$, the algebraic
 gap bounds of `quartic-four-residue`, and exact rational brackets for
 the index-19 projection duality barriers at $(4,7)$ and $(4,11)$.
+
+The supplementary program checks 562 binary paths, the finite-sieve
+partition totals, 16 algebraic product identities, 10 simplex
+coefficient identities, 99 characteristic-two path determinants,
+1,643 multiplier ratios, 795,924 integer windows and 86,400 signed
+subfield reductions. It reads pinned CSVs from local Git objects
+and never executes collaborator Python code.
