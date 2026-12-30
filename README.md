@@ -1,5 +1,15 @@
 # Dobbertin
 
+## [Dobbertin’s Conjecture on APN Power Functions Holds Through Dimension 42 and all Even Dimensions up to 80](00-paper/main.pdf)
+
+Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+
+**[Read the paper (PDF)](00-paper/main.pdf)** · [LaTeX source](00-paper/main.tex) · [Bibliography](00-paper/references.bib) · [Build instructions](00-paper/) · [All 73 dimensions](coverage/dimensions.csv)
+
+The six known families account for every APN power function in dimensions 3 through 42, every even dimension through 80, and 14 further even dimensions up to 156. The paper explains how the classification extends the previously reported range from 36 to 73 dimensions.
+
+## Research reports and verification
+
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
 [Dimension coverage](RESULTS.md#which-dimensions-are-covered-for-every-exponent) · [All powers in dimension 41](dim41/) · [Full dimension table](coverage/dimensions.csv) · [All powers in dimension 39](dim39/) · [All powers in dimension 37](dim37/) · [Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order four](quartic/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)

@@ -1,0 +1,1063 @@
+\documentclass[runningheads,envcountsame,orivec]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  bookmarksdepth=2,
+  pdftitle={Dobbertin's Conjecture on APN Power Functions Holds Through Dimension 42 and all Even Dimensions up to 80},
+  pdfauthor={Freeman Slaughter},
+  pdfsubject={Finite classifications and infinite families of binary power functions},
+  pdfkeywords={APN monomials, finite fields, derivative images, Moore exponent sets}}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\RM}{\operatorname{RM}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Qm}{\mathcal Q_m}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\doiurl}[1]{\href{https://doi.org/#1}{\nolinkurl{doi:#1}}}
+
+\usepackage{graphicx}%
+\newif\iforcidlogo
+\IfFileExists{orcid-logo.pdf}{\orcidlogotrue}{\orcidlogofalse}
+\iforcidlogo
+\DeclareRobustCommand{\orcidlink}[1]{\texorpdfstring{\href{https://orcid.org/#1}{\includegraphics[height=\fontcharht\font`X]{orcid-logo}}}{}}%
+\else
+\usepackage{orcidlink}
+\fi
+
+\newcommand{\blfootnote}[1]{%
+  \begingroup
+  \renewcommand{\thefootnote}{}%
+  \footnotetext[0]{#1}%
+  \endgroup
+}
+
+\newcommand{\FF}{\mathbb F}
+\newcommand{\Nrm}{\operatorname{N}}
+\newcommand{\rk}{\operatorname{rank}}
+\setlength{\emergencystretch}{1em}
+\setlength{\tabcolsep}{6pt}
+\setlength{\arraycolsep}{5pt}
+\widowpenalty=5000
+\clubpenalty=5000
+\begin{document}
+\title{Dobbertin's Conjecture on APN Power Functions\\
+Holds Through Dimension 42\\[0.4em]
+{\large and all Even Dimensions up to 80}}
+\toctitle{Dobbertin's Conjecture on APN Power Functions Holds Through Dimension 42 and all Even Dimensions up to 80}
+\titlerunning{Dobbertin's Conjecture in 73 Dimensions}
+\author{Freeman Slaughter\orcidlink{0009-0000-5787-6183}}
+\authorrunning{Freeman Slaughter}
+\institute{University of South Florida\\\email{fslaughter@usf.edu}}
+\maketitle
+
+\begin{abstract}
+Budaghyan et al.\ report exhaustive verification of Dobbertin's conjecture through dimension 34 and in dimensions 36, 38, 40, and 42.
+We verify that the six known families exhaust the almost perfect nonlinear (APN) powers in every dimension through 42, every even dimension through 80, and fourteen further even dimensions up to 156.
+Counting from dimension three, this extends the list from 36 to 73 dimensions.
+In prime dimension 41, we account for all $26\,815\,350\,378$ classes of unit exponents under rotation and inversion.
+Exactly 42 classes are APN.
+We also classify the generalized Dobbertin sequence in every relative degree, all binary weight-three exponents, and all ratios of Gold exponents in odd dimension.
+For formulas involving fractional powers of Frobenius, we determine the exceptional irrational ratios in orders two through five.
+The full conjecture remains open.
+
+\keywords{APN powers \and Finite fields \and Moore exponent sets}
+\blfootnote{This research was partially supported by NSF Grant DMS-2342254.}
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Dobbertin~\cite{dobbertin} proposed that six families exhaust the almost
+perfect nonlinear (APN) power functions on binary fields. The conjecture
+allows the exponent to vary with the dimension; this distinction is essential. Hernando and McGuire~\cite{hm} proved that a fixed odd
+exponent greater than one can be APN in infinitely many dimensions only
+if it is a Gold or Kasami exponent. Four other families arise when the
+exponent varies.
+
+\paragraph{Exhaustive computations.}
+Budaghyan, Calderini, Carlet, Davidova and Kaleyski~\cite{bud} credit Canteaut with the
+verification through dimension 24 and Edel with the extension through
+34 and to \(36,38,40,42\). They describe Edel's computation as
+unpublished. Counting from \(n=3\), this gives 36 dimensions. We
+recompute those dimensions and add four odd and 33 even dimensions.
+The four odd cases \(35,37,39,41\) fill every gap below 42
+(Table~\ref{tab:range}).
+
+\begin{table}[t]
+\caption{Unrestricted verification of Dobbertin's conjecture. The last
+column counts dimensions, starting at three. Each consecutive range
+includes both endpoints.}\label{tab:range}
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Verification & All \(n\) & Even \(n\) & Largest \(n\) & Count\\
+\midrule
+Canteaut, as reported in~\cite{bud} & \(3\)--\(24\)&\(4\)--\(24\)&24&22\\
+Edel, as reported in~\cite{bud} & \(3\)--\(34\)&\(4\)--\(42\)&42&36\\
+With even lifts through 60 & \(3\)--\(34\)&\(4\)--\(60\)&60&45\\
+Present classification & \(3\)--\(42\)&\(4\)--\(80\)&156&73\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Three comparisons for infinite families.}
+Dobbertin's identity~\cite{kasami} expresses the Kasami exponent as
+\((2^{3i}+1)/(2^i+1)\) in odd dimension. We give the converse for
+arbitrary pairs of indices. Budaghyan et al.~\cite{bud}
+study the sequence \(s+s^2+\cdots+s^{k-1}-1\) over \(\FF_{s^k}\)
+for \(s=2^a\). They record exclusions for selected \(k\) and tabulate
+differential spectra for \(ak\le30\). We decide the APN property for
+every \(a\ge1, k\ge2\) and extend the result to arbitrary powers of the relative
+norm~for~\(k\ge4\).
+
+For a single run of binary ones, Blondeau, Canteaut and
+Charpin~\cite{bcc} proposed a complete list of APN lengths.
+G\"olo\u{g}lu~\cite{gologlu} settled the even case and Cheng and
+Hu~\cite{chenghu} settled the odd case. Among the lengths that fail APN, which come closest to full rank in
+the binary moment test? We determine all six maximizers for
+every prime \(n\ge83\) and give a uniform gap to the other lengths.
+
+\paragraph{Scope.}
+Sections~\ref{sec:full} and~\ref{sec:lifts} give the unrestricted
+dimension list and explain the two main verification methods. Sections~\ref{sec:norm}
+through~\ref{sec:formula} fix a family and allow the dimension to vary.
+We present the reductions and representative proofs here.
+Section~\ref{sec:end} gives the location of the complete proofs,
+computational certificates and verification programs.
+
+\section{Classification in 73 dimensions}\label{sec:full}
+
+Write \(K=\FF_{2^n}\), \(M=2^n-1\), and \(F_d(x)=x^d\) on \(K^*\),
+with \(F_d(0)=0\). We take exponents modulo \(M\). A function is APN
+if each equation \(F(x+a)+F(x)=b\), with \(a\ne0\), has at most two
+solutions. Substituting \(x=ay\) for a power reduces the condition to
+injectivity of
+\[
+ D_d(y)=y^d+(y+1)^d
+ \qquad\text{on the unordered pairs }\{y,y+1\}.
+\]
+Failure is equivalent to four distinct graph points summing to zero.
+Thus exchanging graph coordinates preserves APN for permutations.
+Squaring the output also preserves APN. On exponents these operations
+are inversion when defined and rotation \(d\mapsto2d\bmod M\).
+For APN powers they generate precisely the equivalence of graphs
+under affine permutations of \(K^2\) over \(\F\)~\cite{yoshiara}.
+
+We call an exponent \emph{standard} if it belongs to the closure under
+these operations of the following list~\cite{bud}. For odd
+\(n\) put \(h=(n-1)/2\) and choose \(0\le b<n\) with \(4b\equiv-1\bmod n\).
+\begin{center}
+\begin{tabular}{@{}l@{\qquad}l@{\qquad}l@{}}
+\toprule
+Family & Representative & Condition\\
+\midrule
+Gold      & \(2^i+1\) & \(\gcd(i,n)=1\)\\
+Kasami    & \(2^{2i}-2^i+1\) & \(\gcd(i,n)=1\)\\
+Welch     & \(2^h+3\) & \(n\) odd\\
+Niho      & \(2^h+2^b-1\) & \(n\) odd\\
+Inverse   & \(-1\) & \(n\) odd\\
+Dobbertin & \(1+s+s^2+s^3+s^4-2\) & \(5\mid n,\ s=2^{n/5}\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}[Unrestricted finite classification]\label{th:full}
+For each \(n\) in the following set, \(F_d\) is APN exactly when \(d\)
+is standard.
+\begin{align*}
+\mathcal D={}&\{3,4,\ldots,42\}\ \cup\ \{44,46,\ldots,80\}\\
+ &{}\cup\{84,88,92,96,100,104,108,116,120,124,132,140,148,156\}.
+\end{align*}
+Over these 73 dimensions the list contains \(128\,026\) distinct pairs
+\((n,d)\), forming \(2\,000\) rotation classes or \(1\,630\) classes
+when inversion is included.
+\end{theorem}
+
+The classical theorems give sufficiency. To prove necessity, first put
+\(g=\gcd(d,M)\). Each nonidentity \(g\)-th root of unity \(w\) yields a
+different zero \(w/(1+w)\) of \(D_d\). Hence \(g\le3\). When \(n\)
+is odd, \(3\nmid M\), so \(g=1\). When \(n\) is even, restriction to
+\(\FF_4\) forces \(3\mid d\), since either other residue gives a linear
+map there. Thus \(g=3\). More generally, restriction to every subfield
+preserves APN. These reductions lead to two different finite arguments.
+
+\subsection{Four odd dimensions}
+
+In dimensions 35 and 39 the proper nonbinary subfields have degrees
+\(5,7\) and \(3,13\), respectively. For instance, in dimension 35
+there are 25 permitted residues modulo 31 and 77 modulo 127.
+The other two factors of \(2^{35}-1\) are the primes 71 and 122921.
+The Chinese remainder theorem leaves
+\[
+  25\cdot77\cdot70\cdot122920=16\,563\,470\,000
+\]
+exponents before rotation and inversion. Prime dimensions 37 and 41
+have no subfield of intermediate degree. There the unit test alone
+precedes the symmetry reduction.
+
+\begin{table}[tb]
+\caption{Odd dimensions added to the range in~\cite{bud}. Subgroup collisions, direct collisions and standard entries partition
+the normalized list, including repeated representatives. The last column counts distinct surviving classes
+under rotation and inversion.}\label{tab:odd}
+\centering\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\) & Entries & Subgroup collisions & Direct & Standard & Classes\\
+\midrule
+35 & \(236\,624\,850\) & \(236\,534\,799\) & \(90\,023\)&28 &27\\
+37 & \(1\,848\,954\,750\) & \(1\,848\,954\,269\) &443&38 &38\\
+39 & \(127\,800\,738\) & \(127\,800\,436\) &276&26 &26\\
+41 & \(26\,815\,363\,742\) & \(26\,815\,313\,934\) &\(49\,766\)&42&42\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:odd} separates the search for collisions from their
+verification. The first pass uses pairs parametrized by a multiplicative subgroup.
+A second pass evaluates the four powers for each outstanding collision.
+The residual lists agree exactly with independent generation from the
+six formulas. In dimension 35 one Dobbertin class occurs twice.
+Expanding the distinct classes under rotation and inversion gives
+\(1\,855,\ 2\,775,\ 1\,989,\ 3\,403\) exponents, respectively.
+
+\subsection{Accounting for every unit in dimension 41}\label{sec:41}
+
+In this dimension
+\[
+ M=Pr,\qquad P=164511353,\qquad r=13367,\qquad
+ K_0=(P-1)/82=2006236 .
+\]
+Both factors are prime. Modulo \(P\), the orders of \(2\) and
+\(\beta=3^{41}\equiv17854950\) are \(41\) and \(2K_0\).
+These orders are coprime and multiply to \(P-1\). Each rotation
+orbit modulo \(P\) thus contains one power of \(\beta\).
+Inversion negates the index of this power. We take the rows
+\[
+ e=d\bmod P=\beta^k,\quad 0\le k\le K_0,\qquad
+ u=d\bmod r,\quad 1\le u\le r-1 .
+\]
+Each choice determines \(d\) uniquely modulo \(M\). The only
+repetitions occur on \(e=\pm1\), where inversion pairs \(u\) with
+\(u^{-1}\) and fixes \(u=\pm1\). The \(2\,198\,858\,730\,832\) units
+therefore represent exactly
+\[
+ (K_0+1)(r-1)-2\frac{r-3}{2}=26\,815\,350\,378
+\]
+classes. The number of entries tested is larger by \(13\,364\).
+
+\paragraph{One congruence for an entire row.}
+Let \(\gamma\) be the residue of \(X\) modulo \(X^{41}+X^3+1\).
+The checks \(\gamma^M=1\), \(\gamma^P\ne1\) and \(\gamma^r\ne1\)
+certify the field and generator. Define
+\[
+ w_j=\gamma^{r(\beta^j\bmod P)},\qquad
+ x_j=\frac{w_j}{1+w_j},\qquad
+ \gamma^{C_j}=1+w_j .
+\]
+On row \(k\), \(w_j^d=w_{j+k}\). Consequently
+\begin{equation}\label{eq:probe}
+ D_d(x_j)=\frac{1+w_{j+k}}{(1+w_j)^d}
+         =\gamma^{C_{j+k}-dC_j}.
+\end{equation}
+Inversion of \(w_j\) changes \(x_j\) to \(1+x_j\). For \(0\le j,t<K_0\)
+the pairs of \(x_j\) and \(x_t^{2^b}\), \(0\le b<41\), are disjoint
+unless \(j=t\) and \(b=0\). This follows from the two coprime orders
+and \(\beta^{K_0}=-1\).
+
+Reduce equality of the exponents in~\eqref{eq:probe} first modulo
+\(P\). The test \(C_{j+k}-eC_j\equiv2^b(C_{t+k}-eC_t)\) is independent
+of \(u\). Every match gives just one linear congruence modulo \(r\),
+\begin{equation}\label{eq:lift}
+ u(C_j-2^b C_t)\equiv C_{j+k}-2^b C_{t+k}\pmod r .
+\end{equation}
+A nonzero coefficient selects a unique residue among all \(13\,367\)
+residues, and we retain it if it is nonzero. The verifier checks
+the original congruence modulo \(M\) and disjointness of the pairs.
+Any entry lacking such a certificate passes to the direct check.
+
+\paragraph{Why a second set of inputs is necessary.}
+The two endpoint rows exhibit opposite behavior. For \(e=1\), the
+element \(z=330726179984\), in the polynomial basis with the constant
+coefficient in the low bit, satisfies \(z^P=(z+1)^P=1\). Hence
+\(D_d(z)=1=D_d(0)\) for all \(13\,366\) lifts. For \(e=-1\), take
+\(2v\equiv1-d\bmod M\). Then \(v\equiv1\bmod P\), and
+\[
+ D_d(x_j)=w_j^{-1}(1+w_j)^{1-d}=(w_j+w_j^{-1})^v .
+\]
+If \(u\ne1\), then \(\gcd(v,M)=1\). The sum \(w+w^{-1}\) determines
+the pair \(\{w,w^{-1}\}\) as the roots of a quadratic. Thus the first
+probes cannot collide on any of these lifts, even after squaring.
+Taking \(w_j\) itself as input gives a different test,
+\(D_d(w_j)=w_{j+k}+\gamma^{dC_j}\). Direct witnesses leave only
+\(d=M-1\) on the two endpoint~rows.
+
+The 123 verification intervals leave
+\(49\,808\) entries for the second pass. The
+direct witnesses exclude \(49\,766\).
+The 42 remaining entries give 83 rotation classes, hence
+\(83\cdot41=3\,403\) exponents. The distinction between entries and
+classes disappears here because no two survivors are equivalent.
+
+\section{Quadratic extensions and derivative images}\label{sec:lifts}
+
+Put \(q=2^m\). Reduction modulo \(q-1\) and \(q+1\) identifies an
+exponent modulo \(q^2-1\) with a pair \((e,t)\), since the two moduli
+are coprime. The first coordinate determines the restriction to
+\(\FF_q\). The second determines the power on the norm-one subgroup
+\(\mu_{q+1}\). Applying the \(q\)-th power to the output changes
+\((e,t)\) to \((e,-t)\).
+
+\begin{lemma}[Two halves of a derivative image]\label{lem:halves}
+Let \(I_e=D_e(\FF_q)\). If \(F_d\) is APN over \(\FF_{q^2}\), then
+\(I_e\) has \(q/2\) elements. The values of \(D_d\) on the pairs with
+\(x^q=x+1\) give exactly \(\FF_q\setminus I_e\).
+\end{lemma}
+\begin{proof}
+The map \(x\mapsto x^q+x\) is the relative trace. Each fiber over
+0 or 1 has \(q\) elements and is closed under translation by one.
+On either fiber Frobenius fixes the derivative because it preserves
+each pair. The \(q\) pairs in the two fibers have distinct values by
+APN, all in \(\FF_q\). The first fiber is \(\FF_q\) itself. \qed
+\end{proof}
+
+For \(w\) of order \(H\mid q+1\), put \(C_j=w^j+w^{-j}\). If
+\(C_j\ne0\), the input \(x=w^j/C_j\) satisfies \(x^q=x+1\), and
+\begin{equation}\label{eq:normone}
+ D_d(x)=\frac{C_{jt}}{C_j^e}\notin I_e
+ \qquad\text{whenever }F_d\text{ is APN}.
+\end{equation}
+One membership hit discards every lift with that value of \(t\bmod H\).
+We test factors of \(q+1\) separately and combine the surviving residues
+by the Chinese remainder theorem. Only a simultaneous change of sign
+is redundant. Both relative signs must be retained when combining
+two factors.
+
+\subsection{Gold restrictions and two exact membership tests}
+
+\begin{theorem}[Gold restrictions]\label{th:gold}
+Let \(m\ge2\), \(1\le i\le m/2\), and
+\(d\equiv2^u(1+2^i)\pmod{q-1}\) for some \(u\).
+Then \(F_d\) is APN on \(\FF_{q^2}\) exactly when \(\gcd(i,m)=1\)
+and \(d\) is a rotation modulo \(q^2-1\) of an entry in this list
+satisfying the indicated condition.
+\[
+ \begin{array}{ll}
+ 1+2^i & i\text{ odd},\\
+ q+2^i & m-i\text{ odd},\\
+ 5-2q & i=1,\quad m\text{ even}.
+ \end{array}
+\]
+\end{theorem}
+The last entry is Kasami. Indeed \(2^{m+1}=2q\), so
+\(2^{2(m+1)}-2^{m+1}+1\equiv5-2q\bmod(q^2-1)\).
+The next two tests address the other possible restrictions for even
+\(m\). They decide membership without constructing a set of size \(q/2\).
+
+\paragraph{Kasami.}
+Take \(s=2^i\) with \(i\) odd and coprime to \(m\), and let \(e=s^2-s+1\).
+For \(z\in\FF_q\setminus\{1\}\), put \(a=1+z\) and set
+\[
+ A(u)=\begin{pmatrix}u&u\\1&0\end{pmatrix},\qquad
+ P=A(a^{s^{m-1}})\cdots A(a^s)A(a).
+\]
+The matrix criterion is
+\begin{equation}\label{eq:kas}
+ z\in I_e\quad\Longleftrightarrow\quad
+ \ind_{\{\operatorname{tr}P=0,\ P\ne I_2\}}=m\bmod 2 .
+\end{equation}
+Here \(\operatorname{tr}\) denotes matrix trace. The determinant is
+\(\Nrm_{\FF_q/\F}(a)=1\), and raising the trace to the \(s\)-th power
+cyclically permutes the factors, so the trace is binary. For the
+product \(P_j\) of the first \(j\) factors from the right,
+\(P_{j+k}=P_k^{(s^j)}P_j\), where the power acts entrywise. Doubling
+therefore requires only \(O(\log m)\) matrix multiplications and
+applications of Frobenius powers.
+
+\paragraph{Dobbertin.}
+Now let \(q=s^5\), \(s=2^a\), \(E=1+s+s^2+s^3+s^4-2\). For \(z\ne1\)
+in \(\FF_q\), define \(X,Y,Z,R,S\) by
+\[
+ \prod\limits_{i=0}^4(T+z^{s^i})=T^5+XT^4+YT^3+ZT^2+RT+S,
+\]
+and put \(L=1+Y+XZ+Z^2\), \(C=1+Y+XZ+X^2(R+XS)\). The
+trace criterion is
+\begin{equation}\label{eq:dob}
+ z\in I_E\quad\Longleftrightarrow\quad
+ \Tr_{\FF_s/\F}\left(\frac{R+XS+(XS)^2+LC}{1+X^2 C}\right)=0 .
+\end{equation}
+The denominator is \(\Nrm_{\FF_q/\FF_s}(1+Xz)\). Its vanishing forces
+\(z\in\FF_s\), whence \(X=z\) and \(z^2=1\), contrary to \(z\ne1\).
+In both tests the omitted value \(1\) belongs to the image since
+\(D_d(0)=1\).
+
+The construction of~\eqref{eq:dob} uses the Dobbertin exponent
+\(E'=1+s^2+s^4+s^6+s^8-2\) on \(\FF_{q^2}\), which reduces to \(E\)
+modulo \(q-1\). By Lemma~\ref{lem:halves} the map
+\(x^2+x\mapsto D_{E'}(x)\) permutes \(\FF_q\). Indeed the roots of
+\(X^2+X+y\) for \(y\in\FF_q\) form precisely one of the pairs in the two
+fibers. The explicit inverse
+recovers \(y\) from the output. The absolute trace of \(y\) then
+determines whether the roots lie in \(\FF_q\). This gives a membership
+test for \(I_E\) even when all five conjugates of \(z\) coincide.
+
+\subsection{From base fields to the 33 additional even dimensions}
+
+Table~\ref{tab:even} groups the calculations by the proof used for the
+lifts. Every base dimension is smaller than its target. For instance,
+the calculation in dimension 39 supplies 51 rotation classes for
+dimension 78. Restricting also to dimensions 6 and 26 and testing the
+remaining lifts leaves 23 classes in dimension 78. These supply the
+input for dimension 156, where 47 classes remain.
+
+\begin{table}[tb]
+\caption{All even dimensions added to the range in~\cite{bud}. For
+each target \(n\) the quadratic base has dimension \(n/2\).
+Counts are summed over the targets in a row.}\label{tab:even}
+\centering\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Calculation & Target dimensions & Orbits & Exponents\\
+\midrule
+Initial even lifts & \(44,46,\ldots,60\) &181&\(9\,450\)\\
+Odd bases & 62, 66, 70,
+74, 78&130&\(9\,116\)\\
+Gold and Kasami & \(64,68,72,76,84,92,96,\) &397&\(40\,848\)\\
+ & \(108,124,132,156\) &&\\
+Six further lifts & \(80,88,104,116,120,148\)&276&\(31\,608\)\\
+Dobbertin lifts & \(100,140\)&88&\(10\,720\)\\
+\midrule
+Total & 33 dimensions &\(1\,072\)&\(101\,742\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Passing the chosen probes in~\eqref{eq:normone} leaves a necessary
+condition. In dimension 74 three extra lifts pass those probes.
+Lemma~\ref{lem:halves} supplies a second check. The sum of \(j\)-th
+powers over both halves must vanish for \(1\le j<q-1\), since the
+two halves together give the field. The
+three surviving nonstandard pairs
+\[
+ (e,t)=(5,9),\quad (262145,45812897109),\quad
+ (137438429185,45813159255)
+\]
+give sums 0 on the first half and 1 on the second for
+\(j=5,262145,131073\), respectively. Each \(j\) has two set bits,
+so the moment calculation uses only two
+unordered binary splits. The 35 remaining orbits are standard.
+
+For dimensions 80 and 120, a Dobbertin restriction occurs alongside
+Gold and Kasami restrictions. Each appears once in the six-lift row.
+The last row of Table~\ref{tab:even} counts only dimensions 100 and
+140, with 40 and 48 orbits respectively. Together with the four odd
+cases, the extension calculations give \(111\,764\) additional pairs
+\((n,d)\). The dimension index
+records each base calculation and each surviving count separately.
+
+\paragraph{Uniform exclusions for lifts.}
+For the Kasami restriction take \(q=2^m\),
+\(s=2^h\), \(e=s^2-s+1\), \(2\le h<m\), \(\gcd(h,m)=1\).
+Suppose \(d\equiv e\bmod(q-1)\) and \(jd\equiv\pm i\bmod(q+1)\)
+for coprime positive integers \(i,j\). If
+\(6(s+1)(s+2)\max(i,ej)\le\sqrt q\), then APN forces \(j=1\)
+and \(i=e\) or \(s^2+s+1\). This condition tests an entire range of
+residues as the base degree grows.
+
+For the Dobbertin restriction keep \(q=s^5\) and \(E\) as in~\eqref{eq:dob}. If
+\(d\equiv E\bmod(q-1)\), \(jd\equiv\pm i\bmod(q+1)\) with positive
+integers \(i,j\), and \(\sqrt{s}\ge420(i+2j)\), then the lift fails APN.
+The polynomial version permits
+\(i,j\) to vary with \(s\). Among lifts satisfying
+\[
+ d\equiv E\pmod{q-1},\qquad d\equiv3\pmod{s+1},\qquad
+ \gcd(d,q+1)=\gcd(3,q+1),
+\]
+it excludes a positive lower proportion as \(a\) tends to infinity
+through odd primes or through powers of two. This proportion concerns
+lifts already satisfying both subfield restrictions and the zero count.
+
+\section{Norm powers and the generalized Dobbertin sequence}\label{sec:norm}
+
+Let \(s=2^a\), \(a\ge1\), \(Q=s^k\), \(M_k=(Q-1)/(s-1)\), and
+\(N(x)=x^{M_k}=\Nrm_{\FF_Q/\FF_s}(x)\). All quotients below take the
+value zero at zero. The sequence in~\cite{bud} is
+\(M_k-2\). That paper recalls exclusions for \(k=2^\ell+2\) with
+\(\ell\ge1\) and for \(k=2,\ a>2\), and discusses \(k=3,4\).
+The next theorem gives the complete list of APN cases.
+
+\begin{theorem}[Generalized Dobbertin sequence]\label{th:sequence}
+Let \(k\ge2\). The power \(N(x)/x^2\) is APN over \(\FF_Q\) precisely
+when at least one of the following holds.
+\[
+  s=2\ \text{and }k\text{ is odd},\qquad
+  (s,k)=(4,2),\qquad k=5.
+\]
+The corresponding powers are inverse, Gold and Dobbertin, respectively.
+\end{theorem}
+
+The following estimate replaces a growing exponent by a plane cubic.
+We include the argument because it also explains the range of relative
+degrees in the more general classification.
+
+\begin{lemma}[Small multiplicative image]\label{lem:cubic}
+Put \(h=\frac{Q-1}{\gcd(Q-1,d+1)}>1\). The power \(F_d\) fails APN if
+\[
+ \sqrt Q>3+6h^2(h-1).
+\]
+If the image of \(x\mapsto x^{d+1}\) on \(\FF_Q^*\) contains four
+distinct elements summing to zero, the bound \(3+4h^3-6h^2\) suffices.
+\end{lemma}
+\begin{proof}
+Choose \(c_i\) in this image. In the first case take three equal and
+one different. In the second take the four elements in the hypothesis.
+Scale to \(c_4=1\). In the projective plane \(\sum X_i=0\) form
+\[
+ C:\quad \sum\limits_{i=1}^4 c_i\prod\limits_{j\ne i}X_j=0.
+\]
+Its boundary consists of six points \(P_{ij}\) with \(X_i=X_j=0\).
+Every coordinate line meets the cubic in three distinct simple points.
+Off the boundary singularity requires all \(c_i/X_i^2\) to agree.
+Thus the first cubic is smooth and the second has a singular point
+at \((\sqrt{c_i})_i\). In the second case a line component would have
+its four coordinate zeros in pairs. After relabeling, its coordinates
+would be \(u,\alpha u,v,\beta v\). The plane gives \(\alpha=\beta=1\),
+and the cubic gives \(c_1=c_2,\ c_3=c_4\), a contradiction. The
+normalization has genus \(g_0=1\) and \(0\), respectively.
+
+Choose \(A_i^{d+1}=c_i\) for \(i=1,2,3\). Adjoin the roots
+\(Y_i^h=X_i/(A_iX_4)\). At \(P_{12},P_{13},P_{23}\) the valuation
+vectors are \((1,1,0),(1,0,1),(0,1,1)\). Their determinant \(-2\)
+is a unit modulo \(h\). Kummer theory therefore gives a geometrically
+connected cover of degree \(h^3\). Only the six boundary points ramify,
+each with index \(h\). Tame Riemann--Hurwitz and Hasse--Weil
+\cite{stichtenoth} give the genus \(g\) of the cover and a lower bound
+for the number of rational points off the boundary,
+\[
+ 2g=2+h^3(2g_0-2)+6h^2(h-1),\qquad
+ \#C_{\rm cover}^{\circ}(\FF_Q)\ge Q+1-2g\sqrt Q-6h^2 .
+\]
+Either stated bound gives \(\sqrt Q>2g+1\) and \(\sqrt Q>6h^2\),
+so a point exists. Since the \(h\)-th powers are precisely the kernel
+of \(x\mapsto x^{d+1}\), its coordinates \(x_i=X_i/X_4\) satisfy
+\(x_i^{d+1}=c_i\). The two equations give \(\sum x_i=\sum x_i^d=0\).
+Coincidence of two inputs forces coincidence of the other two and
+would pair the \(c_i\)'s, contrary to their choice. \qed
+\end{proof}
+
+\begin{proof}[Theorem~\ref{th:sequence}]
+For \(s=2\) the norm is one off zero. Squaring preserves APN, so
+it suffices to test the inverse. Its derivative off \(0,1\) is
+\(1/(x^2+x)\), which takes the value 1 there exactly when the field
+contains \(\FF_4\). This gives the odd-degree condition. For \(s>2\), restriction to \(\FF_s\) gives
+exponent \(k-2\). For \(k=3,4,6\) this is linear. At \(k=2\) the
+restriction is constant off zero and \(s-2\) inputs give derivative
+zero. Only \(s=4\) remains, giving \(d=3\). The case \(k=5\) is
+Dobbertin's theorem~\cite{dobbertin}.
+
+For \(k\ge7\) we prove the stronger exclusion of \(N(x)^A/x\) whenever
+\(s-1\nmid A\). This includes the square root of the output of
+\(N(x)/x^2\) by taking \(2A\equiv1\bmod(s-1)\).
+Here \(h=(s-1)/\gcd(A,s-1)\le s-1\).
+For \(s\ge64\), \(\sqrt Q\ge8s^3>3+6h^2(h-1)\).
+Substitution gives the same strict inequality for \(s=4,32\), and
+for \(s=8,16\) when \(h<s-1\), since then \(h\le(s-1)/3\).
+Otherwise the image is \(\FF_s^*\). A coset of a binary plane avoiding
+zero supplies four distinct elements summing to zero. The smaller
+bounds in Lemma~\ref{lem:cubic} are \(1081\) and \(12153\), below
+\(8^{7/2}\) and \(16^{7/2}\), respectively. \qed
+\end{proof}
+
+\subsection{Arbitrary powers of the norm}
+
+Applying an output Frobenius to \(N(x)^A/x^{2^b}\) normalizes the
+denominator to \(x^2\). Write \(B\equiv2^{1-b}A\bmod(s-1)\), using
+the inverse of two modulo the odd modulus for negative powers.
+
+\begin{theorem}[Norm quotients]\label{th:quotient}
+For \(k\ge4\) the following list is necessary and sufficient for
+\(N(x)^B/x^2\) to be APN. Congruences in the right column are modulo~\(s-1\).
+\[
+\begin{array}{cl}
+ k & \text{Permitted residues}\\ \hline
+ 4 & \text{none}\\
+ 5 & B=1,\ \text{or } a\text{ odd and }(B=0\text{ or }3B=2)\\
+ \ge6 & B=0\text{ and }ak\text{ odd}
+\end{array}
+\]
+\end{theorem}
+
+For \(k\ge7\) the preceding proof gives necessity after taking
+the square root of the output. When \(k=6\),
+\(3\mid M_6\), so the exponent \(BM_6-2\) gives the identity on
+\(\FF_4\). The quartic proof first writes
+\(a=2^v u\) with \(u\) odd. Restricting to base degree \(2^v\) preserves
+the norm formula because multiplication by \(u\) permutes the indices
+modulo four. A trace comparison on even and odd binary positions and a
+specialization over \(\FF_{16}\) exclude this case.
+
+In degree five, \(M_5^2\equiv5M_5\bmod(s^5-1)\), so
+\[
+ (BM_5-2)(M_5-2)\equiv(3B-2)M_5+4\pmod{s^5-1}.
+\]
+This identifies \(3B=2\) with the inverse Dobbertin power up to
+rotation. For necessity the quintic proof constructs a
+linear system of homogeneous quintics. An irreducible member supplies
+a collision. For \(a\ge16\) the absence of such a member forces a
+common projective zero, yielding the restrictions on \(B\).
+For \(1\le a\le15\), the finite check
+accounts for \(65\,519\) residues. Subfields remove \(64\,180\),
+Lemma~\ref{lem:cubic} removes 83, and explicit collisions remove
+\(1\,227\), leaving 29~standard~cases.
+
+\paragraph{Products with a Gold power.}
+For every \(k\ge8\), \(x^{1+2^b}N(x)^A\) is APN exactly when
+\(s-1\mid A\) and \(\gcd(b,ak)=1\). The
+general estimate uses the index
+\(h=(2^n-1)/\gcd(2^n-1,d-1-2^b)\) of the subgroup on which \(F_d\)
+agrees with \(x^{1+2^b}\). When \(h>1\), the inequality
+\(n\ge8\log_2 h+42\) excludes APN. For a norm factor \(h\le s-1\),
+so this already covers \(k\ge9\) and \((k-8)a\ge42\).
+The remaining finite calculations and the
+degree-eight trace argument give the stated range.
+
+\section{Binary supports and ratios of Gold powers}\label{sec:support}
+
+\subsection{All exponents of binary weight three}
+
+\begin{theorem}[Weight three]\label{th:three}
+Let \(S\subset\mathbb Z/n\mathbb Z\) have size three and set
+\(d=\sum\limits_{j\in S}2^j\), with indices in \([0,n-1]\).
+Then \(F_d\) is APN precisely when \(n\ge5\) is odd and \(S\)
+is a translate of \(\{0,2,3\}\) or \(\{0,1,(n-1)/2\}\).
+\end{theorem}
+
+The two supports give the Kasami exponent \(13\) and the Welch exponent
+\(2^{(n-1)/2}+3\). Rotate the support to \(\{0,b,c\}\) and put
+\(y_i=y^{2^i}\). Since \(x^d=xx_bx_c\), expansion gives
+\(D_d(x)=1+\delta(x)\), where
+\(\delta(x)=x+x_b+x_c+xx_b+xx_c+x_bx_c\).
+In \(\delta(x+u)+\delta(x)+\delta(u)\) only the six mixed products
+remain. Grouping them by \(x,x_b,x_c\) gives
+\begin{equation}\label{eq:polar}
+ D_d(x+u)+D_d(x)=\delta(u)+L_u(x),\qquad
+ L_u(x)=\det\begin{pmatrix}1&u&x\\1&u_b&x_b\\1&u_c&x_c\end{pmatrix}.
+\end{equation}
+For fixed \(u\), \(L_u\) is linear over \(\F\). The pairs of \(x\) and
+\(x+u\) are distinct exactly when \(u\notin\F\). Thus in every dimension
+\(F_d\) is APN if and only if \(\delta(u)\notin\operatorname{im} L_u\)
+for every \(u\notin\F\). Equivalently, by nondegeneracy of the absolute
+trace pairing, for each such \(u\) there is a \(\lambda\) with
+\(\Tr(\lambda L_u(x))=0\) for all \(x\) and \(\Tr(\lambda\delta(u))=1\).
+
+The first two columns of the determinant show that
+\(\langle1,u\rangle_{\F}\subseteq\ker L_u\).
+The proof marks this plane and studies the action of the Galois group
+on solutions of \(L_u(x)=\delta(u)\). This yields a geometrically
+irreducible family of collisions outside the exceptional patterns.
+For composite \(n\), a multiplier used to shorten the support can
+identify positions. Recording the indices in the corresponding cyclic
+factor retains their multiplicities. The remaining cases are resolved
+by compatible restrictions to subfields and explicit finite witnesses.
+
+\subsection{A converse to the Kasami identity}
+
+In odd dimension, \(2^i+1\) is a unit modulo \(2^n-1\) for every
+index \(i\). Thus every pair \(a,b\bmod n\) defines the ratio
+\(d_{a,b}=(2^b+1)/(2^a+1)\) in the exponent ring.
+
+\begin{theorem}[Gold ratios]\label{th:ratios}
+For odd \(n\ge3\), \(F_{d_{a,b}}\) is APN precisely when at least one
+of \(a,b\) is a unit modulo \(n\) and at least one of the following
+relations holds modulo \(n\),
+\[
+ a=0,\qquad b=0,\qquad b=\pm3a,\qquad a=\pm3b .
+\]
+\end{theorem}
+
+An index zero yields a Gold power up to rotation and inversion. For
+\(b=3a\), the factorization \(T^3+1=(T+1)(T^2-T+1)\) gives Kasami.
+The signs change the result by a rotation, and interchanging \(a,b\)
+inverts it. For necessity, if either \(a+b\) or \(a-b\) has a common
+divisor \(j>1\) with \(n\), the restriction to \(\FF_{2^j}\) is a
+Frobenius power. We can therefore take both sums and differences to
+be units.
+
+The proof of Theorem~\ref{th:ratios} uses the multiset of squares of
+\[
+ W_{a,b}(\alpha,\beta)=\sum\limits_{y\in\FF_q}
+ (-1)^{\Tr_{\FF_q/\F}(\alpha y^{2^a+1}+\beta y^{2^b+1})},
+ \qquad q=2^n .
+\]
+It is unchanged under \((a,b)\mapsto(ra,rb)\) for any unit \(r\bmod n\).
+To see why this suffices, parametrize the graph of \(F_{d_{a,b}}\)
+by the two monomials. Orthogonality makes \(q^{-2}\sum\limits_{\alpha,\beta}W_{a,b}^4\)
+the number of ordered zero-sum quadruples of graph points. The three
+pairings contribute \(3q^2-2q\) after correcting for their common
+diagonal. Equality to this number is exactly APN. The invariance thus
+allows a unit index to be scaled to one, reducing the problem to the
+denominator-three classification. A separate
+argument excludes the case of two nonunit indices.
+
+\subsection{Which powers have high Walsh divisibility?}
+
+For \(n=2k+1\), the weight-divisibility method of Canteaut, Charpin
+and Dobbertin~\cite{ccd} relates the common power of two in the Walsh
+spectrum to binary weight. For a unit \(d\) and \(M=2^n-1\), put
+\[
+ \lambda_n(d)=\min\limits_{1\le u<M}
+       \bigl(\wt(u)+\wt(-du\bmod M)\bigr).
+\]
+Here weights use representatives in \([0,M-1]\).
+The condition \(\lambda_n(d)\ge k+1\) says that every
+\(W(v)=\sum\limits_x(-1)^{\Tr_{\FF_{2^n}/\F}(vx+x^d)}\) is divisible by
+\(2^{k+1}\). If the power is APN, its second and fourth moments give
+\(\sum\limits_v W(v)^2(W(v)^2-2^{n+1})=0\).
+Divisibility makes each summand nonnegative, so every value is
+\(0\) or \(\pm2^{k+1}\).
+
+The exhaustive divisibility calculation for odd
+\(19\le n\le39\) includes all units meeting the weight bound, even
+those failing APN. Up to rotation and inversion they are precisely
+the Gold ratios and five further classes. Two are Welch and Niho.
+The remaining three have representatives
+\[
+  13/3,\qquad 1+3\cdot2^{k-1},\qquad
+  2^{2a-1}-2^a+1,\qquad a=\lceil n/4\rceil .
+\]
+Each of these last three is APN precisely at \(n=5,7\) among all odd
+\(n\ge3\). The complete divisibility list has \(k(k+1)/2+5\) classes
+for odd \(19\le n\le39\), giving 195 at \(n=39\). In every odd dimension
+from 3 through 39 each APN power satisfying the divisibility bound
+is equivalent to a Gold, Kasami, Welch or Niho power.
+
+\section{How close can a single run come to full rank?}\label{sec:rank}
+
+The single-run classification~\cite{gologlu,chenghu} decides exactly
+when \(d=2^t-1\), \(2\le t<n\), is APN. The permitted length is
+\(t=2\) in even dimension. In odd dimension the list is
+\(2,(n+1)/2,n-1\). To compare the other lengths we need an invariant
+that measures failure.
+
+\subsection{A binary matrix for every exponent}
+
+Put \(q=2^n\), \(L=q/2\), \(M=q-1\). Let \(r_z\) count unordered
+input pairs giving derivative value \(z\), and define
+\(p_k=\sum\limits_z r_z z^k\) in \(\FF_q\), using \(z^0=1\) also at zero.
+The derivative commutes with squaring, so \(p_k^2=p_k\). The moments
+can be computed directly from the bits of the exponent.
+
+\begin{proposition}[Binary moment test]\label{prop:rank}
+Let \(H_d\) be the Hankel matrix with entries
+\(p_{i+j}\) for \(0\le i,j<L\). Its rank is
+\[
+ \rk_{\F}H_d=\#\{z:r_z\text{ is odd}\}.
+\]
+In particular \(F_d\) is APN if and only if \(\det H_d=1\).
+\end{proposition}
+\begin{proof}
+Remove two equal entries at a time from the list of derivative values,
+one per input pair. This preserves every moment. Let \(V\) have a row
+\((1,z,\ldots,z^{L-1})\) for each remaining value. Then
+\(H_d=V^{\mathsf T}V\). The rows are independent by Vandermonde, so
+\(V^{\mathsf T}\) is injective. The rank equals the number of remaining
+entries, and field extension preserves rank. It is \(L\) exactly when
+there were no equal entries to remove. \qed
+\end{proof}
+
+For the bit formula, put \(\rho(0)=0\) and represent \(du\bmod M\)
+in \(\{1,\ldots,M\}\) by \(\rho(u)\) for \(u>0\). For \(0<k<M\),
+split the set bits of \(k\) into two disjoint parts \(u,v\), allowing
+an empty part and counting each unordered split once. The bit \(p_k\)
+is the parity of the number of splits satisfying
+\[
+  \rho(u)\mathbin{\mathrm{OR}}\rho(v)=M,\qquad
+  (\rho(u),\rho(v))\ne(M,M).
+\]
+Indeed \(p_k=\sum\limits_x xD_d(x)^k\), since the weights \(x\) and \(x+1\)
+sum to one. In the binary expansion, pairing the two orders of a split
+leaves \(\sum\limits_x x^{\rho(u)}(x+1)^{\rho(v)}\). Summing powers selects the
+coefficient of \(x^M\), with a second contribution from \(x^{2M}\)
+only when both residues equal \(M\). This proves the rule, and
+\(p_0=L\bmod2=0\).
+
+\subsection{Moore triples and the extremal lengths}
+
+For a prime power \(q_0\) and positions \(S\subset\mathbb Z/n\mathbb Z\)
+write \(D_j(S)\) for the number of coefficient lists over
+\(\FF_{q_0^n}\) for which
+\[
+  L_S(X)=\sum\limits_{i\in S}a_i X^{q_0^i}
+\]
+has kernel dimension \(j\) over \(\FF_{q_0}\). A triple is a Moore
+exponent set if every nonzero such polynomial has nullity at most
+two. Bartoli and Zhou~\cite{bz} exclude \(\{0,i,j\}\)
+when \(0<i<j<n\), \(j\ne2i\) and \(n>4j+2\), for all \(q_0\).
+The following result removes the size condition for the binary
+classification.
+
+\begin{theorem}[Affine invariance of triples]
+For every \(q_0\), every triple \(S\), and every unit \(a\bmod n\),
+\[
+ D_j(aS+b)=D_j(S)\qquad(0\le j\le n).
+\]
+For \(q_0=2\) the Moore triples are precisely translates of
+\(\{0,a,2a\}\) with \(\gcd(a,n)\,{=}\,1\).
+\end{theorem}
+
+For four positions take \(S=\{0,2,5,13\}\) and
+\(U=8S+1=\{0,1,3,7\}\) modulo 17. Work over
+\(K=\F[T]/(T^{17}+T^3+1)\). The modulus divides \(T^{2^{17}}-T\)
+by repeated squaring and has no binary root, proving irreducibility
+since 17 is prime. First consider a nonzero linearized polynomial
+supported on a triple. Normalize two positions to \(0,1\). Reordering acts on the third by \(t\mapsto1-t\)
+and \(t\mapsto1/t\), with orbit representatives \(2,3,4\) modulo 17.
+Thus after an output Frobenius the polynomial is \(\sum\limits_{i=0}^t c_i
+\sigma^i(X)\) with \(t\le4\) and \(\sigma\) a generator of the Galois
+group. Its nullity is at most \(t\) by induction. For a nonzero root
+\(v\), substitute \(X=vY\). The coefficients now sum to zero, so the
+result is a linear combination of \(\sigma^i(\sigma(Y)+Y)\) for \(i<t\).
+The inner map has kernel \(\F\), adding at most one to the nullity.
+
+For either full support \(\{0,a,b,c\}\) in increasing order, input and
+output scaling uniquely normalize the first two coefficients to one,
+since \(\gcd(2^a-1,2^{17}-1)=1\). Write the result as
+\(X+X^{2^a}+zX^{2^b}+wX^{2^c}\). For each \(z\in K^*\), count
+how often each \(w\in K^*\) occurs as
+\[
+ w=(x+x^{2^a}+zx^{2^b})/x^{2^c},\qquad x\in K^* .
+\]
+The count is \(2^j-1\) for nullity \(j\), since it counts the nonzero
+roots. Squaring preserves counts, so it suffices to weight one \(z\)
+per Frobenius orbit by its size. Tallying pairs \((z,w)\) with \(31\),
+\(63\) or more than \(63\) nonzero roots gives \((1496,17,0)\) for \(S\)
+and \((1751,0,0)\) for \(U\). The maximum nullities are 6 and 5.
+Restoring both scalings gives \(D_6(S)=17(2^{17}-1)^2\) and
+\(D_6(U)=0\), disproving affine invariance for four positions.
+
+For prime \(n\ge7\), \(q_0=2\) and \(2\le t<n\), the rank
+\(W_t=\rk H_{2^t-1}\) has the exact expression
+\begin{equation}\label{eq:ranktriple}
+ W_t=1+\frac{1}{(2^n-1)^2}
+       \sum\limits_{j=2}^{n-1}(2^j-1)D_j(\{0,1,t\}).
+\end{equation}
+To see this, off \(\{0,1\}\) the derivative is
+\((x^{2^t}+x)/(x^2+x)\). Its fiber at \(v\) comes from the kernel of
+\(X^{2^t}+vX^2+(1+v)X\). Nullity \(j\ge2\) gives \(2^{j-1}-1\)
+nonbinary pairs, an odd number. Neither \(v=0\) nor \(v=1\) gives a
+nonbinary pair because \(n\) is prime. For each trinomial of nullity
+\(j\), mark one of its \(2^j-1\) nonzero roots and scale that root to
+one. Normalizing the leading coefficient then gives the displayed
+kernel equation. The root and leading coefficient supply
+\((2^n-1)^2\) choices in reverse. The pair \(\{0,1\}\) contributes
+the initial one in~\eqref{eq:ranktriple}.
+
+\begin{theorem}[Extremal single-run rank]
+For prime \(n\ge83\) the maximum of \(W_t\) over non-APN lengths
+is attained exactly at the residues
+\[
+  4,\quad -3,\quad 1/4,\quad -1/3,\quad 4/3,\quad 3/4
+       \pmod n .
+\]
+Their common rank exceeds that of every other non-APN length by
+more than \(2^n/10\,000\).
+\end{theorem}
+
+Reordering \(\{0,1,4\}\) and normalizing two positions in~\eqref{eq:ranktriple}
+proves the tie. For the gap, a lattice argument reduces the kernel
+counts to triples \(\{0,r,w\}\) with \(\gcd(r,w)=1\),
+\(w\le\sqrt{4n/3}\). Direct checks settle the remaining inequalities
+for primes from 83 to 251.
+
+\section{Fixed formulas with fractional Frobenius powers}\label{sec:formula}
+
+To treat exponents that vary with \(n\), fix an order
+\(\ell\ge2\), let \(\theta=2^{1/\ell}\), and take \(P,Q\in\mathbb Z[T]\)
+of degree below \(\ell\) with odd constant terms. Suppose the ratio
+\(R=P(\theta)/Q(\theta)\) is irrational. For \(\gcd(n,\ell)=1\) put
+\[
+ \rho_n=2^{[\ell^{-1}]_n},\qquad
+ d_n=P(\rho_n)/Q(\rho_n)\pmod{2^n-1},
+\]
+where the bracket is the least nonnegative residue, and require the
+denominator to be a unit. The relation \(\rho_n^\ell\equiv2\) makes
+this a specialization of \(R\). For instance \(\ell=2\) gives
+\(\rho_n=2^{(n+1)/2}\). Multiplying \(1+3\rho_n\) by \(2^{(n-1)/2}\)
+recovers the Welch exponent modulo \(2^n-1\).
+
+\subsection{A permutation criterion for a stable component}
+
+Over \(\overline{\F}\) take \(x=(x_0,\ldots,x_{\ell-1})\) with
+all \(x_i\ne0\), and extend by \(x_{i+\ell}=x_i^2\). The shift
+\(D(x)_i=x_{i+1}\) satisfies \(D^\ell(x)=x^2\) entrywise. For
+\(P=\sum p_jT^j\) put \(P_i(x)=\prod\limits_j x_{i+j}^{p_j}\) and define
+\(Q_i\) likewise. Let \(Y\) be the image torus parametrized by
+\((P_i(x),Q_i(x))_{0\le i<\ell}\). Its regular collision space consists
+of \(u,v,w\in Y\) satisfying
+\[
+ u+v=w+\mathbf1,\qquad
+ u_i^P v_i^Q+u_i^Q v_i^P\ne0 \quad(0\le i<\ell),
+\]
+with \(u,v,w,\mathbf1\) pairwise distinct. Here the superscripts label
+the two coordinates in a row. We call \(R\) \emph{stable} if \(D\)
+preserves an irreducible component of this space over \(\overline{\F}\).
+Passing to \(Y\) removes the common kernel of the parametrization and
+makes stability independent of the presentation.
+
+Let \(\Omega\) be the geometric generic fiber of the ordered secant
+map \(Y^2\to\mathbb A^{2\ell}\), \((u,v)\mapsto u+v\).
+Write \(G\) for its geometric monodromy group and \(\sigma\) for the
+permutation induced by one shift, defined up to \(G\). Let \(f(\tau)\)
+count the fixed elements of \(\Omega\) under \(\tau\).
+
+\begin{proposition}[Secant criterion]
+The number of geometric components fixed by \(D^n\) is
+\[
+ b_n=\frac1{|G|}\sum\limits_{\tau\in G\sigma^n}
+                      f(\tau)\bigl(f(\tau)-2\bigr).
+\]
+In particular, \(R\) is stable exactly when some element of \(G\sigma\)
+fixes at least four ordered secants.
+\end{proposition}
+\begin{proof}
+Two secants with the same sum that share a point are equal up to
+reversal. After scaling the fourth point to \(\mathbf1\), the generic
+collision components correspond to \(G\)-orbits on pairs of sheets
+that are neither equal nor reversals. The regularity condition makes
+the cover generically \'etale, and every such component dominates
+the target before normalization. Reversal commutes
+with the action and has no fixed sheet. Hence \(f\) is even and a
+permutation fixes \(f(f-2)\) eligible pairs. Averaging over the coset
+counts exactly the orbits preserved by the shift power. Every term is
+nonnegative and the first positive case is \(f=4\). \qed
+\end{proof}
+
+By transitivity the mean of \(f\) is one. Without a stable component
+exactly half the coset fixes two sheets and the other half fixes none.
+
+\subsection{Orders two through five and the count in arbitrary order}
+
+\begin{theorem}[Fixed irrational ratios]
+For \(2\le\ell\le5\) the ratios without a stable component are exactly
+the following, up to inversion. In the first line \(j\) is positive.
+\[
+\begin{array}{ll}
+ 1+\theta^j,\quad 1-\theta^j+\theta^{2j}
+      & \ell\nmid j,\\
+ 1+3\sqrt2 & \ell=2,4,\\
+ 1+2^{1/4}-\sqrt2 & \ell=4 .
+\end{array}
+\]
+\end{theorem}
+The rows correspond respectively to Gold and Kasami, Welch, and Niho.
+These are exceptions to stability. Whether a particular specialization
+of the first row is APN also depends on the index.
+
+For a stable ratio put \(H=\max(\|P\|_1,\|Q\|_1)\), using coefficient
+norms. The fixed point estimate gives a collision whenever
+\(n\ge\ell\) is admissible and
+\begin{equation}\label{eq:bound}
+ 2^{n/2}>\ell+1+3^{9\ell-6}(2H)^{2\ell}(4H+14)^{2\ell}.
+\end{equation}
+Thus each fixed irrational formula outside the list fails APN in
+all sufficiently large admissible dimensions for these four orders.
+
+In order three, local comparisons certified \(991\,089\) of \(993\,908\)
+nonstandard classes. The \(2\,819\) remaining classes split
+into \(1\,586\) with a vanishing weight, 565 with a vanishing link
+coefficient, 321 with a failed comparison at a full return and 347
+with two failed comparisons at a short return. The
+cubic proof handles these degeneracies, including coincident
+critical rows, for arbitrary coefficients. In order four, comparing
+two points on a contracted curve identifies the two local branches
+on a common component.
+
+For every fixed \(\ell\ge2\) the number of distinct irrational ratios
+without a stable component that admit a presentation with coefficients
+of absolute value at~most~\(B\)~is
+\[
+ O_{\ell,\varepsilon}(B^{1+\varepsilon})\quad(\varepsilon>0),
+ \qquad\text{and}\qquad O(\log(2B))\quad(2\le\ell\le5).
+\]
+The proportion of stable ratios thus tends to one. Taking \(Q=1\)
+and nonconstant \(P\) already gives order \(B^\ell\) distinct ratios
+by the power basis of \(\mathbb Q(\theta)\). This density concerns
+formulas of bounded height, independently of the choice of \(n\).
+
+\subsection{Prime intervals and exponents with a moving bit}
+
+Put
+\(L=\max(\deg P,\deg Q)+\ell\log_2 H\). Suppose neither \(R\)
+nor \(1/R\) has the Gold or Kasami form above for any positive
+\(j\), the Welch form when \(2\mid\ell\), or the Niho form when
+\(4\mid\ell\). If \(R\) lacks a stable component, then for every
+integer \(t\ge\lceil L+\ell\rceil\) some prime \(4t<p\le8t\)
+gives a nonstandard APN specialization. The
+recognition theorem rules out agreement with a
+standard power above the threshold. The
+product bound limits the product of
+admissible odd primes with a nonunit denominator or a failed APN
+test to \(2^{4L+2\ell-1}\) in the absence of stability.
+
+For prime \(n\) and \(1\le |a|,|b|\le127\) with unit denominator,
+\(a/b\bmod(2^n-1)\) is APN exactly when standard. The proof combines
+bounds and direct collisions for \(22\,940\) fraction--prime pairs from
+\(3\,318\) nonstandard representatives.
+
+For a moving bit, let \(m\ge3\) be odd, \(\gcd(n,210)=1\), and
+\(n>100\log_2(2m+4)\). For \(0\le b<n\), the power \(m+2^b\) is
+APN exactly in the following cases. At \(9b\le n\), the odd part
+of \(m+2^b\) must be Gold or Kasami with index coprime to \(n\).
+At \(9(n-b)\le n\) the same test applies to \(1+m2^{n-b}\).
+In the middle interval only \(m=3,\ b=(n-1)/2\) survives, giving
+Welch. The argument uses two of the nine residues
+\(0,b,\ldots,8b\bmod n\) at distance at most \(n/9\) to obtain a
+short relation between the bit position and the dimension.
+
+\section{Verification and the remaining problem}\label{sec:end}
+
+The repository contains the complete proofs, computational certificates
+and programs for reproducing the calculations.
+\begin{center}
+\url{https://github.com/FreemanSlaughter/Dobbertin}
+\end{center}
+The dimension index records each base field, verification directory
+and count. Its script generates the standard sets under rotation and
+inversion, removing duplicates. The following check in \texttt{dim41}
+verifies the direct witnesses and compares survivors and interval
+counts with the recorded lists.
+\begin{small}
+\begin{verbatim}
+g++ -O3 -std=c++20 final41.cpp -o final41
+./final41 unresolved.txt collisions.csv > checked.txt
+cmp checked.txt survivors.txt
+python3 -B coverage.py checked.txt | cmp - coverage.log
+python3 -B audit.py | cmp - counts.txt
+\end{verbatim}
+\end{small}
+The full replay regenerates the subgroup records that establish the
+input to this check. The verifier processes the \(214\,522\,909\,936\)
+bytes in 123 intervals, one 64-bit record per normalized entry.
+
+The first gaps are dimension 43 overall and 82 among even dimensions.
+Any APN power in dimension 82 restricts to one of the 83 rotation
+classes in dimension 41. Theorem~\ref{th:gold} settles the Gold restrictions.
+
+A general proof by rank requires a comparison for exponents with
+several runs. The fixed-formula approach must classify the exceptional
+ratios in higher orders and overcome the dependence on \(H\) and
+\(\ell\) in~\eqref{eq:bound} for arbitrary exponents.
+
+\let\doi\doiurl
+\pdfbookmark[1]{References}{bibliography}
+\begingroup
+\raggedright
+\bibliographystyle{splncs04}
+\bibliography{references}
+\endgroup
+\end{document}
