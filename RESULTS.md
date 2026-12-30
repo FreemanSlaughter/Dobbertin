@@ -42,6 +42,8 @@ The [Kasami lift theorem](kasami-lifts/) applies without fixing the dimension. P
 
 [Gold shifts](gold-shifts/) gives an exclusion uniform in the bit position. If an exponent agrees with a two-bit exponent on a multiplicative subgroup of index $h>1$ taken to be the full agreement subgroup, then $n\ge18\log_2 h+16$ rules out APN. In particular the paper classifies all products of a two-bit power and a power of a relative norm of extension degree at least 20.
 
+[Gold powers on subgroups](gold-cycles/) complements this with the bound $n\ge9\log_2 h+33$ for $h>1$. The argument uses maps whose second through fifth iterates are Frobenius. Together with a finite calculation it classifies $x^{2^b+1}N(x)^a$ in every relative degree $k\ge10$, where $n=km$ and $N$ is the norm to $\mathbb F_{2^m}$. Such a power is APN exactly when $2^m-1$ divides $a$ and $\gcd(b,n)=1$. The 1,304 collisions in dimensions 55 and 77 and four moment exclusions in 110 and 130 concern this family only.
+
 Several further results below address restricted classes. In particular, the [odd-dimensional Walsh census through 39](divisibility/) covers the almost bent powers. The [order-five theorem](fifth/) concerns the relation $\theta^5=2$ in the formula and has a formula-dependent dimension bound. Neither changes the unrestricted dimension tally.
 
 ## From the two Moore manuscripts to the current results
