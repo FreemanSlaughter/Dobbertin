@@ -73,6 +73,8 @@ The main review questions are whether the passage from one local action to an in
 * [One moving bit in every large odd degree](odd-degrees.md) extends the three tests for $m+2^b$ in [Every position of one moving bit](../../positions/) to odd $n>100\log_2(2m+4)$ for odd $m\ge3$. The proof reduces the issue to thirds of the degree, descends to three conjugate rows, and computes a local equation at an exact third. The [checks](check_odd.py) reproduce the rational bounds and compare 992 truncated expansions with the prediction.
 * [When derivative multiplicities have a Poisson limit](rank.md) corrects the proposed asymptotic ceiling in §2.1 of the note on CypherStack branch `babb-gemini/inquiries` at 7277a7c. Already $-5$ has limiting density $77/240>(1-e^{-1})/2$ by [Report IV](../../report-IV/source/negative.tex). The note proves uniform moment estimates in a growing-degree range, including an argument for negative powers beyond the Sidon hypothesis. The [checks](check_rank.py) cover the numerical constants, two local expansions and sampled exclusions of inverse runs.
 
+The [work-in-progress packages](compression/experimental/) preserve a proposed conditional cutoff of 6,282,776, exact prime-band experiments and the interrupted fixed-difference progression search. They are submitted separately for draft review and are excluded from the ready snapshot.
+
 ## Reproduction
 
 For the moving-bit and closing-polynomial results use [these checks](moving-bit/README.md) and [these experiments](closing/README.md). For the earlier work, from this directory with Python 3.10 or newer and assertions enabled, run
