@@ -1,0 +1,160 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Coverage in dimension 41}
+Write
+\[
+ M=2^{41}-1=Pr,\qquad P=164511353,\quad r=13367,\quad
+ K=(P-1)/82=2006236 .
+\]
+Here $P,r$ are prime. For a nonunit $d$, put $g=\gcd(d,M)\ge13367$.
+Each nonidentity $g$th root of unity gives a distinct zero
+of the derivative at one by setting $x/(x+1)$ equal to the root.
+Thus a nonunit $d$ cannot be APN.
+It remains to consider the $(P-1)(r-1)=2\,198\,858\,730\,832$ units.
+
+\paragraph{The rows.}
+Rotation $d\mapsto 2d$ and inversion $d\mapsto d^{-1}$ preserve
+APN. Modulo $P$ the element $\beta=3^{41}=17854950$ has order
+$2K=2^3\cdot 59\cdot8501$, coprime to the order $41$
+of $2$. All these assertions can be checked by direct powering
+and trial division. Consequently every rotation orbit of
+nonzero residues modulo $P$ contains exactly one power of
+$\beta$ with exponent in $[0,2K)$. Inverting changes that
+exponent to its negative. Use the rows
+\[
+                k=0,\ldots,K,\qquad e=\beta^k\bmod P .
+\]
+On each row keep all $13\,366$ lifts indexed by $s=1,\ldots,13366$.
+The tested exponent is
+\[
+       d=e+P\big(11629(s-e)\bmod r\big),
+\]
+since $11629P\equiv1\bmod r$. This lists $26\,815\,363\,742$
+lifts. The only repetitions up to rotation and inversion
+are on the two rows with $e=\pm1$. On each such row inversion
+identifies $s$ with $s^{-1}\bmod r$, fixing $s=\pm1$,
+so the number of distinct classes tested is
+\[
+                 26\,815\,363\,742-2\cdot6682
+                              =26\,815\,350\,378 .
+\]
+No restriction to a proper subfield of degree greater than one
+is available in this prime dimension.
+
+\paragraph{The field and the input labels.}
+Use $\gamma$ equal to the residue of $X$ modulo
+$X^{41}+X^3+1$. Checking $\gamma^M=1$,
+$\gamma^P\ne1$ and $\gamma^r\ne1$ certifies both the field
+and the generator, since the powers exhaust the nonzero words.
+Put
+\[
+             i_j=\beta^j\bmod P,\qquad
+             w_j=\gamma^{r i_j},\qquad
+             x_j=w_j/(1+w_j).
+\]
+The indices $0\le j<K$ represent all nonidentity elements of
+the order-$P$ subgroup up to squaring and inversion. Indeed
+$\beta^K=-1\bmod P$. The two operations on $w_j$ square
+$x_j$ and translate $x_j$ by one, respectively.
+Consequently for $0\le j,t<K$, $0\le b<41$, the inputs $x_j$
+and $x_t^{2^b}$ give disjoint derivative pairs unless
+$j=t$ and $b=0$. For $j=t$ this uses the odd order $41$ of
+two modulo $P$.
+
+\paragraph{Checking exponents of field elements.}
+The checker \texttt{verify41.cpp} first reads $K$ little-endian
+unsigned 64-bit words $C_j$ from the coordinate file, requiring
+$0\le C_j<M$. It verifies every identity
+$\gamma^{C_j}=1+\gamma^{r i_j}$ by field multiplication with
+two tables of powers for the low $20$ and high $21$ bits.
+The rest of the $2K$-periodic list is determined exactly by
+\[
+       C_{j+K}=C_j-r i_j\bmod M,\qquad 0\le j<K ,
+\]
+since $w_{j+K}=1/w_j$. With $D_d(x)=x^d+(1+x)^d$ one has
+\[
+         D_d(x_j)=\frac{1+w_j^d}{(1+w_j)^d}
+                           =\gamma^{C_{j+k}-d C_j}.
+\]
+In particular this value is nonzero.
+
+The binary records are in increasing row order and, within
+each row, increasing $s$. The checker takes exactly one
+little-endian unsigned 64-bit word per lift. Zero reserves
+that lift for a separate test. Every nonzero word must be
+\[
+                    j+2^{24}t+2^{48}b
+\]
+with the bounds and disjointness condition above. The checker
+verifies the congruence
+\[
+       d(C_j-2^b C_t)\equiv C_{j+k}-2^b C_{t+k}\pmod M.
+\]
+By the preceding identities this is exactly the derivative
+equality at the two inputs. The checker rejects missing or
+extra bytes in either file. Its optional row arguments describe
+a half-open interval. Consecutive disjoint intervals must cover
+$[0,K+1)$. Each lift on rows $0$ and $K$ uses a zero record
+and is checked separately.
+
+\paragraph{Direct records.}
+Each remaining collision is checked from its decimal record
+$d,x,y$ by \texttt{final41.cpp}. It requires $0\le x,y\le M$,
+checks disjointness of the pairs, and evaluates the original
+four powers by shifting and adding binary polynomials. The
+records must form an ordered subsequence of the duplicate-free
+list of exponents left by the first check. The omitted exponents
+are printed in that order for comparison against the standard
+families.
+
+For $k=0$ one pair works for all $13\,366$ lifts. Indeed,
+$C_{4389}=1029050768874$ is divisible by $r$, so
+$z=x_{4389}+1=330726179984$ and $1+z$ are both $P$th roots of unity.
+Thus $D_d(z)=1=D_d(0)$ when $d\equiv1\pmod P$.
+
+For $k=K$ there is an obstruction to finding collisions on the
+first set of inputs. Here $d\equiv-1\pmod P$. With
+$2u\equiv 1-d\pmod M$ we have $u\equiv1\pmod P$ and
+\[
+ D_d(x_j)=w_j^{-1}(1+w_j)^{1-d}=(w_j+w_j^{-1})^u.
+\]
+If $s\ne1$ then $\gcd(u,M)=1$, so this power is a permutation.
+The value $w+w^{-1}$ determines the unordered pair $\{w,1/w\}$,
+hence the derivative pair. Even including all Frobenius shifts,
+these probes cannot supply a collision for any such $s$.
+
+For pending entries on interior rows the program
+\texttt{finish41.cpp} first repeats the ratio search with labels
+interleaved from eight bands, testing each individual exponent.
+It looks for rotations of $C_{j+k}-d C_j$ modulo $M$, using
+$x_j=\gamma^{-C_{j+K}}$ to recover the inputs.
+A different probe then covers the row $k=K$ and any remaining
+interior cases. It takes the subgroup elements $w_j$ themselves
+as inputs. On any row $k$ the required formula is
+\[
+ D_d(w_j)=w_{j+k}+\gamma^{d C_j}.
+\]
+At $k=K$, write $d=aP-1$. Then
+$\gamma^{dC_j}=\gamma^{-C_j}(\gamma^P)^{a(C_j\bmod r)}$,
+so precomputed factors suffice. The program searches for equal
+derivatives up to squaring, checking every proposed match directly.
+On this row the records can also be transferred to the inverse
+exponent. If $D_d(x)=D_d(y)=v$, then $v\ne0$ and
+\[
+ D_{d^{-1}}(x^d/v)=D_{d^{-1}}(y^d/v)=v^{-d^{-1}} .
+\]
+Indeed $1+x^d/v=(x+1)^d/v$, and similarly for $y$.
+The transformation preserves disjointness since $x\mapsto x^d/v$
+is a permutation. These two endpoint rows together have
+$26\,732$ entries. Direct records exclude all except $M-1$.
+
+\paragraph{The positive list.}
+Independently, \texttt{coverage.py} constructs the Gold and
+Kasami exponents with all indices $1,\dots,40$, the Welch and
+Niho powers $2^{20}+3$, $2^{20}+2^{10}-1$, and the inverse $M-1$.
+The Dobbertin family does not apply in degree $41$.
+Closing the list under rotation and inversion gives $3403$
+residues, $83$ rotation classes and $42$ classes up to both
+operations. Exactly $42$ standard lifts occur in the row
+normalization. Only $M-1$ occurs on the two inversion-fixed
+rows. The script checks equality of the full remaining list
+as a set and rejects duplicates.

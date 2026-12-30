@@ -6,17 +6,17 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 ## Which dimensions are covered for every exponent?
 
-For a power on $\mathbb F_{2^n}$ the dimension $n$ counts binary input variables. Counting from $n=3$, the repository now covers **72 dimensions**. It covers every dimension through **40**, every even dimension through **80**, and **84, 88, 92, 96, 100, 104, 108, 116, 120, 124, 132, 140, 148 and 156**. The first gaps are **41** overall and **82** among even dimensions. The [dimension table](coverage/dimensions.csv) gives the class counts, subfield dependencies and source directories for each row. The [index script](coverage/) checks those counts against the family formulas.
+For a power on $\mathbb F_{2^n}$ the dimension $n$ counts binary input variables. Counting from $n=3$, the repository now covers **73 dimensions**. It covers every dimension through **42**, every even dimension through **80**, and **84, 88, 92, 96, 100, 104, 108, 116, 120, 124, 132, 140, 148 and 156**. The first gaps are **43** overall and **82** among even dimensions. The [dimension table](coverage/dimensions.csv) gives the class counts, subfield dependencies and source directories for each row. The [index script](coverage/) checks those counts against the family formulas.
 
-The earlier reported range contained 36 dimensions. Report II added nine and degree 35 brought the count to 46. The next 18 additions are 37, 39, the nine even dimensions from 62 through 78, and the seven isolated degrees 84, 92, 96, 108, 124, 132 and 156. The Dobbertin derivative criterion adds 100 and 140. Six further quadratic extensions add 80, 88, 104, 116, 120 and 148.
+The earlier reported range contained 36 dimensions. Report II added nine and degree 35 brought the count to 46. The next 18 additions are 37, 39, the nine even dimensions from 62 through 78, and the seven isolated degrees 84, 92, 96, 108, 124, 132 and 156. The Dobbertin derivative criterion adds 100 and 140. Six further quadratic extensions add 80, 88, 104, 116, 120 and 148. The exhaustive check of 41 brings the count to 73. Since 42 was already covered, the consecutive range now extends through 42.
 
 | Check of the full conjecture | Previously reported | Including Report II | Including 35 | Current |
 |---|---:|---:|---:|---:|
-| Largest consecutive dimension starting at 3 | 34 | 34 | 36 | 40 |
-| Largest odd dimension | 33 | 33 | 35 | 39 |
+| Largest consecutive dimension starting at 3 | 34 | 34 | 36 | 42 |
+| Largest odd dimension | 33 | 33 | 35 | 41 |
 | Largest consecutive even dimension starting at 4 | 42 | 60 | 60 | 80 |
 | Largest individual dimension | 42 | 60 | 60 | 156 |
-| Number of dimensions covered from 3 onward | 36 | 45 | 46 | 72 |
+| Number of dimensions covered from 3 onward | 36 | 45 | 46 | 73 |
 
 The earlier range was $n\le34$ together with $36,38,40,42$. Section 1 of *APN power functions and Moore exponent sets* reports this range, citing [Budaghyan et al. (2022)](https://doi.org/10.1109/TIT.2022.3147060). Page 35 of *Two families of APN exponents and one Moore code* attributes the computation to Edel and describes it as unpublished. This is the baseline reported in the supplied manuscripts. The repository now supplies independent calculations throughout that range.
 
@@ -37,6 +37,8 @@ The [quadratic projection calculation](projections/) treats every lift of every 
 In [dimension 39](dim39/), 127,800,738 normalized entries left 302 for a separate test. Direct powering eliminated 276 and the remaining 26 classes under rotation and inversion give 1,989 standard exponents. The paper also proves an exact count of subgroup collisions near the inverse power. [Dimension 78](dim78/) uses this degree-39 result and independently checks degrees 6 and 26. Its 23 standard rotation classes give the input for 156.
 
 In [prime dimension 37](dim37/), the search covers 1,848,954,530 distinct classes under rotation and inversion. Its row normalization repeats 220 classes. The checker validates 1,848,954,269 subgroup collisions and 443 direct collisions. The remaining 38 entries give 75 rotation classes and 2,775 standard exponents. No subfield classification is needed. [Dimension 74](dim74/) then uses the degree-37 result, explicit witnesses for the Welch and Niho restrictions and their inverses, and three two-bit moments for the final Gold cases. It leaves 35 standard rotation classes.
+
+In [prime dimension 41](dim41/), all 26,815,350,378 classes under rotation and inversion have been checked. The normalization repeats 13,364 entries on two endpoint rows. The verifier checks 26,815,313,934 subgroup collisions, and a separate program verifies 49,766 direct collisions. The 42 survivors give 83 rotation classes and 3,403 standard exponents. One endpoint row illustrates the need for the direct test. For all but one choice of the second residue, the subgroup inputs on that row cannot collide. Changing the inputs gives witnesses on the full row except for the inverse power.
 
 The [Dobbertin lift calculation](dobbertin-lifts/) uses an exact trace test for the derivative image and gives an explicit inverse for the associated permutation. It covers every lift from 50 to 100 and from 70 to 140, leaving 40 and 48 rotation classes respectively. For lifts restricting to a Dobbertin power, the paper also gives a polynomial fraction obstruction and excludes a positive lower proportion under two specified subfield constraints along two infinite sequences.
 

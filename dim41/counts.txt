@@ -1,0 +1,7 @@
+normalized entries 26815363742
+distinct classes 26815350378
+subgroup records 26815313934
+separate checks 49808
+direct collisions 49766
+standard entries 42
+endpoint collisions 26731
