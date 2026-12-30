@@ -44,6 +44,8 @@ The [Kasami lift theorem](kasami-lifts/) applies without fixing the dimension. P
 
 [Gold powers on subgroups](gold-cycles/) complements this with the bound $n\ge9\log_2 h+33$ for $h>1$. The argument uses maps whose second through fifth iterates are Frobenius. Together with a finite calculation it classifies $x^{2^b+1}N(x)^a$ in every relative degree $k\ge10$, where $n=km$ and $N$ is the norm to $\mathbb F_{2^m}$. Such a power is APN exactly when $2^m-1$ divides $a$ and $\gcd(b,n)=1$. The 1,304 collisions in dimensions 55 and 77 and four moment exclusions in 110 and 130 concern this family only.
 
+[Quintic norms](norm5/) classifies $x\mapsto N(x)^A/x^2$ over $\mathbb F_{s^5}$ with $s=2^a$ and $N$ the norm to $\mathbb F_s$. The APN cases are $A=1$ and, for odd $a$, also $A=0$ or $3A=2$, with congruences modulo $s-1$. These give Dobbertin, inverse and inverse Dobbertin up to rotation. The proof uses a linear system of binary quintics and explicit checks for $a\le15$. Combined with [Report II](report-II/source/norm.tex), this classifies arbitrary norm powers divided by a Frobenius power for every relative degree at least five.
+
 Several further results below address restricted classes. In particular, the [odd-dimensional Walsh census through 39](divisibility/) covers the almost bent powers. The [order-five theorem](fifth/) concerns the relation $\theta^5=2$ in the formula and has a formula-dependent dimension bound. Neither changes the unrestricted dimension tally.
 
 ## From the two Moore manuscripts to the current results

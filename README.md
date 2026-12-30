@@ -20,6 +20,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Dimension 78](dim78/dim78.pdf) | All lifts from the standard degree-39 list and two further subfield checks | [Verification and results](dim78/) |
 | [Eleven quadratic extensions](projections/projections.pdf) | A Kasami derivative image test and complete Gold and Kasami lift tables for eleven even bases | [Checks, results and dependencies](projections/) |
 | [Kasami lifts](kasami-lifts/kasami.pdf) | Restrictions on small fractions modulo the order of the norm-one group, including inverse Kasami restrictions and a positive density bound | [Proof and checks](kasami-lifts/) |
+| [Quintic norms](norm5/norm5.pdf) | Classification of every power of a quintic norm divided by a square, including the inverse Dobbertin case | [Proof and 1,227 witnesses](norm5/) |
 | [Gold powers on subgroups](gold-cycles/cycles.pdf) | Cyclic Frobenius maps, a uniform subgroup bound and classification of Gold powers multiplied by powers of relative norms in degrees at least 10 | [Proof and 1,304 witnesses](gold-cycles/) |
 | [Gold shifts](gold-shifts/shift.pdf) | Uniform exclusion for agreement with a Gold power on a large subgroup, including relative norm products in degrees at least 20 | [Proof and checks](gold-shifts/) |
 | [III](report-III/Dobbertin-III.pdf) | Rank defects in odd prime dimensions and single runs through dimension 509 | [Files and instructions](report-III/) |
