@@ -1,4 +1,4 @@
-# Dobbertin’s Conjecture on APN Power Functions Holds in 76 Dimensions
+# Dobbertin’s Conjecture on APN Power Functions Holds Through Dimension 42 and all Even Dimensions up to 80
 
 Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
