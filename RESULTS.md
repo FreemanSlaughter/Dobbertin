@@ -48,7 +48,7 @@ The [Kasami lift theorem](kasami-lifts/) applies without fixing the dimension. P
 
 [Returns to corners](gold-returns/) extends the product classification to relative degree nine and gives the additional bound $n\ge8\log_2 h+42$ for $h>1$. For the last 14,986 cases of the degree-nine calculation, 24 tests on compositions of affine maps suffice.
 
-[Quartic norms](norm4/) excludes every power of a relative norm of degree four divided by a Frobenius power. The proof also gives a trace criterion in dimension $a\ge6$. If the traces of two monomials with nonzero exponents modulo $2^a-1$ agree on the trace-one set, then the exponents are rotations or both traces vanish identically.
+[Quartic norms](norm4/) excludes every power of a relative norm of degree four divided by a Frobenius power. A [direct proof](norm4/direct.pdf) avoids finite computation. The [first proof](norm4/norm4.pdf) also gives a trace criterion in dimension $a\ge6$. If the traces of two monomials with nonzero exponents modulo $2^a-1$ agree on the trace-one set, then the exponents are rotations or both traces vanish identically.
 
 [Quintic norms](norm5/) classifies $x\mapsto N(x)^A/x^2$ over $\mathbb F_{s^5}$ with $s=2^a$ and $N$ the norm to $\mathbb F_s$. The APN cases are $A=1$ and, for odd $a$, also $A=0$ or $3A=2$, with congruences modulo $s-1$. These give Dobbertin, inverse and inverse Dobbertin up to rotation. The proof uses a linear system of binary quintics and explicit checks for $a\le15$. Combined with the quartic result and [Report II](report-II/source/norm.tex), this classifies arbitrary norm powers divided by a Frobenius power for every relative degree at least four.
 

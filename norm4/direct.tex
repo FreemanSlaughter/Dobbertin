@@ -1,0 +1,293 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+\title{A direct exclusion for quartic norm powers}
+\author{Freeman Slaughter\\University of South Florida\\\texttt{fslaughter@usf.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We give a computation-free proof of the quartic norm exclusion.
+Passing to the largest power-of-two divisor of the base dimension
+allows a trace test over $\F_4$. Comparing even and odd positions
+in a cyclic binary word then forces a rotation. A specialization
+over $\F_{16}$ and two point counts exclude the remaining cases.
+\end{abstract}
+
+\begin{theorem}
+For $s=2^a$, $a\ge1$, let $\Nm$ be the norm from $\F_{s^4}$
+to $\F_s$. No function $\Nm(x)^A/x^{2^b}$ on nonzero elements,
+extended by zero, is almost perfect nonlinear (APN).
+\end{theorem}
+Applying a Frobenius to the output reduces to
+$d=A(1+s+s^2+s^3)-1$. If $a=mn$ with $m$ a power of two and
+$n$ odd, the restriction to $\F_{2^{4m}}$ has the same formula
+with $s$ replaced by $2^m$, since multiplication by $n$ permutes
+the residues modulo four. As APN passes to restrictions, assume
+$a$ is a power of two.
+
+APN here means the derivative $D_d(x)=x^d+(x+1)^d$ is injective
+on the pairs $\{x,x+1\}$, by scaling. Restriction to $\F_4$
+forces $3\mid d$, ruling out $a=1$ and giving $A\equiv1\bmod3$
+otherwise. Take $A$ modulo $s-1$.
+
+For $A=1$ remove the output Frobenius from $d=s(1+s+s^2)$ and
+write $g(x)=x^{1+s+s^2}$. With $y=x+x^{s^2}$, the change in
+$g(x)+g(x+1)$ on translating $x$ by $v\in\F_{s^2}$ is
+$v^2+yv+(1+y)v^s$. Choose $v\notin\F_s$ and take
+$y=(v^2+v^s)/(v+v^s)$ using surjectivity of relative trace.
+This gives disjoint pairs with equal derivative.
+Thus $A\ne1$, disposing also of $a=2$, and we may take $a\ge4$.
+
+\section{A trace test}
+Write $K=\F_s$, $L=\F_{s^2}$ and $Q=s^2$. Use $\Tr$ for the
+absolute trace on the field indicated by the argument.
+On pairs $x^Q=x+1$, $z=x(x+1)$ ranges over the trace-one
+elements of $L$ and
+\[
+                 D_d(x)=H_A(z),\qquad H_A(z)=z^{A(s+1)-1}.
+\]
+The $Q/2$ distinct outputs force $H_A$ to permute $L^*$,
+since a proper subgroup has size at most $(Q-1)/3$.
+In particular $J=2A-1$ is a unit modulo $s-1$.
+Set $c=A/J\bmod(s-1)$, so $J(2c-1)=1\bmod(s-1)$ and
+$c\equiv J\equiv1\bmod3$. We have $H_c=H_A^{-1}$, by
+$(s+1)^2\equiv2(s+1)\bmod(Q-1)$. The restriction of $d$ to
+$L$ has exponent $e=2A(s+1)-1$. Thus whenever $y\in L$,
+$D=D_e(y)\ne0$, disjointness of the input pairs requires
+\[
+                       \Tr_{L/\F_2}(H_c(D))=0.
+\]
+
+Take $u\in K\setminus\{0,1\}$ with $u^J=u$ and $(u+1)^J=u+1$,
+and put $r=u^2+u$. For $v\in K$, $v\ne1$, suppose
+\[
+              \Tr_{K/\F_2}\left(\frac{\sqrt r}{v+1}\right)=1.
+\]
+This is equivalent to $\Tr_{K/\F_2}(uv/(v+1)^2)=1$ since
+$\sqrt r=u+\sqrt u$. Thus $v\ne0$ and a root $y$ of
+$Y^2+(v+1)Y+uv$ lies in $L\setminus K$. The norms of $y,y+1$
+to $K$ are $uv,(u+1)v$. Since $y^e=y^s\Nm_{L/K}(y)^J$,
+\[
+              D=v^J(y^s+u+1)\ne0,\qquad
+              \Nm_{L/K}(D)=v^{2J}(v+r).
+\]
+Taking the relative trace of $H_c(D)=D^s\Nm_{L/K}(D)^{c-1}$,
+we obtain the implication with traces from $K$
+\begin{equation}\label{test}
+ \Tr\left(\frac{\sqrt r}{v+1}\right)=1
+       \ \Longrightarrow\
+           \Tr\big(v(v+1)(v+r)^{c-1}\big)=0 .
+\end{equation}
+
+For $u\in\F_4\setminus\F_2$ the hypotheses hold and $r=1$.
+With $X=1/(v+1)$ this gives
+\begin{equation}\label{hyp}
+       \Tr(X^{-c}+X^{-c-1})=0
+           \qquad\text{whenever }\Tr(X)=1.
+\end{equation}
+
+\section{Comparing even and odd positions}
+\begin{lemma}
+Suppose $a\ge4$ is a power of two and $c\equiv1\bmod3$ satisfies
+\eqref{hyp}. Then $(2^j-1)c=1\bmod(s-1)$ for some odd $1\le j<a$.
+\end{lemma}
+\begin{proof}
+Put $h=(c+1)/2\bmod(s-1)$, so $c\equiv h\equiv1\bmod3$.
+Write $T=\Tr_{K/\F_4}$.
+By invariance under squaring we may replace $X^{-c-1}$ by $X^{-h}$
+in~\eqref{hyp}. If $T(X)\ne0$, two distinct $\alpha\in\F_4^*$
+satisfy $\Tr(\alpha X)=1$. Substitution gives
+$\Tr_{\F_4/\F_2}(\alpha^{-1}T(X^{-c}+X^{-h}))=0$
+for both. Only one nonzero element of $\F_4$ has trace zero, so
+\[
+          T(X^{-c}+X^{-h})\, T(X)^{2^\epsilon}=0
+             \quad(X\in K^*,\ \epsilon=0,1).
+\]
+This is a polynomial identity modulo $X^{s-1}-1$ for each $\epsilon$.
+
+Regard $c,h$ as nonempty proper bit sets $G,H$ in
+$\mathbb Z/a\mathbb Z$, represented between $1$ and $s-2$.
+The zero positions of the exponent $-c$ are precisely $G$,
+and likewise for $-h$. In the first factor each set occurs with
+all even shifts. If a set is invariant under a nonidentity even
+shift then every shift occurs an even number of times, since $a$
+is a power of two. Omit such an orbit. They cannot both be omitted,
+since both sets would be invariant under the shift $a/2$, forcing
+$2^{a/2}+1$ to divide both $c$ and $2h=c+1$ modulo $s-1$.
+If $G,H$ already differ by an even shift then $h=2^{2i}c$ and
+the conclusion follows with $j=2i+1$.
+
+Assume henceforth that the remaining orbits are distinct.
+The second factor adds a single bit at every position of parity
+$\epsilon$. For a zero set $S$, addition at $i\in S$ deletes
+$i$ from $S$. Addition at a one position carries forward to the
+next zero, deleting that zero and inserting all positions traversed
+before reaching it. The rule is cyclic by reduction modulo $s-1$.
+The all-ones exponent represents zero and is recorded by the empty
+set. In each product every resulting set must occur an even number
+of times.
+
+\paragraph{Deletions.}
+Consider a remaining set $S$ of smallest size $\ell$. Each deletion
+$S\setminus\{i\}$ must be matched by a deletion from a different
+shifted set of size $\ell$, since carries leave size at least $\ell$.
+If the two original sets have different counts of even and odd
+positions, their deletions in a fixed product cannot match across
+orbits. A match within one orbit means that $S$ and an even
+translate differ by moving a single bit within one parity, so
+the shift fixes the other parity component.
+
+If all deletions of $S$ must match within its orbit then $S$ is
+supported on one parity. Otherwise deleting an even bit and an odd
+bit in turn gives a nonidentity even shift fixing each of the two
+components. Each shift generates a group containing the shift
+$a/2$, so $S$ itself would be fixed by $a/2$.
+
+\paragraph{Equal sizes.}
+If both orbits remain and $|G|=|H|$, $c$ must be odd with a single
+trailing one. Indeed for even $c$ the set $H$ adds one bit after
+shifting, and for odd $c$ adding one replaces the trailing ones
+by one bit. Thus both $G,H$ contain zero, and the other bits of
+$H$ are the other bits of $G$ shifted down by one.
+If the parity counts differ, both sets must be supported on the
+even positions, impossible with any other bits. Otherwise their
+counts of even and odd positions are $k+1,k$ for some $k\ge1$,
+since $k=0$ gives identical sets.
+
+Delete bits in the component of even cardinality, which contains
+at least two bits. The other component, of odd cardinality, admits
+no nonidentity even period, since each orbit of such a shift has
+even size. Thus all these deletions of $G$ must match deletions
+of the same even translate of $H$, uniquely specified by the
+unchanged component. Taking the union of two deletions shows
+that this translate is $G$, a contradiction.
+
+\paragraph{Different sizes or a single orbit.}
+The sole smallest orbit now has a representative $S$ supported
+on one parity $p$. Use $\epsilon=1-p$. For each $i\in S$,
+addition at $i-1$ produces the size-$\ell$ set
+\[
+                    (S\setminus\{i\})\cup\{i-1\}.
+\]
+This outcome determines $S$ uniquely by its sole bit of parity
+$1-p$. It cannot cancel within its orbit. Hence another orbit must
+remain, with size $\ell+1$ and parity counts $\ell-1$ on $p$ and
+two on $1-p$, since it must yield this set by deletion.
+
+If $c$ is even then $S=G$ and $H$ consists of $G$ shifted down by
+one together with $a-1$. If $p=0$ the counts force $\ell=1$.
+Write $G=\{b\}$, $H=\{b-1,a-1\}$, both positions of $H$ odd.
+Take $\epsilon=0$. Adding at $b-2$ to the exponent with zero set
+$G$ gives the consecutive pair $\{b-2,b-1\}$. It occurs once
+from that orbit, since a size-two outcome requires a carry of
+length two and the consecutive pair determines $b$. From the
+other orbit a size-two outcome must use a carry of length one,
+leaving an even position immediately before the removed odd bit,
+so cannot contain that even position and its successor.
+
+The only remaining case with even $c$ has $p=1$ and $\ell=2$.
+Write $G=\{b,d\}$ with $b,d$ odd. Then $H=\{b-1,d-1,a-1\}$.
+For $\epsilon=0$ compare outcomes of size two by subtracting the
+odd position from the even one modulo $a$. This difference
+determines the orbit under even shifts, each pair having trivial
+even stabilizer. The two carries from $G$ and the two deletions
+from $H$ must therefore give the same multiset of differences,
+\[
+                    \{b-1-d,d-1-b\}=\{b,d\}.
+\]
+One matching gives $b=d=-1$. The other gives $b=2d+1$ and
+$d=2b+1$, again $b=d=-1$ since $3$ is a unit modulo $a$.
+
+Finally if $c$ is odd, the size difference one forces two trailing
+ones. Now $S=H$ contains position $1$, and $G$ has positions
+$0,1$ together with the other bits of $H$ shifted up one.
+Thus $p=1$, $\ell=2$ and $H=\{1,d\}$, $G=\{0,1,d+1\}$.
+The same comparison gives $\{-d,d-2\}=\{-1,d\}$.
+This requires $d=1$ or $2d=0$ modulo $a$, impossible for a
+distinct odd $d$ and $4\mid a$. This finishes the lemma.
+\end{proof}
+
+\section{Excluding the rotations}
+The lemma and $c=A/(2A-1)$ give
+\[
+           (2^j-1)c=1,\qquad (3-2^j)A=1\pmod{s-1}.
+\]
+As $5\mid s-1$, $j\equiv3\bmod4$ is impossible.
+Thus $j\equiv1\bmod4$, and reducing modulo $15$ gives
+$A\equiv J\equiv c\equiv1\bmod15$. Since $j=1$ gives the
+excluded $A=1$, we have $a\ge8$, so $s\ge256$.
+
+Now choose $u\in\F_{16}\setminus\F_4$. The hypotheses for
+\eqref{test} hold and $r=u^2+u\notin\{0,1\}$. Put
+$\delta=r^2+r$, $\beta=1+r$, $Y=v+r$.
+Since $2^j c=c+1\bmod(s-1)$, the terms $Y^{c+1}$ and $Y^c$
+have equal absolute trace. Thus~\eqref{test} gives
+\[
+       f(Y):=\Tr(\delta Y^{c-1})=0
+           \quad\text{if}\quad
+             \Tr\left(\frac{\sqrt r}{Y+\beta}\right)=1 .
+\]
+We bound the number $W$ of $Y\in K$ with $f(Y)=1$ in two ways.
+
+\paragraph{Upper bound.}
+For $\omega$ of order three, $f(\omega Y)=f(Y)$.
+Hence the three traces of $\sqrt r/(\omega^i Y+\beta)$,
+$i=0,1,2$, must all vanish when $f(Y)=1$.
+The three poles themselves have $f(Y)=0$, since $15\mid c-1$
+and $\Tr(\delta)=0$. Use the additive character
+$\chi(z)=(-1)^{\Tr(z)}$ and expand the product of the three
+indicators $(1+\chi)/2$ away from these poles.
+A nonempty sum of $k$ of the rational functions has $k$ distinct
+simple poles, so its Artin--Schreier curve is geometrically
+irreducible of genus $k-1$. The character sum over the projective
+line off its poles is at most $2(k-1)\sqrt s$ by Hasse--Weil,
+since each rational pole has one point above it.
+Removing infinity, whose character is $1$, and the other $3-k$
+poles leaves an upper bound $2(k-1)\sqrt s-1+(3-k)$.
+Therefore
+\[
+                 W\le\frac{s-1+10\sqrt s}{8}.
+\]
+
+\paragraph{Lower bound.}
+The maps $Y^{c-1}$ and $Y^g$ have the same value distribution,
+where
+\[
+           g=\gcd(c-1,s-1)=\gcd(2^j-2,s-1)
+                =2^{\gcd(j-1,a)}-1 .
+\]
+The first equality of gcds follows by multiplying $c-1$ by
+the unit $2^j-1$. Since $a$ is a power of two and $1<j<a$,
+either $g<s^{1/4}$ or $g=\sqrt s-1$.
+In the first case the Artin--Schreier curve for $\delta Y^g$
+has one pole of odd order $g$, hence genus $(g-1)/2$.
+It gives $|s-2W|\le(g-1)\sqrt s$.
+
+In the second case write $t=\sqrt s$. Then $Y^{t-1}$ on $K^*$
+covers the subgroup of order $t+1$ with multiplicity $t-1$.
+Since $\delta\in\F_{16}\subseteq\F_t$, the absolute trace at
+$\delta z$ on this subgroup is the absolute trace from $\F_t$
+of $\delta(z+z^{-1})$. Parameterize the subgroup by
+$z=(x+\lambda)/(x+\lambda^t)$ with $x\in\mathbb P^1(\F_t)$
+and $\lambda\in K\setminus\F_t$. This fractional linear map is
+injective and has the required image by cardinality.
+The function $\delta(z+z^{-1})$ of $x$ is defined over $\F_t$
+and has two simple conjugate poles, neither rational.
+The genus-one bound over $\F_t$ gives
+$|s-2W-1|\le2(t-1)\sqrt t$, with the $1$ accounting for $Y=0$.
+
+Thus in both cases
+\[
+           W\ge\frac{s-1-2s^{3/4}}2
+              >\frac{s-1+10\sqrt s}{8}\qquad(s\ge256).
+\]
+This contradiction proves the theorem.\hfill$\square$
+\end{document}

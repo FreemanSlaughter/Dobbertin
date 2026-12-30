@@ -2,11 +2,13 @@
 
 Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
-[Proof](norm4.pdf) · [Main source](norm4.tex) · [Trace lemma](rotation.tex) · [376 collisions](small.txt)
+[Direct proof](direct.pdf) · [Direct source](direct.tex) · [Proof with the general trace lemma](norm4.pdf) · [Main source](norm4.tex) · [Trace lemma](rotation.tex) · [376 collisions](small.txt)
 
 Let $s=2^a$ and let $N$ be the norm from the field of order $s^4$ to the field of order $s$. The draft proves that **no** map $N(x)^A/x^{2^b}$ on nonzero elements, extended by zero, is APN. Together with the [quintic case](../norm5/) and [Report II](../report-II/source/norm.tex), this classifies powers of relative norms divided by Frobenius powers for every relative degree at least four.
 
-The argument uses a separate fact about absolute trace. For $a\ge6$, if two monomials of nonzero exponent modulo $2^a-1$ have equal traces on the trace-one set, their exponents differ by rotation or both traces vanish identically. The proof converts cancellation in a polynomial product to a graph with diameter at most two. This leaves only a family indexed by a rotation. Three simultaneous trace conditions and the symmetry under inversion give incompatible point counts for that family.
+The [direct proof](direct.pdf) avoids finite computations. It restricts the base dimension to its largest power-of-two divisor and compares the even and odd positions of two binary words. A specialization over the field of 16 elements then gives the point-count contradiction.
+
+The [first proof](norm4.pdf) uses a separate fact about absolute trace. For $a\ge6$, if two monomials of nonzero exponent modulo $2^a-1$ have equal traces on the trace-one set, their exponents differ by rotation or both traces vanish identically. The proof converts cancellation in a polynomial product to a graph with diameter at most two. This leaves only a family indexed by a rotation. Three simultaneous trace conditions and the symmetry under inversion give incompatible point counts for that family.
 
 ## Verification
 
@@ -24,4 +26,4 @@ The first Python script regenerates every collision needed for the norm theorem 
 
 The second script compares reduced trace polynomials in dimensions 6 through 39 for the finite part of the trace lemma. Each line of [cycle.log](cycle.log) gives the dimension, the number of candidate orbits with nonzero trace, and the number of distinct products with the absolute trace polynomial. The paper proves why all other orbits can be omitted.
 
-To build the paper, run `pdflatex -halt-on-error norm4.tex` twice.
+To build the papers, run `pdflatex -halt-on-error norm4.tex` and `pdflatex -halt-on-error direct.tex` twice each.
