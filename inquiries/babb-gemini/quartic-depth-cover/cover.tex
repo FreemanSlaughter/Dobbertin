@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Prime degrees from 1231}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Prime degrees from 1231}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+
+\newcommand{\MV}{\operatorname{MV}}
+\begin{document}
+{\huge\bfseries\color{ink} Prime degrees from 1231\par}
+\vspace{5pt}
+{\large\color{teal} A finite application of the characteristic-cycle estimate\par}
+\vspace{8pt}
+
+For a set $S\subset\Z/n$ of four positions put $d_S=\sum_{i\in S}2^i$
+using representatives in $[0,n-1]$. Call $S$ APN if $x^{d_S}$ is
+almost perfect nonlinear on $\F_{2^n}$. Equivalently, the derivative
+$x^{d_S}+(x+1)^{d_S}$ is injective on pairs $\{x,x+1\}$, by
+scaling the input difference.
+
+\begin{theorem}\label{main}
+For every prime $p\ge1231$ and integer $j\ge0$, the APN supports of
+size four in degree $n=2^j p$ are precisely the translates of
+$\{0,3,4,5\}$.
+\end{theorem}
+
+By~\cite[Theorem 1]{prior} the remaining prime degrees are
+\[
+     1231,\ 1237,\ 1249,\ 1259,\ 1277,\ 1279,\ 1283,\ 1289 .
+\]
+The quadratic lift theorem~\cite[Theorem 1]{lift} then applies
+successively. We describe the finite cover and all its exact
+comparisons for these eight primes.
+
+\section{Compressions and tests}
+
+A compression of $S$ in prime degree $p$ consists of
+$1\le e<p$, $U=\{0,a,b,s\}$ with $0<a<b<s$,
+$\gcd(e,a,b,s)=1$, and $S$ a translate of $U/e$ modulo $p$.
+Translation applies Frobenius to the output.
+
+Write $Z=\sum_{u\in U}2^{u/e}$.
+Theorem 2 of~\cite{dyadic} settles the support if
+\begin{equation}\label{uni}
+                  23e/16+4e\log_2 Z<p .
+\end{equation}
+Only $e=1$ and $U=\{0,3,4,5\}$ can be APN in this test.
+For other tests we use the gap of length greater than $3p/4$
+in the multiples $eS$ to fix the translation giving $U$.
+The gap, the compression conditions and the absence of the
+exception above are verified in the certificates.
+
+We also use the scalar fourth moment from~\cite[Section 3]{dyadic}.
+Group positions by common residue modulo $e$, and for each group
+$g$ take $P_g=\sum_{u\in g}2^{u/e}/Z$. Pad by zeros to length four.
+For $k\in\{0,\ldots,4\}^4$ put
+\[
+ v_k=[y^k]\left(
+        \sum_{\substack{l\in\{0,1,2\}^4\\|l|\ge1}}
+                  \frac{|l|!}{\prod_j l_j!} y^l \right)^2,
+\quad \mu_0=1,\quad \mu_j=\frac{2^j-2^{-j}}{2j\cdot0.693}\quad(j\ne0).
+\]
+For some $t>0$ the sufficient comparison is
+\begin{equation}\label{scalar}
+   \left(Z^8\sum_{k:v_k>0}v_k^2\mu_{|k|-4}t^{2|k|-8}P^{2k}
+                                                    \right)^e< 2^{2p}.
+\end{equation}
+
+For the other tests take $e\ge2$ and $U$ of distinct residues
+modulo $e$. Put $w_{iu}=2^{\lfloor(i+u)/e\rfloor}$, $h_i=w_{ia}$
+and $W_i=\sum_{u\in U}w_{iu}z_{i+u}$, reading subscripts modulo
+$e$. By~\cite[Corollary 2]{depth} we need the strict inequality
+\begin{equation}\label{coeff}
+  B^2<2^p,\qquad
+  B=[z_0^2\cdots z_{e-1}^2]\prod_{i=0}^{e-1}
+                         \left(W_i+\frac{W_i^2}{1-W_i/h_i}\right).
+\end{equation}
+\section{A cover for eight prime degrees}
+
+Represent a translated support by $\sigma(0,x,y,z)$ with
+$\sigma=\pm1$ and
+\[
+             0<x<y<z,\qquad
+       \max(x,y-x,z-y)\le p-z,\qquad x+y\le z .
+\]
+Choose a largest circular gap to be last and order its two
+neighbors by reading in the appropriate direction. We check
+both signs separately.
+
+Use the subdivision and interval test in~\cite[Section 4]{dyadic}.
+For the benefit of reproducibility we specify the parameters
+and comparisons. Subdivide the unit cube for $(x,y,z)/p$ into
+dyadic cubes. At side $1/N$ use $M=2N$, $P=1231$.
+For each multiplier with $8h<M$ and $1\le h\le200$ reduce the center times $Mh$
+to signed centered residues modulo $M$, then apply the chosen
+sign. Give each coordinate radius $h$ and include zero with
+radius zero. Write $D_1,D_2,D_3$ for the largest three upper
+endpoints minus the least lower endpoint and put $D_0=0$.
+At an exact point use $P=M=p$, the point in place of the center
+and all radii zero, allowing all $1\le h\le200$. Discard a sign if
+\[
+             \sum_{i=0}^3 2^{P D_i/(Mh)}
+                            < 2^{(16P-23h)/(64h)} .
+\]
+Indeed these distances bound the actual ordered lifted distances,
+and the same inequality for them at $P=p$ follows by monotonicity
+of the $\ell^P$ norm. Dividing $h$ and the resulting numerators by
+their common gcd gives a compression satisfying
+\cite[Theorem 2]{dyadic}. This decides the support, including
+the Kasami exception when it occurs.
+
+The verifier uses the upward-rounded table of~\cite[Section 4]{dyadic}
+with $4096$ entries per unit and denominator $2^{40}$.
+It eliminates boxes outside the chamber by the inequalities there,
+using all eight children of each surviving cube. At depth eleven,
+$2048>p$ gives at most one positive numerator per coordinate
+for each prime. No positive numerator less than $p$ lies on a
+dyadic boundary. The counts in \path{cover.csv} and the sets of
+remaining signed points are recomputed by the verifier.
+
+\[
+\begin{array}{lr}
+\toprule
+\text{Cubes visited}&12\,052\,649\\
+\text{Exact chamber points tested}&3\,443\,811\\
+\text{Signed points remaining}&101\,753\\
+\midrule
+\text{Scalar fourth moments}&95\,802\\
+\text{Single vertices}&5\,927\\
+\text{Paths}&22\\
+\text{Prior exclusions in degree 1289}&2\\
+\bottomrule
+\end{array}
+\]
+
+In \path{moments.csv.gz} the last two fields are $e,16t$
+for~\eqref{scalar}. The checker encloses each $2^{u/e}$ by
+pulling out the integral part of the exponent and bounding
+the remaining power between consecutive multiples of $2^{-32}$
+by integer powers. It substitutes upper bounds in the numerators
+and lower bounds in the denominators. It then rounds the full
+base upwards to an integer before testing the strict inequality.
+The two previously certified supports are $\{0,370,483,867\}$
+and $\{0,13,264,367\}$ from~\cite[Section 5]{depth}.
+
+\section{Matrix certificates}
+
+Use the directed graph of~\cite[Section 5]{depth} and the
+path method of~\cite[Section 3]{prior}. We include the details
+to specify how to read \path{bases.csv.gz}.
+Work on $\Z/e$ with central variable $z_{i+s}$ at vertex $i$.
+For $u=b,a,0$ in this order send an edge from $i$ to
+$i-d_u$, where $d_u=s-u\bmod e$. Every index on an edge
+ranges over $0,1,2$. At $i$ let $k$ be two minus the sum of the
+three incoming indices, and form $\alpha=(k,r_b,r_a,r_0)$
+from the outgoing indices $r_u$. Take tensor entry zero
+if $k<0$ or $m=\sum_j\alpha_j=0$, and otherwise take
+\[
+           \frac{m!}{\prod_j\alpha_j!}\,
+           h_i^{-\max(0,m-2)}
+           w_{is}^k w_{ib}^{r_b} w_{ia}^{r_a}.
+\]
+This is integral since $r_0\le2$. It is the coefficient
+specified by $\alpha$ in the row of~\eqref{coeff}. The sum
+of the products over all edge assignments is precisely $B$,
+since each vertex imposes exponent two on its central variable.
+With classes field zero, take every vertex as a separate group.
+In the other cases use the paths of~\cite[Section 5]{paths}
+in the direction $-d_b$. More explicitly let $g=\gcd(e,d_b)$,
+$N=e/g$ and take each cycle $i-jd_b$ for $0\le i<g$ and
+$0\le j<N$. Set $L$ equal to the minimum of $\lfloor N/2\rfloor$
+and the circular distances along the cycle from a vertex to its
+neighbors in directions $-d_a,-d_0$ when on this same cycle.
+Split the cycle into $m=\lceil N/L\rceil$ consecutive groups
+with boundaries $\lfloor jN/m\rfloor$ for $0\le j\le m$.
+Every group has at most $L$ vertices so the only internal edges
+are the consecutive ones on its path. The checker also verifies
+this directly.
+
+The final field contains $3\times3$ integer matrices in row
+order. For single vertices use one matrix $G$ per edge type,
+in the order $b,a,0$.
+For paths, read $c$ matrices per type with $c$ the positive
+classes field. On an external edge from $i$ of type $u$
+choose that type's matrix at zero-based index $\lfloor ci/e\rfloor$.
+With $k$ the scale field set
+\[
+            H=2^{12+k},\qquad
+            R=\left\lfloor 2^{12+((i+u)\bmod e)/e}\right\rfloor .
+\]
+Multiply its columns by $H^2,HR,R^2$ respectively to obtain $G$.
+
+At each external edge multiply the outgoing column of entries by
+$G$ and the incoming one by $\operatorname{adj}(G)^{\mathsf t}$.
+The sum over this edge now introduces a factor $\det G$, nonzero
+in every test. Inside a group $J$, sum the product of transformed
+entries over internal indices. Write $N_J$ for the sum of squares
+of the resulting array. Then
+\[
+                  B^2\prod_G(\det G)^2\le\prod_J N_J
+\]
+with one matrix factor per external edge. In fact every remaining
+index belongs to exactly two distinct groups, so Cauchy--Schwarz
+in this index replaces their two factors by their square norms
+in the index followed by square roots. Repetition gives the
+displayed inequality, also for parallel edges.
+
+To compute $N_J$, first apply all transforms off the type $b$ path.
+At each vertex this gives $3\times3$ matrices $M$ indexed by the
+remaining external states, with incoming type $b$ first. Writing
+$R_0$ for the transform on the last outgoing type $b$ index,
+start with $P=R_0^{\mathsf t}R_0$. Move backwards along the group,
+replacing $P$ by $\sum_M M P M^{\mathsf t}$ at each vertex.
+For the first incoming transform $L_0$ take
+$\operatorname{tr}(L_0 P L_0^{\mathsf t})$ at the end.
+Expanding this product performs exactly the square and sum.
+This includes a group of length one. In the single-vertex tests
+one calculation per distinct weight tuple suffices.
+
+The smallest values of
+$\left\lfloor 10^6\,2^p\prod_G(\det G)^2/\prod_J N_J\right\rfloor$
+are $2\,079\,718$ for single-vertex groups and $2\,089\,825$ for
+paths. The comparisons use only integers.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The last two inequalities give~\eqref{coeff} in every matrix
+certificate. The verifier proves that the chamber, the scalar
+and matrix tests, and the two individual exclusions cover
+all signed points. The only possible APN cases are Kasami
+translates, which are APN since $3\nmid p$. The initial
+reduction gives the result.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{depth} \emph{A characteristic-cycle estimate for four positions},
+\path{quartic-depth/depth.tex}.
+\bibitem{prior} \emph{Prime degrees from 1291},
+\path{quartic-prime-cover/cover.tex}.
+\bibitem{dyadic} \emph{Fourth moments for four positions},
+\path{quartic-dyadic/dyadic.tex}.
+\bibitem{paths} \emph{Path bounds for four positions},
+\path{quartic-prime-sharpening/sharpen.tex}.
+\bibitem{lift} \emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/reduction.tex}.
+\end{thebibliography}
+\end{document}
