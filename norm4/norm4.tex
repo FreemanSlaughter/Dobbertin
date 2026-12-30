@@ -1,0 +1,274 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newtheorem{lemma}[theorem]{Lemma}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Nm}{N}
+\begin{document}
+{\huge\bfseries An exclusion for quartic norm powers\par}
+\vspace{5pt}
+{\large\color{teal}Trace monomials, three simultaneous tests and an inversion symmetry\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}\label{main}
+Let $s=2^a$ with $a\ge1$, and let $\Nm$ be the norm from
+$\F_{s^4}$ to $\F_s$. For all integers $A$ and all $b\ge0$,
+the map
+\[
+                x\longmapsto \Nm(x)^A/x^{2^b}
+                \qquad(x\ne0)
+\]
+extended by zero is not almost perfect nonlinear (APN).
+\end{theorem}
+
+Applying a Frobenius to the output reduces the denominator to $x$
+and multiplies $A$ by a power of two. Thus we treat
+\[
+        d=A(1+s+s^2+s^3)-1,\qquad 0\le A<s-1 .
+\]
+We use the zero extension for every exponent, including negative
+ones. By scaling, APN for a power is equivalent to injectivity
+of $D_d(x)=x^d+(x+1)^d$ on pairs $\{x,x+1\}$.
+Together with the classification for quintic norms and the result
+for degrees at least six in Report II, the theorem settles this
+question in all relative degrees at least four.
+
+\section{First reductions}
+On a binary field of even dimension $m$ an APN exponent has
+$\gcd(d,2^m-1)=3$. Indeed, the restriction to $\F_4$ is linear
+unless $3\mid d$. Each nonidentity $d$th root of unity gives a
+distinct zero of the derivative via $x/(x+1)$, proving the upper
+bound. This applies on subfields as well, since restrictions
+preserve APN. For odd $a$ the coefficient of $A$ in $d$ is
+divisible by three. Hence $a$ must be even and $A\equiv1\bmod3$.
+
+\paragraph{A collision for $A=1$.}
+In this case $d=s(1+s+s^2)$. Remove the outer Frobenius and put
+$g(x)=x^{1+s+s^2}$. Write $q=s^2$, $y=x+x^q$. Then
+\[
+        g(x+1)+g(x)=x^{q+1}+(1+y)(x^s+1).
+\]
+Translating $x$ by $v\in\F_q$ changes this expression by
+$v^2+yv+(1+y)v^s$. Choose $v\in\F_q\setminus\F_s$ and
+$y=(v^2+v^s)/(v+v^s)$. The trace $x\mapsto x+x^q$ is onto
+$\F_q$ so we can realize this $y$. The change vanishes and the
+two derivative pairs are disjoint.
+
+
+\paragraph{Small fields.}
+For even $2\le a\le10$ the gcd test and the preceding case
+leave $376$ entries. The file \texttt{small.txt} records a
+collision on $\F_s$ or $\F_q$ for each. The program
+\texttt{small.py} takes the first monic irreducible binary
+polynomial of the required degree in integer order with the
+constant coefficient in the low bit. It uses squaring and
+polynomial gcds to check irreducibility, then evaluates the
+derivative by ordinary binary polynomial arithmetic at the
+even words, one per pair. For the rest of the proof assume
+$a\ge12$ even and suppose for contradiction that $d$ is APN.
+
+\section{A trace constraint in the middle field}
+Write $K=\F_s$, $L=\F_q$ and let $\Tr$ denote absolute trace
+from the field in question. On $L$ the exponent is
+$e=2A(s+1)-1$. Every $x\in\F_{q^2}$ with $x^q=x+1$ gives
+$z=x(x+1)\in L$, and these pairs correspond bijectively to
+$\Tr_{L/\F_2}(z)=1$ by the quadratic root test. On such a pair
+\[
+      D_d(x)=H_A(z),\qquad H_A(z)=\Nm_{L/K}(z)^A/z .
+\]
+The $q/2$ distinct values imply $\gcd(A(s+1)-1,q-1)=1$,
+since a proper multiplicative image has size at most $(q-1)/3$.
+In particular $2A-1$ is a unit modulo $s-1$. Put
+\[
+         B=A/(2A-1)\pmod{s-1}.
+\]
+Then $H_B$ is the inverse of $H_A$ since $(s+1)^2\equiv
+2(s+1)\pmod{q-1}$. Thus for $y\in L$ with $D_e(y)\ne0$,
+\begin{equation}\label{necessary}
+                 \Tr_{L/\F_2}\big(H_B(D_e(y))\big)=0,
+\end{equation}
+or the same value would occur on a pair outside $L$.
+
+
+\paragraph{Prescribing two norms.}
+For $y\in L\setminus K$ put
+\[
+ U=y^{s+1},\qquad V=(y+1)^{s+1},\qquad T=1+U+V=y+y^s,\qquad
+ p=U^{2A-1},\quad r=V^{2A-1}.
+\]
+The derivative $D=D_e(y)$ cannot vanish. Indeed $y/(1+y)$
+would be a cube root of unity by the gcd condition on $L$, and
+such roots lie in $K$. Writing $D=pU/y+rV/(1+y)$ gives
+\begin{align*}
+ W=\Nm_{L/K}(D)&=pr+(pU+rV)(p+r),\\
+ \Tr_{L/K}(1/D)&=T(p+r)/W .
+\end{align*}
+For example, putting $u=pU$ and $v=rV$, the first numerator
+over $UV$ is $u^2+u(u+v)T+(u+v)^2U$.
+For the second use $1/D=D^s/W$ and
+$\Tr_{L/K}(1/y)=T/U$.
+Equation~\eqref{necessary} now reads
+$\Tr(T(p+r)W^{B-1})=0$, with trace from $K$.
+
+Fix $\lambda\in K\setminus\{0,1\}$ and require $V=\lambda U$.
+For $T\in K^*$ this means $U=(1+T)/(1+\lambda)$.
+The roots of $Y^2+TY+U$ lie in $L\setminus K$ precisely when
+$\Tr(U/T^2)=1$, equivalently
+\[
+       \Tr(\kappa/T)=1,\qquad
+       \kappa=\frac{\sqrt\lambda}{1+\lambda}.
+\]
+This uses invariance under squaring. The test excludes $T=1$.
+Put
+\[
+ R=\lambda^{2A-1},\quad E=\frac{1+R}{1+\lambda},\quad
+ \nu=E(1+\lambda R),\qquad
+ \mu=R+\nu=\frac{1+\lambda R^2}{1+\lambda}.
+\]
+Then $r=pR$, $W=p^2(\mu+\nu T)$, and $p^{2B-1}=U$.
+We have proved for every such $\lambda$ that
+\begin{equation}\label{constraint}
+ \Tr(\kappa/T)=1\ \Longrightarrow\
+ \mu+\nu T\ne0,\qquad
+ \Tr\big(E T(T+1)(\mu+\nu T)^{B-1}\big)=0 .
+\end{equation}
+
+\paragraph{An order-three specialization.}
+Take $\lambda=\omega\in\F_4^*\setminus\{1\}$.
+Since $A\equiv B\equiv1\bmod3$, here $\kappa=1$, $R=\nu=\omega$,
+$E=1$ and $\mu=0$. With $X=1/T$, equation~\eqref{constraint} gives
+\begin{equation}\label{trace}
+      \Tr(X^{-B-1}+X^{-B})=0\qquad\text{whenever }\Tr(X)=1 .
+\end{equation}
+
+\input{rotation}
+
+
+\section{Eliminating the remaining rotations}
+Apply Lemma~\ref{lem:rotation} with $k=-B-1$ in
+\eqref{trace}. Here $k\equiv1\bmod3$.
+We can rotate $k+1$ to $k$, so for some $h=2^j$ with
+$1\le j<a$, $\gcd(j,a)=1$,
+\[
+            (h-1)B=1,\qquad (3-h)A=1\pmod{s-1}.
+\]
+In particular $j$ is odd. The value $j=1$ gives $A=1$, already
+excluded. For the rest assume $j\ge3$.
+
+\paragraph{Changing the parameter.}
+Take any $\lambda\in K\setminus\F_4$. Then $E\ne0$ and
+$\nu\ne0$ since $2A-1$ and $A$ are units modulo $s-1$.
+Also $\mu\ne0$, since $\lambda R^2=\lambda^{4A-1}$ and
+$\gcd(4A-1,s-1)=3$ by restriction to $K$.
+By \eqref{constraint} with $T=\mu/\nu$,
+\[
+              \eta=\kappa\nu/\mu\ne0,\qquad \Tr(\eta)=0 .
+\]
+For $v\in K^*\setminus\{1\}$ put $T=\mu(1+v^{h-1})/\nu$.
+This is nonzero and $(\mu+\nu T)^B=\mu^B v$. Substituting
+in \eqref{constraint} yields
+\begin{equation}\label{test}
+ \Tr\left(\frac{\eta}{1+v^{h-1}}\right)=1
+   \quad\Longrightarrow\quad
+               \Tr(c v+d_0 v^{2-h})=0
+\end{equation}
+where
+\[
+ c=\left(\frac{E\mu^{B+1}}{\nu^2}\right)^{1/h}
+                +\frac{E\mu^B}{\nu},\qquad
+ d_0=\frac{E\mu^B(\mu+\nu)}{\nu^2}.
+\]
+Indeed, writing $Y=\mu v^{h-1}$, expand
+$(Y+\mu)(Y+\mu+\nu)Y^{B-1}$ and use trace invariance
+under $h$th powering on the term in $v^h$.
+
+\paragraph{Choosing a nonzero coefficient.}
+We can choose $\lambda$ with $c\ne0$. Otherwise, raising
+the equality $c=0$ to the $h$th power gives
+$E^{h-1}=\nu^{h-2}$, or $E=(1+\lambda R)^{h-2}$.
+As $\lambda$ varies, $x=\lambda^A$ runs through $K\setminus\F_4$,
+$\lambda=x^{3-h}$, and $R=x^{h-1}$. This would force
+\[
+       x^{h-3}(1+x^{h-1})=(1+x^{h-3})(1+x)^{2h-4}
+                    \qquad(x\in K\setminus\F_4).
+\]
+For $j\le a-3$ this is impossible. The difference has constant
+term one and degree at most $3h-7<s-4$. The only other case
+is $j=a-1$. Then $x=y^2$ gives $\lambda=y^5$, $R=y^{-1}$,
+and $E=(1+y)^{-6}$, hence $(1+y)^7=y(1+y^5)$ for every
+$y\in K\setminus\F_4$, also impossible.
+
+
+\paragraph{Simultaneous tests.}
+Fix this choice of $\lambda$. Count $v\in K^*$ with
+$v^{h-1}\notin\F_4^*$ for which the left side of \eqref{test}
+holds simultaneously at $v,\omega v,\omega^2v$.
+Since $h\equiv2\bmod3$, the $d_0$ term on the right stays
+constant under these three substitutions. Adding their three
+trace equations gives $\Tr(d_0 v^{2-h})=0$. It follows that
+$\Tr(c\omega^i v)=0$ for $i=0,1,2$, which is equivalent to
+$\Tr_{K/\F_4}(cv)=0$ by nondegeneracy of the trace pairing.
+
+The same three tests hold at the reciprocals, because
+$1/(1+z)+1/(1+z^{-1})=1$ and $\Tr(\eta)=0$.
+Consequently every counted $v$ satisfies
+\begin{equation}\label{two}
+                 \Tr_{K/\F_4}(cv)=\Tr_{K/\F_4}(c/v)=0 .
+\end{equation}
+
+\paragraph{Counting contradiction.}
+Use $\chi(x)=(-1)^{\Tr(x)}$ on $K$. For any rational function
+$f$ on the projective line with $r\ge1$ distinct simple poles,
+all rational, and no other poles, the sum of $\chi(f)$ over the
+rational nonpoles has absolute value at most $2(r-1)\sqrt{s}$.
+Indeed $Y^2+Y=f$ gives a geometrically connected Artin--Schreier
+cover with one point and different exponent two at each pole.
+Riemann--Hurwitz gives genus $r-1$, and the sum is the difference
+of its point count from $s+1$. Apply Hasse--Weil.
+
+Since $z=v^{h-1}$ permutes $K^*$, the number counted by the
+simultaneous tests equals
+\[
+ C=\frac18\sum_{z\in K^*\setminus\F_4^*}
+             \prod_{i=0}^2\left(1-\chi\left(
+                       \frac{\eta}{1+\omega^i z}\right)\right).
+\]
+A term with $r>0$ chosen fractions has $r$ simple poles
+and the sum omits $5-r$ additional rational points, including
+zero and infinity. Expanding the product gives
+\[
+    8C\ge s-4-3\cdot4-3(2\sqrt{s}+3)-(4\sqrt{s}+2)
+                       =s-27-10\sqrt{s}.
+\]
+On the other hand the number of solutions of \eqref{two} equals
+\[
+ \frac1{16}\sum_{\alpha,\beta\in\F_4}\ \sum_{v\in K^*}
+                      \chi(\alpha cv+\beta c/v).
+\]
+The constant sum is $s-1$, six sums equal $-1$ since $c\ne0$,
+and the other nine have absolute value at most $2\sqrt{s}$
+by the same two-pole estimate. Hence
+$16C\le s-7+18\sqrt{s}$. The bounds contradict each other
+since $s\ge4096$ implies $s>47+38\sqrt{s}$.
+This proves Theorem~\ref{main}.
+
+\paragraph{Related papers.}
+The companion paper \emph{APN powers of a quintic norm divided
+by a square} treats relative degree five. Report II, section
+\emph{Exponents close to a negative Frobenius power}, treats
+degrees at least six. The proofs of those classifications
+are independent of the present argument.
+\end{document}

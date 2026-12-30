@@ -1,0 +1,132 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Separating trace monomials on the trace-one set}
+For $N=2^a-1$ and $e\in\mathbb Z/N\mathbb Z$ put
+$T_e(X)=\Tr(X^e)$ on $\F_{2^a}^*$, with absolute trace to $\F_2$.
+Multiplication of the exponent by two rotates its binary digits.
+
+\begin{lemma}\label{lem:rotation}
+For $a\ge6$ and two nonzero residues $e,f$ modulo $N$,
+suppose $T_e(X)=T_f(X)$ whenever $\Tr(X)=1$.
+Then either $e,f$ are rotations of each other or both trace
+functions vanish identically on $\F_{2^a}^*$.
+
+In particular if $a$ is even, $a\ge12$, and
+$k,k+1\not\equiv0\pmod3$, then
+\[
+   \Tr(X^k+X^{k+1})=0\quad\text{whenever }\Tr(X)=1
+   \quad\Longrightarrow\quad
+   (2^j-1)k\equiv1\pmod N
+\]
+for some $1\le j<a$ with $\gcd(j,a)=1$.
+\end{lemma}
+\begin{proof}
+Use reduced polynomials in $\F_2[X]/(X^N-1)$, which are determined
+by their values on $\F_{2^a}^*$ by the root bound. In this ring
+\[
+        T_e=\sum_{i=0}^{a-1}X^{2^i e},\qquad
+        T_1(T_e+T_f)=0 .
+\]
+If the orbit of $e$ has length $p$, its terms occur $a/p$ times.
+Thus $T_e$ is zero when $a/p$ is even, and otherwise its support
+is precisely the orbit. Distinct orbits are disjoint.
+
+Suppose the two orbits are distinct and the support $\mathcal E$
+of $T_e+T_f$ is nonempty. Put $S=\{2^i:0\le i<a\}$.
+Every nonzero ordered difference from $S$ is unique, since
+$2^i-2^j$ for $i\ne j$ has one cyclic run of ones from
+position $j$ through the position just before $i$.
+Make a graph on $\mathcal E$ where two vertices are adjacent
+if their difference belongs to $S-S$.
+For each vertex $u$, all $a$ terms indexed by $u+S$ must cancel.
+Each other vertex can account for at most one of them, by
+uniqueness of ordered differences. Thus every vertex has at
+least $a$ neighbors. In particular both orbits must occur in
+$\mathcal E$, since one orbit has at most $a$ vertices.
+As $|\mathcal E|\le2a$, any two nonadjacent vertices have a
+common neighbor. Hence every difference of two vertices lies
+in $(S-S)+(S-S)$, allowing zero differences as summands.
+This applies to each vertex $u$ itself since $u=2u-u$ and
+$2u\in\mathcal E$.
+
+\paragraph{Small dimensions.}
+For $6\le a<40$ the accompanying \texttt{cycle.py} checks the
+last necessary condition by exact polynomial arithmetic.
+Up to rotation every nonzero vertex is of the form
+\[
+             1-2^i+2^j-2^\ell\pmod N
+            \qquad (0\le i,j,\ell<a).
+\]
+For each such orbit with nonzero trace polynomial, the script
+forms $T_1 T_u=\sum_{v\in S} T_{u+v}$, storing the least rotation
+of each surviving orbit in a set and cancelling repetitions.
+This representation is exact by disjointness of the orbits.
+No two different candidate orbits have equal products in any
+of these dimensions. This excludes the proposed $\mathcal E$.
+
+\paragraph{Separated signed digits.}
+Suppose $a\ge40$. Every difference of vertices, and every vertex,
+has a representative as a sum of at most four signed powers of
+two. We can arrange that no two occupied positions are cyclically
+adjacent. First combine or cancel terms at equal positions,
+reducing the number of terms, with carries taken modulo $a$.
+There are two consecutive empty positions. Rotate them to the
+two highest positions and regard the sum as an ordinary integer.
+Working from low positions upwards, replace adjacent opposite
+signs by one term and replace adjacent equal signs by
+\[
+             \epsilon 2^i+\epsilon 2^{i+1}
+                =-\epsilon 2^i+\epsilon 2^{i+2}.
+\]
+Combine or cancel any coincidences at higher positions.
+These steps never increase the number of terms and leave the
+position following each finalized nonzero digit empty. This
+process terminates since once the lowest remaining nonzero digit
+is finalized, the number of remaining terms decreases.
+The represented integer has absolute value less than $2^{a-2}$.
+A separated signed expansion with highest occupied position $m$
+has absolute value greater than $2^{m-1}$, by bounding the sum of
+the lower powers. Hence $m\le a-2$, leaving the top digit empty
+so separation still holds after undoing the rotation.
+
+Two such cyclically separated expansions of the same residue with
+at most twelve occupied positions in their union must agree.
+Rotate a common empty position to the top. The resulting integers
+differ by at most $2^a-2<N$ and are therefore equal.
+Ordinary separated signed expansions are unique. Parity detects
+a nonzero lowest digit and then the residue modulo four determines
+its sign, after which one subtracts the digit and divides by two.
+
+Let $D$ be the occupied positions of a vertex $u$ in this
+representation and $w=|D|\le4$. There are at most
+\[
+     |D-D+\{-1,0,1\}|\le 3\big(w(w-1)+1\big)\le39
+\]
+shifts for which $D$ and its translate overlap or have adjacent
+positions across the two sets. Choose any other shift $j$.
+The difference $2^j u-u$ then has a separated representation with
+$2w$ terms. It also has one with at most four terms, as a difference
+of vertices. By uniqueness $2w\le4$.
+
+If $w=2$, at most nine shifts of $u$ can be its neighbors, since
+all other differences have four separated terms and a neighbor
+difference has a separated representation of at most two terms.
+For the other orbit, take its representative with occupied set $D'$
+of size at most two. At most $3|D||D'|\le12$ shifts allow overlap
+or adjacency across the two sets. All remaining differences have
+at least three separated terms. This gives at most $21<a$ neighbors,
+a contradiction. Thus both orbits have signed weight one. Distinct
+orbits of this kind would give $T_1$ and $T_{-1}$. But
+$T_1^2=T_1$ and the coefficient of $X^3$ in $T_1 T_{-1}$
+is one from $4-1$, whereas that in $T_1$ is zero. This proves
+the first assertion.
+
+\paragraph{Consecutive exponents.}
+The hypotheses on $k,k+1$ exclude residues $0$ and $N-1$ for $k$
+since $3\mid N$. If both trace functions vanished, the orbit lengths
+of both exponents would divide $a/2$ by the even repetition rule.
+They would both be divisible by $2^{a/2}+1$ since
+$N\mid(2^{a/2}-1)e$ for either exponent $e$. This is impossible
+for consecutive integers. Consequently $k+1=2^j k\bmod N$
+for some $1\le j<a$. Now $\gcd(2^j-1,N)=2^{\gcd(j,a)}-1$
+must equal one, as claimed.
+\end{proof}
