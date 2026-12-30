@@ -25,6 +25,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Quintic norms](norm5/norm5.pdf) | Classification of every power of a quintic norm divided by a square, including the inverse Dobbertin case | [Proof and 1,227 witnesses](norm5/) |
 | [Gold powers on subgroups](gold-cycles/cycles.pdf) | Cyclic Frobenius maps, a uniform subgroup bound and classification of Gold powers multiplied by powers of relative norms in degrees at least 10 | [Proof and 1,304 witnesses](gold-cycles/) |
 | [Returns to corners](gold-returns/returns.pdf) | A sharper subgroup estimate and the classification of relative norm products in degree nine | [Proof and 24 word tests](gold-returns/) |
+| [Gold powers on the trace-one half](gold-even/even.pdf) | A trace construction for even dimensions and classification of Gold products in relative degree eight | [Proof and checks](gold-even/) |
 | [Gold shifts](gold-shifts/shift.pdf) | Uniform exclusion for agreement with a Gold power on a large subgroup, including relative norm products in degrees at least 20 | [Proof and checks](gold-shifts/) |
 | [III](report-III/Dobbertin-III.pdf) | Rank defects in odd prime dimensions and single runs through dimension 509 | [Files and instructions](report-III/) |
 | [IV](report-IV/Dobbertin-IV.pdf) | Density results, bounded support and single runs through dimension 1021 | [Files and instructions](report-IV/) |

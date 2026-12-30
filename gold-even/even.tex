@@ -1,0 +1,480 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Nm}{\operatorname{N}}
+\begin{document}
+{\huge\bfseries Gold powers on the trace-one half\par}
+\vspace{5pt}
+{\large\color{teal}Translated corners and relative norms of degree eight\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}\label{main}
+Let $n=2N$, $Q=2^N$ and $d>0$. For $b\ge0$ put
+\[
+        h=(Q^2-1)/\gcd(Q^2-1,d-2^b-1).
+\]
+Normalize $b$ modulo $2N$ to $0\le b\le N$ by replacing
+$d$ by an output Frobenius multiple when necessary.
+Suppose $h>1$, $h\mid Q-1$, $b\ne N-1$ after normalization,
+and
+\[
+                           n\ge 6\log_2 h+66 .
+\]
+Then $x^d$ is not almost perfect nonlinear (APN) on $\F_{Q^2}$.
+\end{theorem}
+
+\begin{theorem}\label{norm}
+Let $n=8m$, $m\ge1$, and let $\Nm$ be the norm
+from $\F_{2^n}$ to $\F_{2^m}$. For $a\in\mathbb Z$ and $b\ge0$,
+the function $x^{2^b+1}\Nm(x)^a$ on nonzero elements,
+extended by zero, is APN if and only if $2^m-1\mid a$ and
+$\gcd(b,n)=1$.
+\end{theorem}
+
+The second result, together with \cite{cycles,returns},
+settles this norm question for every relative degree at least
+eight. The new argument uses one power condition on the set
+$x^Q=x+1$. At order two the translation to this set separates
+the two lists of corners. A single bit position defeats this
+method. We treat it in relative degree eight by constructing
+incompatible trace conditions in a tower of quadratic extensions.
+
+\section{Restricting the derivative}
+For a power, APN is equivalent to injectivity of
+$D_d(x)=x^d+(x+1)^d$ on the pairs $\{x,x+1\}$ by scaling.
+Reduce $b$ modulo $2N$. When $b>N$ replace $d$ by
+$2^{2N-b}d$ and $b$ by $2N-b$ modulo the respective periods.
+This preserves APN and $h$, since the difference from the
+indicated Gold exponent is multiplied by a power of two.
+In the norm problem it multiplies $a$ by a unit modulo $2^m-1$.
+
+For $\gcd(b,2N)>1$ we use the line argument on the full field
+in \cite{cycles}. It excludes APN as soon as
+$Q\ge4h^2(h-1)$ for $h>1$. Now assume $\gcd(b,2N)=1$,
+$N>2$ and $h>1$. The hypothesis $h\mid Q-1$ is equivalent
+to $d=1+2^b+(Q+1)A$ for an integer $A$. On the trace-one
+half of the quadratic extension, put
+\[
+                 x^Q=x+1,\qquad w=x(x+1)\in K^*,
+                         \qquad K=\F_Q .
+\]
+We have $D_d(x)=w^A(x^{2^b}+x+1)$, with values in $K$.
+If $b>N/2$ raise the derivative to the power $2^{N-b}$
+and use $x^Q=x+1$. Thus in both cases the derivative up
+to a common Frobenius is
+\begin{equation}\label{der}
+ \chi(x(x+1))\,(x^B+x+c),\qquad B=2^u,\qquad
+ (u,c,\chi(z))=
+ \begin{cases}
+      (b,1,z^A),& b<N/2,\\
+      (N-b,0,z^{A2^{N-b}}),& b>N/2 .
+ \end{cases}
+\end{equation}
+Here $0<2u<N$, $\gcd(u,N)=1$ and
+$\ker\chi=(K^*)^h$.
+
+Choose $a_0\in K^*$ with $r=\chi(a_0)\ne1$ and let
+$\alpha^B=r$ in $K$. Then $\alpha\notin\{0,1,r\}$.
+We seek two elements $x,y$ on this half with
+\[
+        y^B+y+c=r(x^B+x+c),\qquad
+        \frac{x(x+1)}{a_0 y(y+1)}\in(K^*)^h .
+\]
+By \eqref{der} the derivatives agree. The pairs are distinct
+because their $\chi$ values differ. Choose $\tau$ with
+$\tau^Q+\tau=1+\alpha$ and write
+\begin{equation}\label{forms}
+   t=z+\tau,\quad U=w'+\tau^B,\qquad
+   X=\frac{t+U+c(1+r)}{r+\alpha},\quad Y=t+\alpha X,\qquad
+   f=\frac{X(X+1)}{a_0Y(Y+1)} .
+\end{equation}
+Here $z,w'$ are independent variables. Raising coefficients to
+$Q$ sends $X,Y$ to $X+1,Y+1$. Hence $f\in K(z,w')$.
+On $w'=z^B$ with $z\in K$ the resulting $x=X,y=Y$
+satisfy $x^Q+x=y^Q+y=1$ and the first equation, since
+$U=t^B$ there. It suffices to make $f(z,z^B)$ an $h$th power.
+
+\paragraph{The line.}
+Except when $c=0$, $u=1$, a sufficient condition is
+\begin{equation}\label{line}
+                         \sqrt Q\ge4Bh .
+\end{equation}
+On the indicated line each of $X,X+1,Y,Y+1$ has $B$
+simple zeros. For $c=1$ they are all disjoint. For $c=0$
+the numerator and denominator share exactly four zeros,
+at $t=j+\alpha i$, $i,j\in\F_2$. Indeed the simultaneous
+assignments $X=i$, $Y=j$ give these $t$ and require
+$t^B=j+ri+c(1+r)$. The quotient after cancellation
+has $4B$ or $4(B-2)$ simple zeros and poles in total.
+It has no zero or pole at infinity. The excluded case is
+exactly the one with no remaining zeros or poles.
+
+The Kummer cover obtained by adjoining an $h$th root is
+geometrically connected by a simple zero. Its smooth
+projective model has twice its genus at most
+$(h-1)(4B-2)$ by Riemann--Hurwitz. No finite $K$-parameter
+meets any of the original zeros or poles since $X,Y$ have
+relative trace one. Hasse--Weil therefore gives at least
+$Q+1-(h-1)(4B-2)\sqrt Q-h>0$ finite rational points
+under \eqref{line}.
+
+\section{Cyclic estimates with one power condition}
+Take $2\le l\le5$, $0<p<l$, $\gcd(p,l)=1$ and
+\[
+       \Delta=lu-pN,\qquad 0<(l-1)|\Delta|<N,\qquad
+                       S=2^{|\Delta|}.
+\]
+We claim the following further sufficient conditions,
+with $(C_3,C_4,C_5)=(41,231,1289)$,
+\begin{align}
+ l=2:\qquad Q&>8+\sqrt Q\,(h-1)(16S+5),\label{two}\\
+ l\ge3:\qquad Q&>8+\sqrt Q\,(h-1)
+               \left(4^lS+9^l+C_l(1+Q^{1/(2l)})\right).\label{many}
+\end{align}
+We recall the construction in \cite{cycles} to specify
+the modifications and justify these estimates.
+
+Let $r_j$ be the least residue of $ju$ modulo $N$,
+$0\le j<l$, with cyclic indices. Write $\sigma(j)$ for
+the predecessor in the circular order of the $r_j$ and
+$g_j$ for the positive gap from $r_{\sigma(j)}$ to $r_j$.
+Set $u_j=v_j=0$ except for the last edge, where
+$u_{l-1}=\max(-\Delta,0)$ and $v_{l-1}=\max(\Delta,0)$.
+On this cycle form
+\[
+    f_{[j]}= f^{[2^{r_j+u_j}]}
+                     (z_j^{2^{u_j}},z_{j+1}^{2^{v_j}})
+\]
+with brackets acting on coefficients. Delete the four
+graphs on each edge to obtain a smooth affine open $V$.
+The graphs come in two parallel pairs with distinct
+nonzero slopes in the displayed arguments, exactly as
+in \cite{cycles}. Let $W$ be the cover
+$Z_j^h=f_{[j]}$ for all $j$. This cover is geometrically
+connected with deck group $\mu_h^l$ since each edge
+has a separate graph with valuation one. The graphs
+on different edges are distinct, including $l=2$ since
+$S>1$.
+
+Use the map
+\[
+     \Psi(z)_j=z_{\sigma(j)}^{2^{g_j}},\qquad
+     \Psi(Z)_j=Z_{\sigma(j)}^{2^{A_j}},\qquad
+                      A_j=g_j+u_j-u_{\sigma(j)} .
+\]
+By the gap identity in \cite{cycles} we have
+$A_j=g_{j+1}+v_j-v_{\sigma(j)}>0$. The formula lifts
+because $f$ has coefficients in $K$, and $\Psi^l$
+is coordinatewise $Q$th powering. On $V$ its fixed
+points correspond to all $z_0\in K$ via
+$z_j=z_0^{2^{r_j}}$ since the exclusions on edge zero
+are automatically avoided and propagate around the cycle.
+A fixed point on $W$ requires $f(z_0,z_0^B)$ to be
+an $h$th power in $K$ and hence supplies a collision.
+
+By the same compactification and contracting fixed point
+argument as in \cite{cycles}, the fixed point count on $W$
+is the alternating trace on compactly supported cohomology.
+We use geometric étale cohomology with
+$\overline{\mathbb Q}_\ell$ coefficients for an odd prime
+$\ell\nmid h$. The trivial character contributes $Q$.
+Only $h-1$ nontrivial characters can contribute since the
+character on edge zero determines every fixed character
+by powers of two. Every such character has all four
+local weights nonzero on every edge. Write $\cL$ for
+the associated rank-one Kummer system on $V$.
+In degree $i$ the eigenvalue bound is $Q^{i/(2l)}$.
+
+For $l\ge3$ the path lemma and Euler characteristic
+calculation of \cite{cycles} apply directly. The
+interior affine edges have coefficients over
+$\overline{\F}_2$. After fixing $z_0$, the left
+and right endpoint values are nonconstant affine
+functions of $z_0$ and of $z_0^S$ or $z_0^{1/S}$,
+respectively. Thus the generic span hypothesis is
+unchanged. Only compactly supported degrees $l,l+1$
+occur, with dimension bounds $4^lS+9^l+C_l$ and $C_l$.
+This proves \eqref{many}, with eight allowed as slack.
+
+\subsection*{The translated surface}
+For $l=2$ let $t=z_0+\tau$, $U=z_1+\tau^B$ and
+$\beta=\alpha^{Q/B}$. Then $S=Q/B^2$, $r^S=\beta$
+and $\alpha,\beta$ are distinct. The two affine
+coordinates $X,Y$ of \eqref{forms} give
+\[
+             t=Y+\alpha X,\qquad U=Y+rX+c(1+r).
+\]
+On the other edge the two coordinates are
+\begin{equation}\label{star}
+       X^*=\frac{U^S+t+(1+c)(1+\alpha)}{\alpha+\beta},
+                 \qquad Y^*=U^S+\beta X^* .
+\end{equation}
+Indeed the constant from the second argument is
+$\tau^Q=\tau+1+\alpha$, giving the extra translation
+by $1+\alpha$.
+
+Use the projection to $X$ and the missing value $X=0$.
+On a fiber the punctures apart from infinity are
+$Y=0,1$ and all roots of $X^*,X^*+1,Y^*,Y^*+1$.
+Each starred polynomial in $Y$ has degree $S$, constant
+nonzero leading coefficient and constant nonzero derivative.
+All these punctures are distinct on the fiber at $X=0$.
+To see this, at $X=i,Y=j$ with $i,j\in\F_2$ we get
+\[
+        X^*=i+c+\delta,\qquad Y^*=j+c+\beta\delta,\qquad
+                        \delta=\frac{1+\alpha}{\alpha+\beta}.
+\]
+Neither $\delta$ nor $\beta\delta$ is zero or one.
+Conversely at $X^*=i,Y^*=j$,
+\[
+                   X=i+c+\frac{1+\alpha}{r+\alpha}
+\]
+is neither zero nor one. These statements follow
+from \eqref{star} and $r,\alpha,\beta\notin\{0,1\}$.
+
+After dropping the scalar factors from $X,X+1$, the
+generic fiber cohomology is therefore unramified at zero.
+Indeed over the strict local base the punctures split
+into disjoint sections of the projective line.
+The system has only prime-to-two Kummer powers along
+the sections and no vertical divisor. The relative
+normal crossing argument of \cite[Lemma 3]{cycles}
+gives trivial inertia. Restoring the nonzero weight
+on $X$ kills the invariants. Also the geometric generic
+fiber has vanishing degree zero since $Y=0$ has nonzero
+weight. By the localization and Leray restriction argument
+of \cite{cycles}, $H^1(V,\cL)=0$. The same holds for
+the dual. Thus the only contributing degree for each
+of these characters is degree two. The Euler bound
+$1-8+12+16S=5+16S$ from pairwise intersections in
+\cite{cycles} proves \eqref{two}.
+
+\section{The uniform consequence}
+\begin{proof}[Proof of Theorem~\ref{main}]
+We have $N\ge3\log_2 h+33$, so $N\ge38$ and
+$h\le Q^{1/3}/2048$. The full-field line estimate
+suffices if $\gcd(b,2N)>1$. Otherwise form \eqref{der}.
+The only degenerate case of the line calculation was
+excluded in the theorem. For $u\le N/6$ use \eqref{line}.
+If $u>N/6$, the six points $ju/N\bmod1$, $0\le j\le5$,
+have consecutive points at distance at most $1/6$.
+After subtraction and reduction this gives coprime $l,p$
+satisfying the gap condition with $2\le l\le5$,
+$0<p<l$ and $S\le Q^{1/6}$.
+
+In \eqref{two} the nonconstant error divided by $Q$
+is at most $21/2048$. In \eqref{many} it is at most
+\[
+        \frac{4^l+(9^l+C_l)Q^{-1/6}
+                    +C_l Q^{1/(2l)-1/6}}{2048}
+                           <\frac{2037}{2048}.
+\]
+Indeed $Q^{1/6}>80$, and $Q^{1/15}>5$ for the last
+term at $l=5$. In each case there is still room to
+subtract eight. This proves the exclusion.
+\end{proof}
+
+\section{The bit position \texorpdfstring{$4m-1$}{4m-1}}
+In this section $s=2^m$, $Q=s^4$, and
+\[
+       K_0=\F_s,\quad L=\F_{s^2},\quad
+       K=\F_Q,\quad F=\F_{Q^2},\quad E=(Q-1)/(s-1).
+\]
+Use $\Tr$ for absolute binary traces with the domain
+as a subscript, $\Tr_{K/K_0}$ for relative traces,
+and $\Nm$ with field subscripts for norms.
+
+\begin{lemma}\label{exception}
+For $m\ge9$, $b=4m-1$ and $a\not\equiv0\bmod{s-1}$,
+the power in Theorem~\ref{norm} is not APN.
+\end{lemma}
+
+\begin{proof}
+Suppose it is APN. Square the output. On $x^Q=x+1$
+the derivative of the resulting power is, by \eqref{der},
+\[
+                  w^k,\qquad w=x(x+1),\qquad k=1+2aE.
+\]
+Here $w$ runs through exactly the elements of $K$ with
+$\Tr_K(w)=1$ by the quadratic root test. Thus $k$ is a unit
+modulo $Q-1$, since a proper multiplicative image has at
+most $(Q-1)/3$ elements and we need $Q/2$ distinct values.
+In particular $1+8a$ is a unit modulo $s-1$. Since
+$E^2\equiv4E\bmod Q-1$,
+\[
+                    k^{-1}=1-\frac{2a}{1+8a}E\pmod{Q-1}.
+\]
+Here and below, coefficients of $E$ and exponents on
+$K_0^*$ are taken modulo $s-1$.
+
+\paragraph{A trace obstruction inside $K$.}
+On $K^*$ the squared map is $y^3\Nm_{K/K_0}(y)^{4a}$.
+Take $y\in K$ with
+\[
+ P=\Nm_{K/K_0}(y)=\Nm_{K/K_0}(y+1)\ne0,\qquad
+ R=\Nm_{K/K_0}(y^2+y+1)\ne0,\qquad
+ v=\Tr_{K/K_0}(y).
+\]
+Its derivative $D=P^{4a}(y^2+y+1)$ cannot agree with
+one from the trace-one half. Thus $\Tr_K(D^{k^{-1}})=0$.
+The norm of $D$ is $P^{16a}R$ and
+\[
+       D^{k^{-1}}=(y^2+y+1)(P^2/R)^{2a/(1+8a)} .
+\]
+By taking the relative trace first we obtain the necessary
+condition
+\begin{equation}\label{condition}
+      \Tr_{K_0}\left((v^2+v)(P^2/R)^{2a/(1+8a)}\right)=0 .
+\end{equation}
+
+\paragraph{Four binary tests.}
+Choose a generator $w$ of $K_0^*$ and put
+\[
+                  U=\frac w{1+w},\qquad
+                  C=w^{4a/(1+8a)} .
+\]
+Then $U,C\notin\F_2$. There is a $v\in K_0^*$ satisfying
+\begin{align}
+ \Tr_{K_0}(1/v)&=1,&
+ \Tr_{K_0}(U(1+1/v))&=1,\label{test1}\\
+ \Tr_{K_0}(U(v^2+v))&=1,&
+ \Tr_{K_0}(C(v^2+v))&=1.\label{test2}
+\end{align}
+Indeed the coefficients of $1/v$ in \eqref{test1} are
+independent over $\F_2$. The coefficients of $v$ after
+using trace invariance under squaring in \eqref{test2}
+are $U+\sqrt U$ and $C+\sqrt C$, both nonzero. If these
+coincide simply drop the duplicate test. Otherwise they
+are independent.
+
+For detail, let $d=3$ or $4$ be the number of remaining
+tests and $\psi(x)=(-1)^{\Tr_{K_0}(x)}$. Expand their
+indicators using this character. After multiplication by
+$2^d$ the count has constant term $s-1$. There are at most
+six pure terms with sums $\sum_{v\ne0}\psi(Av)$ or
+$\sum_{v\ne0}\psi(B/v)$ with nonzero coefficient, each
+of absolute value one. There are at most nine mixed terms
+with sums $\sum_{v\ne0}\psi(Av+B/v)$ with $AB\ne0$, each
+of absolute value at most $2\sqrt s$. For this bound
+the Artin--Schreier curve $Z^2+Z=Av+B/v$ has two simple
+poles with different exponents two, hence genus one by
+Riemann--Hurwitz, and one rational point over each pole.
+Apply Hasse--Weil. Thus the count times $2^d$ is at least
+$s-7-18\sqrt s>0$ for $s\ge512$.
+
+\paragraph{Realizing the obstruction.}
+For this $v$, necessarily $v\ne1$. Set $T=U(1+1/v)$
+and take roots in $L$ of
+\[
+                       z^2+z=1/v,\qquad t^2+t=T .
+\]
+By \eqref{test1}, $z^s=z+1$ and $t^s=t+1$.
+Put $r=1+1/z$, $p=t/z$. We can take $y\in K\setminus L$
+with $y^2+ry+p=0$, since
+\begin{align*}
+ \Tr_L(p/r^2)
+ &=\Tr_L\big((t+\sqrt t)/r\big)
+   =\Tr_L(\sqrt T/r)=\Tr_{K_0}(\sqrt T\,v)\\
+ &=\Tr_{K_0}(Tv^2)=\Tr_{K_0}\big(U(v^2+v)\big)=1 .
+\end{align*}
+Here $p=(r+1)t$ and both $r$ and $1/r$ have relative
+trace $v$ from $L$ to $K_0$ by $z^s=z+1$.
+In particular $\Tr_{K/K_0}(y)=v$ as required.
+
+The norms of $y$ and $y+1$ down to $L$ are $t/z$ and
+$(t+1)/z$, respectively, so both have norm $P=Tv$ down
+to $K_0$. Also
+\[
+ \Nm_{K/L}(y^2+y+1)
+   =p^2+(r+1)p+r^2+r+1=\frac{T+1+1/v}{z^2} .
+\]
+Consequently $R=(T+1+1/v)^2v^2\ne0$ and
+\[
+                \frac{P^2}{R}
+             =\left(\frac{T}{T+1+1/v}\right)^2
+             =\left(\frac U{1+U}\right)^2=w^2 .
+\]
+Now \eqref{condition} contradicts the second test
+in \eqref{test2}. This proves the lemma.
+\end{proof}
+
+\section{Completing the norm classification}
+Here $n=8m$, $N=4m$, $Q=2^N$, $H=2^m-1$,
+$E=(Q-1)/H$ and $h=H/\gcd(a,H)$. If $h=1$ the
+derivative is $x^{2^b}+x+1$ and its linear part has
+kernel of size $2^{\gcd(b,n)}$. For $h>1$ we have
+$m\ge2$. Theorem~\ref{main} applies when $m\ge33$
+except at $b=N-1$, where Lemma~\ref{exception} applies.
+
+The remaining calculation in \texttt{audit8.py} uses
+$2\le m\le32$ and $0\le b\le N$. The full-field line
+bound works whenever $\gcd(b,n)>1$ since $Q\ge4H^2(H-1)$.
+For $b=N-1$ use Lemma~\ref{exception} whenever applicable.
+Otherwise try \eqref{line}, \eqref{two} and \eqref{many}
+with $h=H$, using only the specified gap ranges. A success
+also settles smaller $h>1$. All powers of $Q$ in the errors
+are rounded up to integers.
+\begin{center}
+\begin{tabular}{lrrrrrrr}
+\toprule
+First test & Full line & Half line & $l=2$ & $l=3$ & $l=4$ & $l=5$ & Traces\\
+\midrule
+Pairs $(m,b)$ &1271&372&164&152&46&4&24\\
+\bottomrule
+\end{tabular}
+\end{center}
+The remaining $106$ pairs have $2\le m\le17$. On the
+subfield of dimension $4m$ the exponent reduces to
+\[
+                       1+2^b+2aE\bmod Q-1 .
+\]
+Use the earlier APN classifications \cite{inventory}
+for $4m=8,12,\ldots,68$. The script generates their
+standard lists with the code from \cite{cycles}. For each
+listed residue $z$ it tests whether $E$ divides
+$z-1-2^b$ and if so computes the unique residue
+$a=(z-1-2^b)/(2E)$, dividing by $E$ first and then
+inverting two modulo $H$. In every case there is no
+nonzero $a$ on the list. This excludes the remaining
+$1\,795\,492$ shifts and proves Theorem~\ref{norm}.
+
+As a separate check on Lemma~\ref{exception},
+\texttt{trace\_examples.py} constructs the two derivative
+pairs for 18 shifts in dimensions
+$72,80,136,144,184,192,232,240,248$. It solves the quadratic
+equations by binary linear algebra, then checks the
+collisions by direct powering using different field arithmetic.
+The samples are not needed in the proof.
+
+\begin{thebibliography}{9}
+\bibitem{cycles} F. Slaughter, \emph{Gold powers on multiplicative
+subgroups}, companion note and finite checks in \texttt{gold-cycles}.
+\bibitem{returns} F. Slaughter, \emph{Returns to corners of a Gold
+cycle}, companion note and finite checks in \texttt{gold-returns}.
+\bibitem{inventory} F. Slaughter,
+\emph{Guide to the results}, section on unrestricted dimension
+coverage and the associated calculations, \texttt{RESULTS.md}.
+\end{thebibliography}
+\end{document}
