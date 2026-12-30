@@ -37,6 +37,7 @@ dimension,stage,base_input,exponents,rotation_classes,classes_with_inversion_whe
 38,earlier,,646,17,17,projection-bases
 39,subsequent,,1989,51,26,dim39
 40,earlier,,640,16,16,projection-bases
+41,subsequent,,3403,83,42,dim41
 42,earlier,,462,11,11,projection-bases
 44,Report II,,836,19,19,report-II/all
 46,Report II,,966,21,21,report-II/all
@@ -56,12 +57,18 @@ dimension,stage,base_input,exponents,rotation_classes,classes_with_inversion_whe
 74,subsequent,37,2590,35,35,dim74
 76,subsequent,38,2660,35,35,projections
 78,subsequent,39,1794,23,23,dim78
+80,subsequent,40,2560,32,32,wide-lifts
 84,subsequent,42,1932,23,23,projections
+88,subsequent,44,3432,39,39,wide-lifts
 92,subsequent,46,3956,43,43,projections
 96,subsequent,48,2976,31,31,projections
 100,subsequent,50,4000,40,40,dobbertin-lifts
+104,subsequent,52,4888,47,47,wide-lifts
 108,subsequent,54,3780,35,35,projections
+116,subsequent,58,6380,55,55,wide-lifts
+120,subsequent,60,3840,32,32,wide-lifts
 124,subsequent,62,7316,59,59,projections
 132,subsequent,66,5148,39,39,projections
 140,subsequent,70,6720,48,48,dobbertin-lifts
+148,subsequent,74,10508,71,71,wide-lifts
 156,subsequent,78,7332,47,47,projections

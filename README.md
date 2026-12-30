@@ -2,7 +2,7 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Dimension coverage](RESULTS.md#which-dimensions-are-covered-for-every-exponent) · [All powers in dimension 37](dim37/) · [Full dimension table](coverage/dimensions.csv) · [All powers in dimension 39](dim39/) · [Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order four](quartic/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
+[Dimension coverage](RESULTS.md#which-dimensions-are-covered-for-every-exponent) · [All powers in dimension 41](dim41/) · [Full dimension table](coverage/dimensions.csv) · [All powers in dimension 39](dim39/) · [All powers in dimension 37](dim37/) · [Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order four](quartic/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |
@@ -13,12 +13,14 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Dimension 35](dim35/dim35.pdf) | All exponents, with 27 classes under rotation and inversion, all standard | [Checks and reproduction](dim35/) |
 | [Dimension 37](dim37/dim37.pdf) | All exponents in prime degree 37, with 38 standard classes under rotation and inversion | [Search, collision checks and class list](dim37/) |
 | [Dimension 39](dim39/dim39.pdf) | All exponents, 26 standard classes under rotation and inversion, and a general intersection count near the inverse | [Verification and witnesses](dim39/) |
+| [Dimension 41](dim41/dim41.pdf) | All 26,815,350,378 classes under rotation and inversion, with 42 standard survivors | [Search, collision checks and class list](dim41/) |
 | [Dimension 62](dim62/dim62.pdf) | All lifts from the independently checked degree-31 list, with 29 surviving rotation classes | [Code and results](dim62/) |
 | [Dimension 66](dim66/dim66.pdf) | All exponents, with independent checks in the three maximal subfields | [Code and results](dim66/) |
 | [Dimension 70](dim70/dim70.pdf) | All exponents via the degree-35 result and subgroups of the norm-one group | [Code and results](dim70/) |
 | [Dimension 74](dim74/dim74.pdf) | All lifts from the standard degree-37 list, including three exclusions by two-bit power sums | [Verification and witnesses](dim74/) |
 | [Dimension 78](dim78/dim78.pdf) | All lifts from the standard degree-39 list and two further subfield checks | [Verification and results](dim78/) |
 | [Eleven quadratic extensions](projections/projections.pdf) | A Kasami derivative image test and complete Gold and Kasami lift tables for eleven even bases | [Checks, results and dependencies](projections/) |
+| [Six more quadratic extensions](wide-lifts/wide.pdf) | Complete checks of dimensions 80, 88, 104, 116, 120 and 148 with 276 standard rotation classes | [Counts and replay](wide-lifts/) |
 | [Dobbertin lifts](dobbertin-lifts/lifts.pdf) | A trace criterion and inverse for the derivative permutation, an obstruction for polynomial fractions and complete classifications in dimensions 100 and 140 | [Checks and transcripts](dobbertin-lifts/) |
 | [Kasami lifts](kasami-lifts/kasami.pdf) | Restrictions on small fractions modulo the order of the norm-one group, including inverse Kasami restrictions and a positive density bound | [Proof and checks](kasami-lifts/) |
 | [Quartic norms](norm4/norm4.pdf) | Exclusion of all quartic norm powers divided by Frobenius powers and a trace monomial lemma in every dimension at least six | [Proof and checks](norm4/) |

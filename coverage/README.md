@@ -14,4 +14,4 @@ To reproduce the index with Python 3.10 or later, run the following in this dire
 python3 -B index.py | cmp - dimensions.csv
 ~~~
 
-The script generates the standard sets, checks class counts, verifies that the powers in each listed quadratic extension restrict to the expected base set, and compares the complete surviving lists in dimensions 35, 37 and 39 after closing them under the equivalences. It checks the inventory. The separate proofs and exhaustive replays establish that no other powers occur in the listed dimensions. A missing row means the repository has no unrestricted result there.
+The script generates the standard sets, checks class counts, verifies that the powers in each listed quadratic extension restrict to the expected base set, and compares the complete surviving lists in dimensions 35, 37, 39 and 41 after closing them under the equivalences. It checks the inventory. The separate proofs and exhaustive replays establish that no other powers occur in the listed dimensions. A missing row means the repository has no unrestricted result there.

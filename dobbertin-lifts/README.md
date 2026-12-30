@@ -14,7 +14,7 @@ For $s=2^a$, $q=s^5$ and $E=1+s+s^2+s^3+s^4-2$, [the trace criterion](image.tex)
 | 50 | 100 | Gold, Kasami, Dobbertin | 20 | 59 | 40 | 4,000 |
 | 70 | 140 | Gold, Kasami, Dobbertin | 24 | 71 | 48 | 6,720 |
 
-The classifications in dimensions 100 and 140 use [Report II](../report-II/all/) for dimension 50 and [dimension 70](../dim70/) for dimension 70. The dimension 80 calculation here covers the Gold and Dobbertin restrictions from [dimension 40](../projection-bases/). Seven other Kasami restrictions require a separate calculation. All classes count rotations of exponents by powers of two.
+The classifications in dimensions 100 and 140 use [Report II](../report-II/all/) for dimension 50 and [dimension 70](../dim70/) for dimension 70. The dimension 80 calculation here covers the Gold and Dobbertin restrictions from [dimension 40](../projection-bases/). The [separate Kasami calculation](../wide-lifts/) covers the seven other restrictions and completes dimension 80. All classes count rotations of exponents by powers of two.
 
 ## Verification
 

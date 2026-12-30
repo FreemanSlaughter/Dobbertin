@@ -1,0 +1,143 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries APN powers in dimension 41\par}
+\vspace{5pt}
+{\large\color{teal}An exhaustive search using rotation on a prime-order subgroup\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+Every APN power in dimension $41$ belongs, up to Frobenius
+and inversion, to the Gold, Kasami, Welch, Niho or inverse family.
+There are $42$ classes under these two operations, $83$ under
+Frobenius alone, and $3403$ distinct exponent residues.
+\end{theorem}
+
+A monomial with positive exponent $d$ sends zero to zero.
+Its APN condition requires that each equation
+$(x+a)^d+x^d=b$ with $a\ne0$ have at most two solutions.
+Scaling the input by $a$ shows this is equivalent to injectivity
+of $D_d(x)=(x+1)^d+x^d$ on pairs $\{x,x+1\}$. Rotation of $d$
+means doubling the exponent modulo the multiplicative group
+order. It squares the output, preserving APN. Inversion of a
+permutation exchanges the coordinates of its graph. Since
+failure of APN amounts to four distinct graph points with sum
+zero, inversion too preserves APN.
+
+The positive results for the named families are classical,
+see \href{https://doi.org/10.1109/TIT.2022.3147060}{Budaghyan et al.}
+We prove the converse by checking collisions. The cyclic indexing
+from the companion paper in dimension 37 again applies. The new
+feature is a way to orient a rotation using the small prime
+factor of $2^{41}-1$. It lets us store the information needed to
+solve for one of $13\,366$ lifts in a single machine word per
+table slot.
+
+\input{coverage}
+
+\section{Rotating the projected exponents}
+As in dimension 37, set
+\[
+ A_j=C_j-r i_j/2\bmod P,\qquad B_j=C_j\bmod r .
+\]
+Division by two here is in $\F_P$. These sequences have period
+$K$ by the coordinate identity above. The two projections of
+the exponent of $D_d(x_j)$ on row $k$ are
+\[
+             v_j=A_{j+k}-e A_j\bmod P,\qquad
+             B_{j+k}-s B_j\bmod r .
+\]
+Indeed $i_{j+k}=ei_j\bmod P$, so the correction in $A_j$
+cancels. Only the second projection uses $s$.
+
+\paragraph{A rule for choosing an orientation.}
+Write $X_j=r v_j$ with $0\le v_j<P$, viewed as a 41-bit word.
+Left rotation by one, denoted $\rho$, acts as multiplication
+by two modulo $M$. For a word $X$ define
+\[
+  Y(X)=X\mathbin{\mathrm{AND}}\rho^{-3}X,\qquad
+  a(X)=2^{-52}Y(X)\pmod r,
+\]
+where AND is the bitwise intersection. The rotation commutes
+with this intersection. Since $r\mid M$,
+$a(\rho X)=2a(X)\bmod r$. For each nonzero residue $a\bmod r$
+choose $p(a)\in\{0,\ldots,40\}$ so that $2^{p(a)}a\bmod r$
+is minimal in its orbit. This is unique because two has
+order $41$ modulo $r$. It follows that
+\[
+        p(a(\rho X))=p(a(X))-1\bmod41\qquad(a(X)\ne0).
+\]
+In particular the rotated word $\rho^{p(a(X))}X$ is constant
+along a rotation orbit when $a(X)\ne0$. For residue zero the
+code uses phase zero. This convention can miss matches, but
+equality of rotated words still certifies the indicated shift.
+
+\paragraph{Exact keys.}
+Put $p_j=p(a(X_j))$. The word $\rho^{p_j}X_j$ is divisible by
+$r$, with quotient smaller than $P<2^{28}$. Multiplication of
+that quotient by the odd integer $\mathtt{0x9e3779b9}$ modulo
+$2^{28}$ is injective. The resulting 28-bit key has low 19
+bits giving the table address. Its high nine bits go into that
+slot along with the following data.
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Field & $j+1$ & $p_j$ & $B_j$ & $B_{j+k}$ & Key suffix\\
+Width in bits & 21 & 6 & 14 & 14 & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+An empty slot is zero. Each visit replaces the previous entry.
+If two complete keys for $j$ and $t<j$ agree, set
+$b=p_t-p_j\bmod41$. Then $X_j=\rho^b X_t$, and it remains
+only to solve
+\[
+       s(B_j-2^b B_t)=B_{j+k}-2^b B_{t+k}\pmod r.
+\]
+This gives one lift when the coefficient of $s$ and the
+right side are both nonzero. If both vanish, every lift is excluded. If just one
+vanishes there is no admissible solution.
+
+For the computation of $a(X)$ without integer division, put
+$y=Y(X)$ and $c=-y r^{-1}\bmod 2^{52}$. For $0<y<2^{41}$
+the integer $(cr+y)/2^{52}$ equals $1+\lfloor cr/2^{52}\rfloor$.
+It is between $1$ and $r$ and represents $a(X)$.
+The table assigns phase zero to $r$ and to $1$, so the
+same expression using the floor also works for $y=0$.
+Division by $r$ in the key formula can use its inverse
+modulo $2^{28}$ because the division is exact.
+
+\paragraph{Why the search is sufficient.}
+On an interior row the search visits at most $2\,002\,944$
+labels in increasing order, checking after each group of
+$2048$ whether the row is complete. Table overwrites, a finite
+search limit and the zero phase convention all permit missed
+collisions. The independent verifier reads the two positions
+and shift, and checks the original congruence modulo $M$,
+without relying on the table or the phase computation.
+Every remaining entry must either have a separate verified
+collision or occur in the independently generated positive set.
+
+\section{Accounting}
+\input{counts}
+The subgroup stream has $214\,522\,909\,936$ bytes. It is
+produced in consecutive intervals of at most $16\,384$ rows,
+so it need not be kept on disk. The published interval digests
+identify these streams for replay. The collision checks themselves
+establish the exclusions. No unverified residue survives outside
+the standard set. This proves the theorem for dimension $41$.
+\end{document}
