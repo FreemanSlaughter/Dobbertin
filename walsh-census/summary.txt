@@ -1,0 +1,5 @@
+degree one_side both_sides excluded high_rotations high_classes standard_AB_classes
+41 132111 431 2 429 215 41
+43 173114 471 0 471 236 43
+45 247584 518 4 514 258 25
+All 193 degree-43 collisions checked.

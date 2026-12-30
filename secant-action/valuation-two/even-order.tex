@@ -1,0 +1,365 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathbb G}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\title{Valuation two in even fractional Frobenius orders}
+\author{Freeman Slaughter\\University of South Florida\\\texttt{fslaughter@usf.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+The even-order determinant test reduces to two chains coupled by
+odd-index coefficients. Cycle covers leave one possible coupling.
+Raising the odd rows to a common power of two makes this coupling
+visible to the tangent map. A pair of minors then excludes it.
+\end{abstract}
+
+\section{The two chains}
+
+Use the notation of \emph{A diagonal specialization of the signed
+secant action}, called the diagonal note. In particular $Y$ is
+the image torus, $G$ is the geometric action on ordered secants
+and a letter is a pair related by reversal. Put $\ell=2h\ge4$,
+$\theta=2^{1/\ell}$, $\psi=\theta^2$, $\delta=P(\theta)/Q(\theta)$
+with odd constant terms, and $v_\theta(\delta-1)=2$ where
+$v_\theta(\theta)=1$.
+
+\begin{theorem}
+If the action on letters is doubly transitive of degree $N\ge4$,
+the shift coset is not thin. Consequently the formula has a
+shift-stable collision component.
+\end{theorem}
+
+Suppose to the contrary that the coset is thin. By the conference
+matrix theorem no geometric element fixes an ordered sheet while
+reversing another letter. Write
+\[
+ \mu=(\delta-1)/\psi,\quad\rho=1/\mu,\quad
+ f=(1-\psi)\rho=\sum_{j=0}^{\ell-1}f_j\theta^j .
+\]
+By Theorem~4 and Corollary~6 of the diagonal note, $f$ has integral
+coefficients and we can take $f_2=-1$ by interchanging the lists.
+Every odd-indexed coefficient $f_j$ with $j<\ell-1$ is even by
+$f=(1-\psi)/\mu$, since those odd-indexed coefficients of $\mu$ vanish
+modulo two. Also $\rho$ is integral since $1-\psi$ has inverse
+$-(1+\psi+\cdots+\psi^{h-1})$. The character coordinates of $Y$
+may therefore be taken to be $z_i$ with exponents $\theta^i$
+in units of $(P-Q)/\psi$, with $U_i,V_i$ given by the exponents
+$\theta^i\rho,\theta^i(\rho+\psi)$.
+
+If $f$ has only even-indexed coefficients, then $\delta\in\Q(\psi)$ and
+$Y$ splits into the product on the two sets of rows. Indeed the
+two groups of characters are in complementary rational subspaces,
+so every integral relation splits. Independent partner reversals
+give an invariant partition of letters into pairs, contradicting
+double transitivity for $N\ge4$. We need only exclude nonzero
+odd-indexed coefficients.
+
+Suppose first that $h\ge3$. Apply the determinant test of
+Corollary~6 to one parity at a time,
+keeping the other parity in increasing order. The permitted choices
+in a given row use only its own parity, since the top odd digit of
+$\mu$ is too late to occur. The even part
+$F(\psi)=\sum_{i=0}^{h-1} f_{2i}\psi^i$ thus satisfies the
+first-bit determinant test of Lemma~3 of \emph{Valuation two in
+odd fractional Frobenius orders}, with size $h$ and wrap factor
+two. In detail, the even digits of $\mu$ are the coefficients of
+$(1-\psi)/F$ modulo two, and after expansion along the unchanged
+rows the remaining characters use $\rho_{\rm even}=F/(1-\psi)$.
+The proof of that lemma works for every size $h\ge3$ with
+$\psi^h=2$. Each wrapped entry $4g_p$ becomes $2g_p$, still even.
+In the special interval $p=s+1$ the last magnitude becomes
+$|1-2g_p(e-1)|$, which again forces $e=1$. In the final six-row
+minor the term $m(2g_5)(e-1)$ is divisible by four. At size three
+only the first two-row test is needed. This gives the alternatives
+\begin{equation}\label{eq:three}
+ F=m-\psi,\qquad F=m-\psi+e\psi^2\ \ (m,e=\pm1),
+ \qquad h=5,\quad F=1-\psi+\psi^3 ,
+\end{equation}
+where $m$ is odd.
+
+\begin{lemma}\label{lem:graph}
+If some odd-indexed coefficient is nonzero, then
+$f=m+a\theta-\psi$ with $a\ne0$ even, or
+$\ell=4$ and $f=m+a\theta^3-\psi$ with $a\ne0$.
+\end{lemma}
+\begin{proof}
+For $h=2$ use $f_1 f_3=0$ from Corollary~6 of the diagonal note.
+Assume $h\ge3$. Change selected rows $i$ to their immediate choices $i+2$,
+retaining all others. The determinant is the principal minor on
+the selected rows of the matrix on $0,\ldots,\ell-3$ with entries
+\[
+ M_{ij}=[\theta^{j+2}](\theta^{i+2}+\theta^i f).
+\]
+Such a selection is permitted if the consecutive runs within
+each parity have length at most $t$, where $t=\infty,2,3$
+respectively in \eqref{eq:three}. This follows by reversing each
+run and its immediate successor within its parity.
+The diagonal is zero. The downward step $-2$ has coefficient $m$.
+For a nonzero odd-indexed coefficient $f_d$ the graph has step $d-2$
+modulo $\ell$ whenever both endpoints are present. The only
+possible odd-valued edge between parities is $0\to\ell-3$,
+since a wrap doubles the coefficient and $f_d$ is even for
+$d<\ell-1$ odd. Every cycle traversing both parities thus has
+even weight.
+
+In the linear case $F=m-\psi$ there are no cycles within one
+parity. Any cycle of shortest length has no chord, so on its
+vertices it gives a unique cycle cover, contradicting the minor
+bound by evenness. But an odd step $u=d-2$ with $1\le u\le\ell-5$
+gives a cycle by going from zero to $u$, descending by two to
+one, jumping to $u+1$ and descending by two to zero.
+For $u=\ell-3$ take $0\to\ell-3\to\ell-6$ and descend to zero.
+Only $d=1$ remains.
+
+In the quadratic case both steps $\pm2$ occur. On the full
+circle repeat any available odd step until first reaching $0$
+or $\pm2$, closing with a step of size two if needed. By first
+arrival there is at most one pair adjacent by two in the cycle.
+Choose a shortest cycle involving both parities with this property.
+A chord would give a shorter such cycle, since a pure cycle of
+length at least three on either parity uses its whole circle and
+has too many adjacent pairs. Reversing an odd edge also shortens
+a cycle of length greater than two. The reverse of a single
+same-parity edge cannot cover the remaining vertices. Thus the
+cycle cover is unique. Its vertex set has size at most $\ell/2$,
+as a set of size $b$ has at least $2b-\ell$ pairs adjacent by
+two. Two consecutive positions on the full circle must be unused,
+since otherwise equality would hold with alternating membership,
+contrary to the presence of both parities. Rotate these positions
+to $\ell-2,\ell-1$. The induced graph is exactly the required
+minor graph, since neither step of size two can wrap across
+both missing positions. The runs have length at most two. This
+gives a unique even determinant term.
+
+In the final case $\ell=10$ the same-parity steps are $-2,4$
+modulo ten. Write $J$ for the set of odd steps. If $J$ contains
+opposite steps, including the self-opposite step five, take a pair
+joined in both directions. Otherwise the following tests, taken
+in order, give unique covers traversing both parities. The listed
+vertices are in cycle order. Each cover is checked by retaining
+steps in $\{8,4\}\cup J$ modulo ten on just those vertices.
+\[
+\begin{array}{ll}
+ 1\in J&0,1,2\\
+ 3\in J&0,3,6\\
+ J=\{7,9\}&0,4,1\\
+ J=\{7\}&0,7,4,2\\
+ J=\{9\}&0,4,2,1
+\end{array}
+\]
+Their parity runs have length at most three. This finishes the proof.
+\end{proof}
+
+\section{Raising only the odd rows}
+
+Write $f=m+a\theta^d-\psi$ as in Lemma~\ref{lem:graph}, and
+$a=2^u a'$ with $a'$ odd. Set
+\[
+ \beta=2^u\theta^d,\quad \beta^2=q\psi,\qquad
+ S=1+\psi+\cdots+\psi^{h-1},\qquad
+ \rho=1-(m-1+a'\beta)S.
+\]
+Here $q=2^{2u}$ for $d=1$, with $u\ge1$, and $q=2^{2u+1}$
+for $d=3$, since then $\theta^4=2$. Thus $q$ is even in both cases.
+Replace the odd entries in each list by the entries at $2i+d$
+raised to the $2^u$th power, extending the original lists by
+squaring upon wrap. This permutation and purely inseparable
+additive change preserves the
+geometric permutation action with reversal. Write $E_i,O_i$ for
+indices $2i,2i+1$ in the new lists, $0\le i\le r=h-1$.
+The new $z$ coordinates have exponents $\psi^i,\beta\psi^i$
+respectively. Indeed in $R=\Z[\psi]+\beta\Z[\psi]$ the character
+lattice is $R\rho+R\psi=R$, since modulo $\psi$ the image of
+$\rho$ is a unit in $\F_2[\beta]/(\beta^2)$. We still have
+$V_{C_i}=U_{C_i}z_{C_{i+1}}$ for $C=E,O$ with wrap by squaring.
+Reduction modulo two gives $\rho=\mu=1+\beta S$ in $R/2R$.
+
+Take generic increments $A$ in $U$ and write $\alpha=A/U$
+coordinatewise. The logarithmic increments of $z$ are
+\[
+ a_{E_i}=\alpha_{E_i}+\sum_{j=i}^r\alpha_{O_j},
+ \qquad a_{O_i}=\alpha_{O_i}.
+\]
+For $i<r$ let $B_{C_i}=V_{C_i}(\alpha_{C_i}+a_{C_{i+1}})$.
+Consider the tangent map $\Phi$ retaining $A$, all these $B$'s,
+and $z_{E_0},z_{O_0}$.
+
+\begin{lemma}\label{lem:bir}
+The map $\Phi$ is birational.
+\end{lemma}
+\begin{proof}
+Order all $E$ indices before all $O$ indices, each increasingly.
+At fixed $A$ the row of $dB_{C_i}/V_{C_i}$ in logarithmic $U$
+coordinates $H$ is
+\[
+ a_{C_{i+1}}H_{C_i}+
+ \sum_{j\in J(C_i)}
+   (\alpha_{C_i}+a_{C_{i+1}}+\alpha_j)H_j ,
+\]
+where $J(C_i)$ consists of the indices in $a_{C_{i+1}}$.
+These rows are triangular with kernel of dimension two parametrized
+by $H_{C_r}=\alpha_{C_r}\kappa_C$. All $H_{O_j}$ equal
+$\alpha_{O_j}\kappa_O$. Taking $\kappa_O=0,\kappa_E=1$, backward
+substitution gives $H_{E_0}=F_0\ne0$ since each successive
+coefficient $\alpha_{E_i}+a_{E_{i+1}}+\alpha_{E_{i+1}}$ is nonzero.
+Taking both parameters one gives $H=\alpha$. Thus the logarithmic
+increments of $z_{E_0},z_{O_0}$ on the kernel are
+\[
+ F_0\kappa_E+(a_{E_0}+F_0)\kappa_O,\qquad a_{O_0}\kappa_O .
+\]
+This proves generic \'etaleness.
+
+Let $x,y$ have the same generic image and put $w=x/y$.
+Write $\alpha,a,F_0$ at $y$ unless indicated, and set
+\[
+ b=a_{E_0}/F_0,\qquad
+ c_C=\frac{1+U_{C_r}(w)(a_{C_0}(x)/a_{C_0})^2}{\alpha_{C_r}}
+           \quad(C=E,O).
+\]
+As in the even case of Theorem~5 in the diagonal note, the
+prohibition of a geometric partner interchange gives
+\begin{equation}\label{eq:poles}
+ c_O=0\qquad\text{or}\qquad (c_E+c_O)/b^2+c_O=0.
+\end{equation}
+For precision, near $y$ impose the normalized increments
+$z_{C_0}\mapsto z_{C_0}(1+a_{C_0}X_C)$ and solve the first rows
+of the secant equations with $U$ increment $tA$ by the implicit
+function theorem. Comparing the two terminal rows with the
+secant at $x$ gives
+\[
+ X_C^2+t\big(c_C+\kappa_C(X)\big)+O(tX^2,t^2)=0,\qquad
+ \kappa_O=X_O,\qquad \kappa_E=bX_E+(1+b)X_O .
+\]
+Indeed $V_{C_r}=U_{C_r}z_{C_0}^2$, so the linear variation of
+the coefficient of $t$ comes only from $U_{C_r}$. These are
+exactly the two local equations used in that proof.
+Over an algebraically closed constant field the two binary forms
+on differences of solutions divided by $t$ are $T_O$ and
+$(T_E+T_O)/b+T_O$, with $T=X/t$. Their Artin--Schreier pole
+coefficients are the two expressions in \eqref{eq:poles}.
+If both are nonzero the subgroup of differences to Galois
+conjugates projects onto both binary coordinates, hence contains
+the partner difference $(1,1)$. This would reverse the sheet
+near $y$ and fix the ordered sheet at $x$.
+
+Let $I_C=\{i:z_{C_i}(w)=1\}$, both containing zero. The equality
+of the $B$ rows reads
+\begin{equation}\label{eq:pivot}
+ (1+z_{C_{i+1}}(w))\alpha_{C_i}+
+ \sum_{j\in J(C_i)}(1+V_{C_i}(w)/U_j(w))\alpha_j=0.
+\end{equation}
+Each missing $i+1$ gives a distinct pivot. Thus
+$\trdeg_k k(w,\alpha)\le\ell$ by counting free $z$ and free
+$\alpha$ coordinates. Equality holds by independence of $\alpha$.
+These free coordinates are independent and generate the field
+since pivot substitution is rational. Each $I_C$ is an initial
+interval. Otherwise for $i$ missing and $i+1$ present the equation
+expresses $U_{C_i}(w)=a_{C_{i+1}}(y)/a_{C_{i+1}}(x)$.
+Differentiation in $\log z_{C_i}(w)$ gives logarithmic derivative
+one on the left and zero on the right by triangularity and
+backward substitution.
+
+If both terminal coordinates are missing, $c_O\ne0$ by
+differentiating in $\log z_{O_r}(w)$. Differentiating in
+$\log z_{E_r}(w)$ changes $c_E$ but neither $c_O$ nor $b^2$,
+contradicting \eqref{eq:poles}. Here both terminal $\alpha$'s
+are free and the $O$ rows of $U$ have only even exponents in
+the $E$ coordinates, since $\beta^2=q\psi$.
+
+If the $O$ chain is full, its equations force
+$U_{O_{r-1}}(w)=U_{O_r}(w)$. The quotient has character
+$\beta\psi^{r-1}f$, with nonzero coefficient $qa'$ at
+$\psi^r$. Hence $E_r$ is present by independence, so both
+chains are full. If the $E$ chain is full, its last equation gives
+\[
+ U_{E_{r-1}}(w)=U_{E_r}(w)=U_{O_r}(w)
+\]
+by independence of the two terminal $\alpha$'s. The first quotient
+has character $\psi^{r-1} f$, forcing $O_{r-1}$ present by its
+coefficient $a'$ at $\beta\psi^{r-1}$. If only $O_r$ is missing,
+write $Z=z_{O_r}(w)$. Then
+$U_{O_{r-1}}(w)=Z^{1-m}$ and $U_{O_r}(w)=Z^{2-m}$ from $\rho$.
+The last $O$ equation of \eqref{eq:pivot} reduces to
+$(1+Z)\alpha_{O_{r-1}}=0$, impossible. Thus $w=1$ in all
+cases, proving the lemma.
+\end{proof}
+
+\section{Two minors exclude the last coupling}
+
+\begin{proof}[Completion of the theorem]
+By Lemma~\ref{lem:bir} the same weight specialization as in the
+diagonal note gives an absolute determinant at most one. More
+explicitly, assign distinct weights to the $A$'s and keep the
+earliest term in each $B_{C_i}$, retaining the two initial
+$z$ coordinates. The resulting monomials in $z$ have determinant
+zero or absolute value one. This follows by multiplying each
+$A$ by the corresponding power of a parameter and dividing each
+$B$ by its lowest power. At zero the birational morphism to a
+normal target is an open immersion wherever it is quasi-finite.
+
+Put $O_0,O_1$ first, then the $E$ indices in increasing order,
+then the remaining $O$ indices in increasing order. Every row
+retains its own $A$ except $E_0$, which selects $O_1$. The selected
+character is
+\[
+ L=\psi+(1-\beta\psi)\rho.
+\]
+All other rows give their subsequent $z$ coordinate. With
+$K=2qa'$, the coefficients of $L$ at $\psi,\beta\psi$ are
+\[
+ D=2-m+K,\qquad D'=m-2-a' .
+\]
+Indeed the even part of $L$ is
+$\psi+1-(m-1)S+qa'\psi^2 S$, with $\psi^h=2$, and the
+coefficient of $\beta$ as a polynomial in $\psi$ is
+$-a'S-\psi(1-(m-1)S)$. Hence $|D|\le1$.
+
+The tangent map remains birational on interchanging $U,V$.
+The domain merely changes increment variables from $A$ to the
+full $B$ by an invertible differential, and the target is
+equivalently the two lists of increments together with the two
+initial $z$ coordinates, since
+$B_{C_r}=A_{C_r}z_{C_0}^2$. The new initial coordinates are
+inverted. In the new lattice convention $\rho'=-\rho-\psi$.
+The coefficient of $\beta$ in $1/\rho'$ modulo two is one,
+as seen already modulo $(2,\psi)$. Thus the same priority order
+selects $O_1$ in row $E_0$ and the own increment in every other
+row. Indeed possible extra terms are always strictly later along
+their chains. The coefficient of $\psi$ in the new $L$ is $1-D$.
+So $|1-D|\le1$, and $D$ is odd, giving $D=1$ and $m=1+K$.
+
+Finally return to the original orientation and interchange $O_0,O_1$
+in the priority order. The additional change is in row $O_0$,
+now with character $\beta\psi+\beta f=m\beta+qa'\psi$.
+The resulting two-row
+determinant is
+\[
+ \det\begin{pmatrix}D&D'\\qa'&0\end{pmatrix}
+                        =-qa'\big((2q-1)a'-1\big).
+\]
+Its absolute value exceeds one since $q\ge2$ and $a'$ is odd.
+This is the required contradiction.
+\end{proof}
+
+\section{Dependencies and scope}
+The argument uses the geometric conference matrix theorem in
+\emph{Symmetry of the secant test} and the image-torus permutation
+criterion in the \href{https://github.com/FreemanSlaughter/Dobbertin}{upstream project}.
+The two companion notes are \emph{A diagonal specialization of the
+signed secant action} and \emph{Valuation two in odd fractional
+Frobenius orders}. The short determinant argument in the latter
+adapts the
+\href{https://github.com/sneurlax/Dobbertin/blob/3390aef3adbfd50e6a8f813028391e6bacbcc0ed/inquiries/babb-orthogonal/cfsg-cosets/tangent.tex}{first-bit argument of the orthogonal inquiries}.
+This theorem requires double transitivity and $\ell\ge4$ even.
+It does not imply an unrestricted new dimension.
+\end{document}

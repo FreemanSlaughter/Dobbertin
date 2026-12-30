@@ -62,7 +62,7 @@ The [Kasami lift theorem](kasami-lifts/) applies without fixing the dimension. P
 
 [Quintic norms](norm5/) classifies $x\mapsto N(x)^A/x^2$ over $\mathbb F_{s^5}$ with $s=2^a$ and $N$ the norm to $\mathbb F_s$. The APN cases are $A=1$ and, for odd $a$, also $A=0$ or $3A=2$, with congruences modulo $s-1$. These give Dobbertin, inverse and inverse Dobbertin up to rotation. The proof uses a linear system of binary quintics and explicit checks for $a\le15$. Combined with the quartic result and [Report II](report-II/source/norm.tex), this classifies arbitrary norm powers divided by a Frobenius power for every relative degree at least four.
 
-Several further results below address restricted classes. In particular, the [odd-dimensional Walsh census through 39](divisibility/) covers the almost bent powers. The [order-five theorem](fifth/) concerns the relation $\theta^5=2$ in the formula and has a formula-dependent dimension bound. Neither changes the unrestricted dimension tally.
+Several further results below address restricted classes. In particular, the [odd-dimensional Walsh census through 45](walsh-census/) covers the almost bent powers. The [order-five theorem](fifth/) concerns the relation $\theta^5=2$ in the formula and has a formula-dependent dimension bound. Neither changes the unrestricted dimension tally.
 
 ## From the two Moore manuscripts to the current results
 
@@ -151,6 +151,16 @@ The [quartic classification](quartic/) resolves the remaining cases. For $\theta
 [High Walsh divisibility](divisibility/) gives an exhaustive result in odd dimensions $3\le n\le39$ for powers whose Walsh coefficients are all divisible by $2^{(n+1)/2}$. The APN members of that class are the almost bent powers, and all are equivalent to Gold, Kasami, Welch or Niho powers. From 19 through 39 the full list of high-divisibility units, including the non-APN ones, consists exactly of Gold ratios and five additional classes. At dimension 39 there are 195 classes up to rotation and inversion. A carry graph decides eventual high divisibility in prime dimensions for any fixed ratio. The same paper shows that $2^{2a-1}-2^a+1$ with $a=\lceil n/4\rceil$ is APN exactly in dimensions 5 and 7 among odd $n\ge3$.
 
 [Low Walsh bits and derivative rank](phase/) gives a conditional obstruction in one dimension at a time. When $n=2k+1$ is prime, the multiplicative order of two modulo $n$ exceeds 512 and the minimum Walsh valuation is $k$, APN is impossible if a common unit multiplier takes the minimizing indices to binary weight at most two and those in the next layer to weight at most three. The multiplier hypothesis is restrictive. A separate result bounds polar rank at every lower valuation under the stated layer conditions.
+
+### Extensions of the orthogonal inquiries
+
+The following research drafts extend the signed-secant and bounded-relation arguments of [the first contribution](https://github.com/sneurlax/Dobbertin/tree/3390aef3adbfd50e6a8f813028391e6bacbcc0ed/inquiries/babb-orthogonal) and the [short-relation and sieve work](https://github.com/sneurlax/Dobbertin/tree/a74cf04b91f4265846cd7670ce8f6411553bb377/inquiries/babb-orthogonal/work-in-progress). The finite classifications of 45, 90 and 180 are independent of these drafts.
+
+The [high-divisibility census](walsh-census/) extends the list of Gold ratios and five isolated classes to every odd dimension from 19 through 45. There are 215, 236 and 258 classes in dimensions 41, 43 and 45 respectively. The degree-43 conclusion applies only with the divisibility condition. The unrestricted dimension inventory uses separate proofs.
+
+The [short-relation draft](relations/) and [explicit bound](relations/bound/) give a reduction to a finite list of fixed fractional Frobenius formulas apart from Gold ratios, under the stated hypotheses. The square-root gap and eventual constancy statements use the companion results specified in Section 9. The draft gives no numerical dimension cutoff for those asymptotic conclusions.
+
+The [diagonal specialization](secant-action/) and [valuation-two argument](secant-action/valuation-two/) treat nonstandard ratios of order at least three at valuations at least two when the projected geometric group is doubly transitive on at least four unordered secants. The first contribution treats valuation one. Establishing the group hypothesis or dealing with its failure remains open.
 
 ## Two gaps in a general proof
 

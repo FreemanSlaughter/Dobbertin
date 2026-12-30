@@ -1,0 +1,491 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\G}{\mathbb G}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\title{Valuation two in odd fractional Frobenius orders}
+\author{Freeman Slaughter\\University of South Florida\\\texttt{fslaughter@usf.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For doubly transitive geometric monodromy on at least four unordered
+secants, we classify the possible thin ratios of valuation two in
+odd fractional orders. Reordering the rows by steps of two changes
+the wrap from squaring to fourth powering. A degree-four local
+equation forces a tangent map to be birational after quotienting
+by scalar translations of order dividing three. We obtain the Gold
+and Kasami possibilities and their reciprocals.
+\end{abstract}
+
+\section{Statement and change of coordinates}
+Use the notation of \emph{A diagonal specialization of the signed
+secant action}. Let $\ell\ge3$ be odd, $k=\overline{\F}_2$,
+$\theta=2^{1/\ell}$, $\delta=P(\theta)/Q(\theta)$ with integral
+polynomials of odd constant term, and $v_\theta(\delta-1)=2$,
+where $v_\theta(\theta)=1$. Put $\psi=\theta^2$. The image torus
+$Y$ has two lists of coordinates indexed by $0\le i<\ell$
+with character exponents $\theta^i Q(\theta),\theta^i P(\theta)$
+in the power basis of $\theta$. Ordered sheets are generic
+decompositions of a sum into two points of $Y$, and a letter is a
+pair of sheets exchanged by reversal. A thin shift coset is one
+in which no element fixes four ordered sheets.
+
+\begin{theorem}\label{th:main}
+Suppose the geometric group on letters is doubly transitive of
+degree at least four. If the shift coset is thin, then
+\[
+                 \delta^{\pm1}=1+\psi
+                 \quad\text{or}\quad
+                 \delta^{\pm1}=1-\psi+\psi^2 .
+\]
+In particular every nonstandard ratio under these hypotheses has
+a shift-stable component.
+\end{theorem}
+
+For $\ell=3$ this follows from the upstream cubic classification,
+since valuation two implies irrationality and fixes the Gold or
+Kasami index. We give a separate proof for all odd $\ell\ge5$.
+We use the upstream conference matrix and coordinate density
+theorems, and Theorem~4 of the diagonal specialization note.
+The tangent argument and the determinant reduction build on the
+first-bit argument in the orthogonal inquiries. We give details
+because at fourth powering both the lattice and the degree of the
+tangent map can change.
+
+Assume thinness. By the conference matrix theorem no geometric
+group element can fix a sheet while exchanging the two sheets of
+another letter. Write $\mu=(\delta-1)/\psi$. Its coefficients in
+the $\theta$ basis are integral at two, the constant is odd and
+all odd-index coefficients are even by Theorem~4 of the diagonal
+specialization note. Thus
+\[
+ \mu\in\Z_{(2)}[\psi],\qquad
+ \theta^{2j}=\psi^j,\qquad 2\theta^{2j+1}
+                    =\psi^{(\ell+1)/2+j}.
+\]
+Here $\Z_{(2)}$ permits odd denominators. Since $\ell$ is odd,
+$\Q(\psi)=\Q(\theta)$ and $\psi^\ell=4$. The constant coefficient
+of $\mu$ in the new basis is odd, so $\rho=1/\mu$ also belongs
+to $\Z_{(2)}[\psi]$ by reduction modulo two.
+
+On each list replace $x$ by $(x_{2i})_{0\le i<\ell}$, extending
+$x_{j+\ell}=x_j^2$. This permutes the rows and squares some entries.
+It is additive and bijective on geometric points, inducing a purely
+inseparable extension of generic target fields. The geometric
+permutation action with reversal is unchanged. We only transfer
+the prohibition on a geometric partner interchange. The original
+one-step shift is still used for the arithmetic tests below.
+
+Write $O=\Z[\psi]$. In the reordered torus $Y'$ the character
+lattice in units of $(P-Q)/\psi$ is
+\[
+ \Lambda=O\rho+O(\rho+\psi)=O+O\rho.
+\]
+Indeed $\psi O$ lies in the first lattice, and $O\rho$ contains
+an odd integer since $\mu$ has odd denominator. Together these
+give $O$, as $4\in\psi O$. Write $z_i,U_i,V_i$ for the characters
+$\psi^i,\psi^i\rho,\psi^i(\rho+\psi)$. Thus $V_i=U_i z_{i+1}$
+and all three lists now obey $x_{i+\ell}=x_i^4$. Each list gives
+an \'etale isogeny onto a torus, since the corresponding lattice
+index is odd. Put $r=\ell-1$ and write
+$\mu\bmod2=\sum_{j=0}^r \nu_j\psi^j$ with $\nu_0=1$.
+
+\section{The tangent map modulo scalars}
+Take $x\in Y'$ and independent increments $A_i$, and put
+\[
+ \alpha_i=A_i/U_i(x),\qquad
+ a_i=\sum_{j=i}^r\nu_{j-i}\alpha_j,\qquad
+ B_i=V_i(x)(\alpha_i+a_{i+1})\quad(i<r).
+\]
+The increments in the two lists are $A_i,B_i$ with
+$B_r=A_r z_0(x)^4$, since $a_i$ is the logarithmic increment of
+$z_i$. Use the map
+\[
+ \Psi:(x,A)\longmapsto(A,B_0,\ldots,B_{r-1},z_0).
+\]
+At fixed $A$ in logarithmic $U$ coordinates $H_i$ its first
+$r$ variable rows are
+\begin{equation}\label{eq:jac}
+ dB_i/V_i=a_{i+1}H_i+
+ \sum_{j>i}\nu_{j-i-1}(\alpha_i+a_{i+1}+\alpha_j)H_j.
+\end{equation}
+These rows kill $\alpha$ and have minor $a_1\cdots a_r$ after
+deleting the last column. Adding $d z_0/z_0=\sum_j\nu_j H_j$
+therefore gives determinant $a_0\cdots a_{r-1}$, since
+$a_r=\alpha_r$. In particular $\Psi$ is generically \'etale.
+
+\begin{lemma}\label{lem:scalar}
+The generic fibers of $\Psi$ are the translates by the entire
+kernel of $z$. This kernel acts by common scalar multiplication
+of $U,V$ by cube roots of unity. In particular $\Psi$ descends
+along $z$ to a birational map.
+\end{lemma}
+\begin{proof}
+Let $x,y$ be centers above a common generic image with the same
+$A$. We first prove
+\begin{equation}\label{eq:equal}
+ U_r(x)a_0(x)^4=U_r(y)a_0(y)^4.
+\end{equation}
+Take an algebraically closed field $L$ containing the data. For
+each center $u$ let $u_t$ denote the formal point over it with
+$U(u_t)=U(u)+tA$. Put $C_i(u,t)=(V_i(u_t)+V_i(u))/t$.
+These have constant terms $B_i$. Near $y$ solve
+$C_i(u,t)=C_i(x,t)$ for $i<r$ together with
+$z_0(u)=z_0(y)+X$ by the formal implicit function theorem.
+The last row uses
+\[
+ C_r(u,t)=A_r z_0(u)^4+
+ t^3 U_r(u)z_0(u)^4 a_0(u)^4+O(t^4).
+\]
+Failure of \eqref{eq:equal} gives the remaining equation
+\[
+ A_r X^4+t^3 c+O(t^3 X,t^4)=0,\qquad c\ne0.
+\]
+Weierstrass preparation gives a monic quartic over $L[[t]]$.
+All roots have valuation $3/4$, by comparing the first two terms,
+so the quartic is irreducible by the ramification index. The
+partner exchange $u\leftrightarrow u_t$ gives a distinct root by
+the uniqueness in the implicit solution. An automorphism over
+$L((t))$ takes one root to its partner, fixing the generic sheet
+$(x,x_t)$. It restricts over the generic target field to the
+forbidden geometric permutation. This proves \eqref{eq:equal}.
+
+Put $w=y/x$ and $I=\{j:z_j(w)=1\}$, containing zero. At $x$ the
+equations on $\alpha$ are
+\[
+ (1+z_{i+1}(w))\alpha_i+
+ \sum_{j>i}\nu_{j-i-1}(1+V_i(w)/U_j(w))\alpha_j=0\quad (i<r).
+\]
+Rows with $i+1\notin I$ supply distinct pivots, so
+\[
+ \ell\le \trdeg_k k(w,\alpha)\le(\ell-|I|)+|I|=\ell.
+\]
+Hence the free $z$ coordinates and free $\alpha$'s form a separating
+transcendence basis by \'etaleness of $z$ and rational back
+substitution. If $i\notin I$ with $i+1\in I$, the row expresses
+$U_i(w)=a_{i+1}(x)/a_{i+1}(y)$. Differentiating in
+$\log z_i(w)$ gives logarithmic derivative one on the left and
+zero on the right. Indeed the later $U$'s have derivative zero
+by triangularity and hence so do all later $\alpha$'s. Thus $I$
+is an initial interval. If $r\notin I$ then $U_r(w)$ has nonzero
+derivative in $\log z_r(w)$, impossible by \eqref{eq:equal}
+since it is a fourth power. Thus $I$ is full.
+
+Now $w$ is constant and comparison of coefficients of
+$\alpha_{i+1}$ gives $U_i(w)=U_{i+1}(w)$ for all $i<r$. Their
+common value $c$ also equals all $V_i(w)$. Equation~\eqref{eq:equal}
+gives $c^3=1$. These translations preserve $\Psi$ for every center
+and belong to $\ker z$.
+
+Conversely replace $A_j$ by $s^j A_j$ and divide the $i$th $B$ row
+by $s^i$, keeping $s,A,z_0$ in the target. At $s=0$ the other outputs
+are $A_i z_{i+1}$. Above a generic target on this fiber there are
+$|\ker z|$ distinct points. They lift by Hensel's lemma, showing
+the generic degree is at least $|\ker z|$. This proves equality.
+Descent to $z$ follows by invariance, and the descended map is
+birational by separability and degree one.
+\end{proof}
+
+\section{The determinant reduction for fourth powering}
+
+Put $f=(1-\psi)\rho$. Each character in
+\[
+ B_i=A_i z_{i+1}+
+           \sum_{j>i}\nu_{j-i-1} A_j V_i/U_j
+\]
+belongs to $O$ by Lemma~\ref{lem:scalar} and independence of $A$.
+In particular $f\in O$ from $i=0,j=1$.
+Given any total order on $0,\ldots,r$, let $j_i$ be first among
+$i$ and all $j>i$ with $\nu_{j-i-1}=1$. In the power basis of $O$
+we have
+\begin{equation}\label{eq:det}
+ |\det(1,L_0,\ldots,L_{r-1})|\le1,\qquad
+ L_i=\psi^{i+1}+(\psi^i-\psi^{j_i})\rho.
+\end{equation}
+Indeed give the $A_j$ distinct nonnegative weights according to the
+order, multiply by the corresponding powers of $s$ and divide each
+$B_i$ by its lowest power. Keep $s,A,z_0$ in the target. The resulting
+birational morphism on the product of the affine line and the $A,z$
+tori has normal target, a product of tori and affine space.
+At zero its remaining outputs are $A_{j_i}$ times the characters
+$L_i$. When the determinant is nonzero the map is quasi-finite there.
+By Zariski's main theorem the morphism on its quasi-finite locus
+is an open immersion, so this degree is one even with inseparable
+multiplicities.
+
+Write $f=\sum_{j=0}^r f_j\psi^j$. Putting $1$ first and keeping
+the other indices in order gives $|1+f_1|\le1$. Interchanging the
+two lists preserves the hypotheses and replaces $\rho$ by
+$-\rho-\psi$, so $f_1$ changes to $-1-f_1$. Applying the test again
+allows the orientation $f_1=-1$. Write $m=f_0$, an odd integer.
+
+The next lemma adapts the determinant argument from the first-bit
+section of the orthogonal inquiries. We supply the reduction to
+track the wrap factor four and the inequality at the exceptional
+short run.
+
+\begin{lemma}\label{lem:short}
+The only possibilities are
+\[
+ f=m-\psi,\qquad
+ f=m-\psi+e\psi^2\quad(m,e=\pm1),\qquad
+ \ell=5,\ f=1-\psi+\psi^3 .
+\]
+\end{lemma}
+\begin{proof}
+Suppose $t\ge2$ is the least index above one with $f_t\ne0$.
+Then $\nu_1,\ldots,\nu_{t-1}$ vanish by $\mu=(1-\psi)/f$.
+For any set of rows with consecutive runs of length at most $t$,
+one can take $j_i=i+1$ on that set and $j_i=i$ elsewhere. Reverse
+each run together with its immediate successor in the natural order.
+Equation~\eqref{eq:det} now bounds the corresponding principal minor
+of the matrix $D$ on $0,\ldots,r-1$ with entries
+\[
+ D_{ii}=0,\quad D_{i,i-1}=m,\quad D_{i,i+h}=f_{h+1}\ (h>0),
+ \qquad D_{i,i-p}=4g_p\ (p\ge2),\quad g_p=f_{\ell+1-p}.
+\]
+Use only entries in range. In the first $t$ rows the sole determinant
+term has magnitude $|m^{t-1} f_t|$, giving $m=\pm1$,
+$e=f_t=\pm1$, $\nu_t=1$.
+
+View nonzero entries as directed edges. A unique cycle cover using
+a wrapped edge has determinant of magnitude at least four.
+When $t=2$ put the steps $-1$ and all $h>0$ with $f_{h+1}\ne0$
+on the cyclic group of order $\ell$. If a step $h\ge2$ occurs,
+repeat it from zero up to the first return to $0$ or arrival at
+$\pm1$, closing with a unit step if necessary. By minimality there
+is at most one adjacent pair of vertices on the resulting cycle.
+Take a shortest cycle with this property using a long step. A
+chord would give a shorter such cycle, as a cycle of length at
+least three using only unit steps must use the whole circle.
+A reversed long edge would likewise shorten a cycle of length
+greater than two. Reversing the sole possible unit edge cannot
+cover the remaining vertices. Thus there is just one cycle cover.
+Rotate the vertices to put the missing index $r$ strictly inside
+the forward arc of a long step. An unused intermediate vertex exists
+by the adjacency condition. This gives a permitted principal minor
+with that long step wrapped, a contradiction.
+
+Let $s=t-1\ge2$ and choose the smallest $p\ge2$ with $g_p\ne0$,
+which exists since $g_{\ell-s}=e$. The forward steps have size at
+least $s$. On $[0,p]$ all backward edges descend by one except
+$p\to0$. Here intervals denote sets of integers.
+If $p\le s$, use $\{0\}\cup[p,s]$. The only forward step is
+$0\to s$, and row $p$ must return to zero, forcing a unique cover.
+
+If $p=s+1$, choose $j_0=p+1$, available since $\nu_t=1$.
+Use this row with immediate successors on the other selected rows,
+leaving unselected rows unchanged, for the sets $\{0,p\}$,
+$\{0,1,p\}$ and $[0,p]$. To realize the choices put $p+1$ first,
+then $1,\ldots,p$ ordered for the indicated successors, then zero
+and the remaining indices in order. The new first row on columns
+$0,\ldots,p$ of the minor matrix before selection is
+\[
+ m+4g_p,\quad
+ \underbrace{m-1,\ldots,m-1}_{p-2},\quad
+ m-1+e,\quad e-1+f_{p+1}.
+\]
+This follows by summing $\psi^i f$ for $0\le i\le p$ and adding
+$\psi$. The two-row determinant forces $e-1+f_{p+1}=0$.
+The three-row determinant has magnitude $|4g_p e(m-1)|$, forcing
+$m=1$. In the full interval rows $2,\ldots,p-1$ must descend by one,
+giving magnitude $|1-4g_p(e-1)|$. Hence $e=1$ and $f_{p+1}=0$.
+If $p+1<r$, use immediate successors on $\{0\}\cup[2,p+1]$.
+Row two must go to $p+1$, leaving only $0\to p-1$ as a forward
+edge. Row $p$ must go to zero, forcing the remaining edges down
+by one. This is impossible. Thus $p+1\ge r$, and
+$p=s+1\le\ell-s$ leaves just $\ell=5,t=3$, as claimed.
+
+Now $p\ge s+2$. For $s\ge3$ and $p\ne2s+1$ use the following
+ordered blocks. Singletons are written without braces.
+\[
+\begin{array}{ll}
+ p\equiv0\bmod s&0,\ s,\ 2s,\ldots,p\\
+ p\equiv d\bmod s,\ 2\le d<s&0,\ [d,s],\ s+d,\ 2s+d,\ldots,p\\
+ p\equiv1\bmod s,\ p\ge3s+1&
+ 0,\ [s-1,s],\ 2s-1,\ [2s+1,3s-1],\ 3s+1,\ldots,p .
+\end{array}
+\]
+The terminal progressions have step $s$. Each gap is at least two
+and each block has size at most $s$. Only $p\to0$ can cross a gap
+backwards. Thus the only possible cover visits the blocks in order,
+descending within each and jumping by $s$ to the next block.
+For $p=2s+1$, the sets $\{0,p\}$ and $\{0\}\cup[s+1,2s-1]\cup\{p\}$
+successively force $f_{2s+2}=f_{2s}=0$ by the same reasoning.
+Use instead the middle block $[s-1,2s-1]$. A cycle internal to it
+would occupy the whole block and require $0\to p$ outside it.
+A descending traversal would require the missing $0\to2s-1$.
+Thus one must enter at $u\ge s$, descend to $s-1$, jump to $2s-1$,
+descend to $u+1$ and jump to $p$. The last step requires $u\le s$,
+so again there is a unique cover with $p\to0$.
+
+For $s=2$ and $p$ even the even vertices suffice. For odd $p\ge5$,
+every even $j$ from four through $p+1$ has $f_j=0$ by taking
+$0,j-1,j+1,\ldots,p$, where the last progression has step two.
+Also $f_5=0$ by using $0,[3,5],7,9,\ldots,p$ with the tail
+omitted for $p=5$. The only possible path starts $0,4,3,5$
+then advances by two, since zero cannot jump to a later odd vertex.
+We now have $f_4=f_5=f_6=0$, so $\nu_3=\nu_4=\nu_5=1$.
+Reverse the interval $[0,6]$, giving the choices
+$(6,6,6,4,5,6)$ in the first six rows and no changes later.
+Set $b=m-1$, $c=b+e$, $h=4g_5$. The resulting minor is
+\[
+ \det\begin{pmatrix}
+ m+h&b&c&c&c&e-1\\
+ m+h&m&b&c&c&e-1\\
+ h&m&m&b&c&e-1\\
+ 0&0&m&0&0&e\\
+ 0&0&0&m&0&0\\
+ h&0&0&0&m&0
+ \end{pmatrix}
+ =2+mh(e-1)\equiv2\pmod4.
+\]
+This final contradiction proves the lemma.
+\end{proof}
+
+\section{Critical divisor and torsion}
+
+\begin{lemma}
+In the quadratic case of Lemma~\ref{lem:short}, $m=e=1$.
+\end{lemma}
+\begin{proof}
+Here $\nu_1=0$, $\nu_2=1$. Write $b=r-2$ and work at a generic
+point of $a_b=0$ with the other $a_j$ nonzero. The Jacobian
+determinant has a simple zero, so its corank is one.
+The descended birational morphism of Lemma~\ref{lem:scalar}
+has a positive-dimensional fiber there by Zariski's main theorem,
+as it would be an open immersion at any quasi-finite point.
+The projection by $z$ is \'etale, so the original fiber is also
+positive dimensional and is a smooth curve at the point by
+its tangent dimension. Along this curve the Jacobian is singular,
+so $a_b$ stays zero locally.
+
+Consequently $z_b=B_{b-1}/A_{b-1}$ is constant there, as is $z_0$.
+Since $a_b=\alpha_b+\alpha_r$, also $U_b/U_r$ is constant.
+Its character is $\psi^b(1+\psi)f$, giving the monomial
+\[
+                 z_b^m z_{r-1}^{m-1} z_r^{e-1} z_0^{4e}.
+\]
+Hence $z_{r-1}^{(m-1)/2}z_r^{(e-1)/2}$ is constant on the curve.
+
+A nonzero tangent $H$ must have $(H_{r-1},H_r)$ proportional to
+$(\alpha_{r-1},\alpha_r)$ by row $r-1$ of \eqref{eq:jac}.
+The proportionality factor is nonzero. Otherwise row $b-1$
+gives $(\alpha_{b-1}+\alpha_b)H_b=0$, so $H_b=0$. For the remaining
+unknowns use rows $0,\ldots,b-2$ and the $z_0$ row.
+The coefficient of $\alpha_0\cdots\alpha_{b-2}$ in this minor
+is one. Indeed successive variables must be taken from their own
+rows, where their coefficients are strictly upper triangular
+with immediate superdiagonal one. The last row then uses column
+zero. These variables are independent of the sole condition
+$\alpha_b=\alpha_r$. Thus $H=0$, a contradiction.
+
+The final two logarithmic $z$ increments are $H_{r-1},H_r$.
+Differentiating the constant monomial with halved exponents gives a
+binary relation on the independent $\alpha_{r-1},\alpha_r$. Both
+halved exponents must therefore be even, giving $m=e=1$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+We have $\delta=(f+\psi-\psi^2)/f$ after possibly interchanging
+the two lists. The quadratic case gives reciprocal Kasami.
+For the exceptional $\ell=5$ entry we use the displayed
+presentation of $\delta$ even if the original numerator and
+denominator had a common vanishing factor on specialization.
+Indeed the integral character relations defining $Y$ depend only
+on $\delta$, as one sees by dividing each relation by $Q(\theta)$.
+In field degree seven the
+specialization of $\psi$ is $64$ modulo $127$. The numerator
+and denominator become $112$ and $80$, giving exponent $103$.
+In $\F_2[T]/(T^7+T+1)$ with coefficients encoded by bits, the
+derivatives at $28$ and $44$ both equal $25$. The pairs are
+regular because $102$ is a unit modulo $127$. Thus the two
+pairs give a regular quadruple fixed by the seventh power of the
+original shift, contradicting the upstream twisted collision test.
+
+It remains to treat $\delta=(m-\psi^2)/(m-\psi)$.
+The choice $m=1$ gives Gold. For $m=-1$, in every sufficiently
+large prime degree $n$ the exponent is a Gold ratio with indices
+$2a,a$, $a=2\ell^{-1}\bmod n$. These are excluded by the upstream
+Gold-ratio classification. By the eventual dichotomy for fixed
+formulas, failure in infinitely many prime degrees forces a
+shift-stable component.
+
+Let $|m|\ge3$. Take $h=4\lfloor\ell/4\rfloor$.
+Then $\lceil\ell/2\rceil\le h<\ell$ for all odd $\ell\ge5$.
+In particular $h/2$ is even. The integer
+\[
+                 m^{h/2}-2
+\]
+is positive, seven modulo eight and prime to three. It has a
+prime divisor $p\equiv3\bmod4$, $p\ge7$. Thus
+$m^h=4\bmod p$ and $m$ is neither zero nor one modulo $p$.
+
+Parametrize $Y'$ by
+\[
+ U_i=x_i^m/x_{i+1},\qquad V_i=x_i^m/x_{i+2},\qquad
+ x_{i+\ell}=x_i^4.
+\]
+The lists have the required rational character relations. Their
+common kernel consists of constant lists of cube roots of unity
+satisfying $x_0^{m-1}=1$, as follows from $x_{i+1}=x_{i+2}$
+in every row. Choose $h$ steps of sizes one or two summing to
+$\ell$, and let $0=i_0<i_1<\cdots<i_h=\ell$ be the partial sums.
+At $i_j$ impose $U_{i_j}=1$ for a unit step or $V_{i_j}=1$
+for a step of size two, for $0\le j<h$. This fixes at most one
+coordinate per row. The preimage in the parameter torus has
+\[
+ x_{i_{j+1}}=x_{i_j}^m,\qquad x_0^{m^h-4}=1,
+\]
+with unvisited coordinates free. Each choice of $x_0$ of order $p$
+gives a component of dimension $\ell-h$. Their images remain
+distinct components since the common kernel has order dividing
+three and $p\ne3$.
+
+All these components are regular. A slope equality to one requires
+$x_{i+1}=x_{i+2}$. If either coordinate is free this is not an
+identity. Two successive visited coordinates are related by the
+$m$th power and have order $p$, so cannot be equal. The same
+reasoning crosses the boundary by fourth powering.
+The reordered coordinate conditions and regularity correspond
+exactly to coordinate conditions and regularity on $Y$ since
+the row transformation is a permutation followed by squaring
+some entries. It also commutes with simultaneous squaring.
+
+For odd $\ell$ the upstream coordinate density theorem allows at
+most two regular components in odd cycles of simultaneous squaring,
+and at most two in odd cycles of squaring followed by inversion.
+Here $p-1$ has exactly one factor of two, so some odd power of
+two is $1$ or $-1$ modulo $p$. All $p-1$ components thus belong
+to odd cycles for the same choice of sign, a contradiction.
+This completes the classification under the group hypothesis.
+\end{proof}
+
+\section{Scope and sources}
+The conclusion is a necessary condition for thinness in the
+doubly transitive case. It does not assert double transitivity,
+or an unrestricted new dimension. It gives no classification at
+valuation two for even $\ell$. Combined with Corollary~3 of the
+diagonal specialization note, it excludes nonstandard thin ratios
+at every valuation $v\ge2$ in odd orders $\ell\ge3$ under the same
+group hypothesis.
+
+The tangent map, the short determinant argument, the critical
+divisor and the use of coordinate torsion develop the first-bit
+proof in the \href{https://github.com/sneurlax/Dobbertin/blob/3390aef3adbfd50e6a8f813028391e6bacbcc0ed/inquiries/babb-orthogonal/cfsg-cosets/tangent.tex}{orthogonal inquiries, revision \texttt{3390aef}}.
+The first-bit conclusion is not assumed here.
+The conference matrix, twisted collision and coordinate density
+theorems are in \emph{Symmetry of the secant test}. We also use
+the cubic classification, Gold-ratio theorem and fixed-formula
+dichotomy in the upstream project
+\url{https://github.com/FreemanSlaughter/Dobbertin}.
+\end{document}

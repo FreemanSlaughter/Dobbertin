@@ -1,0 +1,644 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\G}{\mathbb G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\fix}{\operatorname{Fix}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\title{A diagonal specialization of the signed secant action}
+\author{Freeman Slaughter\\University of South Florida\\\texttt{fslaughter@usf.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a ratio $\delta$ of fractional Frobenius polynomials write
+$v=v_\theta(\delta-1)$, normalized by $v_\theta(\theta)=1$.
+We construct a single member of the shift coset acting on a subset of
+$2^v$ ordered sheets as a cyclic shift of binary words of length $v$.
+This rules out the doubly transitive obstruction for all $v\ge3$ and
+gives conditions for general projected groups. The construction works
+in arbitrary order, including orders divisible by the characteristic.
+\end{abstract}
+
+\section{The action on a distinguished set of sheets}
+Let $k=\overline{\F}_2$, $\ell\ge1$, $\theta=2^{1/\ell}$, and
+$P,Q\in\Z[T]$ with odd constant coefficients and $P(\theta)\ne Q(\theta)$.
+Put $\delta=P(\theta)/Q(\theta)$. The valuation above two with
+$v_\theta(\theta)=1$ assigns a nonzero element
+$\sum_{j=0}^{\ell-1}c_j\theta^j$ the minimum of $j+\ell v_2(c_j)$
+over nonzero coefficients. In particular $v=v_\theta(\delta-1)\ge1$.
+
+For a list $x$ of length $\ell$, extend by $x_{i+\ell}=x_i^2$ and write
+$Dx=(x_{i+1})_{0\le i<\ell}$. Set
+$U_i(x)=\prod_j x_{i+j}^{Q_j}$, $V_i(x)=\prod_j x_{i+j}^{P_j}$ for
+the coefficients $Q_j,P_j$. Write $Y$ for the image torus of
+$x\mapsto (U(x),V(x))$ on $\G_m^\ell$ and also use $U,V$ for the
+coordinate lists on $Y$. The two projections are \'etale isogenies,
+since the two matrices of characters on the parameter torus are
+upper triangular with diagonal one modulo two. The map
+$Y^2\to\mathbb A^{2\ell}$ given by addition is generically \'etale.
+Indeed in logarithmic parameter coordinates its Jacobian, ordered by
+rows, has diagonal blocks with determinants
+$U_i(x)V_i(y)+U_i(y)V_i(x)$, generically nonzero by $\delta\ne1$.
+
+Consider the generic ordered sheets $\Omega$, paired by reversal.
+Call each pair a letter, and put $N=|\Omega|/2$. For generic target $s$,
+write $G$ for the geometric group over $k(s)$ and $G\sigma$ for the
+one-step shift coset. Explicitly a representative on sheets is
+$\gamma^{-1}D$ with $\gamma$ an automorphism of $\overline{k(s)}$
+fixing $k$ and sending $s$ to $Ds$. This is well-defined up to $G$,
+and normalizes $G$ since $k(s)/k(Ds)$ is purely inseparable.
+Both $G$ and $\sigma$ commute with reversal. We call the coset
+\emph{thin} if no member fixes four or more ordered sheets.
+By the image-torus permutation criterion in \emph{Periods of secant
+components}, nonthinness is equivalent to a shift-stable collision
+component. All group results below are on this generic fiber.
+
+\begin{theorem}\label{th:packet}
+There is an element $g\in G\sigma$ and a $g$-invariant,
+reversal-invariant set of $2^v$ distinct ordered sheets indexed by
+\[
+  \C_v=\{(c_i)_{i\ge0}\in k^{\mathbb N}:
+                     c_{i+v}=c_i,\ c_{i+\ell}=c_i^2\}.
+\]
+On these labels $g$ acts by $c_i\mapsto c_{i+1}$ and reversal acts by
+$c_i\mapsto c_i+1$. In particular for every $m\ge1$ the number of
+sheets fixed by $g^m$ in this set is $2^{\gcd(m,v)}$.
+\end{theorem}
+
+\begin{proof}
+Take independent variables $u_0,\ldots,u_{\ell-1},t_0,\ldots,t_{\ell-1}$
+over $k$. Give $k(u,t)$ the monomial valuation trivial on $k(u)$ with
+$\ord t_i=\theta^i$ for $0\le i<\ell$. These weights are rationally
+independent by Eisenstein's criterion. Pass to the perfect closure and
+complete for this rank-one valuation, obtaining a field $K$. The map
+$\tau$ fixing $k$ and sending $(u,t)$ to $(Du,Dt)$ becomes an
+automorphism on the perfect closure since its $\ell$th power squares
+the variables. It multiplies valuations by $\theta$, hence extends
+to an automorphism of $K$. The extended variables $t_i$ satisfy
+$\ord t_i=\theta^i$ for every $i\ge0$.
+
+Let $X(A)$ be the unique formal point of $Y$ near the identity with
+$U(X(A))=1+A$ and let $S_i(A)=(V_i/U_i)(X(A))$.
+For an odd positive integer $b$, one can write
+\[
+ b(\delta-1)=\theta^v\sum_{j=0}^{\ell-1}e_j\theta^j,
+ \qquad e_j\in\Z,\quad e_0\text{ odd}.
+\]
+Indeed one may clear $Q$ by its odd absolute norm and divide by
+$\theta^v$ integrally using the displayed valuation formula.
+Thus the character identity
+\[
+ S_i(A)^b=\prod_{j=0}^{\ell-1}(1+A_{i+v+j})^{e_j}
+\]
+holds by pulling back to the parameter torus. Extend $A$ by squaring.
+Since $b$ is odd, $S_i$ is a power series in the indicated variables,
+with constant term one and coefficient one on $A_{i+v}$ in its
+linear part. Every variable in the list has weight at least
+$\theta^{i+v}$, with equality only for the first.
+It follows that $V_i(X(A))=(1+A_i)S_i(A)$ has, up to weight
+$\theta^i+\theta^{i+v}$, only a constant, additive terms and the
+single mixed term $A_i A_{i+v}$. Indeed all products of two variables
+from $S_i$ have weight at least $2\theta^{i+v}>\theta^i+\theta^{i+v}$.
+
+Put $B_i=t_i H_i$ with unknown integral $H_i$, extended by the same
+squaring convention. Impose
+\begin{equation}\label{eq:four}
+ X(0)+X(t)=X(B)+X(B+t).
+\end{equation}
+The $U$ equations are automatic. In row $i$ of the $V$ equations,
+additive terms cancel and the mixed term contributes
+$t_i t_{i+v}(H_i+H_{i+v})$. Divide by $t_i t_{i+v}$. This gives
+restricted power series in $H$ over the valuation ring, reducing to
+\[
+                 H_i+H_{i+v}=0\qquad(0\le i<\ell).
+\]
+Indeed the valuations of all other coefficients are positive and
+tend to infinity with the original total degree. The Jacobian of the
+reduced system is upper triangular with diagonal one. Its nonzero
+off-diagonal terms can arise only when $i+v<\ell$.
+Hensel lifting gives a unique integral solution $H(c)$ with each
+prescribed reduction $c\in\C_v$. Here one can use ordinary Newton
+iteration since the inverse Jacobian is integral and each correction
+at least doubles the positive error valuation. Two solutions with the
+same residue must agree by the linear term of their difference.
+
+Multiply both points on each side of \eqref{eq:four} coordinatewise
+by $y=(U(u),V(u))$. The ordered pair $(y,yX(t))$ is generic over $k$,
+since $y$ is generic and the $U$ coordinates of $X(t)$ are independent
+over $k(u)$. Its sum $s$ is therefore a generic target. All the
+ordered pairs on the right are sheets over $s$, defined in $K$ and
+algebraic over $k(s)$, with distinct labels distinguished by $U$.
+Reversal adds one to all $H_i$, so it induces the stated involution.
+
+Since $D$ commutes with the formal inverse at the identity,
+$\tau(y)=Dy$ and $\tau(X(t))=DX(t)$, whence $\tau(s)=Ds$.
+Extend $\tau$ to an algebraic closure and restrict to
+$\overline{k(s)}$, which it preserves by pure inseparability.
+Then $g=\tau^{-1}D$ fixes $y,X(t)$ and sends $H_i$ to
+$\tau^{-1}(H_{i+1})$ in the normalized solution. Its reduction is
+$c_{i+1}$ since $\tau$ fixes $k$. Uniqueness proves the claim about
+the action.
+
+Finally a sequence of period dividing $d$ satisfying the squaring
+rule is specified along the cycles of addition by $\ell$ modulo $d$.
+Each cycle of length $r$ allows $2^r$ initial values. This gives $2^d$
+sequences, for $d=v$ and for $d=\gcd(v,m)$ as asserted.
+\end{proof}
+
+The action of the shift on $\C_v$ may equivalently be described in
+binary coordinates. On a cycle of $+\ell$ of length $r$, write its
+initial value in a normal basis of $\F_{2^r}/\F_2$, choosing the same
+basis for all cycles. Squaring rotates the coordinates and one is
+the sum of the basis vectors. Recording the first binary coordinate
+of each $c_i$ gives a shift-equivariant bijection with binary words of
+length $v$, with reversal acting by complement.
+
+\section{Consequences for the shift coset}
+
+Let $P_0$ denote the projected geometric group on the $N$ letters,
+and $W=\ker(G\to P_0)$ the binary flip kernel. For a pair of
+different letters, the four choices of ordered sheets above it
+form an affine $\F_2^2$ under independent reversals. The orbits
+under the pointwise pair stabilizer are cosets of a subgroup.
+Thus above any $P_0$-orbit on ordered pairs of different letters
+the induced shift periods are either its period or twice that period.
+Indeed after one base period a geometric permutation may be used
+to return to the chosen pair, and the resulting map on the four
+choices is a translation. An invariant lifted orbit is equivalent
+to nonthinness by adjusting the shift to fix a representative.
+
+\begin{corollary}\label{cor:group}
+If the coset is thin the following conditions hold.
+\begin{enumerate}
+\item For every odd prime $p\mid v$, the shift has a cycle of
+length $p$ on the nondiagonal base orbitals. In particular there
+are at least $\sum_{p\mid v,\ p\text{ odd prime}}p$ such orbitals.
+\item If $v$ is even there is a fixed nondiagonal base orbital.
+If also $W\ne0$, it is the only one, and the flip characters
+are equal at its endpoints. In this case $\dim W\le N/2$.
+In particular, for even $v$ and primitive $P_0$, the kernel is
+at most diagonal.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+For an odd prime $p\mid v$, Theorem~\ref{th:packet} supplies a
+sheet of exact $g$-period $p$. Pair it with the sheet of label zero.
+Their lifted orbital is fixed by the $p$th shift and cannot have
+period one. Its projection still has period $p$, by the factor of
+two just established.
+
+For $2\mid v$, the alternating binary word and its complement are
+interchanged by $g$, and give a second fixed letter besides the
+letter of the zero word. This gives the claimed fixed orbital.
+If $W\ne0$, all its coordinate characters are nonzero by transitivity.
+For each projected coset member the mean number of ordered fixed
+sheets of its lifts is therefore the number $f$ of fixed letters.
+Thinness gives $f\le2$. Orbit counting gives mean $f=1$ and mean
+$f(f-1)$ equal to the number of invariant nondiagonal orbitals.
+Since $f(f-1)\le f$, at most one is invariant. The two fixed letters
+must have identical characters, as two distinct nonzero binary
+characters are independent and could cancel both signs. Equality
+of characters defines a group-invariant partition with blocks of
+size at least two. A kernel vector is determined by one coordinate
+per block, proving the dimension and primitivity claims.
+\end{proof}
+
+In particular the even-valuation criterion needs no subdegree test:
+a nonconstant kernel vector with primitive projection, or flip rank
+greater than $N/2$ with any projection, already suffices for stability.
+
+\begin{corollary}\label{cor:double}
+For $v\ge3$, if $P_0$ is doubly transitive on $N\ge4$ letters,
+the shift coset is not thin.
+\end{corollary}
+\begin{proof}
+Any odd prime factor of $v$ contradicts
+Corollary~\ref{cor:group}, since there is only one nondiagonal
+orbital. For $4\mid v$ use the conference matrix theorem of
+\emph{Symmetry of the secant test}. Under thinness the signed
+action preserves a symmetric matrix $S$ with nonzero off-diagonal
+entries, and $g$ negates it. Thus $g^2$ preserves $S$.
+The repeated binary word $0011$ is taken to its complement by
+$g^2$, whereas the zero word is fixed. A signed permutation
+preserving $S$ cannot act by opposite signs at two fixed letters,
+by comparing their matrix entry. This gives the contradiction.
+\end{proof}
+
+The conference matrix theorem needs no nonstandard hypothesis at
+$N\ge4$. Its abstract matrix counterexamples alone do not have to
+contain the special permutation of Theorem~\ref{th:packet}.
+The first-bit theorem in the orthogonal inquiries addresses $v=1$ for
+$\ell\ge3$ by another method. The remaining valuation for this
+doubly transitive approach is $v=2$.
+
+\section{A second specialization at valuation two}
+
+We use the same diagonal, now with equal weights. For $v=2$
+write
+\[
+ \mu=(\delta-1)/\theta^2,\qquad
+ \mu\bmod 2 = \sum_{j=0}^{\ell-1}\mu_j\theta^j
+ \quad \text{in }\F_2[\theta]/(\theta^\ell).
+\]
+The reduction uses an odd denominator and $\mu_0=1$.
+\begin{theorem}\label{th:two}
+Suppose $\ell\ge3$, $v=2$, and $\mu_s=1$ for some odd
+$s\le\ell-2$. Then an element of the geometric group $G$ fixes
+an ordered sheet and reverses the two sheets of a different letter.
+Consequently if $P_0$ is doubly transitive and $N\ge4$ the shift
+coset is not thin.
+\end{theorem}
+\begin{proof}
+Use a single parameter $t$ and independent $\alpha_0,\ldots,\alpha_r$
+where $r=\ell-1$. In \eqref{eq:four} replace the first increment
+by $t\alpha$ and the other by $tH$. Put
+\[
+ Z_i(H)=\sum_{j=i}^r\mu_{j-i}H_j,\qquad a_i=Z_i(\alpha).
+\]
+Write $z_i$ for the character with exponent $\mu\theta^i$ in
+units of the $U$ coordinates, as a formal character at the identity
+by clearing the odd denominator. Thus $z_i(X(tH))=1+t Z_i(H)+O(t^2)$.
+For $i<r-1$ the slope is $z_{i+2}$. Dividing the mixed difference
+by $t^2$ gives the following equations modulo $t$:
+\begin{equation}\label{eq:lead}
+ a_{i+2}H_i+(\alpha_i+a_{i+2}) Z_{i+2}(H)
+        +\sum_{j=i+2}^r \mu_{j-i-2}\alpha_j H_j=0 .
+\end{equation}
+Indeed the mixed second term of a multiplicative formal character
+with first term $Z$ is $Z(\alpha)Z(H)+Z(\alpha H)$, with
+coordinatewise product. This follows by multiplying
+$(1+t\alpha)(1+tH)$ and comparing coefficients of $t^2$.
+For $i=r-1,r$ the slope is $z_{i-r+1}^2$. After division by $t^3$ the
+remaining equations reduce to
+\begin{equation}\label{eq:tail}
+ \frac{H_{r-1}}{\alpha_{r-1}}=\left(\frac{Z_0(H)}{a_0}\right)^2,
+ \qquad
+ \frac{H_r}{\alpha_r}=\left(\frac{Z_1(H)}{a_1}\right)^2 .
+\end{equation}
+These equations again have invertible upper triangular Jacobian,
+so each reduced solution lifts uniquely.
+
+Let $h$ solve \eqref{eq:lead} with $h_{r-1}=\alpha_{r-1}$ and $h_r=0$.
+Define $F_i=Z_i(h)/a_i$ for $0\le i\le r$ and extend by
+$F_{r+1}=1$, $F_{r+2}=0$. Write $A=F_0$ and $B=F_1$.
+We show that $A$ is a nonconstant fractional linear function of
+$\alpha_0$ over $K_1=k(\alpha_1,\ldots,\alpha_r)$, and that
+$B\in K_1^*$.
+
+For this, the backward recurrence is
+\[
+ h_i=\alpha_i F_{i+2}+G_{i+2},\qquad
+ G_j= Z_j(h)+\frac{1}{a_j}\sum_{d=j}^r\mu_{d-j}\alpha_d h_d,
+\]
+taking $G_{r+1}=G_{r+2}=0$. In particular $F_i$ has limit $1$
+when $i\equiv r-1\pmod2$, and $0$ otherwise, upon substituting
+$\alpha_d=\varepsilon^d$ and letting $\varepsilon\to0$.
+Indeed descending induction gives $h_i=O(\varepsilon^i)$,
+$G_{i+2}=O(\varepsilon^{i+2})$ and
+$F_i=h_i/\alpha_i+O(\varepsilon)$.
+
+Take the least odd $s$ with $\mu_s=1$. For any $i$ with $i+s\le r$,
+$F_i$ is nonconstant in $\alpha_i$. Its numerator and denominator
+are both affine in $\alpha_i$, with leading coefficients $F_{i+2}$
+and one. Subtract $F_{i+2}$ times the denominator from the numerator.
+The coefficient of $\alpha_{i+s}$ in this remainder is
+\[
+                    F_{i+s+2}+F_{i+2}\ne0.
+\]
+For clarity, $F_{i+2},G_{i+2}$ do not depend on $\alpha_{i+s}$.
+Their recursive dependencies starting from $i$ involve an initial
+step of two and subsequent positive steps of two or of sizes $j$
+with $\mu_j=1$. No such path totals $s$. For the same reason the
+terms $\mu_j h_{i+j}$ with $0<j<s$ have no such dependence.
+Only the direct term $h_{i+s}$ and its denominator counterpart
+remain. The two displayed coefficients have opposite limits by the
+parity calculation. This proves the assertion, and applies both to
+$i=0$ and to $i=1$ by $s\le r-1$.
+
+All solutions of \eqref{eq:lead} have the form $H=z\alpha+w h$.
+In \eqref{eq:tail} we obtain
+\[
+          z+w=(z+wA)^2,\qquad z=(z+wB)^2.
+\]
+Take $w=(A+B)^{-2}$, nonzero. The two values of $z$ then satisfy
+\[
+                         z^2+z=\left(\frac{B}{(A+B)^2}\right)^2 .
+\]
+This is irreducible even over $\overline{K_1}(\alpha_0)$.
+Indeed the right side is equivalent modulo $x^2+x$ to
+$\sqrt B/(A+B)$, which has a simple pole on the projective line.
+A rational function of the form $x^2+x$ has even pole orders.
+
+The lifted solutions thus belong to a quadratic constant extension of
+$k(\alpha)((t))$, and its involution exchanges them. They differ by
+$H\mapsto H+\alpha$ by uniqueness of the lifts, so the exchange is
+exactly reversal. As before multiply the four points by a generic
+independent point of $Y$ taken over $k(u)$, extending the involution
+to fix $u$. The irreducibility persists after adjoining these
+independent variables. The first pair is fixed pointwise.
+Here and in the next proof each such field automorphism fixes
+the target $s$. Extending it to an algebraic closure and restricting
+to $\overline{k(s)}$ therefore gives an element of $G$. Under
+thinness and double transitivity the conference matrix is preserved
+by $G$, excluding this sign pattern.
+\end{proof}
+
+\section{A norm obstruction for the remaining second-bit cases}
+
+There is an additional test even when the odd coefficients in
+Theorem~\ref{th:two} vanish. Put $R=(P(\theta)-Q(\theta))/\theta^2$
+and let $d_0$ be the index of the character lattice generated by the
+$P,Q$ lists inside $O=\Z[\theta]$. In particular $d_0$ is the gcd
+of the maximal minors of the two stacked multiplication matrices.
+
+\begin{theorem}\label{th:norm}
+Assume $\ell\ge3$, $v=2$, $N\ge4$ and that the action on letters
+is doubly transitive. If the coset is thin, then
+\[
+ \eta=\frac{|\operatorname{Norm}(R)|}{d_0}
+ \quad\text{divides}\quad
+ \begin{cases}
+ 3&\ell\text{ odd},\\
+ 1&\ell\text{ even}.
+ \end{cases}
+\]
+\end{theorem}
+
+\begin{proof}
+We develop the degeneration to a second tangent center used for
+$v=1$ in the orthogonal inquiries. By Theorem~\ref{th:two}, we may
+assume all odd $\mu_j$ zero except possibly $j=r$ when $\ell$ is even.
+All $z_i$ from the preceding proof are now genuine characters of $Y$.
+Indeed $R$ lies in $OP+OQ$ since $\theta^2R=P-Q$ and multiplication
+by $\theta$ is invertible on the quotient of odd order. The
+$z$ projection is an \'etale isogeny of degree $\eta$.
+
+Take generic $y\in Y$ and independent increments $A_i$, and let
+$\alpha_i=A_i/U_i(y)$. For a variable center $u$ write $u_t$ for
+the formal point with $U(u_t)=U(u)+tA$ and center $u$. Set
+$C_i(u,t)=(V_i(u_t)+V_i(u))/t$ and $B_i(u)=C_i(u,0)$. In the
+formulas at $u$ use $\alpha_i(u)=A_i/U_i(u)$ and
+$a_j(u)=Z_j(\alpha(u))$. The tangent map is
+\[
+ (u,A)\mapsto(A,B_0(u),\ldots,B_{r-2}(u),z_0(u),z_1(u)).
+\]
+For $i\le r-2$, $B_i=V_i(\alpha_i+a_{i+2})$.
+At fixed $A$ the differential $dB_i/V_i$ in logarithmic $U$
+increments $H_i$ is exactly the left hand side of \eqref{eq:lead}.
+The common kernel of these rows has dimension two by triangularity,
+with $H_i=\alpha_i\kappa_{i\bmod2}$ since the rows separate
+parities. Write $e=\mu_r$ for even $\ell$ and $e=0$ otherwise.
+Set $E=a_0+e\alpha_r$, $O_1=a_1$, using the data at $y$.
+The final two logarithmic differentials on the kernel are
+$E\kappa_0+e\alpha_r\kappa_1$ and $O_1\kappa_1$. Both diagonal
+coefficients are nonzero, so the tangent map is generically \'etale.
+
+Suppose $x$ and $y$ have the same generic image and put $w=x/y$.
+Work over an algebraically closed constant field $L$ containing these
+data. We show first how a partner interchange over $L((t))$ would
+contradict thinness. Impose
+\[
+ C_i(u,t)=C_i(x,t)\quad(i\le r-2),\qquad
+ z_j(u)=z_j(y)(1+a_j X_j)\quad(j=0,1)
+\]
+near $u=y$, solving for $u$ in $L[[t,X_0,X_1]]$ by the implicit
+function theorem. For the final two rows, $i=r-1+j$, one has
+\[
+ C_i(u,t)=A_i z_j(u)^2+tU_i(u) z_j(u)^2 a_j(u)^2+O(t^2).
+\]
+Subtracting the values at $x$ and dividing by
+$A_i z_j(y)^2 a_j^2$ therefore gives
+\begin{equation}\label{eq:inertia}
+ X_j^2+t\big(c_j+\kappa_{i\bmod2}(X)\big)
+          +O(t(X_0,X_1)^2,t^2)=0,\qquad
+ c_j=\frac{1+U_i(w)(a_j(x)/a_j)^2}{\alpha_i}.
+\end{equation}
+Here $\kappa_1(X)=X_1$ and
+$\kappa_0(X)=b X_0+(1+b)X_1$ for $b=a_0/E$.
+These follow from the final two differentials above. The linear
+part of the coefficient of $t$ in \eqref{eq:inertia} comes only
+from $U_i(u)$ since the other factors are squares.
+
+There is a solution in the maximal ideal over an algebraic extension
+of $L((t))$. Indeed the complete local quotient is finite over
+$L[[t]]$ since its reduction is cut out by $X_0^2,X_1^2$, and has
+dimension at least one by the height theorem. Each solution has
+valuation at least $1/2$ in both entries, and two solutions differ
+by $O(t)$ by subtracting the equations and taking the smallest
+difference valuation. The reductions of their differences divided
+by $t$ satisfy
+\[
+ d_j^2=\kappa_{(r-1+j)\bmod 2}(d).
+\]
+A difference of valuation greater than one must vanish, by the
+invertibility of the matrix of $\kappa$ and the strictly higher
+order error terms. For a fixed solution, these differences to its
+Galois conjugates form an additive subgroup of the four-element
+solution space, since the residue field is fixed. Reversing the
+ordered pair near $y$ adds $(1,1)$ to the difference label by
+the first-order increments of $z_0,z_1$. Thus if this subgroup
+contains $(1,1)$, some automorphism reverses that pair while fixing
+$(x,x_t)$. The latter is generic, since the second tangent center
+$x$ is generic together with $A$. This gives the forbidden geometric
+element. In particular the two pairs cannot then coincide.
+
+To see which differences must occur, put $T_j=X_j/t$.
+If a linear form $L_0(T)$ satisfies
+$L_0(T)^2+L_0(T)=c/t+O(1)$ with $c\ne0$, some Galois difference
+has $L_0(d)=1$. Indeed the integral error can be removed by adding
+an integral Artin--Schreier solution in the same finite complete
+extension, by Hensel's lemma and the algebraically closed residue
+field. The corrected root is quadratic over $L((t))$ by the simple
+pole, and its conjugates differ by one. The integral correction has
+invariant residue. This proves the assertion about reductions.
+\begin{itemize}
+\item For odd $\ell$ take
+$L_0(T)=a T_0+a^2T_1$ for $a\in\F_4\setminus\F_2$.
+The two resulting pole coefficients are $a^2 c_0+a c_1$.
+On the difference space $d_1=d_0^2$, $d_0\in\F_4$, these are
+the two independent binary forms taking value one at $(1,1)$.
+\item For even $\ell$ take $T_1$ and
+$(T_0+T_1)/b+T_1$. Their pole coefficients are $c_1$ and
+$(c_0+c_1)/b^2+c_1$. These too restrict to independent binary
+forms taking value one at $(1,1)$.
+\end{itemize}
+If both pole coefficients are nonzero the subgroup projects onto
+both binary coordinates and hence contains $(1,1)$. Thus thinness
+requires at least one coefficient to vanish for every such pair
+of tangent centers.
+
+We next show that $w$ is constant. Put
+$I=\{j:z_j(w)=1,\ 0\le j\le r\}$, so $0,1\in I$. The relations
+from the first rows are
+\[
+ (1+z_{i+2}(w))\alpha_i+
+ \sum_{j\ge i+2}\mu_{j-i-2}
+ (1+V_i(w)/U_j(w))\alpha_j=0 \qquad(0\le i\le r-2).
+\]
+The rows with $i+2\notin I$ give distinct pivots.
+As the $\alpha_i$ are independent,
+\[
+ \ell\le\operatorname{trdeg}_k k(w,\alpha)
+ \le(\ell-|I|)+|I|=\ell.
+\]
+Hence $w$ is generic on its torus coset with the specified $z$
+coordinates fixed. The free $\alpha$'s are independent over $k(w)$,
+including $\alpha_{r-1},\alpha_r$. Together with the free $z$
+coordinates they form a separating transcendence basis, since $z$
+is \'etale and the pivot equations solve rationally for the other
+$\alpha$'s. The coordinate derivations thus extend to $k(w,\alpha)$.
+As in the first-bit argument, $i+2\in I$ implies $i\in I$.
+Otherwise the corresponding equation expresses
+$U_i(w)=a_{i+2}(y)/a_{i+2}(x)$.
+Differentiate in $\log z_i(w)$ fixing all other $z$ coordinates
+and the free variables. The left side has logarithmic derivative
+one, whereas the right side is constant under this derivation by
+triangularity and backward substitution. Thus $I$ is an initial
+interval on each parity chain.
+
+Whenever $i\in\{r-1,r\}$ is outside $I$, differentiation in
+$\log z_i(w)$ gives a nonzero derivative of $c_{i-r+1}$ and
+zero derivative of the other $c$. Indeed the $\alpha$ denominators
+there are free, the ratios occur squared, and $\mu_1=0$.
+This also differentiates neither $b^2$ nor its inverse.
+For odd $\ell$ this contradicts either pole coefficient vanishing.
+For even $\ell$ it gives the same contradiction if
+$r\notin I$ and $e=1$, or if both terminal indices are outside $I$.
+
+In the remaining nonconstant cases $\ell$ is even, precisely one
+parity chain is entirely in $I$, and the corresponding terminal
+$c_j$ must vanish. If $e=1$ this chain is the odd one.
+The equations on the full chain hold for independent free
+$\alpha$'s there. Comparing the immediate successor coefficients
+shows all $U_i(w)$ on that chain equal a common value $C$.
+Since $a_j(x)=a_j(y)/C$ on this chain, vanishing forces $C=1$.
+As $w$ is generic on its coset, every one of the full-chain
+characters $U_i$ has zero exponent in the free terminal $z$
+coordinate of the opposite parity. In $z$ coordinates the rational
+row for $U_i$ is $\theta^i/\mu$. As $i$ traverses its entire
+parity chain these zero entries give all odd coefficients of
+$1/\mu$, up to nonzero factors of two. Thus
+$\delta\in\mathbb Q(\theta^2)$. But then all rational relations
+between $U,V$ characters split by parity, so $Y$ splits into the
+product of the two row tori. Indeed each integral relation separately
+vanishes on each parity by independence of even and odd powers
+over $\mathbb Q$. The two independent partner reversals then give
+a partition of the letters into pairs, contradicting double
+transitivity for $N\ge4$. This proves constancy.
+
+For constant $w$, $I$ is full and the same coefficient comparison
+gives $U_i(w)=C_{i\bmod2}$ for two constants. Such translations are
+exactly the possible changes of generic tangent center and form a
+group, since the parity equations suffice to preserve every $B_i$
+for $i\le r-2$. In odd $\ell$ the two pole coefficients can vanish
+individually only when $c_0=c_1=0$, by independence of the last
+two $\alpha$'s. Thus $C_1=C_0^2$ and $C_0=C_1^2$, giving at most
+three choices.
+
+For even $\ell$, $D$ preserves this translation group and sends
+$(C_0,C_1)$ to $(C_1,C_0^2)$. A nontrivial group would contain
+an element with both entries different from one, by multiplying
+an element supported on one parity by its shift if necessary.
+For such an element $c_1=(1+1/C_1)/\alpha_r$ is nonzero. With
+$e=0$ we have $b=1$ and $c_0\ne0$ as well. For $e=1$ specialize
+$\alpha_r$ to zero after clearing removable factors in the second
+pole coefficient. Then $b=1$ in the limit,
+$(1+b^{-2})c_1$ tends to zero, and $c_0/b^2$ tends to
+$(1+1/C_0)/\alpha_{r-1}\ne0$. This excludes both alternatives.
+The generic tangent degree is therefore one for even $\ell$,
+and one or three for odd $\ell$.
+
+Finally weight $A_i$ by $s^i$ and divide $B_i$ by $s^i$, retaining
+$A,z_0,z_1$ and $s$ as outputs. At $s=0$ the remaining outputs are
+$A_i z_{i+2}$, so the specialized map over nonzero $A_i$ is \'etale
+of degree $\eta$. The $\eta$ points above a generic target at
+$s=0$ lift by Hensel's lemma, showing $\eta$ is at most the generic
+tangent degree. Conversely the constant translations above belong
+to the $z$ kernel, so the two orders agree. This proves the claim.
+\end{proof}
+
+\begin{corollary}[An integer test]\label{cor:minor}
+Under the thinness hypotheses of Theorem~\ref{th:norm} put
+$\rho=1/\mu$. Choose any total ordering of $0,\ldots,\ell-1$.
+For $0\le i\le\ell-3$ let $j_i$ be first in that ordering among
+$i$ and the $j\ge i+2$ with $\mu_{j-i-2}=1$. All the following
+characters lie in $O$, and their determinant in its power basis
+has absolute value at most one:
+\[
+ 1,\quad\theta,\quad
+ L_i=\theta^{i+2}+(\theta^i-\theta^{j_i})\rho
+        \quad(0\le i\le\ell-3).
+\]
+In particular
+$f=(1-\theta^2)\rho=\sum_{j=0}^{\ell-1}f_j\theta^j$
+is integral in the power basis. Interchanging $P,Q$ if needed,
+we have $f_2=-1$, and when $\ell\ge4$ also $f_1 f_3=0$.
+\end{corollary}
+\begin{proof}
+The proof of Theorem~\ref{th:norm} shows that the full $z$ kernel
+acts by generic tangent-center translations. Thus the tangent
+map descends along $z$ to a birational map. In particular all
+characters occurring in each $B_i$ are integral in $z$ coordinates,
+since the $A_j$ are independent and
+\[
+ B_i=A_i z_{i+2}+
+ \sum_{j\ge i+2}\mu_{j-i-2}A_j V_i/U_j .
+\]
+Weight the $A_j$ by distinct powers of an extra variable $s$ in
+the given order, retain $s,A,z_0,z_1$ in the target and divide
+each $B_i$ by the lowest occurring power. This gives a birational
+morphism of the product of the affine $s$ line and the $A,z$ tori
+into the product of the line, the $A,z_0,z_1$ tori and affine
+space for the remaining outputs. Its special fiber map at zero
+is the displayed character map times nonzero $A$ factors. For
+nonzero determinant, the special fiber map has finite fibers
+onto its image torus. The birational morphism to a normal target
+is an open immersion on its quasi-finite locus by Zariski's main
+theorem. Consequently the special fiber map has degree one even
+counting inseparable multiplicity.
+
+Choose $j_0=2$ with all other $j_i=i$ by placing 2 first and
+retaining the natural order otherwise. This gives integrality
+of $f$ and $1+f_2\in\{-1,0,1\}$. Interchange takes
+$\rho$ to $-\rho-\theta^2$, so $f_2$ changes to $-1-f_2$,
+giving the stated orientation. When $\ell\ge4$ put $2,3$
+first and use $\mu_1=0$. Then $j_0=2,j_1=3$ with the other
+rows unchanged. The two-row minor has absolute value
+$|f_1 f_3|$, and $f_1$ is even since $\mu_1=0$.
+\end{proof}
+
+\section{Scope and dependencies}
+In summary, for order $\ell\ge3$ and a doubly transitive projected
+action with at least four letters, a thin coset would have to satisfy
+one of the following conditions:
+\begin{itemize}
+\item $v=1$, treated separately by the first-bit argument in the
+orthogonal inquiries;
+\item $v=2$, with $\mu_s=0$ for every odd $s\le\ell-2$ and
+$\eta\mid3$ in odd order or $\eta=1$ in even order, and satisfying Corollary~\ref{cor:minor}.
+\end{itemize}
+For example the tests with $v=2$ exclude $\delta=1+\theta^2(1+\theta)$
+via Theorem~\ref{th:two} and $\delta=1+5\theta^2$ via
+Theorem~\ref{th:norm} under these group hypotheses.
+The tests do not settle all second-bit cases or force double
+transitivity. They do not change the unrestricted dimension record.
+
+The setup, image-torus permutation criterion and conference matrix
+theorem are from \emph{Periods of secant components} and
+\emph{Symmetry of the secant test} in
+\url{https://github.com/FreemanSlaughter/Dobbertin}.
+The equal-weight analysis extends the first-bit tangent argument of
+\href{https://github.com/sneurlax/Dobbertin/blob/3390aef3adbfd50e6a8f813028391e6bacbcc0ed/inquiries/babb-orthogonal/cfsg-cosets/tangent.tex}{\emph{Signed secants in higher fractional orders}},
+orthogonal inquiries, revision \texttt{3390aef}.
+The first-bit conclusion of that draft is not an input to any of the
+theorems here.
+\end{document}
