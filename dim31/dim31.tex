@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,microtype,booktabs}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\Large\bfseries An independent check of APN powers in degree 31}\\[4pt]
+Freeman Slaughter, University of South Florida, \texttt{fslaughter@usf.edu}
+\end{center}
+
+\textbf{Computer-assisted result.}
+Over $\mathbb F_{2^{31}}$ the almost perfect nonlinear (APN) powers
+are the standard powers, closed under rotation and inversion.
+There are $1953$ exponent residues, forming $63$ rotation classes
+and $32$ classes under both operations. The dimension was already
+covered by the range reported in Section~1 of \emph{APN power
+functions and Moore exponent sets}. We give a replay independent
+of that enumeration, so the subfield calculation for dimension
+$62$ can be checked from source.
+
+\paragraph{Which exponents must be checked?}
+Set $M=2^{31}-1=2147483647$. The APN condition for a positive
+power exponent $d$ says that $D_d(x)=x^d+(1+x)^d$ has no
+equal values on disjoint pairs $\{x,x+1\}$. Indeed, all other
+nonzero differences reduce to one by scaling.
+The power depends only on $d$ modulo $M$. The zero residue fails
+since the derivative vanishes at every $x\notin\{0,1\}$.
+All other residues are units since $M$ is prime.
+
+Multiplication of the exponent by $2$ preserves the condition by
+squaring. Replacing a unit exponent by its inverse also preserves
+the condition. To see this, failure is equivalent to four distinct
+graph points whose sum is zero, and inversion exchanges the graph
+coordinates. Put
+\[
+ K=\frac{M-1}{62}=34\,636\,833,\qquad
+ \beta=7^{31}\bmod M=1143995257.
+\]
+Modulo $M$, $2$ has order $31$ and $\beta$ has order
+\[
+ 2K=2\cdot3^2\cdot7\cdot11\cdot151\cdot331,\qquad
+ \beta^K=-1.
+\]
+Trial division and exponentiation suffice to check these facts,
+including primality and the order test at every distinct prime
+divisor of $2K$. The orders $31$ and $2K$ are coprime and their
+product is $M-1$. Thus each rotation class has exactly one
+representative of the form $\beta^k$ for $0\le k<2K$.
+Inversion replaces $k$ by $-k$ modulo $2K$. Our rows
+\[
+                  d_k=\beta^k\bmod M,\qquad 0\le k\le K
+\]
+therefore include every class exactly once, with endpoints
+$1,-1$ fixed by inversion.
+
+\paragraph{Coordinates.}
+Let $\gamma$ be the residue of $X$ modulo $X^{31}+X^3+1$.
+The check $\gamma^M=1$, together with $\gamma\ne1$ and primality
+of $M$, certifies that the quotient is a field and $\gamma$
+generates its nonzero elements. Indeed the $M$ distinct powers
+of this unit exhaust all the nonzero words.
+Write
+\[
+ i_j=\beta^j\bmod M,\qquad
+ w_j=\gamma^{i_j},\qquad x_j=\frac{w_j}{1+w_j},\qquad
+ \gamma^{C_j}=1+w_j,\quad 0\le C_j<M.
+\]
+All $w_j$ differ from one. We tabulate $C_j$ for $0\le j<K$,
+extending as needed by
+\[
+ C_{j+K}=C_j-i_j\pmod M
+\]
+because $w_{j+K}=1/w_j$.
+For $0\le t<j<K$ and $0\le b<31$, the derivative pairs of
+$x_j$ and $x_t^{2^b}$ are disjoint. Otherwise the quotient
+$x/(1+x)$ would give $w_j=w_t^{\pm2^b}$.
+This would imply $\beta^{j-t}=\pm2^b\pmod M$,
+contradicting the coprime orders since $0<j-t<K$.
+
+\paragraph{Exact collision check.}
+We have $w_j^{d_k}=w_{j+k}$, so
+\[
+                 D_{d_k}(x_j)
+                =\frac{1+w_{j+k}}{(1+w_j)^{d_k}}
+                =\gamma^{C_{j+k}-d_k C_j}.
+\]
+The binary record for row $k$ is one little-endian unsigned
+64-bit integer. A nonzero record must have the form
+\[
+             j+2^{16}t+2^{32}b,\qquad 0\le t<j<65536,\quad
+             0\le b<31 .
+\]
+It is accepted only if
+\[
+ C_{j+k}-d_k C_j\equiv 2^b(C_{t+k}-d_k C_t)\pmod M.
+\]
+This is exactly the derivative equality at the two disjoint
+pairs above. The checker \texttt{verify.cpp} uses scalar
+polynomial arithmetic to verify every field coordinate before
+the congruences. It rejects missing or extra bytes. It prints
+$k,d_k$ for every zero record in order. Thus no assumption on
+success of the search algorithm enters the proof.
+
+\paragraph{Finding the records.}
+The program \texttt{coordinates.cpp} first marks the words
+$1+w_j$. It traverses the powers of $\gamma$ in order and
+retains just the exponents of the marked words. The program
+\texttt{fast.cpp} then computes $v_j=d_k C_j-C_{j+k}\bmod M$
+for successive $j$, stopping at a collision or at $65536$ labels.
+Its table uses the key
+\[
+              v_j\operatorname{rev}_{31}(v_j)\bmod M
+\]
+where $\operatorname{rev}_{31}$ reverses a 31-bit word.
+This key is invariant under cyclic rotation, since a left
+rotation of $v_j$ multiplies it by two modulo $M$ and rotates
+the reversed word in the other direction. A matching key is
+checked by testing the rotations explicitly. The finite table
+can overwrite a useful entry. Every unresolved row receives a
+zero record, so this can only increase the remaining work.
+
+\paragraph{Coverage and outcome.}
+The short audit constructs the standard classes from
+\[
+ 1+2^i,\qquad 1-2^i+2^{2i}\quad(1\le i<31),\qquad
+ 2^{15}+3,\qquad 2^{15}+2^{23}-1,\qquad -1
+\]
+and their rotations and inverses. The Dobbertin family is
+inapplicable since $5\nmid31$. The positive direction uses the
+classical APN theorems summarized in Table~I of~\cite{two}.
+
+Of the $34\,636\,834$ rows, $34\,636\,802$ were excluded by verified
+binary collision records.
+
+All $32$ remaining rows are exactly the standard classes.
+The code \texttt{audit.py} checks this equality independently
+of the search. Its optional sample check also evaluates the
+four original field powers at selected binary records.
+
+\begin{thebibliography}{9}
+\bibitem{two}
+L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski,
+\href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental
+Problems on APN Power Functions},
+\emph{IEEE Transactions on Information Theory} (2022).
+\end{thebibliography}
+\end{document}

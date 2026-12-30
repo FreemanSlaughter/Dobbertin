@@ -15,21 +15,21 @@ For a power on $\mathbb F_{2^n}$ the dimension $n$ counts binary input variables
 | Largest even dimension | 42 | 60 | 132 |
 | Number of dimensions covered from 3 onward | 36 | 45 | 59 |
 
-The earlier range was $n\le34$ together with $36,38,40,42$. Section 1 of *APN power functions and Moore exponent sets* reports this range, citing [Budaghyan et al. (2022)](https://doi.org/10.1109/TIT.2022.3147060). Page 35 of *Two families of APN exponents and one Moore code* attributes the computation to Edel and describes it as unpublished. This is the baseline reported in the supplied manuscripts. The repository now supplies independent calculations throughout that range except for degree 31.
+The earlier range was $n\le34$ together with $36,38,40,42$. Section 1 of *APN power functions and Moore exponent sets* reports this range, citing [Budaghyan et al. (2022)](https://doi.org/10.1109/TIT.2022.3147060). Page 35 of *Two families of APN exponents and one Moore code* attributes the computation to Edel and describes it as unpublished. This is the baseline reported in the supplied manuscripts. The repository now supplies independent calculations throughout that range.
 
 | Earlier degrees | Independent calculation |
 |---|---|
 | 3–8, 16–21, 32, 34, 36, 38, 40, 42 | [Smaller fields](projection-bases/) |
 | 9–15, 22–28, 30 | [Report II base checks](report-II/all/) |
 | 29 | [Degree 58 base check](report-II/degree58/) |
-| 31 | Previously reported classification |
+| 31 | [Independent degree-31 search](dim31/) |
 | 33 | [Degree 66 base check](dim66/) |
 
 [Report II, Section 16](report-II/Dobbertin-II.pdf) added $44,46,48,50,52,54,56,58,60$ without a weight restriction. It independently classifies the necessary smaller fields, then tests all possible lifts into each quadratic extension. The 181 surviving Frobenius orbits across those nine dimensions are Gold, Kasami or Dobbertin. The [eight-dimension computation](report-II/all/) and the [separate computation for 58](report-II/degree58/) provide instructions for full replay and shorter audits. The comparison is against the supplied baseline and makes no priority claim.
 
 The [exhaustive check of dimension 35](dim35/) adds one odd dimension. All 236,624,850 normalized entries were accounted for. The 28 surviving entries represent 27 standard classes under rotation and inversion, comprising 1,855 exponents. Since 36 was already covered, the consecutive range advances by two. The [dimension 66 calculation](dim66/) also verifies its three maximal proper subfields independently. It reduces the search to 53,101,922 lifts and leaves 19 rotation classes, all Gold or Kasami. The [dimension 70 calculation](dim70/) combines degrees 35, 10 and 14. A subgroup test reduces more than a billion lifts to 6,720 full-order candidates and leaves 24 standard rotation classes.
 
-The [quadratic projection calculation](projections/) treats every lift of every Gold and Kasami restriction for eleven even base dimensions. It uses a two-by-two matrix criterion for Kasami derivative images and combines separate tests modulo the prime powers dividing $2^m+1$. The base inputs for 64, 68, 72, 76 and 84 are now independently checked in [smaller fields](projection-bases/). The inputs for 92, 96 and 108 are from Report II, and that for 132 is [dimension 66](dim66/). The [dimension 62 calculation](dim62/) uses the earlier reported degree-31 result and Report II, testing 11,453,246,112 lifts in the remaining 32 rows. This also supplies the input for 124. The row for 156 uses 78.
+The [quadratic projection calculation](projections/) treats every lift of every Gold and Kasami restriction for eleven even base dimensions. It uses a two-by-two matrix criterion for Kasami derivative images and combines separate tests modulo the prime powers dividing $2^m+1$. The base inputs for 64, 68, 72, 76 and 84 are now independently checked in [smaller fields](projection-bases/). The inputs for 92, 96 and 108 are from Report II, and that for 132 is [dimension 66](dim66/). The [dimension 62 calculation](dim62/) uses the [degree-31 replay](dim31/) and Report II, testing 11,453,246,112 lifts in the remaining 32 rows. This also supplies the input for 124. The row for 156 uses 78.
 
 The [dimension 74](dim74/) and [dimension 78](dim78/) calculations classify the lifts from the standard lists in degrees 37 and 39. Until those two lists have their own exhaustive checks, the tally excludes 74, 78 and 156.
 

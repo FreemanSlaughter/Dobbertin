@@ -9,8 +9,9 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [I](report-I/Dobbertin.pdf) | Progressions, cubic and quartic exponents | [Files and instructions](report-I/) |
 | [II](report-II/Dobbertin-II.pdf) | Even dimensions 44 through 60, quadratic extensions and a moment criterion | [Files and instructions](report-II/) |
 | [Smaller fields](projection-bases/bases.pdf) | Independent checks in 18 previously reported dimensions, including every even degree from 32 through 42 | [Verification and witnesses](projection-bases/) |
+| [Dimension 31](dim31/dim31.pdf) | Independent verification of 34,636,834 classes, including the input used for 62 | [Search and verifier](dim31/) |
 | [Dimension 35](dim35/dim35.pdf) | All exponents, with 27 classes under rotation and inversion, all standard | [Checks and reproduction](dim35/) |
-| [Dimension 62](dim62/dim62.pdf) | All lifts from the reported degree-31 list, with 29 surviving rotation classes | [Code and results](dim62/) |
+| [Dimension 62](dim62/dim62.pdf) | All lifts from the independently checked degree-31 list, with 29 surviving rotation classes | [Code and results](dim62/) |
 | [Dimension 66](dim66/dim66.pdf) | All exponents, with independent checks in the three maximal subfields | [Code and results](dim66/) |
 | [Dimension 70](dim70/dim70.pdf) | All exponents via the degree-35 result and subgroups of the norm-one group | [Code and results](dim70/) |
 | [Dimension 74](dim74/dim74.pdf) | All lifts from the standard degree-37 list, including three exclusions by two-bit power sums | [Verification and witnesses](dim74/) |

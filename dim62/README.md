@@ -4,11 +4,11 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 [Paper](dim62.pdf) · [Source](dim62.tex) · [Search](lift62.cpp) · [Rows](lift62.log) · [Short audit](audit.py)
 
-Using the previously reported classification in dimension 31, this checks all lifts to 62. The resulting 29 rotation classes consist of 15 Gold classes and 14 additional Kasami classes, together giving 1,798 exponents.
+Using the [independent degree-31 enumeration](../dim31/), this checks all lifts to 62. The resulting 29 rotation classes consist of 15 Gold classes and 14 additional Kasami classes, together giving 1,798 exponents.
 
 ## Dependencies
 
-* The restriction to degree 31 uses the earlier classification reported in Section 1 of *APN power functions and Moore exponent sets*. Page 35 of *Two families of APN exponents and one Moore code* attributes the computation to Edel and calls it unpublished. The present degree-62 search takes this base list as an input.
+* The restriction to degree 31 uses the [companion enumeration](../dim31/). To verify that input independently, first run `bash run.sh` in the sibling `dim31` directory. The degree-62 replay checks the lifts of the resulting list.
 * [Report II](../report-II/) classifies Gold lifts, excludes inverse Gold lifts by the isolated-ones obstruction and the inverse-cube theorem, and excludes lifts of the inverse function in this degree.
 * Sufficiency follows from the classical Gold and Kasami theorems.
 
