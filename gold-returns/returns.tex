@@ -1,0 +1,649 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries Returns to corners of a Gold cycle\par}
+\vspace{5pt}
+{\large\color{teal}A uniform subgroup bound and relative norms of degree nine\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}\label{main}
+Set $q=2^n$, take integers $d>0$ and $b\ge0$, and put
+\[
+              h=(q-1)/\gcd(q-1,d-2^b-1).
+\]
+If $h>1$ and $n\ge 8\log_2 h+42$, then $x^d$ is not APN on $\F_q$.
+\end{theorem}
+
+\begin{theorem}\label{norm}
+Suppose $n=km$ with $m\ge1$ and $k\ge9$. Let $N$ be the
+norm from $\F_{2^n}$ to $\F_{2^m}$. For $a\in\mathbb Z$,
+$b\ge0$, the function $x^{2^b+1}N(x)^a$ on nonzero elements,
+extended by zero, is APN if and only if $2^m-1\mid a$ and
+$\gcd(b,n)=1$.
+\end{theorem}
+
+This supplements \cite{cycles}, which proves the bounds
+$9\log_2 h+33$ and $k\ge10$. Here we control the contribution
+in cohomological degree $l+1$ for roots of Frobenius of order
+$l\ge3$. The method uses graphs of ratios and multiplicative
+group actions at the boundary. It is unconditional for order
+three with $h>9$. Higher orders require a short test on words in
+affine maps. We need this test in only 24 cases to settle relative
+degree nine. Theorem~\ref{main} has no computational step.
+
+\section{Setup and estimates}
+We recall the notation and results we need from \cite{cycles}.
+An APN power is one for which $x^d+(x+1)^d$ is injective on
+the pairs $\{x,x+1\}$. Normalize $0\le 2b\le n$ by Frobenius.
+The line bound in that paper gives a collision if
+$\sqrt q\ge4D h^2(h-1)$ with $D=1$ for $\gcd(b,n)>1$
+and $D=2^b$ otherwise. Assume henceforth
+$0<2b<n$, $\gcd(n,b)=1$, $h>1$. Put $B=2^b$ and choose
+$\alpha\in\F_q$ of order $h$. For every integer $j$ write
+$R_j=\alpha^{B^j}$, using inverse field automorphisms for
+negative indices. In particular $R_1$ can serve as $r$ in
+\cite{cycles} since it belongs to the image of
+$z\mapsto z^{d-B-1}$.
+
+Choose $l\ge3$ and $0<p<l$ with
+\[
+ \gcd(p,l)=1,\qquad \Delta=lb-pn,\qquad
+           0<(l-1)|\Delta|<n,\qquad S=2^{|\Delta|}.
+\]
+Use variables $t_0,\ldots,t_{l-1}$, indexed cyclically.
+Let $u_j=v_j=0$ except at $j=l-1$ where
+$u_{l-1}=\max(-\Delta,0)$, $v_{l-1}=\max(\Delta,0)$.
+The four excluded graphs on edge $j$ come from
+\begin{equation}\label{forms}
+  t_j=Y_j+R_jX_j,\qquad
+  t_{j+1}=Y_j+R_{j+1}X_j+1+R_{j+1}.
+\end{equation}
+On the last edge interpret $t_l=t_0^{2^\Delta}$, using the
+unique root if needed. The actual polynomials defining the
+graphs are
+$(X_j+i)^{2^{u_j}}$, $(Y_j+i)^{2^{u_j}}$, $i=0,1$.
+Let $U$ be the complement of these $4l$ hypersurfaces in
+affine space.
+
+The fixed point count of \cite{cycles} gives a collision
+when
+\begin{equation}\label{estimate}
+ q>8+\sqrt q\left((h^3-1)(4^lS+9^l)
+             +E_l C_l(1+q^{1/(2l)})\right).
+\end{equation}
+Here $E_l$ bounds the number of nontrivial fixed characters
+with $H^{l-1}(U,\cL)\ne0$, with $\cL$ the associated rank-one
+Kummer system. Cohomology is geometric étale cohomology with
+$\overline{\mathbb Q}_\ell$ coefficients, $\ell$ an odd prime
+not dividing $h$. One may always take $E_l=h^3-1$. The proof
+in \cite{cycles} works for all the orders here. To be explicit,
+its gap identity and lift to the cover use only the inequalities
+on $\Delta$ and the coprimality of $p,l$. Its path lemma has
+arbitrary dimension and the inclusion and exclusion estimate
+$|\chi_c(U)|\le4^lS+9^l$ is unchanged. Its bound for the
+middle Betti number of the sliced path is $C_l=P_{l-1}$ with
+\begin{align*}
+ (P_1,Q_1)&=(7,3),\quad (P_2,Q_2)=(41,13),\\
+ P_d&=7Q_{d-1}+20P_{d-2},\qquad
+ Q_d=3Q_{d-1}+4P_{d-2}\qquad (d\ge3).
+\end{align*}
+Thus $(C_3,\ldots,C_8)=(41,231,1289,7175,39913,221991)$.
+The degree $l+1$ term in compactly supported cohomology
+uses the dual character and vanishes when its ordinary
+cohomology in degree $l-1$ does. Inversion permutes the
+fixed characters, giving \eqref{estimate}.
+
+Use additive weights modulo $h$ on the four graph polynomials
+on each edge. On edge zero the fixed characters correspond
+bijectively to
+\[
+         a_0,a_1,c_0,c_1\pmod h,\qquad a_0+a_1+c_0+c_1=0
+\]
+in the order $X_0,X_0+1,Y_0,Y_0+1$. On edge $j$ the weights
+are the same four multiplied by
+\begin{equation}\label{mult}
+                     B^{-j}2^{-u_j}\pmod h .
+\end{equation}
+Indeed, let $r_j$ be the residue of $jb$ modulo $n$ and
+$\sigma(j)$ the predecessor in their circular order. On the
+cover the $j$th block pulls back from block $\sigma(j)$
+by a power of two congruent to
+$2^{r_j+u_j-r_{\sigma(j)}-u_{\sigma(j)}}$ modulo $h$.
+Thus a fixed weight on block $\sigma(j)$ equals this multiple
+of the weight on block $j$. This proves \eqref{mult}.
+Throughout, constants in the equations of a Kummer system
+may be dropped over the algebraic closure.
+
+\section{A test on corners}
+A corner at position $j$ is a value
+$P_j(e,f)=f+R_je$ with $e,f\in\F_2$. Fixing either $X_j=i$
+or $Y_j=i$ in \eqref{forms} gives one of four possible steps
+from $w=t_j$ to $t_{j+1}$,
+\begin{equation}\label{steps}
+ w+1+R_{j+1}+(R_j+R_{j+1})i,\quad
+ (R_{j+1}/R_j)(w+i)+i+1+R_{j+1},\qquad i\in\F_2 .
+\end{equation}
+An edge is called paired at a point when two graphs pass
+through the point on that edge. Its two values are then
+$P_j(e,f)$ and $P_{j+1}(1+e,1+f)$, and conversely.
+We call such a transition matched. Put
+\[
+                    T=-B^{-1}\pmod h,\qquad
+                    G_s=\sum_{j=0}^{s-1}T^j .
+\]
+
+\begin{theorem}\label{sharp}
+Assume that the following conditions hold.
+\begin{enumerate}
+\item The $G_s$ are units modulo $h$ for $1\le s<l$ and
+also for $s=l$ if $l$ is even.
+\item Every word of length $1$ through $l-2$ in \eqref{steps}
+from a corner to a corner is matched at each step.
+\item Every word of length $l-1$ from $P_0(e,f)$ to
+$P_{l-1}(1+e,1+f)$ is matched at each step.
+\end{enumerate}
+Then one can take $E_l=\min(3h^2,h^3-1)$ in \eqref{estimate}.
+\end{theorem}
+
+Words in the test start at position zero. Raising to
+$B^j$ gives the identical test at every position $j$.
+When crossing the final edge keep using \eqref{forms} with
+$t_{j+l}=t_j^{2^\Delta}$. This agrees with
+$R_{j+l}=R_j^{2^\Delta}$.
+
+\begin{corollary}\label{three}
+For $l=3$ and $h>9$ all three conditions hold.
+\end{corollary}
+\begin{proof}
+$G_2$ is a unit by $\gcd(B-1,q-1)=1$. Write $u,v,w$ for
+$R_0,R_1,R_2$. The error from the matched step is either
+zero or $u+v$ for an $X$ step, and either zero or
+$(u+v)/u$ for a $Y$ step. For a nonzero error to lead
+to a corner it must belong to $\{1,v,1+v\}$. In the first
+case this would force $u+v=1$ or a value $u=1$ or $u=0$.
+But $u+v=1$ gives $u^{B^2}=u$ and $h\mid3$. The second
+case reduces to the first by dividing the variables at
+each position by $R_j$, replacing $R_j$ by its reciprocal
+and exchanging $X,Y$.
+
+The two-step error required by condition 3 is $1+w$.
+A matched first step is ruled out by condition 2.
+By the same reciprocal symmetry suppose the first step has
+error $u+v$. A second $X$ step gives $u+v$ or $u+w$.
+Equality with $1+w$ would force $u+v+w=1$, hence
+$u^{B^3}=u$ and $h\mid7$, or $u=1$.
+A second $Y$ step gives $w(u+v)/v$ or
+$w(u+v)/v+(v+w)/v$. Equality would give $uw=v$ or
+$u=1$. But $uw=v$ gives $h\mid B^2-B+1$, whence
+$B^3\equiv-1\bmod h$ and $h\mid9$ by $\gcd(b,n)=1$.
+Indeed $n$ must be even since raising to $B^3$ acts
+as inversion on an element of odd order greater than one.
+Thus $b$ is odd. The order of two modulo $h$ divides
+$\gcd(n,6b)$ and hence divides six. Therefore
+$2^{3b}\equiv 2^3\bmod h$.
+All cases
+contradict $h>9$.
+\end{proof}
+
+\section{Reducing the proof to a boundary calculation}
+Assume the conditions of Theorem~\ref{sharp}. We will prove
+$H^{l-1}(U,\cL)=0$ under the additional assumptions
+\begin{equation}\label{generic}
+ (a_0,a_1)\ne(0,0),\quad (c_0,c_1)\ne(0,0),\quad
+               a_e+c_f\ne0\quad(e,f\in\F_2).
+\end{equation}
+The first two failures account for at most $2h$ characters.
+In the last condition complementary sums have opposite signs,
+so the failures account for at most $2h^2$. This gives the
+claimed $3h^2$.
+
+Use $X=X_0$, $Y=Y_0$ as coordinates in place of $t_0,t_1$.
+Choose $i$ with $a_i\ne0$. We first check the cohomology
+range for projection to $X$, since the projection in
+\cite{cycles} used $t_0$.
+
+\begin{lemma}\label{range}
+Every geometric fiber over $X$ has ordinary cohomology
+zero in degrees below $l-2$. For geometric generic $X$
+it is zero in degrees below $l-1$.
+\end{lemma}
+\begin{proof}
+For fixed $X$, slice again by $Y$. The variables
+$t_2,\ldots,t_{l-1}$ form a path in the sense of
+\cite[Lemma 3]{cycles}, with left and right end lists from
+edges $1$ and $l-1$. Every internal edge has an active
+character. Arbitrary slices vanish below $l-3$ by the first
+part of that lemma. For geometric generic $Y$ the left values
+are nonconstant affine functions of $Y$, the right values
+of $Y^S$ or $Y^{1/S}$. A left value with active character
+is outside the $\overline{\F}_2$-linear span of one and the
+right values. The second part gives vanishing below $l-2$.
+The restriction argument of \cite{cycles} gives the first
+assertion. It uses purity to inject cohomology into the
+restriction off finitely many parameter fibers, then generic
+base change and Leray on that open.
+
+For generic $X$, take $f\in\F_2$ with $c_f\ne0$. At $Y=f$
+the same two lists are affine functions of $X$ and
+$X^S$ or $X^{1/S}$ with nonzero slopes. After removing the
+scalar factor from edge zero, the path family is unramified
+there. Indeed the intersection lattice of the projective
+hyperplane arrangement, including infinity, stays constant.
+In the case of a fractional power one may first make a
+purely inseparable change of parameter. Any new affine
+consistency condition by row reduction would be a linear
+relation over $\overline{\F}_2$ among one and the two
+lists. Terms on each side separately must have zero total
+slope because of transcendence of $X$ and distinct powers.
+All left values depend on $Y,X$ through $Y+R_1X$ and all
+right values through the indicated power of $Y+R_0X$.
+Thus cancellation of the $X$ slopes also cancels all
+dependence on $Y$, so no new condition appears.
+The relative normal crossings construction in the proof
+of \cite[Lemma 3]{cycles} gives the unramified assertion.
+Restoring the scalar factor $c_f$ kills inertia invariants
+in degree $l-2$ and proves the second assertion.
+\end{proof}
+
+Put
+\[
+ V=\A^1_X\times(\PP^1)^{l-1}_{Y,t_2,\ldots,t_{l-1}},
+                      \qquad j:U\hookrightarrow V .
+\]
+We claim that
+\begin{equation}\label{stalk}
+                  (Rj_*\cL)_P=0\qquad\text{for every }P
+                         \text{ over } X=i .
+\end{equation}
+Indeed once this is proved, proper base change on $V$
+gives zero stalk at $i$ for the ordinary direct image
+complex of $U$ over the $X$-line. Since $X=i$ is missing
+from $U$, this stalk computes the cohomology over the
+punctured strict local trait. In degree $l-1$ it is the
+inertia invariants on geometric generic cohomology by
+Lemma~\ref{range}, generic base change and Leray.
+For $H^{l-1}(U,\cL)$ the restriction off finitely many
+fibers is injective since their degree $l-3$ vanishes.
+The Leray sequence over a dense open then injects this
+group into the same invariants. This gives the required
+vanishing.
+
+\paragraph{Local rules.}
+We record the facts used to prove \eqref{stalk}.
+They are consequences of smooth and proper base change,
+the projection formula, étale invariance under universal
+homeomorphisms and the Künneth formula \cite{SGA,milne}.
+\begin{enumerate}
+\item We may drop Kummer factors that are units at a point.
+They twist by a lisse system in a neighborhood of that point.
+We may also make purely inseparable coordinate changes.
+For instance replacing a defining form by its $2^v$th power
+divides its weight by $2^v$ modulo $h$.
+\item In a product, a factor with zero direct image stalk
+gives zero for the product. The ordinary direct image
+version of Künneth follows by duality from the compactly
+supported version.
+\item We may take a proper modification that does not
+change the open set and prove vanishing at all points above
+the chosen point, by proper base change.
+\item Suppose $\Gm$ acts on an ambient space fixing a point,
+preserves the open set, and pulls the system back to its
+external product with a nontrivial Kummer character on
+$\Gm$. Then the stalk at the point is zero. Indeed smooth
+base change for the action map, a projection up to an
+isomorphism, gives the same equivariance for the direct
+image. On the product of $\Gm$ with the fixed point the
+left side is constant and the right side is a nontrivial
+Kummer twist. This forces each stalk cohomology group
+to vanish. In particular a central arrangement with nonzero
+total weight has zero stalk at its center by scalar dilation.
+\end{enumerate}
+
+\section{Finite points above the chosen value}
+At a finite point delete all graphs missing the point
+and translate the point to the origin. On each edge there
+are now zero, one or two equations. On edge zero at least
+$X=i$ is present. First suppose that some edge is absent.
+Consider the path of present edges containing edge zero.
+Variables outside this path are separate factors. The path
+can be unwrapped with integral indices containing zero, and
+all its relations made linear. Indeed use the coordinates
+$t_{r+sl}=t_r^{2^{s\Delta}}$ for $0\le r<l$. After a
+common Frobenius power if needed, these are ordinary
+purely inseparable changes of separate coordinates. In
+the unwrapped notation the weights are multiplied by
+$B^{-j}$ on edge $j$, up to a common unit, by
+\eqref{mult} and $2^\Delta\equiv B^l\bmod h$.
+
+If there are two paired edges, all the edges between them
+are paired by condition 2, since both intermediate endpoints
+are corners. Thus the paired edges form a single block.
+Every single edge outside that block can be split off as a
+separate coordinate, beginning at a free end, because each
+relation has two nonzero coefficients. If there is no
+paired edge this procedure leaves one free variable.
+If edge zero is single, the factor $X+i$ has nonzero
+weight and gives the vanishing. If edge zero is paired,
+put $Y=f$ at the original point and $W=a_i+c_f$.
+Sums of weights on consecutive paired edges have ratio
+$T=-B^{-1}$, since matching complements both bits.
+The total weight on the paired block of length $s$ is
+therefore a unit times $WG_s$, nonzero by condition 1 and
+\eqref{generic}. Scalar dilation on this factor proves
+\eqref{stalk}.
+
+Now suppose all edges are present. If every edge is single,
+the equations have independent differentials. The first
+$l-1$ linear forms propagate one variable along the path
+by nonzero slopes, and the last differential involves only
+one endpoint, since $S>1$. Use the equations as étale
+coordinates and apply the nonzero weight on $X+i$.
+If there is a paired edge, its output corner and its input
+corner, read once around the cycle, require exactly the
+word in condition 3. Thus every edge is paired. Matching
+requires $l$ even.
+
+\subsection*{A full cycle of pairs}
+Translate all the coordinates $t_j$ so the point in
+question is $z_0=\cdots=z_{l-1}=0$. On each edge the
+two equations now have the form
+\[
+        z_{j+1}^{2^{v_j}}+d_j z_j^{2^{u_j}}=0
+\]
+with two distinct nonzero choices of $d_j$. Write
+$u=u_{l-1}$, $v=v_{l-1}$. The two weights on edge $j$
+sum to $2^{-u_j}T^j W$.
+
+Take the closure of the graph of the ratios
+\[
+        \rho_j=z_{j+1}/z_j\quad(0\le j<l-1),\qquad
+        \rho_{l-1}=z_0^{2^v}/z_{l-1}^{2^u}
+\]
+in the product with $(\PP^1)^l$. This modification is
+proper and changes nothing on the open since simultaneous
+zeros are already excluded. At a point above the origin
+write each edge equation as a monomial times a linear
+factor in $\rho_j$ or its reciprocal, using a finite
+chart. For $\rho_j=0$ or $\infty$ the second factor is
+a unit. Drop it by the local rules. More explicitly, one
+can use the open set defined by the monomials and the
+remaining factors alone, since this agrees locally with
+the required open. This permits equivariance to be checked
+on the entire product of the chosen ratio charts in the
+graph closure.
+
+We seek a dilation $z_j\mapsto s^{\lambda_j}z_j$ fixing
+the point above the origin. A finite nonzero ratio must
+be preserved. A zero or infinite ratio is fixed for any
+exponents. The identity on the dense torus
+\begin{equation}\label{ratio}
+     z_0^{2^v-2^u}=\rho_{l-1}
+                         \left(\prod_{j<l-1}\rho_j\right)^{2^u}
+\end{equation}
+controls the possible configurations.
+
+If $\rho_{l-1}=0$ or $\infty$, take all $\lambda_j=1$.
+Only the monomial on the last edge can have degree other
+than one. Its contribution to the scalar weight divided
+formally by $W$ is either $T^{l-1}$ or
+$2^{v-u}T^{l-1}=T^{-1}$, using $l$ even.
+The total scalar weight is $W G_l$ or $W T^{-1}G_l$.
+
+Suppose $\rho_{l-1}$ is finite and nonzero. For $\Delta>0$
+some $\rho_j$ with $j<l-1$ is zero by \eqref{ratio}.
+Indeed if they were all nonzero the reciprocal factors
+would be regular and multiplication would contradict
+$z_0=0$. Put $\lambda_k=1$ through $k=j$ and
+$\lambda_k=S$ thereafter. The last ratio is fixed, and
+the monomial for edge $j$ uses $z_j$ at this zero ratio.
+The scalar weight is
+\[
+         W\left(\sum_{k=0}^j T^k+
+                      S\sum_{k=j+1}^{l-1}T^k\right)
+                         =W T^{j+1-l}G_l .
+\]
+For $\Delta<0$ some $\rho_j$ with $j<l-1$ is infinite
+by the reciprocal identity. Put $\lambda_k=S$ through
+$k=j$ and $\lambda_k=1$ thereafter. The monomial for
+edge $j$ uses $z_{j+1}$, and the last one has degree $S$
+with the compensating factor $2^{-u}=1/S$ in its weight.
+The scalar weight is
+\[
+           W\left(S\sum_{k=0}^{j-1}T^k+
+                       \sum_{k=j}^{l-1}T^k\right)
+                            =W T^j G_l .
+\]
+All these weights are nonzero by condition 1. Each dilation
+preserves every retained ratio factor and acts on the
+remaining monomials with the displayed total weight. The
+local rules give \eqref{stalk} at the full cycle.
+
+\section{Points at infinity}
+It remains to prove \eqref{stalk} on the boundary of
+the product of projective lines. When $Y$ is finite, both
+$t_0,t_1$ are finite. On any edge with one finite and
+one infinite coordinate, all four forms have the same
+dominant monomial times units. The sum of their weights
+is zero. Such an edge imposes no local condition beyond
+the removal of infinity and can be discarded. The finite
+path containing edge zero now splits off from all other
+factors, as in the preceding section. It gives zero stalk.
+
+Suppose instead $Y$ is infinite. Write
+$z_0=z_1=Y$ and $z_j=t_j$ for $2\le j<l$. We have
+$t_0=z_0+R_0X$ and $t_1=z_1+R_1X+1+R_1$.
+Treat the indices with infinite $z_j$ at our point as
+infinite vertices. Work locally with these coordinates
+nonzero. Edges with exactly one infinite vertex can again
+be dropped. Finite vertices other than the endpoints
+of edge zero have no $X$ dependence.
+
+For each $1\le j<l$ with both vertices infinite, take
+the closure of the graph of the ratios
+\[
+                 \rho_j=z_{j+1}^{2^{v_j}}/z_j^{2^{u_j}}
+\]
+jointly in a product of projective lines over our
+neighborhood. This is proper and unchanged over the open.
+At a point above the chosen one, any ratio zero or infinite
+again leaves only a common monomial and units on that edge.
+For example at ratio zero divide by $z_j^{2^{u_j}}$.
+The leading coefficient is nonzero and the bounded
+affine terms divided by this power vanish. The common
+monomial cancels by the weight sum. At a finite nonzero
+ratio at most one of the two slopes can occur in a vanishing
+factor after the same division. Thus on any contributing
+edge we need only the two parallel forms of one slope.
+The others contribute at most powers of a common coordinate
+and units, as do the denominators introduced by the division.
+
+The edges with a finite nonzero ratio cannot link vertex
+$1$ all the way around to vertex $0$. If they did, all
+vertices would be infinite and \eqref{ratio} with
+$\rho_0=1$ and $z_0=Y$ would contradict $Y=\infty$.
+This allows the following translations. Leave $Y$
+unchanged and use $t_j=z'_j+\delta_j(X)$ at infinite
+vertices, with $z'_0=z'_1=Y$, $\delta_0=R_0X$,
+$\delta_1=R_1X+1+R_1$. Along each contributing edge
+whose retained slope is $d_j$, impose
+\[
+       \delta_{j+1}^{2^{v_j}}+d_j\delta_j^{2^{u_j}}=0 .
+\]
+These equations may be solved successively from either
+end, starting with zero in components meeting neither
+endpoint. Purely inseparable changes in $X$ suffice for
+any roots needed. This removes $X$ from every retained
+affine form since all powers are powers of two.
+
+For clarity, the translations are isomorphisms locally
+on the ratio graph closures. On the original coordinates
+each $z'_j/z_j$ for an infinite vertex is a unit equal
+to one at infinity. Thus each ratio changes by such a
+unit, and so does its reciprocal on the other chart.
+These changes extend the translations from the dense
+open to the closures, with inverse given by translating
+back. Monomial factors may therefore be taken in the
+new variables up to units. The graph closure in the new
+variables is independent of $X$, with the same conclusion
+after the purely inseparable base change.
+
+Locally the system is now a product up to lisse factors,
+with its only singular dependence on $X$ coming from
+$X+i$ on edge zero. Its weight $a_i$ remains nonzero
+after any purely inseparable change. The local rules give
+zero stalk, finishing \eqref{stalk} and the proof of
+Theorem~\ref{sharp}.
+
+\section{Uniform consequence}
+\begin{proof}[Proof of Theorem~\ref{main}]
+If $h\le9$ the earlier bound $9\log_2 h+33$ suffices.
+Otherwise $n\ge70$,
+\[
+             h^3\le 2^{-15.75}q^{3/8},\qquad
+             h^2\le 2^{-10.5}q^{1/4}.
+\]
+Use the line bound when $\gcd(b,n)>1$ or $b\le n/8$.
+In the remaining cases the eight points $jb/n\bmod1$,
+$0\le j\le7$, give a spacing at most $1/8$.
+By subtraction and reduction we obtain coprime $l,p$
+with $2\le l\le7$, $0<p<l$,
+$0<|lb-pn|\le n/8$. Thus the gap condition holds
+and $S\le q^{1/8}$.
+
+For $l=2$ the error in the square root estimate
+of \cite{cycles}, apart from eight, divided by $q$
+is at most
+\[
+      21 h^3q^{-3/8}+28h^2 q^{-1/4}<1/4 .
+\]
+For $l=3$ use Corollary~\ref{three} in \eqref{estimate}.
+The analogous error is at most
+\[
+            2^{-15.75}(4^3+9^3 q^{-1/8})
+                         +246\cdot2^{-10.5}q^{-1/12}<1/4 .
+\]
+For $4\le l\le7$ take $E_l=h^3-1$. The error is at most
+\[
+        2^{-15.75}\left(4^l+(9^l+C_l)q^{-1/8}
+                                +C_l q^{1/(2l)-1/8}\right)<3/4.
+\]
+Indeed $q^{1/8}>256$, and the last summand inside
+parentheses is at most $7175$ for $l\le6$ and less
+than $39913/12$ for $l=7$. Thus all fixed point
+counts stay positive after subtracting eight.
+\end{proof}
+
+\section{A finite calculation for relative degree nine}
+By \cite{cycles} it suffices to treat $k=9$. Here
+$h=H/\gcd(H,a)$ with $H=2^m-1$. If $h=1$ the claim
+follows from the Gold derivative. For $h>1$,
+Theorem~\ref{main} applies once $m\ge42$.
+The accompanying \texttt{audit9.py} checks all
+$2\le m\le41$, $0\le2b\le9m$.
+
+Start with $h=H$. A successful estimate works for every
+smaller $h>1$, including
+the sharp order-three estimate when $H>9$ and $h\le9$.
+Indeed $h$ is then a proper divisor of $H$, so $h\le H/3$
+and even the ordinary count $h^3-1$ is less than $H^2$.
+The first tests are those in \cite{cycles} for orders
+one through five. Then use Corollary~\ref{three}
+and finally \eqref{estimate} with $E_l=h^3-1$ for
+orders six through eight. The counts are
+\begin{center}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+First test & Line & $l=2$ & $l=4$ & $l=5$ & Sharp $l=3$ & $l=6$ & $l=7$ & Left\\
+\midrule
+Pairs $(m,b)$ & 2682 & 228 & 181 & 267 & 298 & 42 & 14 & 188\\
+\bottomrule
+\end{tabular}
+\end{center}
+All tests use integer upper bounds on the powers of $q$
+in error terms. No case was first settled by the original
+order-three estimate or ordinary order eight.
+
+In all 188 remaining pairs $m\le20$. For
+$1\le a<H$ let
+\[
+      d=1+2^b+a(2^n-1)/H .
+\]
+The restriction to degree $m$ has exponent
+$1+2^b+9a\bmod H$. Solve this congruence for every
+standard degree-$m$ exponent. This leaves out $12\,002\,707$
+shifts whose subfield restriction cannot be APN. In
+degree two the list consists of residue zero, by direct
+inspection over $\F_4$. For other degrees we use the
+finite results in \cite{inventory}, with the lists generated
+as in \cite{cycles}. Check also the necessary gcd, then
+the estimates with the actual index $h$, then the restrictions
+to other divisors of $n$ between three and 40. There are
+$9\,318$ further exclusions by the index and $22\,709$
+by the other subfields, in degrees $9,12,15,18,21,27,33,39$.
+
+The remaining $14\,986$ cases all have $h=H$ and $m=17$
+or $19$. In each of these fields use $\alpha$ equal to
+the residue class of $Z$ with respective moduli
+\[
+            Z^{17}+Z^3+1,\qquad Z^{19}+Z^5+Z^2+Z+1 .
+\]
+The program verifies irreducibility and primality of $H$.
+It checks the units $G_s$ directly and propagates the four
+initial corners through every possible word of lengths
+up to $l-1$. Every step landing on a corner starts
+at a corner and is matched, which implies both word
+conditions. Theorem~\ref{sharp} now makes
+\eqref{estimate} effective for all remaining cases.
+The selected orders and bit positions are
+\begin{center}
+\begin{tabular}{rrrl}
+\toprule
+$m$ & Shifts per $b$ & $l$ & $b$\\
+\midrule
+17 &594&4&35, 37, 38, 40, 41\\
+17 &594&5&28, 29, 31, 32, 59, 61, 62, 64\\
+17 &594&6&25, 26\\
+17 &594&7&43, 44, 65\\
+17 &594&8&58\\
+19 &740&4&40, 41, 43, 44, 46\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example $(m,b)=(17,58)$ uses $l=8$, $p=3$ and
+$\Delta=5$. The check log gives $p,\Delta$ in every row.
+This proves Theorem~\ref{norm}.
+
+\begin{thebibliography}{9}
+\bibitem{cycles} F. Slaughter, \emph{Gold powers on multiplicative
+subgroups}, companion note and finite checks in \texttt{gold-cycles}.
+\bibitem{SGA} P. Deligne et al., \emph{Cohomologie étale (SGA
+$4\frac12$)}, Lecture Notes in Mathematics 569, Springer, 1977.
+\bibitem{milne} J. S. Milne, \emph{Étale Cohomology},
+Princeton University Press, 1980.
+\bibitem{inventory} F. Slaughter,
+\emph{Guide to the results}, section on unrestricted dimension
+coverage and the associated calculations, \texttt{RESULTS.md}.
+\end{thebibliography}
+\end{document}
