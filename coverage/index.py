@@ -15,12 +15,15 @@ EARLIER=set(range(3,35))|{36,38,40,42}
 REPORT=set(range(44,61,2))
 BASES=(32,34,36,38,42,46,48,54,62,66,78)
 EXT={2*m:m for m in BASES}
+DOBBERTIN={100:50,140:70}
 DIRECT={31,35,37,39,62,66,70,74,78}
 
 
 def source(n):
     if n in DIRECT:
         return f'dim{n}'
+    if n in DOBBERTIN:
+        return 'dobbertin-lifts'
     if n in EXT:
         return 'projections'
     if n in (29,58):
@@ -59,16 +62,26 @@ def standard(n):
 
 
 def inventory():
-    degrees=EARLIER|REPORT|EXT.keys()|DIRECT
-    assert degrees==set(range(3,41))|set(range(42,79,2))|{84,92,96,108,124,132,156}
-    assert (len(EARLIER),len(REPORT),len(degrees))==(36,9,64)
-    sub={**EXT,62:31,66:33,70:35,74:37,78:39}
+    degrees=EARLIER|REPORT|EXT.keys()|DOBBERTIN.keys()|DIRECT
+    assert degrees==set(range(3,41))|set(range(42,79,2))|{84,92,96,100,108,124,132,140,156}
+    assert (len(EARLIER),len(REPORT),len(degrees))==(36,9,66)
+    sub={**EXT,**DOBBERTIN,62:31,66:33,70:35,74:37,78:39}
     projected={}
     for line in (ROOT/'projections/counts.txt').read_text().splitlines()[1:-1]:
         m,n,_,_,_,classes,size=map(int,line.split())
         assert EXT[n]==m
         projected[n]=(classes,size)
     assert projected.keys()==EXT.keys()
+    dob={}
+    for line in (ROOT/'dobbertin-lifts/audit.txt').read_text().splitlines():
+        if not line.startswith('counts ') or not line.split()[1].isdigit():
+            continue
+        m,n,_,_,_,classes,size=map(int,line.split()[1:])
+        if n in DOBBERTIN:
+            assert DOBBERTIN[n]==m
+            dob[n]=(classes,size)
+    assert dob.keys()==DOBBERTIN.keys()
+    projected.update(dob)
     counts=Counter()
     for n in sorted(degrees):
         folder=ROOT/source(n)

@@ -1,0 +1,276 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries The Dobbertin derivative and quadratic lifts\par}
+\vspace{5pt}
+{\large\color{teal}An exact image test, exclusions for polynomial fractions and finite classifications\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\section{Results}
+A map on a finite field of characteristic two is almost perfect nonlinear
+(APN) if every derivative in a nonzero direction has fibers of size
+at most two. For a power function $x^d$ with $0^d=0$ it suffices
+by scaling to check $D_d(x)=x^d+(x+1)^d$. It must be injective on
+the pairs $\{x,x+1\}$. Multiplying $d$ by a power of two modulo
+the multiplicative group order rotates the exponent and preserves APN.
+
+Our main tool identifies the entire image of the derivative of a
+Dobbertin power by one absolute trace in a field of index five.
+It gives an explicit inverse for an associated permutation,
+an asymptotic obstruction for quadratic lifts, and a finite check
+alongside the Gold and Kasami criteria. The asymptotic obstruction
+excludes a positive proportion of a set defined by two subfield
+restrictions and a greatest-common-divisor condition, along two
+sequences of base field sizes.
+
+\begin{theorem}\label{thm:finite}
+For $m=50,70$, an APN power over $\F_{2^{2m}}$ restricting to
+a Gold, Kasami or Dobbertin power on $\F_{2^m}$ up to rotation is
+itself a Gold, Kasami or Dobbertin power up to rotation.
+For $m=40$ the same conclusion holds here for the Gold and
+Dobbertin restrictions.
+\end{theorem}
+Combined with the classifications for $50$ and $70$ in~\cite{report,dim70},
+this gives the complete list of APN powers in dimensions $100$ and $140$.
+The calculation in dimension $80$ here covers nine out of sixteen
+base classes. Seven additional Kasami restrictions need a separate
+calculation for the complete result in that dimension.
+
+\begin{center}
+\begin{tabular}{rrcrrrr}
+\toprule
+$m$ & $2m$ & Restrictions & Base classes & Projected & Final classes & Powers\\
+\midrule
+40 & 80 & Gold, Dobbertin & 9 & 33 & 18 & 1440\\
+50 & 100 & All standard & 20 & 59 & 40 & 4000\\
+70 & 140 & All standard & 24 & 71 & 48 & 6720\\
+\bottomrule
+\end{tabular}
+\end{center}
+The affirmative cases use the classical Gold, Kasami and Dobbertin
+theorems~\cite{dob,two}. The three restrictions suffice in even
+dimensions divisible by five under the standard-family hypothesis.
+Indeed an APN power on an even-dimensional field has exponent with
+greatest common divisor three with the group order, as recalled below.
+Thus no modular inverses of these APN exponents arise there.
+
+\input{image}
+\input{extension}
+\input{fractions}
+
+\section{Subgroup tests for the finite classifications}
+For the rest of this paper put $q=2^m$, $M=q-1$, $N=q+1$ and
+let $e=d\bmod M$, $t=d\bmod N$. APN on $\F_{q^2}$ passes to
+the restriction $x^e$ on $\F_q$. Also $\gcd(d,MN)=3$, since
+restriction to $\F_4$ forces $3\mid d$, and each nonidentity
+$d$th root of unity gives a zero of $D_d$ via $x/(x+1)$.
+Here $m$ is even, so $3\mid M$ and $\gcd(t,N)=1$.
+As $M,N$ are coprime, $e,t$ determine the exponent.
+Multiplying by $q$ fixes $e$ and negates $t$.
+
+We use the following normalized restrictions up to rotation.
+For $1\le k<m/2$ with $\gcd(k,m)=1$ put $b=2^k$ and use
+$e=b+1$ (Gold), or $e=b^2-b+1$ (Kasami) for $k>1$.
+The cube occurs in both families. The additional row is
+$e=E=M/(2^{m/5}-1)-2$ (Dobbertin). These cover the indicated
+standard classes, since $m-k$ yields a rotation of either of the
+first two powers. The audit also computes the full orbits directly.
+
+For $H>1$ dividing $N$, choose $w$ of order $H$ and put
+$C_j=w^j+w^{-j}$. If $H\nmid j$ then $x=w^j/C_j$ satisfies
+$x^q=x+1$. As in~\cite{report,projections}, APN implies
+\begin{equation}\label{eq:proj}
+                D_d(x)=C_{jt}/C_j^e\notin I_e=D_e(\F_q).
+\end{equation}
+Membership would give a disjoint pair of inputs in $\F_q$.
+This tests an entire residue class of $t$ modulo $H$ up to sign.
+
+For Gold $e=b+1$, $D_e(x)=1+x+x^b$, so $I_e$ consists of the
+elements of absolute trace zero by the two-element kernel and
+$m$ even. For Dobbertin use Theorem~\ref{thm:image}.
+For convenience the Kasami criterion and proof from~\cite{projections}
+follow, with $s$ now denoting the power of two in that criterion.
+
+\input{membership}
+
+\section{The finite computation}
+
+\paragraph{Field construction.}
+We represent $\F_q$ modulo $X^m+f$ with binary coefficient masks
+$f=57,29,43$ for $m=40,50,70$, respectively.
+The file \texttt{fields.py} checks irreducibility by the $2^m$th
+power of $X$ and coprimality with $X^{2^j}-X$ for each proper
+divisor $j$ of $m$. The program \texttt{lifts.cpp} uses carryless
+polynomial multiplication and two reductions by $X^m=f$.
+For $m=70$ the product is split at bit $128$ and the high
+piece reduced using $X^{128}=X^{58}f$. The resulting tail
+multiplier still fits in $64$ bits since $\deg f\le5$.
+
+The parameter called \texttt{generator} in each transcript is
+$c=\gamma+\gamma^{-1}$ for $\gamma$ of order $N$. A root of
+$X^2+cX+1$ has this order if $C_N=0$ and $C_{N/p}\ne0$ for
+every prime $p\mid N$, where $C_j=\gamma^j+\gamma^{-j}$.
+Use $C_{i+j}=C_i C_j+C_{i-j}$ to check these conditions.
+The audit separately verifies the order by powering in the quadratic
+algebra. The factorizations into prime powers are
+\[
+\begin{array}{c|l}
+ m & N\\\hline
+ 40 & 257\cdot4278255361\\
+ 50 & 41\cdot101\cdot125\cdot8101\cdot268501\\
+ 70 & 25\cdot29\cdot41\cdot113\cdot7416361\cdot47392381 .
+\end{array}
+\]
+
+\paragraph{Local and joined lists.}
+Use the following algorithm on every row except Gold at $m=40$.
+For each prime power $h\mid N$ in the displayed factorization,
+enumerate all units $t$ modulo $h$ with $1\le t\le(h-1)/2$.
+Use $H=h$ and $w=\gamma^{N/H}$ in~\eqref{eq:proj}, testing odd
+$j\le\min(255,(h-1)/2)$. Write $R_h$ for the remaining list.
+When testing a Dobbertin image, the rational function evaluated
+in Theorem~\ref{thm:image} lies in $\F_s$ with $s=2^{m/5}$.
+Its absolute trace can be taken in $\F_q$, since the index is odd.
+
+Process factors in decreasing order. Initialize the running list
+to $R_h$ on the first factor. Given the list modulo $P$ and
+the next factor $h$, combine each $u$ on the list with each
+$v\in R_h$ by forming both
+\[
+                   t=u+P\big((\pm v-u)P^{-1}\bmod h\big).
+\]
+Retain the smaller of $t$ and $Ph-t$ in each case, and test
+with $H=Ph$, $w=\gamma^{N/H}$ for odd $j\le191$.
+Both relative signs occur, so induction retains every possible
+APN lift. The common recurrence on each column is
+$C_{(j+2)t}=C_t^2 C_{jt}+C_{(j-2)t}$, starting at $j=1$ with
+$C_{-t}=C_t$. A triple $h/r/l$ in a transcript records the
+new factor, $|R_h|$, and the size of the new running list.
+Final residues follow the triples.
+
+For the large factor at $m=40$, \texttt{wide40.cpp} generates
+$C_t$ in blocks of $4096$ consecutive indices and uses the same
+odd-index recurrence within each block, avoiding an array of
+billions of elements. It tests eight entries at a time with a
+scalar finish for short lists and includes comparisons with scalar
+arithmetic. A zero denominator in the trace formula occurs exactly
+at $1$, already in the image. The vector test handles this case
+by using $0^{254}=0$ in the inversion step, giving trace zero.
+
+\paragraph{Gold at $m=40$.}
+We specialize the coefficient method in~\cite{report} to the
+eight indices in this dimension, including $17$ and $19$.
+Write $e=b+1$, $b=2^k$, and $d=e-rM$. Up to negating $t$,
+each nonzero residue $t$ modulo $N$ has exactly one odd
+representative $1\le t<N$. Use $t=b+1+2r$ with
+\[
+                -b/2\le r\le q/2-b/2-1.
+\]
+For $z^N=1$, $z\ne1$, set $x=1/(1+z)$, so $x^q=x+1$.
+Using $(1+z)^{q-1}=1/z$ gives
+\[
+         D_d(x)=(z^{-r}+z^{r+b+1})z(1+z)^{q-b-2}=:P(z).
+\]
+Here $P(1)=0$ and the trace of $P(z)$ must be $1$ for all
+other $N$th roots of unity. Thus modulo $z^N-1$,
+\[
+       \sum_{i=0}^{m-1} P(z)^{2^i}=\sum_{j=1}^{N-1}z^j,
+\]
+by evaluation at $N$ distinct points.
+
+Let $A(v)$ be $1$ when bits $0,k$ of $v\bmod 2b$ are both
+zero, and $0$ otherwise. For $0\le v<q$ this is the coefficient
+of $z^v$ in $(1+z)^{q-b-2}$ by its binary factorization.
+Write $\|j\|_N$ for the distance to the nearest multiple of $N$.
+For $1\le j\le q/2$ the coefficient at $j$ in $P$ is
+\[
+      C_r(j)=\sum_{v\in\{j,-j\}}A(r-v-[r\ge v])\pmod2 .
+\]
+Indeed the two summands in $P$ are interchanged by inversion.
+For $w=r\pm j$ the needed exponent is $w-1$ if $w>0$ and
+$q+w$ for $w\le0$, with zero coefficient at $q$ consistent
+with $A(-1)=0$. Consequently every frequency $0<u<N$ requires
+\[
+        \sum_{i=0}^{m-1} C_r(\|2^iu\|_N)=1\pmod2 .
+\]
+Here $2^m=-1\bmod N$ lets us replace inverse powers by
+positive powers up to sign.
+
+The file \texttt{gold40.cpp} uses a fixed list of frequencies.
+For each $\rho\bmod 2b$ it maintains intervals of remaining $r$
+congruent to $\rho$. Each test is constant between thresholds
+$v=\pm\|2^i u\|_N$. At $v$ it changes by
+$A(\rho-v)+A(\rho-v-1)$, the indicator of $(\rho-v)\bmod 2b<b$.
+The program scans the sorted thresholds including multiplicities
+and intersects with the surviving intervals. Only necessary
+conditions are used, so any frequency list yielding the recorded
+survivors suffices. The printed values are $\min(t,N-t)$.
+
+\paragraph{Final residues and collisions.}
+All Gold rows reduce to $\{1,b-1,b,b+1\}$, with duplicates removed
+and $7$ added at $k=1$. Every Kasami row tested reduces to
+$\{b^2-b+1,b^2+b+1\}$. Each Dobbertin row reduces to one residue
+up to sign, that of
+\[
+                 E'=(q^2-1)/(2^{2m/5}-1)-2
+                    \pmod{q+1}.
+\]
+For Gold $t=b$ multiply $d$ by two, and for Gold $t=1$ with
+$k>1$ multiply by $2^{m-k+1}$. Checking modulo $M,N$ gives
+\[
+    d'=q+1+B,\qquad B=2^j,\qquad
+             j=k+1\ \text{or}\ m-k+1,\qquad 0<j<m.
+\]
+The following collision from~\cite{report} excludes these cases.
+Take $v\in\F_q$ with $v^B\ne v$ and choose $x\in\F_{q^2}$ with
+\[
+        z=x^q+x=\frac{v^B+v^2}{v^B+v}.
+\]
+The choice exists by nonidentity of the Frobenius power and
+surjectivity of relative trace. Expansion gives
+\[
+       D_{d'}(x)=x^B+x^2+1+z(x^B+x+1)=D_{d'}(x+v).
+\]
+The pairs are disjoint since $v\ne0,1$.
+
+Finally \texttt{audit.py} uses the Chinese remainder theorem to
+recover every remaining exponent, expands every orbit under rotation,
+and compares the resulting set with the full standard list subject
+to the specified restrictions. This includes the Kasami lift
+$5-2q$ coming from the base cube at $t=7$. Indeed multiplying the
+Kasami exponent of index $m-1$ by four yields $q^2-2q+4$,
+congruent to $5-2q$ modulo $q^2-1$. Each final orbit has size $2m$.
+Together these checks give Theorem~\ref{thm:finite}.
+
+\begin{thebibliography}{9}
+\bibitem{dob} H. Dobbertin, Almost perfect nonlinear power functions
+on $\mathrm{GF}(2^n)$: a new case for $n$ divisible by 5, \emph{Finite
+Fields and Applications}, Springer (2001), 113--121.
+\bibitem{two} L. Budaghyan et al.,
+\href{https://doi.org/10.1109/TIT.2022.3147060}{On two fundamental
+problems on APN power functions} (2022).
+\bibitem{report} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-II}
+{Partial results on Dobbertin's conjecture}, Report II.
+\bibitem{dim70} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/dim70}
+{Dimension 70}.
+\bibitem{projections} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/projections}
+{APN powers in eleven quadratic extensions}.
+\end{thebibliography}
+\end{document}

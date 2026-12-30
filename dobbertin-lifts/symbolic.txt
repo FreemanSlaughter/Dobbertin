@@ -1,0 +1,3 @@
+Reciprocal coefficients, translation and denominator checked.
+All elimination identities checked without division.
+Inverse quintic identities checked.

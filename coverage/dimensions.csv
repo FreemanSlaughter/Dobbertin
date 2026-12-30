@@ -59,7 +59,9 @@ dimension,stage,base_input,exponents,rotation_classes,classes_with_inversion_whe
 84,subsequent,42,1932,23,23,projections
 92,subsequent,46,3956,43,43,projections
 96,subsequent,48,2976,31,31,projections
+100,subsequent,50,4000,40,40,dobbertin-lifts
 108,subsequent,54,3780,35,35,projections
 124,subsequent,62,7316,59,59,projections
 132,subsequent,66,5148,39,39,projections
+140,subsequent,70,6720,48,48,dobbertin-lifts
 156,subsequent,78,7332,47,47,projections

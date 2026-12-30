@@ -1,0 +1,120 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Inverting the associated permutation}
+Keep the notation of Theorem~\ref{thm:image}. Put $c=\sqrt C$ in
+$\F_s$ and, for $z\ne1$, define
+\[
+    U=\frac{c+Z+X^2 S}{1+Xc},\qquad
+    V_0=S(1+XU)+cU^2,\qquad
+    T_0=R+XS+(XS)^2+U^2 C .
+\]
+Then the quantities $u,V,T$ in the proof are exactly $U,V_0,T_0$.
+In particular there is a shorter form of the membership test
+\[
+     z\in I_E\quad\Longleftrightarrow\quad
+     \operatorname{Tr}_{\F_s/\F_2}(R+cU)=0
+     \qquad(z\ne1).
+\]
+Indeed $u^2=L+X^2T$ gives
+\[
+       (1+X^2 C)u^2=C+(Z+X^2 S)^2 .
+\]
+The denominator is nonzero by the theorem, so $u=U$. We already
+have $T=T_0$, whose trace reduces to the displayed bit by invariance
+under squaring. Also
+\[
+     Z+u=c(1+Xu)+X^2S ,
+\]
+whence $(1+Xu)(V+V_0)=0$. To include the locus $1+Xu=0$,
+use the second identity for $V$ to compute
+\begin{align*}
+ X^2V^2 &= X^2 S^2+u^2(C+Z^2)+u^4\\
+        &= X^2 S^2(1+X^2u^2)+X^2 C u^4=X^2V_0^2.
+\end{align*}
+This proves $V=V_0$ even there since $X\ne0$ on that locus.
+The formulas also work when $X=0$ or $u=0$.
+
+\paragraph{A permutation on $\F_q$.}
+Define $F$ by $F(x^2+x)=D_{E'}(x)$.
+The polynomial exists since the sums of the $j$th powers of
+$x$ and $x+1$ satisfy a second-order recurrence with coefficients
+$1$ and $x^2+x$. For each $t\in\F_q$ the two roots of
+$x^2+x=t$ are in $\F_{q^2}$ and have $x^q+x\in\{0,1\}$.
+The pair count in Theorem~\ref{thm:image} therefore makes $F$
+a permutation of $\F_q$. We next compute its inverse at $z^2$.
+As $z$ runs through $\F_q$, so does $z^2$.
+
+For $z\in\F_s$ we have $F^{-1}(z^2)=z^2+1$, since the restriction
+of $E'$ to $\F_{s^2}$ is the cube exponent.
+For $z\notin\F_s$ use $u=U$, $V=V_0$ and $T=T_0$. Define
+\[
+       a_0=X(V+u)+u(Z+u),\qquad b_0=V(Z+u)+u^2+uXT ,
+\]
+and form two polynomials over $\F_q$.
+\begin{align*}
+ P(J)&=J^5+a_0J^4+(1+a_0)J^3+b_0 J^2
+        +(T^2+a_0T+b_0+u^2)J\\
+     &\hspace{40mm}+a_0T^2+(b_0+u^2)T+V^2,\\
+ Q(J)&=zJ^2+(z+u)J+zT+V.
+\end{align*}
+Write the remainder of $P$ on division by $Q$ as $d_1J+d_0$.
+Then $d_1\ne0$, and
+\[
+       \boxed{\qquad F^{-1}(z^2)
+          = (d_0/d_1)^2+d_0/d_1+T .\qquad}
+\]
+
+\paragraph{Verification.}
+Let $x_i,H$ be as in the proof of the theorem. Put $t_i=x_i+H$.
+Since $x_i^q+x_i=H^q+H=\epsilon$, these lie in $\F_q$.
+From $z_i x_i(x_i+1)=\alpha+u x_i$ we obtain
+\[
+       z_i(t_i^2+t_i+T)=V+u t_i.
+\]
+Each $t_i^2+t_i+T=x_i(x_i+1)$ is nonzero. Since $5$ is prime
+and $z\notin\F_s$, the $z_i$ are distinct. Hence $Q$ has $t_0$
+as a root and none of $t_1,\ldots,t_4$ as roots. Also
+$u\in\F_s$ gives $z+u\ne0$, so $Q$ is separable.
+
+We check that $P(J)=\prod_i(J+t_i)$. First
+\[
+ G(J)=\prod_i(J+x_i)
+      = J^5 f(\alpha+\alpha/J)/\alpha^3 .
+\]
+In fact each factor of $f$ at this argument is
+$\alpha(J+x_i)/(Jx_i)$, and $\prod_i x_i=\alpha^2$.
+Using the coefficients of $f$ and the norm equation yields
+\[
+ G(J)=J^5+(H+a_0)J^4+(1+a_0)J^3+B J^2+\alpha w J+\alpha^2 .
+\]
+Here $a_0=\alpha w+\beta\bar w$ and $B=(1+a_0)H+b_0$,
+by $\alpha=V+uH$ and $w=XH+Z+u$. Thus
+$\alpha w=a_0H+b_0+u^2$. Substituting $J+H$ for $J$ in $G$,
+and using $H^2+H=T$, gives exactly $P$. It follows that $Q$
+cannot divide $P$, since it is separable and they share exactly
+one root. Their remainder is therefore nonzero and vanishes
+at $t_0$, proving $d_1\ne0$ and $t_0=d_0/d_1$. This gives
+the formula for $x^2+x$.
+
+In particular the test constructs a derivative witness as well.
+When $z$ belongs to $I_E$, solving $x^2+x=F^{-1}(z^2)$ in
+$\F_q$ gives the pair for $z^2$. Taking square roots gives
+the pair for $z$.
+
+\paragraph{An exact count on the locus $u=0$.}
+Among $z\ne1$ satisfying $C=(Z+X^2 S)^2$, membership is equivalent
+to $\operatorname{Tr}_{\F_s/\F_2}(R)=0$.
+The numbers inside and outside $I_E$ on this locus are respectively
+\[
+ \frac{s^4+s^3+s^2+s}{2},\qquad
+ \frac{s^4-s^3+s^2-s}{2}.
+\]
+Indeed, this condition is $u=0$, or equivalently
+$\operatorname{N}_{\F_{q^2}/\F_{s^2}}(x/(1+x))=1$.
+The substitution $w=x/(1+x)$ bijects the nontrivial pairs with
+inversion pairs $w,w^{-1}$ in $\F_q^*\setminus\{1\}$ when
+$x^q=x$ and in $\mu_{q+1}\setminus\{1\}$ when $x^q=x+1$,
+where $\mu_{q+1}$ is the group of $(q+1)$st roots of unity.
+The norm exponent $1+s^2+s^4+s^6+s^8$ reduces to
+$(q-1)/(s-1)$ in the first group and $(q+1)/(s+1)$ in the
+second. In each case that exponent divides the group order,
+so removing $1$ from the kernel and halving gives the stated counts.

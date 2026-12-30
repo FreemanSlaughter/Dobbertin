@@ -1,0 +1,8 @@
+counts base dimension restrictions projected excluded classes exponents
+field 40 57 257 4278255361
+counts 40 80 9 33 15 18 1440
+field 50 29 41 101 125 8101 268501
+counts 50 100 20 59 19 40 4000
+field 70 43 25 29 41 113 7416361 47392381
+counts 70 140 24 71 23 48 6720
+total 53 163 57 106 12160
