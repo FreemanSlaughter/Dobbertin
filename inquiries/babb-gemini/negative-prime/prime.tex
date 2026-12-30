@@ -1,0 +1,113 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Nine pairs in odd and prime degrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Work in progress}
+\fancyfoot[L]{\small\color{ink}Nine pairs in odd and prime degrees}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Nine pairs in odd and prime degrees\par}
+\vspace{5pt}
+{\large\color{teal} Candidate first occurrences for a negative cubic-order formula\par}
+\vspace{7pt}
+
+A derivative with nine pairs in one fiber has eighteen
+ordered solutions. This draft investigates the least odd and least
+prime degree in which this happens for one family. The
+proposed answer awaits proof review. Two counting programs use
+different coordinates, one on the translation pairs and
+the other on the multiplicative group.
+
+\section{The degrees}
+
+Let $n\ge3$ with $3\nmid n$. Put $Q=2^n$,
+$0<t<n$ with $3t\equiv1\bmod n$ and
+$d=Q-2-2^t$. For each $b\in\F_Q$ let $r_b$ be the number
+of unordered pairs $\{x,x+1\}$ with $x^d+(x+1)^d=b$.
+Write $N_j=\#\{b:r_b=j\}$. By scaling, the differential
+uniformity of the power is $2\max_b r_b$.
+
+\paragraph{Conjecture.}
+The first odd degree with $\max_b r_b=9$ is $35$.
+The first prime degree with this property is $37$.
+Every eligible multiple of either degree also has this property.
+
+\paragraph{Evidence and proposed argument.}
+Theorem~16 and Corollary~17 of~\cite{negative} give
+$\max_b r_b\le9$ and strict inequality for $n<28$.
+At $29$ and $31$ the complete counts are
+\[
+\begin{array}{r|rr}
+&29&31\\\midrule
+ t&10&21\\
+ N_0&325650977&1302467667\\
+ N_1&162753656&651322339\\
+ N_2&40754628&162825888\\
+ N_3&6777387&27104478\\
+ N_4&839840&3394717\\
+ N_5&86304&338706\\
+ N_6&7337&27094\\
+ N_7&783&2759\\
+ N_8&0&0\\
+ N_9&0&0
+\end{array}
+\]
+
+The supplied degree-$35$ and degree-$37$ witnesses come from
+the earlier computation in~\cite{negative}. Each gives nine
+different translation pairs with a common value. If $m\mid n$
+and $3\nmid n$, the solution of $3t\equiv 1\pmod n$ restricts to
+the unique solution modulo $m$. Thus the displayed power, restricted
+to the subfield, has the same nonzero values as in degree $m$,
+and zero still maps to zero. The pairs therefore persist.
+
+\section{What remains to check}
+
+The program in C++ enumerates the Frobenius orbits of translation
+pairs directly. The Python program uses a primitive element to
+index nonzero $w=x(x+1)$ with trace zero. For $w\ne 0$ it uses
+\[
+ x^d+(x+1)^d =
+ \left(1+\sum_{i=0}^{t-1}w^{2^i}\right)w^{-1-2^t}.
+\]
+Indeed, the sum telescopes to $x+x^{2^t}$ and the common
+denominator of the two summands is $w^{1+2^t}$. The omitted pair
+$\{0,1\}$ contributes one to the fiber over $1$.
+
+A final proof must justify the orbit enumeration and output
+normalization, including the fixed words and the count of
+zero fibers. It must also check the cited upper bound and the
+small degrees against the exact hypotheses here. This draft
+records the calculation pending that review.
+
+\begin{thebibliography}{1}
+\bibitem{negative}
+\href{https://github.com/sneurlax/Dobbertin/tree/58f789e0dadae38ac347c80126b31afd5d0dbaa0/inquiries/babb-gemini/negative-density}{Full derivative law for two negative blocks},
+research submission, \texttt{negative-density}, Theorem~16
+and Corollary~17.
+\end{thebibliography}
+\end{document}
