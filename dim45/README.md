@@ -57,6 +57,14 @@ Of the 30 [tuples without a recorded trace witness](pending.txt), two fall outsi
 
 The remaining 28 tuples yield 27 classes because of the fixed rows. The [audit](audit.py) expands the families independently and checks equality of the sets, including every canonical representative.
 
+## Exactly two exceptions to the cubic test
+
+Among unit exponents passing the two subfield tests, imposing the absence of trace collisions for **every** input leaves precisely the standard classes and the two extra classes represented by 33025 and 1610579967. The direct witnesses above show that even the complete cubic test is insufficient.
+
+The trace collision condition is unchanged by rotation and inversion. For inversion replace $y$ by $y^d$ and use that a permutation power maps the complement of the subfield to itself. The two representatives are a rotation of the first exceptional power and a rotation of the inverse of the second.
+
+[boundary.cpp](boundary.cpp) checks the converse. Multiplying $y$ by a nonzero subfield element preserves the trace equation. As $\gcd(m,N)=1$, each projective point has a unique norm-one representative $z^s$. Omit $s=0$, the subfield point. If $s$ is nonzero modulo 631, simultaneous squaring of the inputs normalizes that coordinate to $362^i$ exactly as above. If it is zero, keep all the choices of the other two coordinates. In both cases use every residue modulo 73 and 23311, including zero. This gives $15\cdot73\cdot23311-1=25525544$ tests per power, accounting for all $N-1=1073774592$ projective points outside the subfield. The [output](boundary.txt) records zero hits for both powers. The exclusion proof needs only the explicit direct collisions and is independent of this converse.
+
 ## Reproduction
 
 Use Bash, GNU coreutils, Python 3.10 or later with assertions, and a little-endian x86-64 machine with PCLMUL, GCC C++20 and OpenMP. The full run builds in a temporary directory and uses about 300 MiB of disk. Allow several minutes.

@@ -10,6 +10,8 @@ python3 -B audit.py | cmp - survivors.txt
 g++ -O3 -std=c++20 -march=native -fopenmp trace.cpp -o "$tmp/trace"
 g++ -O3 -std=c++20 verify.cpp -o "$tmp/verify"
 g++ -O3 -std=c++20 -march=native collide45.cpp -o "$tmp/collide"
+g++ -O3 -std=c++20 -march=native boundary.cpp -o "$tmp/boundary"
+"$tmp/boundary" | cmp - boundary.txt
 cd "$tmp"
 ./trace 0 163172 > extra.txt
 sha256sum -c "$src/streams.sha256"

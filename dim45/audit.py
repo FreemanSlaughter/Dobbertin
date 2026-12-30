@@ -72,6 +72,8 @@ def main():
     assert len(rows)==len(set(rows))==30
     assert reps<=set(rows)
     need={expand(*r) for r in set(rows)-reps}
+    assert {both(x) for x in need}=={both(33025),both(1610579967)}
+    assert both(33025)!=both(1610579967)
     with open('direct.csv') as src:
         for line in src:
             d,x,y=map(int,line.split(','))
