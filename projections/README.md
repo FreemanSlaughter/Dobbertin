@@ -8,7 +8,7 @@ For each base dimension below, **every APN lift of a Gold or Kasami restriction 
 
 | Base dimension | Extension dimension | Source for the base classification |
 |---|---|---|
-| 32, 34, 36, 38, 42 | 64, 68, 72, 76, 84 | [Reported range](../RESULTS.md#which-dimensions-are-covered-for-every-exponent) |
+| 32, 34, 36, 38, 42 | 64, 68, 72, 76, 84 | [Independent smaller-field calculations](../projection-bases/) |
 | 46, 48, 54 | 92, 96, 108 | [Report II](../report-II/) |
 | 62 | 124 | [Degree 62](../dim62/) |
 | 66 | 132 | [Degree 66](../dim66/) |

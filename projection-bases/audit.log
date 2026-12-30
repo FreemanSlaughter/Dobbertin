@@ -1,0 +1,13 @@
+direct 3 classes 1 powers 3
+direct 4 classes 1 powers 4
+direct 5 classes 5 powers 25
+direct 6 classes 1 powers 6
+direct 7 classes 11 powers 77
+direct 8 classes 3 powers 24
+base 16 classes 7 dimension 32 lifts 229376 extra 7 standard classes 15 powers 480
+base 17 classes 35 dimension 34 lifts 764575 extra 3 standard classes 15 powers 510
+base 18 classes 5 dimension 36 lifts 466560 extra 5 standard classes 11 powers 396
+base 19 classes 39 dimension 38 lifts 3407859 extra 3 standard classes 17 powers 646
+base 20 classes 8 dimension 40 lifts 3947520 extra 7 standard classes 16 powers 640
+base 21 classes 27 dimension 42 lifts 6144012 extra 2 standard classes 11 powers 462
+total lifts 14959902 direct exclusions 27
