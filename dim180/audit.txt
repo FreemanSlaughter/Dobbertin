@@ -1,0 +1,6 @@
+base classes 24 powers 2160
+lift classes 48 powers 8640
+checked direct images in degree 6 for factors 13
+checked direct images in degree 10 for factors 25 41
+checked direct images in degree 18 for factors 37 109
+independent local counts 60

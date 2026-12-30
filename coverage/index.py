@@ -17,7 +17,7 @@ BASES=(32,34,36,38,42,46,48,54,62,66,78)
 EXT={2*m:m for m in BASES}
 DOBBERTIN={100:50,140:70}
 WIDE={2*m:m for m in (40,44,52,58,60,74)}
-DIRECT={31,35,37,39,41,45,62,66,70,74,78,90}
+DIRECT={31,35,37,39,41,45,62,66,70,74,78,90,180}
 
 
 def source(n):
@@ -66,9 +66,9 @@ def standard(n):
 
 def inventory():
     degrees=EARLIER|REPORT|EXT.keys()|DOBBERTIN.keys()|WIDE.keys()|DIRECT
-    assert degrees==set(range(3,43))|set(range(44,81,2))|{45,84,88,90,92,96,100,104,108,116,120,124,132,140,148,156}
-    assert (len(EARLIER),len(REPORT),len(degrees))==(36,9,75)
-    sub={**EXT,**DOBBERTIN,**WIDE,62:31,66:33,70:35,74:37,78:39,90:45}
+    assert degrees==set(range(3,43))|set(range(44,81,2))|{45,84,88,90,92,96,100,104,108,116,120,124,132,140,148,156,180}
+    assert (len(EARLIER),len(REPORT),len(degrees))==(36,9,76)
+    sub={**EXT,**DOBBERTIN,**WIDE,62:31,66:33,70:35,74:37,78:39,90:45,180:90}
     projected={}
     for line in (ROOT/'projections/counts.txt').read_text().splitlines()[1:-1]:
         m,n,_,_,_,classes,size=map(int,line.split())
@@ -97,6 +97,10 @@ def inventory():
     assert len(rows90)==26 and rows90[-1]=='total=452088000'
     assert all('tested=18837000 ' in line and ' survivors=1 ' in line for line in rows90[1:-1])
     projected[90]=(24,2160)
+    for name in ('audit.txt','fast-audit.txt'):
+        assert (ROOT/'dim180'/name).read_text().splitlines()[:2]==[
+            'base classes 24 powers 2160', 'lift classes 48 powers 8640']
+    projected[180]=(48,8640)
     counts=Counter()
     for n in sorted(degrees):
         folder=ROOT/source(n)

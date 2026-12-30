@@ -74,3 +74,4 @@ dimension,stage,base_input,exponents,rotation_classes,classes_with_inversion_whe
 140,subsequent,70,6720,48,48,dobbertin-lifts
 148,subsequent,74,10508,71,71,wide-lifts
 156,subsequent,78,7332,47,47,projections
+180,subsequent,90,8640,48,48,dim180

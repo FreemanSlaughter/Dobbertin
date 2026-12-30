@@ -1,14 +1,14 @@
 # Dobbertin
 
-## [Dobbertin’s Conjecture on APN Power Functions Holds Through Dimension 42 and all Even Dimensions up to 80](00-paper/main.pdf)
+## [Dobbertin’s Conjecture on APN Power Functions Holds in 76 Dimensions](00-paper/main.pdf)
 
 Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
-**[Read the paper (PDF)](00-paper/main.pdf)** · [LaTeX source](00-paper/main.tex) · [Bibliography](00-paper/references.bib) · [Build instructions](00-paper/) · [All 75 dimensions](coverage/dimensions.csv)
+**[Read the paper (PDF)](00-paper/main.pdf)** · [LaTeX source](00-paper/main.tex) · [Bibliography](00-paper/references.bib) · [Build instructions](00-paper/) · [All 76 dimensions](coverage/dimensions.csv)
 
-The paper shows that the six known families account for every APN power function in dimensions 3 through 42, every even dimension through 80, and 14 further even dimensions up to 156. The paper explains how the classification extends the previously reported range from 36 to 73 dimensions.
+The six known families account for every APN power function in dimensions 3 through 42, in dimension 45, in every even dimension through 80 and in 16 further even dimensions up to 180. This extends the previously reported list from 36 to 76 dimensions. The first gaps are 43 overall and 82 for even dimensions.
 
-**New exhaustive checks.** [Dimension 45](dim45/) adds 27 classes under rotation and inversion. Its [quadratic extension in dimension 90](dim90/) adds 24 rotation classes. Every survivor is standard. The current inventory contains 75 dimensions. The first gaps are 43 overall and 82 for even dimensions.
+**New exhaustive classifications.** [Dimension 45](dim45/) gives 27 classes under rotation and inversion. The successive quadratic extensions in [dimension 90](dim90/) and [dimension 180](dim180/) give 24 and 48 rotation classes, respectively.
 
 ## Research reports and verification
 
@@ -28,6 +28,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Dimension 41](dim41/dim41.pdf) | All 26,815,350,378 classes under rotation and inversion, with 42 standard survivors | [Search, collision checks and class list](dim41/) |
 | [Dimension 45](dim45/) | Cubic trace witnesses and two direct collisions leave 2,385 standard powers | [Witness verifier](dim45/verify.cpp) |
 | [Dimension 90](dim90/) | All 452,088,000 admissible lifts give 24 standard survivors | [Rows and checks](dim90/) |
+| [Dimension 180](dim180/) | Two calculations give 48 rotation classes and 8,640 powers | [Audits and reproduction](dim180/) |
 | [Dimension 62](dim62/dim62.pdf) | All lifts from the independently checked degree-31 list, with 29 surviving rotation classes | [Code and results](dim62/) |
 | [Dimension 66](dim66/dim66.pdf) | All exponents, with independent checks in the three maximal subfields | [Code and results](dim66/) |
 | [Dimension 70](dim70/dim70.pdf) | All exponents via the degree-35 result and subgroups of the norm-one group | [Code and results](dim70/) |

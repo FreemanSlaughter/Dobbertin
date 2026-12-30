@@ -1,0 +1,3 @@
+base classes 24 powers 2160
+lift classes 48 powers 8640
+moment filters visited 672696203 passed to final field tests 1935535

@@ -5,7 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \hypersetup{
   bookmarksdepth=2,
-  pdftitle={Dobbertin's Conjecture on APN Power Functions Holds Through Dimension 42 and all Even Dimensions up to 80},
+  pdftitle={Dobbertin's Conjecture on APN Power Functions Holds in 76 Dimensions},
   pdfauthor={Freeman Slaughter},
   pdfsubject={Finite classifications and infinite families of binary power functions},
   pdfkeywords={APN monomials, finite fields, derivative images, Moore exponent sets}}
@@ -47,10 +47,9 @@
 \clubpenalty=5000
 \begin{document}
 \title{Dobbertin's Conjecture on APN Power Functions\\
-Holds Through Dimension 42\\[0.4em]
-{\large and all Even Dimensions up to 80}}
-\toctitle{Dobbertin's Conjecture on APN Power Functions Holds Through Dimension 42 and all Even Dimensions up to 80}
-\titlerunning{Dobbertin's Conjecture in 73 Dimensions}
+Holds in 76 Dimensions}
+\toctitle{Dobbertin's Conjecture on APN Power Functions Holds in 76 Dimensions}
+\titlerunning{Dobbertin's Conjecture in 76 Dimensions}
 \author{Freeman Slaughter\orcidlink{0009-0000-5787-6183}}
 \authorrunning{Freeman Slaughter}
 \institute{University of South Florida\\\email{fslaughter@usf.edu}}
@@ -58,10 +57,10 @@ Holds Through Dimension 42\\[0.4em]
 
 \begin{abstract}
 Budaghyan et al.\ report exhaustive verification of Dobbertin's conjecture through dimension 34 and in dimensions 36, 38, 40, and 42.
-We verify that the six known families exhaust the almost perfect nonlinear (APN) powers in every dimension through 42, every even dimension through 80, and fourteen further even dimensions up to 156.
-Counting from dimension three, this extends the list from 36 to 73 dimensions.
-In prime dimension 41, we account for all $26\,815\,350\,378$ classes of unit exponents under rotation and inversion.
-Exactly 42 classes are APN.
+We verify that the six known families exhaust the almost perfect nonlinear (APN) powers in every dimension through 42, in dimension 45, in every even dimension through 80, and in sixteen further even dimensions up to 180.
+Counting from dimension three, this extends the list from 36 to 76 dimensions.
+The classification in dimension 45 gives 27 classes under rotation and inversion.
+Successive quadratic extensions give 24 and 48 rotation classes in dimensions 90 and 180, respectively.
 We also classify the generalized Dobbertin sequence in every relative degree, all binary weight-three exponents, and all ratios of Gold exponents in odd dimension.
 For formulas involving fractional powers of Frobenius, we determine the exceptional irrational ratios in orders two through five.
 The full conjecture remains open.
@@ -84,9 +83,10 @@ Budaghyan, Calderini, Carlet, Davidova and Kaleyski~\cite{bud} credit Canteaut w
 verification through dimension 24 and Edel with the extension through
 34 and to \(36,38,40,42\). They describe Edel's computation as
 unpublished. Counting from \(n=3\), this gives 36 dimensions. We
-recompute those dimensions and add four odd and 33 even dimensions.
-The four odd cases \(35,37,39,41\) fill every gap below 42
-(Table~\ref{tab:range}).
+recompute those dimensions and add five odd and 35 even dimensions.
+The cases \(35,37,39,41\) fill every gap below 42.
+Dimension 45 supplies the base for two successive quadratic extensions,
+first to 90 and then to 180 (Table~\ref{tab:range}).
 
 \begin{table}[t]
 \caption{Unrestricted verification of Dobbertin's conjecture. The last
@@ -100,7 +100,7 @@ Verification & All \(n\) & Even \(n\) & Largest \(n\) & Count\\
 Canteaut, as reported in~\cite{bud} & \(3\)--\(24\)&\(4\)--\(24\)&24&22\\
 Edel, as reported in~\cite{bud} & \(3\)--\(34\)&\(4\)--\(42\)&42&36\\
 With even lifts through 60 & \(3\)--\(34\)&\(4\)--\(60\)&60&45\\
-Present classification & \(3\)--\(42\)&\(4\)--\(80\)&156&73\\
+Present classification & \(3\)--\(42\)&\(4\)--\(80\)&180&76\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -130,7 +130,7 @@ We present the reductions and representative proofs here.
 Section~\ref{sec:end} gives the location of the complete proofs,
 computational certificates and verification programs.
 
-\section{Classification in 73 dimensions}\label{sec:full}
+\section{Classification in 76 dimensions}\label{sec:full}
 
 Write \(K=\FF_{2^n}\), \(M=2^n-1\), and \(F_d(x)=x^d\) on \(K^*\),
 with \(F_d(0)=0\). We take exponents modulo \(M\). A function is APN
@@ -170,11 +170,12 @@ Dobbertin & \(1+s+s^2+s^3+s^4-2\) & \(5\mid n,\ s=2^{n/5}\)\\
 For each \(n\) in the following set, \(F_d\) is APN exactly when \(d\)
 is standard.
 \begin{align*}
-\mathcal D={}&\{3,4,\ldots,42\}\ \cup\ \{44,46,\ldots,80\}\\
- &{}\cup\{84,88,92,96,100,104,108,116,120,124,132,140,148,156\}.
+\mathcal D={}&\{3,4,\ldots,42\}\cup\{45\}\cup\{44,46,\ldots,80\}\\
+ &{}\cup\{84,88,90,92,96,100,104,108,116,120,124,132,\\
+ &\hspace{31mm}140,148,156,180\}.
 \end{align*}
-Over these 73 dimensions the list contains \(128\,026\) distinct pairs
-\((n,d)\), forming \(2\,000\) rotation classes or \(1\,630\) classes
+Over these 76 dimensions the list contains \(141\,211\) distinct pairs
+\((n,d)\), forming \(2\,125\) rotation classes or \(1\,729\) classes
 when inversion is included.
 \end{theorem}
 
@@ -186,7 +187,7 @@ is odd, \(3\nmid M\), so \(g=1\). When \(n\) is even, restriction to
 map there. Thus \(g=3\). More generally, restriction to every subfield
 preserves APN. These reductions lead to two different finite arguments.
 
-\subsection{Four odd dimensions}
+\subsection{Five odd dimensions}
 
 In dimensions 35 and 39 the proper nonbinary subfields have degrees
 \(5,7\) and \(3,13\), respectively. For instance, in dimension 35
@@ -201,30 +202,26 @@ have no subfield of intermediate degree. There the unit test alone
 precedes the symmetry reduction.
 
 \begin{table}[tb]
-\caption{Odd dimensions added to the range in~\cite{bud}. Subgroup collisions, direct collisions and standard entries partition
-the normalized list, including repeated representatives. The last column counts distinct surviving classes
-under rotation and inversion.}\label{tab:odd}
+\caption{Complete classifications in the five additional odd dimensions.
+Normalized entries include repeated representatives. The last column
+identifies inverse exponents as well as rotations.}\label{tab:odd}
 \centering\small
-\setlength{\tabcolsep}{5pt}
-\begin{tabular}{@{}rrrrrr@{}}
+\begin{tabular}{@{}rrrrr@{}}
 \toprule
-\(n\) & Entries & Subgroup collisions & Direct & Standard & Classes\\
+\(n\) & Normalized entries & APN powers & Rotation classes & Classes\\
 \midrule
-35 & \(236\,624\,850\) & \(236\,534\,799\) & \(90\,023\)&28 &27\\
-37 & \(1\,848\,954\,750\) & \(1\,848\,954\,269\) &443&38 &38\\
-39 & \(127\,800\,738\) & \(127\,800\,436\) &276&26 &26\\
-41 & \(26\,815\,363\,742\) & \(26\,815\,313\,934\) &\(49\,766\)&42&42\\
+35 & \(236\,624\,850\) & \(1\,855\) &53&27\\
+37 & \(1\,848\,954\,750\) & \(2\,775\) &75&38\\
+39 & \(127\,800\,738\) & \(1\,989\) &51&26\\
+41 & \(26\,815\,363\,742\) & \(3\,403\) &83&42\\
+45 & \(2\,004\,568\,020\) & \(2\,385\) &53&27\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Table~\ref{tab:odd} separates the search for collisions from their
-verification. The first pass uses pairs parametrized by a multiplicative subgroup.
-A second pass evaluates the four powers for each outstanding collision.
-The residual lists agree exactly with independent generation from the
-six formulas. In dimension 35 one Dobbertin class occurs twice.
-Expanding the distinct classes under rotation and inversion gives
-\(1\,855,\ 2\,775,\ 1\,989,\ 3\,403\) exponents, respectively.
+For each row of Table~\ref{tab:odd} we compare the surviving exponents
+with the set generated independently from the six formulas. We remove
+repetitions before counting powers and classes.
 
 \subsection{Accounting for every unit in dimension 41}\label{sec:41}
 
@@ -303,6 +300,39 @@ direct witnesses exclude \(49\,766\).
 The 42 remaining entries give 83 rotation classes, hence
 \(83\cdot41=3\,403\) exponents. The distinction between entries and
 classes disappears here because no two survivors are equivalent.
+
+\subsection{The classification in dimension 45}\label{sec:45}
+
+Put \(q=2^{15}\). The maximal proper subfields have degrees 15 and 9.
+Testing one input from each derivative pair in these two fields gives
+315 residues \(e\) modulo \(q-1\) and 117 residues \(t\) modulo 511.
+For every \(e\) exactly 39 choices of \(t\) agree with it modulo seven.
+Since
+\[
+ 2^{45}-1=(q-1)\cdot73\cdot631\cdot23311,\qquad 511=7\cdot73,
+\]
+the two remaining coordinates are independent. Modulo 631 the
+orders of 2 and 362 are 45 and 14. Their product is 630 and they
+are coprime. A unique rotation therefore gives a residue \(362^a\)
+with \(0\le a<14\). Write the residue modulo 23311 as \(3^b\)
+with \(0\le b<23310\), since 3 generates this unit group.
+Inversion sends \((a,b)\) to \((-a,-b)\) modulo the respective orders.
+Keeping the smaller row and all four fixed rows gives
+\[
+ \frac{14\cdot23310+4}{2}\cdot315\cdot39=2\,004\,568\,020
+\]
+normalized entries.
+
+For \(y\in\FF_{q^3}\setminus\FF_q\) the three conjugates and their
+relative trace \(T(y)\) are distinct and sum to zero. If
+\(T(y^d)=T(y)^d\), the four graph points also sum to zero.
+Take \(y\) of order dividing \(631\cdot23311\). Then the left side
+depends only on the row and the right side only on \(e\), so a
+single calculation applies to all 39 compatible residues. The
+verifier checks the recorded identities by scalar polynomial
+arithmetic and checks individual derivative witnesses by direct
+powering. The resulting list is exactly the 27 standard classes,
+giving 53 rotation classes and \(2\,385\) distinct powers.
 
 \section{Quadratic extensions and derivative images}\label{sec:lifts}
 
@@ -406,7 +436,7 @@ recovers \(y\) from the output. The absolute trace of \(y\) then
 determines whether the roots lie in \(\FF_q\). This gives a membership
 test for \(I_E\) even when all five conjugates of \(z\) coincide.
 
-\subsection{From base fields to the 33 additional even dimensions}
+\subsection{From base fields to the 35 additional even dimensions}
 
 Table~\ref{tab:even} groups the calculations by the proof used for the
 lifts. Every base dimension is smaller than its target. For instance,
@@ -431,8 +461,9 @@ Gold and Kasami & \(64,68,72,76,84,92,96,\) &397&\(40\,848\)\\
  & \(108,124,132,156\) &&\\
 Six further lifts & \(80,88,104,116,120,148\)&276&\(31\,608\)\\
 Dobbertin lifts & \(100,140\)&88&\(10\,720\)\\
+Successive lifts from 45 & \(90,180\)&72&\(10\,800\)\\
 \midrule
-Total & 33 dimensions &\(1\,072\)&\(101\,742\)\\
+Total & 35 dimensions &\(1\,144\)&\(112\,542\)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -454,11 +485,33 @@ unordered binary splits. The 35 remaining orbits are standard.
 
 For dimensions 80 and 120, a Dobbertin restriction occurs alongside
 Gold and Kasami restrictions. Each appears once in the six-lift row.
-The last row of Table~\ref{tab:even} counts only dimensions 100 and
-140, with 40 and 48 orbits respectively. Together with the four odd
-cases, the extension calculations give \(111\,764\) additional pairs
-\((n,d)\). The dimension index
-records each base calculation and each surviving count separately.
+The Dobbertin lifts in dimensions 100 and 140 give 40 and 48 orbits,
+respectively.
+
+\paragraph{The extensions of dimension 45.}
+For dimension 90, combine the 53 rotation classes from
+Section~\ref{sec:45} with the restrictions to degrees 30 and 18.
+The 24 compatible base classes each give one pair of opposite
+residues for \(t\) modulo
+\[
+ L=\operatorname{lcm}(2^{15}+1,2^9+1)=1\,867\,833,
+ \qquad 2^{45}+1=L\cdot18\,837\,001 .
+\]
+After choosing one sign and imposing the gcd condition there are
+\(24\cdot18\,837\,000=452\,088\,000\) lifts. Testing
+\eqref{eq:normone} with odd \(j\le255\) leaves precisely one standard
+lift per base class, giving \(2\,160\) exponents.
+
+For dimension 180 the 12 Gold restrictions in dimension 90 give
+25 classes by Theorem~\ref{th:gold}. For the other 12 restrictions
+we apply \eqref{eq:normone} to the prime-power factors of \(2^{90}+1\),
+combining the local lists with both relative signs. The eleven
+Kasami restrictions give 22 classes and the Dobbertin restriction
+gives one. The 48 classes comprise \(8\,640\) powers.
+
+Together with the five odd cases, the 35 even dimensions give
+\(124\,949\) additional pairs \((n,d)\). The dimension index records
+each base calculation and each surviving count separately.
 
 \paragraph{Uniform exclusions for lifts.}
 For the Kasami restriction take \(q=2^m\),
@@ -1027,7 +1080,9 @@ and programs for reproducing the calculations.
 \url{https://github.com/FreemanSlaughter/Dobbertin}
 \end{center}
 The dimension index records each base field, verification directory
-and count. Its script generates the standard sets under rotation and
+and count. The directories \texttt{dim45}, \texttt{dim90} and
+\texttt{dim180} give the complete calculations for the successive
+extensions. The index script generates the standard sets under rotation and
 inversion, removing duplicates. The following check in \texttt{dim41}
 verifies the direct witnesses and compares survivors and interval
 counts with the recorded lists.
