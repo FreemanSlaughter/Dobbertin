@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries APN powers in dimension 70\par}
+\vspace{5pt}
+{\large\color{teal}Testing quadratic lifts on a subgroup first\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+The APN powers of $\F_{2^{70}}$ are the rotations of the Gold,
+Kasami and Dobbertin exponents. They form $24$ rotation classes
+containing $1680$ residues modulo $2^{70}-1$.
+\end{theorem}
+
+We take positive exponents and send zero to zero. The positive cases are
+the classical APN theorems for
+\[
+ 1+2^i,\quad 1-2^i+2^{2i}\quad (1\le i<70,\ \gcd(i,70)=1),
+ \qquad \frac{2^{70}-1}{2^{14}-1}-2.
+\]
+For background see
+\href{https://doi.org/10.1109/TIT.2022.3147060}{Budaghyan et al.}
+Our exclusion is computer assisted and uses the separate exhaustive check
+in dimension $35$. The additional subfield calculations in dimensions
+$10$ and $14$ are included here.
+
+\section{Counting the possible exponents}
+For a monomial, scaling reduces the APN condition to injectivity of
+$D_d(x)=x^d+(x+1)^d$ on pairs $\{x,x+1\}$. Thus the condition passes to
+subfields. Multiplying the exponent by two squares the output and preserves APN.
+Write
+\[
+ q=2^{35},\qquad M=q-1,\qquad
+ N=q+1=3\cdot11\cdot43\cdot281\cdot86171.
+\]
+We must have $\gcd(d,MN)=3$. Indeed restriction to $\F_4$ requires
+$3\mid d$ and the $\gcd(d,MN)-1$ nontrivial $d$th roots of unity
+each give a distinct zero of $D_d$ by specifying $x/(x+1)$.
+
+The exponent is determined by $e=d\bmod M$ and $t=d\bmod N$.
+The dimension $35$ calculation gives $53$ rotation classes for $e$,
+with $1855$ residues. The classes are precisely the Gold, Kasami,
+Welch, Niho, inverse and Dobbertin classes including inverses of
+the permutations. We take a single representative $e$ of each class.
+Multiplication of $d$ by $q$ fixes $e$ and changes the sign of $t$.
+
+For $k=5,7$, the factors $2^k-1$ and $2^k+1$ divide $M$ and $N$
+respectively. Thus we need
+\[
+ t\bmod(2^k+1)\in
+ \{a\bmod(2^k+1)\mid a\text{ is APN in degree }2k,\quad
+                            a\equiv e\pmod{2^k-1}\}.
+\]
+The program \texttt{audit.py} tests all powers up to rotation in
+those two smaller even degrees. It uses moduli
+$X^{10}+X^3+1$ and $X^{14}+X^5+X^3+X+1$ and checks that $X$
+has full order. Each derivative is evaluated on words with zero
+constant bit until a value repeats or the pairs are exhausted.
+The $40$ and $70$ admitted residues agree with the standard families.
+
+The program \texttt{rows.py} combines the two restrictions modulo
+$L=\operatorname{lcm}(33,129)=1419$.
+Precisely $25$ choices of $e$ admit lifts. They comprise $12$ Gold
+and $11$ Kasami classes together with the Dobbertin and inverse Welch
+classes. Each admits four residues $\pm r,\pm s$ modulo $L$ with
+$0<r<s<L/2$ and $\gcd(r,L)=\gcd(s,L)=3$.
+We retain the two positive representatives. This leaves
+$25\cdot2\cdot281\cdot86171=1\,210\,702\,550$ tests, reduced
+to $25\cdot2\cdot280\cdot86170=1\,206\,380\,000$
+by the gcd condition. The program computes the expected survivors
+independently from the standard families in degree $70$, checking
+the full set of their rotations. To recover $d$ use
+$d=e+M((e-t)/2\bmod N)$ with division modulo $N$.
+
+\section{Testing an entire residue class at once}
+Let $\gamma$ generate the order $N$ subgroup of $\F_{q^2}^*$.
+Put $C_j=\gamma^j+\gamma^{-j}\in\F_q$. We use the conjugate-pair
+test of Report II. If $N\nmid j$ then $x=\gamma^j/C_j$ satisfies
+$x^q=x+1$ and
+\[
+                  D_d(x)=C_{jt}/C_j^e.
+\]
+Whenever the right side belongs to $D_e(\F_q)$ there is a second
+pair with the same derivative, since $x\notin\F_q$.
+
+For every divisor $H>1$ of $N$, probes with $j$ a multiple of
+$N/H$ give a test depending only on $t\bmod H$. Equivalently
+one can use the subgroup generator $\gamma^{N/H}$ in place of
+$\gamma$. Here we take
+\[
+                    H=N/281=122\,276\,649 .
+\]
+Each possible $t\bmod H$ accounts for $280$ admissible lifts modulo
+$N$, since exactly one of the $281$ lifts vanishes modulo $281$.
+We first test $2\cdot86170=172\,340$ residues per row with the
+order $H$ generator. One residue survives in each of $24$ rows.
+The row $e=2021346123$, a rotation of the inverse Welch power, has
+none. Thus only $24\cdot280=6720$ candidates require testing with
+the full order $N$ generator. These tests leave one standard lift
+in each of the $24$ remaining rows.
+
+\paragraph{Exact probes.}
+The program \texttt{lift70.cpp} uses $\F_q$ in polynomial coordinates
+modulo $X^{35}+X^2+1$. It checks $X^M=1$ and $X^{M/p}\ne1$
+for $p=31,71,127,122921$, the prime divisors of $M$.
+Thus every nonzero word is a power of $X$ and the quotient is a field.
+The recurrence
+$C_0=0$, $C_1=c$, $C_{a+b}=C_aC_b+C_{a-b}$
+holds for any two roots of $X^2+cX+1$ with $c\ne0$, since they
+are reciprocal. The tests $C_N=0$ and $C_{N/p}\ne0$ for every
+prime $p\mid N$ verify their order. They succeed at $c=6$.
+The subgroup computation uses $C_{281}$ as its starting trace.
+For either generator the program probes odd indices $j<65536$,
+advancing by two with $C_{(j+2)t}=C_t^2 C_{jt}+C_{(j-2)t}$.
+The search may stop when just one candidate remains on a row with a
+known standard lift. Each final result must match the expected list.
+
+\paragraph{Exact image hits.}
+In binary coordinates $\big(h(y^{2^i})\big)_{0\le i<35}$, where
+$h$ is a binary linear form and the coordinate map has verified
+rank $35$, squaring is a rotation. Invertibility implies $h(1)=1$,
+so the parity is the absolute trace. For Gold $e=1+2^i$ the
+derivative image is exactly the trace-one hyperplane since
+$x^{2^i}+x$ has kernel $\F_2$ and trace zero.
+
+On every other row the program computes $D_e(x)$ by powering
+for all polynomial words $x<2^{24}$ with constant bit zero.
+For each output it stores those rotations of its binary coordinates
+whose five lowest bits have value one. The remaining $30$ bits
+give an exact table address. A query chooses any such rotation if one
+exists. The full derivative image is invariant under squaring, so
+each positive answer excludes the corresponding lift or lifts.
+Missing entries give no exclusion.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+After subfield tests and rotation & $1\,210\,702\,550$\\
+Excluded by the gcd & $4\,322\,550$\\
+Excluded by subgroup probes & $1\,206\,373\,280$\\
+Excluded by full-order probes & $6\,696$\\
+Standard lifts remaining & $24$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two passes thus exhaust the candidate list, proving the theorem.
+\end{document}

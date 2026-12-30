@@ -1,0 +1,230 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vv}{\mathbf v}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries The second tied line in order four\par}
+\vspace{5pt}
+{\large\color{teal}A gradient comparison at the intersection\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\section{The result}
+Let $S=2^{u/4}$ with $u>0$ odd and put $m=2^u$.
+As in the companion \texttt{periods} paper, stability means
+that a geometric component of the regular collision variety
+is preserved by the one-step shift.
+
+\begin{theorem}
+For every odd integer $v$, the ratio
+\[
+                R=\frac{v+S-S^2+S^3}{v+S^3}
+\]
+and its inverse are stable.
+\end{theorem}
+This treats the specialization with $K=S^2+v/S$, the formal
+line $(0,1,0,v)$ in the order-four comparison list. The
+valuation constraints there must still be imposed. In fact
+$R-1$ reduces to $S+S^2$ modulo two, so this formula lies
+outside the normalized tie $B>1,C=1$. We give a separate
+argument, including the contracted case $v=-1$.
+
+\section{Local coordinates}
+On a torus parametrizing the image consider the two summands
+as pairs $X_i$ of raw coordinates, $X_{i+4}=X_i^m$.
+All operations on pairs are entrywise, with $\Sigma$ denoting
+the sum of both entries. The ordered sum map uses
+\[
+ Q_i=X_i^v X_{i+3},\qquad P_i=Q_i X_{i+1}/X_{i+2},\qquad
+ q_i=\Sigma Q_i,\qquad p_i=\Sigma P_i .
+\]
+The $S$ indexing permutes the ordinary rows followed by
+Frobenius powers, inducing universal homeomorphisms compatible
+with the sums. The raw map to the image torus is étale by
+oddness of the determinant for the $Q$ list. Work in
+completions at chosen lifts. The two critical divisors used are
+the identity divisors of rows zero and one. These are given by
+$X_2$ proportional to $X_1$ and $X_3$ proportional to $X_2$.
+At the general intersection all sums are nonzero, the other two
+rows are regular, and the triangular block Jacobian vanishes
+simply on each of the two divisors with no other factors.
+
+Carry the four target parameters
+\[
+ k=q_0/p_0,\qquad \lambda=q_1/p_1,\qquad
+ \sigma=p_0/\lambda,\qquad \gamma^{v+m}=q_2/k^v.
+\]
+The root is chosen locally, since $v+m$ is odd. Put
+\[
+ X_1=\gamma B,\quad X_2=k\gamma B(1+e),\quad
+ X_3=\lambda X_2(1+l),\qquad
+ X_0^v B(1+l)=\sigma A/\gamma .
+\]
+Then $\Sigma A=1$, $\Sigma A e=0$, so
+$A=(x,x+1)$ and $e=a(x+1,x)$ for a scalar $a$.
+In the remaining equations suppress the four carried parameters
+by dividing out their common scalar factors, equivalently
+setting $k=\lambda=\sigma=\gamma=1$. Choose odd roots
+consistently with the given lift. Write
+\[
+  \mathcal D=B^{v+m}(1+e)^v,\qquad
+  \mathcal R=B^{v-m/v} A^{m/v}(1+l)^{-m/v}.
+\]
+The other source and target equations by substitution are
+\begin{align*}
+ &\Sigma\mathcal D=1,\qquad C=\Sigma\mathcal R,\qquad
+      \Sigma\mathcal R\,l/(1+l)=0,\\
+ &1+V=\Sigma\mathcal D(1+e)^m(1+l)^v,\\
+ &1+U=C^{-1}\Sigma\mathcal R(1+e)^{v+m}(1+l)^v,\\
+ &H=\Sigma\mathcal D B^{1+m/v} A^{-m/v}
+                            (1+e)(1+l)^{1+m/v}.
+\end{align*}
+Here $C,1+V,C(1+U),H$ are the scaled versions of
+$q_1,q_3,p_3,p_2$, respectively. The general center has
+$e=l=0$, $U=V=0$, with $x$ and $b=B_1/B_2$ independent
+and $\Sigma B^{v+m}=1$. Each $\Sigma$ acts on the whole
+summand.
+
+Put $D=\mathcal D_1$, $L=\mathcal R_1/C$, so both normalized
+rows have sum one. They are independent at the center.
+Indeed the odds ratio $D/(D+1)=b^{v+m}$ there depends on
+$b$ alone, whereas the $v$th power of $L/(L+1)$ depends on
+$x$ through $(x/(x+1))^m$. Also $x\ne L$, by comparing
+powers of $x/(x+1)$ since $v$ is odd and $m$ even.
+
+With $C$ fixed, $x,a,V$ are coordinates. The two equations
+involving the sums of $\mathcal D,\mathcal R$ first solve for
+$B$ to first order, since both exponents of $B$ are odd
+two-adic units and the rows are independent. The two equations
+for $l$ using $V$ and the remaining zero sum have the same
+independence. In particular $l_a=0$ at the center. Differentiating
+$U$ then gives $U_a=L+x\ne0$, so $x,U,V$ are also coordinates.
+The Jacobian calculation now reads
+\begin{equation}\label{jac}
+ H_x=\mu a f,\qquad f=l_1+l_2,
+\end{equation}
+with fixed $C,U,V$ and carried parameters, and $\mu$ a unit.
+Here $f_V=1/(D+L)$ and $f_U=0$ at the center.
+The two factors $a,f$ are distinct local parameters.
+
+At $U=V=0$ one has $a=l=0$ identically. Indeed the equations
+with these values reduce to $\Sigma B^{v+m}=1$ and
+$\Sigma B^{v-m/v} A^{m/v}=C$, which have a unique implicit
+solution for $B$ near the given center. This solution depends
+on $x$ only through $W=x^m$.
+
+\section{The divided difference}
+In coordinates $x,U,V$ write
+\[
+                F=\frac{H(x+\tau)-H(x)}{\tau}
+\]
+at fixed other coordinates. The completed fiber square has
+equation $\tau F=0$. If $F$ admits a proper factorization
+$F=P Q$, the two factors at $\tau=0$ are associates of $a,f$
+respectively, by \eqref{jac}, swapping factors if necessary.
+Their gradients in $U,V$ form an invertible matrix since
+$a_U\ne0$, $f_V\ne0$ and $f_U=0$ at the center.
+
+\paragraph{The case $v\ne-1$.}
+At $U=V=0$ the remaining function is
+\[
+     H=\Sigma B^{v+m+1+m/v} A^{-m/v}.
+\]
+It has a nonzero derivative in $W$. Indeed the exponent of
+$B$ is even in the two-adic sense, so the derivative in $W$
+is
+\[
+            \Sigma B^{v+m+1+m/v} A^{-m/v-m}.
+\]
+This does not vanish since $v+m+1+m/v=(v+1)(v+m)/v\ne0$
+and $b,x$ are independent. One may raise an equality of the
+two entries to the $v$th power to remove the roots.
+Thus $F$ on this central slice has exact order $m-1$ in $\tau$.
+
+On the same slice $H_U=0$, since the exponents of $B,1+e$
+in $H$ are even and $l_U=0$. The derivative $H_V$ depends
+only on $W$. Indeed the only first variation comes from $l$,
+and $l_V=(L+1,L)/(D+L)$ on the slice. Consequently $F_U=0$
+and $F_V=O(\tau^{m-1})$. The invertible gradient matrix for
+$P,Q$ would force both of them to have order at least $m-1$
+on this slice. Their product has order only $m-1$, a contradiction.
+
+\paragraph{The case $v=-1$.}
+Now $H=\Sigma A^m(1+l)^{1-m}$, equal to one on the
+central slice. There we have
+\[
+ C=\frac D W+\frac{D+1}{W+1},\qquad
+ D=W+C W(W+1),\quad L=W+1+1/C .
+\]
+The variables $W,C$ are independent since at fixed $W$ the
+first expression varies with $D$. Set
+\[
+ \varphi=\frac{W+L}{D+L},\qquad
+ \Lambda=\frac{D+W}{L^m+W}.
+\]
+Both are nonzero and have nonzero derivatives in $W$ at
+fixed $C$. For $\varphi$ the numerator is constant and the
+denominator has derivative $C$. For $\Lambda$ the derivative
+is $C(L^m+W^2)/(L^m+W)^2$, nonzero also for $m=2$.
+
+On the central slice $H_U=0$ and $H_V=\varphi$. At $V=0$,
+expansion in $U$ gives
+\begin{equation}\label{exp}
+ f=\frac{\Lambda}{D+L}U^m+O(U^{m+1}),\qquad
+ H=1+\Lambda\varphi U^m+O(U^{m+1}),
+\end{equation}
+using the central values on the right. To verify this, the
+equations for $l$ give $l=O(a^m)$ by their invertible linear
+part and the forcing term $(1+e)^m-1=e^m$ in the equation
+for $V$. The coefficient of $a^m$ in $l$ pairs to zero with
+$(L,L+1)$ and to $D+W$ with $(D,D+1)$.
+Now $a=U/(L+x)+O(U^2)$, proving the two expansions.
+
+At $U=V=0$, $F=F_U=0$ and $F_V$ is the nonzero divided
+difference of $\varphi$. Thus a factorization forces $Q$
+to vanish identically on this slice and $P$ to be nonzero
+there, since $P_U$ is a unit. By \eqref{exp} the restriction
+of $F$ to $V=0$ is divisible by $U^m$. Consequently $Q$ on
+$V=0$ is divisible by $U^m$. It follows that on the central
+slice the quotient
+\[
+          \frac{[U^m]F|_{V=0}}{F_V|_{U=V=0}}
+          =\frac{[U^m]Q|_{V=0}}{Q_V|_{U=V=0}}
+\]
+has value $\Lambda$ at $\tau=0$. Indeed $Q_V$ is a unit
+and at $\tau=0$ the factor $Q$ is associated to $f$, so
+\eqref{exp} and $f_V=1/(D+L)$ give this value.
+On the other hand the left side is the ratio of the divided
+differences of $\Lambda\varphi$ and $\varphi$. At $\tau=0$
+it equals $(\Lambda\varphi)'/\varphi'$, with derivatives
+in $W$ since the increment in $W$ is $\tau^m$. This differs
+from $\Lambda$, a contradiction.
+
+\section{Stability}
+In both cases $F$ is irreducible. As in the companion
+\texttt{cross} paper, it is not associated to either critical
+parameter, by reduction at $\tau=0$. The resulting branch is
+generically regular for the map on both sides, by interchange.
+It therefore gives a dominating pair component. The summands are
+distinct at the center so reversal is excluded. The branch meets
+the diagonal over each of the two divisors by \eqref{jac}, and
+every geometric component coalescing generically on either divisor
+would give a branch here by faithful flatness of completion.
+Thus the common pair orbit is unique. The shift by $u$ takes the
+second divisor to the first and the fourth shift power is squaring
+and preserves both. Coprimality gives stability by the
+image-torus lifting result of \texttt{periods}, including the
+inverse by interchange of the two lists.
+\end{document}

@@ -1,0 +1,345 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Cubic ratios at a full return}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Cubic ratios at a full return}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} Cubic ratios at a full return\par}
+\vspace{5pt}
+{\large\color{teal} Resolving the failed sum comparison by two critical charts\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+Use $\theta^3=2$ and an irrational $R=P(\theta)/Q(\theta)$
+where $P,Q$ are integral of degree at most two with odd constant
+terms. For a rational number put $[a]=2^{v_2(a)}$, $[0]=\infty$.
+Stability means existence of a geometric component of the regular
+collision space preserved by the one-step shift \cite{periods}.
+By \cite{paths} this excludes APN specializations for all sufficiently
+large dimensions coprime to three with unit denominator.
+
+\begin{theorem}\label{result}
+Take $S=\theta^l$, $l>0$, $3\nmid l$, $m=S^3$. Suppose
+\[
+         (R-1)^{-1}=r+rS+(s/m)S^2,\qquad w=r+1 .
+\]
+If $0\ne r$, $k=[r]\ge2$, $[s]=1$ and $s\ne w$, then $R$ is stable.
+\end{theorem}
+
+This handles the strict indirect case at a full return with the
+sum comparison failing and the link nonzero. In particular it covers
+all $321$ such residual ratios of \cite{paths}, allowing inversion.
+
+\section{The local map}
+Choose $i=0$ for $l\equiv2\bmod3$, $i=1$ otherwise, and put $j=1-i$.
+With characters $Q_i=\theta^i Q$, $P_i=\theta^i P$ and $D_i=P_i-Q_i$
+in additive notation, put $d=2^{\lfloor l/3\rfloor}$,
+$p=2d^2$, $q=m/p$. Then
+\[
+              S Q_i=d Q_2,\qquad S^2 Q_i=p Q_j,
+\]
+and similarly for $P,D$. Write $R-1=A+L S+U S^2$. With $t=s/r$,
+multiplication gives
+\[
+ (A,L,U)=\frac{(-m(t-1),t^2-m,m-t)}
+                      {r(m^2-3mt+m+t^3)} .
+\]
+As $[t]=1/k$ this gives $[L]=1,[U]=k,[A]=km$.
+Conversely, in a strictly indirect orientation with $[L]=1$,
+$[U]>1,[A]\ge m$, the failing sum comparison says the first
+two coefficients of the inverse agree. If they are nonzero,
+$A+L+Ut=0$ gives $[t]=1/[U]$ and the displayed formula gives
+$[r]=[U]$. The shortest cycle goes from $i$ to $2$ to $j$ to $i$
+with edge weights $d,2d,q$ and is unique in each cyclic order.
+
+Use the reduced identity intersection $t_0^{D_i}=t_0^{D_j}=1$
+on the ratio torus of the two summands, at a general point $t_0$.
+There the character exponents are proportional to
+\[
+ (Q_i,dQ_2,dP_2,p Q_j,p P_j)\ \longmapsto\ (r,r,w,s,s).
+\]
+Indeed project onto the $S D_i$ coordinate in the rational basis
+$D_i,S D_i,S^2 D_i$. All sums are nonzero. Work over an algebraic
+closure $K$ of the field at this point.
+
+Use the coordinates of \cite[Sections 2--3]{paths}. Normalize
+the $Q$ sums to one near a fixed lift. Let $\xi,\eta,z$ multiply
+the ratio coordinates in rows $i,j,2$ by $1+\xi,1+\eta,1+z$.
+Denote the relative changes of the $P$ sums by $f,g,\rho$
+in that order. Put $X_a=\chi(t_0^{Q_a})$, $Z_a=\chi(t_0^{P_a})$,
+where $\chi(t)=t/(1+t)$. The slope matrix in this order is
+\[
+       \begin{pmatrix}
+        A&pU&dL\\ qL&A&dqU\\ (m/d)U&2dL&A
+       \end{pmatrix}.
+\]
+For each row of entries $a,b,c$ use the products
+$(1+\xi)^a(1+\eta)^b(1+z)^c$ and the same
+product with increments scaled by $X_i,X_j,X_2$. Write
+$(1+V,1+N),(1+W,1+J)$ for these pairs in the first two rows.
+Then
+\[
+  1+f=\frac{1+X_i(1+\xi)V/(1+X_i\xi)}{1+N},\qquad
+  1+g=\frac{1+X_j(1+\eta)W/(1+X_j\eta)}{1+J}.
+\]
+The third equation solves for $z$ with derivative $Z_2+X_2\ne0$,
+and uses $\xi,\eta$ only through $\xi^{(m/d)k},\eta^{2d}$.
+The reduced critical divisors are $V=0,W=0$, denoted $C_i,C_j$.
+They are distinct smooth slope subtori and the Jacobian is a unit
+times $VW$.
+
+Set $X=\xi^q$, $Y=\eta^m$ and $\Delta=z^{dq}$. Then
+$\Delta\in K[[\rho,X^{mk},Y]]$ by the third equation raised to $dq$.
+In particular
+\[
+  V^q,N^q\in K[[\rho,X^m,Y]],\qquad
+  W,J\in K[[\rho,X,Y^k]] .
+\]
+At the origin the coefficient of $Y$ in $V^q$ is
+$(Z_2^{dq}+X_j^m)/(Z_2^{dq}+X_2^{dq})\ne0$, since $s\ne w$.
+The coefficient of $X$ in $W$ is one and in $g$ is
+$X_j+X_i^q\ne0$ since $s\ne mr$.
+
+\section{Two restrictions}
+On $C_i$ the equation $V^q=0$ solves for $Y$ in $\rho,X^m$.
+Then $f^q,g^m$ are series in $\rho,X^m$, and the latter has
+unit linear coefficient in $X^m$ since $Y^k$ contributes no
+linear term and $W$ vanishes at the center. Thus the restriction
+is finite with just one geometric point over its generic image.
+The image satisfies
+\begin{equation}\label{first}
+                      f^q=\psi(\rho,g^m).
+\end{equation}
+All roots of powers of two here are unique on geometric points.
+
+On $C_j$, solve $W=0$ for $X$ as a series in $\rho,Y^k$.
+In fact $1+X=(1+Y)^{-A/(mL)}(1+\Delta)^{-U/L}$, so $X$ is
+a $k$th power in $K[[\rho,Y]]$. Here $\Delta$ is computed after
+substitution. We have $g=J/(1+J)$, also a $k$th power there, and
+$v=V^q$ is an invertible change of $Y$ for fixed $\rho$.
+The ring of the reduced divisor is finite purely inseparable
+over $K[[\rho,Y]]$ by the solutions for $X,\Delta$ and the dimension
+of the divisor.
+
+Write $t'$ for the moving ratio. On $C_j$ take
+\[
+         T=t_0^{qQ_i/k}(1+X)^{1/k},\qquad
+         1+v=(t')^{qD_i}.
+\]
+Denote the central $T$ by $T_0$, a transcendental. For a row of
+the following table the character value is $T^a(1+v)^b$.
+The table follows by multiplying characters by $(R-1)^{-1}$
+modulo $D_j$. Set
+$\alpha=w-s$, $u=kw/r$, $z_*=ks/r$, $\gamma=mr-s$.
+\[
+\begin{array}{c|rr}
+             & a& b\\ \hline
+ qQ_i        & k&0\\
+ qP_i        & k&1\\
+ dqQ_2       & k&1-\alpha\\
+ dqP_2       & u&-\alpha\\
+ m Q_j=mP_j  & z_*&\gamma
+\end{array}
+\]
+Here $[\alpha]=h\ge2$ is finite, $[u]=[z_*]=[\gamma]=1$,
+and $u\ne z_*$. Odd denominator powers at the center are taken
+on its identity torus, after passing to a common parameter cover
+if needed. The formal powers then use the unique lifts at these values.
+
+The variables $T-T_0,v$ are independent parameters up to finite purely
+inseparable change. Indeed they are in $K[[\rho,Y]]$, and from
+them the table recovers $X,Y,\Delta$, hence $\rho^{dq}$ by
+the sum equation. This proves finiteness and injectivity by
+dimension. The completed reduced source is obtained by adjoining
+purely inseparable elements, since its formal generators have powers
+in the chart. One can group power series by the exponents modulo a
+common power of two.
+
+Put $E=\chi(T)$, $C=E^k$, $D=1+Cv$. For a row $(a,b)$ use
+\[
+ H(a,b)=\frac{1+T^a(1+v)^b}{(1+T)^a D^b},
+ \qquad
+ K_1=H(k,1-\alpha)-1,\quad
+ K_2=H(u,-\alpha),\quad K_3=H(z_*,\gamma).
+\]
+The first two rows have $H=1$. The units $1+K_1,K_2,K_3$
+have powers of two in the completed target image ring.
+Indeed the product of binomial sums associated with a character
+relation is unchanged by a common torus multiplier. The multiple
+of $D_j$ omitted in a relation is supplied by $P_j-Q_j$,
+whose two ratio values agree. The row $qQ_i$ supplies
+$(1+T)^k$ and the quotient of rows $qP_i,qQ_i$ supplies $D$.
+Clearing denominators gives the assertion by taking unique odd
+roots of normalized units, with central constants in $K$.
+In particular
+\[
+       1+K_1=(1+f)^{-q(1-\alpha)}(1+g)^{-\gamma}
+\]
+since $dqQ_2-qQ_i-(1-\alpha)qD_i=\gamma D_j$.
+
+The two branch images are distinct. In fact
+\[
+          K_1=(C+C^h)v^h+C(1+C)v^{h+1}+O(v^{h+2}).
+\]
+To see this, divide by $1+T^k(1+v)$ first and use
+$(1+v)^{-\alpha}=1+v^h+O(v^{2h})$.
+The expansion holds with $C$ evaluated at the center on
+$\rho=0$, since $C$ is a $k$th power. The odd term precludes
+\eqref{first} on $C_j$, since $g$ is a $k$th power in that chart.
+
+\section{The degree on the second divisor}
+If $u\ne1$, $K_2$ has nonzero $T$ derivative and zero $v$
+derivative at the center. The $v$ derivative of $K_3$ is a
+unit since $z_*\ne k$. This gives finiteness and geometric uniqueness.
+
+If $u=1$, then $r=kw$, $w=1/(1-k)$ and $z_*\ne1$.
+As $K_3$ has nonzero $T$ derivative take
+$\sigma=K_3/K_3(T_0,0)-1$ as parameter and restrict to $\sigma=0$.
+Write $E,C,B$ for the central values
+$\chi(T_0),E^k,\chi(T_0^{z_*})$. Implicit differentiation gives
+\[
+    E(v)=\chi(T(v))=E+E(1+E)\frac{B+C}{B+E}\,v+O(v^2).
+\]
+Set $K'_2=K_2-1$. The coefficients at degrees $h,h+1$
+are the first possible terms of the two series, with matrix
+\[
+       \begin{pmatrix}
+         C+C^h & C(1+C)\\
+         E+C^h & E(1+E)(B+C)/(B+E)
+       \end{pmatrix}.
+\]
+Indeed $H(1,-\alpha)$ uses $(1+v)^{-\alpha}$ in the numerator
+and $(1+Cv)^{-\alpha}$ in the denominator.
+Clearing denominators with $t=T_0$ gives the determinant up to units
+\begin{align*}
+ &(t^k+t^{kh})t(t^{z_*}+t^k)+(t+t^{kh})t^k(t^{z_*}+t)\\
+ &\hspace{3em}=(1+t^{k-1})(t^{kh+z_*+1}+t^{k+2}).
+\end{align*}
+Unless $z_*=k+1-kh$, the field generated by the series
+contains an element of order one by taking a ratio of orders
+$h+1$ and $h$.
+
+When $z_*=k+1-kh$, $\alpha=(z_*-1)/(k-1)$ implies $h=k$.
+First take $k\ge4$. A linear combination $M$ of
+$K_1,K'_2$ has order exactly $k+2$. Indeed modulo $v^3$
+\[
+  K_1/v^k=C+C^k+\frac{C(1+C)v}{1+Cv},
+       \qquad K'_2/v^k=E(v)+C^k.
+\]
+Since $z_*\equiv1$ and $\gamma\equiv-1$ modulo $k$,
+the equation $K_3=K_3(T_0,0)$ reduces modulo $v^3$ to
+\[
+ (1-B)\frac{1-E(v)}{1-E}+\frac{B E(v)}{E(1+v)}
+                      =\frac1{1+Cv}.
+\]
+If cancellation persisted through order $k+2$ then
+$E(v)=E+av/(1+Cv)\bmod v^3$ where
+$a=E(1+E)(B+C)/(B+E)$. Substitution and multiplication by
+$(1+v)(1+Cv)$ would give an exact polynomial identity of degree
+at most two. At $v=1$ this forces $a=E(1+C)$, impossible since
+$(C+E)(1+B)\ne0$. This proves the order of $M$. Now
+$M^{k/2}/K_1^{k/2+1}$ is a unit with nonzero linear coefficient
+because $k/2$ is even and $K_1$ has nonzero coefficient at $k+1$.
+Subtracting the constant gives order one.
+
+For $k=2$ we have $z_*=-1$, $\alpha=-2$, $\gamma=-1-2m$.
+Only $\gamma\bmod16$ matters through degree nine. The calculation
+in \texttt{jet.py} verifies that modulo $v^{10}$
+the span of products of $K_1,K'_2$, including $1$, has dimension
+at least six for each possibility $m=2,4,0\bmod8$.
+It specializes $T_0$ to a generator of $\F_{8192}^*$ and solves
+the implicit unit equation successively, so each nonzero minor
+certifies a nonzero minor over $K$.
+
+Let $L_0$ be the fraction field of the closed series algebra generated
+on the slice by $K_1,K'_2$. It is complete since it is finite over
+$K((K_1))$. If $b$ generates its group of orders, a uniformizer
+of order $b$ generates $L_0$ as a Laurent series field by successive
+expansion with constants in $K$. In the last case $b\ge2$ would
+allow at most five distinct orders below ten in this algebra, hence
+dimension at most five by elimination. Thus $b=1$ in all cases
+and $L_0=K((v))$.
+
+To lift from the slice, $K[[\sigma,v]]$ is finite free of rank
+$h$ over $K[[\sigma,K_1]]$ by Weierstrass division. The subring
+generated as a complete algebra by $\sigma,K_1,K'_2$ has rank
+$h$ already on the slice. Lift $h$ independent elements. A
+relation over $K[[\sigma,K_1]]$ would after division by a common
+power of $\sigma$ contradict their independence modulo $\sigma$.
+Thus the fraction fields coincide. The finite purely inseparable
+changes on the source and target preserve geometric uniqueness.
+
+\section{Joining the two branches}
+\begin{proof}[Proof of Theorem~\ref{result}]
+Any curve in the closed fiber would lie in the Jacobian locus,
+contrary to finiteness on both divisors. Hence the completed
+cover is finite and free by regularity. Its sheets are transitive
+and no two are reversals since the center is ordered and distinct
+from its reversal.
+
+At the generic point of $C_i$ the unique shortest cycle gives
+first transverse coefficients in degrees $m,m+1$ as in
+\cite[Lemma 2 and Section 3]{paths},
+\[
+ (X_i+X_2^d)L_*,\quad X_i(1+X_i)L_*,\quad
+ L_*=\left(\frac{Z_2+X_j^{2d}}{Z_2+X_2}\right)^d
+      \left(\frac{Z_j+X_i^q}{Z_j+X_j}\right)^p .
+\]
+Fractions here are evaluated at the generic point. The numerators
+of $L_*$ are nonzero by the central weights $w\ne s$, $s\ne mr$.
+The remaining factor $X_i+X_2^d$ is nonzero there since
+$Q_i-dQ_2$ has nonzero $S^2D_i$ coefficient $s/m-r$.
+The cyclic shift gives the same conclusion on $C_j$.
+
+Thus each local action is doubly transitive on one row of
+$m$ sheets and fixes the others, by the transverse line argument
+of \cite[Lemma 2]{paths}, using geometric uniqueness and distinct
+branch images above. By transitivity we can arrange the rows to
+meet. If their ordered pair orbits differ they meet in just one
+sheet. Taking a second sheet in each row, the two local actions
+can carry a pair in the first row to the pair of second sheets
+and then to a pair in the second row, a contradiction. The generic
+coalescing pair orbit is unique at each divisor by the same lemma.
+As the shift takes the divisor indexed by one to that indexed
+by zero, this common orbit is shift-stable. Apply the image
+torus lifting of \cite{periods}.
+\end{proof}
+\appendix
+\input{rank}
+\begin{thebibliography}{9}
+\bibitem{paths} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/paths}{Local intersections for fractional Frobenius powers}.
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
+\end{thebibliography}
+\end{document}

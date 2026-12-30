@@ -1,0 +1,15 @@
+N 3 B 8 L 24 polynomials 1156 tests 3
+Standard 12 other 993908
+3 total=993908 disconnected=0 direct=989780 added=0 residual=4128
+N 4 B 3 L 12 polynomials 686 tests 14
+Standard 11 other 352053
+4 total=352053 disconnected=112 direct=351750 added=0 residual=191
+N 5 B 2 L 5 polynomials 257 tests 25
+Standard 12 other 53616
+5 total=53616 disconnected=0 direct=53604 added=0 residual=12
+N 6 B 1 L 6 polynomials 243 tests 113
+Standard 7 other 48587
+6 total=48587 disconnected=52 direct=48530 added=0 residual=5
+N 7 B 1 L 3 polynomials 73 tests 245
+Standard 9 other 4791
+7 total=4791 disconnected=0 direct=4788 added=0 residual=3

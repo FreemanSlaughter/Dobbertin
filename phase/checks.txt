@@ -1,0 +1,31 @@
+Exact grid, Fourier integral and rank cutoffs checked
+168 random binary symmetric matrix pencils checked
+Cubic rank distributions checked at n = 7
+Cubic rank distributions checked at n = 11
+Cubic rank distributions checked at n = 13
+Columns: classes, admissible, linear possible, quadratic possible, APN among admissible
+n = 7
+  lambda = 3 3 3 3 3 0
+  lambda = 2 1 1 1 1 1
+n = 9
+  lambda = 4 9 7 2 5 0
+  lambda = 3 4 4 4 4 0
+  lambda = 2 1 1 1 1 1
+n = 11
+  lambda = 5 38 7 2 5 0
+  lambda = 4 21 9 2 7 0
+  lambda = 3 5 5 5 5 0
+  lambda = 2 1 1 1 1 1
+n = 13
+  lambda = 6 111 0 0 0 0
+  lambda = 5 134 10 6 4 0
+  lambda = 4 34 24 13 11 0
+  lambda = 3 6 6 6 6 0
+  lambda = 2 1 1 1 1 1
+n = 15
+  lambda = 7 133 0 0 0 0
+  lambda = 6 494 1 1 0 0
+  lambda = 5 196 5 4 1 0
+  lambda = 4 40 24 8 16 0
+  lambda = 3 7 7 7 7 0
+  lambda = 2 1 1 1 1 1

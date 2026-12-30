@@ -1,0 +1,2 @@
+Normalized plane samples 108 324
+Laurent polynomial checks 1200

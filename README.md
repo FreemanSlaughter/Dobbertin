@@ -2,12 +2,31 @@
 
 Research drafts on Dobbertin’s conjecture for APN power functions over binary fields. The general conjecture remains open. Each directory contains a paper, its LaTeX source, verification instructions and supporting data. The reports record successive stages of the work. Later reports may resolve questions left open in earlier ones.
 
-[Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Quadratic classification](quadratic/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
+[Dimension coverage](RESULTS.md#which-dimensions-are-covered-for-every-exponent) · [All powers in dimension 37](dim37/) · [Full dimension table](coverage/dimensions.csv) · [All powers in dimension 39](dim39/) · [Guide to the results and remaining gaps](RESULTS.md) · [Weight-three classification](cubic-classification/) · [Affine invariance for all triples](all-triples/) · [Fixed formulas](templates/) · [Fixed order four](quartic/) · [Fixed order five](fifth/) · [Walsh divisibility through 39](divisibility/) · [Arbitrary order](cross/) · [Fixed cubic ratios](cubic/) · [Quadratic classification](quadratic/) · [Fixed-order density theorem and cubic calculator](paths/) · [Stability checker](stability/) · [Secant criterion](periods/) · [Prime interval searches](intervals/) · [Moving subtraction](subtraction/)
 
 | Report | Focus | Verification |
 | --- | --- | --- |
 | [I](report-I/Dobbertin.pdf) | Progressions, cubic and quartic exponents | [Files and instructions](report-I/) |
 | [II](report-II/Dobbertin-II.pdf) | Even dimensions 44 through 60, quadratic extensions and a moment criterion | [Files and instructions](report-II/) |
+| [Smaller fields](projection-bases/bases.pdf) | Independent checks in 18 previously reported dimensions, including every even degree from 32 through 42 | [Verification and witnesses](projection-bases/) |
+| [Dimension 31](dim31/dim31.pdf) | Independent verification of 34,636,834 classes, including the input used for 62 | [Search and verifier](dim31/) |
+| [Dimension 35](dim35/dim35.pdf) | All exponents, with 27 classes under rotation and inversion, all standard | [Checks and reproduction](dim35/) |
+| [Dimension 37](dim37/dim37.pdf) | All exponents in prime degree 37, with 38 standard classes under rotation and inversion | [Search, collision checks and class list](dim37/) |
+| [Dimension 39](dim39/dim39.pdf) | All exponents, 26 standard classes under rotation and inversion, and a general intersection count near the inverse | [Verification and witnesses](dim39/) |
+| [Dimension 62](dim62/dim62.pdf) | All lifts from the independently checked degree-31 list, with 29 surviving rotation classes | [Code and results](dim62/) |
+| [Dimension 66](dim66/dim66.pdf) | All exponents, with independent checks in the three maximal subfields | [Code and results](dim66/) |
+| [Dimension 70](dim70/dim70.pdf) | All exponents via the degree-35 result and subgroups of the norm-one group | [Code and results](dim70/) |
+| [Dimension 74](dim74/dim74.pdf) | All lifts from the standard degree-37 list, including three exclusions by two-bit power sums | [Verification and witnesses](dim74/) |
+| [Dimension 78](dim78/dim78.pdf) | All lifts from the standard degree-39 list and two further subfield checks | [Verification and results](dim78/) |
+| [Eleven quadratic extensions](projections/projections.pdf) | A Kasami derivative image test and complete Gold and Kasami lift tables for eleven even bases | [Checks, results and dependencies](projections/) |
+| [Dobbertin lifts](dobbertin-lifts/lifts.pdf) | A trace criterion and inverse for the derivative permutation, an obstruction for polynomial fractions and complete classifications in dimensions 100 and 140 | [Checks and transcripts](dobbertin-lifts/) |
+| [Kasami lifts](kasami-lifts/kasami.pdf) | Restrictions on small fractions modulo the order of the norm-one group, including inverse Kasami restrictions and a positive density bound | [Proof and checks](kasami-lifts/) |
+| [Quartic norms](norm4/norm4.pdf) | Exclusion of all quartic norm powers divided by Frobenius powers and a trace monomial lemma in every dimension at least six | [Proof and checks](norm4/) |
+| [Quintic norms](norm5/norm5.pdf) | Classification of every power of a quintic norm divided by a square, including the inverse Dobbertin case | [Proof and 1,227 witnesses](norm5/) |
+| [Gold powers on subgroups](gold-cycles/cycles.pdf) | Cyclic Frobenius maps, a uniform subgroup bound and classification of Gold powers multiplied by powers of relative norms in degrees at least 10 | [Proof and 1,304 witnesses](gold-cycles/) |
+| [Returns to corners](gold-returns/returns.pdf) | A sharper subgroup estimate and the classification of relative norm products in degree nine | [Proof and 24 word tests](gold-returns/) |
+| [Gold powers on the trace-one half](gold-even/even.pdf) | A trace construction for even dimensions and classification of Gold products in relative degree eight | [Proof and checks](gold-even/) |
+| [Gold shifts](gold-shifts/shift.pdf) | Uniform exclusion for agreement with a Gold power on a large subgroup, including relative norm products in degrees at least 20 | [Proof and checks](gold-shifts/) |
 | [III](report-III/Dobbertin-III.pdf) | Rank defects in odd prime dimensions and single runs through dimension 509 | [Files and instructions](report-III/) |
 | [IV](report-IV/Dobbertin-IV.pdf) | Density results, bounded support and single runs through dimension 1021 | [Files and instructions](report-IV/) |
 | [V](report-V/Dobbertin-V.pdf) | Single-run classification for n ≥ 3 and six candidate rank maximizers for primes n ≥ 4,096 | [Proof and verification](report-V/) |
@@ -48,6 +67,30 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Higher fractional shifts](higher/higher.pdf) | 1,452,955 nonstandard classes in orders three through seven | [Files](higher/) |
 | [Shift stability for quadratic ratios](quadratic/quadratic.pdf) | Classification for fixed irrational quadratic ratios with odd constant terms, including the final repeated cases | [Files](quadratic/) |
 | [Fractional coefficients on the moving term](fermat/fermat.pdf) | Stability for 1 + (b/q)√2 with either sign of b and reduced odd denominator q > 1 | [Files](fermat/) |
+| [Quadratic proof audit](quadratic-audit/) | Signed critical fibers, simultaneous specializations and a short independent certificate | [Checks](quadratic-audit/) |
+| [Cyclic grids](grids/grids.pdf) | Two simultaneous specialization tests in every fixed order, including a cubic congruence test | [Files](grids/) |
+| [Local intersections](paths/paths.pdf) | Density one for shift stability in every fixed order at least three, with explicit cubic tests | [Files](paths/) |
+| [Cubic ratios at a short return](short/short.pdf) | Repeated ramification invariants, including 340 double failures in the earlier box | [Files](short/) |
+| [Fixed order five](fifth/fifth.pdf) | Classification of irrational ratios with odd constant coefficients. Gold and Kasami are the exceptions up to inversion | [Proof and 258 collisions](fifth/) |
+| [Fixed order four](quartic/quartic.pdf) | Classification of fixed irrational quartic ratios with odd constants. The exceptions are Gold, Kasami, Welch and Niho up to inversion | [Proof and 8,680 collisions](quartic/) |
+| [Two quartic planes](planes/planes.pdf) | Common tangent hyperplanes and the two exceptional planes | [Derivations and checks](planes/) |
+| [Tied paths](ties/lines.pdf) | Higher variations for the tied order-four families | [Three proofs and algebra checks](ties/) |
+| [Two shifts](twostep/twostep.pdf) | A second argument for the contracted family, with a specialization in arbitrary order | [Proof and checks](twostep/) |
+| [Order-four reduction](orderfour/orderfour.pdf) | Exact list of failures of the adjacent comparison and dyadic restrictions from translated intersections | [Symbolic checks and samples](orderfour/) |
+| [Scaled Kasami differences](scaled/scaled.pdf) | Classification of $1+c(S^2-S)$ for rational two-adic units in every order from four onward | [Proof and derivative checks](scaled/) |
+| [High Walsh divisibility](divisibility/divisibility.pdf) | All almost bent powers through odd dimension 39, a quartic family in every odd dimension and a carry criterion for fixed ratios | [Census and 46 collisions](divisibility/) |
+| [Two-coefficient test](cross/cross.pdf) | A local criterion at every order, including tied shortest paths and zero sums | [7,788 coefficient checks](cross/) |
+| [Exceptional lines](lines/lines.pdf) | Connected orders at least five have at most $O_{\ell,\varepsilon}(B^{1+\varepsilon})$ distinct failures of the translated test | [Proof and finite comparisons](lines/) |
+| [A shortest cycle of arbitrary order](cycle/cycle.pdf) | Two classifications, including every single moving coefficient with odd numerator and denominator in orders at least three | [Proof and 9,249 collisions](cycle/) |
+| [Low Walsh bits](phase/phase.pdf) | Conditional finite-dimensional rank bounds and an obstruction for a single minimizing orbit | [Derivations and checks](phase/) |
+| [Classification of fixed cubic ratios](cubic/cubic.pdf) | Complete case split for irrational ratios with odd constants. Gold and Kasami are the exceptions up to inversion | [Calculator and checks](cubic/) |
+| [Four equal odd parts](equal/equal.pdf) | Deformations and boundary permutations, including the last seven double failures | [Files](equal/) |
+| [Zero sums](zeros/zeros.pdf) | Classification for cubic ratios when at least one critical weight vanishes | [Files](zeros/) |
+| [Full return](full/full.pdf) | A failed sum comparison with nonzero link, including 321 residual classes | [Three series checks](full/) |
+| [Simultaneous failures](simultaneous/simultaneous.pdf) | A divided difference at two critical divisors | [Files](simultaneous/) |
+| [Residual cubic search](residuals/) | 16,686 additional stable ratios including 2,638 double failures | [96,204 records and verifier](residuals/verify.py) |
+| [Critical surfaces](tropical/tropical.pdf) | Second proof of cubic density one by specializing to a binomial divisor | [Files](tropical/) |
+| [Cubic exceptions to the local test](cubic-search/) | 2,879 further stable classes beyond the earlier box | [17,040 records and verifier](cubic-search/check.py) |
 
 Kaimin Cheng and Jie Hu [prove the single-run classification for all odd degrees](https://arxiv.org/abs/2612.01066v1). The Moore triples and subsequent notes use their cancellation argument for roots of Frobenius.
 

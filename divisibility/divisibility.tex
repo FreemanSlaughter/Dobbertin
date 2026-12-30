@@ -1,0 +1,522 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={High Walsh divisibility in odd degree}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}High Walsh divisibility in odd degree}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\begin{document}
+{\huge\bfseries\color{ink} High Walsh divisibility in odd degree\par}
+\vspace{5pt}
+{\large\color{teal} A carry criterion and the quartic case\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+
+In odd dimensions $19$ through $39$, a high common power of two in
+the Walsh spectrum leaves precisely the Gold ratios and five classes
+of units. Three of the five fail the APN test. We treat these three
+in all odd dimensions, including the quartic expression
+$1+\sqrt{2}-2^{3/4}$ in fractional Frobenius notation.
+For any fixed ratio of fractional Frobenius polynomials, we give
+a finite criterion for high divisibility in large prime dimensions.
+
+\section{The finite classification}
+Write $n=2k+1\ge3$, $q=2^n$, $M=q-1$ and let $d$ be a unit modulo $M$.
+Write $\mathrm{wt}$ for binary weight of the representative in $[0,M-1]$.
+Put
+\[
+ \lambda_n(d)=\min_{1\le a<M}
+ \big(\mathrm{wt}(a)+\mathrm{wt}(-da\bmod M)\big).
+\]
+Call $d$ highly divisible if $\lambda_n(d)\ge k+1$.
+This condition is invariant under multiplication by powers of two
+and inversion, the two operations used to identify exponents below.
+Inversion exchanges $a$ and $-da$. These operations preserve APN by
+applying an additive automorphism to the second coordinate of the
+graph or interchanging its coordinates. Here APN means that the graph
+contains no four distinct points with sum zero.
+
+Equivalently, high divisibility means that all the integers
+$W(u)=\sum_{x\in\F_q}(-1)^{\mathrm{Tr}(ux+x^d)}$
+are divisible by $2^{k+1}$. Indeed, the multiplicative Fourier
+expansion in~\cite{walsh} gives the exact common valuation
+$\lambda_n(d)$ when this is below $n$, and at least $n$ otherwise.
+If a highly divisible power is APN, the second and fourth moments
+are $q^2$ and $2q^3$, so $\sum_u W(u)^2(W(u)^2-2q)=0$.
+Each summand is nonnegative. Thus its spectrum lies in
+$\{0,\pm 2^{k+1}\}$. Conversely this spectrum forces APN by the same
+moments, since any four distinct graph points summing to zero
+increase the fourth moment. No high divisibility hypothesis is
+known here for arbitrary APN powers.
+
+Write $\rho=2^{4^{-1}\bmod n}\bmod M$. Thus $\rho^4=2$ modulo $M$.
+Define a set and five powers by
+\[
+ \mathcal G_n=\left\{\frac{2^i+1}{2^j+1}:0\le i,j\le k\right\},
+ \qquad W_n=2^k+3,\qquad N_n=1+\rho-\rho^2,
+\]
+\[
+ R_n=13/3,\qquad T_n=1+3\cdot 2^{k-1},\qquad
+ J_n=1+\rho^2-\rho^3 .
+\]
+These are units. Indeed the Gold terms have odd coprime-to-$M$
+values for positive indices, $3,13$ are units, and with
+$\sigma=2^{k+1}$ one has
+\[
+\begin{split}
+ (2W_n)(6-\sigma)&=34,\qquad (4T_n)(4-3\sigma)=-2,\\
+ N_n(1+\rho+\rho^3)&=J_n(1+\rho^2+\rho^3)=3
+ \pmod M .
+\end{split}
+\]
+The order of $2$ modulo $17$ is eight. The first two isolated
+powers are Welch and Niho up to rotation.
+
+\begin{theorem}\label{main}
+For every odd $19\le n\le39$, the highly divisible units up to
+rotation and inversion are precisely $\mathcal G_n$ and the five
+isolated powers above. There are $k(k+1)/2+5$ classes.
+In every odd dimension $3\le n\le39$ each highly divisible APN
+power is equivalent to a Gold, Kasami, Welch or Niho power.
+\end{theorem}
+
+\begin{theorem}\label{quartic}
+In every odd dimension $n\ge5$ each of the five isolated expressions
+has $\lambda_n=k+1$. Each of $R_n,T_n,J_n$ is APN precisely at
+$n=5,7$ among odd $n\ge3$.
+Writing $a=\lceil n/4\rceil$, the power $J_n$ is equivalent to
+\[
+                  2^{2a-1}-2^a+1.
+\]
+\end{theorem}
+
+The proofs of these theorems combine finite certificates with
+results from the companion drafts in the bibliography. The
+geometric inputs for $J_n$ are the fixed-point estimate
+of~\cite{fixed} and the product criterion of~\cite{secants}.
+The other inputs include the signed fraction estimate,
+the weight-three classification and the Gold-ratio classification.
+
+\section{A finite carry criterion for arbitrary ratios}
+For this section let $\ell\ge1$, and let $P,Q$ be two nonzero
+integer polynomials. We allow signed coefficients $p_j,q_j$.
+For $n$ coprime to $\ell$ write $e=\ell^{-1}\bmod n$ and
+$t=2^e\bmod M$. Suppose that $P(t),Q(t)$ are both units and
+$d=P(t)/Q(t)\bmod M$.
+
+Let $h_-$ be the sum of the negative coefficients of $P,Q$ and $h_+$
+the sum of the positive ones. Form a directed graph on
+\[
+ V=2^{\deg P+\deg Q}(h_+-h_--1)^\ell
+\]
+vertices. A state just before step $i$ retains the preceding
+$\deg P$ bits of a word $a$, the preceding $\deg Q$ bits of a word
+$b$, and the $\ell$ carries $c_{i-\ell},\ldots,c_{i-1}$
+with $h_-<c_j<h_+$. Append bits $a_i,b_i$ and an allowed carry $c_i$
+whenever
+\[
+ 2c_i=c_{i-\ell}+S_i,\qquad
+ S_i=\sum_j(p_j a_{i-j}+q_j b_{i-j}).
+\]
+Discard the oldest entries to give the new state.
+Assign the edge cost $2(a_i+b_i)-1$ and retain parallel edges.
+
+\begin{lemma}\label{walk}
+The minimum cost of a closed walk of length $n$ with each of
+the two bit words nonconstant is $2\lambda_n(d)-n$.
+Rooting the walk at time zero gives one walk per pair of residues.
+\end{lemma}
+\begin{proof}
+Index the binary positions in the order $0,e,2e,\dots$ modulo $n$.
+Thus $A=\sum_i a_i t^i$, $B=\sum_i b_i t^i$ modulo $M$.
+The required congruence is $P(t)A+Q(t)B=0$.
+Since $t^\ell=2$, a periodic solution of the carry recurrence
+implies this congruence. Conversely the unique periodic real
+solution is
+\[
+ c_i=\frac{1}{M}\sum_{u=0}^{n-1} 2^{n-1-u} S_{i-u\ell}.
+\]
+Setting
+$j=i-u\ell$ gives $2^{-u}=t^{j-i}$. Thus the numerator equals
+$2^{-1} t^{-i}\sum_j t^j S_j$ modulo $M$, which vanishes.
+The carries lie strictly between $h_-$ and $h_+$, since these
+weighted averages contain a full period of both nonconstant words.
+All entries in every state are determined by the two words.
+Finally $B=-dA$ and the cost is twice the total weight minus $n$.
+\end{proof}
+
+Call a strong component eligible if its period (the gcd of closed
+walk lengths) is one and the edges within it show both possible
+values in each of the two bit positions. Components without any
+cycle are omitted. Let $\mu$ be the smallest mean cost of a cycle
+in an eligible component.
+
+\begin{theorem}\label{asymptotic}
+Suppose there is an admissible prime $n>V$, meaning the hypotheses
+on $\ell$ and the two units hold. Then $\mu$ exists.
+With $L=V^2+5V$, for every admissible prime $n>\max(V,L)$,
+\[
+ \mu n\ \le\ 2\lambda_n(d)-n\ \le\ \mu n+4L .
+\]
+If $\mu\ge0$, high divisibility holds for every admissible odd
+prime $n>V$. If $\mu<0$, high divisibility fails for every
+admissible odd prime $n>(3V+1)L$.
+\end{theorem}
+\begin{proof}
+Any valid walk at a prime length greater than $V$ belongs to
+an eligible component. Its period divides the prime and is
+at most $V$, by considering a simple cycle. This proves existence
+and the lower bound by decomposition into simple cycles.
+
+Take a minimum mean simple cycle of length $r\le V$ at a vertex
+$v$. Choose a tour from $v$ back to $v$ passing through at most
+four specified edges to show both digit values in both positions.
+The tour has length at most $5V$ by simple paths.
+Lengths of closed walks based at $v$ attain every residue modulo $r$.
+Indeed these residues form a subgroup, and the gcd at $v$ equals
+the component period by taking paths to and from each cycle.
+For a required residue use a shortest path in the product of the
+component with a counter modulo $r$, from $(v,0)$ to $(v,j)$.
+Its length is at most $Vr-1$.
+
+Combining these two walks takes length $b\le L$ congruent to $n$
+modulo $r$. Complete to length $n$ by copies of the cycle.
+The cost is at most $3b+\mu(n-b)$, giving the upper bound
+since $\mu\ge-1$. If negative, $\mu\le-1/V$ by integrality,
+giving the stated failure threshold. At odd lengths an integral
+nonnegative cost is at least one.
+\end{proof}
+
+If $P,Q$ are nonzero at $2^{1/\ell}$, all sufficiently large
+primes are admissible. Indeed a nonzero integer resultant with
+$X^\ell-2$ bounds the set of possible prime factors of a common
+divisor of $M$ and either evaluation. Any such odd factor would
+give order $n$ for $2$ in prime dimension $n$. Hence the theorem
+gives a finite decision for each fixed formula. A negative mean
+forces a linear deficit from the divisibility threshold. Such a
+deficit by itself has no implication of failure of APN.
+
+
+\section{Minimum weight counts in all odd dimensions}
+For each of the five isolated formulas, let $m_k$ count indices
+$1\le a<M$ with $\mathrm{wt}(a)+\mathrm{wt}(-da)=k+1$.
+
+\begin{proposition}\label{counts}
+For $k\ge2$, each formula has $\lambda_n=k+1$, and $m_k=n u_k$.
+The following sequences specify $u_k$. Initial terms at $k=1$
+are auxiliary.
+\begin{itemize}
+\item For $J_n$ and $T_n$, $u_k=F_{k-1}$, where $F_0=0,F_1=1$
+are the first Fibonacci numbers.
+\item For $R_n$, $u_1=0,u_2=1$ and for $k\ge3$
+\[
+ u_k=u_{k-1}+u_{k-2}
+             +2\mathbf1_{k\equiv5\bmod6}
+             -2\mathbf1_{k\equiv1\bmod6}.
+\]
+\item For $N_n$, $u_k=2^{\lceil k/2\rceil}-1$.
+\item For $W_n$, the first eight terms are
+$1,1,1,3,3,7,7,13$. For $k\ge9$,
+$u_k=1+\sum_{j=1}^4 u_{k-2j}$.
+\end{itemize}
+\end{proposition}
+
+\begin{proof}
+The following are finite integer calculations with the graphs of
+Lemma~\ref{walk}. In the table $Q$ is constant. The polynomial
+variable is $X$. We use rotation for $T_n,W_n$ and inversion for
+$J_n,N_n$. Each operation preserves the full list of weight sums
+with multiplicity.
+\begin{center}
+\begin{tabular}{ccccrrrr}
+\toprule
+Power & $\ell$ & $P$ & $Q$ & $V$ & Components & Retained vertices & Edges\\
+\midrule
+$T_n$ & 2 & $4+3X$ &1&98&76&22&44\\
+$J_n$ & 4 & $1+X^2+X^3$ &3&5000&1295&368&736\\
+$R_n$ & 1 & $13$ &3&15&1&15&30\\
+$N_n$ & 4 & $1+X+X^3$ &3&5000&1565&342&684\\
+$W_n$ & 2 & $6+X$ &1&98&46&52&104\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The script \texttt{carry.py} finds strong components and discards
+edges between them. Within each component start at a single vertex,
+give it color zero and alternate colors along a directed search
+tree. If every edge changes color, discard that component since
+it has no odd closed walk. On each remaining component start with
+potential $h=0$ and iterate, using the old values on the right,
+\[
+ h(v)\gets\min\big(h(v),\,\min_{u\to v}(h(u)+w(u,v))\big).
+\]
+Within at most the component size iterations the program verifies
+$w(u,v)+h(u)-h(v)\ge0$ on every retained edge. The modified costs
+preserve closed-walk totals. Thus all valid walks at odd lengths
+have cost at least one.
+
+Let $A,B$ be the matrices counting edges of modified costs zero and
+one, respectively, on the retained vertices. A walk of total cost
+one has a unique edge of cost one. For each choice of its time
+there are $\mathrm{tr}(B A^{2k})$ such walks.
+They are all valid. If a word were constant then both integer
+residues would be zero since the formula terms are units. The two
+words would then both be constant, with total weight a multiple
+of $n$. Hence $u_k=\mathrm{tr}(B(A^2)^k)$.
+
+Write $s$ for the retained vertex count. By Cayley--Hamilton, any
+fixed homogeneous linear combination of shifts of $u_k$ satisfies
+the characteristic recurrence of the $s$ by $s$ matrix $A^2$.
+It suffices to verify $s$ consecutive zeros of such a combination
+to establish vanishing thereafter. The script does this for the
+Fibonacci recurrence. For $R_n$ it checks period six of
+$u_k-u_{k-1}-u_{k-2}$ from $k=3$ and the first six values.
+For $N_n$ and $W_n$ it checks constancy of
+$u_{k+2}-2u_k$ from $k=1$ and
+$u_k-\sum_{j=1}^4u_{k-2j}$ from $k=9$, respectively.
+All initial terms are checked directly. The sequences are positive
+for $k\ge2$ by induction. For $R_n$ the first subtraction is
+at $k=7$, with the previous two terms already at least five.
+This proves attainment of the bound.
+\end{proof}
+
+Every member of $\mathcal G_n$ is highly divisible as well.
+Indeed substituting $x=y^{2^j+1}$ in its Walsh sum gives the sum
+of a binary quadratic phase. For a quadratic form with polar
+radical of dimension $r$, squaring the sum and taking first
+differences gives either zero or $2^{n+r}$. As the polar rank is
+even and $n$ is odd, $r\ge1$.
+
+\section{All odd dimensions for the quartic expression}
+If $n=4a-1$ then $\rho=2^a$ and multiplying $2^{2a-1}-2^a+1$ by
+$\rho^2$ gives $J_n$. If $n=4a-3$ then $\rho^3=2^a$ and
+$\rho^2=2^{2a-1}$ modulo $M$, giving $J_n$ directly.
+At $n=5,7$ the resulting power $5$ is Gold. At $n=3$ the power
+$J_3=4$ is linear. The formula restricts to the same formula in
+each subfield because the inverse of four modulo $n$ reduces to
+the inverse modulo every divisor of $n$.
+
+\paragraph{Large degrees.}
+Apply the product criterion of~\cite{secants} to
+$\ell=4$, $P=1+X^2-X^3$, $Q=1$. In the torus coordinates of that
+criterion the four reduced exponent vectors of $P$ are
+\[
+ (1,0,1,-1),\quad (-2,1,0,1),\quad
+ (2,-2,1,0),\quad (0,2,-2,1).
+\]
+The affine bound on the ordered degree is
+$K=3\cdot4\cdot5\cdot5=300$, with the four $Q$ factors equal to
+one. Distinct nonzero inputs have distinct slopes $x^{J_n-1}$,
+since $J_n-1=\rho^2(1-\rho)$ is a unit by $\rho^4-1=1$.
+Thus any four distinct nonzero inputs summing to zero with output
+sum zero give the required fixed point on the collision open.
+
+The rows for $11,13,17,19$ in \texttt{quartic.csv} supply these
+fixed points and
+\[
+ 11\cdot13\cdot17\cdot19=46189>(K/2)^2.
+\]
+Consequently there is a geometric component preserved by the shift.
+For the fixed-point estimate of~\cite{fixed}, the coefficient height
+is $H=3$ and the largest polynomial degree is $3$. Its constant
+satisfies
+\[
+ B=5+3^{30}6^8 26^8,\qquad B^2<2^{212}.
+\]
+The fixed-point count is therefore positive at every odd $n\ge213$,
+giving failure of APN.
+
+\paragraph{Small degrees.}
+The 46 rows of \texttt{quartic.csv} cover each prime from $11$
+through $211$, and $25,35,49$. Together with restriction to degree
+three these suffice for every odd $9\le n\le211$.
+The independent checker \texttt{verify.py} reads $n$ in decimal
+and $f,x,y$ as hexadecimal binary polynomial words. It verifies
+irreducibility of $Z^n+f(Z)$ by excluding every factor of degree
+at most $n/2$ using gcds with $Z^{2^i}-Z$. In the resulting field
+it verifies that $x,x+1,y,y+1$ are distinct and nonzero and that
+their four $J_n$ powers sum to zero. This completes the quartic
+classification.
+
+
+\paragraph{Finding the quartic witnesses.}
+Here is a small elimination that avoids exhaustive field searches.
+Let $\theta$ act by $e=4^{-1}\bmod n$ squarings, so $\theta^4$
+acts by squaring. Use $t=x^{\theta^3}$ and
+$h=(x^{J_n}+(x+1)^{J_n}+1)^2$ for a seed $x\notin\{0,1\}$.
+Putting $z=t^2+t$ and $w=t+t^\theta$ gives
+\[
+ h=\frac{(t^2+t^\theta)(t^2+t^{\theta^3})}{z^2}.
+\]
+This follows by writing $x^{J_n}=x x^{\theta^2}/x^{\theta^3}$.
+Use subscripts for successive applications of $\theta$.
+Then $z=w+w_1+w_2+w_3$, $t^2+t^{\theta^3}=w_3$ and
+$z_1=z+w+w^2$. We seek another input with the same $h$.
+Put $r=z/w$, $v=r+1$, $H=hr^2/v$ and assume denominators
+are nonzero. The equations for $h,h_1$ give
+\[
+ w_3=Hw,\qquad w_1=(1+h_1)w^2+vw+h_1v^2,\qquad
+ w_2=(v+H)w+w_1.
+\]
+For $h_3$ take square roots, using
+$z_3=z^2+w_3+w_3^2$ and $z_3+w_3=(z+w_3)^2$.
+The resulting equation and the one for $h_2$ are
+\[
+\begin{split}
+ (r+H)w_2 &= \sqrt{h_3}\big((r+H)^2 w+H\big),\\
+ h_2 z_2^2 &= (w^2+Hw+w_1^2)w_1^2,\qquad
+ z_2=w(v+w)+w_1+w_1^2.
+\end{split}
+\]
+After clearing denominators these have degrees at most two and
+eight in $w$. Pseudo-reduce the second modulo the first
+$Aw^2+Bw+C$ to obtain $Lw+M_0$. Search for roots in $r$ of
+\[
+              A M_0^2+B L M_0+C L^2=0 .
+\]
+The script \texttt{eliminate.cpp} extracts base-field roots by
+gcd with $X^{2^n}-X$ and binary trace splitting. For $L\ne0$
+it tries $w=M_0/L$ and solves $t^2+t=rw$ by the half trace
+when possible. It tests the original equality before returning
+$x=t^{2^{e-1}}$ and the second input. The search need not find
+all roots or handle any degenerate case for the certificate
+argument.
+
+\section{Completing the classification}
+
+\paragraph{The two remaining exclusions.}
+For $R_n$ the signed fraction estimate of~\cite{fractions}
+with $a=13,b=3$ gives $D=36$, $G=398$.
+Since $2^n+1-398\sqrt{2^n}-360>0$ for $n\ge19$, this excludes APN.
+At $n=3$ the power is linear, and for the remaining odd $n<19$
+the direct check below gives precisely $5,7$.
+For $T_n$, the positions are $0,k-1,k$. At $n=3$ this gives a
+linear power after carrying. At $n=5,7$ the exponents are $7,13$.
+For $n\ge9$ the cyclic gaps are $k-1,1,k+1$. These differ up to
+cyclic order from the gaps $1,k-1,k+1$ for Welch and from
+$2,1,n-3$ for $13$. The weight-three classification
+of~\cite{cubic} excludes APN. This proves Theorem~\ref{quartic}.
+
+\paragraph{An exact sieve.}
+For any unit $d$, the following test is equivalent to high
+divisibility:
+\[
+ \mathrm{wt}(ad\bmod M),\quad\mathrm{wt}(ad^{-1}\bmod M)
+       \ \le\ k+\mathrm{wt}(a)
+ \qquad(1\le\mathrm{wt}(a)\le\lfloor k/2\rfloor).
+\]
+Indeed in a violating pair $A,B=-dA$ with total weight at most $k$,
+some member has weight at most $\lfloor k/2\rfloor$. Use that
+member as $a$, and apply
+$\mathrm{wt}(-b)=n-\mathrm{wt}(b)$ for nonzero residues.
+Rotation of $a$ leaves the two inequalities unchanged.
+Taking $a=1$ shows that the input exponent must have weight
+at most $k+1$.
+
+The program \texttt{census.cpp} generates the least rotations of
+binary words of length $n$, once for the test set and once for the
+exponents. To make its coverage explicit, start with the bit $0$
+and period $p=1$. A current length-$t$ prefix repeats its initial
+block $B$ of length $p$. The next bit can equal the next bit of
+this repetition, or it can be larger, in which case reset $p$
+to $t+1$. A smaller bit would violate minimality by comparison
+with rotation by $p$. Prune over-weight prefixes and at length
+$n$ retain words with $p\mid n$ and nonconstant bits.
+
+Indeed, after every reset each proper nonempty suffix of $B$ is
+strictly greater than the matching prefix of the same length.
+In the old infinite repetition it was at least that prefix by
+minimality among shifts, and the last bit has increased.
+This proves the invariant and minimality among shifts of the new
+infinite repetition. If a terminal least rotation had
+$n=up+r$, $0<r<p$, its prefix $R$ of length $r$ would also be a
+suffix. Its infinite repetition $C$ satisfies
+$C\le\mathrm{shift}_r(C)$ and $C\le RC$ by minimality.
+Since $C=R\,\mathrm{shift}_r(C)$, these force equality with the
+shift by $r$, contrary to the strict suffix inequality for $B$.
+This proves coverage. Constant words have no role in this test.
+
+For the exponent search above dimension 18 the implementation
+splits the recursion at prefix length 18 and processes these
+subtrees independently. This changes only the order of the output.
+After the first inequality the program computes the modular
+inverse, discards nonunits, and compares the least rotations of
+the exponent and its inverse. It tests the second inequality for
+the retained orientation. All products are formed with 128-bit
+intermediates and reduced using $2^n\equiv1\bmod M$.
+The independent list construction in \texttt{census.py} compares
+the full set of surviving classes with $\mathcal G_n$ and the
+five formulas. The class counts are
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ n &19&21&23&25&27&29&31&33&35&37&39\\\hline
+ \mathcal G_n&45&55&66&78&91&105&120&136&153&171&190\\
+ \text{all}&50&60&71&83&96&110&125&141&158&176&195
+\end{array}
+\]
+The theorem on Gold ratios~\cite{gold} leaves only Gold and
+Kasami among APN members of $\mathcal G_n$.
+Theorem~\ref{quartic} then leaves Welch and Niho among the five.
+For $5\le n\le17$ odd, the script tests every survivor directly.
+It constructs powers of a generator by repeated multiplication
+by the residue of $Z$ modulo a binary monic polynomial of degree
+$n$, requiring a cycle through all $2^n-1$ nonzero words, which
+certifies a field. It checks that the derivative at one on
+representatives of $x\sim x+1$ takes $2^{n-1}$ distinct values,
+equivalent to APN by scaling. It compares every positive case
+against the four stated families. At $n=3$ all units are rotations
+of $1$ or $3$. Finally any APN power in odd dimension is a unit,
+since the nonidentity $d$th roots of unity give distinct solutions
+of $x^d=(x+1)^d$ by taking $x/(x+1)$ equal to such a root.
+This gives $\gcd(d,M)\le3$ and $3\nmid M$.
+This proves Theorem~\ref{main}.
+
+\section{The remaining question}
+Is the same list complete for every odd $n\ge19$?
+The finite data test equality of sets of classes, including
+non-APN members. An affirmative answer would classify APN powers
+with high Walsh divisibility in odd dimensions. It would still
+leave the lower-valuation part of Dobbertin's conjecture.
+The graph size in Theorem~\ref{asymptotic} depends on the chosen
+formula, so that theorem gives no uniform cutoff for this question.
+
+\begin{thebibliography}{9}
+\bibitem{walsh} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/walsh}{Walsh residues and the APN test}.
+\bibitem{fixed} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}.
+\bibitem{secants} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/secants}{Small fields and stable components}.
+\bibitem{fractions} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/report-III}{Rank defects and Dobbertin's conjecture}, Theorem 3.
+\bibitem{cubic} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cubic-classification}{Weight-three APN powers in every dimension}.
+\bibitem{gold} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/gold-duality}{Gold ratios over binary fields of odd degree}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,122 @@
+\section{Translated intersections}
+The two-coefficient theorem of \emph{A two-coefficient test in
+arbitrary order} (the companion \texttt{cross} directory)
+identifies a unique common coalescing pair orbit at each
+successful intersection, including translates. We call a ratio
+stable when the regular collision variety has a geometric component
+preserved by the one-step shift. The image-torus lifting result of
+\emph{Periods of secant components} (the \texttt{periods}
+directory) shows that a pair orbit preserved by this shift suffices.
+
+\begin{theorem}\label{dyadic}
+If the ratio is not stable, in addition to
+Theorem~\ref{classify} the following dyadic restrictions hold.
+\begin{itemize}
+\item For $h<1$ the coefficients of the failing linear form,
+$K$ or $(S-mC)Y$, are in $\mathbb Z[1/2]$.
+\item For $h=1$ all four coordinates $r,s,t,v$ after the
+stated inversion are in $\mathbb Z[1/2]$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+The identity comparison must fail, since its separation is a
+generator. To see the additional restrictions, label the critical
+translates as follows. For the character lattice $\Lambda$ of the
+image torus, the saturated lattice cut out by this intersection
+is $\Lambda\cap(\Q D_0+\Q D_1)$. Choose an odd $N$ clearing the
+odd denominators of its coordinates, enlarging it for any
+additional rational coordinates below. For labels $i,j\bmod N$
+and a primitive $N$th root $\zeta$, prescribe the value
+\[
+  \epsilon(i\alpha+j\beta)=\zeta^{N(i\alpha+j\beta)}
+  \quad\text{on }\alpha D_0+\beta D_1
+\]
+in that lattice, taking unique square roots when necessary.
+This defines a translate since a saturated sublattice splits.
+The prescription is also valid after adjoining dyadic roots to
+the character lattice. The containing critical divisor in row
+zero depends only on $i$, and that in row one only on $j$.
+The shift by $u$ takes the latter to the row-zero divisor of
+the same label, since its pullback takes $D_0$ to $D_1$.
+Squaring doubles labels. This uses the $S$ indexing, so the
+two shift powers involved are $u$ and four.
+
+Suppose success holds whenever $\epsilon(i\alpha+j\beta)\ne1$
+for given coefficients with at least one non-dyadic.
+The bipartite graph of these pairs is connected on its incident
+labels. Indeed, when $\beta$ is non-dyadic each left degree is
+at least $2N/3$ since the character in $j$ has odd order at
+least three. Hence every two left labels have a common neighbor.
+The other case follows by symmetry. All incident critical
+divisors thus share one pair orbit. At least one side contains
+all labels, so some label occurs on both sides, and the common
+orbit is preserved by the shift by $u$. Doubling preserves the
+graph, so the orbit is also preserved by squaring. As $u$ is
+odd, this gives stability. The same reasoning applies to a
+complete graph on the same nonempty doubling-invariant subset
+of labels on both sides.
+
+If $h<1$ and the test fails, the reverse comparison has just the
+direct term. The two relations in Theorem~\ref{classify} cannot
+hold together. Indeed $K$ and $(S-p)Y$ linear in $S$ would give
+a polynomial identity of degree at most two after cross
+multiplication. Since $1-S$ and $S-p$ are coprime, this would
+make $Y$ rational. A non-failing binomial on the identity
+intersection stays nonzero on every translate, by restriction
+of its character to the connected subtorus. The other binomial
+is nonzero exactly when the preceding graph condition holds
+for its two coefficients. This proves the first assertion.
+
+Now $h=1$ and the forward coefficient stays nonzero. With
+$B,C>1$, the reverse coefficient $F$ is a product of
+binomials up to nonzero denominators. The only possible
+failures come from the first and second numerator factors.
+Their character differences, divided by $D_0$, are
+\[
+      S K=v+rS\qquad (s=t=0),\qquad
+      S^2(1+K)=mt+vS\qquad (r=-1,\ s=0),
+\]
+respectively, under the indicated failure conditions.
+With only one failure, non-dyadic coefficients give stability
+as above. If both fail, the two linear forms are $v-S$ and
+$vS$. For non-dyadic $v$, success holds when both labels
+belong to the same nonempty set
+$\{i:\epsilon(iv)\ne1\}$. This again gives stability.
+
+It remains to check $D+F$. Before restricting to the two rows
+in the $S$ basis, the exponent vectors of $a,b,c$ from Section~2
+are the following, in coordinates relative to $D_0$:
+\[
+   a=(v,r,s,t),\qquad b=(mt,v,r,s),\qquad c=(ms,mt,v,r).
+\]
+Indeed the three consecutive differences are $SK,S^2K,S^3K$.
+The exponents of $x,y$ are $S^2,S^3$. Group the twelve terms
+of the cleared numerator by their last two coordinates.
+Distinct groups restrict to distinct characters on the
+connected subtorus. For each non-dyadic free coordinate the
+following group consists of exactly two terms, by substitution
+in the six-entry list and its complements.
+\[
+\begin{array}{c|c|c}
+(s,t,r,v)&\text{last two coordinates}&
+ \text{first two coordinates of the two terms}\\\hline
+(1,t,-1,1)&(0,1)&(mt,1),\ (0,0)\\
+(1,0,-1,v)&(0,1)&(0,v),\ (0,0)\\
+(0,1,0,v)&(1,0)&(m,v),\ (0,0)
+\end{array}
+\]
+Their difference therefore gives the graph condition. The last
+point in the theorem already has integral coordinates.
+\end{proof}
+
+The restriction to dyadic coefficients is a necessary condition
+for instability. It is not an assertion that the remaining
+parameters produce APN families.
+
+There is a further conclusion for the line $(1,0,-1,v)$.
+Here $[v]=1$, by the first odd coefficient of the inverse.
+The classification in \emph{Scaled Kasami differences}
+(the \texttt{scaled} directory) applies to $R^{-1}$ with
+$c=1/v$. Thus on this line instability holds exactly at
+$v=1$ and at $u=1,v=-1$.

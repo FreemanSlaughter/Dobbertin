@@ -1,0 +1,300 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Scaled Kasami differences}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Scaled Kasami differences}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} Scaled Kasami differences\par}
+\vspace{5pt}
+{\large\color{teal} A first variation in every order from four onward\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{Classification}
+Let $\ell\ge4$, $\theta=2^{1/\ell}$ and let $u>0$ be coprime
+to $\ell$. Put $S=\theta^u$, $m=S^\ell=2^u$ and take a rational
+$c$ with odd numerator and denominator. Stability denotes a
+shift-stable geometric component of the regular collision
+space as in \cite{periods}.
+\begin{theorem}\label{main}
+The ratio
+\[
+                      R=1+c(S^2-S)
+\]
+and its inverse are stable except for $c=1$ and
+$(\ell,u,c)=(4,1,-1)$. These exceptions are genuine.
+\end{theorem}
+This family lies outside the hypothesis $R\equiv1+S$ in the
+$S$ basis in \cite{cross}. Its adjacent critical comparison
+can disappear because two rows coincide. We extend the
+first-variation argument of \cite[Section 7]{cubic}. The extra
+rows supply enough independent variables to compare the next
+coefficient in the borderline case.
+
+As in \cite{paths}, for any presentation $R=P(\theta)/Q(\theta)$
+with integral polynomials of degree below $\ell$ with odd constant
+terms, put $H=\max(\|P\|_1,\|Q\|_1)$ and $\rho_n=2^{\ell^{-1}\bmod n}$.
+Stability excludes APN for $P(\rho_n)/Q(\rho_n)$ modulo $2^n-1$
+if the denominator is a unit, $n\ge\ell$, $\gcd(n,\ell)=1$ and
+\[
+           2^{n/2}>\ell+1+3^{9\ell-6}(2H)^{2\ell}(4H+14)^{2\ell}.
+\]
+In arbitrarily large odd prime dimensions avoiding $\ell u$ the
+first exception is a Kasami APN permutation. In the second,
+multiplication by $\rho_n^{-2}$ gives the Niho expression
+$2^{(n-1)/2}+2^{-1/4\bmod n}-1$. These APN permutations
+and their inverses contradict the exclusion, proving instability.
+This is an eventual result with a formula-dependent bound.
+
+\section{A slice through the two divisors}
+Write $c=p/q$ with $q>0$ odd. In raw variables take the rows
+$Q_i=v_i^q$ and $P_i=v_i^q(v_{i+2}/v_{i+1})^p$,
+$v_{i+\ell}=v_i^m$. As in \cite{cycle}, the change to the $S$
+basis permutes the ordinary variables and rows and raises them
+to powers of two. This preserves geometric incidence by universal
+homeomorphisms. We work on the image torus, using a chosen lift
+through the finite \'etale parametrization. The ordered secant
+map takes the sums of two points. It suffices to prove uniqueness
+of a common dominating off-diagonal pair component coalescing on
+the first two reduced identity critical divisors. The shift $D^u$
+moves the second divisor to the first, and $D^\ell$, squaring,
+preserves each. Uniqueness and coprimality then give stability
+by \cite{periods}.
+
+Normalize the $Q$ sums to one by torus scaling, carrying these
+sums as extra parameters. Write $x_i,\bar x_i=1+x_i$ for the two
+entries in that list and extend by $x_{i+\ell}=x_i^m$. Locally
+the $P$ sums are
+\[
+ H_i=x_i R_i+\bar x_i L_i,\qquad
+ R_i=(x_{i+2}/x_{i+1})^c,\quad
+ L_i=(\bar x_{i+2}/\bar x_{i+1})^c .
+\]
+Here roots are chosen on the two lifts. Take a general center
+with $x_0=x$, $x_1=x_2=x_3=b$, choosing identical respective
+lifts for entries one through three. The variables
+$x,b,x_4,\ldots,x_{\ell-1}$ at the center are independent.
+The critical rows are exactly zero and one, since in every
+other row $R_i\ne L_i$ there. Their reduced identity divisors
+are locally $x_1=x_2$ and $x_2=x_3$.
+
+Set $U=H_0-1$, $V=x_2+x_3$ and $K=(H_2,\ldots,H_{\ell-1})$.
+Then $U$ cuts out the first divisor simply since the derivative
+in $x_1$ is $(x+b)/(b\bar b)$ at the center. Use $x,U,K$ as
+source coordinates. Indeed the rows of $K$ have invertible
+upper triangular derivative on $x_2,\dots,x_{\ell-1}$ and zero
+derivative in $x_1$. In these coordinates the remaining sum
+$H=H_1$ satisfies
+\[
+                         H_x=\text{unit}\cdot UV
+\]
+by the triangular Jacobian in the original variables. On $U=0$
+at fixed $K$ write $z=x_1=x_2$, $w=x_3$, $X=x^m$.
+All entries from $x_2$ onward are series in $X$ locally,
+since only $X$ and $z^m$ wrap into the equations for $K$
+and the implicit derivative is invertible. We have
+\[
+                 H=z^{1-c}w^c+\bar z^{1-c}\bar w^c .
+\]
+In all that follows assume $c\ne1$.
+
+\section{The needed derivatives}
+Let $d_i$ be the derivative of $x_i$ in $X$ along this slice
+at the center. Thus $d_\ell=1$, $d_{\ell+1}=0$. At rows
+$i=\ell-1,\ldots,2$ implicit differentiation gives
+\begin{equation}\label{back}
+ (R_i+L_i)d_i=
+ x_i R_i\left(\frac{d_{i+1}}{x_{i+1}}+\frac{d_{i+2}}{x_{i+2}}\right)
+ +\bar x_i L_i\left(\frac{d_{i+1}}{\bar x_{i+1}}+
+                        \frac{d_{i+2}}{\bar x_{i+2}}\right).
+\end{equation}
+
+\begin{lemma}\label{deriv}
+At the general center $d_3\ne0$ and $d_2+d_3\ne0$.
+Moreover
+\begin{equation}\label{neq}
+                  d_3\ne\frac{b+b^m}{X+b^m}
+\end{equation}
+unless $\ell=4,\ c=-1$.
+\end{lemma}
+\begin{proof}
+For $i\ge4$ up to $\ell-1$, $d_i$ is affine in the independent
+variable $x_i$ over the field of later entries and their prescribed
+roots. If identically zero, both parentheses in \eqref{back}
+would vanish, impossible by independence of $x_{i+1},x_{i+2}$
+and backward induction starting at $d_\ell=1$. The same argument
+works at $i=3$. Here $x_3=b$ and the coefficients may use $b^m$
+and its odd-degree roots. The two elements $1,b$ are still
+linearly independent over this field since adjoining the roots
+is separable and $b$ has inseparable degree $m$ over the rational
+function field in $b^m$ and the other independent variables.
+At row two,
+\[
+ (R_2+L_2)(d_2+d_3)=
+        \left((x_4/b)^{c-1}+(\bar x_4/\bar b)^{c-1}\right)d_4
+\]
+with compatible roots. This is nonzero since $c\ne1$.
+
+To test equality in \eqref{neq}, first take $\ell=4$.
+Use $x_4=X,x_5=b^m$ in row three and compare the coefficients
+of $b,\bar b$ in the assumed equality. Their ratio gives
+\[
+       \frac{R_3}{L_3}\frac{\bar X}{X}=\frac{1+b^m}{b^m}.
+\]
+Raising to $q$ and comparing powers of $X/\bar X$ forces
+$c=-1$.
+
+For $\ell\ge5$ put $y=x_4$, $v=x_5$ and compare the coefficient
+of $b$. Equality would give
+\[
+       \frac{d_4}{y}+\frac{d_5}{v}
+         =\frac{1+b^m}{X+b^m}\left(1+\frac{L_3}{R_3}\right).
+\]
+As a function of $y$, the left side is affine in $1/y$ since
+$d_4$ is affine in $y$ and $d_5$ independent of it.
+On the right $(L_3/R_3)^q$ is a nonzero constant times
+$(y/\bar y)^p$. Comparing orders at $y=0,1$ after isolating
+the ratio forces $p=-q$. Thus only $c=-1$ needs attention.
+
+In this case row three reads
+\[
+ (y+v)d_3=(b+v)d_4+
+   \left(b y\frac{\bar v}{v}+\bar b\bar y\frac{v}{\bar v}\right)d_5 .
+\]
+If $\ell\ge6$, put $y=v$. The right side becomes
+$(b+v)(d_4|_{y=v}+d_5)$, nonzero by the same computation
+as in row two, using $d_6\ne0$ and $v\ne x_6$. This contradicts
+the proposed value of $d_3$, independent of $y$. For $\ell=5$,
+$v=X$, $d_5=1$ and $d_4=(y+b^m)/(X+b^m)$. Comparing coefficients
+of $y$ would give $1+b\bar X/X+\bar b X/\bar X=0$, also impossible.
+\end{proof}
+
+\section{Irreducibility by first variation}
+Fix the central value $K_0$ of $K$ and put $a=x-x_0$ at the
+center. Write $e=2^{v_2(1-c)}\ge2$. On $U=0,K=K_0$ one has
+$V=z+w$ of order one in $X-X_0=a^m$ by Lemma~\ref{deriv}.
+Expansion of $H$ at $w=z+V$ and differentiation give
+\[
+\begin{aligned}
+ H-1&=(z^{1-e}+\bar z^{1-e})V^e+O(V^{e+1}),\\
+ \frac{dH}{dX}
+   &=\frac{dw}{dX}\left((w/z)^{c-1}+(\bar w/\bar z)^{c-1}\right)
+     =\frac{dw}{dX}(z^{-e}+\bar z^{-e})V^e+O(V^{e+1}).
+\end{aligned}
+\]
+The leading coefficients are nonzero. Over an algebraically
+closed coefficient field write $H-1=h(a)^m$. Then $h$ has
+order $e$ with a nonzero term of degree $e+1$.
+
+Let $\tau$ be the increment of $x$ on the other sheet of the
+fiber square. At fixed $U,K$ put
+\[
+ F=\frac{H(x+\tau)-H(x)}{\tau},\qquad
+ D_*=\frac{h(a+\tau)-h(a)}{\tau}.
+\]
+The completed fiber square has equation $\tau F=0$, with
+\[
+ F|_{\tau=0}=\text{unit}\cdot UV,\qquad
+ F|_{U=0,K=K_0}=\tau^{m-1}D_*^m .
+\]
+The series $D_*$ is irreducible. It has Weierstrass degree $e-1$
+in $\tau$ and constant coefficient of order $e$ in $a$. For
+$0<j<e-1$ the coefficient of $\tau^j$ has order at least $e-j$
+since the leading $e$th power contributes only to $\tau^{e-1}$.
+The Newton polygon has a single lower edge with relatively prime
+projections, proving the assertion.
+
+Suppose $F$ factors properly. At $\tau=0$ the two factors must
+be associates of $U,V$ in some order. On the slice $U=0,K=K_0$
+the factor belonging to $V$ has constant coefficient of order
+$m$ in $a$ by Lemma~\ref{deriv}. It must therefore be a unit
+times $D_*^{m/e}$. This forces $e\mid m$, and since $e>1$ both
+factors on the slice contain $D_*$. Thus $D_*$ divides $F_U$
+on the slice.
+
+On this slice the derivative at fixed $x,K$ is
+\[
+ B(a)=H_U=\frac{z\bar z}{x+z}
+            \left((w/z)^c+(\bar w/\bar z)^c\right).
+\]
+Indeed $x_i$ for $2\le i<\ell$ have zero derivative in $U$
+since $K$ depends on $x_1$ only through $x_1^m$.
+The numerator has order $m$ in $a$ and is a series in $a^m$.
+The denominator has nonzero linear term. Writing subscripts
+for coefficients of series, we obtain
+\[
+                    B_{m+1}/B_m=1/(x_0+b).
+\]
+
+The divisibility by $D_*$ of $(B(a+\tau)-B(a))/\tau$ implies
+$B(a)$ belongs to the Laurent series field in $h(a)$.
+Indeed the extension of that field generated by $a$ has degree
+$e$ by Weierstrass division and is separable since $h'\ne0$.
+The other conjugates are $a+\tau$ for the roots of the
+Weierstrass polynomial of $D_*$. They have positive valuation,
+so evaluating the convergent formal series gives the same value
+of $B$ on every conjugate. This proves the assertion.
+
+The first power in the resulting expansion of $B$ must be
+$h^{m/e}$. If $m/e$ is even the coefficient at $m+1$ would
+vanish, since the next power starts at $m+e$. If $m=e$, then
+$B_{m+1}/B_m=h_{m+1}/h_m$. Taking $m$th powers and using the
+two expansions for $H$ above gives
+\[
+ \frac{1}{X_0+b^m}
+    =\left(\frac{h_{m+1}}{h_m}\right)^m
+    =d_3\frac{b^{-m}+\bar b^{-m}}{b^{1-m}+\bar b^{1-m}}
+    =\frac{d_3}{b+b^m}.
+\]
+By Lemma~\ref{deriv} this forces $\ell=4$ and $c=-1$,
+so $m=e=2$, exactly the remaining genuine exception.
+
+In all other cases $F$ is irreducible. Weierstrass division
+on the same slice gives local finiteness and dominance of the
+off-diagonal branch. The summands at the center differ, excluding
+reversal. At $\tau=0$ this branch meets the diagonal along
+both reduced divisors. Any global pair component coalescing
+generically on either divisor must contain the diagonal at
+the center in its closure and supply an off-diagonal branch
+here by faithful flatness of completion. This proves the
+required uniqueness and completes Theorem~\ref{main}.
+\begin{thebibliography}{9}
+\bibitem{cross} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cross}{A two-coefficient test in arbitrary order}.
+\bibitem{cubic} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cubic}{Classification of fixed cubic ratios}.
+\bibitem{cycle} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cycle}{A shortest cycle of arbitrary order}.
+\bibitem{paths} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/paths}{Local intersections for fractional Frobenius powers}.
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
+\end{thebibliography}
+\end{document}

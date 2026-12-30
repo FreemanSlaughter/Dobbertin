@@ -1,0 +1,25 @@
+q=549755813888 c=6 period=24579 P=22366891
+e=3 tested=44733780 max_hit=51 survivors=1 expected=3
+e=5 tested=44733780 max_hit=57 survivors=1 expected=3
+e=13 tested=44733780 max_hit=51 survivors=1 expected=21
+e=17 tested=44733780 max_hit=53 survivors=1 expected=15
+e=33 tested=44733780 max_hit=57 survivors=1 expected=33
+e=129 tested=44733780 max_hit=49 survivors=1 expected=129
+e=241 tested=44733780 max_hit=55 survivors=1 expected=273
+e=257 tested=44733780 max_hit=51 survivors=1 expected=255
+e=993 tested=44733780 max_hit=53 survivors=1 expected=993
+e=1025 tested=44733780 max_hit=63 survivors=1 expected=1023
+e=2049 tested=44733780 max_hit=51 survivors=1 expected=2049
+e=16257 tested=44733780 max_hit=49 survivors=1 expected=549755797632
+e=16385 tested=44733780 max_hit=49 survivors=1 expected=549755797506
+e=65281 tested=44733780 max_hit=49 survivors=1 expected=549755748096
+e=65537 tested=44733780 max_hit=55 survivors=1 expected=549755748354
+e=131073 tested=44733780 max_hit=51 survivors=1 expected=131073
+e=524289 tested=44733780 max_hit=57 survivors=1 expected=524289
+e=1047553 tested=44733780 max_hit=63 survivors=1 expected=549754764288
+e=274877382657 tested=44733780 max_hit=49 survivors=1 expected=274877382657
+e=4192257 tested=44733780 max_hit=53 survivors=1 expected=549751621632
+e=17179738113 tested=44733780 max_hit=49 survivors=1 expected=17179738113
+e=4294901761 tested=44733780 max_hit=51 survivors=1 expected=4295032833
+e=268419073 tested=44733780 max_hit=51 survivors=1 expected=268451841
+total=1028876940

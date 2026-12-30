@@ -1,0 +1,40 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{An odd coefficient in the middle row}
+\label{sec:threeodd}
+Keep the notation of Theorem~\ref{thm:threeequal}, but replace
+$[z]\ge2$ by $[z]=1$.
+\begin{theorem}\label{thm:threeodd}
+If $z\ne w$, the conclusion of Theorem~\ref{thm:threeequal}
+remains true.
+\end{theorem}
+\begin{proof}
+In the five rows of that proof exchange the roles of $S^2Q_i$
+and $S^2P_i$ as pivot. Thus
+\[
+    U=h^{SP_i},\qquad V=h^{S^2Q_i-SP_i}.
+\]
+With $A=r/w,Z=z/w$ we have $[A]\ge2,[Z]=1$ and $Z\ne1$.
+The five ratios, in the same original order, are now
+\[
+  U^ZV^{\gamma/m},\quad U^A V^\beta,\quad
+  U,\quad UV,\quad UV^\lambda,
+ \qquad
+ \lambda=\frac{1-Z}{A-Z},\quad
+ \beta=\frac{Z(1-A)}{A-Z},\quad
+ \gamma=\frac{1-mZ^2}{A-Z}.
+\]
+Use the functions $F=J(1,\lambda),G=J(A,\beta),W=J(mZ,\gamma)$
+as before. The two-part $p=[\lambda]$ is finite and even,
+and $\beta,\gamma$ are odd. Now $W(U,1)$ is nonconstant
+since $Z\ne1$, so finiteness follows from~\eqref{eq:leadingJ}.
+
+The logarithmic differential rows are exactly those in the
+case $\alpha>\tau$ of Section~\ref{sec:threeequal}, with $q=1$.
+The two last monomials giving $X_G,X_W$ are different.
+Indeed $A=mZ$ and $\beta=\gamma$ would imply $Z=1$.
+Consequently the same tangent calculation recovers $e/f$,
+and $(F-1)^{p-1}(e/f)^p$ again has regular reduction
+$(X+X^p)^{p-1}$ with nonzero derivative. Equation~\eqref{eq:Wdiff}
+still holds. The formal parameter argument and the passage
+from the five rows to the secant map apply unchanged.
+\end{proof}

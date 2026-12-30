@@ -1,0 +1,318 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A contracted intersection}
+\label{sec:boundary}
+\begin{theorem}\label{zero:boundary}
+For $\xi=d\theta^\nu$ as in Section~\ref{sec:adjacent} and
+$n=2^a$, $a\ge0$, the ratio $1+\xi/(1+n\xi^2)$ and its
+inverse are stable.
+\end{theorem}
+
+Use the second list of Section~\ref{sec:adjacent} and write
+$M=nE$. At $Y=Y',Z=Z'$ the whole fiber with fixed $Y,Z,X+X'$
+has the same image. We instead compare actions on the global
+sheets and account for the boundary of the torus.
+
+\subsection{Critical points on the torus}
+On the divisor $Y=Y'$ write
+\[
+ U=X^E,\quad V=X'^E,\quad s=U+V,\quad C=Z+Z',\quad
+ \eta=V/s,\quad z=Z/C.
+\]
+The five coordinates $Y,C,s,\eta,z$ are algebraically independent.
+The six sums are given by
+\begin{align*}
+ q_0^E&=C^M s(z^M+\eta), & p_0&=Yq_0,\\
+ q_1&=Y s^n, & p_1&=q_1 C(z+\eta^n),\\
+ q_2&=C Y^M, & p_2&=q_2 s(z+\eta).
+\end{align*}
+Thus $Y,C,s$ are determined at a general point, and the possible
+changes in $z,\eta$ are simultaneous translations by $\lambda$
+satisfying $\lambda=\lambda^n=\lambda^M$. In particular
+$\lambda\in\F_E$. Reversal translates by one. There are at most
+$E/2$ unordered critical points on this divisor over its generic
+image. The three critical images are distinct hypersurfaces by
+the degree argument of Lemma~\ref{zero:cyclic}.
+
+We also record the multiplicative relations on this image,
+meaning identities of Laurent monomials up to constant factors.
+For $n>1$ there are none. Indeed the three expressions
+$z^M+\eta,z+\eta^n,z+\eta$ are distinct irreducible polynomials.
+Their orders determine the exponents of $p_1,p_2$ and the sum
+of the exponents of $q_0,p_0$ in any relation. The remaining
+three exponents vanish by independence of $Y,C,s$. For $n=1$
+the only relation up to powers is
+\begin{equation}\label{zero:rel}
+                  p_2 q_0^{E-1}=p_1 p_0^{E-1},
+\end{equation}
+by the same argument with two irreducible polynomials.
+
+At a general point of $Y=Y'$ the transverse calculation at the
+end of Section~\ref{sec:adjacent} still applies. The even case
+is unchanged. When $n=1$, write $R_0=Z/Z'$. Then the two
+coefficients for $Y,Y'$ there simplify to
+\[
+ v=\frac{Y(1+R_0^E)}{U(1+R_0)},\qquad
+ v'=\frac{Y R_0(1+R_0^E)}{V(1+R_0)} .
+\]
+In particular $v+v'$ and $XZ v+X'Z'v'$ are nonzero, also
+for $E=2$. Hence varying $p_0$ gives local degree $E$
+with nonzero term in degree $E+1$. By the difference
+quotient argument of Lemma~\ref{zero:cyclic} there is a unique
+off-diagonal ordered pair orbit coalescing along $Y=Y'$.
+This assertion uses only the generic diagonal.
+
+Take $k'$ an algebraic closure of the function field of the
+generic image of $Y=Y'$. Keep the other five sums fixed there
+and add an independent $h$ to $p_0$. This gives an extension
+of the generic target field into $K=k'((h))$. Indeed the
+transverse arc of the preceding calculation gives an injection
+on source coordinate rings. Any kernel lies in the height-one
+ideal of $Y=Y'$ by evaluation at the generic point, and the
+arc leaves that divisor since $v+v'\ne0$. The assertion
+follows by dominance, factoring through the target line.
+We use all the unordered generic sheets over an algebraic
+closure of $K$. Each critical point just described gives a
+row of $E$ such sheets with doubly transitive local action.
+An unordered sheet with both summands specializing in the
+torus elsewhere is fixed, since either order lifts uniquely by
+the invertible Jacobian. We next describe all other sheets.
+
+\subsection{Valuations at the generic branch}
+For an ordered lift of a sheet let $\mathbf a=(a,b,c)$ and
+$\mathbf a'$ be the negative valuations of the two triples
+$X,Y,Z$ and $X',Y',Z'$. The linear forms giving negative
+valuations of the six first monomials in order $q_0,p_0,q_1,p_1,q_2,p_2$
+are
+\[
+ a+nc,\quad a+nc+b,\quad b+Ma,\quad b+Ma+c,\quad
+ c+Mb,\quad c+Mb+Ea .
+\]
+Call them the six rows. In each row a positive value for either
+triple requires the same positive value for the other, since
+all six target sums are units. In all remaining rows the
+maximum of the two values is zero. Moreover in a positive row
+the ratio of the two monomials has residue one.
+
+\begin{lemma}\label{zero:valuations}
+If a sheet specializes outside the torus, then $n=1$ and, up
+to reversal, $\mathbf a'=0$ and $\mathbf a$ is a positive
+multiple of $(-1,E,-E^2)$.
+\end{lemma}
+\begin{proof}
+Any three rows are independent. For reference, the following
+table gives the signs of all six rows on a generator of the
+common kernel of each pair up to cyclic permutation. The
+generator is the cross product in the stated order. The
+entries follow by substitution, using $n\ge1$, $M=nE\ge2$.
+The last positive entry in the final row uses
+$nM^2-3M+E+1>0$.
+\[
+\begin{array}{c|rrrrrr}
+ &q_0&p_0&q_1&p_1&q_2&p_2\\\hline
+ q_0,p_0&0&0&-&-&+&-\\
+ q_0,q_1&0&+&0&+&+&+\\
+ q_0,p_1&0&+&-&0&+&+\\
+ q_0,p_2&0&+&-&-&+&0\\
+ p_0,p_1&-&0&+&0&+&+
+\end{array}
+\]
+Cyclic reindexing is valid because $S$ rotates the row pairs
+up to positive factors. If $\mathbf a,\mathbf a'$ are both
+nonzero and distinct, at most two rows can be positive, by
+independence applied to their difference. Each vector can
+give at most two zeros. Hence each has two zeros, two positive
+values and two negative values, with the negative pair of one
+equal to the zero pair of the other. The fourth line is the
+only possible type, but neither its positive nor its negative
+pair is cyclically equivalent to its zero pair.
+
+Suppose next $\mathbf a=\mathbf a'\ne0$. All values are
+nonnegative and at least four are positive. Rotate to make
+both $q_0,p_0$ positive. Let the residues of the coordinate
+ratios $X'/X,Y'/Y,Z'/Z$ be $\tau^{-n},1,\tau$ respectively,
+as forced by this pair. Write $\alpha,\beta,\gamma$ for the
+positive orders of the differences of the three ratios from
+their residues, allowing infinity.
+
+If $\tau\ne1$ the rows $q_1,q_2$ have value zero, since their
+monomial ratios have nontrivial residues. Then
+$b=-Ma,c=M^2a$ and $a>0$. The other four rows are positive.
+The orders of the changes of the monomial ratios in rows
+$q_0,p_0$ are $a+nc$ and $\delta=a+nc+b$, respectively.
+Taking the quotient shows $\beta=\delta$. Solving for one
+ratio at a time in rows $q_0,p_1$ gives
+\[
+ \alpha\ge\min(a+nc,n\gamma),\qquad
+ \gamma\ge\min(c,\beta,M\alpha).
+\]
+It follows that $\gamma\ge\min(c,\delta)$, since otherwise
+$\alpha\ge\gamma$ contradicts the second inequality.
+Consequently all three orders are at least $\min(c,\delta)>Ea$,
+impossible in row $p_2$ of value $Ea$.
+
+When $\tau=1$ all rows are positive, since the monomial ratios
+all have residue one. Taking quotients of the two monomial
+ratios within each pair gives
+\[
+ \beta\ge a+nc+\min(0,b),\quad
+ \gamma\ge b+Ma+\min(0,c),\quad
+ E\alpha\ge c+Mb+\min(0,Ea)
+\]
+with equality when $b,c,a$, respectively, are nonzero.
+If any coordinate is nonpositive rotate to make $b\le0$.
+Then $a,c>0$, and
+\[
+ \alpha=(c+Mb)/E\le c/E,\qquad
+ \beta\ge a+nc+b>c/E,
+\]
+using $b>-c/M$. Since $a+nc>\alpha$, cancellation in
+$q_0$ requires $\alpha=n\gamma$. But $q_1$ gives
+$\gamma=b+Ma\ge\min(\beta,M\alpha)>\alpha$, impossible.
+
+Finally when $a,b,c>0$ the three denominator rows give
+\[
+ \beta\ge\min(\alpha,n\gamma),\qquad
+ \gamma\ge\min(\beta,M\alpha),\qquad
+ E\alpha\ge\min(\gamma,M\beta)
+\]
+with equality at every strict minimum. If $\gamma>\alpha$,
+the first two give $\beta=\alpha$ and then $\gamma=\alpha$.
+If $\gamma\le\alpha$, the second gives $\beta=\gamma$ and
+the third gives $E\alpha=\gamma$, again impossible.
+
+It remains that one vector is zero, say $\mathbf a'=0$.
+The other vector has at most two zero rows, all others being
+negative. At least four sums thus specialize to the second
+monomial alone. Any four such monomials satisfy a multiplicative
+relation in three variables. By~\eqref{zero:rel} this requires
+$n=1$ and the four rows must be $p_2,q_0,p_1,p_0$. The two
+zero rows $q_1,q_2$ and the sign of $p_2$ now give the result.
+\end{proof}
+
+\subsection{Boundary sheets for multiplier one}
+Suppose $n=1$. For a boundary sheet use the order of
+Lemma~\ref{zero:valuations} and the coordinates
+\[
+                t=X,\qquad B=YX^E,\qquad C_*=ZY^E .
+\]
+Here $t$ has positive valuation and $B,C_*$ are units.
+The six contributions of the first summand are
+\[
+ t^{1+E^2}C_* B^{-E},\quad t^{1+E^2-E} C_* B^{1-E},\quad
+ B,\quad t^{E^2} C_* B^{1-E},\quad C_*,\quad t^E C_* .
+\]
+At $t=0$ the five fixed sums determine
+$X',Y',Z',B,C_*$ locally at each residual solution with
+invertible Jacobian. There may be several choices of the
+$(E-1)$st roots. Indeed for the
+second summand the ratio of the contributions to $p_2,p_1$
+is $Y'^{E-1}$, and the contribution to $p_1$ divided by the
+one to $q_0$ and by $Y'$ gives $X'^{E-1}$. These determine
+$Z'$ using $q_0$, then $B,C_*$ follow from $q_1,q_2$.
+The resulting implicit series are series in $t^E$ modulo
+$t^{E^2+1}$. Write $B_0,C_0$ for the special values, and $Y$
+for the special $Y'=p_0/q_0$. The remaining equation gives
+\[
+ h=\frac{q_0 C_0}{p_1 Y^{E-2}}t^E+O(t^{E+1}).
+\]
+The first term whose degree is not a multiple of $E$ is
+$C_0 B_0^{1-E}t^{E^2-E+1}$. This follows from the displayed
+contributions, since the change in $Y'$ is read from the
+ratio for $Y'^{E-1}$. Each boundary sheet thus generates a
+degree $E$ extension of $K$. Ordering the summands here
+does not change the field. Their valuation vectors are distinct,
+so a Galois element fixing the unordered sheet cannot exchange
+its summands.
+
+This extension cannot be isomorphic over $K$ to a field of
+one sheet in an interior critical row. An isomorphism would
+identify the two series for $h$ by changing uniformizer.
+For $E>2$ the coefficient of $t^{E+1}$ vanishes only at the
+boundary. For $E=2$ use the invariant $I=c_1^3/c_2^2$ of
+$h=c_1t^2+c_2t^3+\cdots$. To compare, denote the interior
+coordinates by $X,X',Y,Z,Z'$ as before and put
+\[
+ A=X+X',\quad C=Z+Z',\quad L=X^2 Z+X'^2Z',\quad q_0=XZ+X'Z'.
+\]
+The interior coefficients from Section~\ref{sec:adjacent} are
+\[
+ c_1=\frac{YZCA}{Z'XX'},\qquad
+ c_2=\frac{YZCL}{Z'^2 X^2 X'^2}.
+\]
+At the boundary the second summand has first coordinate
+$L/q_0$ and third coordinate $q_0^2/L$. Thus
+\[
+ B_0=Y(XX'C/q_0)^2,\qquad C_0=Y^2 A^2ZZ'/L,\qquad
+ c_{1,\mathrm{bd}}=q_0 C_0/p_1,\qquad c_{2,\mathrm{bd}}=C_0/B_0.
+\]
+Using $p_1=YL$ gives
+\[
+ \frac{I_{\mathrm{bd}}}{I_{\mathrm{int}}}
+       =\frac{(XX'C)^3}{A q_0 L^2}\ne1
+\]
+by algebraic independence, for instance by the order at $X=0$.
+
+\begin{lemma}\label{zero:stabilizer}
+In the local action over $K$, the stabilizer of any boundary
+sheet acts transitively on each interior critical row of
+unordered sheets.
+\end{lemma}
+\begin{proof}
+Recall the elementary local calculation for a critical row
+$h=a_1t^E+a_2t^{E+1}+\cdots$ with $a_1a_2\ne0$.
+After the tame change $h=z_0^{E-1}$ put $T=t/z_0$.
+With $\ord(z_0)=1$, one has $\ord(T)=-1/E$ and
+\[
+       T^E+(a_2/a_1^2)T=1/(a_1 z_0)+O(1).
+\]
+Indeed $z_0 T^{E+1}=T/a_1+O(1)$ and all higher terms
+are integral after division by $z_0^E$. An integral correction
+by Hensel's lemma and a constant scaling give
+$w^E+w=\lambda/z_0$ with $\lambda\in k'^*$. This generates
+the full degree $E$ extension over the tame base by the
+valuation of $w$. Over $K$ the resulting field is Galois of
+degree $E(E-1)$, with translations $w\mapsto w+\alpha$
+and scalings $(z_0,w)\mapsto(\zeta z_0,\zeta^{-1}w)$
+for $\alpha\in\F_E$, $\zeta\in\F_E^*$. On the $E$ interior
+sheets this is the affine action. Indeed a sheet stabilizer
+has order $E-1$ and is a complement to the translations.
+All complements are conjugate, since a generator with nontrivial
+multiplier fixes an affine point, and for $E=2$ the complement
+is trivial.
+
+The image in this group of the stabilizer of a boundary sheet
+has index dividing $E$. It therefore surjects onto the
+multiplier group. Its intersection with the translations is
+stable under all nonzero scalars, so is either the full
+translation group or trivial. In the second case the stabilizer
+fixes an interior sheet, forcing the two degree $E$ fields to
+agree. This was excluded above.
+\end{proof}
+
+\subsection{Joining the global orbits}
+Work on the unordered sheets. In the local action just studied
+there are at most $E/2$ interior critical rows, each of size
+$E$. The stabilizer of any sheet outside their union is
+transitive on each of them, by Lemma~\ref{zero:stabilizer}
+or unramified lifting. All ordered pairs of distinct sheets
+in each row have the same global orbit, by uniqueness at the
+generic diagonal of $Y=Y'$. Transport by $S$ gives the same
+statements for the next critical divisor.
+
+Use the overlap argument of~\cite{short} on these two actions.
+Choose one row $A$ from the first and one $B$ from the second,
+translating them by global monodromy so they share a sheet $p$.
+If their global ordered-pair orbits differed then every row
+of either action would meet every row of the other in at
+most one sheet. Since $E/2<E$, there are $a\in A$ outside
+the second union and $b\in B$ outside the first. The second
+action takes $(a,p)$ to $(a,b)$ and the first takes $(a,b)$
+to $(p,b)$, a contradiction. Thus $S$ preserves the resulting
+orbit on pairs of unordered sheets.
+
+On returning to ordered secants the lifts of this orbit form
+a transitive set under the two independent reversals. The
+operation $S$ commutes with both, hence $S^2$ fixes each lift.
+The lift coalescing on $Y=Y'$ is also fixed by $D^3$ by
+uniqueness. As $\gcd(2(3j+\nu),3)=1$, it is fixed by $D$.
+This proves Theorem~\ref{zero:boundary}.

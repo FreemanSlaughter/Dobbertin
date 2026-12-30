@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries Smaller fields for quadratic lifts\par}
+\vspace{5pt}
+{\large\color{teal}An independent check of six even dimensions from 32 to 42\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+In dimensions $3$ through $8$, $16$ through $21$ and
+$32,34,36,38,40,42$, the APN powers are precisely the standard
+powers up to Frobenius rotation and inversion when defined.
+\end{theorem}
+
+These dimensions have been reported previously. The present
+computation gives a separate verification with no smaller-field
+classification assumed. We take positive exponents modulo
+$2^n-1$ and send zero to zero. The standard list starts with
+$1+2^i$ and $1-2^i+2^{2i}$ for $1\le i<n$, $\gcd(i,n)=1$.
+For odd $n=2k+1$ it also includes
+\[
+ 2^k+3,\quad 2^k+2^j-1,\quad -1,\qquad
+ j=\begin{cases} k/2& k\text{ even},\\(3k+1)/2& k\text{ odd}.\end{cases}
+\]
+For $5\mid n$ add $(2^n-1)/(2^{n/5}-1)-2$. We use the classical
+APN family theorems for the positive cases. For background see
+\href{https://doi.org/10.1109/TIT.2022.3147060}{Budaghyan et al.}
+
+Scaling reduces APN for a power to injectivity of the derivative
+$D_d(x)=x^d+(x+1)^d$ on pairs $\{x,x+1\}$. This condition
+passes to every subfield. Rotation of an exponent doubles it
+modulo the group order and merely squares the output. Inverting a
+permutation exchanges the coordinates of its graph, preserving
+the APN condition that no four distinct graph points sum to zero.
+
+\paragraph{Direct tests.}
+In dimensions $3$ through $8$, \texttt{audit.py} tests every
+exponent directly. In dimensions $16\le m\le21$,
+\texttt{bases.cpp} visits all exponents from $1$ through $2^m-1$,
+testing the least rotation of each orbit. In each test the inputs
+are the polynomial words whose constant bit is zero, one per pair.
+The program stops at the first repeated derivative value. It uses
+a power table for the residue of $X$ modulo a binary polynomial,
+checking that the first return to one is at the full group order.
+Consequently this table accounts for every nonzero word and the
+quotient is a field. For a surviving exponent $e$ the program
+retains the complete derivative image.
+
+The small dimensions $3,4,5,6,7,8$ give respectively
+$1,1,5,1,11,3$ classes under rotation. For the six larger base
+dimensions the table gives the number of APN classes, the count of
+lifts checked in dimension $2m$, the number requiring separate
+exclusion and the final APN counts. The column $p$ gives the binary
+polynomial tail in $X^m+p(X)$ with the constant bit first.
+\begin{center}
+\begin{tabular}{rrrrrrrr}
+\toprule
+$m$ & $p$ & $c$ & Base classes & Lifts & Extra & Classes in $2m$ & Powers in $2m$\\
+\midrule
+16 &45&7 & 7&   229376&7&15&480\\
+17 & 9&7 &35&   764575&3&15&510\\
+18 &39&2 & 5&   466560&5&11&396\\
+19 &39&2 &39&  3407859&3&17&646\\
+20 & 9&3 & 8&  3947520&7&16&640\\
+21 & 5&11&27&  6144012&2&11&462\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Exhausting the lifts.}
+Let $q=2^m$, $M=q-1$, $N=q+1$. An APN exponent $d$ on
+$\F_{q^2}$ must have $\gcd(d,MN)=3$. Indeed restriction to
+$\F_4$ forces $3\mid d$, while each nontrivial $d$th root of
+unity gives a distinct zero of $D_d$ by prescribing $x/(x+1)$.
+The residues $e=d\bmod M$ and $t=d\bmod N$ determine $d$.
+By rotating we can take $e$ to be one of the recorded base
+representatives. Multiplication by $q$ fixes $e$ and negates $t$.
+Thus it suffices to use $1\le t\le q/2$ and
+$\gcd(t,N)=3$ for odd $m$, $\gcd(t,N)=1$ for even $m$.
+For every such lift we use
+\[
+             d=e+M((e-t)/2\bmod N)
+\]
+with division modulo $N$. The count per row is
+$\varphi(N/3)/2$ or $\varphi(N)/2$, respectively.
+
+The conjugate-pair test of Report II uses a root $\gamma$ of
+$Z^2+cZ+1$ of order $N$ with the value of $c$ in the table.
+The program verifies this order by the recurrence
+\[
+ C_j=\gamma^j+\gamma^{-j},\qquad
+ C_0=0,\quad C_1=c,\quad C_{j+1}=cC_j+C_{j-1},
+\]
+checking that the first positive index with $C_j=0$ is $N$.
+This works since the roots are reciprocal and the only square
+root of one in characteristic two is one. For $0<j<N$ take
+$x=\gamma^j/C_j$. Then $x^q=x+1$ and
+\[
+                 D_d(x)=C_{jt}/C_j^e .
+\]
+Every hit in the recorded image of $D_e$ gives a disjoint
+subfield pair. The program uses all odd $j\le255$ or stops
+earlier on a hit.
+
+\paragraph{Checking the remainder.}
+The sieve accounts for $14\,959\,902$ entries, leaving the
+standard rotation classes and $27$ further exponents.
+For each of the latter, \texttt{witnesses.txt} supplies
+$m,d,x,y$ in decimal, using the least rotation of $d$.
+An extension word $a+2^m b$ denotes the field element
+$a+b\gamma$ in the indicated polynomial coordinates.
+The separate checker \texttt{audit.py} verifies the orders of
+$X$ and $\gamma$ by powering with all prime divisors of $M$ and
+$N$. It checks $x+y\notin\{0,1\}$ and $D_d(x)=D_d(y)$ by
+direct powering. It also verifies both lists of rotation classes
+against the family formulas. This proves the theorem.
+
+The optional search \texttt{find.cpp} precomputes $(\gamma+v)^d$
+for $v\in\F_q$ by writing $\gamma^j=r_j+s_j\gamma$ for
+$1\le j<N$. Here $s_j=C_j/c$, $r_j=s_{j-1}$, and
+$v=r_j/s_j$ takes all $q$ values, since two identical ratios
+would give a nontrivial power of $\gamma$ in $\F_q^*$.
+The program tries inputs $x=u(\gamma+v)$ for several nonzero
+$u$, so $x+1=u(\gamma+v+1/u)$. Hash table matches supply the
+witnesses. Only the direct checks are needed for the proof.
+\end{document}

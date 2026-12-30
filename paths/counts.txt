@@ -1,0 +1,9 @@
+Distinct signed odd parts: 946540
+Passing with odd linear coefficient: 491541
+Additional successes from inversion: 0
+0 980970
+1 6280
+2 660
+3 1364
+4 2366
+5 2268

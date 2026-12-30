@@ -1,0 +1,211 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vv}{\mathbf v}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries A contracted intersection in order four\par}
+\vspace{5pt}
+{\large\color{teal}The isolated point in the tied comparison\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\section{A criterion for a contracted intersection}
+Let $u>0$ be odd, $S=2^{u/4}$ and $m=2^u$.
+We use the regular collision space and the geometric pair orbits
+of the ordered secant map of \emph{Periods of secant components}
+in the accompanying repository. Stability means the existence of a
+geometric component preserved by the one-step shift.
+
+\begin{theorem}\label{point}
+The ratio
+\[
+                 R=\frac{1-S^2+S^3}{1-S+S^3}
+\]
+and its inverse are stable.
+\end{theorem}
+This gives a second proof at the formal point $(0,1,-1,1)$ in
+the order-four comparison list. Its actual profile has $R-1$
+reducing to $S$ modulo two, as in the companion \texttt{planes} paper. At the critical intersection used below the
+ordered secant map has a positive dimensional fiber. We test its
+divided difference by varying two target parameters.
+
+\begin{lemma}\label{contract}
+Suppose in completed local coordinates over an algebraically
+closed field the map has form
+\[
+ (\vv,U,V,x)\longmapsto(\vv,U,V,H).
+\]
+Here $U,V$ vanish at the center and $\vv$ denotes carried parameters.
+Let $\tau$ be the increment of $x$ in the fiber square and put
+$F=(H(x+\tau)-H(x))/\tau$ at fixed parameters. Suppose
+$H_x$ is a unit times the product of two distinct local parameters
+up to associates (each cuts out a smooth irreducible divisor),
+both vanishing at the center. Suppose further that
+\begin{enumerate}
+\item modulo $V$, $H$ belongs to $(U^d)$ and $H_x$ is $U^d$
+times a unit, for some $d\ge1$,
+\item at $U=V=0$, the function $H_V$ varies with $x$ at fixed
+$\vv$.
+\end{enumerate}
+Then $F$ is irreducible.
+\end{lemma}
+\begin{proof}
+Modulo $V$ the series $F$ is $U^d$ times a unit, as is seen by
+putting $\tau=0$ after division by $U^d$. Therefore in any proper
+factorization, each factor modulo $V$ is a positive power of $U$
+times a unit. This gives $F\in(U,V)^2$. But modulo $(U,V)$,
+$F_V$ is the divided difference of a nonconstant series, so does
+not vanish. This is a contradiction.
+\end{proof}
+
+We recall the geometric implication, as in the two-coefficient
+criterion of the companion \texttt{cross} paper. The completed
+fiber square has equation $\tau F=0$. The unique off-diagonal
+branch $F=0$ is generically on the regular locus of the map on
+both sides. Indeed $F$ cannot be associated to either critical
+parameter from the first side by reduction at $\tau=0$, and
+interchanging the two sides preserves the branch. Thus it gives
+a dominating geometric pair component since the map is étale
+where the Jacobian is invertible. The branch meets the diagonal
+over both critical divisors. Any other component coalescing
+generically on either divisor would have to supply an
+off-diagonal branch in this completion by faithful flatness.
+Reversal is excluded when the two summands at the center differ.
+This uses no local finiteness at the center.
+
+\section{Eight coordinates}
+Work with pairs $X_i$ of raw entries of the two summands,
+indexed with $X_{i+4}=X_i^m$. All operations on pairs are
+entrywise and $\Sigma$ adds their two entries.
+The target coordinates are
+\[
+ q_i=\Sigma(X_i X_{i+3}/X_{i+1}),\qquad
+ p_i=\Sigma(X_i X_{i+3}/X_{i+2}),\qquad 0\le i<4.
+\]
+The $S$ indexing permutes rows and raises them to Frobenius powers.
+This is a universal homeomorphism compatible with addition, so it
+preserves geometric components and incidences. The raw torus maps
+étale to the image torus, since the exponent matrix of the $q$
+list has odd determinant. We may calculate in completions at
+chosen lifts. The slopes are $X_{i+1}/X_{i+2}$. The Jacobian
+is triangular in row blocks, with each block determinant a unit
+times the difference of the two slopes in that row.
+
+Take a general center with $X_2$ proportional to $X_1$ and
+$X_3$ proportional to $X_2$. The two identity critical divisors
+in rows zero and one are smooth there, and the other two rows
+are regular. Introduce the target coordinates
+\[
+ k=q_0/p_0,\quad \lambda=q_1/p_1,\quad
+ \sigma=p_0/\lambda,\quad \gamma=p_3/(k^{m+1}\lambda),
+\]
+\[
+  U=1+\frac{kq_1}{\sigma^m},\qquad
+  V=1+\frac{\lambda q_2}{\gamma^m},\qquad
+  C=\frac{q_3\sigma^m}{k^{m+1}\lambda\gamma^{m+1}},\qquad
+  H=C+\frac{p_2\sigma^m}{k\gamma^{m+1}} .
+\]
+These are invertible changes where all sums are nonzero, as
+they are generically here. Write
+\[
+ X_0=\sigma A,\qquad X_1=\gamma B,\qquad
+ X_2=k\gamma B(1+e),\qquad X_3=\lambda X_2(1+l),\qquad
+ W=A^m,\quad Z=B^m .
+\]
+Direct substitution gives the eight equations
+\begin{align*}
+ &\Sigma A(1+l)=1, && \Sigma A(1+l)e=0,\\
+ &\Sigma W/(1+e)=1+U, &&\Sigma Wl/((1+e)(1+l))=0,\\
+ &\Sigma B(1+e)^{m+1}(1+l)=1, &&\Sigma Z/(1+l)=1+V,\\
+ &\Sigma BZ(1+e)^{m+1}(1+l)/W=C,
+ &&H=\Sigma (BZ/W)(1+e)\big((1+l)(1+e)^m+1\big).
+\end{align*}
+Each $\Sigma$ acts on its entire summand. At the center
+$e=l=0$, $U=V=0$, $A=(x,x+1)$, $B=(b,b+1)$, with $x,b$
+independent. In fact these pairs with independent nonzero
+$k,\lambda,\sigma,\gamma$ describe the general center.
+
+Keep $k,\lambda,\sigma,\gamma,C,U,V$ fixed to first order and
+let $x=A_1$ be the last source coordinate, with the entries
+numbered one and two. To verify this choice, fix also $x$.
+The first variation of $e$ pairs to zero with $A,W$ by the
+two equations involving $e$ in the first two rows. These pairs
+are independent. The variation of $l$ pairs to zero with
+$W,Z$, which are also independent. Thus $A$ is fixed, and
+$B$ is fixed by the rows $1,Z/W$. These are independent
+since $Z$ and $W$ are. This proves invertibility. In the new
+coordinates $H_x$ is a unit times
+$(e_1+e_2)(l_1+l_2)$ by the Jacobian.
+
+\section{The two variations}
+At $U=V=0$ the equations have $e=l=0$ identically. Indeed one
+can take $A=(x,x+1)$, $B=(b,b+1)$ and solve
+$C=\Sigma BZ/W$ for $b$ by the nonzero derivative
+$\Sigma Z/W$. Uniqueness in the complete local ring gives the
+claim. On the slice $V=0$ we therefore have $e,l=O(U)$, with
+the order notation denoting divisibility in the full series
+ring including carried parameters.
+The equations imply
+\[
+ \quad U=\Sigma W\left(l^m+\frac e{1+e}\right),\qquad
+ 0=\Sigma Z\left((1+l)^m(1+e)^{m(m+1)}
+                      +\frac1{1+l}\right).
+\]
+If $l=O(U^j)$ for $1\le j<m$, the second identity and the
+equation involving $Wl$ imply $\Sigma Zl,\Sigma Wl=O(U^{j+1})$,
+so $l=O(U^{j+1})$. Hence $l=O(U^m)$.
+Working modulo $U^{m+1}$, we now get
+\[
+ \Sigma Z(l+e^m)=\Sigma W(l+e^m)=0 .
+\]
+For the second equality use also the $m$th power of
+$\Sigma A(1+l)e=0$. Thus $l=e^m$ modulo $U^{m+1}$ and
+$H=O(U^{m+1})$. The linear coefficient of $e$ in $U$ pairs
+to zero with $A$ and to one with $W$ at the center. Its two
+entries therefore differ, as $\Sigma A=1$. Thus the displayed
+Jacobian formula gives $H_x=U^{m+1}$ times a unit on this slice.
+
+It remains to see that $H_V$ varies along the contracted curve.
+At $U=V=0$ write $X=x^m$, $Y=b^m$. Differentiating gives
+$\Sigma Wl_V=0$, $\Sigma Zl_V=1$, so
+$l_V=(X+1,X)/(X+Y)$. Consequently
+\[
+ C=\frac{b(X+Y)+(Y+1)X}{X(X+1)},\quad
+ H_V=\Sigma (BZ/W) l_V
+   =\frac{C(X^2+Y)+Y(Y+1)}{(X+Y)^2}=:\varphi .
+\]
+The implicit equation for $b$ makes it a series in $X$ at
+fixed $C$, with $db/dX=\varphi$. For $m>2$, the coefficient
+of the squared increment of $X$ in $\varphi$ is
+$(C+1)Y(Y+1)/(X+Y)^4$, nonzero at the general center.
+For $m=2$ the coefficient is instead
+\[
+ \frac{C+1}{(X+Y)^4}
+ \left(Y(Y+1)+(X+Y)^2\varphi^2\right).
+\]
+It is again nonzero since
+\[
+ (X+Y)\varphi+b(b+1)
+   =\frac{b^3+X^2+b(b+1)X}{X(X+1)} .
+\]
+This proves nonconstancy in $x$ as well.
+
+Lemma~\ref{contract} gives the unique common coalescing orbit.
+The shift by $u$ carries the row-one divisor to the row-zero
+divisor, and the fourth shift power is squaring and preserves
+both. Since $u$ is odd, the common orbit is shift-stable. The
+image-torus lifting result gives Theorem~\ref{point}, including
+the inverse by interchange of the two lists.
+\end{document}

@@ -1,0 +1,181 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A sharper count using the prime above two}\label{sec:sharper}
+
+\begin{theorem}\label{thm:sharper}
+In the setting of Theorem~\ref{density}, the number of distinct
+ratios missed by Theorem~\ref{test} with strongly connected graph
+is $O_\ell(B^4)$. Including disconnected graphs, the bound is
+\[
+                         O_\ell(B^4+B^{2d}),
+\]
+where $d$ is the largest proper divisor of $\ell$.
+For prime $\ell$ and for $\ell=4$ this is $O_\ell(B^4)$.
+Counting presentations, the bounds including disconnected graphs are
+\[
+\begin{array}{c|ccc}
+\ell & 3 & 4 & \ell\ge5 \\ \hline
+\text{bound} & O(B^4) & O(B^4\log(2B)) &
+ O_\ell\bigl(B^\ell(1+[2\mid\ell]\log(2B))\bigr).
+\end{array}
+\]
+Here the bracket denotes an indicator. The disconnected graphs
+alone attain the order of the distinct-ratio bound for composite
+$\ell$ and of the presentation bound for every $\ell\ge4$.
+\end{theorem}
+
+\begin{proof}
+Use the generating set in the nonvanishing argument of the previous
+section. In particular, when the steps in shortest nonempty returns
+generate a proper subgroup, use just the comparison $i=0,j=1$.
+As before, count distinct ratios of height at most $D\ge2$, allowing
+all integral presentations in the definition of height but retaining
+only ratios that admit the prescribed odd constant terms.
+
+\paragraph{Truncating the path data.}
+For a strongly connected graph let $t$ be the least integer such
+that the steps with $L_d\le t$ generate $\zm/\ell$.
+Here and below a missing step has infinite length.
+The coefficients $a_d$ of $R-1$ have numerators and denominators
+of size $O_\ell(D^\ell)$ by Cramer's rule. Thus
+$t=O_\ell(\log(2D))$. A shortest link has length at most
+$(\ell-1)t$, since the generating steps alone allow a simple path.
+A shortest nonempty return has length at most $\ell t$ by repeating
+one step. We may discard all steps longer than $\ell t$ without
+changing any shortest path, including ties. For fixed $t$ there
+are therefore $O_\ell((1+t)^\ell)$ relevant patterns of lengths.
+By~\eqref{plane} each produces only $O_\ell(1)$ affine planes
+of possible failures in the variable $Y=1/(R-1)$.
+
+\paragraph{Packing with a divisibility condition.}
+Work in $\qq_2(\theta)$, using a root of $T^\ell-2$ and the
+valuation $\nu$ normalized by $\nu(\theta)=1$. Eisenstein's
+criterion gives degree $\ell$ and
+\[
+    \nu\left(\sum_{i=0}^{\ell-1}z_i\theta^i\right)
+      =\min_i\bigl(\ell\vtt(z_i)+i\bigr)
+\]
+because finite term valuations are distinct modulo $\ell$.
+Write $\OO_2$ for its valuation ring. Put
+\[
+       s=\nu(R-1)=\min_d L_d,\qquad
+       M=\min\{t,\lfloor\ell\log_2 D\rfloor\}.
+\]
+These are fixed within a truncated pattern. Each $Y$ has an
+integral presentation $U/V$ of size at most $2D$, obtained
+from a height-minimizing presentation of $R$. Since
+$\nu(Y)=-s$ we have $\nu(V)\ge s$.
+
+Suppose that on a subset of one plane all cross products
+$UV'-U'V$ have valuation at least $a$, where $0\le a\le M$
+is integral. Then the subset has size
+\begin{equation}\label{eq:dyadicpacking}
+                     O_\ell(D^4 2^{-2a/\ell}).
+\end{equation}
+In fact every coefficient of the cross product in the power
+basis is divisible by $2^{\lfloor a/\ell\rfloor}$ and has
+absolute value $O_\ell(D^2)$. Use the proof of
+Lemma~\ref{packing} with $\ell$ distinct odd primes of sizes
+between $K D^2/2^{\lfloor a/\ell\rfloor}$ and a fixed multiple
+depending on $\ell$ of this lower endpoint. Each is at least
+$KD$, so their product exceeds the absolute norm of every
+denominator for $K=K(\ell)$ large enough. At each prime the
+reduction is injective on the subset with invertible denominator,
+since the prime times $2^{\lfloor a/\ell\rfloor}$ exceeds
+the coefficient bound. Each prime contributes at most its square
+by the dimension of the plane. This proves~\eqref{eq:dyadicpacking}.
+
+\paragraph{Saving on each plane.}
+If $s\ge t/\ell$ or $s\ge M$, the cross products have valuation
+at least $a=\min(s,M)\ge M/\ell$ by the denominator divisibility.
+This gives $O_\ell(D^4 2^{-2M/\ell^2})$ points per plane.
+
+Suppose instead that $s<t/\ell$ and $s<M$. The steps with
+$L_d<t$ generate a proper subgroup $h\zm/\ell$, with
+$h>1$ dividing $\ell$, by the definition of $t$.
+A shortest return has length at most $\ell s<t$, so all steps
+in every such return belong to this subgroup. We use just the
+comparison $0,1$. Hence each exceptional plane has direction
+$A(\theta)^{-1}\langle 1,\theta\rangle_{\qq}$ by~\eqref{plane}.
+
+Set $F=\qq_2(\theta^h)$, whose nonzero elements have valuations
+divisible by $h$ by the power basis formula. Keeping only the
+terms of $R-1$ with indices divisible by $h$ gives $E\in F$
+with $\nu(E)=s$ and $\nu(R-1-E)\ge t$. In particular $h\mid s$.
+Consequently
+\[
+            Z=\theta^sY\in\OO_2,\qquad
+            Z-\theta^s/E\in\theta^{M-s}\OO_2,\qquad
+            \theta^s/E\in F .
+\]
+On one plane the possible $Z$ occupy at most
+$2^{\lceil(M-s)/\ell\rceil}$ residue classes modulo
+$\theta^{M-s}\OO_2$. To see this, fix one such point $Z_0$.
+The differences $Z-Z_0$ lie in the $\qq_2$-span of
+$\alpha,\theta\alpha$ for $\alpha=\theta^s/A(\theta)$.
+Rescale each basis vector separately by a power of two to put
+its valuation in $[0,\ell-1]$. These valuations are distinct
+modulo $\ell$ and differ by one up to sign modulo $h$.
+Thus one of the rescaled vectors, say $\beta_2$, has valuation
+outside $h\zm$. Write $Z-Z_0=b_1\beta_1+b_2\beta_2$.
+Both coefficients are in $\zm_2$ by integrality and distinctness
+of the two term valuations modulo $\ell$.
+
+If two $b_1$ coefficients agree modulo
+$2^{\lceil(M-s)/\ell\rceil}$, their contribution to $Z-Z'$
+vanishes modulo $\theta^{M-s}\OO_2$. The remaining contribution
+$(b_2-b_2')\beta_2$ must also vanish there. Otherwise it has
+valuation less than $M-s$ outside $h\zm$, yet is congruent to
+an element of $F$ at this precision. This proves the residue bound.
+Within each residue class,
+\[
+ \nu(UV'-U'V)=\nu(V)+\nu(V')+\nu(Z-Z')-s\ge M .
+\]
+Applying~\eqref{eq:dyadicpacking} with $a=M$ and multiplying by
+the number of classes gives $O_\ell(D^4 2^{-M/\ell})$ points.
+Thus in both cases the weaker saving $2^{-2M/\ell^2}$ suffices.
+
+\paragraph{Summation.}
+For $t\le\lfloor\ell\log_2 D\rfloor$ the series
+$\sum_{t\ge1}(1+t)^\ell 2^{-2t/\ell^2}$ converges.
+Above this cutoff the saving is $O_\ell(D^{-2/\ell})$
+and there are only $O_\ell((\log(2D))^{\ell+1})$ planes.
+This gives $O_\ell(D^4)$ distinct ratios for strongly connected
+graphs. The disconnected contribution remains $O_\ell(D^{2d})$
+by Lemma~\ref{packing}. The dyadic presentation sum from the
+preceding section is now
+\[
+       O_\ell\left(
+       B^\ell\sum_{D\le 2B}\bigl(D^{4-\ell}+D^{2d-\ell}\bigr)
+       \right),
+\]
+where $D$ runs through powers of two. This gives the stated bounds.
+
+\paragraph{Lower bounds from disconnected graphs.}
+Put $g=\ell/d$ and use the subfield $\qq(\theta^g)$ of degree
+$d$. Every ratio in it has all its supported steps divisible by
+$g$. Within this subfield, pairs of size at most $D$ with odd
+constant terms and unequal entries represent
+$\asymp_\ell D^{2d}$ distinct ratios. Indeed the last packing
+argument of the preceding section works in dimension $d$,
+including $d=1$: at most $O_\ell(\delta^d D^{2d})$ pairs have
+subfield height at most $\delta D$, and the multiplicity for
+larger heights is bounded for fixed $\delta>0$. This gives the
+distinct-ratio lower bound.
+
+For even $\ell$, choose a fixed sufficiently small $\delta$
+and use the subfield height shells $(\delta D,D]$ for a
+geometric progression of $D$ with ratio greater than $1/\delta$,
+ending below $B/(4\ell)$. Each shell provides
+$\gg_\ell D^{2d}$ ratios with an odd presentation of size at
+most $D$. Multiply that presentation by any integral element
+of the full field with odd constant term and coefficients of
+absolute value at most $B/(2\ell D)$. The resulting coefficients
+are bounded by $B$ and both constants remain odd.
+Distinct multipliers give distinct presentations. Each shell
+therefore contributes $\gg_\ell D^{2d}(B/D)^\ell=B^\ell$
+up to a constant factor, since $2d=\ell$. The shells are
+disjoint and there are $\gg_\ell\log B$ of them.
+For odd $\ell\ge5$ the single ratio $3$ already gives
+$\gg_\ell B^\ell$ presentations by taking $P=3Q$.
+This proves all the lower bounds.
+\end{proof}

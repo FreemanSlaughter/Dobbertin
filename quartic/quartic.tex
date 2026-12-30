@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries Classification of fixed quartic ratios\par}
+\vspace{5pt}
+{\large\color{teal}Joining the branches along a contracted curve\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\section{Result}
+Let $\theta=2^{1/4}$, let $P,Q\in\mathbb Z[X]$ have degree
+below four and odd constant terms, and suppose
+$R=P(\theta)/Q(\theta)$ is irrational. Call $R$ stable when
+the regular collision variety has a geometric component
+preserved by the one-step shift, as in \cite{periods}.
+We use the image torus there, so that stability does not
+depend on the choice of presentation. Interchanging the two
+lists replaces $R$ by $1/R$ without changing stability.
+
+\begin{theorem}\label{main}
+The ratio $R$ is stable exactly when neither $R$ nor $1/R$
+is on this list:
+\[
+\begin{array}{ll}
+ 1+\theta^j,\qquad 1-\theta^j+\theta^{2j}\qquad
+                  & j>0,\quad 4\nmid j,\\[2pt]
+ 1+3\theta^2,\qquad 1+\theta-\theta^2.&
+\end{array}
+\]
+These are the Gold, Kasami, Welch and Niho exceptions.
+\end{theorem}
+
+For a stable ratio let $H_1=\max(\|P\|_1,\|Q\|_1)$, using
+the sum of absolute coefficients, and put $\rho=2^{[4^{-1}]_n}$
+where the inverse is taken modulo $n$ in $[0,n-1]$.
+By the fixed point estimate in \cite{paths}, for odd $n\ge5$
+such that
+\[
+         2^{n/2}>5+3^{30}(2H_1)^8(4H_1+14)^8
+\]
+and $Q(\rho)$ is a unit modulo $2^n-1$, the power of exponent
+$P(\rho)/Q(\rho)$ modulo $2^n-1$ fails APN.
+This is a statement about a fixed formula in varying dimension.
+The bound depends on the formula. It does not settle
+Dobbertin's conjecture for arbitrary exponents.
+
+The proof combines the comparison list \cite{orderfour} with
+the companion arguments \cite{planes,ties,scaled}. Section~2
+changes the step length to make a short return visible.
+Section~3 settles the remaining common line of the two planes.
+Two nearby critical divisors can give separate branches in a
+local calculation. Comparing two different points in the same
+contracted fiber proves that the branches belong to a single
+geometric component. Section~4 assembles the classification.
+
+\input{smaller}
+\input{contracted}
+
+\section{Assembly of the proof}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First consider the indicated exceptions. In all sufficiently
+large odd prime dimensions the denominator is a unit. Indeed
+the odd nonzero norm of $Q(\theta)$ is fixed and each prime
+dividing $2^n-1$ has order $n$ for the base two, hence exceeds
+$n$. Apply the same argument to the numerator. Evaluating at
+$\rho$ is legitimate since $\rho^4=2$ modulo $2^n-1$.
+For the first two families the index is $j/4\bmod n$,
+nonzero for primes $n>j$. Multiplying the Welch expression by
+$2^{(n-1)/2}$ gives $2^{(n-1)/2}+3$. The Niho expression
+multiplied by $\rho^{-2}$ gives $2^{(n-1)/2}+\rho^{-1}-1$,
+the usual Niho formula as in \cite{scaled}.
+The classical APN results and invariance under inversion
+therefore exclude stability by the stated fixed point estimate.
+
+For the converse, if the expansion of $R$ uses only even
+indices, apply the quadratic theorem \cite{quadratic} in
+$\theta^2=\sqrt2$. Indeed the even parts of $P,Q$ give the
+same ratio with odd constant terms. A stable component in order
+two yields one in order four by the product argument of
+\cite{lines}: use the two copies on even and odd rows, which
+the shift interchanges with a quadratic shift on wrapping.
+The quadratic exceptions give exactly the even indices above
+and the Welch entry.
+
+Otherwise take $S,m,h,B,C$ as in Section~2. The case $h<1$
+is proved there. For $h=1$ invert if needed to make $B>1$.
+The comparison and the translated tests of \cite{orderfour}
+give stability unless the following list applies, with all
+coordinates dyadic:
+\[
+              K=\frac{1-S}{R-1}=r+sS+tS^2+v/S.
+\]
+When $C>1$, either $s=t=0$ or $r=-1,s=0$.
+The conormal argument of \cite{planes} gives stability except
+on their common line $K=-1+v/S$, and there only for $v=1$
+or $v=(mT-1)/(T-1)$, $T=[v-1]\ge2$.
+Here $v$ is an odd integer, as in \cite{planes}.
+The first is Gold. The second is covered by Theorem~\ref{contracted}
+and independently by the specialization in \cite{twostep},
+since $v=m+(m-1)/(T-1)>m$.
+
+When $C=1$, the formal list in order $(s,t,r,v)$ is
+\[
+ (1,t,-1,1),\quad (1,0,-1,v),\quad
+ (0,1,0,v),\quad (0,1,-1,1).
+\]
+The first is settled by the first variation in \cite{ties}
+unless $t=0$, which lies in the second. For the latter we
+have $R^{-1}=1+(S^2-S)/v$, with $[v]=1$. The scaled theorem
+\cite{scaled} leaves just $v=1$ or $(u,v)=(1,-1)$, giving
+Kasami and Niho. For the third entry $K=S^2+v/S$ forces
+$[v]=1$ since its least term has negative valuation and the
+least term of $R-1$ is at position zero or one. Now $R-1$
+reduces to $S+S^2$ modulo two, violating $B>1$.
+For the fourth entry it reduces to $S$, violating $C=1$.
+Both formulas also have direct proofs in \cite{ties}.
+This accounts for the entire comparison list.
+\end{proof}
+
+\begin{theorem}
+In each fixed order $\ell\ge2$, the number of distinct
+irrational ratios without a stable component, having a
+presentation with odd constant terms and absolute coefficients
+at most $B$, is $O_{\ell,\varepsilon}(B^{1+\varepsilon})$
+for every $\varepsilon>0$. For $2\le\ell\le5$ the bound
+is $O(\log(2B))$.
+\end{theorem}
+\begin{proof}
+Use the connected estimate and the disconnected reduction of
+\cite{lines}. The only previously larger exponent came from
+a reduction to order four. In that case Theorem~\ref{main}
+leaves $O(\log(2B))$ possibilities, since the valuation
+of $R-1$ for the indexed exceptions is $j$ in units of
+$\nu(\theta)=1$, also after inversion. The norm of $P-Q$
+is a nonzero integer of absolute value at most $(8B)^4$,
+divisible by $2^j$, and $Q$ has odd norm. Apply the same
+valuation argument to the quadratic, cubic and fifth-order
+lists \cite{quadratic,cubic,fifth}. This proves both bounds.
+\end{proof}
+
+\begin{thebibliography}{99}
+\newcommand{\repo}[2]{F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/#1}{#2}.}
+\bibitem{periods}\repo{periods}{Periods of secant components}
+\bibitem{paths}\repo{paths}{Fixed-order density and the short-return criterion}
+\bibitem{cross}\repo{cross}{A two-coefficient test in arbitrary order}
+\bibitem{lines}\repo{lines}{Exceptional lines in arbitrary order}
+\bibitem{orderfour}\repo{orderfour}{The order-four comparison failures}
+\bibitem{planes}\repo{planes}{Conormals at two quartic divisors}
+\bibitem{ties}\repo{ties}{The tied direct and triple paths in order four}
+\bibitem{scaled}\repo{scaled}{Scaled Kasami differences}
+\bibitem{quadratic}\repo{quadratic}{Shift stability for quadratic ratios}
+\bibitem{cubic}\repo{cubic}{Classification of fixed cubic ratios}
+\bibitem{twostep}\repo{twostep}{Two shifts in an APN ratio}
+\bibitem{fifth}\repo{fifth}{Classification in order five}
+\end{thebibliography}
+\end{document}

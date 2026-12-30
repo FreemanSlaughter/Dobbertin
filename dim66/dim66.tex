@@ -1,0 +1,213 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries APN powers in dimension 66\par}
+\vspace{5pt}
+{\large\color{teal}An exhaustive calculation from the three maximal proper subfields\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+The APN powers of $\F_{2^{66}}$ are exactly the Frobenius rotations of
+\[
+                 2^i+1,\qquad 2^{2i}-2^i+1,
+                 \qquad 1\le i<66,\quad \gcd(i,66)=1.
+\]
+These give $19$ rotation classes, comprising $1254$ residues modulo
+$2^{66}-1$.
+\end{theorem}
+
+We take exponents to be positive and send zero to zero. The classical
+Gold and Kasami theorems give the positive cases. For background on
+the APN families see
+\href{https://doi.org/10.1109/TIT.2022.3147060}{Budaghyan et al.}
+The exclusion is computer assisted. All smaller dimensions used in the
+calculation are checked in the accompanying programs, including a
+recalculation in the previously reported dimension $33$.
+
+For the monomial $x^d$, scaling reduces the APN condition to injectivity
+of $D_d(x)=(x+1)^d+x^d$ on pairs $\{x,x+1\}$.
+Restriction to every subfield must preserve this property.
+For a field of size $Q$, a necessary condition is $g=\gcd(d,Q-1)\le3$.
+Indeed, each of the $g-1$ nontrivial $g$th roots of unity gives a
+distinct derivative zero by specifying $x/(x+1)$. In odd dimension
+the condition forces $g=1$. In even dimension restriction to $\F_4$
+forces $3\mid d$, so $g=3$.
+Multiplying an exponent by two preserves APN. For a permutation
+its inverse is also APN whenever it is APN, since inversion interchanges
+the two coordinates on the graph and APN means that four distinct
+graph points never sum to zero.
+
+\section{The three smaller fields}
+\paragraph{Dimensions 6 and 22.}
+The program \texttt{small.cpp} tests the derivative directly on one
+exponent per rotation class. For dimension $22$ it first restricts to
+dimension $11$, which it also checks directly. It uses polynomial
+moduli $X^6+X+1$, $X^{11}+X^2+1$ and $X^{22}+X+1$,
+checking that $X$ has full multiplicative order in each quotient.
+For each exponent tested it takes every even polynomial word $x$,
+meaning that the constant bit is zero, until a derivative value
+repeats or all pairs are exhausted. It checks the resulting lists for
+dimensions $6$ and $22$ against Gold and Kasami.
+
+\paragraph{Dimension 33.}
+Set
+\[
+ q=2^{33},\quad M=q-1=HR,\quad H=7P,\quad
+ P=599479,\quad R=2047=23\cdot89.
+\]
+The factors $7,23,89,P$ are distinct primes.
+Restriction to degrees $3$ and $11$ gives $3$ and $253$ admissible
+residues by direct enumeration, with the former set equal to $\{3,5,6\}$
+modulo $7$. The exponent must also be a unit modulo $P$.
+These conditions leave $455\,003\,802$ residues modulo $M$.
+
+Normalize the residue $a$ modulo $H$ under doubling and inversion.
+There are $3(P-1)/33=54\,498$ rotation classes because $2$ has order
+$33$ modulo $P$. Exactly two are fixed by inversion. In fact, if
+$a^2$ is a power of two, the odd order of doubling gives a unique
+rotation squaring to one. Its residue modulo $7$ has to be $-1$ and
+its residue modulo $P$ is either sign. Thus we take $27\,250$ rows
+up to both operations. All $253$ possible residues $b$ modulo $R$
+are retained in every row, even where inversion causes duplication.
+Every eligible exponent occurs up to the two operations.
+
+The program \texttt{base33.cpp} uses the subgroup search from the
+dimension $35$ calculation with the factors changed. Put
+$\alpha=X$ modulo $X^{33}+X^6+X^4+X+1$. The program checks
+$\alpha^M=1$ and $\alpha^{M/p}\ne1$ for every prime $p\mid M$.
+Consequently the powers of $\alpha$ account for all nonzero words
+and the quotient is a field. For $1\le i<H$ with $P\nmid i$ use
+\[
+ w_i=\alpha^{Ri},\qquad x_i=\frac{w_i}{1+w_i},\qquad
+ \alpha^{L(i)}=1+w_i .
+\]
+There are $63\,581$ representatives under doubling and negation on
+the indices. For $d\equiv a\pmod H$ the derivative at $x_i$ is
+$\alpha^{L(ai)-dL(i)}$, so its exponent modulo $H$ is fixed across
+a row. Group these exponents after multiplying by selected powers
+of two $2^{u_i}$. For two agreeing modulo $H$ solve
+\[
+ b\left(2^{u_i}L(i)-2^{u_j}L(j)\right)
+       \equiv 2^{u_i}L(ai)-2^{u_j}L(aj)\pmod R.
+\]
+This supplies candidate collisions at $x_i$ and $x_j^{2^{u_j-u_i}}$,
+where the shift is taken modulo $33$.
+
+For outstanding entries outside the standard families the program
+tries $x=\alpha^{2j+1}$ for $0\le j<200000$, looking for two
+conjugate derivative values by a hash table. In both searches
+each exclusion is checked anew by powering in the field,
+requiring $x+y\notin\{0,1\}$ and $D_d(x)=D_d(y)$.
+A missed match in a search therefore cannot certify a false exclusion.
+The counts are
+\[
+\begin{array}{lr}
+\toprule
+\text{Entries} & 6\,894\,250\\
+\text{Subgroup collisions} & 6\,893\,465\\
+\text{Further direct collisions} & 763\\
+\text{Remaining entries} &22\\
+\bottomrule
+\end{array}
+\]
+Under doubling and inversion the $22$ entries generate exactly the
+$43$ rotation classes of Gold and Kasami with $\gcd(i,33)=1$,
+Welch $2^{16}+3$, Niho $2^{16}+2^8-1$, the inverse $-1$, and
+the inverses of these exponents.
+
+\section{Counting the quadratic lifts}
+Set $N=q+1$. A residue $d$ modulo $MN$ is determined by
+$e=d\bmod M$ and $t=d\bmod N$. We may normalize $e$ under rotation.
+Then multiplying $d$ by $q$ fixes $e$ and changes the sign of $t$.
+Inversion is not needed in dimension $66$.
+
+For $k=3$ and $11$, $2^k-1$ divides $M$ and $2^k+1$ divides $N$.
+Consequently restriction to dimension $2k$ requires
+\[
+ t\bmod (2^k+1)\in
+ \{a\bmod(2^k+1)\mid a\text{ is APN in dimension }2k,\quad
+                              a\equiv e\pmod{2^k-1}\}.
+\]
+The program \texttt{rows.py} computes these sets and combines them
+modulo $L=\operatorname{lcm}(9,2049)=6147$.
+Of the $43$ rotation classes in degree $33$, exactly $19$ admit any
+lifts. Each of the $19$ can be represented by $e=2^i+1$ or
+$e=2^{2i}-2^i+1$ for $1\le i\le16$ and $\gcd(i,33)=1$.
+For each there are four residues $\pm r,\pm s$ modulo $L$, with
+$0<r<s<L/2$. Retain $t\equiv r,s\pmod L$. This gives
+\[
+             19\cdot 2\cdot N/L = 53\,101\,922
+\]
+tests. Here $N=9\cdot67\cdot683\cdot20857$ and $N/L=67\cdot20857$.
+The check $\gcd(t,N)=3$ eliminates $795\,074$ entries.
+
+Each row of \texttt{rows.txt} gives the family code ($1$ for Gold and
+$2$ for Kasami), $i,e,r,s$ and the unique expected $t$.
+The expected values are computed from the standard families in
+dimension $66$ independently of the exclusions. The program also
+checks that the full set of their rotations equals those families.
+To recover the exponent use
+\[
+             d=e+M\left((e-t)/2\bmod N\right)
+\]
+with division in the residue ring.
+
+\section{Testing all remaining lifts}
+The following conjugate-pair test is the one used in Report II.
+Let $\gamma$ generate the group of order $N$ in $\F_{q^2}^*$ and set
+$C_j=\gamma^j+\gamma^{-j}\in\F_q$. For $0<j<N$, the element
+$x=\gamma^j/C_j$ satisfies $x^q=x+1$. Its derivative is
+\[
+                 D_d(x)=C_{jt}/C_j^e\in\F_q.
+\]
+A hit in the subfield derivative image $D_e(\F_q)$ excludes $d$,
+since the subfield pair is disjoint from $\{x,x+1\}$.
+
+\paragraph{Computing the values.}
+The program \texttt{lift66.cpp} chooses $c=C_1$ by the recurrence
+$C_0=0$, $C_1=c$, $C_{a+b}=C_aC_b+C_{a-b}$.
+For any $c\ne0$ the two roots of $X^2+cX+1$ are reciprocal
+and yield this recurrence. Testing $C_N=0$ and $C_{N/p}\ne0$ for
+each prime $p\mid N$ therefore proves that these roots have order $N$.
+In particular $C_j\ne0$ throughout the probe range.
+For $t$ in each arithmetic progression the sequence $C_t$ is generated
+using coefficient $C_L$. For a fixed $t$ the successive values $C_{jt}$
+use coefficient $C_t$.
+
+\paragraph{Subfield membership.}
+Write a field element $y$ in binary coordinates
+$\big(h(y^{2^j})\big)_{0\le j<33}$, with $h$ a binary linear form
+chosen by the program and the coordinate map checked to have rank $33$.
+Squaring rotates the word. Also $h(1)=1$ by invertibility, so the
+parity of the word is $\Tr_{\F_q/\F_2}(y)$.
+For Gold $e=2^i+1$ the derivative image is exactly the trace-one
+hyperplane, because $x^{2^i}+x$ has kernel $\F_2$ and trace zero.
+
+For Kasami the program uses a subset of the derivative image.
+It takes even words $0\le x<2^{24}$ in polynomial coordinates and
+computes $D_e(x)$ by ordinary powering. In the rotating coordinates
+it stores each rotation of the output whose five low bits have value
+one. Discarding these fixed bits gives an exact address in a table
+of $2^{28}$ bits. Queries choose such a rotation if one exists.
+A positive answer is conclusive because the full derivative image
+is closed under squaring. A missing entry never causes an exclusion.
+
+The probe loop uses $j=1,2,\dots,4096$ at most, stopping as soon
+as just one lift remains. A row passes only if this lift is the expected
+one. The program checks all $19$ rows. Together the derivative tests
+exclude $52\,306\,829$ entries, leaving the $19$ standard lifts.
+This proves the theorem.
+\end{document}

@@ -1,0 +1,139 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A trace criterion for the Dobbertin derivative image}
+Let $s=2^a$ for $a\ge1$, $q=s^5$ and
+\[
+       E=1+s+s^2+s^3+s^4-2,\qquad
+       D_E(x)=x^E+(x+1)^E,\qquad I_E=D_E(\F_q).
+\]
+For $z\in\F_q$ let $X,Y,Z,R,S$ be its five elementary symmetric
+functions over $\F_s$, with conjugates counted with multiplicity.
+Thus
+\[
+ \prod_{i=0}^4 (T+z^{s^i})=T^5+XT^4+YT^3+ZT^2+RT+S.
+\]
+Put
+\[
+ L=1+Y+XZ+Z^2,\qquad C=1+Y+XZ+X^2(R+XS).
+\]
+\begin{theorem}\label{thm:image}
+The value $1$ belongs to $I_E$. For every $z\ne1$,
+\[
+ \boxed{\quad z\in I_E \iff
+  \operatorname{Tr}_{\F_s/\F_2}\left(
+      \frac{R+XS+(XS)^2+LC}{1+X^2C}
+                  \right)=0.\quad}
+\]
+The denominator is nonzero, including when $X=0$.
+\end{theorem}
+\begin{proof}
+The denominator is $\prod_i(1+X z^{s^i})$. Vanishing would give
+$z\in\F_s$ and hence $X=z$ and $z^2=1$, which was excluded.
+We prove the criterion for the input $z^2$, which is equivalent since
+$I_E$ is invariant under squaring.
+
+Use the classical Dobbertin APN theorem on the quadratic extension,
+with exponent
+\[
+                  E'=1+s^2+s^4+s^6+s^8-2.
+\]
+On $\F_q$ this restricts to $E$ modulo $q-1$. For $x$ with
+$x^q+x=0$ or $1$, the value $D_{E'}(x)$ belongs to $\F_q$.
+The $2q$ inputs give $q$ pairs and APN makes the values on these
+pairs distinct. Thus $D_{E'}(x)=z^2$ for precisely one such pair.
+Its inputs are both in $\F_q$ exactly when $z^2\in I_E$.
+The pair $\{0,1\}$ gives $1$, so in the remaining argument
+$x$ and $x+1$ are nonzero.
+
+\paragraph{Five reciprocal pairs.}
+For $0\le i<5$ put $x_i=x^{s^{2i}}$, $z_i=z^{s^{2i}}$ and define
+$\alpha,\beta\in\F_{s^2}^*$ by
+\[
+     \alpha^2=\prod_i x_i,\qquad \beta^2=\prod_i(1+x_i).
+\]
+These are square roots of norms to $\F_{s^2}$. Since
+$D_{E'}(x_i)=z_i^2$, we have
+\[
+ z_i=\frac{\alpha}{x_i}+\frac{\beta}{1+x_i},
+ \qquad h_i=\alpha\frac{x_i+1}{x_i},\qquad
+ \bar h_i=\beta\frac{x_i}{x_i+1}.
+\]
+Write $u=\alpha+\beta$, $p=\alpha\beta$. Then
+$h_i\bar h_i=p$ and $h_i+\bar h_i=z_i+u$.
+A bar interchanges the reciprocal lists and swaps
+$\alpha,\beta$. It need not denote a field automorphism.
+
+Let $A,B$ be the first two elementary symmetric functions of the
+$h_i$, and $\bar A,\bar B$ those of the $\bar h_i$. Since
+$\prod_i h_i=\alpha p^2$, reciprocity gives
+\[
+ f(V)=\prod_i(V+h_i)
+    =V^5+A V^4+B V^3+\alpha\bar B V^2
+                    +\alpha p\bar A V+\alpha p^2.
+\]
+Evaluating at $\alpha$ gives $f(\alpha)=\alpha^3$, hence
+\begin{equation}\label{eq:norm}
+                B+\bar B=1+u^2+\alpha A+\beta\bar A .
+\end{equation}
+
+\paragraph{Symmetric equations.}
+Write $r_j$ for the $j$th elementary symmetric function of the $z_i+u$.
+The $z_i$ list runs through all five conjugates since $2$ is
+coprime to $5$. Comparing coefficients in
+\[
+ \frac{f(V) f(p/V)}{\alpha p^2}
+    =\prod_i\big(V+p/V+z_i+u\big)
+\]
+gives
+\begin{align*}
+ r_1&=A+\bar A=X+u,\\
+ r_2&=B+\bar B+A\bar A+p=Y,\\
+ r_3&=(A+\alpha)\bar B+(\bar A+\beta)B=Z+uY,\\
+ r_4&=B\bar B+\beta A B+\alpha\bar A\bar B
+           +p(\alpha\bar A+\beta A)+pY=R+u^2Y+u^4,\\
+ r_5&=\alpha\bar B^2+\beta B^2
+               +p(\alpha\bar A^2+\beta A^2)+p^2u\\
+     &=S+uR+u^2 Z+u^3Y+u^4X+u^5 .
+\end{align*}
+
+\paragraph{The trace bit.}
+Put $w=A+\alpha$ and $H=B+\alpha w+u^2$, and use bars for the
+corresponding expressions with the two lists interchanged.
+The equations for $r_1,r_2$ and \eqref{eq:norm} give
+\[
+       w+\bar w=X,\qquad w\bar w=1+Y+uX,
+          \qquad H+\bar H=1.
+\]
+The equation for $r_3$ now gives $XH=Z+w+u$.
+Set $T=H^2+H$ and $V=\alpha+uH$. Then
+\[
+             X^2T=L+u^2,\qquad p=V^2+uV+u^2T.
+\]
+Substitute $A=w+\alpha$, $B=H+\alpha w+u^2$ and their barred
+expressions in the last two symmetric equations. Using
+$w+\bar w=X$, $w\bar w=1+Y+uX$ gives
+\[
+ r_4=T+XV+X^2p+Xu^3+u^2+u^4,\qquad
+ r_5=uT+V+X^2pu+u^5.
+\]
+Consequently $r_5+ur_4$ gives $(1+Xu)V=S+u^2 Z+u^3$.
+Using this in $r_4$ after substituting for $p$ yields
+\[
+          X^2 V^2=R+XS+T+Z^2 u^2+u^4 .
+\]
+Multiply by $1+X^2 u^2$ and substitute the square of
+$(1+Xu)V=S+u^2 Z+u^3$. The terms of degree six in $u$ cancel,
+leaving, by $X^2T=L+u^2$,
+\[
+           T=R+XS+(XS)^2+u^2 C,\qquad
+           (1+X^2 C)T=R+XS+(XS)^2+LC.
+\]
+These operations need no division by $X$ or by $1+Xu$.
+
+Finally let $\epsilon=x^q+x\in\F_2$. With subscripts modulo five
+we have $x_i^s=x_{i+3}+\epsilon$. If $\epsilon=0$ the $s$th power
+preserves each list up to permutation and fixes $\alpha,\beta$.
+If $\epsilon=1$ it interchanges the lists and $\alpha,\beta$.
+Thus $H^s+H=\epsilon$ since $H+\bar H=1$.
+The trace of $T=H^2+H$ from $\F_s$ to $\F_2$ telescopes to
+$H^s+H$. This proves the criterion.
+\end{proof}

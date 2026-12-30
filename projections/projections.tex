@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries APN powers in eleven quadratic extensions\par}
+\vspace{5pt}
+{\large\color{teal}A matrix criterion for Kasami images and tests on subgroups\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+For each $m$ in the table below, an APN power on $\mathbb F_{2^{2m}}$
+whose restriction to $\mathbb F_{2^m}$ is Gold or Kasami up to
+rotation is itself Gold or Kasami up to rotation.
+\end{theorem}
+
+This is a computer-assisted implication. To obtain the classification
+of all exponents in a given row, use the classification in the
+indicated base degree. Every $m$ here is even and prime to five,
+so Gold and Kasami are the only standard families in both degrees.
+Positive cases follow from the classical APN theorems, see
+\href{https://doi.org/10.1109/TIT.2022.3147060}{Budaghyan et al.}
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+Base $m$ & $2m$ & Base classes & After projections & Final classes & Powers\\
+\midrule
+32 & 64 & 15 & 46 & 31 & 1984\\
+34 & 68 & 15 & 46 & 31 & 2108\\
+36 & 72 & 11 & 34 & 23 & 1656\\
+38 & 76 & 17 & 52 & 35 & 2660\\
+42 & 84 & 11 & 34 & 23 & 1932\\
+46 & 92 & 21 & 64 & 43 & 3956\\
+48 & 96 & 15 & 46 & 31 & 2976\\
+54 & 108 & 17 & 52 & 35 & 3780\\
+62 & 124 & 29 & 88 & 59 & 7316\\
+66 & 132 & 19 & 58 & 39 & 5148\\
+78 & 156 & 23 & 70 & 47 & 7332\\
+\midrule
+ & &193&590&397&40848\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Projections of the exponent}
+Write $q=2^m$, $M=q-1$, $N=q+1$, $e=d\bmod M$, $t=d\bmod N$.
+Use positive powers with $0^d=0$. By scaling, the APN property
+means $D_d(x)=x^d+(x+1)^d$ is injective on pairs $\{x,x+1\}$.
+It passes to the subfield. The exponent has $\gcd(d,MN)=3$,
+since it must be divisible by three on restriction to
+$\mathbb F_4$ and each nonidentity $d$th root of unity gives a
+zero of $D_d$ via $x/(x+1)$. As $3\mid M$ this requires
+$\gcd(t,N)=1$. The residues $e,t$ determine $d$ by the Chinese
+remainder theorem. Multiplication by $q$ fixes $e$ and negates $t$.
+
+Write $s=2^k$ with $1\le k<m/2$ coprime to $m$. We normalize
+$e$ to $s+1$ or $s^2-s+1$, omitting the second at $k=1$.
+Indeed, replacing $k$ by $m-k$ gives a rotation, and both lists
+contain the cube. The audit checks the normalized orbits against
+the full family generators. In these dimensions each base orbit
+has size $m$, so after fixing $e$ the remaining freedom is the
+sign of $t$.
+
+For each $H>1$ dividing $N$, take a generator $w$ of order $H$
+and put $C_j=w^j+w^{-j}$. If $H\nmid j$, then $C_j\ne0$ and
+$x=w^j/C_j$ satisfies $x^q=x+1$. The conjugate-pair test of
+Report II gives
+\[
+       D_d(x)=C_{jt}/C_j^e\notin I_e=D_e(\mathbb F_q).
+\]
+Membership would give a second pair in the subfield.
+This test depends only on $t\bmod H$ up to sign. It can
+exclude every lift of that residue at once.
+
+For Gold $e=s+1$, $D_e(x)=1+x+x^s$, so $I_e$ consists exactly
+of elements of absolute trace $m\bmod2$. This follows from
+the two-element kernel and trace zero of $x^s+x$.
+For Kasami we give an exact image test valid also for odd $m$.
+
+\input{membership}
+
+\paragraph{A polynomial version.}
+For $a=1+b\ne0$, set $Z=y^{1/s}$ in the equation $L(y)=0$.
+When $Z\ne0$, division by $aZ$ gives
+\[
+          Y^{s+1}+Y+a^{-2}=0,\qquad Y=Z^{s-1}/a .
+\]
+This change of variables permutes nonzero elements.
+Consequently the odd-nullity bit in the matrix criterion equals
+the indicator of exactly one rational root of this polynomial,
+since the nullity lies in $\{0,1,2\}$.
+
+\section{The finite check}
+The program \texttt{fields.py} supplies irreducible polynomials
+$X^m+f$ with $\deg f<8$ and factors $N$ into coprime prime powers.
+It tests the $2^m$th power of $X$ and coprimality with
+$X^{2^j}-X$ for every proper divisor $j$ of $m$.
+The field arithmetic in \texttt{split.cpp} uses binary polynomial
+products and two reductions by $X^m=f$. It chooses $c$ so that
+a root $\gamma$ of $X^2+cX+1$ has order $N$. This is verified
+by $C_N=0$ and $C_{N/p}\ne0$ for every prime $p\mid N$
+with $C_1=c$, using $C_{i+j}=C_i C_j+C_{i-j}$.
+The audit also checks the order by direct powering in the quadratic
+algebra. For order $H$, use $w=\gamma^{N/H}$.
+
+\paragraph{One factor at a time.}
+For each prime power $h$ in the factorization, start with
+all units $t\bmod h$ between $1$ and $(h-1)/2$. Test all odd
+$j\le\min(255,(h-1)/2)$ with $H=h$. Let $R_h$ denote the
+surviving list. Process the factors in decreasing order.
+The first running list is $R_h$ for the largest $h$.
+Given the running list modulo $P$ and the next factor $h$,
+combine every pair $u,v$ from that list and $R_h$ via
+\[
+       t=u+P\big((\pm v-u)P^{-1}\bmod h\big).
+\]
+Keep the smaller of $t$ and $Ph-t$, and test the resulting
+list with $H=Ph$ for all odd $j\le191$.
+Both choices of sign are essential. They exhaust the two
+relative orientations after identifying a simultaneous sign.
+Induction therefore retains every possible APN lift.
+For example in degree $156$, $N$ has nine prime-power factors,
+the largest only $21841$. For $k=5$ on the Kasami row the
+running list has size two after every stage.
+
+\paragraph{Results before the last exclusion.}
+For every Kasami row the final list consists of
+$s^2-s+1$ and $s^2+s+1$. For each Gold row the list is
+$\{1,s,s-1,s+1\}$, with duplicates removed and $7$ added at
+$k=1$. The accompanying \texttt{census.log} gives every
+intermediate count and every final residue. A count triple
+$h/r/l$ records the factor, the size of $R_h$, and the size of
+the running list.
+
+\paragraph{The extra Gold lifts.}
+Apply the collision in Report II, section on lifting Gold exponents.
+For $t=s$ multiply the exponent by $2$, and for $t=1$ with
+$k>1$ multiply it by $2^{m-k+1}$. Checking modulo $M$ and $N$
+gives in either case
+\[
+       d'=q+1+B,\qquad B=2^j,\quad
+       j=k+1\ \text{or}\ m-k+1,\qquad 0<j<m .
+\]
+Take $v\in\mathbb F_q$ with $v^B\ne v$ and choose $x$ satisfying
+\[
+ x^q+x=\frac{v^B+v^2}{v^B+v}.
+\]
+Such $v$ exists since the Frobenius power is nonidentity,
+and the relative trace onto $\mathbb F_q$ is surjective.
+Writing $z=x^q+x$, expansion gives
+\[
+ D_{d'}(x)=x^B+x^2+1+z(x^B+x+1)=D_{d'}(x+v).
+\]
+The pairs are disjoint since $v\notin\{0,1\}$. This excludes
+exactly $193$ entries, including the $t=2$ entry for the cube.
+
+\paragraph{Identifying every remaining lift.}
+For the Gold restriction, $s+1$ and $s-1$ correspond to
+$1+s$ and $q+s$. For the Kasami restriction, the two lifts are
+represented by $s^2-s+1$ and $s^2-qs+1$. The second in each
+case is a rotation of the family with index $m-k$.
+Both $k$ and $m-k$ are coprime to $2m$.
+At $k=1$, $t=7$ gives $5-2q$, the rotated Kasami exponent
+of index $m-1$. The audit recovers every residue
+$d=e+M((e-t)/2\bmod N)$ and checks equality after rotation
+with the complete standard set. This proves the implication.
+\end{document}

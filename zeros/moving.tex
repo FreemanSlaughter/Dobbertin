@@ -1,0 +1,224 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Two vanishing weights}
+\label{sec:pure}
+\begin{theorem}\label{zero:pure}
+Let $\nu\in\{1,2\}$ and let $d$ be a positive power of two,
+including one. For a positive odd integer $p$ and a nonzero
+odd integer $q$ coprime to $p$, the ratio
+\[
+                            1+\frac{dp}{q}\theta^\nu
+\]
+is stable if and only if $(p,q)\ne(1,1)$.
+This also classifies the inverse ratios.
+\end{theorem}
+
+These are precisely the irrational ratios with two vanishing
+weights, up to inversion. Indeed the two weights must be one of
+$x,y$ and one of $r,w$. By inversion arrange $r=0$. Then
+$(R-1)^{-1}$ is a single monomial, giving the stated form
+since the coefficients of $R$ are two-adically integral.
+
+For $(p,q)=(1,1)$ this is a Gold formula, hence unstable by
+the fixed point estimate and the Gold theorem in arbitrarily
+large prime dimensions. For $(p,q)=(1,-1)$ stability follows
+from the single-run endpoint of~\cite{signed}. We prove the
+remaining cases in turn.
+
+\paragraph{Odd numerator part greater than one.}
+Suppose $p>1$. Use $Q=q$, $P=q+dp\theta^\nu$.
+The two lists generate the full power-basis lattice, since it
+contains $q$ and a power of two times $p$ and is closed under
+multiplication by $\theta$. Each critical divisor $D_i=dp\theta^{i+\nu}$
+has components indexed by the value of the character $D_i/p$
+in $\mu_p$. The shift takes a component of row one to that
+of row zero with the same label. Fix a nontrivial
+$\zeta\in\mu_p$ and use both label pairs $(1,\zeta),(\zeta,1)$.
+
+For $\nu=1$, $q_1$ and $q_2$ at an intersection are determined
+by these two labels, respectively, by taking unique roots of
+powers of two and raising to $q$. Exactly one equals one.
+The remaining $q_0$ is nonconstant. The forward direct link
+compares $q_0$ with $q_1^d$ and the reverse indirect link
+compares $q_1$ with $q_2^d$. Both inequalities hold, and the
+extra condition $z_2\ne q_0^{2d}$ holds by comparison of
+weights $1$ and $q/p$. For $\nu=2$ use $q_2,q_0$ instead
+as the two determined entries, leaving $q_1$ nonconstant.
+The forward indirect link compares $q_0$ with $q_2^d$
+and has extra condition $z_2\ne q_1^{2d}$ by the same two
+weights. The reverse direct link compares $q_1$ with $q_0^{2d}$.
+In both cases $m=eh$, both $S$ coefficients are nonzero
+and one $V$ coefficient is nonzero. Proposition~\ref{zero:full}
+applies. The two edges imply that the square of the shift
+fixes the orbit at label one. Its cube fixes that orbit as well
+by uniqueness at the identity divisor. This proves stability.
+
+\subsection{A four-point construction for numerator one}
+Suppose $|q|=s\ge3$. We adapt the paired-curve construction
+of~\cite{fermat} to a cycle of three variables. Put
+$E=2^\nu d^3$. For a point of the parameter torus write
+$X=t_0$, $Y=t_\nu^d$, $Z=t_{2\nu}^{d^2}$ with
+$t_{i+3}=t_i^2$. The coordinate lists of four points must satisfy
+\begin{equation}\label{zero:collision}
+  \sum X^q=\sum Y^q=\sum Z^q=
+  \sum X^q Y=\sum Y^q Z=\sum Z^q X^E=0 .
+\end{equation}
+Indeed the resulting rows are precisely those of the two
+lists after permutation and powers of two. The parameter
+torus and the image torus agree as before. Taking these powers
+of two preserves the underlying geometric component problem.
+
+Choose $\gamma\in\mu_s\setminus\{1\}$ and put
+\[
+ F(w)=w^q+(w+1)^q,\qquad G(w)=w^q+\gamma(w+1)^q,\qquad
+ \mathcal R(w)=\frac{F(w)^{q^3+E}}{G(w)^{q^3}} .
+\]
+\begin{lemma}\label{zero:cycle}
+The geometric monodromy of $\mathcal R$ is doubly transitive.
+\end{lemma}
+\begin{proof}
+The map is separable, since its logarithmic derivative is
+$(1+\gamma)w^{q-1}(w+1)^{q-1}/(FG)$.
+We prove primitivity by ruling out a decomposition
+$\mathcal R=A\circ B$ of degrees $a,b>1$. This suffices by
+L\"uroth's theorem and the intermediate-field interpretation of
+blocks. Locations mentioned below as roots of $F,G$ are finite
+and outside $0,1$. They are simple and disjoint, by considering
+$w/(w+1)$, and number $s-1,s$ respectively.
+
+First take $q=s$. Put $N=s^3+E$, $L=s^3-(s-1)E$.
+At the roots of $F,G$ the signed orders are $N,-s^3$,
+and at infinity the order is $L$. Consider the fiber containing
+infinity. Its indices are $|L|$ once and $T$ repeated $v$ times,
+where $(T,v)=(N,s-1)$ if $L>0$ and $(s^3,s)$ otherwise.
+Here $\gcd(L,T)=\gcd(L,v)=1$ by the formulas and oddness of $s$.
+In particular $b$ cannot divide $|L|$ since it divides the
+total degree $|L|+vT$. The $B$-fiber of infinity must contain
+a point of the other type, and its $A$-image is thus unramified
+in the sense that $A$ has local degree one at $B(\infty)$.
+It follows that $b=|L|+jT$ with $1\le j\le v$.
+Then $a\equiv1\pmod T$ and $a\le v<T$, impossible.
+
+Now let $q=-s$. Write $N=s^3-E$, $L=s^3-(s+1)E$.
+The signed orders at the roots of $F,G$ are $N,-s^3$,
+at $0,1$ they are $sE$ each, and at infinity the order
+is $L$. In fact the factor from clearing denominators is
+$[w(w+1)]^{sE}$. We have
+$\gcd(L,N)=\gcd(L,sE)=\gcd(N,sE)=1$.
+If $N<0$, the degree is $2sE$ and $|L|>sE$.
+Infinity cannot be alone over $B(\infty)$ since
+$\gcd(L,2sE)=1$. A mixed fiber would give $b>|L|$
+by the coprimalities, which is impossible. For $N>0,L<0$
+the fiber of infinity has the two types $|L|,s^3$ with
+multiplicities $1,s$, handled as above.
+
+It remains that $L>0$. Here the degree is $s^4$ and
+$N>sE$. Again the $B$-fiber of infinity must be mixed,
+and we have
+\[
+                b=L+jN+k sE=(j+1)N+(k-1)sE,
+\]
+where $j,k$ count the roots of $F$ and the points of $\{0,1\}$
+in that fiber. Thus $b\ge N>s$. A $B$-fiber in the same
+zero fiber consisting entirely of roots of $F$ is impossible.
+Indeed their common index for $B$ would divide both $b$ and
+$N$, which are coprime since $b\mid s^4$, so this would
+require $b$ distinct roots. Any other $B$-fiber containing
+a root of $F$ must therefore give $b=j'N+k'sE$ with
+$j',k'>0$. Comparison modulo $sE$ gives $j'=j+1$
+since $sE>s$ and the counts are at most $s-1$. Then
+$k'=k-1$, impossible since $k+k'\le2$. Thus all roots of
+$F$ occur in the $B$-fiber of infinity, so
+$b\ge s^4-2sE>s^4/3$. This is impossible since $a$ is
+odd and at least three. This proves primitivity in all cases.
+
+For either sign of $q$, $|L|$ is odd and greater than one.
+Indeed $s^3-(s-1)E=1$ would require $E=s^2+s+1$,
+and equality to $-1$ requires $s=3,E=14$.
+Likewise $s^3-(s+1)E=-1$ requires $E=s^2-s+1$,
+while equality to one is impossible modulo $s+1$.
+At the branch value of infinity all other indices are coprime
+to $L$. When all indices there are odd a power of a tame
+generator gives a single $|L|$-cycle. If any indices are even,
+use the two-closure, the group preserving each orbit on ordered
+pairs. A generator of the tame action on the $|L|$ sheets,
+extended by the identity elsewhere, belongs to this group.
+Indeed the inertia stabilizer of each other sheet has index
+coprime to $L$, so it still surjects on the cyclic action on
+those $|L|$ sheets. Thus every ordered pair sees an actual
+inertia permutation. Here the action on the $|L|$ sheets is
+cyclic because the corresponding local extension is tame.
+
+The two-closure remains primitive. A primitive group containing
+a single cycle with fixed points is doubly transitive, as in
+\cite{fermat}. To recall the argument, enlarge the support to a
+maximal proper subset whose complement has pointwise stabilizer
+transitive on the subset. Two distinct overlapping translates
+must cover the whole set by maximality. Such translates exist
+by primitivity. The subset therefore contains more than half
+the letters, so any two translates meet. Their complements are
+disjoint or equal, hence singletons by primitivity.
+Double transitivity passes back to the original group since
+the ordered-pair orbits are unchanged.
+\end{proof}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{zero:pure}]
+For $\alpha\in\mu_s\setminus\{1\}$ take
+\[
+ \begin{split}
+ X&=(1,\alpha,t,\alpha t),\qquad
+ Z=(1,\gamma,v,\gamma v),\qquad
+ t=\lambda^q,\quad v=\lambda^{-E},\\
+ Y&=(w,w+1,u/t^q,(u+1)/t^q).
+ \end{split}
+\]
+The first, third, fourth and sixth equations
+of~\eqref{zero:collision} are automatic. The other two are
+\[
+             F(u)=\lambda^{q^3}F(w),\qquad
+             G(u)=\lambda^{q^3+E}G(w).
+\]
+Off $u=w$ and the zeros and poles involved, this is an
+irreducible curve. Indeed it is the off-diagonal fiber square
+of $\mathcal R$ by $\gcd(q^3,q^3+E)=1$, which recovers
+$\lambda$ uniquely by Laurent monomials in the two ratios.
+Irreducibility follows from Lemma~\ref{zero:cycle}.
+
+For every $\beta\in\mu_s\setminus\{1\}$ the closure contains
+the points
+\[
+       w=u=1/(1+\beta),\qquad
+       \lambda\in\mu_{|q^3+E|}\setminus\{1\}.
+\]
+Indeed both $F$ values vanish simply and both $G$ values are
+nonzero. The Jacobian in $u,\lambda$ is invertible, so $w$
+is a local parameter and $du/dw=\lambda^{q^3}\ne1$.
+The local branch therefore meets the indicated open.
+Here $|q^3+E|>1$, since $s^3\pm1$ each have a nontrivial
+odd factor. Up to rescaling the three lists, these points are
+\[
+ \begin{split}
+   X&=(1,\alpha,t,\alpha t),\\
+   Y&=(1,\beta,t^{-q},\beta t^{-q}),\\
+   Z&=(1,\gamma,t^{q^2},\gamma t^{q^2}),\qquad
+   t\in\mu_{|q^3+E|}\setminus\{1\}.
+ \end{split}
+\]
+All entries in each list are distinct since $s$ is coprime
+to $q^3+E$. The slopes in these coordinates are $Y,Z,X^E$,
+so all these points belong to the smooth regular collision
+open after normalization by the fourth point.
+Individual list scalings disappear under this normalization.
+For fixed $\alpha,\gamma$ the curve thus puts every choice of
+$\beta,t$ on the same geometric component.
+
+In the new coordinates $D^\nu$ sends
+$(X,Y,Z)$ to $(Y^{1/d},Z^{1/d},X^{E/d})$.
+This permutes the displayed family bijectively, sending $t$ to
+$t^{-q/d}$ and cyclically permuting the three labels with
+power-of-two automorphisms. Applying this transformation to the
+curves allows either other label to vary while fixing the remaining
+two. Thus the whole family lies on one component by smoothness
+at its points. It is preserved under $D^\nu$ and also under
+coordinatewise squaring, which is $D^3$. Coprimality gives
+stability under $D$.
+\end{proof}

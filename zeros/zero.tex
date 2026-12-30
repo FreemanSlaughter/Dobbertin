@@ -1,0 +1,208 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A vanishing weight at a cubic intersection}
+\label{sec:zero}
+We use the cubic notation and the local comparison of~\cite{paths}.
+The characters of the two lists are $P_i,Q_i$, the slope
+characters are $D_i=P_i-Q_i$, and $D$ denotes the shift.
+Write $C_i$ for the reduced identity component of $t^{D_i}=1$
+on the ratio torus, or its inverse image on the ordered secant
+space. A translate means another reduced component of the same
+equation. Put
+\[
+ R=A+B\theta+C\theta^2,\qquad (R-1)^{-1}=r+y\theta+x\theta^2,
+ \qquad w=r+1.
+\]
+For $[z]=2^{v_2(z)}$, $[0]=\infty$, set
+\[
+ u=[A-1],\quad b=[B],\quad c=[C],\quad
+ e=\min(b,2c^2),\quad h=\min(2c,2b^2),\quad m=\min(u,eh).
+\]
+At a general point $t$ of a chosen component of
+$t^{D_0}=t^{D_1}=1$, put $q_i=t^{Q_i}$, $z_i=t^{P_i}$.
+Thus $q_i=z_i$ for $i=0,1$, but $q_2\ne z_2$.
+On the identity component the weights of $q_0,q_1,q_2,z_2$
+are proportional to $x,y,r,w$, respectively.
+
+\paragraph{Local notation.}
+Take the ordered pair $(t,\mathbf1)$ and change the $Q_i$
+entries to $q_i+\delta_i+Y_i,1+Y_i$. Use the three $\delta_i$
+and the change of the $P_2$ sum as carried parameters $\mathbf r$.
+Writing $a_{ij}$ for the entries of multiplication by $R-1$
+in row convention, put
+\[
+  1+V_i=\prod_j
+   \left(\frac{1+(\delta_j+Y_j)/q_j}{1+Y_j}\right)^{a_{ij}},
+  \qquad
+  1+N_i=\prod_j(1+Y_j)^{a_{ij}} .
+\]
+We keep the original $V_i,N_i$ before the unit changes in
+the translated-intersections argument of~\cite{paths}.
+Eliminate $Y_2$ using the last carried parameter, which has
+unit derivative in $Y_2$. The two remaining target coordinates
+are changes of the $P_i$ sums minus $\delta_i$, namely
+\[
+   f_i=\frac{(q_i+\delta_i+Y_i)V_i+(1+q_i+\delta_i)N_i}{1+N_i}
+                  \qquad (i=0,1).
+\]
+With $p=e$ for $i=0$ and $p=h$ for $i=1$, write $j=1-i$.
+Then $V_i,N_i$ are series in $\mathbf r,Y_i^m,Y_j^p$.
+Denote their coefficients at $Y_j^p$ at the center by
+$V_{ij},N_{ij}$ and that of $f_i$ by $S_{ij}$.
+The additive calculation of~\cite{paths} gives
+\[
+    (V_{ij},N_{ij})=L_i(1+M_i,M_i),\qquad S_{ij}=L_i(q_i+M_i).
+\]
+Here the direct weight and the two indirect weights in order
+are $(b,c,2c)$ for $0\to1$ and $(2c,b,2b)$ for $1\to0$.
+For a triple $(d,a,l)$ the rule is
+\[
+\begin{array}{c|c|c}
+   & M_i & \text{condition for } L_i\ne0\\\hline
+ d<al & q_j^d & \text{always}\\
+ d>al & q_2^a & z_2\ne q_j^l\\
+ d=al & z_2^a & q_2\ne q_j^l
+\end{array}
+\]
+where absent edges have infinite weight. These rules are
+valid at zero sums.
+
+\begin{proposition}\label{zero:short}
+On the identity component suppose $m<eh$, exactly one of $x,y$
+is zero, and the other three weights are nonzero. Suppose
+$L_i\ne0$ and $M_i\ne q_i^m$ in both directions.
+Then the ratio is stable.
+\end{proposition}
+\begin{proof}
+Let $i$ be the critical row with $q_i=1$, and let $j=1-i$.
+Use $p$ as above, $p'$ for the reverse weight, so $pp'=eh$.
+In this short case $p,p'\ge2$ since $b=1$ would give $eh=2$.
+At either row $v$ the return coefficients of $(V_v,N_v)$
+are $(1+q_v^{-m},1)$ by the unique shortest return, a direct loop.
+The determinant against its link is
+$L_v q_v^{-m}(M_v+q_v^m)$, a unit. In particular the original
+pair $V_i,N_i$ has independent linear parts in $Y_i^m,Y_j^p$
+even though both $V_i$ and $f_i$ have zero return coefficient.
+
+At the closed fiber $\mathbf r=0$, $f_i=0$ forces $V_i=0$
+since $1+Y_i$ is a unit. For the moving summand ratio $t'$ the
+two $Q_i$ entries agree, hence $(t')^{Q_i}=1$. The character
+$Q_i$ is a rational combination of $D_i,D_j$ with nonzero
+$D_j$ coefficient, since its weight is zero and $R$ is irrational.
+Thus $(t')^{D_j}=1$ on the reduced closed fiber. Indeed after
+clearing denominators a fixed positive power is one, and its
+value at the center is one. Now $V_j=f_j=0$ forces $N_j=0$
+since $q_j\ne1$. Independence at row $j$ leaves a zero-dimensional
+fiber. Thus the completed local map is finite free.
+
+On the first critical divisor $V_i=0$, write $U=N_i$.
+The variables $Y_i^m,Y_j^p$ are series in $\mathbf r,U$ by
+independence. These parameters are formally independent on the
+reduced divisor, since adjoining $Y_i,Y_j$ gives a finite
+extension and the dimensions agree. The output on this divisor is
+\[
+       f_i=\delta_i U/(1+U),\qquad f_j^p=G(\mathbf r,U).
+\]
+In particular $U$ is uniquely recoverable at the generic image,
+where $\delta_i\ne0$. There is one geometric point on this
+divisor above that image. At $V_j=0$ the usual argument of
+\cite{paths} gives one point as well, with
+$f_i^{p'}=J(\mathbf r,f_j)$ and $J_{f_j}\ne0$.
+
+We check that $G_U\ne0$. The $U$ derivative of $Y_j^p$ is the
+partial derivative of $V_i$ in $Y_i^m$ divided by the Jacobian
+determinant of $V_i,N_i$ in $Y_i^m,Y_j^p$. In the numerator
+the unique shortest return still contributes at a moving point.
+In fact the only dependence at this degree comes from
+$((1+\delta_i+Y_i)/(1+Y_i))^{a_{ii}}$ in $1+V_i$.
+Its logarithmic partial derivative in $Y_i^m$ is
+\[
+       \frac{\delta_i^m}
+       {(1+\delta_i+Y_i)^m(1+Y_i)^m}\ne0.
+\]
+Any indirect return has higher weight and gives zero partial
+derivative. In $f_j^p$ only the factor $Y_j^p$ outside
+$V_j^p,N_j^p$ can contribute, since $pp'/m$ and $m$ are even.
+Its coefficient $V_j^p/(1+N_j)^p$ is nonzero generically.
+This proves the claim. If the two branch images agreed, raising
+the equation for $J$ to the power $p$ and substituting $G$
+would give a nonzero $U$ derivative for
+$(\delta_i U/(1+U))^{pp'}$, which is impossible.
+Here substitution in the outer derivative is injective because
+$\mathbf r,U$ are independent and $G_U\ne0$.
+
+Finally the transverse coefficients of degrees $m,m+1$ at
+either generic divisor point are nonzero. Indeed hold the
+other output and the carried parameters fixed. The change
+in the other source variable is a series in the reverse
+weight power of the increment. Thus all its contributions to
+the changes of $V_v,N_v$ have order at least $eh\ge2m$.
+With $a=q_v+\delta_v+Y_v$ and $b'=1+Y_v$ at this moving point,
+the coefficient of degree $m$ in the change of $V_v$ is
+$a^{-m}+(b')^{-m}$. The corresponding numerator contribution
+in the change of $f_v$, on putting over the denominator
+$1+N_v$, is
+\[
+      a\big(a^{-m}+(b')^{-m}\big)
+                         +(a+b')(b')^{-m}
+                  = a^{1-m}+(b')^{1-m}.
+\]
+The coefficient in degree $m+1$ is the coefficient of degree
+$m$ for $V_v$ divided by $1+N_v$. Both are nonzero since
+$a/b'=(t')^{Q_v}$ varies on the single critical divisor by
+irrationality. The distinct branch images, uniqueness of the
+critical point over each generic image and these transverse
+coefficients now give the two supported actions and the orbit
+comparison of the local lemma of~\cite{paths}. The shift
+identifies the two identity divisors in succession, proving
+stability.
+\end{proof}
+
+\begin{proposition}\label{zero:full}
+At any of the above intersections, including translates,
+suppose $m=eh$, $S_{01}S_{10}\ne0$ and at least one of
+$V_{01},V_{10}$ is nonzero. Then the two incident divisors
+have a unique common off-diagonal pair orbit coalescing at their
+generic points. In particular the identity intersection proves
+stability, and the same conclusion holds under the connected-label
+or two-edge conditions of the translated-intersections theorem
+of~\cite{paths} using these relaxed edge tests.
+\end{proposition}
+\begin{proof}
+The leading-monomial proof in the local lemma of~\cite{paths}
+uses just the two $S$ coefficients for finiteness and rank
+$m=eh$. At the divisor $V_i=0$ with $V_{ij}\ne0$ the pole
+comparison there also applies. Indeed keep $f_j$ fixed and
+vary $Y_i$ by an increment. The change of $Y_j$ is a series
+in the $p'$th power of the increment with first coefficient
+$(f_j)_{Y_i^{p'}}/(f_j)_{Y_j}$, where $p'$ is the reverse
+weight. This coefficient has a pole at the center on the
+divisor, since its numerator is a unit and its denominator
+vanishes there but is generically nonzero. Consequently the
+contributions of the change of $Y_j$ to degree $m$ in $V_i,f_i$
+have poles, by the two units $V_{ij},S_{ij}$, and cannot be
+cancelled by the regular direct terms. Degree $m+1$ in $f_i$
+is again nonzero, from the linear change of $Y_i$ multiplying
+$V_i$. This also works for $p'=1$. Thus the transverse action
+is doubly transitive on all $m$ sheets of the completed map.
+
+There is therefore just one global orbit on distinct pairs of
+these local sheets. No two are reverses since the summands
+are distinct at the center. To see that this controls both
+divisors, complete the fiber square at the diagonal point over
+our center. It is the tensor square of the finite completed
+algebra over the completed target. Every dominating component
+containing this diagonal point has a branch in the completion,
+by faithful flatness. The completed algebra is finite free,
+so these branches dominate the completed target. Hence every
+off-diagonal orbit coalescing generically along either divisor
+is the orbit just found, since its closure contains the diagonal
+at the center. Such an orbit exists at each divisor. Indeed
+the map is quasi-finite near the center, and at a generic point
+of either divisor it has noninvertible Jacobian. If the diagonal
+were disjoint from all other dominating components locally, it
+would be open in the fiber square, forcing the map to be
+unramified. Here one may work in the completed map whose fiber
+square is reduced by finite freeness and generic separability.
+The final assertions now follow by the shift argument of
+\cite{paths}.
+\end{proof}

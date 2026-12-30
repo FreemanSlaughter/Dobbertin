@@ -1,0 +1,247 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A deformation at the contracted cubic intersection}
+\label{sec:contracted}
+
+Suppose the four nonzero weights of the cubic test in~\cite{paths} all
+have the same signed odd part. The common critical curve can then
+map to a point. We deform the target while keeping track of
+a fixed set of sheets above that curve.
+
+\begin{theorem}\label{thm:contracted}
+Put $\theta^3=2$ and take positive integers $s,t$ with
+$s+t\equiv0\pmod3$ and $3\nmid s$. For $\zeta=2^l$,
+$l\ge1$, put
+\[
+         P=1+\theta^s+\zeta\theta^t,\qquad
+         Q=1+\theta^s+\theta^t .
+\]
+If $s<2t$, then $P/Q$ and its inverse are stable.
+\end{theorem}
+
+In particular this handles every double failure with all four
+signed odd parts equal and with both link coefficients nonzero.
+Indeed, orient the ratio so that $r>0$ using inversion if necessary.
+Then $w/r=2^l$ for $l\ge1$, and
+\[
+      (R-1)^{-1}=(1+\theta^{a'}+\theta^{b'})/(2^l-1)
+\]
+for integers $a',b'$ congruent to $1,2$ respectively modulo three.
+The smaller of $a',b'$ is negative by the valuation at $\theta$.
+Multiply numerator and denominator of $R$ by
+$\theta^t$ with $t=-\min(a',b')$ to get the displayed form,
+where $s=|a'-b'|$.
+
+For clarity choose the cyclic order $A,B,C$ given by adding
+$s$ modulo three, with $\{A,B\}=\{0,1\}$. Write the rows on the
+parameter torus as
+\[
+ Q_A=u_Au_B^d u_C^a,\qquad
+ Q_B=u_Bu_C^e u_A^b,\qquad
+ Q_C=u_Cu_A^f u_B^c .
+\]
+Here the lowercase letters $a,b,c,d,e,f$ are local
+notation for positive powers of two, allowing one.
+The $P$ rows replace $a,b,c$ by $\zeta a,\zeta b,\zeta c$.
+Put $m=2^{(s+t)/3}$. We have
+\[
+         af=bd=ce=m,\qquad def=2^s,\qquad abc=2^t .
+\]
+If $2s>t$, the path $A\to B$ ties the path via $C$.
+In fact, putting $S=\theta^s,T=\theta^t$, one has
+\[
+        R-1=\frac{(\zeta-1)T(1-ST+T^2-S+S^2-T)}
+                         {\operatorname{Norm}(1+S+T)}.
+\]
+The step by $t$ therefore has length $t$, and the step by $s$
+has length $2t$ for $2s>t$. The two edges via $C$ have
+weights $a,c$. On the identity intersection the ratio of the
+two raw parameters has entries one in rows $A,C$ and a free
+entry in row $B$. Thus $X_C=X_B^c$, making the tied link
+coefficient zero by the cubic table. This proves that nonzero
+link coefficients in the all-equal case require $2s\le t$.
+We prove the theorem on the larger range stated.
+
+\begin{proof}[Proof of Theorem~\ref{thm:contracted}]
+For $s<2t$ the direct return is uniquely shortest, of
+weight $m$. Indeed the constant term of the last expression
+for $R-1$ is proportional by a two-adic unit to $T^3-ST$,
+and its step by $s$ has length $t+2s$ for $2s<t$, is absent
+at equality, and has length $2t$ otherwise. Every return not
+using the constant step has length at least
+$\min(3t,2t+2s)>s+t$. In particular $m\ge2$.
+At a generic point of either of the reduced identity critical
+divisors in rows $A,B$, the transverse degree is $m$ and there
+is a unique off-diagonal geometric pair orbit coalescing there.
+Here only the transverse and local uniqueness steps of
+the local comparison lemma of~\cite{paths} are needed. To see this directly, eliminate
+the two noncritical rows by fixing their sums. In the remaining
+row with fraction $X$ the direct return has coefficients
+$1,X^m$ in the slope products $V,N$ of~\cite[Section~3]{paths},
+and every other return has larger weight. The two first possible
+coefficients of the sum at degrees $m,m+1$ are $X+X^m$ and
+$X(1+X)$, both nonzero. All changes in $V,N$ occur in multiples
+of $m$ by the path argument. The difference polynomial after
+removing the diagonal is therefore irreducible at the generic
+diagonal of the divisor by the same coprime Newton edge as in
+the local comparison lemma of~\cite{paths}. Denote the resulting orbits by
+$\mathcal O_A,\mathcal O_B$.
+
+\paragraph{Coordinates near the curve.}
+Use the chart with $Q$ sums one and work on the raw torus.
+This is harmless for identifying sheets near a fixed lift,
+since the maps from the raw torus onto the image torus and
+from there to the $Q$ list are finite \'etale. Let the two
+raw summands be $u,v$, with ratio $h=u/v$. At the center take
+\[
+ h_A=h_C=1,\quad h_B=z/(1+z),\qquad
+ v_A=v_C=1,\quad v_B=1+z .
+\]
+Here $z$ is transcendental. Both lists of sums are one, and
+the ordered pair has distinct images in the image torus.
+The three initial fractions of the first summand in the $Q$
+list are $z^d,z,z^c$ and in the $P$ list they are
+$z^d,z,z^{\zeta c}$. In particular the third row is noncritical.
+Keep $h_B=z/(1+z)$ and vary
+\[
+             h_C=1+\delta^f U,\qquad h_A=1+\delta V .
+\]
+Write $v_A=1+w_A$, $v_B=(1+z)(1+w_B)$, $v_C=1+w_C$.
+The three equations $Q_i(v)(1+Q_i(h))=1$ solve uniquely for
+the $w_i$ as series vanishing at $\delta=0$.
+The coefficients are polynomials in $U,V$ with rational
+functions of $z$ as coefficients. All identities therefore also
+hold in the completion at a variable nearby value of $z$.
+
+Put $p_*=\min(ef,b)$. The orders of the three $w_i$ are at least
+$1,p_*,f$ respectively. Indeed in the three equations the other
+two variables enter through the powers $d,a$ in the first,
+$e,b$ in the second, and $f,c$ in the third. These bounds are
+preserved by solving each equation for its own variable, since
+\[
+                 d p_*=\min(2^s,m)>1,\qquad
+                 c p_*=\min(mf,bc)>f .
+\]
+The last strict inequality uses $bc/f=2^{(2t-s)/3}>1$.
+The iteration converges because powers one can only lead
+to strictly larger original row indices, so its linear part
+is nilpotent. Comparing first terms gives
+\[
+ \begin{split}
+ w_A&=\delta z^d V+O(\delta^2),\\
+ w_C&=\delta^f\bigl(z^c U+(z^c+z^{df})V^f\bigr)
+                                         +O(\delta^{f+1}).
+ \end{split}
+\]
+For example the third equation has initial change
+$w_C+w_A^f+z^c\delta^f(U+V^f)$.
+
+\paragraph{The scaled map.}
+Write $s_i=P_i(u)+P_i(v)-1$ and introduce scaled target
+coordinates
+\[
+       J_A=s_A/\delta^m,\qquad
+       J_B=s_B/\delta^b,\qquad
+       J_C=s_C/\delta^f .
+\]
+All three extend to series at $\delta=0$. There the map is
+\begin{align*}
+ J_A&=(z^d+z^{ca})U^a+(z^{ca}+z^{dm})V^m,\\
+ J_B&=(z+z^m)V^b,\\
+ J_C&=(z+z^\zeta)^c(U+V^f).
+\end{align*}
+Indeed in row $A$ the difference of the two sums starts with
+$w_C^a+z^d\delta^m U^a$, since each $P_A$ entry is the
+corresponding $Q_A$ entry times the $C$ coordinate to the
+power $(\zeta-1)a$. Row $B$ uses $w_A^b+z\delta^b V^b$.
+In row $C$ the two powers of $v_B$ change only in orders
+greater than $f$, since $cp_*>f$. The other factors contribute
+$\delta^f(z^c+z^{\zeta c})(U+V^f)$ by subtraction of the
+two sums.
+
+For $U+V^f\ne0$ this residual map satisfies
+\[
+ \frac{J_A+J_B^d}{J_C^a}
+   =\left(\frac{z+z^{n}}{(z+z^\zeta)^n}\right)^d,
+          \qquad n=ca/d=2^{(2t-s)/3}>1 .
+\]
+The derivative of the function within parentheses is
+$(z+z^\zeta)^{-n}\ne0$. Thus every such point with $z$
+transcendental has local fiber length precisely $db=m$.
+In fact the last equation determines $z$ to multiplicity $d$,
+then the equation for $J_B$ gives one root of multiplicity
+$b$ for $V$, and $J_C$ determines $U$ linearly. This computation
+also applies if $U=0$ or $V=0$ separately.
+
+\paragraph{Comparing the two specializations.}
+Take independent parameters $z,U,V,\delta$ and set the actual
+target equal to the three sums from this moving source.
+It is generic. The three ratio coordinates are independent,
+and the normalized sum map is generically finite separable
+by the triangular Jacobian. Equivalently the quotient sheet
+problem has a generic source ratio. The normalized target
+is a finite \'etale pullback from the quotient target, which
+does not require connectedness of the new cover. One can also
+multiply all summands by an independent generic point of the
+raw torus. This restores the three free sums and gives the
+original generic target. Throughout, this scaling may be made
+simultaneously in each construction, including each specialization
+at a critical divisor. We suppress these independent variables.
+
+Over $k(z,U,V)[[\delta]]$ impose equality of the three scaled
+sums on a second variable source, completing in the increments
+of its $z,U,V$ from the chosen ones. This is a finite free algebra
+of rank $m$ by the residual length computation. Indeed the
+three equations cut out a zero-dimensional closed fiber, hence
+finiteness follows by completeness, and the complete intersection
+is free over the regular base by the parameter criterion.
+After inverting $\delta$ the resulting $m$ sheets are distinct
+generic sheets of the original problem. To see this, the
+change between the three scaled source coordinates and the ratio
+coordinates is invertible there. The unscaled secant equations
+hold in the finite algebra, and the original Jacobian is
+invertible on the generic fiber. Equivalently, the three
+increment equations have invertible Jacobian at each generic
+solution by the chain rule. All series at such solutions
+converge in the $\delta$-adic valuation as the increments
+are nilpotent modulo $\delta$. Distinct lifts cannot represent
+one image sheet since all have the same reduction at the chosen
+center and the kernel is finite \'etale. Nor are any reversals,
+since the ordered pair at that center is distinct from its reversal.
+
+Now carry out the same construction over $k(z,V)[[U,\delta]]$
+near $U=\delta=0$, allowing the first source to vary with
+$U,\delta$ and the second by its three increments. The closed
+fiber still has length $m$, so this again gives a finite free
+algebra of rank $m$. Over $k(z,V)((U))[[\delta]]$ it is the
+first algebra after coefficient extension. Indeed there is a
+natural map to the algebra of the first construction over this
+ring, by using identical equations in the three increments.
+This substitution is defined by grouping the increment series
+with coefficients in $k(z,V)[[U,\delta]]$ and evaluating the
+increments, which are nilpotent modulo $\delta$ in the target.
+It is surjective since the increments generate that finite
+algebra by Nakayama's lemma, and equal ranks give an isomorphism.
+
+In the opposite order, over $k(z,V)((\delta))[[U]]$,
+set $U=0$. The moving source is a generic point over the
+identity divisor at $A$, since $h_C=1$ and $h_A,h_B$ are
+independent there. The change of source coordinates is invertible,
+and the fiber at this source has length $m$ by the transverse
+degree already proved. Thus all $m$ sheets in the finite algebra
+specialize to this point. For detail, completing the increment
+equations at zero increments after setting $U=0$ and extending
+coefficients to $k(z,V)((\delta))$ gives precisely that local
+factor. The whole algebra has rank $m$.
+
+The idempotent of the generic pair orbit $\mathcal O_A$ is
+therefore one on the algebra of ordered distinct pairs of these
+$m$ sheets over the fraction field of $k(z,V)[[U,\delta]]$,
+since it is one after the latter field extension. It is still
+one after the former extension, so also on all ordered distinct
+pairs of the original rank-$m$ algebra over $k(z,U,V)((\delta))$.
+Interchanging the roles of $U,V$ gives the same assertion for
+$\mathcal O_B$ using $h_A=1$. Consequently
+$\mathcal O_A=\mathcal O_B$. The shift permutes the three
+critical divisors cyclically and preserves their generic diagonal
+incidences. Thus the common orbit is shift-stable, as required.
+\end{proof}

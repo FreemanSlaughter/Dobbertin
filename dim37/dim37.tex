@@ -1,0 +1,133 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries APN powers in dimension 37\par}
+\vspace{5pt}
+{\large\color{teal}Using one subgroup search for 222 exponents at a time\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+All APN monomials over $\mathbb F_{2^{37}}$ belong, up to rotation
+and inversion, to the known families. There are $38$ such classes,
+or $75$ classes if only rotations are identified.
+\end{theorem}
+
+A positive power sends zero to zero, and its exponent on nonzero
+elements is read modulo $2^{37}-1$. For the APN property each
+equation $f(x+a)+f(x)=b$ with $a\ne0$ may have at most two
+solutions. For a power, scaling $x$ by $a$ reduces this to
+injectivity of $D_d(x)=x^d+(1+x)^d$ on the pairs $\{x,x+1\}$.
+Frobenius on the output preserves this property. For a permutation
+it is also preserved by inversion, which exchanges the two
+coordinates of the graph and thus exchanges the input and output
+differences. The positive direction of the theorem uses the classical
+APN results for the named powers, as surveyed by
+\href{https://doi.org/10.1109/TIT.2022.3147060}{Budaghyan et al.}
+The exclusions are computer assisted.
+
+\input{coverage}
+
+\section{How to find the collision records}
+
+\paragraph{Two periodic sequences.}
+For every integer $j$ consider the projections of the verified coordinate
+\[
+        A_j=C_j-r i_j/2\bmod h,\qquad B_j=C_j\bmod r.
+\]
+The division is in $\mathbb F_h$. Both are $K$-periodic by the
+formula for $C_{j+K}$. Since $i_{j+k}=ei_j\bmod h$, the two
+residues of the derivative exponent on row $k$ are
+\[
+          v_j=A_{j+k}-eA_j\bmod h,\qquad
+          B_{j+k}-sB_j\bmod r.
+\]
+The first is common to every lift of this row. Thus a scan of two
+offset copies of the $A$ sequence suffices to find candidates
+for all $222$ values of $s$ at once.
+
+Represent $v_j$ by the 37-bit word $X_j=r v_j$ using the least
+nonnegative residue. Multiplication by two modulo $h$ becomes
+cyclic left rotation of $X_j$. Whenever $X_j$ is a rotation by
+$b$ positions of $X_t$ for $t<j$, solve
+\[
+    s(B_j-2^bB_t)=B_{j+k}-2^b B_{t+k}\quad\text{in }\mathbb F_r .
+\]
+If both coefficients vanish this certifies the entire row.
+If the left coefficient vanishes alone the pair is discarded.
+Otherwise it supplies the record for the unique resulting $s$
+when $s$ is nonzero.
+
+\paragraph{Finding candidate rotations.}
+The implementation treats words as polynomials over $\mathbb F_2$
+in $\mathbb F_2[z]/(z^{37}-1)$, with the low bit constant.
+Given $X$, form $Y$ by bitwise intersection of $X$ and its
+right rotation by three positions. The low 32 bits of
+\[
+                   X(z)\,z^{36}Y(z^{-1})
+\]
+are used as a key. Rotating $X$ multiplies the two factors
+by opposite powers of $z$, leaving the key unchanged. For a
+nonzero word with bits $u_i$, its phase
+\[
+    p(X)=\left(\sum_{i=0}^{36} i u_i\right)
+              \left(\sum_{i=0}^{36} u_i\right)^{-1}\pmod{37}
+\]
+advances by one on each left rotation. The weight is invertible
+because $0<X<2^{37}-1$. Thus the candidate shift is
+$p(X_j)-p(X_t)$, taken as zero when both words vanish.
+The actual rotation is checked before solving for $s$.
+
+The search inspects at most $2^{20}$ labels per row, in
+blocks of $4096$. Each worker keeps a table of $2^{18}$ slots
+with one previous position and a 12-bit tag per slot.
+Overwrites and the finite search limit can miss collisions.
+A missed lift gets a zero record if no other search hit resolves it.
+No completeness claim about the search heuristic is needed.
+All exclusions require independently verified arithmetic equalities.
+
+\paragraph{Why one endpoint needs different inputs.}
+For $k=K$ we have $e=-1$, so the two projected residues
+are $2A_j$ and $(1-s)B_j$. For any $s\ne1$,
+the equality test for two subgroup derivative values is unchanged
+if we rescale the second residue by $2/(1-s)$. This converts
+the test into the one for $d=-1$, an APN exponent in odd
+degree. Consequently this entire class of probes is incapable of
+excluding any lift on this endpoint with $s\ne1$. The direct
+records described above allow arbitrary inputs.
+
+\section{Accounting for every lift}
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Entries in the row list & $1\,848\,954\,750$\\
+Nonzero records checked by the subgroup verifier & $1\,848\,954\,269$\\
+Zero records checked separately & $481$\\
+\quad Excluded by direct powering & $443$\\
+\quad Matched to the standard list & $38$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two counts partition the zero records. The $37$ interior
+survivors and the single endpoint survivor give every expected
+class. There is no restriction on the weight of the exponent.
+This proves the theorem in dimension $37$ only.
+
+The accompanying \texttt{replay.sh} regenerates all nine
+blocks of records, checks them against the field coordinates,
+and compares the results and binary digests with the archived
+files. The short checks in the README omit the full search.
+\end{document}

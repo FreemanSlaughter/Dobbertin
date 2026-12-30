@@ -1,0 +1,118 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{An independent coverage count}
+Set $p=122921$, $h=71p=8727391$, $r=31\cdot127=3937$ and
+$M=2^{35}-1=hr$. All four factors $31,71,127,p$ are prime.
+An APN power in odd dimension has exponent coprime to the group
+order. Indeed, if the gcd is $g>1$, the $g-1$ nonidentity $g$th
+roots of unity each give a distinct zero of the derivative at one
+by setting $x/(x+1)$ equal to the root. Here $g\ge5$.
+
+Restriction to a subfield preserves APN. Directly testing the
+derivative at one on each pair $\{x,x+1\}$ in degrees five and
+seven gives respectively $25$ and $77$ admissible residues. By
+the Chinese remainder theorem the eligible nonzero residues modulo
+$M$ therefore number
+\[
+   (71-1)(p-1)\cdot25\cdot77=16\,563\,470\,000 .
+\]
+This count includes powers for which both restrictions are APN
+but which will fail the full test.
+
+\paragraph{Base rows.}
+Rotation $d\mapsto2d$ acts freely with period $35$ on the units
+modulo $h$, since $2$ has order $35$ modulo each of $71,p$.
+Rotation and inversion preserve APN and the restrictions. Every
+rotation orbit has exactly one member whose residue modulo $71$
+belongs to $\{1,-1\}$. Indeed, $\langle 2\rangle$ and
+$-\langle 2\rangle$ partition the $70$ nonzero residues there.
+In these normalized coordinates the pair $(\pm1,j)$ with
+$0<j<p$ goes under inversion to $(\pm1,j^{-1})$.
+Thus the number of rows up to both operations is
+\[
+                  2\left(\frac{p-3}{2}+2\right)=122\,922.
+\]
+The four fixed rotation orbits use $j=\pm1$ and have least
+representatives $1$, $26889$, $338783$ and $367739$.
+The verifier constructs rows by this calculation. It chooses the
+least residue across all rotations of a representative and of
+its inverse, then sorts the list.
+
+For each row it retains \emph{all} $25\cdot77=1925$ lifts, indexed
+by increasing admissible residue modulo $r$. Every eligible
+exponent is equivalent to a lift in the resulting list of
+$236\,624\,850$ tests. To count the distinct global classes, first
+rotate each exponent into the same signed normalization at $71$.
+An inversion-fixed class must then reduce to $\pm1$ independently
+modulo each other prime. At $31$ and $127$ only $-1$ passes the
+small-field tests. Thus there are four fixed classes, and the
+number of distinct classes is
+\[
+       \frac{16\,563\,470\,000/35+4}{2}=236\,621\,002 .
+\]
+The difference is accounted for entirely by the four base rows
+fixed by inversion. No lift is lost by retaining repeats.
+
+\paragraph{Collision indices.}
+Let $\gamma$ be the residue of $T$ modulo $T^{35}+T^2+1$.
+The verifier proves this ring is a field by checking
+$\gamma^M=1$ and $\gamma^{M/l}\ne1$ for each prime factor $l$ of
+$M$. Thus its powers run through all nonzero words.
+For $0<i<h$ put
+\[
+            w_i=\gamma^{ri},\qquad x_i=w_i/(1+w_i).
+\]
+Replacing $i$ by $-i$ translates $x_i$ by one. Multiplication by
+two squares it. All orbits under these two operations on indices
+have size $70$, since a nonzero residue has a nonzero projection
+to at least one of the two prime factors of $h$ and the order
+of two is odd and equals $35$ in either case.
+The verifier handles nonzero residues modulo $71$ by normalizing
+to $1$ there, with $p$ possibilities in the other factor.
+It handles multiples of $71$ by testing least representatives
+modulo $p$. This gives $p+(p-1)/70=124\,677$ input labels,
+ordered by their least representatives modulo $h$.
+
+\paragraph{Independent derivative check.}
+The verifier \texttt{verify35.cpp} reads five bytes for each
+lift in the stated order. A zero word means the exponent still
+needs testing. Every other little-endian word is
+\[
+                   I+2^{17}J+2^{34}b,
+\]
+with distinct zero-based labels $I,J<124677$ and $0\le b<35$.
+Let $i,j$ be their respective representatives. The claimed witness
+is the pair of inputs $x_i$ and $x_j^{2^b}$. Their derivative
+pairs are disjoint by the choice of labels.
+
+To verify these records the program computes $a_i=ri$ and finds
+$c_i$ with $\gamma^{c_i}=1+\gamma^{a_i}$. The latter identity is
+checked by direct powering for every label. The two temporary
+tables used for this step list the powers of $\gamma^r$ and
+$\gamma^h$. Raising the desired identity to $r$ and $h$ gives
+the two coordinates of $c_i$, which are combined by the Chinese
+remainder theorem.
+For $f=2^b d\bmod M$ the verifier checks in the field
+\[
+      (1+\gamma^{d a_i})\gamma^{f c_j}
+                  =(1+\gamma^{f a_j})\gamma^{d c_i}.
+\]
+This is exactly the original derivative equality with denominators
+cleared. A power $\gamma^a$ is evaluated using two tables for
+the bottom $17$ and top $18$ bits of $a\bmod M$. The verifier
+neither reconstructs nor assumes the search's choice of collisions.
+It rejects malformed labels, failed equalities, missing records
+and extra bytes. Its output is the ordered list of exponents
+corresponding to zero words, for the remaining checks.
+
+\paragraph{Positive answer count.}
+The separate script \texttt{coverage.py} builds the six standard
+families in dimension $35$, closing under rotation and inversion.
+These give $1855$ exponents, $53$ rotation classes and $27$
+classes under both operations. The check uses the usual Gold and
+Kasami parameters $1\le j<35$ with $\gcd(j,35)=1$, the Welch and
+Niho values $2^{17}+3$, $2^{17}+2^{26}-1$, the inverse $M-1$, and
+the Dobbertin value $2^{28}+2^{21}+2^{14}+2^7-1$.
+Exactly $28$ standard lifts occur in the base-row normalization.
+The two lifts $532709634$ and $23258835798$ on row $338783$
+belong to the same Dobbertin class. The third standard lift there,
+$34351349759$, is in the inverse class.

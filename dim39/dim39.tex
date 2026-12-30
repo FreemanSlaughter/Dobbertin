@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\input{counts39}
+\begin{document}
+{\huge\bfseries APN powers in dimension 39\par}
+\vspace{5pt}
+{\large\color{teal}Cyclic indexing, an inverse-power obstruction and an exhaustive verification\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}\label{thm:main}
+The APN powers on $\F_{2^{39}}$ are exactly the $1\,989$
+standard exponents. They give $51$ classes under rotation
+and $26$ under rotation and inversion.
+\end{theorem}
+
+Exponents are positive, read modulo the multiplicative group
+order, with zero sent to zero. By scaling, almost perfect
+nonlinearity (APN) of $x^d$ means that the derivative
+\[
+              D_d(x)=x^d+(x+1)^d
+\]
+takes different values on different pairs $\{x,x+1\}$. Rotation
+$d\mapsto 2d$ preserves this property by squaring the outputs.
+For permutation powers, inversion of $d$ preserves it by exchanging
+the two graph coordinates. Indeed, APN is equivalent to the
+absence of four distinct graph points summing to zero.
+
+The positive cases follow from the classical Gold, Kasami,
+Welch, Niho and inverse theorems, as summarized for example in
+\href{https://doi.org/10.1109/TIT.2022.3147060}{Budaghyan et al.}
+The Dobbertin family requires dimension divisible by five. We
+prove the exclusion by explicit derivative collisions with
+independent checkers. The final section proves a separate
+bound for powers close to the inverse in any dimension.
+
+\section{The candidate list}
+Set
+\[
+ M=2^{39}-1=PR,\qquad P=8191\cdot121369=994133479,
+ \qquad R=7\cdot79=553.
+\]
+The four factors are prime. The exponent of an APN power must
+be a unit modulo $M$. Otherwise $g=\gcd(d,M)\ge7$, and each
+nonidentity $g$th root of unity $w$ gives a distinct zero
+$x=w/(1+w)$ of $D_d$.
+
+Restriction to either proper nonbinary subfield must also be
+APN. Testing the derivative on the pairs in degrees three and
+thirteen gives $3$ residues modulo $7$ and $351$ modulo $8191$.
+The degree-three list is $3,5,6$. The independent verifier uses
+polynomial bases modulo $T^3+T+1$ and $T^{13}+T^4+T^3+T+1$,
+checks that $T$ has full order, and obtains all powers by
+successive multiplications. The eligible count by the Chinese
+remainder theorem is
+\[
+            3\cdot78\cdot351\cdot121368=9\,968\,439\,312 .
+\]
+
+\subsection*{A cyclic complement}
+The following criterion explains the choice of $P$. It permits
+a whole multiplication table of input indices to be replaced by
+cyclic shifts.
+
+\begin{lemma}\label{lem:split}
+Let $P>1$ be odd and squarefree, $n=\ord_P(2)$ odd and
+$S=\langle -1,2\rangle=\langle-2\rangle$. There is a cyclic
+complement to $S$ in $(\Z/P)^\times$ exactly under the following
+conditions.
+\begin{enumerate}
+\item $P$ has at most two prime divisors.
+\item For each prime $\ell\nmid 2n$, at most one $p\mid P$
+has $\ell\mid p-1$, with $p$ prime.
+\item For each prime $\ell\mid 2n$, some prime $p\mid P$ has
+\[
+        v_\ell(p-1)=v_\ell(\ord_p(-2))=v_\ell(2n).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Write the unit group as the product of the cyclic groups at
+the primes $p\mid P$. A product of two cyclic groups has
+$2$-rank at most two. For $\ell\nmid 2n$ the full $\ell$-primary
+part must be cyclic. These give the first two conditions.
+
+Fix $\ell\mid 2n$ and put $c=v_\ell(2n)$. A direct factor
+$S_\ell$ admits a retraction onto itself. A generator of $S_\ell$
+must therefore have some coordinate mapping to a generator
+under this retraction, since all nongenerators of a cyclic
+$\ell$-group lie in its unique maximal subgroup. A coordinate
+of order less than $\ell^c$ cannot do this. A coordinate in
+a cyclic factor of order greater than $\ell^c$ cannot do it
+either, since that coordinate is divisible by $\ell$. This
+proves necessity of the last condition.
+Conversely, projection to the indicated coordinate identifies
+$S_\ell$ with that cyclic factor. The remaining factor, if
+present, is a cyclic complement at $\ell$. Taking products over
+the different primes gives a cyclic complement.
+\end{proof}
+
+Here the matching prime for $\ell=2$ can be $8191$, for
+$\ell=3$ it can be $121369$, and for $\ell=13$ either works.
+More explicitly put
+\[
+          K=12\,743\,640=\varphi(P)/78,\qquad
+          \beta=886479183\pmod P.
+\]
+The verifier checks $\ord_P(2)=39$ and $\ord_P(\beta)=K$
+by prime factors. For $\ell=2,3,13$ it checks that
+$\beta^{K/\ell}$ is not in $S$, by listing the $78$ elements
+of $S$. A nontrivial intersection would contain an element of
+prime order. Hence
+\[
+            (\Z/P)^\times=\langle\beta\rangle\times S .
+\]
+
+\subsection*{The normalization}
+A rotation uniquely normalizes the residue of $d$ modulo $P$
+to $e=\pm\beta^k$ with $0\le k<K$. Inversion preserves the
+sign and replaces $k$ by $-k$ modulo $K$. We keep $0\le k\le
+K/2$ and both signs, subject to the degree-thirteen test.
+For each resulting row $e$, we keep all $234$ lifts given by
+$s=d\bmod R$ with $79\nmid s$ and $s\bmod7\in\{3,5,6\}$.
+
+The rotation period is $39$ on the units modulo $P$ and $M$.
+In each case an inversion-fixed rotation orbit has a unique
+member squaring to $1$, since squaring permutes the group of
+rotations. Among such roots only $-1$ passes the degree-thirteen
+test modulo $8191$, and only $-1$ passes the degree-three test
+modulo $7$. Thus there are two fixed rows modulo $P$ and four
+fixed orbits modulo $M$. The counts are
+\begin{align*}
+ \text{rows}&=(351\cdot121368/39+2)/2=546\,157,\\
+ \text{entries}&=546\,157\cdot234=127\,800\,738,\\
+ \text{distinct classes}&=(9\,968\,439\,312/39+4)/2=127\,800\,506 .
+\end{align*}
+Repetitions occur only on the two inversion-fixed rows.
+Retaining every lift ensures coverage.
+
+\section{The subgroup witnesses}
+Let $\gamma$ be the class of $T$ modulo $T^{39}+T^4+1$.
+The checks $\gamma^M=1$ and $\gamma^{M/p}\ne1$ for the four
+prime factors show that the powers of $\gamma$ run through all
+nonzero words, proving also that the ring is a field. For
+$j\in\Z/K$ write
+\[
+ a_j=R(\beta^j\bmod P),\qquad
+ w_j=\gamma^{a_j},\qquad
+ x_j=\frac{w_j}{1+w_j},\qquad
+ \gamma^{L_j}=1+w_j .
+\]
+The table $0\le L_j<M$ can be found by raising the last
+identity to $P$ and $R$ and looking up the two residues in
+the respective cyclic groups. The independent verifier checks
+every entry by direct powering. It uses three tables of
+$8192$ powers, one for each successive group of $13$ bits.
+
+\paragraph{Record format and check.}
+Rows run in increasing $k$, with positive before negative sign.
+Lifts are ordered by increasing $s$. Each entry is one
+little-endian $64$-bit word. Zero passes the exponent to the
+second check. Every other word is decoded as
+\[
+              j+2^{24}t+2^{48}b,\qquad 0\le t<j<K,\quad 0\le b<39 .
+\]
+Its two inputs are $x_j$ and $x_t^{2^b}$. The verifier checks
+$a_j\not\equiv\pm2^b a_t\pmod M$, ensuring distinct derivative
+pairs, since translation by one inverts $w$. With $f=2^bd\bmod M$
+it checks the equality in the field
+\[
+       (1+\gamma^{d a_j})\gamma^{fL_t}
+         =(1+\gamma^{f a_t})\gamma^{dL_j}.
+\]
+This is the original derivative equality after clearing
+denominators. The verifier reconstructs the full ordered list,
+rejects malformed records and incorrect file lengths, and writes
+all exponents at zero words in order.
+
+\paragraph{How the search finds many witnesses at once.}
+For $e=\pm\beta^k$ we have $w_j^d=w_{j+k}^{\pm1}$ and
+$1+w^{-1}=w^{-1}(1+w)$. Consequently, with
+\[
+       A_j=L_j-a_j/2\pmod P,\qquad B_j=L_j\pmod R ,
+\]
+the two coordinates of $\log_\gamma D_d(x_j)$ are
+\[
+        U_j=A_{j+k}-eA_j\pmod P,\qquad
+        V_j=B_{j+k}-sB_j\pmod R .
+\]
+Division by two here is in $\Z/P$. Indeed, for the negative
+sign one subtracts $a_{j+k}$ from the logarithm of the numerator.
+The centered expression accounts for this term, and $R$ divides
+$a_{j+k}$.
+
+The first coordinate is shared by every lift. A match
+$U_j=2^bU_t\bmod P$ gives a collision precisely for the lifts
+satisfying
+\[
+    s(B_j-2^b B_t)=B_{j+k}-2^b B_{t+k}\pmod R .
+\]
+When the coefficient is not invertible the search checks every
+admissible lift or discards an inconsistent congruence.
+
+For a fast search, represent $U_j$ by the $39$-bit word
+$z=R(U_j\bmod P)$. Multiplication by two modulo $P$ rotates this
+word. Form $y$ by keeping each set bit of $z$ whose predecessor
+two positions earlier is clear, cyclically. Read the bits as
+polynomial coefficients. The low $32$ bits of
+\[
+                 z(X)\, X^{38}y(X^{-1})\pmod {X^{39}-1}
+\]
+are rotation-invariant, as the two factors acquire opposite
+powers of $X$. The search uses this value in a table with one
+slot per bucket and verifies rotations explicitly. Overwrites,
+truncation and the limit of $2^{20}$ input labels per row can
+leave some collisions undiscovered. Each such undecided entry
+continues to the direct pass.
+
+\subsection*{Exactly which inverse lifts evade the subgroup}
+For $e=-1$ the coordinates reduce to $(2A_j,(1-s)B_j)$.
+This calculation also holds for all subgroup inputs
+$w\ne1$ of order dividing $P$ by using their own $a,L$.
+When $\gcd(1-s,R)=1$, any coincidence is therefore a
+coincidence for $s=-1$ as well. The latter is the inverse on
+the full field and is APN in odd dimension. Hence the subgroup
+cannot provide a collision for any of these lifts.
+
+In the present row the only other lifts have
+$s\in\{80,159,475\}$. All three admit the same subgroup witness,
+$j=11344$, $t=369$, $b=0$, or in polynomial coordinates
+\[
+                x=80217965001,\qquad y=196445989133.
+\]
+The short computation \texttt{inverse39.py} verifies the two labels
+and tests this pair on the entire row. It follows that exactly
+$231$ of its $234$ lifts evade every subgroup comparison.
+For simplicity the first pass sends the entire row to the direct
+check. The last section explains this obstruction more generally.
+
+\section{The direct pass and the result}
+For each undecided exponent outside the standard list,
+\texttt{finish39.cpp} tries $x=\gamma^i$ for
+$1\le i<2^{20}$. To find a collision up to Frobenius, it expresses a
+derivative value $z$ in the coordinates
+$(\lambda(z^{2^j}))_{j=0}^{38}$ for a binary linear form
+$\lambda$ chosen to give rank $39$. Squaring rotates these
+coordinates. For a word nonzero modulo $79$, take the rotation
+minimizing its residue modulo $79$, which is unique since
+$\ord_{79}(2)=39$. For other words take the least rotation.
+Potential matches are checked by powering.
+
+The separate checker \texttt{final39.cpp} reads the ordered
+list from the subgroup verifier and the decimal triples
+$(d,x,y)$ from the direct search. It checks that the list is
+duplicate-free and that the records form a subsequence in the
+same order. For each triple it requires $x+y\notin\{0,1\}$ and
+$D_d(x)=D_d(y)$ by elementary binary polynomial arithmetic.
+It outputs all entries with no such record.
+
+Independently \texttt{coverage39.py} forms the Gold and Kasami
+powers $2^i+1$ and $2^{2i}-2^i+1$ with $1\le i<39$ coprime
+to $39$, the Welch and Niho exponents $2^{19}+3$ and
+$2^{19}+2^{29}-1$, and the inverse $M-1$. Closing under rotation
+and inversion gives $1\,989$ residues and $51$ rotation classes.
+The $26$ combined classes each have exactly one entry in our
+normalization.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Entries in the subgroup stream & $127\,800\,738$\\
+Verified subgroup collisions & $\FirstCount$\\
+Entries for the direct check & $\PendingCount$\\
+Verified direct collisions & $\DirectCount$\\
+Remaining entries, all standard & $26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The final list agrees exactly with the normalized standard list.
+This proves Theorem~\ref{thm:main} by exhaustive verification.
+The programs, the complete direct pass and digests for the
+reproducible first stream accompany this note.
+
+\input{inverse}
+\end{document}

@@ -1,0 +1,18 @@
+Zero-weight classes 1586
+common odd multiplier 22
+full local action 552
+integral multiplier 20
+pure power multiplier 10
+short contracted 22
+short critical weight 767
+short unequal odd parts 125
+two vanishing weights 68
+Zero-weight classes 11842
+common odd multiplier 44
+full local action 2581
+integral multiplier 41
+pure power multiplier 5
+short contracted 19
+short critical weight 8691
+short unequal odd parts 350
+two vanishing weights 111

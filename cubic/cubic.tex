@@ -1,0 +1,338 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Classification of fixed cubic ratios}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Classification of fixed cubic ratios}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} Classification of fixed cubic ratios\par}
+\vspace{5pt}
+{\large\color{teal} The vanishing indirect link and the final case split\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{Statement and scope}
+Let $\theta^3=2$ and $R=P(\theta)/Q(\theta)$ be irrational,
+where $P,Q$ are integral polynomials of degree at most two with
+odd constant coefficients. Stability means that a geometric
+component of the regular collision space is preserved by the
+one-step shift, as in \cite{periods}. This draft assembles the
+local results in \cite{paths,short,full,equal,zeros,sim}
+and proves the remaining case of a vanishing indirect link.
+
+\begin{mainresult}
+The ratio is stable unless it or its inverse is
+\[
+          1+\theta^l \qquad\text{or}\qquad
+          1-\theta^l+\theta^{2l},\qquad l>0,\quad 3\nmid l .
+\]
+Both exceptions are genuine.
+\end{mainresult}
+
+In particular, outside this list put
+\[
+ H=\max(\|P\|_1,\|Q\|_1),\qquad
+ B=4+3^{21}(2H)^6(4H+14)^6 .
+\]
+For $n\ge3$, $3\nmid n$, $2^n>B^2$, put
+$\rho_n=2^{3^{-1}\bmod n}$. If $Q(\rho_n)$ is a unit modulo
+$2^n-1$, the power with exponent $P(\rho_n)/Q(\rho_n)$
+modulo $2^n-1$ is not APN, by \cite[Section 1]{paths}.
+The height in this bound is that of the given presentation.
+It does not give a bound uniform over all exponents in dimension
+$n$. Dobbertin's general conjecture remains open.
+
+For the two exceptions take arbitrarily large odd prime $n$
+avoiding $3l$. Then $\theta^l$ specializes to $2^j$ with
+$\gcd(j,n)=1$. These are the Gold and Kasami APN permutations,
+and the inverse permutations are APN too. For all sufficiently
+large such primes, the fixed nonzero numerator and denominator
+are units. Indeed a prime factor shared with $2^n-1$ would
+divide the corresponding fixed nonzero norm, by multiplying
+by the integral adjugate. The order of two modulo any such odd
+prime factor would have to be $n$. This proves the assertion
+about the exceptions.
+
+\paragraph{Arbitrary presentations.}
+For the eventual APN assertion the odd-constant restriction can
+be removed up to rotation. For each nonzero input polynomial
+$A=\sum_{j=0}^2 a_j\theta^j$, divide by $\theta^v$, where
+$v=\min_{a_j\ne0}(j+3v_2(a_j))$. The minimum occurs once
+since the three residues are distinct. Reducing the resulting
+terms by $\theta^3=2$ gives integral coefficients and odd
+constant. Apply the theorem to the resulting numerator and
+denominator if their ratio is irrational. The removed relative
+power of $\theta$ specializes to a Frobenius power, which
+preserves APN, and the denominator unit condition is unchanged.
+Use the height after this normalization. Ratios becoming
+rational in this step are outside the classification.
+
+\paragraph{Organization.}
+Write $[a]=2^{v_2(a)}$ for nonzero rationals and $[0]=\infty$.
+The signed odd part is $a/[a]$. The remaining local problem is
+\begin{equation}\label{target}
+ (R-1)^{-1}=r+zS+(w/m)S^2,\quad
+ S=\theta^l,\quad m=S^3,\quad w=r+1,
+\end{equation}
+where $l>0$, $3\nmid l$, $[r]\ge2$, $[z]\ge1$, $rz\ne0$,
+$r\ne z$ and $r,z,w$ do not all have the same signed odd part.
+We first treat $z\ne w$ on the two critical surfaces in turn.
+Each calculation uses its own local variables. We join the
+two actions in Section~\ref{join} and treat $z=w$ by a divided
+difference in Section~\ref{sec:coincide}. Section~\ref{split}
+checks exhaustiveness.
+
+\input{first}
+\input{first-odd}
+\input{second}
+\input{second-odd}
+\section{Joining the two critical actions}\label{join}
+\begin{theorem}\label{link}
+In \eqref{target} with the accompanying assumptions,
+suppose $z\ne w$. Then $R$ is stable.
+\end{theorem}
+\begin{proof}
+Put $R-1=A+LS+US^2$. The norm of $r+zS+(w/m)S^2$
+has two-part $1/m$, from the cube of the last term.
+The coefficients of the adjugate are
+$r^2-wz,\ w^2/m-rz,\ z^2-rw/m$. Hence
+\[
+ [A]=m\ \text{if }[z]=1,\qquad
+ [A]>m\ \text{otherwise},\qquad [L]=1,\qquad [U]>1.
+\]
+Take $i=0$ when $l\equiv2\bmod3$, $i=1$ otherwise, and $j=1-i$.
+Set $d=2^{\lfloor l/3\rfloor}$, $p=2d^2$, $q=m/p$.
+Then $SQ_i=d Q_2$, $S^2Q_i=p Q_j$ and similarly for $P,D$.
+The slope matrix in the order $i,j,2$ is
+\[
+ \begin{pmatrix} A&pU&dL\\ qL&A&dqU\\
+                  (m/d)U&2dL&A\end{pmatrix}.
+\]
+As in \cite{full}, normalize the $Q$ sums and take the identity
+intersection of the two critical divisors $C_i,C_j$. Here the
+weights of $Q_i,dQ_2,dP_2,pQ_j,pP_j$ are $z,r,w,w,w$.
+The remaining row is noncritical. By Sections~\ref{sec:threeequal}
+through \ref{sec:oddw}, the restriction to each critical divisor
+in this completion is finite with a unique geometric point over
+its generic image. The whole map is finite since a contracted
+curve would be in its Jacobian divisor, and free by regularity.
+
+\paragraph{The generic transverse coefficients.}
+At a generic point of $C_i$ write $a,b$ for the ratio characters
+of $SD_i,S^2D_i$. Use $x=a^z b^{w/m}$, $y=a^r b^z$
+for the ratios of $Q_i,SQ_i$, and put $\chi(v)=v/(1+v)$.
+The only shortest return besides a possible loop is
+$i\to 2\to j\to i$. Keep all sums fixed except the $P_i$ sum
+and vary the ratio in row $i$ multiplicatively by $1+T$.
+The coefficients of its relative change at degrees $m,m+1$ are
+\[
+ c_1=(\chi(x)+\chi(y))L_*+\epsilon(\chi(x)+\chi(x^m)),\qquad
+ c_2=\chi(x)(1+\chi(x))(L_*+\epsilon),
+\]
+where $\epsilon=1$ for $[z]=1$, zero otherwise. Indeed the path
+formula of \cite[Section 3]{paths} gives
+\[
+ L_*=\frac{\chi(a^w b^z)+\chi(a^w b^r)}
+           {\chi(a^w b^z)+\chi(y)}
+       \frac{\chi(a^w b^w)+\chi(x^m)}
+            {\chi(a^w b^w)+\chi(a^w b^r)}.
+\]
+The loop contributes the indicated extra terms. The two
+slope products in the held-out row vary only in powers of
+$T^m$, giving the second coefficient by the fraction prefactor.
+There are no lower terms.
+
+Here $L_*\ne0$ since $z\ne r$ and $mz\ne w$.
+Also $x\ne y$. For $\epsilon=1$, simplify to
+\[
+        L_*=\frac{a(1+a^{mz-w})}{1+a}
+               \frac{b(1+b^{r-z})}{1+b}
+               \frac{1+y}{1+x^m}.
+\]
+If this equals one, logarithmic differentiation in $b$
+shows that $\chi(y)+\chi(x^m)$ is independent of $a$ since
+$z,w$ are odd in the two-adic sense. This is impossible.
+Indeed, after clearing odd denominators in the variables,
+view the two terms as functions of $a$ over an algebraic
+closure of the $b$-field. Both have poles, all of order
+$[r]$ and $m$ respectively. Cancellation would force $[r]=m$
+and equality of their pole sets. Their sum, if constant, has
+value zero or one at $a=0$ according to the signs of $r,mz$.
+The former forces $y=x^m$ and the latter $y=1/x^m$.
+The first would give $z=w$ and the second $z=-w,r=-mz=mw$.
+In the latter case the monomial equality alone does not suffice.
+With $y=1/x^m$, the equation $L_*=1$ would require
+\[
+  \frac{a(1+a^{mz-w})}{1+a}\,
+  \frac{b(1+b^{r-z})}{1+b}=x^m .
+\]
+But $|mz-w|=|-(m+1)w|$ and $r=mw$ gives $w=1/(1-m)$,
+so $|mz-w|=(m+1)/(m-1)>1$. The first factor cannot be a
+monomial, by comparing the two exponents in its numerator
+after clearing denominators. Thus $c_2\ne0$.
+Since $x$ has $b$-exponent of two-part $1/m$, $\chi(x)$
+does not lie in the field of rational functions with odd
+denominators in their monomial exponents. All other terms in
+$c_1=\chi(x)(L_*+1)+\chi(y)L_*+\chi(x^m)$ do, so $c_1\ne0$.
+The cyclic shift gives the corresponding assertion on $C_j$.
+
+\paragraph{Separating the branch images.}
+Use the six original sums in the following argument. At the
+generic point of $C_i$ project to the five sums other than
+the $P_i$ sum. Their common level in the ambient source is
+the smooth transverse line used above, by elimination of the
+other noncritical rows. The derivative on this line of the
+remaining sum has order $m$ by $c_2\ne0$, and is a unit times
+the local Jacobian. The latter is a unit times a positive
+power of the reduced equation of $C_i$. Thus the projection on
+$C_i$ is generically finite, of local geometric fiber length
+at most $m$. The omitted sum is constant on this local Artin
+fiber since its change starts in degree $m$.
+
+Consequently the omitted sum is separable over the field of
+the other five sums on $C_i$. For detail, extend the field of
+the five sums to an algebraic closure. In each local factor
+of the geometric generic fiber of $C_i$ the omitted sum is
+a scalar by the calculation above, which holds at every
+geometric conjugate. The algebra generated by the sum therefore
+embeds into a product of fields, since the original inclusion
+of fields stays injective on base change. This is separability.
+Hence a reduced irreducible equation for the branch image has
+nonzero partial derivative in the $P_i$ sum on that image.
+
+In contrast its partial in the $P_j$ sum vanishes. In normalized
+coordinates vary the ratio in the $j$th row alone to first order.
+This is tangent to the reduced $C_i$ since the slope row has
+two-part $d$ in common and $pU/d$ is even. The $P_2$ sum
+does not change to first order since $2dL$ is even, and the
+$P_i$ sum also stays fixed. The $P_j$ sum changes since that
+row is generically noncritical on $C_i$. This proves the
+vanishing. On the image of $C_j$ the same separability
+argument as before gives a nonzero partial in its own sum.
+The two algebraic images, and therefore their branches in the
+completed cover, are distinct. Indeed a common formal image
+would lie on their intersection in codimension at least two,
+whereas each restriction is finite onto a hypersurface.
+
+\paragraph{Conclusion.}
+By the transverse argument of \cite[Lemma 2]{paths}, each
+divisor gives a unique generic coalescing orbit. The local
+action is doubly transitive on a row of $m$ sheets and fixes
+all others since there is a unique geometric critical point
+over its generic branch value. The same overlap argument as in
+\cite{full} now joins the two orbits and the shift preserves
+the resulting orbit. This proves stability.
+\end{proof}
+
+\input{coincide}
+
+\section{Exhaustion of the cubic cases}\label{split}
+\begin{proof}[Proof of the classification]
+Write
+\[
+ R-1=a+B\theta+C\theta^2,\qquad (R-1)^{-1}=r+y\theta+x\theta^2,
+ \qquad w=r+1 .
+\]
+If any of $r,x,y,w$ is zero use the classification in \cite{zeros}.
+If they all have the same signed odd part use \cite{equal}.
+We henceforth assume the four are nonzero and have at least two
+different signed odd parts. Put
+\[
+ b=[B],\quad c=[C],\quad e=\min(b,2c^2),\quad h=\min(2c,2b^2).
+\]
+For $[a]<eh$ use \cite{short}. Take $[a]\ge eh$.
+By inversion if necessary assume neither $b=2c^2$ nor $c=b^2$.
+Indeed inversion exchanges the equality with the corresponding
+strict upper range, preserves $e,h$ and preserves $[a]\ge eh$
+by \cite[Proposition 7]{paths}. It changes the four
+weights to $-w,-x,-y,-r$ in order $r,x,y,w$.
+
+If $b<2c^2$ and $c<b^2$, put $N=\operatorname{Norm}(R-1)$.
+We have $[Nx]=[B^2-aC]=b^2$ and $[Ny]=[2C^2-aB]=2c^2$,
+since $[a]\ge2bc$. Therefore $b y\ne x$ and $2c x\ne y$.
+The cubic test of \cite[Corollary 6]{paths} applies.
+
+In the remaining range choose $S=c\theta^2$ if $b>2c^2$,
+and $S=b\theta$ if $c>b^2$. The ranges are disjoint.
+We have $S=\theta^l$ with $3\nmid l$ and $l>0$. Write
+\[
+ m=S^3=eh,\quad R-1=a+L S+U S^2,\qquad
+ (R-1)^{-1}=r+zS+(s/m)S^2.
+\]
+Now $[L]=1$, $[U]>1$ and $[a]\ge m$.
+The norm has two-part $m$ by the unique least term $mL^3$.
+The coefficients of the adjugate give
+\[
+ Nr=a^2-mLU,\qquad Nz=mU^2-aL,\qquad Ns=m(L^2-aU).
+\]
+Consequently $[r]\ge2,[z]\ge1,[s]=1$.
+The comparisons in \cite[Corollary 6]{paths} reduce to
+\[
+               s\ne mz,\qquad z\ne r,\qquad s\ne w .
+\]
+The first always holds. If the other two hold we are done.
+Otherwise the following cases exhaust the failures.
+\begin{itemize}
+\item If $z=r$ and $s\ne w$, apply \cite[Theorem 1]{full}.
+\item If $z=r$ and $s=w$, then
+$R=(A+S^2)/(A+S)$ with $A=(m-1)r-1$ an odd rational
+different from $-1$. Use \cite{sim}. The exception
+$A+m=(A+1)/[A+1]$ would give $r=[r]w$, so the four weights
+would all have the same signed odd part.
+\item If $z\ne r$ and $s=w$, this is \eqref{target}.
+Use Theorem~\ref{link} when $z\ne w$.
+For $z=w$ invert the ratio to obtain $1+c_0(S^2-S)$ with
+$c_0=-1/((m-1)w)$. We have $[c_0]=1$ and
+$1+(m-1)c_0=r/w$. This last number is nonzero and cannot
+be a power of two, since the signed odd parts would coincide.
+In particular $c_0\ne1$. Apply Proposition~\ref{diff}.
+\end{itemize}
+Here signed odd parts may be compared in either basis because
+each nonconstant coefficient is rescaled by a positive power
+of two or its reciprocal. The genuine exceptions were proved
+in Section 1.
+\end{proof}
+
+\appendix
+\input{special}
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
+\bibitem{paths} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/paths}{Local intersections for fractional Frobenius powers}.
+\bibitem{short} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/short}{Cubic ratios at a short return}.
+\bibitem{full} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/full}{Cubic ratios at a full return}.
+\bibitem{equal} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/equal}{Four equal odd parts in cubic ratios}.
+\bibitem{zeros} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/zeros}{Cubic intersections at zero sums}.
+\bibitem{sim} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/simultaneous}{Simultaneous comparison failures for cubic ratios}.
+\end{thebibliography}
+\end{document}

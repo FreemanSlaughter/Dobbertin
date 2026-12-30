@@ -1,0 +1,745 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\ord}{\operatorname{ord}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries Gold powers on multiplicative subgroups\par}
+\vspace{5pt}
+{\large\color{teal}Cyclic Frobenius maps and relative norms of degree at least ten\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}\label{main}
+Let $q=2^n$, $b\ge0$ and $d>0$ be integers. Set
+\[
+ h=\frac{q-1}{\gcd(q-1,d-2^b-1)} .
+\]
+If $h>1$ and $n\ge 9\log_2 h+33$, then $x^d$ is not APN on $\F_q$.
+\end{theorem}
+
+\begin{theorem}\label{norm}
+Let $n=km$ with $m\ge1$, $k\ge10$, and let $N$ be the norm
+from $\F_{2^n}$ to $\F_{2^m}$. For $a\in\mathbb Z$ and $b\ge0$,
+the function on nonzero elements
+\[
+                       x\longmapsto x^{2^b+1} N(x)^a
+\]
+extended by zero is APN if and only if
+$2^m-1\mid a$ and $\gcd(b,n)=1$.
+\end{theorem}
+
+The index $h$ measures agreement with the indicated Gold power
+on a multiplicative subgroup. The earlier bound
+$n\ge18\log_2 h+16$ in \cite{shift} used a square root of
+Frobenius and gave the norm classification for $k\ge20$.
+We use roots of orders two through five. At higher orders,
+slicing a cycle gives a path of hyperplanes. Vanishing on the
+path makes the resulting estimate effective. At order two a
+specialization on a marked line bounds the number of characters
+that need the larger error term. Theorem~\ref{main} is theoretical.
+The last finite step in Theorem~\ref{norm} uses smaller fields,
+four power sums and $1304$ direct collisions.
+
+\section{A line and cyclic covers}
+An exponent is APN when $D_d(x)=x^d+(x+1)^d$ is injective
+on the pairs $\{x,x+1\}$. By scaling, this single difference
+suffices for a power. Positive exponents represent residue
+classes modulo $q-1$. Reduce $b$ modulo $n$. If $b>n/2$,
+replace $d$ by $2^{n-b}d$ modulo $q-1$ and $b$ by $n-b$.
+This preserves APN and $h$ and, in the norm problem, multiplies
+$a$ by a unit modulo $2^m-1$. Put $B=2^b$, $\chi(z)=z^{d-1-B}$
+on $\F_q^*$, and $H=\ker\chi=(\F_q^*)^h$.
+
+\paragraph{The collision parameter.}
+Recall the construction in \cite{shift}. Choose $a_0\ne0$,
+write $r=\chi(a_0)$ and impose
+\begin{equation}\label{three}
+ y^B+y+1=r(x^B+x+1),\qquad
+ f_1=\frac{x}{x+1}\in H,\quad
+ f_2=\frac{y}{y+1}\in H,\quad
+ f_3=\frac{x}{a_0 y}\in H .
+\end{equation}
+All four of $x,x+1,y,y+1$ must be nonzero. This gives
+$D_d(x)=\chi(x)(x^B+x+1)=D_d(y)$.
+When $\gcd(b,n)>1$, take $a_0=1$ and $x=t$, $y=t+\delta$
+with $\delta\in\F_{2^{\gcd(b,n)}}\setminus\F_2$.
+When $\gcd(b,n)=1$ and $n>2$, take $r\ne1$ and let
+$\alpha^B=r$ in $\F_q$. We have $r\ne\alpha$ by the
+coprimality. Use the affine forms
+\begin{equation}\label{forms}
+         x=\frac{u+t+1+r}{r+\alpha},\qquad y=t+\alpha x
+\end{equation}
+on $u=t^B$. In both constructions the pairs are disjoint,
+in the second because $\chi(x)=r\chi(y)\ne\chi(y)=\chi(y+1)$.
+
+In the first construction put $D=1$ and in the second put
+$D=B$. A sufficient condition for a collision when $h>1$ is
+\begin{equation}\label{line}
+                         \sqrt q\ \ge\ 4D h^2(h-1).
+\end{equation}
+Indeed the Kummer cover adjoining $h$th roots of $f_1,f_2,f_3$
+has degree $h^3$ and is geometrically connected.
+The four coordinate polynomials have disjoint simple zeros,
+and at zeros of $x,x+1,y+1$ the valuation rows
+$(1,0,1),(-1,0,0),(0,-1,0)$ are unimodular.
+There are $4D$ branch points of index $h$, and infinity is
+unbranched. Thus the smooth projective model has genus $g$
+given by $2g=2-2h^3+4D h^2(h-1)$. The Hasse--Weil lower
+bound after discarding the branch fibers and infinity is
+$q+1-2g\sqrt q-4D h^2-h^3>0$ under \eqref{line}.
+
+\paragraph{Twists.}
+For the remaining estimates assume $0<b<n/2$ and $\gcd(b,n)=1$.
+Take integers $2\le l\le5$, $0<p<l$, $\gcd(l,p)=1$ with
+\[
+            \Delta=lb-pn,\qquad 0<(l-1)|\Delta|<n,\qquad
+            S=2^{|\Delta|}.
+\]
+Let $r_i$ be the least nonnegative residue of $ib$ modulo $n$
+for $0\le i<l$. Index cyclically. The order of these residues
+is the order of the least residues of $ip$ modulo $l$,
+since
+$r_i=((ip\bmod l)n+i\Delta)/l$.
+Let $\sigma(i)$ be the predecessor of $i$ in this circular
+order, and $g_i$ the positive gap from $r_{\sigma(i)}$ to $r_i$
+modulo $n$. Then
+\[
+ \sigma(i+1)=\sigma(i)+1\bmod l,\qquad
+ g_i=\frac{n+(i-\sigma(i))\Delta}{l},\qquad \sum_i g_i=n ,
+\]
+where $i,\sigma(i)$ in the difference use representatives
+$0,\ldots,l-1$. Define
+\[
+ \Phi(t)_i=t_{\sigma(i)}^{2^{g_i}}\qquad (t\in\A^l).
+\]
+It satisfies $\Phi^l=\Fr_q$ and its fixed points are
+$t_i=t_0^{2^{r_i}}$ with $t_0\in\F_q$, where $\Fr_q$
+means coordinatewise $q$th powering.
+
+Let $u_i=v_i=0$ except at $i=l-1$, where
+$u_{l-1}=\max(-\Delta,0)$ and $v_{l-1}=\max(\Delta,0)$.
+For any rational function $f$ of $t,u$ in \eqref{forms} define
+\[
+ f_{[i]}=f^{[2^{r_i+u_i}]}
+             \left(t_i^{2^{u_i}},t_{i+1}^{2^{v_i}}\right),
+\]
+with brackets in the superscript acting on coefficients.
+For an edge $i$ all four functions $x_{[i]},(x+1)_{[i]},
+y_{[i]},(y+1)_{[i]}$ cut out graphs in its two coordinates.
+They come in two parallel pairs with distinct nonzero slopes
+in the displayed arguments. All are affine lines except for
+the last edge where one coordinate is raised to $S$.
+One checks using the gap formula that
+\[
+ A_i=g_i+u_i-u_{\sigma(i)}=g_{i+1}+v_i-v_{\sigma(i)},
+ \quad
+ f_{[i]}\circ\Phi=f_{[\sigma(i)]}^{2^{A_i}} .
+\]
+In particular $A_i=\min(g_i+u_i,g_{i+1}+v_i)>0$ and
+$\sum_i A_i=n$.
+
+Remove these $4l$ hypersurfaces from $\A^l$, obtaining $U$.
+Over $U$ let $X$ be the finite \'etale cover
+\[
+                   Z_{ij}^{h}=(f_j)_{[i]},\qquad j=1,2,3 .
+\]
+All hypersurfaces are irreducible and distinct, including
+for $l=2$ since $S>1$. The same valuation rows as on the
+line are available independently on each edge. Thus $X$
+is geometrically connected with geometric deck group
+$G=(\mu_h^3)^l$. Lift $\Phi$ to $\Psi$ by the rule
+$Z_{ij}\mapsto Z_{\sigma(i),j}^{2^{A_i}}$ on coordinates.
+Then $\Psi^l=\Fr_q$. At a fixed point we have
+$t_1=t_0^B$ and the three required power conditions on edge
+zero, giving a collision. Conversely each parameter in
+\eqref{three} on this line gives $h^3$ fixed points by choosing
+the roots at edge zero and propagating cyclically.
+
+\section{The fixed point estimate}
+We use geometric \'etale cohomology with
+$\overline{\mathbb Q}_\ell$ coefficients for an odd prime
+$\ell\nmid h$. The integer $l$ is the order of the twist.
+By the Lefschetz--Verdier trace formula and the contracting
+local term theorem \cite{varsh}, the fixed point counts on both
+$X$ and $U$ are alternating traces on cohomology with compact
+support. In detail, take the closures in products of projective
+lines using all the displayed coordinates. The power maps
+and permutations extend to finite maps, the boundary is
+completely invariant by the $l$th power identity, and the fixed
+point sets are finite. At every fixed point each coordinate
+difference, also on reciprocal charts, pulls back into the
+square of the maximal ideal. Thus for extension by zero the
+local terms are one at interior points and zero at the boundary.
+
+Decompose by the characters of $G$. Only the characters fixed
+by the dual action of $\Psi$ contribute to the trace. There
+are $h^3$ such characters, since the edge-zero triple determines
+all the others by powers of two and $q\equiv1\bmod h$.
+For a nontrivial fixed character the corresponding rank-one
+Kummer system $\cL$ on $U$ has nontrivial local monodromy at
+some graph on \emph{every} edge, by the valuation rows.
+The trivial character gives the cohomology of $U$ with
+constant coefficients. Its trace is at least $q-8$ because
+on the fixed locus the exclusions agree with the four on
+edge zero. Each excludes at most two parameters, since the
+linear parts up to nonzero factors are $t^B+t$ and
+$\alpha t^B+r t$ with $\gcd(B-1,q-1)=1$.
+
+The Euler characteristic of each system is $\chi_c(U)$.
+Indeed, the alternating trace for a nonidentity deck
+transformation is zero by the prime-to-characteristic fixed
+point formula \cite[Theorem 3.2]{dl}, since the action is free.
+Character orthogonality gives the equality.
+The eigenvalues of $\Psi^*$ in degree $i$ on $H_c^i(X)$
+have absolute value at most $q^{i/(2l)}$, since their $l$th
+powers are eigenvalues of $\Fr_q^*$ and Deligne's weight
+bound applies \cite{deligne}. We will prove
+\begin{align}
+ l=2:\quad \#\Fix(\Psi\mid X)
+ &\ge q-8-\sqrt q\,\Big((h^3-1)(16S+5)
+                +7(2h^2-h-1)(1+q^{1/4})\Big),\label{two}\\
+ l\ge3:\quad \#\Fix(\Psi\mid X)
+ &\ge q-8-(h^3-1)\sqrt q\,
+          \Big(4^l S+9^l+C_l(1+q^{1/(2l)})\Big),\label{many}
+\end{align}
+where $C_3=41$, $C_4=231$, $C_5=1289$.
+
+\paragraph{A restriction argument.}
+We recall how we use projection of a smooth affine open set
+$V$ onto one coordinate. If $H^{i-2}(V_c,\cL)=0$ on every
+geometric closed fiber, then $H^i(V,\cL)$ injects into the
+cohomology after removing any finite set of fibers, by
+localization and purity. We use zero groups in negative
+degrees. On a sufficiently small dense open of the parameter
+line the ordinary higher direct images of $\cL$ are lisse
+and their stalks compute fiber cohomology by generic base
+change. Thus if on the geometric generic fiber all degrees
+below $j$ vanish, the remaining open contributes nothing in
+degrees below $j$. In degree $j$ it contributes only the
+invariants on that geometric generic cohomology, by Leray.
+In particular these invariants vanish if local inertia at
+one missing parameter has no invariants. This argument
+applies also after extending the algebraically closed base
+field. We use the usual étale cohomology theorems on
+localization, base change, affine vanishing and duality
+as in \cite{milne,SGA}.
+
+\section{Opening a cycle into a path}
+We prove \eqref{many}. All edge coefficients belong to
+$k_0=\overline{\F}_2$. Work over an algebraically closed
+extension $k$ of $k_0$.
+
+\begin{lemma}\label{path}
+Use variables $z_1,\ldots,z_d$ on affine $d$-space. Between
+successive variables remove the hyperplanes
+$z_{i+1}=a z_i+b$ from a finite list of distinct relations
+with $a,b\in k_0$, $a\ne0$. At each end remove any finite
+list of values in $k$ of the end variable.
+On this open set take a rank-one system given by products of
+Kummer characters of the indicated affine forms, of order
+dividing $h$. On every internal edge assume at least one
+relation carries a nontrivial character.
+\begin{enumerate}
+\item The ordinary cohomology vanishes in degrees $i<d-1$.
+\item Suppose at the left end some forbidden value $c$ carries
+a nontrivial character and lies outside the $k_0$-linear span
+of $1$ and all right-end values. Then the ordinary cohomology
+vanishes in degrees $i<d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Coincident end conditions at the same end are merged by multiplying
+characters. At $d=1$ the second assertion follows because the
+chosen puncture has nontrivial monodromy.
+For $d\ge2$ project onto $z_1$. Every nonempty closed fiber
+is another path with $d-1$ variables and arbitrary end conditions,
+so by induction it has no cohomology below $d-2$.
+On the geometric generic fiber the first edge gives distinct
+left-end values affine in the transcendental $z_1$ with
+nonzero slopes. At least one is active and outside the indicated
+span. Part 2 in dimension $d-1$ gives vanishing below $d-1$.
+The restriction argument now proves part 1 and reduces part 2
+to ruling out invariants in degree $d-1$ of that fiber.
+
+Remove the scalar factors depending on $z_1$ alone.
+The remaining cohomology of the family is unramified at $c$.
+Indeed, compactify the fibers in $\PP^{d-1}$, including the
+hyperplane at infinity in the arrangement. The ranks of every
+subcollection of the forms stay constant at $c$. The variable
+coefficients occur only in the constant column of the affine
+equations, and all tests for ranks reduce by row operations over
+$k_0$ to linear conditions on $1,z_1$ and the right-end values.
+No new condition can vanish at $c$.
+
+Here are details of the unramified assertion. Over the strict
+local trait at $c$ all projective intersection flats are relative
+linear spaces and all incidences are constant. Blow up the
+proper intersection flats of codimension at least two in order
+of increasing dimension, using their successive proper transforms.
+This gives a smooth proper family with relative normal crossing
+boundary. To recall the arrangement construction \cite{dp},
+incomparable flats separate when their common intersection
+is blown up, because the two normal subspaces then have disjoint
+projectivizations. The assertion persists in the charts after
+previous blowups of smaller flats inside the intersection.
+Consequently the flats visible at one point form a flag.
+Coordinates adapted to the flag over the trait reduce the
+successive blowups there to blowups of nested coordinate
+subspaces, with coordinate boundary. This also verifies the
+construction for a constant intersection lattice in families.
+
+The Kummer factors on this model are locally monomials in
+the boundary coordinates times units, since none has a vertical
+divisor. Units have $h$th roots étale locally. Extension by
+zero of the system is locally acyclic over the trait. Indeed,
+in these charts take $h$th roots of the boundary coordinates,
+a finite map from another smooth relative chart.
+The constant sheaf extended by zero from the complement of
+its coordinate boundary is locally acyclic by smooth base
+change and the resolution by intersections of the boundary
+components. Finite pushforward commutes with nearby cycles,
+and our extension by zero is a character summand. Proper
+base change therefore gives trivial inertia on compactly
+supported cohomology, and duality gives the same assertion for
+ordinary cohomology. Restoring the scalar factors twists by a
+nontrivial inertia character at $c$. This kills the invariants,
+proving part 2.
+\end{proof}
+
+\paragraph{Applying the lemma.}
+Project $U$ onto $t_0$. Every nonempty fiber is a path of
+dimension $l-1$. Its internal edges are the affine ones with
+indices $1,\ldots,l-2$. At the right endpoint the last edge
+may now give powers of affine factors of multiplicity $S$,
+which preserves nontriviality of the corresponding characters
+since $h$ is odd. The two collections of end values in a
+geometric generic fiber are affine nonconstant functions of
+$t_0$ and of $t_0^S$ or $t_0^{1/S}$, respectively.
+As $S>1$, the span condition holds.
+Lemma~\ref{path} and the restriction argument show that
+$H^i(U,\cL)=0$ for $i<l-1$, and that its dimension in
+degree $l-1$ is at most the middle Betti number of the
+geometric generic fiber. All these statements hold also for
+the dual character.
+
+\paragraph{Bounding the middle Betti number.}
+On the generic path, cohomology lies only in the top affine
+degree by the lemma and affine vanishing. Its dimension is
+the absolute Euler characteristic of the open path. Indeed
+finite Kummer covers on the path give the same Euler
+characteristic for each character by the free deck action,
+as for $U$. This argument works even if the cover is disconnected
+and ordinary and compactly supported Euler characteristics
+agree here by duality and the same argument for the dual.
+
+For arbitrary such paths of dimension $d$ with four affine
+relations in two parallel pairs on each internal edge,
+let $P_d$ bound the absolute Euler characteristic when both
+end lists have at most four values, and $Q_d$ when the left
+list is empty. We may take
+\[
+ (P_1,Q_1)=(7,3),\qquad (P_2,Q_2)=(41,13).
+\]
+For $d=2$ the complement of $s$ lines in the affine plane has
+Euler characteristic $1-s+\sum_P(m_P-1)$ where $m_P$ counts
+incident lines at intersection points. With end sizes $a,b$
+there are at most $ab+4(a+b)+4$ intersecting pairs,
+giving the bounds. For $d\ge3$ delete $z_1$.
+The prohibited graphs for $z_1$ are the $a$ constant values
+and four affine functions of $z_2$. Over the remaining path
+the generic Euler multiplier is $1-(a+4)$, with corrections
+on at most $4a+4$ values counted with multiplicities.
+In detail each graph is a copy of the shorter path, and at
+any coincidence of $j$ graphs one adds back $j-1$ copies of
+the slice with $z_2$ fixed. This slice is a path of dimension
+$d-2$. Therefore one may take
+\[
+ P_d=7Q_{d-1}+20P_{d-2},\qquad
+ Q_d=3Q_{d-1}+4P_{d-2}.
+\]
+This gives $P_3=231$, $Q_3=67$, $P_4=1289$ as needed.
+
+\paragraph{Completing the estimate.}
+On the full cycle $|\chi_c(U)|\le 9^l+4^l S$.
+For inclusion and exclusion each edge has only nine possible
+nonempty choices counting the empty subset, the four single
+graphs and four nonparallel pairs. A nonparallel pair fixes
+both variables uniquely. Unless every edge carries a single
+graph, each connected part is a path or has a fixed vertex.
+Its equations either are inconsistent, give one geometric
+point, or have an affine line of solutions. For the nonlinear
+edge this uses the fact that a power of two gives a unique
+root over the algebraic closure. A free path may be parametrized
+from the end on the powered side of that edge. Passing to reduced
+schemes leaves Euler characteristics unchanged. With a single
+graph at every edge, composition gives an equation
+$z=a z^S+b$ with $a\ne0$, hence at most $S$ solutions.
+
+By affine vanishing, the restriction bound and duality,
+only degrees $l,l+1$ in compactly supported cohomology
+can contribute for a nontrivial fixed character. Their
+dimensions are at most $9^l+4^l S+C_l$ and $C_l=P_{l-1}$
+respectively. This proves \eqref{many}.
+
+\section{The surface and a tangency calculation}
+Here $l=2$, $p=1$, $S=q/B^2>1$.
+The functions on the first edge are the affine coordinates
+$x,y$ in \eqref{forms} and their translates. Write $x^*,y^*$
+for those on the second. In terms of
+$t=y+\alpha x$, $u=y+r x+1+r$ and $\beta=\alpha^{q/B}$,
+\[
+              x^*=\frac{u^S+t+1+\alpha}{\alpha+\beta},
+              \qquad y^*=u^S+\beta x^* .
+\]
+In particular the simultaneous intersections of a starred
+$x$-line and a starred $y$-line are precisely the four
+corners $(x,y)=(i,j)$, $i,j\in\F_2$. Indeed the starred
+map is bijective on geometric points and gives the values
+$(i+1,j+1)$ at these corners, using $r^S=\beta$.
+
+Write characters additively modulo $h$. The four local
+weights on $x,x+1,y,y+1$ are $a_0,a_1,c_0,c_1$ with sum zero.
+Every such quadruple occurs once among the fixed characters,
+because the triple $(u_1,u_2,u_3)$ on edge zero gives
+$(u_1+u_3,-u_1,u_2-u_3,-u_2)$. The weights on the starred
+graphs are $B$ times the corresponding weights. This follows
+from $A_0=b$ and the fixed character condition, which reads
+$w_1=2^{A_0}w_0$ on corresponding weights.
+We claim that for a nontrivial fixed character
+\begin{equation}\label{res}
+       H^1(U,\cL)=0
+       \qquad\text{if}\quad a_0+c_0\ne0,\quad a_0+c_1\ne0 .
+\end{equation}
+
+\paragraph{The local calculation used below.}
+Consider a punctured projective line over the fraction field
+of a strict local trait with algebraically closed residue field
+of characteristic two and uniformizer $\pi$. Use a regular
+semistable model in which the punctures specialize to disjoint
+sections in the smooth locus. A product of Kummer characters
+of rational functions, of order dividing $h$, has horizontal
+divisor supported on the sections. Label each vertical component
+by the character obtained from its orders of vanishing.
+Suppose every label is nonzero except possibly on internal
+projective lines of valency two with no marked sections and
+both neighboring labels nonzero. Then the geometric generic
+fiber cohomology has no inertia invariants.
+
+To verify this, use compact supports with the dual character
+and extension by zero at the punctures. We recall the local
+nearby cycle calculation \cite{SGA,ill}. At smooth points
+away from the sections the inertia character is the vertical
+label. At a marked section the stalk is zero by the same
+finite Kummer chart argument used in Lemma~\ref{path}, after
+factoring out the vertical character. At a node $vw=\pi$
+with labels $i,j$, the local system is given up to units by
+the two powers of $v,w$. When $i=j$ this is the base character
+of $\pi$ times the constant system. The ordinary semistable
+nearby cycles at a node are a constant in degree zero and
+a Tate twist in degree one, with trivial inertia and action
+on the degree-one generator given by the orientation of the
+two branches. When $i\ne j$ the nearby cycles vanish.
+Indeed make the base change $\pi=\tau^h$ and use the finite
+cover $v=V^h,w=W^h,VW=\tau$. Its deck group acts by
+$(V,W)\mapsto(\zeta V,\zeta^{-1} W)$, preserving both
+branches and acting trivially on the two nearby cycle groups.
+The required summand has nontrivial character $i-j$.
+This proves the assertions about node stalks.
+
+An unmarked component with label zero between nonzero neighbors
+therefore contributes only from its open $\Gm$. Its local
+system there is a nontrivial Kummer system because its order at
+a removed point is the neighboring label. Such a system has
+zero compactly supported cohomology, by the power map on
+$\Gm$ and the trivial action of translations on cohomology.
+All other strata have only nontrivial inertia eigencharacters
+on their compactly supported cohomology. Stratification of
+the nearby cycles and proper base change now give the claim.
+The same proof for the dual rules out a trivial subquotient
+and allows passage to ordinary cohomology by duality.
+
+\paragraph{Proof of \eqref{res}.}
+If some $a_i\ne0$, project to $x$ and consider the missing
+value $x=i$. Otherwise project to $y$ using some $c_j\ne0$.
+We give the calculation for the first choice. On a generic
+vertical line the four starred polynomials in $y$ have nonzero
+leading coefficients and simple roots, since their linear
+coefficients are nonzero. They have no mutual intersections
+or intersections with $y=0,1$ there. The restricted system
+has nontrivial monodromy, so it has no degree-zero cohomology.
+By the restriction argument it suffices to rule out inertia
+invariants in degree one at $x=i$.
+
+At $x=i$, the only collisions of punctures occur at $y=j$,
+$j=0,1$, where there are three sections, one constant and
+two starred. Indeed, the corner calculation gives exactly the
+starred pairs there. At each corner put $X=x+i$, $Y=y+j$,
+$L=Y+\alpha X$, $T=Y+r X$.
+The two starred sections are $L=\lambda T^S$ for two distinct
+nonzero constants $\lambda$, by the displayed formulas.
+Each has contact order one with $Y=0$, and their mutual
+contact order is $S$ since $r\ne\alpha$. All sections split
+over the strict local base by simplicity, and none escapes
+to infinity, which we also mark.
+
+Blow up each of the two triples once and then the intersection
+of its two moving sections until they separate. This gives a
+chain of $S$ exceptional lines at each triple, with the
+constant section on the first and the two moving sections on
+the last. In local coordinates on the $v$th chart the two
+sections are compared after division by $X^v$ of their
+difference, so all centers are smooth points of the current
+special fiber off its nodes. The original component has
+label $a_i$, and the $v$th line over $j$ has label
+\[
+ a_i+c_j+v B(a_{1-i}+c_{1-j})=(1-v B)(a_i+c_j),
+                      \qquad 1\le v\le S .
+\]
+Both $1-B$ and $1-SB$ are units modulo $h$, since
+$SB\equiv B^{-1}\bmod h$ and $\gcd(B-1,q-1)=1$.
+All four $a_i+c_j$ are nonzero by the hypothesis. The two
+end labels are therefore nonzero, and any internal zero
+is isolated since successive labels differ by a nonzero
+element. This is precisely the situation of the local calculation.
+For projection to $y$ the same two equations in $L,T$ show
+contact one with $X=0$ and mutual contact $S$, using
+$\alpha\ne0$. The formula for the labels keeps $a_i+c_j$
+and only the original component label changes to $c_j$.
+This proves \eqref{res}.
+
+\paragraph{Counting characters.}
+There are at most $2h^2-h-1$ nontrivial exceptional characters
+in \eqref{res}, since each of the two equations cuts out
+$h^2$ quadruples and their intersection has size $h$.
+For every nontrivial fixed character the first Betti number
+is at most seven. To see this use the original projection
+onto $u$ in \eqref{forms}. Its geometric generic $t$-line
+has eight distinct punctures with a tame nontrivial rank-one
+system, of first Betti number seven by the Euler formula.
+The restriction argument gives the bound. Also
+$\chi_c(U)\le 1-8+12+16S=5+16S$ by intersecting pairs
+of the eight curves in the two lists of four.
+For the dual characters all the same bounds hold. Thus
+in compactly supported cohomology only degrees two and three
+can occur. Their dimensions are $\chi_c(U)+b_3$ and $b_3$,
+where $b_3$ vanishes outside the exceptional list and is
+at most seven on that list. This proves \eqref{two}.
+
+\section{A uniform bound}
+\begin{proof}[Proof of Theorem~\ref{main}]
+Suppose $h>1$ and $n\ge 9\log_2 h+33$. Then $h\ge3$,
+$n\ge48$ and $h^3\le q^{1/3}/2048$.
+When $\gcd(b,n)>1$ or $b\le n/6$ use \eqref{line}.
+Otherwise use the six points $jb/n\bmod1$, $0\le j\le5$.
+Two consecutive points on the circle have gap at most $1/6$.
+Subtraction and division by the common factor give coprime
+$l,p$ with $l\le5$ and $0<|lb-pn|\le n/6$.
+The inequalities $n/6<b<n/2$ imply $l\ge2$, $0<p<l$.
+This meets the gap hypothesis and gives $S\le q^{1/6}$.
+
+At $l=2$ the two nonconstant error terms in \eqref{two},
+divided by $q$, sum to at most
+\[
+                 21/2048+28 h^2 q^{-1/4}<1/2 .
+\]
+At $l=3,4,5$ the corresponding error in \eqref{many}
+divided by $q$ is at most
+\[
+ \frac{4^l+(9^l+C_l)q^{-1/6}+C_l q^{1/(2l)-1/6}}{2048}<\frac34 .
+\]
+For the last inequality use $q^{1/6}\ge256$ and, for $l=5$,
+$q^{1/15}>9$. Thus the fixed point bounds are positive even
+after subtracting eight. Each fixed point gives the required
+collision.
+\end{proof}
+
+\section{The norm calculation}
+Use $n=km$, $k\ge10$. The agreement index in Theorem~\ref{norm}
+is $h=(2^m-1)/\gcd(2^m-1,a)$. When $h=1$ the derivative at
+one is $x^{2^b}+x+1$ and the kernel of its linear part has
+size $2^{\gcd(b,n)}$. Now suppose $h>1$, so $m\ge2$.
+Theorem~\ref{main} applies if $(k-9)m\ge33$. It remains to
+check
+\[
+  10\le k\le25,\qquad 2\le m\le32,\qquad (k-9)m<33,\qquad
+                          0\le 2b\le n .
+\]
+The accompanying \texttt{audit.py} uses only integer arithmetic
+and the earlier finite APN classifications described below.
+
+\paragraph{Estimates and subfields.}
+Apply \eqref{line}, \eqref{two}, \eqref{many} first with
+$h=2^m-1$, using only the allowed gap intervals.
+Replace each positive real power of $q$ in an error by an
+integer ceiling. This suffices for smaller $h>1$ too.
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+First successful test & Line & $l=2$ & $l=3$ & $l=4$ & $l=5$ & Remaining\\
+\midrule
+Triples $(k,m,b)$ & 3607 & 328 & 297 & 160 & 82 & 156\\
+\bottomrule
+\end{tabular}
+\end{center}
+In these last triples $m\le16$. Test every $1\le a\le2^m-2$
+with
+\[
+            d=1+2^b+a\frac{2^n-1}{2^m-1}.
+\]
+The gcd of $d$ and $2^n-1$ must be one for odd $n$ and three
+for even $n$. Indeed every nonidentity $d$th root of unity
+gives a derivative zero using $x/(1+x)$ equal to the root,
+and restriction to $\F_4$ when present forces $3\mid d$.
+Apply the estimates again with the actual index.
+For every divisor $3\le j\le40$ of $n$, $d$ must also give
+an APN power modulo $2^j-1$. Here we use the finite results
+listed in \cite{inventory}. The degrees actually needed for
+these exclusions are
+\[
+    3,5,7,8,9,10,11,12,13,14,15,21,22,25,26,30,33,35,39.
+\]
+The program builds the lists from the Gold and Kasami exponents
+at coprime indices, the Welch, Niho and inverse exponents for odd
+$j$, and the Dobbertin power for $5\mid j$. It closes each list
+under rotation and under inversion when $j$ is odd.
+
+\paragraph{Four short moments.}
+There remain $1308$ entries. Four in even degrees are ruled
+out by the two-half moment test in \cite{moments}.
+For clarity write $Q=2^{n/2}$ and $M=Q-1$, $T=Q+1$.
+For $0<z<M$ sum $D_d(x)^z$ once per pair $\{x,x+1\}$
+on each of the two sets $x^Q+x=0,1$. The $Q$ values of
+$D_d$ together must exhaust $\F_Q$ under APN. Consequently
+the two sums must agree.
+
+For each unordered split $z=u+v$, $u>v$, with disjoint set
+bits, add one bit to each sum. On the subfield the contribution
+is $\sum_x x^{du}(1+x)^{dv}$, by exchanging the two orders
+under $x\mapsto x+1$. Reduce positive exponents to
+$1,\ldots,M$ modulo $M$ and leave zero fixed. The bit is one
+when the two residues have bitwise union $M$ and are not
+both $M$, by the binary binomial rule for the coefficient at
+$M$ and the possible cancellation at $2M$.
+For the second set put $x=w/(w+w^{-1})$, where $w$ runs over
+the $T$th roots of unity other than one. Since
+$x/(x+1)=w^2$, this parametrizes the whole set, with
+$w\mapsto w^{-1}$ exchanging the pair.
+The split contributes
+\[
+             \sum_{w^T=1} w^{d(u-v)}(w+w^{-1})^L,\qquad
+                  L=M-(dz\bmod M)>0 .
+\]
+The added term at $1$ vanishes. The bit equals one when
+the least residue of $(L-d(u-v))/2$ modulo $T$ has all its
+set bits in $L$, again by the binary binomial rule.
+
+\begin{center}
+\begin{tabular}{rrrrrr}
+\toprule
+$n$ & $b$ & $a$ & $z$ & Subfield & Other half\\
+\midrule
+110&31&307&4194323&0&1\\
+110&39&1625&1073872901&0&1\\
+130&37&4505&67108883&0&1\\
+130&41&1638&67108883&0&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The odd degrees.}
+The last entries comprise $240$ in dimension $55$ and $1064$
+in dimension $77$. For each, \texttt{witnesses.txt} supplies
+$n,b,a,x,y$ in decimal. Using the low bit as the constant
+coefficient, \texttt{audit.py} checks irreducibility of the
+two field moduli
+\[
+ T^{55}+T^6+T^2+T+1,\qquad
+ T^{77}+T^6+T^5+T^2+1 ,
+\]
+then verifies $y\notin\{x,x+1\}$ and $D_d(x)=D_d(y)$ by four
+ordinary powers of binary polynomials. It requires exactly one
+record per remaining triple. This proves Theorem~\ref{norm}.
+
+\subsection*{How the witnesses were found}
+Here $k=11$, $m=5,7$, and $b$ is coprime to $n$.
+Let $K=\F_{2^m}$. For a fixed $z\in\F_q\setminus K$,
+simultaneously search all possible shifts $a$ by considering
+\[
+         A x^{B+1}+C(x+1)^{B+1}=z,\qquad
+                  A,C\in K^*,\quad A\ne C .
+\]
+Writing $\beta=C/(A+C)$ and $g=1/(A+C)$, this is
+\[
+       x^B=F(x),\qquad
+       F=\begin{pmatrix}\beta&\beta+zg\\1&\beta\end{pmatrix}
+\]
+as a fractional linear map. Its determinant is nonzero since
+$z\notin K$. Form
+\[
+                 P=F^{[B^{n-1}]}\cdots F^{[B]}F .
+\]
+The semilinear permutation $x\mapsto F^{-1}(x^B)$ of
+$\PP^1(\F_q)$ has $n$th iterate $P^{-1}$.
+When $P$ has trace zero and nonzero lower left entry,
+it has the sole fixed point $x=\sqrt{P_{12}/P_{21}}$.
+This point must be fixed by the semilinear permutation itself.
+
+For such $x\ne0,1$ find $a$ with
+$(N(x)/N(x+1))^a=A/C$. When the norm ratio differs from
+one this is unique modulo $|K^*|$ since $31,127$ are prime.
+Now $D_d(x)=c z$ where
+$c=N(x)^a/A=N(x+1)^a/C$. Store a witness by $(a,c)$ and
+look for a second disjoint pair. A single choice of $z$
+therefore supplies a search for every shift and every
+target in $zK^*$ at once. The search in \texttt{find.cpp}
+uses only the indicated matrix cases. Its success is checked
+directly by the separate program.
+
+\begin{thebibliography}{9}
+\bibitem{shift} F. Slaughter, \emph{A uniform exclusion near
+Gold powers}, companion note in \texttt{gold-shifts}.
+\bibitem{dl} P. Deligne and G. Lusztig,
+Representations of reductive groups over finite fields,
+\emph{Annals of Mathematics} 103 (1976), 103--161.
+\bibitem{deligne} P. Deligne,
+La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980), 137--252.
+\bibitem{varsh} Y. Varshavsky,
+Lefschetz--Verdier trace formula and a generalization of a theorem of Fujiwara,
+\emph{Geometric and Functional Analysis} 17 (2007), 271--319.
+\bibitem{milne} J. S. Milne, \emph{Étale Cohomology},
+Princeton University Press, 1980.
+\bibitem{SGA} P. Deligne et al., \emph{Cohomologie étale (SGA
+$4\frac12$)}, Lecture Notes in Mathematics 569, Springer, 1977.
+\bibitem{ill} L. Illusie, Autour du théorème de monodromie
+locale, \emph{Astérisque} 223 (1994), 9--57.
+\bibitem{dp} C. De Concini and C. Procesi,
+Wonderful models of subspace arrangements,
+\emph{Selecta Mathematica} 1 (1995), 459--494.
+\bibitem{inventory} F. Slaughter,
+\emph{Guide to the results}, section on unrestricted dimension
+coverage, \texttt{RESULTS.md} and the associated finite calculations.
+\bibitem{moments} F. Slaughter, \emph{APN powers in dimension 74},
+section on power sums, companion computation in \texttt{dim74}.
+\end{thebibliography}
+\end{document}

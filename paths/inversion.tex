@@ -1,0 +1,49 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\subsection{Inversion does not change the local test}
+
+\begin{proposition}
+For an irrational $R=A+B\theta+C\theta^2$ with $\theta^3=2$,
+$A$ a two-adic unit and $B,C$ two-adically integral, the local test
+in \texttt{census.cpp} has the same return code for $R$ and $R^{-1}$.
+\end{proposition}
+
+\begin{proof}
+Write $[t]=2^{v_2(t)}$, with $[0]=\infty$, and use
+\[
+ u=[A-1],\quad b=[B],\quad c=[C],\qquad
+ e=\min(b,2c^2),\quad f=\min(2c,2b^2).
+\]
+Let $k=u$ if $u<ef$ and $k=1$ otherwise.
+Use primes for the data of $R^{-1}$. With $N=A^3+2B^3+4C^3-6ABC$
+a two-adic unit, one has
+\[
+  NA'=A^2-2BC,\quad NB'=2C^2-AB,\quad NC'=B^2-AC.
+\]
+If $b<2c^2$ then $b'=b$, and if $b>2c^2$ then $b'=2c^2$.
+At equality $b'>2c^2$. Likewise $c'=\min(c,b^2)$
+except that $c'>b^2$ at equality.
+
+Consequently the comparison of $b$ with $2c^2$ stays strict below
+or interchanges equality and strict above. Indeed in the last two
+cases $c'=c$. In the first case $c'\ge\min(c,b^2)$ and
+$b<2\min(c,b^2)^2$. The comparison of $c$ with $b^2$ follows
+the same rule, since $c<4c^4$ for finite $c\ge1$. Thus $e'=e$
+and $f'=f$. Moreover
+\[
+ N(A'-1)=-A^2(A-1)+(6A-2)BC-2B^3-4C^3 .
+\]
+The final three terms have two-parts at least
+$ef=\min(2bc,2b^3,4c^3)$, so $k'=k$.
+
+Now write $(R-1)^{-1}=r+y\theta+x\theta^2$ and $w=r+1$,
+using the rational weights before clearing denominators. All the
+comparisons in the test are homogeneous in these four weights.
+Since $(R^{-1}-1)^{-1}=-1-(R-1)^{-1}$, the new weights are
+$(-x,-y,-w,-r)$ in the order $x,y,r,w$. Thus the test for
+a zero is unchanged. In each of the next two tests the alternatives
+strict above and equality exchange $r$ and $w$ as required, and
+the multiplier $c$ or $b$ is unchanged there. In the strict below
+alternatives the multipliers are $e$ and $f$. Hence the two final
+left sides $s,t$ are both negated, as are $kx,ky$, with the same
+earlier exits. This preserves the return code.
+\end{proof}

@@ -1,0 +1,395 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{An obstruction for polynomial fractions}
+Keep $s=2^a$, $q=s^5$ and $E$ as in Theorem~\ref{thm:image}.
+Represent a unit-circle residue by a pair of polynomials $A,B$ of
+degree at most four in the ring $\mathcal R=\mathbb Z[T]/(T^5+1)$.
+Write $\mathbf a_i,\mathbf b_i$ for the coefficient vectors of $T^i A$
+and $T^i B$ in this ring, with $0\le i\le4$. Define
+\[
+ h=\max\left\{\sum_{k=0}^4|B_k|,\
+                \max_{0\le k\le4} (|A_k|+2|B_k|)\right\},
+ \qquad A=\sum_k A_kT^k,\quad B=\sum_k B_kT^k.
+\]
+The following test uses one rational vector $\ell\in\mathbb Q^5$.
+Require every $\mathbf a_i\cdot\ell,\mathbf b_i\cdot\ell$ to be nonzero
+and put
+\[
+ r_i=|\mathbf a_i\cdot\ell|+2|\mathbf b_i\cdot\ell|,\qquad
+ b=\sum_i|\mathbf b_i\cdot\ell|.
+\]
+We say the pair passes the test if the coefficients of $A$ are
+not all equal modulo two and some such $\ell$ satisfies either
+\begin{align}
+ &r_1>r_0>\max(r_2,r_3,r_4),\qquad r_0+r_1=2b,\label{eq:dobb-weight-a}\\
+ \text{or}\quad&
+ r_1=r_2>r_0>\max(r_3,r_4),\qquad r_0+r_1>2b.\label{eq:dobb-weight-b}
+\end{align}
+The indices can also be permuted in either test.
+
+\begin{theorem}\label{thm:dobb-frac}
+Suppose $A,B$ are positive integer constants or pass the test above.
+Let $d$ be a positive integer satisfying one of
+\begin{align*}
+ &d\equiv E\pmod{q-1},\qquad B(s)d\equiv\pm A(s)\pmod{q+1},\\
+ &d\equiv E^{-1}\pmod{q-1},\qquad A(s)d\equiv\pm B(s)\pmod{q+1}
+       \qquad(a\text{ odd}).
+\end{align*}
+If $\sqrt s\ge420h$, the power $x^d$ is not APN on $\F_{q^2}$.
+In particular the bound for constants $i,j>0$ is
+$\sqrt s\ge420(i+2j)$. No coprimality hypothesis on the pair is needed.
+\end{theorem}
+
+\paragraph{Reduction to an image bit.}
+For a root of unity $w^{q+1}=1$ set
+\[
+ A_0^*=w^{A(s)}+w^{-A(s)},\qquad B_0^*=w^{B(s)}+w^{-B(s)}.
+\]
+In the first case take $x=w^{B(s)}/B_0^*$ whenever $B_0^*\ne0$.
+Then $x^q=x+1$ and $D_d(x)=A_0^*/(B_0^*)^E$.
+Thus APN requires
+\begin{equation}\label{eq:dobb-miss}
+       z=\frac{A_0^*}{(B_0^*)^E}\notin I_E
+       \qquad\text{whenever } B_0^*\ne0 ,
+\end{equation}
+since an input in $\F_q$ with the same derivative gives a disjoint pair.
+
+For odd $a$ the inverse $f=E^{-1}\bmod(q-1)$ exists.
+Indeed $E$ is coprime to $(q-1)/(s-1)$ and reduces to $3$ modulo
+$s-1$, which is prime to $3$. In the second case $B_0^*\ne0$ implies
+$A_0^*\ne0$ by the residue relation. Now $x=w^{A(s)}/A_0^*$ has
+$D_d(x)=B_0^*/(A_0^*)^f=:y$. For $y\ne0$ one has
+\[
+      y\in I_f\iff y^{-E}\in I_E .
+\]
+For instance a pair of inputs differing by $1$ for the power $f$
+has outputs differing by $y$. Divide the outputs by $y$ and apply
+the power $E$ to get a pair differing in output by $y^{-E}$.
+The reverse implication follows by interchanging $E$ and $f$.
+Thus $z=y^{-E}$ gives the same necessary condition
+\eqref{eq:dobb-miss}.
+
+\paragraph{A rational function over $\F_s$.}
+In five independent nonzero variables $\mathbf w=(w_0,\ldots,w_4)$
+write $\mathbf w^{\mathbf v}=\prod w_k^{v_k}$ and set
+\[
+ A_i^*=\mathbf w^{\mathbf a_i}+\mathbf w^{-\mathbf a_i},\quad
+ B_i^*=\mathbf w^{\mathbf b_i}+\mathbf w^{-\mathbf b_i},\quad
+ V_i=A_i^*(B_i^*)^2,\qquad M=\prod B_i^*.
+\]
+On substituting $w_i=w^{s^i}$ these become the conjugate expressions
+above since $w^{s^5}=w^{-1}$. In particular $z_i=V_i/M$ specializes
+to $z^{s^i}$, by $E=1+s+s^2+s^3+s^4-2$.
+Apply the rational expression of Theorem~\ref{thm:image} formally
+to $z_0,\ldots,z_4$, writing $X,Y,Z,R,S$ for their elementary
+symmetric functions. Denote the result by $\mathcal H$.
+With $U=\sum V_i$ its denominator before clearing fractions is
+\[
+       1+X^2 C=\prod_i(1+X z_i)=M^{-10}\prod_i G_i,
+       \qquad G_i=M^2+UV_i.
+\]
+After multiplying numerator and denominator by $M^{14}$ both
+are polynomials homogeneous of degree $14$ in $M,V_0,\ldots,V_4$.
+Indeed $L$ and $C$ have denominators dividing $M^6$ and $M^8$,
+and the new denominator is $M^4\prod_i G_i$.
+
+Choose $\lambda\in\F_{q^2}\setminus\F_q$ and an $\F_s$-basis
+$\eta_0,\ldots,\eta_4$ of $\F_q$. Put
+\[
+ t_i=\sum_{k=0}^4\eta_k^{s^i}u_k,\qquad
+ w_i=\frac{t_i+\lambda^{s^i}}{t_i+\lambda^{q s^i}} .
+\]
+Over the algebraic closure the $t_i$ are independent linear
+coordinates by separability of $\F_q/\F_s$. On $\mathbf u\in\F_s^5$
+we have $w_i=w_0^{s^i}$ and $w_0^{q+1}=1$.
+Each exponent of an individual $w_i$ in $M,V_k$ is between
+$-h$ and $h$. Clearing the Laurent expressions by the common factor
+\[
+     \prod_i\big((t_i+\lambda^{s^i})(t_i+\lambda^{q s^i})\big)^{14h}
+\]
+gives $\mathcal H=P/Q$ with $P,Q$ of total degree at most $D=140h$
+in $\mathbf u$. Both have coefficients in $\F_s$. Indeed the
+$s$th power on coefficients takes the list $\mathbf w$ to
+$(w_1,w_2,w_3,w_4,w_0^{-1})$, cyclically permuting both lists of
+starred expressions. The clearing factor is invariant as well.
+At $\F_s$-points with $Q\ne0$ we have $M\ne0$, $z\ne1$, and
+\eqref{eq:dobb-miss} would force the absolute trace of $P/Q$
+to be $1$ at every such point.
+
+\begin{lemma}\label{lem:dobb-line}
+Let $P,Q\in\F_s[u_0,\ldots,u_4]$ have degree at most $D\ge1$.
+Suppose over the algebraic closure $Q$ has an irreducible factor
+of multiplicity one not dividing $P$. If $\sqrt s\ge3D$, some
+$\mathbf u\in\F_s^5$ satisfies $Q\ne0$ and
+$\operatorname{Tr}_{\F_s/\F_2}(P/Q)=0$.
+\end{lemma}
+\begin{proof}
+Write $Q=FG$ over the algebraic closure with $F$ the specified
+factor of degree $e$. Some partial derivative of $F$ is nonzero
+since the ground field is perfect. Choose a direction
+$\mathbf v\in\F_s^5$ where the leading form of $F$ does not
+vanish and $\partial_{\mathbf v} F$ is not the zero polynomial.
+For this it suffices to avoid a nonzero polynomial of degree at
+most $e+1<s$, using one coefficient of the directional derivative.
+
+Over the function field of $\mathbf c$ the polynomial
+$F(\mathbf c+t\mathbf v)$ in $t$ has degree $e$, is separable
+and is prime to $(PG)(\mathbf c+t\mathbf v)$.
+Indeed translation is an automorphism of the polynomial ring
+in $\mathbf c,t$, and $F$ is prime to both $\partial_{\mathbf v}F$
+and $PG$. The resultant against
+$(PG\,\partial_{\mathbf v}F)(\mathbf c+t\mathbf v)$ is nonzero
+of degree at most $2e(2D-1)<s$ in $\mathbf c$, by its determinant.
+We used $\deg(PG\,\partial_{\mathbf v}F)\le 2D-1$.
+Hence there exists $\mathbf c\in\F_s^5$ where the resultant
+does not vanish. These polynomial avoidance arguments hold even
+for coefficients in the algebraic closure by the elementary grid
+bound. On this line $P/Q$ has a simple geometric pole.
+
+Let $p(t)$ be the resulting rational function. The curve
+$y^2+y=p(t)$ is geometrically irreducible by the simple pole.
+Its smooth projective model has genus $g$ with $2g\le 2D-2$.
+Indeed after removing even leading pole orders over the algebraic
+closure by adding functions $v^2+v$, the sum of the remaining pole
+orders is at most $D$, counting infinity. Each odd order $m$
+contributes $m+1$ to the different in the Artin--Schreier genus
+formula. The Hasse--Weil bound gives at least
+$s+1-(2D-2)\sqrt s>2(D+1)$ rational points. At most $2(D+1)$
+lie over infinity or the zeros of the original restricted $Q$.
+Any remaining point gives the claimed trace.
+\end{proof}
+
+This also gives a lower bound for the number of such $\mathbf u$.
+Keep the direction fixed and average over all $\mathbf c$.
+The fraction of bad offsets is at most $4D^2/s$ by the resultant
+degree, and at most two points of the curve lie above each $t$.
+Each vector $\mathbf u$ occurs exactly $s$ times as
+$\mathbf c+t\mathbf v$. Thus the fraction of vectors giving
+trace zero with $Q\ne0$ is at least
+\[
+ \left(1-\frac{4D^2}{s}\right)
+ \frac{s+1-(2D-2)\sqrt s-2(D+1)}{2s}.
+\]
+In particular when $h=o(\sqrt s)$ at least $(1/2-o(1))q$
+different parameters $w$ violate \eqref{eq:dobb-miss}, once
+the pole condition below holds. Here the parameterization
+$\mathbf u\mapsto w_0$ is injective.
+
+\paragraph{Detecting a simple pole.}
+It suffices to find a point over an algebraically closed extension
+in the five nonzero variables where
+\begin{equation}\label{eq:dobb-pole}
+ M\ne0,\quad G_0=0,\quad V_i\ne V_0\ (i\ne0),\quad
+ \nabla G_0\ne0,\quad w_i\ne1\text{ for all }i.
+\end{equation}
+Indeed $X z_0=1$ and every other $1+Xz_i$ is nonzero.
+The numerator of the image test at this point is
+\[
+ R+XS+(XS)^2+LC
+        =\frac{(1+XZ+X^3S)^2}{X^4},
+ \qquad
+ X^2(1+XZ+X^3S)=\prod_{i\ne0}(1+X z_i).
+\]
+The first equality follows from $C=1/X^2$, and the second
+by differentiating $\prod_i(1+tX z_i)$ in $t$ at $1$.
+Thus the numerator is nonzero, and $Q$ has a simple zero
+because the coordinate changes are invertible there.
+This verifies the lemma's hypothesis even if the point was
+constructed over a larger field, by factoring $Q$ over
+$\overline{\F_s}$ and evaluating the factors and their derivatives.
+The same reasoning applies if the numerator and denominator
+are both squares and we instead verify a simple pole after taking
+their square roots, since the trace is unchanged.
+
+\paragraph{Constant polynomials.}
+Write $A=i,\ B=j$ and remove common powers of two. This leaves
+the residue relation valid since $q+1$ is odd, and can only
+decrease the bound on $h$. Use $c_k=w_k+w_k^{-1}$.
+These coordinates have nonzero derivatives when $w_k\ne1$.
+With $P_n(w+w^{-1})=w^n+w^{-n}$ the Dickson polynomial,
+we have $A_k^*=P_i(c_k)$, $B_k^*=P_j(c_k)$.
+Here $P_n$ has degree $n$ for $n>0$ and $cP_n'(c)=nP_n(c)$,
+by the defining identity.
+
+Take independent transcendentals $v,y$ and choose $x$ in an
+algebraic closure with
+\[
+           P_j(y)^2 P_j(x)^2=P_i(v)P_j(v).
+\]
+Then $x$ is transcendental over $\overline{\F_s(v)}$.
+At $(c_0,\ldots,c_4)=(v,y,y,x,x)$ all $c_k$ are nonzero,
+$M=U=V_0\ne0$, and $V_i\ne V_0$ for $i\ne0$ because
+$P_i P_j^2$ is nonconstant. Thus $G_0=0$.
+If $i$ is odd, the partial derivative of $G_0$ in $c_1$ is
+$V_0V_1/c_1\ne0$. If $i$ is even, $j$ is odd and
+$V_k=W_k^2$ with $W_k=P_{i/2}(c_k)P_j(c_k)$.
+The numerator and denominator defining $P/Q$ are squares.
+Indeed the powers of $M$ in them are even, as is clear from
+the formula for $\mathcal H$, and the clearing factor is a square.
+At the chosen point
+\[
+ \frac{\partial}{\partial c_1}\sqrt{G_0}
+      =\frac{M+\epsilon W_0W_1}{c_1}\ne0,\qquad
+ \epsilon=(i/2+j)\bmod2 .
+\]
+Here $M=W_0^2$ and $W_1\ne W_0$. This gives the required simple
+pole after taking square roots.
+
+\paragraph{The vector test.}
+Multiply $\ell$ by a positive integer so its coordinates are
+integers. Substitute $w_i=\tau^{-\ell_i} y_i$ with $y_i$ units
+in a power series ring over $\overline{\F_s}$. The initial term
+of $V_i$ is a monomial in $\mathbf y$ times $\tau^{-r_i}$, and
+that of $M$ a monomial times $\tau^{-b}$. Each leading exponent
+vector of $V_i$ in $\mathbf y$ is $\mathbf a_i$ modulo two.
+In \eqref{eq:dobb-weight-a} exactly $M^2$ and $V_0V_1$ tie for
+the largest pole order in $G_0$. In \eqref{eq:dobb-weight-b}
+exactly $V_0V_1$ and $V_0V_2$ tie. In both cases their leading
+exponent vectors differ modulo two. Indeed all the cyclic shifts
+of the parity vector of $A$ are distinct, since $5$ is prime
+and the vector is nonconstant.
+
+After multiplying $G_0$ by $\tau^{r_0+r_1}$ and setting $\tau=0$
+we obtain a binomial vanishing at $\mathbf y=(1,\ldots,1)$
+with at least two nonzero partial derivatives. Indeed the difference
+of its exponent vectors modulo two is a nonzero sum of two
+cyclic shifts of one vector and has even weight.
+Lift one coordinate with nonzero partial derivative by Hensel's
+lemma, taking the other four coordinates as $1+c_i\tau$.
+The coefficient of $\tau$ in the lifted coordinate is a
+nonconstant affine function of the $c_i$ by the other nonzero
+partial derivative. Thus we can choose all $c_i$ nonzero over
+the algebraic closure with this coefficient also nonzero.
+The lift satisfies $G_0=0$, $\nabla G_0\ne0$ and $w_i\ne1$
+for all $i$. The initial orders give $M\ne0$ and $V_i\ne V_0$
+for all $i\ne0$, proving \eqref{eq:dobb-pole}.
+This completes the proof of Theorem~\ref{thm:dobb-frac}.
+
+\section{A positive proportion after imposing two restrictions}
+The vector test yields a density statement even among lifts
+already passing two subfield tests and the derivative zero count.
+Consider
+\[
+ \mathcal D_s=\{d\bmod (q^2-1):\,
+    d\equiv E\pmod{q-1},\, d\equiv3\pmod{s+1},\,
+    \gcd(d,q+1)=\gcd(3,q+1)\}.
+\]
+Here $E\equiv3\bmod(s-1)$, so the restriction to $\F_{s^2}$
+is the cube. As $\gcd(E,q-1)=\gcd(3,s-1)$, these lifts have
+$\gcd(d,q^2-1)=3$. In particular $\mathcal D_s$ includes the
+classical lift $E'$.
+
+\begin{theorem}\label{thm:dobb-density}
+As $a$ tends to infinity through the odd primes or through
+powers of two, the fraction of $\mathcal D_s$ excluded by
+Theorem~\ref{thm:dobb-frac} has positive lower limit.
+\end{theorem}
+\begin{proof}
+Take $L=\lfloor\sqrt s/2000\rfloor$. We construct
+$\gg L^8$ distinct fractions $A(s)/B(s)$ modulo $q+1$, all
+giving excluded lifts in $\mathcal D_s$. This suffices since
+$|\mathcal D_s|\le(q+1)/(s+1)\sim s^4$, and each residue
+modulo $q+1$ determines a unique lift modulo $q^2-1$ once the
+restriction modulo $q-1$ is fixed.
+
+\paragraph{A region passing the test.}
+Take $A/L,B/L$ in a sufficiently small fixed neighbourhood of
+$1+T$, subject to
+\[
+                   A(-1)=3,\qquad B(-1)=1 .
+\]
+More precisely each of the four coefficients of degrees $1$ to $4$
+in either polynomial lies within $\delta L$ of the corresponding
+coefficient of $L(1+T)$, for a sufficiently small absolute
+$\delta>0$. Each constant term is determined by its value
+at $-1$. Require both polynomials to be $1$ modulo two.
+Then $h\le4L$ for large $L$ and $\sqrt s\ge420h$.
+
+For the limiting normalized pair $A=B=1+T$ take
+$\ell=(5,4,7,-4,8)$. The five dot products for either coefficient
+vector are $(9,11,3,4,3)$, so $(r_i)=(27,33,9,12,9)$,
+$b=30$, and \eqref{eq:dobb-weight-a} holds. The linear equation
+$r_0+r_1=2b$ in this sign region has a nonzero coefficient
+of $\ell_0$ (equal to $3$ at the limiting pair). Thus for
+all sufficiently small perturbations we can solve for $\ell_0$
+keeping the other four entries fixed and all strict inequalities
+unchanged. For rational normalized coefficients the resulting
+$\ell$ is rational. Scaling back by $L$ preserves the test.
+
+\paragraph{Distinctness of the fractions.}
+Let $\mathcal N(H)$ denote the determinant of multiplication by
+$H$ on $\mathcal R$, the product of the five values of $H$ at the
+complex roots of $T^5+1$. These determinants are nonzero for
+$A,B$ in our region. The values at $-1$ are prescribed and
+the other four values divided by $L$ are close to the
+corresponding nonzero values of $1+T$.
+Require
+\[
+      \gcd(\mathcal N(A),\mathcal N(B))=1,\quad
+      \gcd(B(s),q+1)=1,\quad
+      \gcd(A(s),q+1)=\gcd(3,q+1).
+\]
+The fraction $A(s)/B(s)$ then gives an element of $\mathcal D_s$
+since its value modulo $s+1$ is $3$.
+
+Suppose two such pairs give the same fraction modulo $q+1$.
+Every coefficient of $AB'-A'B$ reduced in $\mathcal R$ has
+absolute value at most $40L^2<s/2$, since all input coefficients
+are bounded by $2L$. The reduced polynomial vanishes at $s$
+modulo $s^5+1$, hence vanishes there over the integers by the
+size bound, and is identically zero by successive reduction
+modulo $s$. Thus $AB'=A'B$ in $\mathcal R$.
+By the adjugate identity $\mathcal N(H)\in H\mathcal R$.
+Consequently $PA+QB=1$ for some $P,Q\in\mathcal R$ and
+\[
+         (A',B')=\gamma(A,B),\qquad \gamma=PA'+QB'.
+\]
+Now $\gamma(-1)=1$, and at each primitive tenth root $\zeta$ the
+value $\gamma(\zeta)=B'(\zeta)/B(\zeta)$ differs from $1$ by
+less than $1$ in absolute value, by taking $\delta$ small.
+The product of the four differences is an integer of absolute
+value less than one. Irreducibility of the tenth cyclotomic
+polynomial implies $\gamma(\zeta)=1$ at all four roots.
+Thus $\gamma=1$, proving distinctness.
+
+\paragraph{Counting the coprime pairs.}
+Choose the eight free coefficients independently and uniformly
+in their intervals. For a fixed large integer $K\ge11$ require
+all eight coefficients divisible by every prime up to $K$.
+This event has positive limiting probability and gives
+$A\equiv3,\ B\equiv1$ as constant polynomials modulo each
+such prime. In particular the parity requirement holds and
+the two determinants have no common prime divisor up to $K$.
+
+Conditional on these congruences, the choices are independent
+arithmetic progressions of lengths at least $H\gg_K L$.
+For any $p>K$, varying the linear coefficient of $A$ while
+fixing its value at $-1$ varies the polynomial in the direction
+$1+T$. The determinant is a polynomial of degree four in this
+coefficient with leading coefficient
+$3\prod_{\zeta}(1+\zeta)=15$, where $\zeta$ runs over the four
+primitive tenth roots. For $B$ the leading coefficient is $5$.
+Hence the conditional probability of either specified determinant
+vanishing modulo $p$ is at most $4(1/p+1/H)$.
+By independence the probability of a common factor with
+$K<p\le H$ is at most $64\sum_{n>K}n^{-2}$. For $p>H$
+first fix $B$. Its determinant is nonzero of size $O(L^4)$,
+so has $O_K(1)$ prime factors larger than $H$, each dividing
+$\mathcal N(A)$ with probability at most $8/H$.
+Choose $K$ so the first bound is less than $1/2$.
+
+Finally if $a$ is a power of two, every prime $p\mid q+1$
+satisfies $p\ge2a+1$, by the order of $2$ modulo $p$.
+For odd prime $a>11$ the possible orders are
+$2,10,2a,10a$, so the only additional primes are $3,11$.
+The small prime congruences already handle these, since $3$
+divides $2^{5a}+1$ exactly once for such $a$.
+For the remaining primes the sum of reciprocals is
+$O(1/\log a)$ by counting prime divisors using
+$\log(q+1)/\log(2a+1)$. Whenever $p\mid s+1$, the prescribed
+values at $-1$ apply. Otherwise each of $A(s),B(s)$ is linear
+with nonzero slope $1+s$ in its respective free linear
+coefficient modulo $p$. The total cost of excluding divisibility
+by the remaining primes is therefore $o(1)$, using
+$1/p+1/H$ for each evaluation. This proves the required
+$\gg L^8$ count.
+\end{proof}

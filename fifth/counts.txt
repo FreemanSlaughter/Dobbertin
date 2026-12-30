@@ -1,0 +1,4 @@
+Step patterns, in proof order and then integral 14 17 62 28 134
+Tie at three, tests and zero sums 16106 1
+Chain to 2 tests and simultaneous zeros 676 26
+Chain to 3 tests and simultaneous zeros 676 1

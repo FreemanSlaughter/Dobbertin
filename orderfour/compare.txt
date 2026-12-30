@@ -1,0 +1,4 @@
+D+F systems 120 distinct admissible spaces 14 maximal spaces 6
+E systems 120 distinct admissible spaces 25 maximal spaces 11
+D+E systems 120 distinct admissible spaces 25 maximal spaces 11
+Three translated two-term groups verified

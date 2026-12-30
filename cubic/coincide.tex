@@ -1,0 +1,161 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{When two critical rows coincide}
+\label{sec:coincide}
+\begin{proposition}\label{diff}
+For $S=\theta^l$, $l>0$, $3\nmid l$, $m=S^3$, suppose
+\[
+ R=1+c(S^2-S),\qquad [c]=1,\qquad
+                   c\ne1,\quad 1+(m-1)c\ne0,\quad 1+(m-1)c\ne[1+(m-1)c].
+\]
+Then $R$ is stable.
+\end{proposition}
+
+\begin{proof}
+Advance by $S$, so that the raw coordinates recur after three
+steps by the $m$th power. This permutes the original rows
+and raises them to powers of two, a universal homeomorphism
+preserving the sums. As in \cite{sim}, the shift is now the
+$l$th power of the original one. Write $c=N/J$ in lowest terms.
+Use denominator rows $J$ and numerator rows $J+N(S^2-S)$.
+After normalizing the denominator sums to one, write $x,y,z$
+for the first summand in its three denominator rows. Projection
+to these rows is \'etale. Write $\bar x=1+x$ and similarly
+for other letters. Near a general point of the identity intersection
+$y=z=x^m$, the numerator sums are
+\[
+ \begin{aligned}
+ 1+U &= x(z/y)^c+\bar x(\bar z/\bar y)^c,\\
+ H &=y(X/z)^c+\bar y(\bar X/\bar z)^c,\qquad X=x^m,\\
+ K &=z(y^m/X)^c+\bar z(\bar y^m/\bar X)^c .
+ \end{aligned}
+\]
+The roots in the first two sums specialize to one and the
+last ones use the compatible powers of $X,\bar X$ on the
+central curve. For example lift to the raw torus with denominator
+entries the chosen $J$th roots, the second and third entries
+equal to the $m$th powers of the first.
+
+Let $x_0$ be the transcendental central value and set $X_0=x_0^m$.
+Then $U$ is a unit times $y+z$ since $U_y=(x+z)/(z\bar z)$
+there. Also $K_z=X_0^{(m-1)c}+\bar X_0^{(m-1)c}\ne0$,
+and $K_y=0$. Use $U,K,x$ as source coordinates, with
+central $K$ denoted by $K_0$. Write $V=X+z$. By the triangular
+Jacobian,
+\[
+                     H_x=\text{unit}\cdot U V
+\]
+in the new coordinates. Indeed in the old coordinates
+$U_x$ and $H_y$ are units times $y+z$ and $X+z$, respectively.
+These two factors define smooth distinct divisors.
+
+On $U=0,K=K_0$ we have $y=z=z(X)$, determined by
+\[
+ K_0=z^{1+mc}X^{-c}+\bar z^{1+mc}\bar X^{-c}.
+\]
+The order of $V$ in $X-X_0$ is $n=[1+(m-1)c]$.
+Indeed at $z=X$ the right side becomes $X^{1+(m-1)c}
++\bar X^{1+(m-1)c}$, which changes in precisely this order
+after extracting the power $n$. The remaining odd exponent is different from one by hypothesis,
+so the derivative after extraction is nonzero at the general point.
+The derivative in $z$ is a unit, giving the stated order.
+
+Set $e=[c-1]\ge2$. On this slice
+\[
+ H=z^{1-c}X^c+\bar z^{1-c}\bar X^c .
+\]
+Expanding at $X=z+V$ gives
+$H-1=(z^{1-e}+\bar z^{1-e})V^e+O(V^{e+1})$.
+Moreover $dH/dX=(X/z)^{c-1}+(\bar X/\bar z)^{c-1}$
+has order $e$ in $V$, with leading coefficient
+$z^{-e}+\bar z^{-e}$. Thus $H-1$ has order $E=ne$ in
+$X-X_0$ with nonzero coefficient at $E+1$ as well.
+
+Consider the complete pair equation, with $\tau$ the increment
+of $x$ on the second sheet. It is $\tau L=0$, where
+\[
+ L=\frac{H(U,K,x+\tau)-H(U,K,x)}{\tau}.
+\]
+Put $a=x-x_0$. On $U=0,K=K_0$, $H-1$ is the $m$th power of a
+series $h(a)$ of order $E$ with nonzero coefficient at $E+1$.
+Here the coefficient field is algebraically closed. Hence
+\[
+ L|_{U=0,K=K_0}=\tau^{m-1}D(a,\tau)^m,\qquad
+        D=\frac{h(a+\tau)-h(a)}{\tau}.
+\]
+The series $D$ is irreducible. It has Weierstrass degree $E-1$
+in $\tau$ and constant coefficient of order $E$ in $a$.
+For $0<j<E-1$ the coefficient at $\tau^j$ has order at least
+$E-j$, since $E$ is a power of two. This gives one Newton edge
+with coprime projections.
+
+If $L$ factored properly, its factors at $\tau=0$ would be
+associates of $U$ and $V$. On the slice the second factor has
+constant coefficient of order $mn$ in $a$, so is a unit times
+$D^{m/e}$. If $m/e$ is not integral we already have a
+contradiction. Otherwise $0<m/e<m$, so both factors on the
+slice are divisible by $D$. In particular $D$ divides $L_U$
+on the slice.
+
+But on this slice the derivative in the new coordinates is
+\[
+       H_U=\frac{z\bar z}{x+z}
+            \left((X/z)^c+(\bar X/\bar z)^c\right)=:B(a),
+\]
+since $z_U=0$ at fixed $K,x$. The numerator is a series in
+$a^m$ of order $mn$, and the denominator has nonzero constant
+and linear terms. Thus $B$ has a nonzero coefficient at $mn+1$.
+Divisibility by $D$ implies that $B$ is the same on all conjugates
+of $a$ over the Laurent series field in $h(a)$. Indeed
+$h'\ne0$ and the Weierstrass polynomial of $D$ supplies the
+other $E-1$ conjugates by adding $\tau$ to $a$.
+Hence $B$ belongs to that field. This is impossible.
+Its leading term would require the power $h^{m/e}$.
+If $m/e$ is even this power has no term at $mn+1$
+and all higher powers begin later. The case $m=e$
+requires a separate check.
+
+Suppose $m=e$, so $n>m$ since $1+(m-1)c=m+(m-1)(c-1)$.
+Expand in $V=z+X$, retaining the moving $x$ in the coefficients.
+Put $t=x\bar x$. Then
+\[
+ h=(x^{1-m}+\bar x^{1-m})V+O(V^2),\quad
+ B=V/(x+X)+O(V^2),\quad
+ \frac{B}{h}=\frac{t^m}{(x+x^m)^2}+O(V).
+\]
+The first expansion uses
+$1+h=x(1+V/X)^{(1-c)/m}
++\bar x(1+V/\bar X)^{(1-c)/m}$.
+When $m>2$ the square root of the displayed rational coefficient
+in $B/h$ has nonzero derivative. Therefore the first change in
+$B/h$ is of order two in $a$, less than $E=mn$, impossible for
+a unit in the Laurent series field in $h$.
+
+For $m=e=2$ let $\epsilon$ be the second binary digit of the
+two-adic integer $(1-c)/2$. Expanding gives
+\[
+\begin{aligned}
+ h&=V/t+\epsilon(1+t)V^2/t^3+
+                       \epsilon(1+t+t^2)V^3/t^5+O(V^4),\\
+ B&=V/t+(1+t)V^2/t^3+V^3/t^4+O(V^4).
+\end{aligned}
+\]
+Indeed $(t+V)B=V+V^2/t^2+V^3/t^2+O(V^4)$ by expanding
+the two powers at $z=X$. For $\epsilon=0$ the unit $(B+h)/h^2$
+equals $(1+t)/t+O(V)$. For $\epsilon=1$ the unit $(B+h)/h^3$
+equals $(1+t^2)/t^2+O(V)$. The first changes have orders one
+and two respectively, both less than $E$. This finishes the
+contradiction.
+
+We have proved irreducibility of $L$. Finiteness at the center and
+dominance of its off-diagonal factor follow by Weierstrass division
+on the same slice. This factor is separate from reversal, since the
+ordered center is distinct from its reversal. As in \cite{sim},
+the unique off-diagonal branch meets the diagonal over both
+identity divisors. A global coalescing component at either divisor
+must contain the diagonal over the intersection in its closure
+and thus yield such a branch on completion. The common component
+is preserved by the advance by $S$ and by squaring, which
+preserves each divisor. Since $\gcd(l,3)=1$ and the third power of
+the original shift is squaring, the component is preserved by the
+one-step shift.
+\end{proof}

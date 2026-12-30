@@ -1,0 +1,107 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Four equal odd parts in cubic ratios}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Four equal odd parts in cubic ratios}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} Four equal odd parts in cubic ratios\par}
+\vspace{5pt}
+{\large\color{teal} Deformations at a critical intersection and at the torus boundary\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+Put $\theta=2^{1/3}$ and write $R=P(\theta)/Q(\theta)$
+for an irrational ratio with integral $P,Q$ having odd constant
+terms. The four weights of the cubic test of~\cite{paths} are
+defined by
+\[
+   (R-1)^{-1}=r+y\theta+x\theta^2,\qquad w=r+1.
+\]
+The signed odd part of a nonzero rational $u$ is $u/2^{v_2(u)}$.
+
+\begin{mainresult}
+Suppose $r,x,y,w$ are nonzero with the same signed odd part.
+Then $R$ is stable unless $R$ or its inverse is the standard
+Kasami expression $1-\theta^t+\theta^{2t}$ for some positive
+$t$ prime to three.
+\end{mainresult}
+
+We use stability in the sense of~\cite{periods}. On the raw
+torus $\mathbb G_m^3$, put $u_{i+3}=u_i^2$, $i\ge0$.
+For $P(T)=\sum_j P_j T^j$ use rows
+$P_i(u)=\prod_j u_{i+j}^{P_j}$, and similarly for $Q$.
+Write $Y$ for the image torus of the two lists. We work over
+$k=\overline{\mathbb F}_2$. The secant map adds two ordered
+points of $Y$ coordinatewise. An ordered pair in its geometric
+generic fiber is a pair of sheets. We exclude equal sheets and
+pairs related by reversing the two summands. Stability means
+that a geometric monodromy orbit of the remaining ordered pairs
+is preserved by the one-step shift $(u_i)\mapsto(u_{i+1})$,
+equivalently a shift-stable component of the regular collision
+space. This property depends only on the ratio~\cite{periods}.
+It is unchanged by inversion, which swaps the two lists.
+
+Theorem~\ref{thm:contracted} and its reduction to two exponents
+give the first range. Theorems~\ref{thm:larger} and
+\ref{thm:boundary} cover the other two ranges. In their notation
+the sole excluded case is $s=2t,\ \zeta=2^t$. Indeed putting
+$T=\theta^t$ there gives
+$(1+T^2+T^4)/(1+T+T^2)=1-T+T^2$.
+
+\input{contracted}
+\input{larger}
+\input{boundary}
+
+\section{Census}
+The accompanying \texttt{check.py} reads the residual CSV
+output of \texttt{paths/extra.py}. It inverts the cubic element
+$R-1$ in the power basis, compares the four signed odd parts
+exactly, and applies the reduction of Section~\ref{sec:contracted}.
+In the box of coefficient bound eight it finds seven double
+failures and twenty vanishing link coefficients in this family.
+All twenty-seven are covered, including four from
+Theorem~\ref{thm:boundary}. The counts check membership only.
+The proofs above are independent of any height bound.
+
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components},
+\texttt{periods/periods.tex}, image torus and pair orbits.
+\bibitem{paths} F. Slaughter, \emph{Local intersections for fractional
+Frobenius powers}, \texttt{paths/paths.tex}, local comparison,
+shortest paths, cubic test and translated components.
+\bibitem{jones} G.\ A.\ Jones, \emph{Primitive permutation groups containing
+a cycle}, Bull.\ Austral.\ Math.\ Soc.\ \textbf{89} (2014), 159--165.
+\end{thebibliography}
+\end{document}

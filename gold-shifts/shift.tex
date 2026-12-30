@@ -1,0 +1,358 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\tr}{\operatorname{Tr}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries A uniform exclusion near Gold powers\par}
+\vspace{5pt}
+{\large\color{teal}Multiplicative subgroups and a square root of Frobenius\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}\label{main}
+Put $q=2^n$, $M=q-1$, and let $d$ be a positive integer.
+For any $b\ge0$ set
+\[
+          h=\frac M{\gcd(M,d-2^b-1)} .
+\]
+If $h>1$ and $n\ge18\log_2 h+16$, then $x^d$ is not APN
+on $\F_q$.
+\end{theorem}
+
+Thus agreement with a two-bit power on a sufficiently large
+multiplicative subgroup forces agreement everywhere for an APN
+power. The estimate is uniform in the bit positions, since
+a simultaneous rotation preserves both the agreement subgroup
+and APN. The parameter $h$ measures the index of that subgroup.
+The small-positive-fraction test in Report I also gives an
+exclusion for each fixed $b$. Here the critical case is when
+$b$ is near $n/2$. We handle that case by counting fixed points
+on a surface. A consequence in Section~\ref{norm} classifies
+all products of two-bit powers and powers of a relative norm
+in extension degree at least $20$.
+
+\section{Reducing a collision to three power conditions}
+Write $B=2^b$ and $E=B+1$. Reduce $b$ modulo $n$. If
+$b>n/2$, replace $d$ by $2^{n-b}d$ modulo $M$ and $b$ by
+$n-b$. This applies an output Frobenius and preserves $h$.
+Write
+\[
+ \chi(z)=z^{d-E}\quad(z\ne0),\qquad H=\ker\chi=(\F_q^\times)^h,
+ \qquad L(x)=x^B+x+1.
+\]
+The image of $\chi$ has order $h$. We seek $x,y\notin\{0,1\}$
+and $a\ne0$, with $r=\chi(a)$, satisfying
+\begin{equation}\label{target}
+ L(y)=rL(x),\qquad
+ f_1=\frac{x}{x+1}\in H,\qquad
+ f_2=\frac{y}{y+1}\in H,\qquad
+ f_3=\frac{x}{a y}\in H.
+\end{equation}
+The first two power conditions give
+$D_d(x)=x^d+(x+1)^d=\chi(x)L(x)$ and the analogous identity at
+$y$. The last gives $\chi(x)=r\chi(y)$, so the derivatives
+coincide. If $r\ne1$, neither $x=y$ nor $x=y+1$ is possible,
+since $\chi(y+1)=\chi(y)$. This gives a violation of APN.
+
+If $g=\gcd(b,n)>1$, take $a=r=1$, choose
+$\delta\in\F_{2^g}\setminus\F_2$ and put $x=t$, $y=t+\delta$.
+Then the two pairs are distinct and $L(y)=L(x)$.
+If $g=1$ and $n>2$, take $r\ne1$ in the image, choose $a$
+mapping to $r$, and let $\alpha^B=r$ in $\F_q$. Then
+$\alpha\ne r$, since the fixed field of this Frobenius
+is $\F_2$. With $t=y+\alpha x$, the equation in~\eqref{target}
+becomes
+\begin{equation}\label{line}
+      x=\frac{t^B+t+1+r}{r+\alpha},\qquad y=t+\alpha x .
+\end{equation}
+
+\section{A direct bound on the line}
+Let $D=1$ for $g>1$ and $D=B$ for $g=1$. In both constructions
+$x,y$ are polynomials of degree $D$, with nonzero constant
+derivatives. The four polynomials $x,x+1,y,y+1$ have disjoint
+zero sets. This is immediate for the translation, and in the
+other case a common zero would give $1=r$.
+
+\begin{lemma}\label{direct}
+If $h>1$ and $\sqrt q\ge4D h^2(h-1)$, the power fails APN.
+\end{lemma}
+\begin{proof}
+Adjoin $h$th roots of $f_1,f_2,f_3$ to the rational function
+field of the line. At zeros of $x,x+1,y+1$, respectively, the
+valuation vectors are
+\[
+               (1,0,1),\qquad(-1,0,0),\qquad(0,-1,0).
+\]
+They form a unimodular matrix, so Kummer theory gives geometric
+connectedness and degree $h^3$, for composite $h$ as well.
+There are $4D$ geometric branch points, each of index $h$,
+and none at infinity since the three ratios have finite nonzero
+limits. Indeed units in the completed local rings over algebraically
+closed constants have $h$th roots and at each branch point
+one valuation is a unit. The smooth projective model has genus
+$G$ with
+\[
+                    2G=2-2h^3+4D h^2(h-1)
+\]
+by tame Riemann--Hurwitz. Remove the points above the branch
+locus and infinity. Hasse--Weil leaves at least
+\[
+             q+1-2G\sqrt q-4D h^2-h^3
+\]
+rational points. This is positive under the hypothesis, since
+$h\ge3$ and $\sqrt q-2G\ge2h^3-2$. Any remaining point gives
+\eqref{target} with distinct pairs.
+\end{proof}
+
+For Theorem~\ref{main} this handles $g>1$. For $g=1$ it remains
+to treat
+\begin{equation}\label{small}
+       S=2^{n-2b}<16h^4(h-1)^2 .
+\end{equation}
+Here $1\le b<n/2$, so $S\ge2$, and $B^2S=q$.
+
+\section{The two-variable cover}
+In~\eqref{line} replace $t^B$ by an independent variable $u$.
+Use the resulting $x,y$ to define the same three functions
+$f_i(t,u)$ as in~\eqref{target}. The two affine forms $x,y$
+are independent because $y-\alpha x=t$ and the coefficient
+of $u$ in $x$ is nonzero. Both coefficients of each form are
+nonzero. For $f\in\F_q(t,u)$ write
+\[
+     f^*(t,u)=f^{[BS]}(u^S,t),\qquad
+     \Phi(t,u)=(u^{BS},t^B),
+\]
+where brackets raise the coefficients alone. Then
+\[
+ f\circ\Phi=(f^*)^B,\qquad
+ f^*\circ\Phi=f^{BS},\qquad \Phi^2=\Fr_q .
+\]
+The notation $\Fr_q$ denotes coordinatewise $q$th powering.
+
+Let $U\subset\A^2$ be the complement of the zeros of
+$x,x+1,y,y+1$ and of their stars. These are eight distinct
+graphs over the $u$-line, four of the form $t=c u+d$ and
+four of the form $t=c u^S+d$, all with $c\ne0$. Within each
+list they are distinct by independence and the two lists
+are disjoint as lists of curves since $S>1$. Define $X$ over
+$U$ by
+\[
+               Y_i^h=f_i,\qquad Z_i^h=f_i^*
+                   \qquad(1\le i\le3).
+\]
+The cover is finite \'etale, with geometric deck group
+$A=\mu_h^3\times\mu_h^3$. It is geometrically connected,
+since along the first four graphs we have the three
+independent valuation rows of Lemma~\ref{direct} with zero
+star coordinates, and along the other four the dual rows.
+In particular $X$ is a smooth geometrically irreducible
+affine surface.
+
+The map
+\[
+        \Psi(t,u,Y,Z)=(u^{BS},t^B,Z^B,Y^{BS})
+\]
+is an endomorphism of $X$ and satisfies $\Psi^2=\Fr_q$.
+A fixed point has all coordinates in $\F_q$, $u=t^B$, and
+the three $f_i$ are $h$th powers. Thus it gives a collision.
+Conversely, each such parameter $t$ in the original construction
+gives $h^3$ fixed points by choosing $Y$ and taking $Z=Y^{BS}$.
+
+\begin{lemma}\label{twist}
+The number of geometric fixed points satisfies
+\[
+ \#\Fix(\Psi\mid X)\ \ge   q-8-(h^3-1)\big((16S+12)\sqrt q+7q^{3/4}\big).
+\]
+\end{lemma}
+\begin{proof}
+Use geometric \'etale cohomology over
+$\overline{\mathbb Q}_\ell$ for an odd prime $\ell\nmid h$.
+First, on both $X$ and $U$ the fixed point count is the
+alternating trace on compactly supported cohomology. To see
+this, take the closure in a product of projective lines, using
+all the displayed coordinates. The power maps and swaps extend,
+with square $\Fr_q$. Each open variety is locally closed in this
+embedding and its boundary is preserved in both directions by
+the square identity. The extended maps are finite and the open
+restrictions are finite by complete invariance of the boundary.
+Fixed points are finite. The pullback
+at any fixed point takes the maximal ideal into its square,
+since $B\ge2$, including on reciprocal coordinate charts. The
+Lefschetz--Verdier formula for extension by zero and
+Varshavsky's contracting local-term theorem~\cite{varsh}
+therefore count one at each interior fixed point and zero at
+the boundary.
+
+Decompose $H_c^i(X)$ into the characters of $A$. The trivial
+part is $H_c^i(U)$ by finite \'etale descent and the induced
+map is $\Phi^*$. The fixed points of $\Phi$ in the plane are
+$(t,t^B)$ for $t\in\F_q$. At these points the starred exclusions
+are equivalent to the original exclusions. Each of the four
+polynomials $x,x+1,y,y+1$ on the line removes at most two
+field elements. Indeed the linear parts up to nonzero factors
+are $t^B+t$ and $\alpha t^B+rt$, and
+$\gcd(B-1,q-1)=1$. This gives at least $q-8$ from the trivial
+part.
+
+On deck transformations the map $\Psi$ intertwines
+$(\xi,\eta)$ with $(\eta^B,\xi^{BS})$. Thus only characters
+fixed by the dual permutation can contribute to the trace.
+There are $h^3$ of these including the trivial one, since
+$B^2S=q\equiv1\pmod h$ and the first triple determines the
+second.
+
+For completeness we bound the Betti numbers on each nontrivial
+character $\rho$. Write $b_i=\dim H_c^i(X)_\rho$. The
+alternating sum is $\chi_c(U)$. In fact the alternating trace
+of any nonidentity deck transformation vanishes by the
+prime-to-characteristic fixed point formula~\cite[Theorem 3.2]{dl},
+since the action is free. Character orthogonality then makes all
+the alternating sums equal, including the trivial one.
+Removing the eight graphs from the plane gives
+\[
+  \chi_c(U)=1-8+\sum_P (m_P-1)\le 1-8+12+16S=5+16S ,
+\]
+where $m_P$ counts graphs through an intersection point. Each
+pair within a list has at most one geometric intersection,
+and a pair from different lists has at most $S$.
+
+Affine vanishing and duality give $b_0=b_1=0$, and $b_4=0$
+by connectedness and nontriviality. To bound $b_3$, duality
+reduces to ordinary $H^1$ of a nontrivial character, equivalently
+$H^1(U,\mathcal L)$ for its rank-one Kummer local system.
+Over the algebraic closure of the constants, restrict to the
+geometric generic fiber over the $u$-line. It is an affine
+$t$-line with eight distinct points removed, and the local
+system is nontrivial there by the same valuation rows, all of
+which occur along sections. Restriction on $H^1$ is injective.
+Indeed the ordinary generic fiber surjects on the \'etale
+fundamental group of $U$, since each connected finite \'etale
+cover of the smooth integral base is integral and remains so
+after localization at the generic parameter. Inflation in degree
+one therefore injects on local-system cohomology. Passing to the
+geometric generic fiber still gives an injection by
+Hochschild--Serre, since the geometric invariants vanish.
+The local system on the punctured line is tame and has no
+invariants. Its first Betti number is $7$ by the
+Euler characteristic formula for tame sheaves on curves
+and duality. Thus
+\[
+                  b_3\le7,\qquad b_2=\chi_c(U)+b_3\le16S+12 .
+\]
+Finally, each eigenvalue of $\Psi^*$ in degree $i$ has square
+an eigenvalue of $\Fr_q^*$, hence has absolute value at most
+$q^{i/4}$ by Deligne's weight bound~\cite{deligne}. Applying
+the two dimension bounds to the $h^3-1$ nontrivial fixed
+characters proves the estimate.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We have $\sqrt q\ge256 h^9$. Outside~\eqref{small} or
+for $g>1$ apply Lemma~\ref{direct}. In the remaining case,
+divide the error terms in Lemma~\ref{twist}, including the
+constant eight, by $q$. Their sum is less than
+\[
+   (1-1/h)^2+\frac{12}{256h^6}
+     +\frac{7}{16h^{3/2}}+\frac8{256^2 h^{18}}<1 ,
+\]
+since the last three terms sum to less than $1/h$. A fixed
+point gives the desired distinct derivative pairs.
+\end{proof}
+
+\section{Products with a relative norm}\label{norm}
+\begin{corollary}\label{norm-cor}
+Let $m\ge1$, $k\ge20$, $n=km$, and let $N$ be the norm
+from $\F_{2^n}$ to $\F_{2^m}$. For integers $a$ and $b\ge0$
+the map on nonzero elements
+\[
+                     x\longmapsto x^{2^b+1} N(x)^a
+\]
+extended by zero is APN exactly when
+$a\equiv0\pmod{2^m-1}$ and $\gcd(b,n)=1$.
+\end{corollary}
+\begin{proof}
+Here $h=(2^m-1)/\gcd(2^m-1,a)$. For $h=1$ the derivative
+at one is $x^{2^b}+x+1$, giving the claimed exact test.
+Suppose $h>1$, so $m\ge2$. If $n\ge16+18\log_2(2^m-1)$,
+Theorem~\ref{main} applies. This includes $m\ge8$ or $k\ge23$,
+using direct substitution at $m=2,3$ for the latter statement.
+
+For the remaining small parameters set $h_0=2^m-1$.
+Lemma~\ref{direct} with $D=1$ handles $\gcd(b,n)>1$, since
+$2^{km/2}\ge 2^{10m}>4h_0^2(h_0-1)$.
+For $m=4,k=20$ and $\gcd(b,n)=1$, the index $b$ is odd.
+APN on $\F_4$ requires $3\mid d$ by its derivative test.
+But $3\mid2^b+1$ and the norm exponent is
+$1+2^m+\dots+2^{(k-1)m}\equiv k\not\equiv0\pmod 3$.
+Thus $3\mid a$, so $h\le5$ and Theorem~\ref{main} applies.
+
+For each of the remaining pairs below, $b_0$ is the least
+positive $b<n/2$ coprime to $n$ for which
+$2^n<(4\cdot 2^b h_0^2(h_0-1))^2$. Smaller $b$ are covered
+by Lemma~\ref{direct}. The table gives the largest remaining
+exponent of $S$.
+\begin{center}
+\begin{tabular}{rrrr@{\qquad}rrrr}
+\toprule
+$m$ & $k$ & $b_0$ & $n-2b_0$ & $m$ & $k$ & $b_0$ & $n-2b_0$\\
+\midrule
+2 &20&17& 6 & 2 &21&17& 8\\
+3 &20&23&14 & 3 &21&22&19\\
+5 &20&37&26 & 4 &21&29&26\\
+6 &20&41&38 & 5 &21&37&31\\
+7 &20&51&38 & 2 &22&17&10\\
+  &  &  &   & 3 &22&23&20\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $A=\lfloor\sqrt q\rfloor+1$ and
+$C=\lfloor q^{1/4}\rfloor+1$, substitution in each row gives
+\[
+             8+(h_0^3-1)A\left(16\cdot2^{n-2b_0}+12+7C\right)<q .
+\]
+This integer check implies positivity in Lemma~\ref{twist}
+for every remaining $b$ and $h\le h_0$. The accompanying
+\texttt{check.py} reproduces the table.
+\end{proof}
+
+\paragraph{A direct example in the middle range.}
+For $n=69$, $b=34$, $h=7$, take
+$d=2^{34}+1+(2^{69}-1)/7$. Lemma~\ref{direct} does not reach
+this case, and Theorem~\ref{main} applies. In polynomial
+coordinates modulo $T^{69}+T^6+T^5+T^2+1$, with the constant
+coefficient in the low bit, the program \texttt{check.py}
+gives $t=232$ and the inputs
+\[
+       x=422701411359492703146,\qquad y=554263502886091933145 .
+\]
+It checks irreducibility, the three power conditions, and the
+derivative equality by direct arithmetic.
+
+\begin{thebibliography}{9}
+\bibitem{dl} P. Deligne and G. Lusztig,
+Representations of reductive groups over finite fields,
+\emph{Annals of Mathematics} 103 (1976), 103--161.
+\bibitem{deligne} P. Deligne,
+La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980), 137--252.
+\bibitem{varsh} Y. Varshavsky,
+Lefschetz--Verdier trace formula and a generalization of a theorem of Fujiwara,
+\emph{Geometric and Functional Analysis} 17 (2007), 271--319.
+\end{thebibliography}
+\end{document}

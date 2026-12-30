@@ -1,0 +1,67 @@
+dimension,stage,base_input,exponents,rotation_classes,classes_with_inversion_when_defined,source_directory
+3,earlier,,3,1,1,projection-bases
+4,earlier,,4,1,1,projection-bases
+5,earlier,,25,5,3,projection-bases
+6,earlier,,6,1,1,projection-bases
+7,earlier,,77,11,6,projection-bases
+8,earlier,,24,3,3,projection-bases
+9,earlier,,117,13,7,report-II/all
+10,earlier,,40,4,4,report-II/all
+11,earlier,,253,23,12,report-II/all
+12,earlier,,36,3,3,report-II/all
+13,earlier,,351,27,14,report-II/all
+14,earlier,,70,5,5,report-II/all
+15,earlier,,315,21,11,report-II/all
+16,earlier,,112,7,7,projection-bases
+17,earlier,,595,35,18,projection-bases
+18,earlier,,90,5,5,projection-bases
+19,earlier,,741,39,20,projection-bases
+20,earlier,,160,8,8,projection-bases
+21,earlier,,567,27,14,projection-bases
+22,earlier,,198,9,9,report-II/all
+23,earlier,,1081,47,24,report-II/all
+24,earlier,,168,7,7,report-II/all
+25,earlier,,1125,45,23,report-II/all
+26,earlier,,286,11,11,report-II/all
+27,earlier,,1053,39,20,report-II/all
+28,earlier,,308,11,11,report-II/all
+29,earlier,,1711,59,30,report-II/degree58
+30,earlier,,240,8,8,report-II/all
+31,earlier,,1953,63,32,dim31
+32,earlier,,480,15,15,projection-bases
+33,earlier,,1419,43,22,dim66
+34,earlier,,510,15,15,projection-bases
+35,subsequent,,1855,53,27,dim35
+36,earlier,,396,11,11,projection-bases
+37,subsequent,,2775,75,38,dim37
+38,earlier,,646,17,17,projection-bases
+39,subsequent,,1989,51,26,dim39
+40,earlier,,640,16,16,projection-bases
+42,earlier,,462,11,11,projection-bases
+44,Report II,,836,19,19,report-II/all
+46,Report II,,966,21,21,report-II/all
+48,Report II,,720,15,15,report-II/all
+50,Report II,,1000,20,20,report-II/all
+52,Report II,,1196,23,23,report-II/all
+54,Report II,,918,17,17,report-II/all
+56,Report II,,1288,23,23,report-II/all
+58,Report II,,1566,27,27,report-II/degree58
+60,Report II,,960,16,16,report-II/all
+62,subsequent,31,1798,29,29,dim62
+64,subsequent,32,1984,31,31,projections
+66,subsequent,33,1254,19,19,dim66
+68,subsequent,34,2108,31,31,projections
+70,subsequent,35,1680,24,24,dim70
+72,subsequent,36,1656,23,23,projections
+74,subsequent,37,2590,35,35,dim74
+76,subsequent,38,2660,35,35,projections
+78,subsequent,39,1794,23,23,dim78
+84,subsequent,42,1932,23,23,projections
+92,subsequent,46,3956,43,43,projections
+96,subsequent,48,2976,31,31,projections
+100,subsequent,50,4000,40,40,dobbertin-lifts
+108,subsequent,54,3780,35,35,projections
+124,subsequent,62,7316,59,59,projections
+132,subsequent,66,5148,39,39,projections
+140,subsequent,70,6720,48,48,dobbertin-lifts
+156,subsequent,78,7332,47,47,projections

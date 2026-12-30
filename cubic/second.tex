@@ -1,0 +1,316 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{The restriction to the second divisor}
+\label{sec:singlew}
+
+We prove a local assertion that does not require any height
+restriction. Take $S=\theta^l$, $l>0$, $3\nmid l$, $m=S^3$,
+and assume
+\[
+ (R-1)^{-1}=r+zS+(w/m)S^2,\qquad w=r+1,\qquad
+ n=[r]\ge2,\qquad p=[z]\ge2 .
+\]
+Here $r,z,w$ are nonzero, $r\ne z$, and $r,z,w$ do not all
+have the same signed odd part. In this section $p$ denotes
+$[z]$, independently of any earlier notation for path weights.
+
+\begin{proposition}
+On the reduced divisor $W=0$ given by the slope $S^2D_i$,
+the completed secant map at the general identity intersection
+with $D_i$ is finite and has one geometric point above its
+generic image.
+\end{proposition}
+
+\paragraph{The pivot rows.}
+We work over the algebraically closed field $K$ at this center
+and omit the parameters carried identically by common scaling.
+In the basis $D_i,SD_i$, modulo $S^2D_i$, the rows are
+\[
+\begin{array}{c|cc}
+            &D_i&SD_i\\\hline
+ Q_i        & r  & z\\
+ P_i        & w  & z\\
+ S Q_i      & w  & r\\
+ S P_i      & w  & w\\
+ S^2 Q_i    & mz & w
+\end{array}
+\]
+by multiplication by $(R-1)^{-1}$. The second and last rows
+have odd determinant $D=w^2-mz^2$. Use them as pivots and
+multiply their ratio values by $1+u,1+v$, respectively.
+These are parameters on the reduced divisor up to finite
+purely inseparable extension. Indeed the two characters are
+independent on its ratio torus, so the map to the two pivots
+is a finite isogeny. On completions at a fixed lift the
+separable part is \'etale, and diagonalizing the character
+map over the integers leaves only powers of two to adjoin.
+The pivot increments are thus independent formal parameters.
+
+At the center the value of a row $(a,b)$ is $y^b$, using
+a transcendental parameter and a common denominator for all
+exponents. Put
+\[
+ L(t)=\frac{t}{1+t},\qquad
+ A=L(y^z),\qquad B=L(y^w),\qquad C=L(y^r).
+\]
+These three elements are distinct. For $E$ the corresponding
+fraction of a row and $(a,b)$ now its coefficients in the
+\emph{pivot} basis, put
+\[
+ 1+H_E(a,b)=
+ \frac{1+E\big((1+u)^a(1+v)^b-1\big)}
+ {(1+Au)^a(1+Bv)^b}.
+\]
+All exponents in this expression have odd denominator.
+The remaining three rows in order give
+\[
+ F=H_A(\alpha_1,\alpha_2),\qquad
+ \sigma=H_C(\beta_1,\beta_2),\qquad
+ G=H_B(\gamma_1,\gamma_2),
+\]
+where
+\[
+ \begin{pmatrix}\alpha_1&\alpha_2\\
+                 \beta_1&\beta_2\\
+                 \gamma_1&\gamma_2\end{pmatrix}
+ =\frac1D\begin{pmatrix}
+ rw-mz^2&z\\
+ w^2-mrz&w(r-z)\\
+ w(w-mz)&w(w-z)
+ \end{pmatrix}.
+\]
+The completed image ring contains $F^q,\sigma^q,G^q$ for
+some common power of two $q$. To see this, lift each pivot relation
+to the full character group, supplying the omitted multiple
+of $S^2D_i$ by the difference of the two last-row characters.
+Their ratio values agree on this divisor. Clearing denominators,
+the product of sums for a character relation is invariant
+under common scaling. Dividing by the value at the center
+therefore gives the indicated normalized unit to an integral
+power, and the odd part of that power can be removed uniquely.
+
+Since $\beta_1$ is odd, $\sigma_u=C+A\ne0$ at the center.
+Replace $u$ by $\sigma$. We analyze the slice $\sigma=0$,
+writing $u=u(v)$ and keeping $F,G$ for the restrictions.
+
+\paragraph{A separability check.}
+Put $b=[r-z]\ge2$. The implicit equation for $u$ uses only
+$v^b$, and
+\[
+ u\in K[[v^b]],\qquad
+ [v^b]u=\frac{C+B^b}{C+A}.
+\]
+Here $[v^j]$ means coefficient extraction. In particular
+$u'=0$. We claim that $G'\ne0$ as a series. Since
+$\gamma_2$ is odd, differentiation would otherwise give
+\[
+ (1+u)^{\gamma_1}(1+v)^{\gamma_2-1}=1,
+ \qquad 1+u=(1+v)^{z/w}.
+\]
+The second identity uses $1-\gamma_2=\gamma_1 z/w$.
+This is precisely the curve where the first slope is one.
+On it $\sigma=0$ would mean constancy of
+\[
+ \frac{1+Y^r}{(1+Y^z)^{\beta_1}(1+Y^w)^{\beta_2}}
+\]
+as a function of the moving parameter $Y$.
+Indeed $(Y/y)^w=1+v$. After clearing denominators this
+formal equality implies a rational identity.
+
+To verify the consequence, clear the denominators also in
+$r,z,w$ by a common odd integer. Over characteristic two
+the divisors away from zero and infinity of $1+Y^j$
+are $[j]$ times the sum of the roots of unity of odd order
+dividing $|j|/[j]$. These sums for distinct odd parts are
+linearly independent over $\mathbb Q$, by evaluating at
+a primitive root for a maximal order under divisibility and
+then descending. As $\beta_1\beta_2\ne0$, all three absolute
+odd parts must agree. Write $r=\epsilon n w$,
+$z=\epsilon' p w$ with signs $\epsilon,\epsilon'$.
+The order at one gives $n=p\beta_1+\beta_2$ while the row
+relation gives $\epsilon n=\epsilon' p\beta_1+\beta_2$.
+Both signs must be positive, contrary to hypothesis.
+This proves the claim.
+
+\paragraph{The field criterion.}
+It suffices to prove
+\begin{equation}\label{eq:singleslice}
+             \operatorname{Frac}K[[F,G]]=K((v))
+\end{equation}
+on the slice. Indeed, before restriction $K[[\sigma,v]]$
+is finite free over $K[[\sigma,G]]$ by Weierstrass division.
+Its subring $K[[\sigma,F,G]]$ has full rank by
+\eqref{eq:singleslice}. Lift independent elements from the
+slice and reduce a putative relation after dividing out its
+common power of $\sigma$. The fraction fields therefore
+coincide. Since the completed image ring contains powers of
+two of the three generators, finiteness and geometric uniqueness
+follow, including after returning from the pivots to the
+reduced divisor.
+
+In testing \eqref{eq:singleslice} we may take $2^a$-th roots
+of field elements whenever these roots lie in $K[[v]]$.
+Indeed $K((v))/K((G))$ is finite separable since $G'\ne0$,
+so such roots already lie in the intermediate field on
+the left of \eqref{eq:singleslice}. This field is complete
+by finiteness over $K((G))$. It is the whole field as soon
+as it contains elements with coprime orders, by forming an
+element of order one and expanding successively.
+In particular a series of order $e$ in $K[[v^e]]$, for a
+power of two $e$, suffices. We will also compare two series
+of orders $j<k$ that are powers of two. If the series of
+order $k$ has a nonzero coefficient at $k+1$, subtracting
+a multiple of the $k/j$ power of the other series gives
+order $k+1$, coprime to $j$.
+
+\paragraph{The ordinary leading term.}
+First suppose $z\ne pw$. If $p\le n$ then $b\ge p$.
+Thus $F\in K[[v^p]]$ and its coefficient at $p$ is
+$A+B^p\ne0$ since $\alpha_1$ is even.
+If $p>n$ then $b=n$, $[\alpha_1]=n$. Write
+\[
+          c=\frac{C+B^n}{C+A},\qquad
+          u=cv^n+O(v^{2n}).
+\]
+If $c=0$, then $r=nw$ and
+$[\beta_2-n]=[z(nmz-w)/D]=p$.
+At $u=0$ cancel the exponent $n$ from the numerator and
+denominator of $1+\sigma$, using $C=B^n$. The remaining
+coefficient at order $p$ is $C+B^p\ne0$. Thus
+$u=c_*v^p+O(v^{p+2})$, with $c_*=(C+B^p)/(C+A)$.
+Consequently $F$ has order $p$ and belongs to
+$K[[v^{\min(p,n^2)}]]$. Also $[\gamma_2-1]=p$, giving
+\[
+ [v^p]G=B+B^p+(B+A)c_*=\frac{(B+C)(B^p+A)}{C+A},\qquad
+ [v^{p+1}]G=B(1+B)(1+c_*).
+\]
+Both coefficients are nonzero since $A\ne B^p$.
+Indeed, after cancelling the exponent one in $1+G$, the
+moving numerator fraction is $B(1+v)/(1+Bv)$, and all
+remaining increments involve only even powers of $v$.
+As $F$ has only even powers, a linear combination of $F,G$
+has order $p+1$, proving \eqref{eq:singleslice}.
+
+If $c\ne0$, then $F$ is in $K[[v^{\min(p,n^2)}]]$ and the
+possible contributions at the least order are
+\[
+  (A+B^p)v^p,\qquad (A+A^n)c^n v^{n^2}.
+\]
+When $p=n^2$ the sum of their coefficients multiplied by
+$(C+A)^n$ is
+\[
+           (B^{n^2}+A^n)(C^n+A).
+\]
+The first factor is nonzero since $p>n$. The only remaining
+case here is $z=nr$.
+
+\paragraph{The case $z=pw$.}
+Here $r\ne nw$ by hypothesis. Write
+$1+u=(1+v)^p(1+e)$ and put
+\[
+ B_v=B\frac{1+v}{1+Bv},\qquad
+ A_v=B_v^p,\qquad
+ C_v=\frac{C(1+v)^{r/w}}{1+C((1+v)^{r/w}-1)}.
+\]
+Since $p\beta_1+\beta_2=r/w$, the equation for $e$ is
+\[
+  1=\frac{1+C((1+v)^{r/w}-1)}{(1+Bv)^{r/w}}
+       \frac{1+C_v((1+e)^{\beta_1}-1)}
+            {(1+A_v e)^{\beta_1}} .
+\]
+The first factor has first nonconstant term
+$(C+B^n)v^n\ne0$ and the derivative in $e$ is $C+A\ne0$
+at the center. Thus
+\[
+ e\in v^n K[[v^{\min(n,p)}]],\qquad
+                    \operatorname{ord}_v e=n.
+\]
+Using $p\alpha_1+\alpha_2=p$ and
+$p\gamma_1+\gamma_2=1$, we get
+\[
+ 1+F=\frac{1+A_v((1+e)^{\alpha_1}-1)}
+                  {(1+A_v e)^{\alpha_1}},\qquad
+ 1+G=\frac{1+B_v((1+e)^{\gamma_1}-1)}
+                  {(1+A_v e)^{\gamma_1}}.
+\]
+Hence $G$ has order $n$ with nonzero coefficient at $n+1$
+from $B_v$. Put $k=[\alpha_1]$, finite since
+$r=mp^2w$ would give $r=nw$. We have
+\[
+  F=(A_v+A_v^k)e^k+O(e^{2k}),\qquad
+  F\in K[[v^{\min(p,kn)}]],\qquad \operatorname{ord}_v F=kn .
+\]
+If $n<p$, then $k=n$. The $\min(p,n^2)$-th root of $F$
+has order strictly less than $n$, so comparison with $G$
+suffices. If $n>p$, then $k\ge\min(n,mp^2)>p$. The $p$th
+root of $F$ has order $kn/p>n$, with nonzero coefficient
+at the next degree. Indeed the relative correction at degree
+$p$ comes solely from the coefficient $A(1+A)$ of $A_v$
+there. This again suffices.
+
+If $n=p$, first compare $F$ and $G^n$. In this case
+$h=[\alpha_1-n\gamma_1]=[r-nw]>n$. Both expressions
+use $A_v=B_v^n$ as numerator fraction, and their exponents
+are multiples of $n$. Therefore
+\[
+          F+G^n=(A_v+A_v^h)e^h+O(e^{h+n}).
+\]
+Indeed the two numerator powers of $1+e$ first differ at
+$e^h$, and the two denominator powers of $1+A_v e$ first
+differ there as well. All powers of $e$ are multiples of $n$.
+The $n$th root of this sum has order $h$ with nonzero
+coefficient at $h+1$ coming from $A_v$. Comparison with
+$G$ finishes this case.
+
+\paragraph{The case $z=nr$.}
+Here $p=n^2$, $A=C^n$, $r\ne nw$ and $c\ne0$ in the
+notation of the ordinary leading term. Since $p>n$,
+\[
+ [v^n]G=(B+A)c,\qquad [v^{n+1}]G=B(1+B)c,
+\]
+both nonzero. To find the first two relevant coefficients of
+$F$, put
+\[
+ T=(1+u)^{\beta_1}(1+v)^{\beta_2},\qquad
+ E=\left(\frac{CT}{1+C(T-1)}\right)^n,\qquad
+ \lambda=\frac{r-nw}{D},\qquad h=[\lambda]>n.
+\]
+Since $[v^n]T=1+c$ and $T\in K[[v^n]]$, we have
+\[
+ E=A+A(1+A)(1+c)^n v^p+O(v^{2p}).
+\]
+The row identity $\alpha-n\beta=\lambda(w,-z)$ lets us divide
+$1+F$ by $(1+\sigma)^n=1$ and write
+\[
+ 1+F=\frac{1+E((1+u)^{w\lambda}(1+v)^{-z\lambda}-1)}
+       {(1+Au)^{w\lambda}(1+Bv)^{-z\lambda}}.
+\]
+Consequently $F\in K[[v^p]]$ and
+\[
+ [v^{nh}]F=(A+A^h)c^h,\qquad
+ [v^{nh+p}]F=A(1+A)(1+c)^n c^h .
+\]
+In fact $[z\lambda]=ph>nh+p$ and $2nh>nh+p$.
+The terms displayed come from $(E+A^h)u^h$.
+Neither coefficient vanishes since $1+c=(A+B^n)/(C+A)\ne0$.
+
+The $p$th root of $F$ has order $h/n$, with nonzero
+next coefficient. Comparing with $G$ suffices unless $h=p$.
+In that event cancellation of both displayed orders in a
+linear combination of $F$ and $G^p$ would require
+\[
+ \frac{A(1+A)(A^n+B^p)}{(A+A^p)(A+A^n)}
+       =\frac{B^p(1+B^p)}{B^p+A^p},
+\]
+using $(1+c)^n=(A^n+B^p)/(A+A^n)$.
+With $T_0=y^{nr}$ and $T_1=y^{wp}$ we have
+$A=L(T_0)$ and $B^p=L(T_1)$. Clearing denominators gives
+\[
+ (T_0+T_1)(T_0 T_1+T_0^{n+p})=0 .
+\]
+The first factor would imply $r=nw$. The second gives
+$nw=(n+p-1)r$, hence $h=n[n+p-2]$.
+This is $8$ if $n=2$ and $2n$ if $n>2$, contradicting
+$h=n^2$ in either case. Thus a linear combination of
+$F^{1/p}$ and $G$ has order $n+1$, proving
+\eqref{eq:singleslice} in the last case.
+\hfill$\square$

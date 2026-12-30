@@ -1,0 +1,356 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Exceptional lines in arbitrary order}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Exceptional lines in arbitrary order}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} Exceptional lines in arbitrary order\par}
+\vspace{5pt}
+{\large\color{teal} Counting failures of the two-coefficient test\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+\section{Result}
+Take $\ell\ge3$, $\theta=2^{1/\ell}$ and let
+$R=P(\theta)/Q(\theta)$ be irrational. We require integral
+polynomials of degree below $\ell$ with odd constant terms.
+Call the ratio stable if the regular collision variety has a
+geometric component preserved by the one-step shift, as in
+\cite{periods}. This excludes APN specializations in all
+sufficiently large dimensions coprime to $\ell$ with unit
+denominator, by the explicit bound of \cite[Section 1]{paths}.
+Height at most $B$ means the existence of such a presentation
+with all coefficients of absolute value at most $B$.
+We count distinct ratios.
+
+Write $R-1=\sum a_i\theta^i$. Say the ratio is connected
+if the indices $i$ with $a_i\ne0$ generate $\zm/\ell$.
+Let $Y=1/(R-1)$. We strengthen the exceptional plane argument
+of~\cite{paths} by taking comparisons at every distance and
+using a quantitative test on translates of the critical
+intersections.
+
+\begin{theorem}\label{thm:count}
+For each fixed $\ell\ge5$ and $\varepsilon>0$ at most
+$O_{\ell,\varepsilon}(B^{1+\varepsilon})$ connected ratios
+of height at most $B$ escape the sufficient stability test
+of Section~\ref{sec:labels}. For each pattern of two-adic
+valuations of the $a_i$, all such exceptions have $Y$ in a
+specified union of $O_\ell(1)$ rational affine lines and points.
+Their denominator ideals divide a fixed ideal for each pattern,
+of norm polynomially bounded in $B$.
+For $\ell=4$ the same assertions hold with planes and
+$O_{\varepsilon}(B^{2+\varepsilon})$.
+\end{theorem}
+
+A specific failing formula must satisfy the bounded-denominator
+relations of Proposition~\ref{prop:relations} below. These
+relations are necessary conditions only. The proof does not
+bound the constants uniformly in $\ell$.
+
+\input{links}
+
+\section{Translated comparisons}\label{sec:labels}
+For each $j$ form a polynomial $F_j$ in $T_i,U_i$ over
+$\F_2$, identifying the two critical pairs $T_i=U_i$.
+Take the product of the two numerators in Section~\ref{sec:links}
+after clearing their denominators and negative exponents.
+By Proposition~\ref{prop:formal} this polynomial is nonzero.
+The number of terms after collection is bounded solely in terms
+of $\ell$, since paths are simple and the powers in the formulas
+act by Frobenius. Use the direct denominators given by the formula.
+
+Let $\Lambda$ be the character lattice of the image torus,
+and set
+\[
+   E_j=\Lambda\cap(\qq D_0+\qq D_j).
+\]
+Choose a common odd integer $N$ clearing the odd parts of all
+denominators of the coordinates in all $E_j$. Use labels in
+$\Gamma=\zm/N\zm$. For a primitive $N$th root $\zeta$ and
+$\lambda\in N^{-1}\zm[1/2]$ put $\epsilon(\lambda)=
+\zeta^{N\lambda}$, using unique square roots. For the pair
+$(a,b)\in\Gamma^2$ prescribe
+\[
+ t^{\alpha D_0+\beta D_j}
+   =\epsilon(a\alpha+b\beta),\qquad \alpha D_0+\beta D_j\in E_j.
+\]
+Since $E_j$ is saturated this gives a translate of the reduced
+identity subtorus in the intersection, as in~\cite[Appendix A]{paths}.
+The containing divisor of row zero depends just on $a$ and
+that of row $j$ just on $b$, by restricting the prescription
+to the saturated rank-one lattices. Repeated labels that give
+the same component are allowed.
+
+Join a left label $a$ to a right label $b$ if $F_j$ does
+not vanish identically on the indicated translate.
+Call $j$ good if the edge density exceeds $3/4$.
+\begin{proposition}\label{prop:good}
+If the good distances generate $\zm/\ell$ then $R$ is stable.
+\end{proposition}
+\begin{proof}
+For each good $j$, more than half the left labels have degree
+greater than $N/2$. All these labels have the same coalescing
+orbit at row zero, since any two have a common right neighbor.
+This orbit is independent of $j$ by intersection of the
+majority sets on the left and uniqueness at the generic
+divisor. The right neighbors of a single such left label
+also form a majority. Some label therefore occurs in both
+majorities. The $j$th power of the shift takes the row-$j$
+divisor of this label to its row-zero divisor. In fact the
+pullback on their defining characters is
+$\alpha D_0\mapsto\alpha D_j$ and the shift is a finite
+universal homeomorphism. Thus the common orbit is fixed
+by the $j$th shift power.
+
+The $\ell$th shift power doubles each row-zero label. Since
+doubling permutes the labels, the majority set meets its
+double. The common orbit is therefore fixed by the $\ell$th
+power as well. The gcd of these powers is one, so the orbit
+is shift-stable. The lifting argument of~\cite{periods}
+proves stability.
+\end{proof}
+
+\begin{lemma}\label{lem:sparse}
+Let $f$ be a sum of $k\ge1$ characters of a finite abelian
+group, with nonzero coefficients in a field. Suppose every
+quotient of two of the listed characters has order greater
+than $M\ge1$. The proportion of zeros is strictly less than
+$2M^{-1/2^{k-1}}$.
+\end{lemma}
+\begin{proof}
+For $k=1$ the function has no zeros. Otherwise, if the zero
+fraction is $\delta$, the mean fraction of common zeros of
+$f(x)$ and $f(gx)$ over $g$ is $\delta^2$. These zeros are
+zeros of $f(gx)-\chi_k(g)f(x)$, using the last character.
+At most a fraction $1/M$ of shifts kill every term, since
+even killing the first requires a kernel of index greater
+than $M$. For all other shifts apply induction to the remaining
+nonempty list. Thus
+$\delta^2\le1/M+2M^{-1/2^{k-2}}<4M^{-1/2^{k-2}}$.
+\end{proof}
+
+\begin{proposition}\label{prop:relations}
+There is a constant $C_\ell$ with the following property.
+If $j$ is not good, two different monomials of $F_j$ give
+a relation
+\[
+        A Y+B'=\alpha+\beta\theta^j,\qquad
+        C_\ell\alpha,C_\ell\beta\in\zm[1/2].
+\]
+Here $A\ne0$ and $A,B'\in\zm[\theta]$ are determined by
+the difference of the two monomials and therefore by the
+valuation pattern and the chosen terms.
+\end{proposition}
+\begin{proof}
+Group the monomials by their characters modulo $E_j$.
+The groups restrict to distinct characters on the reduced
+identity subtorus. Hence on every unsuccessful label pair
+the coefficient of each group vanishes separately. In a
+single group divide by any one of its monomials. This writes
+the coefficient up to a nonzero multiplier as a character sum
+on $\Gamma^2$, since all quotients lie in $E_j$. The order
+of a quotient character is the least joint odd denominator
+of the two coordinates relative to $D_0,D_j$, by the
+definition of $\epsilon$.
+Since at least one quarter of label pairs are unsuccessful,
+Lemma~\ref{lem:sparse} gives two distinct terms with this
+order at most $8^{2^{k-1}}$, using the number $k$ of terms
+in the group. Take $C_\ell$ a common multiple of all possible
+orders up to this bound over the bounded term counts.
+One may apply the lemma to a smallest group for a sharper test.
+
+A monomial difference in additive notation reads
+$Q A+(P-Q)B'$ with $B'$ supported away from $0,j$,
+as the critical symbols were identified. Divide by $P-Q$
+to obtain the asserted relation. If $A=0$, support forces
+$B'=0$, contradicting distinctness of the terms.
+\end{proof}
+
+\section{Counting the remaining ratios}
+\begin{proof}[Proof of Theorem~\ref{thm:count}]
+Assume the sufficient test in Proposition~\ref{prop:good}
+fails. The good distances then lie in a proper subgroup of
+$\zm/\ell$. For $\ell\ge5$ at least three distances lie outside
+this subgroup, so two of them, say $j,j'$, are distinct even
+up to sign. Each gives a plane by Proposition~\ref{prop:relations}.
+Their directions
+\[
+     A^{-1}\langle1,\theta^j\rangle_{\qq},
+       \qquad (A')^{-1}\langle1,\theta^{j'}\rangle_{\qq}
+\]
+differ. Otherwise multiplication by some nonzero element
+would take the first coordinate plane onto the second.
+The support of this multiplier and its translate by $j$
+would both be contained in $\{0,j'\}$, which forces
+$j=\pm j'$ modulo $\ell$. The intersection of the two affine
+planes therefore has dimension at most one. For $\ell=4$
+retain just one plane.
+
+There are $O_\ell((\log(2B))^\ell)$ valuation patterns.
+Indeed the numerators and denominators of the nonzero $a_i$
+are $O_\ell(B^\ell)$ by Cramer's rule for multiplication by $Q$.
+Thus the finite step lengths are $O_\ell(\log(2B))$.
+In each pattern only $O_\ell(1)$ choices of monomial differences
+arise. All their coefficients are polynomially bounded in $B$
+with exponents depending just on $\ell$, since simple path
+weights are at most $2^{O_\ell(\log(2B))}$ and all uses of
+these powers in clearing denominators take only a bounded
+number of products. In particular $|N_{\qq(\theta)/\qq}(A)|$
+is polynomially bounded in $B$.
+
+Use the ring of integers of $K=\qq(\theta)$ and the denominator
+ideal $\mathfrak d(Y)=\{a\in\OO_K:aY\in\OO_K\}$.
+Proposition~\ref{prop:relations} implies that outside the
+prime above two this ideal divides $(C_\ell A)$. There is just
+one such prime $\mathfrak p$ over two, of norm two, by the
+Eisenstein equation. In the valuation with $\nu(\theta)=1$,
+\[
+ -\nu(Y)=\nu(R-1)=\min_i\{i+\ell v_2(a_i)\}=s.
+\]
+The finite term valuations are distinct modulo $\ell$.
+Therefore every possible denominator ideal for this pattern
+divides
+\[
+        \mathfrak p^s\prod_{A\ne0}(C_\ell A)
+\]
+as a product of ideals over all candidate differences in
+the pattern. Its norm is polynomially bounded in $B$.
+The number of its ideal divisors is $O_{\ell,\delta}(B^\delta)$
+for every $\delta>0$. Indeed the number is at most the
+ordinary divisor count of its norm raised to the $\ell$th
+power, since at most $\ell$ prime ideals lie above each
+rational prime.
+
+We record the packing estimate for fixed $\mathfrak d$
+in a rational affine subspace of dimension $a\le2$.
+Use all Archimedean embeddings $\sigma$, counting conjugates
+separately. For $Y=Q/(P-Q)$ as above, put
+$M_\sigma=\max(1,|\sigma(Y)|)$. Then
+\[
+ \prod_\sigma M_\sigma
+ \ \le\ \frac{(4\ell B)^\ell}{|N_{K/\qq}(P-Q)|}
+ \ \le\ \frac{(4\ell B)^\ell}{N\mathfrak d}.
+\]
+The last step holds because $P-Q\in\mathfrak d$.
+Round each $M_\sigma$ up to a power $H_\sigma$ of two,
+giving $O_\ell((\log(2B))^\ell)$ possible boxes.
+For two distinct elements in a box with denominator ideal
+$\mathfrak d$ one has
+$|N_{K/\qq}(Y-Y')|\ge1/N\mathfrak d$, by integrality of
+$(Y-Y')\mathfrak d$. In the norm
+$\max_\sigma|\sigma(\cdot)|/H_\sigma$ their distance is
+at least $1/(8\ell B)$. They lie in its unit ball and
+in a real affine space of dimension at most $a$. Packing
+disjoint balls in this affine space yields $O_\ell(B^a)$
+elements in a box, uniformly in the chosen space and box.
+Summing and absorbing logarithms by choosing $\delta<\varepsilon$
+proves the theorem.
+\end{proof}
+
+\begin{corollary}\label{cor:all}
+Using also the fixed quadratic and cubic classifications in
+\cite{quadratic,cubic}, the number of irrational ratios of
+order $\ell\ge4$ and height at most $B$ without a stable
+component is
+\[
+          O_{\ell,\varepsilon}
+          \big(B^{\,1+\mathbf1_{4\mid\ell}+\varepsilon}\big).
+\]
+For every fixed $\ell\ge4$ at most $O_\ell(B^\ell)$
+presentations, including the rational ones, lack a stable
+component.
+\end{corollary}
+\begin{proof}
+In the disconnected case let $g$ be the gcd of $\ell$ and
+the indices in the support of $R-1$. Then $R$ lies in
+$\qq(\theta^g)$ and its graph there is connected. Write
+$P=\sum_{a<g}\theta^a P_a(\theta^g)$ and likewise for $Q$.
+Comparing components gives $P_0=RQ_0$, which is an allowed
+presentation in order $d=\ell/g$ with the original bound.
+
+Stability in order $d$ implies stability in order $\ell$.
+Use the presentation supported at multiples of $g$, allowed
+by invariance under choice of presentation in~\cite{periods}.
+The image torus and the ordered secant map are then products
+of $g$ copies in order $d$, grouping rows by residue modulo
+$g$. The product of $g$ copies of a stable component of the
+normalized regular collision variety on that image torus
+is irreducible of dimension $\ell$, and hence gives a component
+in the larger order. Indeed it lies in the open set where
+the four points are pairwise distinct within every factor,
+whose collision equations are the product equations.
+The shift cycles the factors, applying the order-$d$ shift
+at wrapping, and preserves this product. Lift by \cite{periods}.
+
+Apply Theorem~\ref{thm:count} in the reduced order when
+$d\ge4$. A reduced order of four is possible only for
+$4\mid\ell$. For $d=2,3$ the cited classifications leave
+only $O_\ell(\log(2B))$ ratios. In fact the standard
+Gold and Kasami indices are bounded by the valuation of
+$R-1$ as above, which is $O_\ell(\log(2B))$ and unchanged
+by inversion. The additional quadratic Welch exception gives
+only a fixed number.
+
+For the presentation bound, rational ratios of height at most
+$B$ number $O(B^2)$ by the ratio of the constant coefficients.
+Use $\varepsilon=1/2$ in the irrational estimate. The counting
+argument also applies to the minimum height allowing arbitrary
+integral presentations of a ratio admitting the prescribed odd
+constants. Indeed the only uses of the size bound were Cramer's
+rule and the norm estimate, valid with any presentation. In
+the disconnected reduction one may use any nonzero denominator
+component to bound this unrestricted height in smaller order.
+For unrestricted minimum height $h$ the presentations of
+size $B$ are $h$-separated in the maximum norm, since their
+difference gives another presentation. They lie in an
+$\ell$-dimensional linear space, giving $O_\ell((B/h)^\ell)$
+per ratio. Summing over dyadic height shells gives the claim
+since $\ell>5/2$.
+\end{proof}
+
+\appendix
+\input{transfer}
+\begin{thebibliography}{9}
+\bibitem{cross} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cross}{A two-coefficient test in arbitrary order}.
+\bibitem{edmonds} J. Edmonds, Minimum partition of a matroid
+into independent subsets, \emph{J. Res. Nat. Bur. Standards
+Sect. B} \textbf{69B} (1965), 67--72.
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
+\bibitem{paths} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/paths}{Local intersections for fractional Frobenius powers}.
+\bibitem{quadratic} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/quadratic}{Shift stability for quadratic ratios}.
+\bibitem{cubic} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cubic}{Classification of fixed cubic ratios}.
+\end{thebibliography}
+\end{document}

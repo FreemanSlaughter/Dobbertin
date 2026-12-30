@@ -1,0 +1,255 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{The contracted curve on the common line}
+\begin{theorem}\label{contracted}
+Let $S=2^{u/4}$, $u>0$ odd, $m=S^4$, and let $T\ge2$ be a
+power of two such that $v=(mT-1)/(T-1)$ is an integer. Then
+\[
+                      R=\frac{v-S^2}{v-S}
+\]
+and its inverse are stable.
+\end{theorem}
+
+Write $a=v-m=(v-1)/T$. Thus $a,v$ are odd and positive.
+We work over the algebraic closure of the binary field. At
+the adjacent critical intersection the secant map contracts
+a curve. We will compare \emph{different} points of this curve.
+An irreducible local equation away from the diagonal will join
+the branches seen near the diagonal.
+
+\subsection{The image torus and the contracted fibers}
+As in \cite{planes}, use pairs of raw coordinates $X_i$ for the
+two summands with $X_{i+4}=X_i^m$, and let $\Sigma$ denote addition
+of the two entries. Inverting all the raw coordinates relative to
+the convention in \cite{planes}, put
+\[
+ Q_i=X_{i+1}/X_i^v,\qquad P_i=X_{i+2}/X_i^v,\qquad
+ q_i=\Sigma Q_i,\qquad p_i=\Sigma P_i.
+\]
+The map from raw coordinates to the image torus is \'etale
+(the $Q$ matrix has odd determinant). Use the intersection $I$
+on which $X_1,X_2,X_3$ are proportional. This is the reduced
+identity intersection of the critical divisors in rows zero
+and one on the image torus, by connectedness and dimension.
+Take $X_0=A$, $X_2=B$ and write
+\[
+ k=q_0/p_0,\quad l=p_1/q_1,\qquad
+ X_1=kB(1+e),\qquad X_3=lB(1+f).
+\]
+Here $e,f$ are pairs. Put
+\[
+ W=B/A^v,\quad Z=B^{1-v},\quad L=A^m/B^v,\quad N=B^{-a}.
+\]
+In particular $Z=N^T$ and $W^m L^v=N^{vT+1}$, since
+$v^2-m=a(vT+1)$. On $I$ we have $e=f=0$.
+
+The coordinates $W,L,N$ subject only to this last character
+relation, together with $k,l$, describe an open subset of $I$
+on the \emph{image} torus. Indeed the character relation is
+primitive, and for each summand the two-dimensional torus
+parametrized by $A,B$ maps onto that subtorus by rank.
+The entries there can be recovered as $P_0,P_2,l^vP_3/k^m$,
+respectively. Conversely all the lists on $I$ are
+\[
+  (Q_i)=(kW,k^{-v}Z,lZ,l^{-v}L),\qquad
+  (P_i)=(W,lk^{-v}Z,L,k^m l^{-v}N).
+\]
+This description avoids taking any extra covers of the fibers.
+
+On the target carry $k,l$ and the following five functions:
+\[
+ J=p_0,\qquad K_0=p_2,\qquad D=p_3 l^v/k^m,\qquad
+ U=\frac{k^v q_1+q_2/l}{D^T},\qquad V=1+\frac{l^v q_3}{K_0}.
+\]
+Use as last output $H=1+q_2/(lD^T)$. This is an invertible
+change on a dense open set. In source coordinates the equations
+are
+\begin{align*}
+ J&=\Sigma W,&K_0&=\Sigma L,& D&=\Sigma N(1+e)^m(1+f)^{-v},\\
+ 0&=\Sigma We,&0&=\Sigma Z f(1+e)^{-v},\\
+ D^T U&=\Sigma Z((1+e)^{-v}+1+f),&
+ K_0 V&=\Sigma L((1+f)^{-v}+1),\\
+ D^T H&=\Sigma Z(1+f)+D^T .
+\end{align*}
+Each $\Sigma$ acts on the whole summand. On $I$, $U=V=H=0$.
+Normalize the first entries there by
+\[
+      w=W_1/J,\qquad p=L_1/K_0,\qquad b=N_1/D,\qquad z=b^T.
+\]
+The second normalized entries are $1+w,1+p,1+b$. With
+$c=D^{vT+1}/(J^m K_0^v)$ the fiber over $k,l,J,K_0,D$ is
+an open part of
+\begin{equation}\label{cur}
+ w^m p^v=c b^{vT+1},\qquad
+ (1+w)^m(1+p)^v=c(1+b)^{vT+1}.
+\end{equation}
+Those five parameters are independent, as is also clear from
+the following description of the generic fiber.
+
+\begin{lemma}\label{irr}
+The geometric generic fiber in \eqref{cur} is irreducible.
+At a general point $w$ is a local coordinate, and $p,b$ are
+locally functions of $w^m$ at fixed parameters.
+\end{lemma}
+\begin{proof}
+Eliminating $w^m$ gives $g=1/c$ for
+\[
+              g=\frac{b^{vT+1}}{p^v}+\frac{(1+b)^{vT+1}}{(1+p)^v}.
+\]
+This is nonconstant, with nonzero $b$ derivative.
+Its two partials vanish simultaneously at only finitely many
+points with $p\ne0,1$. Indeed neither $b=0$ nor $b=1$ is
+possible. Dividing the derivative equations forces $b=p$ and
+then $(b/(1+b))^{v(T-1)}=1$.
+
+Over the algebraically closed constant field $F$, the relative
+algebraic closure of $F(g)$ in $F(b,p)$ is rational by
+L\"uroth's theorem. Indeed the corresponding curve is dominated
+by a general line $p=\text{constant}$, on which $g$ is nonconstant.
+If the relative closure were larger, we would have $g=j(h)$
+with $j$ rational of degree greater than one. Restrict to such
+a line. There $g$ is a polynomial of odd degree $vT+1$ with
+only one pole. Hence $j$ has a single pole and odd degree.
+Moving the pole to infinity makes $j$ polynomial and $h$
+regular on $p\ne0,1$ by integrality. A finite zero of $j'$
+now gives infinitely many simultaneous derivative zeros of
+$g$, since on each general line $h$ is a nonconstant polynomial.
+This contradiction proves relative algebraic closedness.
+Together with separable generation this proves geometric
+integrality of the generic level of $g$. Adjoining $w$ by a
+purely inseparable equation preserves geometric irreducibility.
+The two equations in \eqref{cur} solve for $p,b$ locally in
+$w^m$ by their Jacobian, invertible where $b\ne p$.
+\end{proof}
+
+\subsection{Three coefficients}
+At a general point of $I$, $w$ and the seven carried parameters
+are local coordinates. Indeed $U,V$ vanish on the respective
+critical divisors $e=0,f=0$. Differentiating the two zero
+sums and their defining equations gives, to first order,
+\[
+ e=\frac{U}{w+z}(1+w,w),\qquad
+ f=\frac{V}{p+z}(1+z,z).
+\]
+Here $w,p$ are distinct from $z$ generically. This follows
+also from the free choices of the ratios of $A,B$ before
+fixing the parameters. Thus $U,V$ cut out the two divisors
+simply, and Lemma~\ref{irr} checks the coordinates on $I$.
+The other two rows are regular at the general point, so the
+triangular Jacobian gives $H_w=UV$ times a unit.
+
+Set $d=mT$. We claim that the series for $H$ has the form
+\[
+ H=UV(G+\cdots)+U^d(E+\cdots)+V^T(F_0+\cdots),
+\]
+where dots indicate terms in $(U,V)$, and
+\begin{equation}\label{coef}
+ G=\frac{z(1+z)}{(w+z)(p+z)},\qquad
+ E=\frac{z+w^d}{(w+z)^d},\qquad
+ F_0=\frac{z+z^T}{(p+z)^T}.
+\end{equation}
+Indeed
+\[
+ D^T H=\Sigma Z f\big(1+(1+e)^{-v}\big)
+            +\Sigma Z\big(1+(1+e)^d(1+f)^{-vT}\big).
+\]
+Only the first term contributes to $UV$. The pure terms
+follow by setting $f=0$ or $e=0$ respectively. This proves
+\eqref{coef}.
+
+\subsection{Two points with a common mixed coefficient}
+Work on the geometric generic curve of Lemma~\ref{irr}.
+We exhibit simple poles of $G$ at which $E/G^d$ and $F_0$
+separate two choices. Put $t^v=c$ and choose a primitive
+$v$th root $\rho$. For $\epsilon=1,\rho$ set
+\[
+  \xi=t\epsilon,\quad \eta=\rho\xi,\qquad
+  b=\frac{1+\eta}{\xi+\eta},\quad p=\xi b,\quad w=z=b^T .
+\]
+These are points of \eqref{cur} since $vT+1-d=v$ and
+$1+p=\eta(1+b)$. Here $p\ne z,b$ and the parameter $w$
+is unramified, with $z$ a series in $w^d$ locally. Thus $G$
+has a simple pole.
+
+To compare the two values let $t$ tend to infinity.
+Write $b=b_0+c_0/\xi$ with $b_0=\rho/(1+\rho)$,
+$c_0=1/(1+\rho)$, and $z_0=b_0^T$. Since $v$ divides
+$d-1$ but exceeds $T-1$, $z_0^d=z_0$ and $z_0^T\ne z_0$.
+At the indicated poles,
+\[
+ \frac{E}{G^d}=(z+z^d)\left(\frac{p+z}{z(1+z)}\right)^d,
+       \qquad F_0=\frac{z+z^T}{(p+z)^T}.
+\]
+Their leading terms are respectively nonzero constants
+independent of $\epsilon$ times $\xi^{d-T}$ and $\xi^{-T}$.
+Both therefore differ between our two poles, since
+$d-T\equiv1-T\bmod v$ and $v$ is odd.
+
+Match the two expansions at these poles using the same
+uniformizer $1/G$ on both. This gives two points over a
+Laurent series extension with equal $G$ but different $E$
+and different $F_0$. Both projections are generic on the curve,
+so all local coordinate requirements hold. In particular the
+difference of the two $G$ functions is a nonzero germ
+vanishing at this pair.
+
+\subsection{From the two points back to the diagonal}
+Consider the ordered fiber square (two ordered pairs with the
+same sums). Inside it consider the closure $Z_*$ of the
+product of $I$ with itself over the generic base
+$(k,l,J,K_0,D)$. It is irreducible by Lemma~\ref{irr}.
+In a neighborhood of general points of the two factors it
+has equations $U=V=0$ in the smooth ambient space obtained by
+matching the seven carried parameters. We may use the two
+$w$ coordinates independently there. The fiber square has
+one further equation, the difference of the two values of $H$.
+
+At the matched pair just constructed this equation is
+irreducible in the completed local ring. Indeed its restriction
+to $V=0$ is $U^d$ times a unit since $\Delta E\ne0$,
+and to $U=0$ it is $V^T$ times a unit since $\Delta F_0\ne0$.
+The $UV$ coefficient is the nonzero nonunit $\Delta G$
+in the local ring of the other parameters. In a proper
+factorization into two nonunits, each factor would therefore
+restrict on either axis to a strictly positive power times
+a unit. Its linear coefficients in $U,V$ would each be
+zero or a unit. As $d>2$, at most one factor can have nonzero
+$U$ coefficient. Thus the $UV$ coefficient of the product
+is zero or a unit, impossible. Consequently exactly one
+geometric component of the fiber square contains $Z_*$.
+We used a field extension to select the pair. This is harmless
+since geometric components and their distinctness persist
+over extensions of algebraically closed fields.
+
+Now complete at a general diagonal point of $Z_*$. With
+$\tau$ the difference of the two $w$ coordinates, the equation
+is $\tau\Phi=0$ with
+\[
+          \Phi=\frac{H(w+\tau)-H(w)}{\tau}.
+\]
+Then $\Phi\in(U,V)^2$ and $\Phi|_{\tau=0}$ is $UV$ times
+a unit. In a proper factorization of $\Phi$ each of the two
+factors reduces at $\tau=0$ to one of $U,V$ times a unit,
+so its $(U,V)$-order is at most one. These orders add since
+the associated graded ring is a domain. Hence both factors
+belong to $(U,V)$. The same containment holds for an
+irreducible $\Phi$. Thus \emph{every} local branch other
+than the diagonal contains the germ of $Z_*$. Each lies on
+a component containing $Z_*$ globally, by contraction of
+ideals under faithfully flat completion. We have just proved
+there is only one such component.
+
+The component meets the regular locus on both sides. For example
+neither $U$ nor $V$ divides the residual equation generically,
+by the two nonconstant pure coefficients in \eqref{coef} and
+the irreducibility of the product curve. The Jacobian formula
+and interchange of the pairs now give the assertion. The
+component therefore dominates and is distinct from reversal,
+since the summands at the diagonal center are distinct.
+As in \cite{cross}, every orbit coalescing over either of the
+two divisors must appear in this completion. Both divisors
+occur by the restriction of $\Phi$ at $\tau=0$. Hence there
+is a unique common pair orbit. The shift by $u$ takes the
+second divisor to the first, and the fourth shift power,
+squaring, preserves both. As $u$ is odd, the orbit is
+shift-stable. Image-torus lifting \cite{periods} and interchange
+of the two lists finish the proof of Theorem~\ref{contracted}.

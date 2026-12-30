@@ -1,0 +1,308 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\operatorname{N}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{APN powers of a quintic norm divided by a square}
+\author{Freeman Slaughter\\University of South Florida\\\texttt{fslaughter@usf.edu}}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+We classify the APN maps $x\mapsto\N(x)^A/x^2$ on $\F_{s^5}$,
+where $s$ is a power of two and $\N$ is the norm to $\F_s$.
+All belong to the inverse and Dobbertin families up to the usual
+equivalences. The proof encodes additive collisions by a linear
+system of binary quintics. A base point of the system forces two
+functional equations on the ground field. We use a uniform geometric
+argument for $s\ge 2^{16}$ and direct finite certificates below this
+threshold.
+\end{abstract}
+
+\section{The classification}
+Put $s=2^a$, $a\ge1$, $K=\F_s$, $L=\F_{s^5}$ and
+$M=1+s+s^2+s^3+s^4$. Write $\N(x)=x^M$ for the norm $L\to K$.
+A function $f:L\to L$ is almost perfect nonlinear (APN) if each
+equation $f(x+c)+f(x)=b$, $c\ne0$, has at most two solutions.
+Equivalently there are no four distinct inputs with
+$\sum x_i=\sum f(x_i)=0$.
+
+\begin{theorem}\label{thm:main}
+For an integer $A$ modulo $s-1$, define $f_A(0)=0$ and
+\[
+                  f_A(x)=\N(x)^A/x^2,\qquad x\ne0.
+\]
+Then $f_A$ is APN exactly in the following cases, allowing overlap.
+\begin{enumerate}
+\item $A=1$ modulo $s-1$.
+\item $a$ is odd and either $A=0$ or $3A=2$ modulo $s-1$.
+\end{enumerate}
+\end{theorem}
+The same result classifies $\N(x)^B/x$ by taking $A=2B$.
+Together with the norm bound in~\cite{report}, this treats all
+extension degrees at least five for arbitrary powers of the norm
+divided by a Frobenius power.
+
+For sufficiency, $A=1$ is Dobbertin's theorem~\cite{dob}, and
+$A=0$ squares the inverse function. Off $\{0,1\}$ the derivative of
+the inverse at $1$ is $1/(x^2+x)$. It takes the value at $0$ and $1$
+exactly when $\F_4\subseteq L$, proving the parity condition by scaling.
+Finally
+\[
+          (AM-2)(M-2)\equiv (3A-2)M+4\pmod{s^5-1},
+\]
+since $M^2\equiv5M$. Thus $3A=2$ gives an inverse of the Dobbertin
+exponent up to a Frobenius factor. Exchanging the graph coordinates
+and applying Frobenius preserve the four-point condition.
+
+\section{Irreducible members of a linear system}
+A binary form of degree five will mean a homogeneous polynomial in
+two variables over $K$. Irreducibility is over $K$. A base point is
+a common projective zero of all members over $\overline K$.
+
+\begin{lemma}\label{lem:pencil}
+Suppose $s\ge 2^{16}$ and a $K$-linear space of binary quintics has
+no base point. If one member $F$ splits over $K$ with at least four
+distinct roots, then the space contains an irreducible quintic.
+\end{lemma}
+\begin{proof}
+Choose a member $G$ nonzero at every root of $F$. Each forbidden
+condition cuts out a proper linear subspace, and there are at most
+five, fewer than $s$. The map $F/G:\PP^1\to\PP^1$ has degree five and
+is separable, since the zero fiber contains a simple point.
+
+The geometric monodromy group acts transitively on the five sheets,
+so contains a five-cycle. If all five points over $0$ are simple, the
+fiber splits completely over $K$. Its Frobenius acts trivially on the
+sheets, hence also on the constants of the Galois closure, which
+therefore equal $K$. If there are four points, inertia over $0$ is
+transitive on the two sheets above the double root and fixes each
+of the other three. This gives a transposition. Its conjugates by a
+five-cycle generate $S_5$, since the edges form a connected graph.
+Thus the geometric and arithmetic groups agree also in this case.
+Let $Y\to\PP^1$ be the smooth projective Galois closure over $K$,
+with degree $e\le120$ and genus $g$.
+
+We record the genus bound including wild ramification. At any
+geometric branch value let $I=I_0$ be inertia and $I_j$ its lower
+ramification groups. Write $o(J)$ for the number of orbits of $J$
+on the sheets. The contributions to the different degree in the
+degree-five map and in the Galois closure divided by $e$ are respectively
+\[
+ c=\sum_{j\ge0}\frac{|I_j|}{|I|}(5-o(I_j)),\qquad
+ b=\sum_{j\ge0}\frac{|I_j|-1}{|I|}.
+\]
+In fact the different formula and transitivity of the different
+give $\sum_j(|I_j|-|I_j\cap H|)/|H|$ for the point corresponding
+to an $I$-orbit with stabilizer $H$. Here lower ramification groups
+pass to subgroups by intersection. Summing gives the first formula
+by normality of $I_j$ in $I$. The second follows directly from the
+different formula. For each nontrivial $J$, $5-o(J)\ge2(1-1/|J|)$,
+since orbit deficit one implies order two. Thus $b\le c/2$.
+Riemann--Hurwitz gives $\sum c=8$, so there are at most eight branch
+values and $2g-2\le -2e+4e=2e$, whence $g\le121$.
+
+Take a five-cycle $\sigma$ in the group. Twist $Y$ by $\sigma$ so
+that its rational points correspond to geometric points $P$ with
+$\operatorname{Frob}_s(P)=\sigma P$. Explicitly, over $\F_{s^5}$ the
+descent datum uses $\sigma^{-1}\operatorname{Frob}_s$, since the deck
+transformations are defined over $K$ and $\sigma^5=1$. The map to
+$\PP^1$ descends with the usual Frobenius on the base. By Hasse--Weil
+the number of rational points off the branch fibers is at least
+\[
+                 s+1-242\sqrt{s}-8\cdot120>0 .
+\]
+At such a point the underlying fiber in the degree-five map has
+Frobenius a five-cycle. Its defining quintic in the pencil spanned
+by $F,G$ is irreducible.
+\end{proof}
+
+\section{A quintic system for prescribed norms}
+Choose distinct nonzero $\theta_1,\ldots,\theta_4\in K$ with
+$\sum_i\theta_i=0$. Suppose nonzero $\alpha_i\in K$ satisfy
+$\alpha_i^A=\theta_i^4$. We will show how APN forces restrictions
+on the $\alpha_i$. For $T=(U,V)$ put
+\[
+ (v_1,v_2,v_3,v_4)=(U,V,U+V,0),\qquad
+ d_{ij}(T)=\theta_jv_i+\theta_iv_j=[T,r_{ij}],\quad i\ne j ,
+\]
+where brackets denote determinants. Thus $r_{ij}$ is the column
+of coefficients of $d_{ij}$ in reversed order and $r_{ji}=r_{ij}$.
+For distinct indices $i,j,k,l$ direct evaluation gives
+\begin{align}
+ [r_{ij},r_{ik}]&=\theta_4\theta_i,\qquad
+ [r_{ij},r_{kl}]=\theta_4(\theta_i+\theta_j), \label{eq:det}\\
+ r_{ij}+r_{ik}+r_{il}&=0,\qquad
+ \theta_i r_{jk}+\theta_j r_{ik}+\theta_k r_{ij}=0. \label{eq:rel}
+\end{align}
+In particular the six points are distinct in $\PP^1(K)$, and
+$w=r_{ij}+r_{kl}$ is the same for the three partitions into pairs.
+
+Define four binary cubics
+\[
+                       X_i(T)=\prod_{j\ne i}d_{ij}(T).
+\]
+They are pairwise distinct by their zero sets and satisfy
+\begin{equation}\label{eq:cubics}
+             \sum_i X_i=0,\qquad \sum_i \theta_i^2/X_i=0.
+\end{equation}
+Indeed, with $u_i=v_i/\theta_i$, the polynomial
+\[
+            P(W)=\sum_i\theta_i\prod_{j\ne i}(W+u_j)
+\]
+has degree at most one in $W$, since $\sum\theta_i=\sum\theta_i u_i=0$.
+Now $X_i=(\prod_j\theta_j)\theta_i P(u_i)$, giving the first identity.
+For the second, if $P$ is constant use $\sum\theta_i=0$ again.
+Otherwise substitute its root into $P(W)/\prod_j(W+u_j)$, which
+is legitimate since each $P(u_i)$ is nonzero as a rational function.
+
+Let $\mathcal V$ be the space of binary quintics $F$ satisfying the
+three linear equations
+\begin{equation}\label{eq:net}
+ \sqrt{\alpha_k\alpha_l}\, F(r_{ij})=
+ \sqrt{\alpha_i\alpha_j}\, F(r_{kl})\qquad
+              (\{i,j\}\sqcup\{k,l\}=\{1,2,3,4\}).
+\end{equation}
+If $F\in\mathcal V$ is irreducible, scale so $F(U,1)$ is monic and
+take a root $t\in L$ of degree five. At $T=(t,1)$ set $x_i=X_i(T)$.
+No cubic or difference of two of our cubics can vanish there. Also
+\[
+              n_i=\N(x_i)=\prod_{j\ne i}F(r_{ij}),
+\]
+by taking norms of the linear factors. Consequently
+$n_i n_j/(n_k n_l)=(F(r_{ij})/F(r_{kl}))^2
+=\alpha_i\alpha_j/(\alpha_k\alpha_l)$.
+The three equations imply all $n_i/\alpha_i$ are equal since
+squaring is injective. Therefore $\sum_i f_A(x_i)=0$ by squaring
+the reciprocal identity in~\eqref{eq:cubics}. The first identity
+makes this a collision on four distinct inputs.
+
+\section{The base-point conditions}
+Assume $s\ge 2^{16}$ and $f_A$ is APN. For every admissible choice
+of the $\theta_i,\alpha_i$ put $h_i=\sqrt{\alpha_i}/\theta_i^2$.
+Evaluation at the six $r_{ij}$ is an isomorphism from binary
+quintics to $K^6$, by the root bound. Thus $\mathcal V$ has a basis
+of three forms, one for each partition $ij\mid kl$, of the shape
+\[
+                \ell_{ij\mid kl}
+                \prod_{pq\ne ij,kl} d_{pq}
+\]
+where $pq$ ranges over unordered pairs and $\ell_{ij\mid kl}$ is
+a $K$-linear form nonzero at $r_{ij}$ and $r_{kl}$. By
+\eqref{eq:det}, the ratio of the four-factor products at these
+points is $(\theta_i\theta_j/(\theta_k\theta_l))^2$.
+Hence~\eqref{eq:net} reads
+\[
+      \frac{\ell_{ij\mid kl}(r_{ij})}{\ell_{ij\mid kl}(r_{kl})}
+                   =\frac{h_i h_j}{h_k h_l}.
+\]
+Each basis form splits with at least four distinct roots.
+By Lemma~\ref{lem:pencil} and the preceding collision construction
+there must be a base point. None of the six $r_{ij}$ can be such
+a point, so the three linear forms are proportional to a common
+form $\ell$.
+
+If $\ell(w)=0$ then all three ratios are one, forcing all $h_i$
+equal. Otherwise normalize $\ell(w)=1$. Then
+\begin{equation}\label{eq:ell}
+             \ell(r_{ij})=\frac{h_i h_j}{h_i h_j+h_k h_l}.
+\end{equation}
+Apply $\ell$ to $r_{12}+r_{13}+r_{14}=0$. Clearing denominators
+gives $h_1 h_2 h_3 h_4(\sum_i h_i)^2=0$. Thus in both cases
+\begin{equation}\label{eq:add}
+                             \sum_i h_i=0.
+\end{equation}
+If the $h_i$ are distinct then~\eqref{eq:ell} applies. For example,
+$h_2h_3+h_1h_4=(h_1+h_2)(h_1+h_3)$ by~\eqref{eq:add}.
+Applying $\ell$ to
+$\theta_1 r_{23}+\theta_2 r_{13}+\theta_3 r_{12}=0$ and clearing
+denominators gives
+\begin{equation}\label{eq:line}
+      \frac{\theta_1}{h_1}(h_2+h_3)+
+      \frac{\theta_2}{h_2}(h_1+h_3)+
+      \frac{\theta_3}{h_3}(h_1+h_2)=0 .
+\end{equation}
+
+\section{Solving the functional equations}
+Write $g=\gcd(A,s-1)$ and $h=(s-1)/g$. For $h=1$ we have the inverse
+case already discussed. For $1<h\le2\sqrt s$, apply the bound
+in~\cite{report} to the square root of the output, of exponent
+$BM-1$ with $2B=A$ modulo $s-1$. The image of $x^{BM}$ on $L^*$
+has order $h$. The bound excludes APN since
+$s^{5/2}>3+6h^2(h-1)$.
+
+For $h>2\sqrt s$, the subgroup $(K^*)^A$ contains four distinct
+elements summing to zero. Indeed the $\binom h2>s-1$ pair sums
+of distinct elements must repeat, and equal sums from different
+pairs are disjoint. Use these as the $\theta_i$. If $g>1$, varying
+just $\alpha_1$ by a nontrivial kernel element changes just $h_1$,
+contradicting~\eqref{eq:add}. Hence $g=1$.
+
+Now $h_i=\theta_i^t$ with $t=2A^{-1}-2$ modulo $s-1$. Equation
+\eqref{eq:add} holds for every quadruple of distinct elements of
+$K^*$ with zero sum. Consequently $H(x)=x^t$ on $K^*$ agrees with
+an affine binary map. To see this, the sum $H(x+c)+H(x)$ for any
+$c\ne0$ is independent of $x\notin\{0,c\}$ by comparing two pairs.
+Call it $D(c)$ and set $D(0)=0$. Choosing $x$ outside
+$\{0,c,c+b\}$ and telescoping gives $D(c)+D(b)=D(c+b)$, and
+$H(x)+D(x)$ is constant on $K^*$. Every additive $K\to K$ map
+has a linearized polynomial of degree at most $s/2$, by the root
+bound and counting coefficients. Uniqueness of representatives
+of degree below $s-1$ on $K^*$ gives $t=0$ or $t=2^j$ with
+$0\le j<a$.
+
+If $t=0$ then $A=1$. Otherwise the $h_i$ are distinct and
+\eqref{eq:line} says the points $(x^t,x^{1-t})$ are collinear
+on each triple of distinct $x\in K^*$ with nonzero sum. Fix two
+points. At most one further point is omitted from the resulting
+line, namely the one indexed by the sum of their indices. It too
+lies on the line by using a different pair of points already on
+it whose indices do not sum to the omitted index. Thus
+$x^{1-t}=b+c x^t$ on $K^*$, so $t=1$ or $2t=1$ modulo $s-1$.
+The first gives $3A=2$ and is possible only for odd $a$. The
+second gives $5A=4$, so the restriction to $K$ has exponent
+$5A-2=2$ and is additive. This contradicts APN. This completes
+the proof for $a\ge16$.
+
+\section{Finite certificates}
+For $1\le a\le15$ the accompanying \texttt{finite.py} enumerates
+$0\le A<s-1$. After retaining the cases of Theorem~\ref{thm:main},
+it first tests for a collision on $K$ using exponent $5A-2$ and
+the derivative at $1$. Next it applies the bound of~\cite{report}
+when $h>1$ and $s^5>(3+6h^2(h-1))^2$. All remaining cases have
+explicit collisions in \texttt{witnesses.txt}.
+
+Each line records $a,A,\theta_1,\ldots,\theta_4$ followed by the
+five coefficients of $F(U,1)-U^5$ in ascending degree. Binary
+field elements are coefficient bit masks modulo the first monic
+primitive polynomial in integer order. The checker constructs
+the power table and requires a full cycle of $s-1$ nonzero
+elements. In $K[U]/(F(U,1))$ it verifies $U^{s^5}=U$ and
+$U^s\ne U$. The first equality implies that the polynomial is
+squarefree with all factors of degree one or five, and the second
+excludes a complete split. The checker then constructs the four
+inputs $X_i(U,1)$ and verifies distinctness and both zero sums by
+direct arithmetic, without relying on the search method.
+
+\begin{center}
+\input{counts}
+\end{center}
+This accounts for all $65{,}519$ residues across these fifteen
+fields and completes the proof of Theorem~\ref{thm:main}.
+
+\begin{thebibliography}{9}
+\bibitem{dob} H. Dobbertin, Almost perfect nonlinear power functions on
+$\mathrm{GF}(2^n)$: a new case for $n$ divisible by 5, \emph{Finite
+Fields and Applications}, Springer (2001), 113--121.
+\bibitem{report} F. Slaughter, \emph{Partial results on Dobbertin's
+conjecture}, Report II, theorem on exponents close to a negative
+Frobenius power. \href{https://github.com/FreemanSlaughter/Dobbertin/blob/main/report-II/source/norm.tex}{Source and proof}.
+\end{thebibliography}
+\end{document}

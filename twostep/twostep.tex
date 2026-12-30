@@ -1,0 +1,495 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Two shifts in an APN ratio},pdfauthor={Freeman Slaughter}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Two shifts in an APN ratio}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\Gm}{\mathbb G_m}
+\begin{document}
+{\huge\bfseries\color{ink} Two shifts in an APN ratio\par}
+\vspace{5pt}
+{\large\color{teal} A common specialization for even and odd orders\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+
+\section{The ratio}
+
+Write $\ell\ge3$, $\theta=2^{1/\ell}$ and $S=\theta^u$ with
+$u>0$ coprime to $\ell$. Put $m=S^\ell=2^u$.
+Stability of a ratio in $\mathbb Q(\theta)$ means the existence
+of a geometric component of the regular collision space
+preserved by the one-step shift, in the sense of~\cite{periods}.
+
+\begin{theorem}\label{main}
+Let $v$ be a positive odd integer with
+\[
+                 v^{\lfloor(\ell-1)/2\rfloor}>m .
+\]
+Then both
+\[
+                         \frac{v-S^2}{v-S}
+            \qquad\text{and its inverse}
+\]
+are stable.
+\end{theorem}
+
+In particular for $\ell=4$ the theorem applies to all odd $v>m$.
+This includes $T=2^b$ with $b\mid u$, $b>0$, and
+$v=(mT-1)/(T-1)$. Indeed $v=m+(m-1)/(T-1)$ is an odd integer
+strictly larger than $m$. This last example also has the expression
+\[
+           \frac{(1+S)(1+TS^2)}{1+TS+TS^2+TS^3}.
+\]
+The method compares two orders of specialization as in~\cite{grids}.
+One order supplies a consistent set of labels for generic sheets.
+The other gives a single rational function acting on a ratio of
+two adjacent labels. Its decomposition and ramification suffice to
+establish the required double transitivity.
+
+For completeness, let $P,Q$ be the integer polynomials of degree
+below $\ell$ obtained by reducing $v-X^{2u}$ and $v-X^u$
+modulo $X^\ell-2$. Put $H=\max(\|P\|_1,\|Q\|_1)$.
+For $\gcd(n,\ell)=1$ write $\rho=2^{\ell^{-1}\bmod n}$.
+The fixed-point estimate of~\cite{fixed} then excludes APN for
+$P(\rho)/Q(\rho)$ modulo $2^n-1$ when $Q(\rho)$ is invertible,
+$n\ge\ell$ and
+\[
+                2^{n/2}>\ell+1+3^{9\ell-6}(2H)^{2\ell}
+                                            (4H+14)^{2\ell}.
+\]
+The same applies on interchanging the lists. These are
+formula-dependent bounds.
+
+\section{The ordered sheets}
+
+Work over $k=\overline{\mathbb F}_2$. For a raw torus point $X$
+put $X_{i+\ell}=X_i^m$ and define
+\[
+       P_i(X)=X_i^v/X_{i+2},\qquad Q_i(X)=X_i^v/X_{i+1}
+                       \qquad(0\le i<\ell).
+\]
+We use the $S$ indexing, which permutes the original rows and
+applies powers of two. Such changes preserve the sums, components
+and incidences by universal homeomorphisms. Both $P$ and $Q$
+separately give finite \'etale maps onto the coordinate torus.
+Indeed each exponent matrix is triangular with diagonal one
+modulo two. The pair $(P,Q)$ therefore parametrizes its image
+torus by a finite \'etale isogeny.
+
+The ordered secant map on the image torus adds the two lists
+entrywise across two points. An ordered generic sheet means an
+ordered pair above the generic target, with coordinates in an
+algebraic closure of the target field. We need two sheets,
+distinct even up to reversal, whose pair belongs to a geometric
+orbit preserved by the shift~\cite{periods}. Equivalently the
+pair gives a dominant component of the fiber square with this
+property. It suffices that the component be preserved by both
+$D^u$ and $D^\ell$, where $D$ is the original shift. These powers
+are index advance by one in the $S$ indexing and squaring,
+respectively. They act as permutations on components and
+$\gcd(u,\ell)=1$.
+
+As in~\cite{grids}, we may fix all $Q$ sums to be one. Restoring
+an independent common torus multiplier gives the full generic
+target, since the $Q$ projection is finite \'etale. In detail,
+the $Q$ sums after scaling are the entries of that multiplier's
+$Q$ list and the $P$ sums are the old independent $P$ sums
+times its $P$ entries. An automorphism over the normalized
+target field can be extended with the new multiplier fixed.
+This suffices for identifying pairs on the same component.
+For the two shifts the multiplier may simply be changed by
+the corresponding dominant map of its own torus.
+
+Use raw entries $X$ for the first summand, and solve
+\[
+                         Q_i(Y)=1+Q_i(X)
+\]
+on the second summand $Y$ near $\mathbf1$.
+This is a unique implicit solution when all $Q_i(X)$ have
+positive order. Write
+\[
+       P_i(Y)=1+\Psi_i(Q(X)),\qquad
+       B_i=P_i(X)+\Psi_i(Q(X)).
+\]
+Thus the actual $P$ sums are $1+B_i$.
+For formal variables $q_i$ extended by $q_{i+\ell}=q_i^m$,
+the series $\Psi_i$ uses only $q_i,\dots,q_{i+\ell-1}$, with
+\begin{equation}\label{linear}
+          \Psi_i(q)=q_i+q_{i+1}
+              +\text{terms of total degree at least two in this list}.
+\end{equation}
+Indeed $Y_i^v=(1+q_i)Y_{i+1}$, and iteration gives
+\[
+ Y_i^{v^\ell-m}=\prod_{a=0}^{\ell-1}(1+q_{i+a})^{v^{\ell-1-a}}.
+\]
+The constant-one root is unique because $v^\ell-m$ is odd.
+Taking $P_i(Y)=Y_i^v/Y_{i+2}$ now gives~\eqref{linear} by
+cancelling the linear terms beginning at position $i+2$.
+The two terms of the extended list beyond $i+\ell-1$ in
+$Y_{i+2}$ use $m$th powers.
+
+
+\section{Two specializations of one system}
+
+Choose positive integers $w_i$, extended by $w_{i+\ell}=m w_i$.
+Write
+\[
+       a_i=v w_i-w_{i+2},\qquad b_i=v w_i-w_{i+1}.
+\]
+We require all $a_i,b_i$ positive and
+\begin{equation}\label{weights}
+     a_i\le b_{i+j}\qquad(0\le j<\ell),
+\end{equation}
+with equality just for $(i,j)=(0,0),(1,1)$ modulo the row period.
+To see existence, put $t=m^{1/(\ell-1)}$ and first take the real
+weights
+\[
+       w_0=1,\qquad w_1=w_2=t,\qquad w_i=t^{i-1}\quad(2\le i\le\ell).
+\]
+We have $t^2<v$ by the hypothesis, so $a_i,b_i>0$. The ratios
+$w_{i+1}/w_i$ are $t$ except at row one, where the ratio
+is one. In each period the $b_i$ are in strictly increasing
+order except for a swap of $b_1,b_2$. Indeed
+$b_0=v-t$, $b_2=t(v-t)$, $b_1=t(v-1)$ and
+$b_3=t^2(v-t)>b_1$ since $v>t+1$.
+Here $b_3=m b_0$ if $\ell=3$.
+It follows that the least value starting at row one is $b_2$,
+and at every other row $i$ it is $b_i$.
+Now $a_i-b_i=w_{i+1}-w_{i+2}$ and $a_1=b_2$.
+Rational approximation preserving $w_1=w_2$ and common
+scaling give the required integers.
+
+Take independent indeterminates $T_0,\dots,T_{\ell-1}$ and
+$L_0,\dots,L_{\ell-1}$. Set
+\[
+  z_i=\prod_{j=0}^{\ell-1} T_j^{w_{i+j}},\qquad
+  X_i=z_i Z_i,\qquad B_i=P_i(z) P_i(L),
+\]
+extending $z,Z,L$ by $m$th powers at wrap.
+The target is generic since $P(L)$ has independent entries.
+Divide the equations for $B_i$ by $P_i(z)$ to obtain
+\begin{equation}\label{scaled}
+ P_i(L)= P_i(Z)+
+     \frac{\Psi_i\big(Q(z)Q(Z)\big)}{P_i(z)}.
+\end{equation}
+By~\eqref{weights}, the quotient is a series in the $T_j$ with
+Laurent polynomial coefficients in $Z$. Every nonlinear term
+of~\eqref{linear} uses every $T_j$ to positive order after
+division. For each linear term at least one exponent is positive.
+Thus setting all $T_j=0$ gives $P(Z)=P(L)$.
+
+Write $\mathcal K=\ker P$ on raw points. Every
+$\omega\in\mathcal K$ gives a unique lift
+\[
+                   Z(\omega)\in k(L)[[T_0,\dots,T_{\ell-1}]]^\ell,
+         \qquad Z_i(\omega)\equiv L_i\omega_i\bmod(T_0,\dots,T_{\ell-1})
+\]
+by invertibility of the derivative of $P$.
+These are ordered generic sheets after passing to the image.
+The common kernel of $P,Q$ consists precisely of the scalar
+labels whose entries have order dividing
+$g=\gcd(v-1,m-1)$. Indeed the two lists force all successive
+entries to agree, including the wrap. Two labels differing by
+such a scalar give the same image by uniqueness. All others
+give different image sheets by their leading entries. No two
+are reversals since the first summand tends to zero in both
+lists and the second tends to one.
+
+\paragraph{Keeping the same labels.}
+Regroup these series as series in $T_0$ with the other variables
+left generic. In the constant equations at $T_0=0$, only the two
+equalities in~\eqref{weights} supply extra terms. Put
+$\zeta_i=\prod_{j=1}^{\ell-1} T_j^{w_{i+j}}$ and write
+$A_i=\zeta_i Z_i|_{T_0=0}$, $p_i=P_i(\zeta)P_i(L)$.
+Undoing the divisions by $P_i(\zeta)$ gives
+\begin{align}
+ p_0&=\frac{A_0^v(1+y)}{A_2},
+ &p_1&=\frac{A_1^v(1+y^v)}{A_3},
+ &y&=A_2/A_1,\nonumber\\
+ p_i&=A_i^v/A_{i+2} &&(2\le i<\ell).
+ \label{residual}
+\end{align}
+The $p_i$ are algebraically independent over
+$k(T_1,\dots,T_{\ell-1})$. The residual solutions from the
+labels are simple. In fact the Jacobian in $Z$ of the reduced
+equations~\eqref{scaled} is invertible since its further
+specialization at all remaining $T_j=0$ is invertible.
+Two labels $\omega,\omega'$ with
+\begin{equation}\label{distinct}
+             \omega_2/\omega_1\ne\omega'_2/\omega'_1
+\end{equation}
+give different $y$, by cancelling $\zeta_2/\zeta_1$ and using the
+leading terms of the $Z_i$.
+
+It suffices to show that ordered pairs of solutions
+of~\eqref{residual} with different $y$ are conjugate over
+the residual target, allowing a common-kernel multiplier
+on each solution. Indeed the Jacobian argument lifts each
+solution uniquely in $T_0$, with coefficients algebraic over
+$k(T_1,\dots,T_{\ell-1},p_0,\dots,p_{\ell-1})$. Here $P_i(L)$
+is recovered from $p_i$ by dividing by $P_i(\zeta)$.
+A conjugating automorphism acts on the coefficients, fixes
+$T_0$ and fixes all the target sums in the original equations.
+The second summands lift uniquely as well. Any common-kernel
+multiplier disappears on the image torus.
+Equivalently, one may embed the field of the common series
+into the iterated series field and extend to algebraic closures,
+as in~\cite{grids}. Thus all pairs satisfying~\eqref{distinct}
+belong to a single geometric pair orbit.
+
+
+\section{Even order}
+
+In either parity we shall use the classical Burnside--Schur
+theorem~\cite{jones}. A primitive permutation group containing a
+regular cyclic subgroup is doubly transitive or has prime degree
+and embeds in the affine group of a line of that prime order.
+In the affine case a nonidentity element fixes at most one point.
+For a separable rational function over an algebraically closed
+field, indecomposability gives primitivity by the intermediate
+field correspondence and L\"uroth's theorem.
+A totally ramified tame fiber gives a full cycle by inertia.
+
+Suppose $\ell=2d$. Put $V=v^{d-1}$, $N=v^d-m$ and
+\[
+       E=\prod_{i=0}^{d-1}p_{2i}^{v^{d-1-i}},
+       \qquad O=\prod_{i=0}^{d-1}p_{2i+1}^{v^{d-1-i}}.
+\]
+By telescoping~\eqref{residual},
+\[
+          E=A_0^N(1+y)^V,\qquad O=A_1^N(1+y^v)^V.
+\]
+Since $A_1=A_0^v(1+y)/(p_0 y)$, we obtain
+\begin{equation}\label{even}
+         \frac{E^v}{p_0^N O}=
+               \frac{y^N(1+y)^m}{(1+y^v)^V}=f(y).
+\end{equation}
+The left side can replace $p_{\ell-1}$ as an independent variable,
+since its exponent there is $-1$. For each generic root $y$ all
+solutions of $A_0^N=E/(1+y)^V$ give solutions of the system.
+Indeed solve for $A_1$ as above and use the consecutive recursions
+to recover all the remaining entries. The two terminal equations
+are just the two telescoped identities.
+
+\begin{lemma}\label{evenfunction}
+The geometric group of $f$ in~\eqref{even} acts doubly
+transitively on its $N$ roots over a generic target.
+\end{lemma}
+\begin{proof}
+The zero at $0$ is total and tame. The poles are $1$ of order
+$V-m>0$ and the other $v$th roots of unity of order $V$.
+The only further ramification is at $\infty$ over $1$, of
+index $e=\min(m,v)>1$. Indeed
+\[
+                  f(1/x)=\frac{(1+x)^m}{(1+x^v)^V}.
+\]
+The derivative is nonzero away from zero, the zeros and the
+poles in this coordinate, and $m\ne v$. We have
+$\gcd(e,N)=1$.
+
+Suppose $f=f_1\circ f_2$ with both degrees greater than one.
+The inner map is totally ramified at zero. The outer map
+cannot ramify above $1$. Otherwise the whole inner fiber
+over such a ramification point would consist of $\infty$,
+forcing $\deg f_2\mid e$, which is impossible.
+Thus $f_2$ ramifies at $\infty$.
+The outer map cannot ramify at $f_2(1)$ either. Otherwise,
+since $\gcd(V-m,V)=1$, the whole inner fiber there would
+consist of $1$. This would give $f_2$ two totally ramified
+points and a third ramification point, contrary to
+Riemann--Hurwitz.
+Consequently $f_1$ is tamely branched only over zero and infinity,
+with an unramified point over infinity. This too contradicts
+Riemann--Hurwitz, which requires both fibers to be total.
+
+The group is therefore primitive and contains a full cycle.
+Inertia over $1$ moves some sheet and fixes $N-e\ge2$
+sheets. This excludes the affine alternative.
+\end{proof}
+
+We must still lift the action from $y$ to $A_0$.
+Over the field of two distinct roots $y,y'$ of~\eqref{even},
+consider
+\[
+                   \frac{E}{(1+y)^V},\qquad
+                   \frac{E}{(1+y')^V}.
+\]
+These are independent modulo $N$th powers, even after
+algebraically closing the field of the other target variables.
+In fact $E$ is independent of the variable on the left
+of~\eqref{even}. At its pole choose a branch on which $y$
+tends to $1$ and $y'$ tends to another $v$th root of unity.
+Such branches occur on the same irreducible ordered-pair
+cover by Lemma~\ref{evenfunction}.
+The two tame local extensions have relatively prime degrees
+$V-m,V$. Their compositum has ramification index $(V-m)V$,
+so the normalized orders of $1+y,1+y'$ are $V,0$.
+The two displayed elements have orders $-V^2,0$, and the
+other choice gives $0,-V^2$. Since $\gcd(V,N)=1$ this proves
+independence. Kummer theory now gives all $N^2$ choices of the
+two lifts in one orbit over this field. This proves the
+required pair transitivity for even order.
+
+\section{Odd order}
+
+Suppose $\ell=2d+1$. Use
+\[
+ B=v^d,\qquad L_*=(B-m)/g,\qquad c=(v-1)/g,
+ \qquad N=vB^2-m^2,\qquad D_*=N/g .
+\]
+Here $g=\gcd(v-1,m-1)=\gcd(v-1,B-m)$, so $L_*>0$ and
+$\gcd(L_*,c)=1$. This time put
+\[
+       E=\prod_{i=0}^{d}p_{2i}^{v^{d-i}},
+       \qquad O=\prod_{i=0}^{d-1}p_{2i+1}^{v^{d-1-i}}.
+\]
+The two recursions end at $A_1^m,A_0^m$, respectively. Thus
+\[
+     E=\frac{A_0^{vB}(1+y)^B}{A_1^m},\qquad
+     O=\frac{A_1^B(1+y^v)^{B/v}}{A_0^m}.
+\]
+Substituting $A_1=A_0^v(1+y)/(p_0 y)$ gives
+\[
+ E=A_0^{a}(1+y)^{B-m}(p_0y)^m,\qquad
+ O=A_0^{b}\frac{(1+y)^B(1+y^v)^{B/v}}{(p_0y)^B},
+ \qquad a=v(B-m),\quad b=vB-m .
+\]
+Since $\gcd(a,b)=g$, the only compatibility condition is
+\[
+ \frac{E^{b/g}}{O^{a/g}p_0^{D_*}}
+     =\frac{y^{D_*}}{(1+y)^{mL_*}(1+y^v)^{BL_*}} .
+\]
+The left side is a primitive monomial in the target variables,
+as its exponents at $p_{2d}$ and $p_{2d-1}$ are $b/g$ and $-a/g$.
+It can be completed to an independent monomial coordinate system
+by B\'ezout. Each $y$ determines $A_0$ up to a factor in $\mu_g$,
+the group of $g$th roots of unity. All entries then follow by
+the recursions. Multiplication of $A_0$ by such a factor
+multiplies all entries by the same factor, precisely the
+common kernel. Thus no further lift argument is needed.
+
+Taking $x=1/y$ and inverting both sides, the rational function
+to consider is the polynomial
+\begin{equation}\label{odd}
+          f_*(x)=x^{mBc}(1+x)^{mL_*}(1+x^v)^{BL_*}
+\end{equation}
+of odd degree $D_*$.
+
+\begin{lemma}
+The geometric group of~\eqref{odd} is doubly transitive.
+\end{lemma}
+\begin{proof}
+The only finite branch value is zero by differentiation.
+The root multiplicities at $0$, $1$ and the other $v$th
+roots of unity are respectively
+\[
+                  mBc,\qquad (B+m)L_*,\qquad BL_* .
+\]
+Their gcd is one since $\gcd(B,m)=1$ and
+$\gcd(c,L_*)=1$. The only even multiplicity is the first.
+
+In a proper decomposition the two maps can be taken to be
+polynomials by the total pole. If the outer map has a wild
+finite ramification point, its entire inner fiber must
+consist of zero. The inner polynomial is then a constant
+plus a monomial of odd degree greater than one. Thus
+$f_*$ is invariant under multiplication of $x$ by a nonidentity
+root of unity. This is impossible since $1$ is the unique
+nonzero root of its multiplicity.
+Otherwise the outer map is tame, branched only over zero
+and infinity. As above it has to be totally ramified over
+both. Its degree then divides all three multiplicities,
+also impossible.
+
+The total pole gives a full cycle. At zero the wild inertia
+subgroup is nontrivial since one multiplicity is even.
+It fixes each sheet above the tame roots, since on each
+such orbit the stabilizer has odd index and contains the
+normal Sylow two-subgroup of inertia. There are at least two
+such sheets. Burnside--Schur finishes the proof.
+\end{proof}
+
+
+\section{A component fixed by the shift}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+We have shown that the pairs of labels satisfying~\eqref{distinct}
+give one geometric pair orbit. We now compare its translates.
+For a label $\omega$ write $\omega^+_i=\omega_{i+1}$ with
+the usual wrap. Index advance on the entries corresponds on
+our family to replacing
+\[
+ L_i\longmapsto L_{i+1},\qquad
+ T_0\longmapsto T_{\ell-1}^m,\qquad
+ T_j\longmapsto T_{j-1}\quad(1\le j<\ell)
+\]
+and taking the label $\omega^+$. Indeed this substitution sends
+$z_i$ to $z_{i+1}$. The advanced solutions solve the substituted
+equations with leading entries $L_{i+1}\omega_{i+1}$, so
+uniqueness of implicit lifting identifies them.
+Similarly, squaring all entries corresponds to squaring the
+indeterminates and using $\omega^2$. Both substitutions, with
+$k$ fixed, are injective on the formal series ring.
+Consequently they preserve membership in any specified geometric
+component of the fiber square, since its defining equations
+are over $k$.
+
+Choose the labels $\mathbf1,\omega$ so that
+$\omega_2\ne\omega_1$ and $\omega_3\ne\omega_2$.
+For even order take $\omega_0$ primitive of order $N=v^d-m$,
+$\omega_1=1$ and follow the recursions
+$\omega_{i+2}=\omega_i^v$. These respect the wrap and give
+$\omega_2\ne1$, $\omega_3=1$.
+In odd order the kernel of $P$ has order $v^\ell-m^2$.
+Indeed the step of two traverses every index with two wraps,
+or one can take the determinant of the exponent matrix.
+Our calculation with $a,b$ in Section~5 shows that labels
+with $\omega_2=\omega_1$ are precisely the common kernel:
+the recursions alone give $\omega_0^a=\omega_0^b=1$
+by substituting $\omega_1=\omega_0^v$ in
+$\omega_0^{vB}=\omega_1^m$, $\omega_1^B=\omega_0^m$.
+Thus any nonconstant label works, since index advance permutes
+the labels and preserves the scalar ones.
+
+This chosen pair, its advance and its square all satisfy
+\eqref{distinct}. Hence the geometric pair orbit is preserved
+by $D^u$ and $D^\ell$. The ordered-pair criterion
+of~\cite{periods} gives stability. Interchanging the two lists
+gives the same result for the inverse.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{jones} G. A. Jones, Cyclic regular subgroups of primitive
+permutation groups, \emph{J. Group Theory} 5 (2002), 403--407.
+\bibitem{periods} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}.
+\bibitem{fixed} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}.
+\bibitem{grids} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/grids}{Cyclic grids for fractional Frobenius exponents}.
+\end{thebibliography}
+\end{document}

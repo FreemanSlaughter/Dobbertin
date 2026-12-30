@@ -1,0 +1,151 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A transfer lemma for shortest returns}
+\label{sec:transfer}
+The following supplementary result concerns the return
+terms in \cite{paths}. Here $X_i=T_i/(1+T_i)$ and
+$Z_i=U_i/(1+U_i)$ are formal fractional coordinates.
+Write $\mathcal D$ for the set of finite step lengths
+and $L$ for the minimum positive return length. Represent
+the graph of all shortest returns from $u$ by times
+$0<t<L$ for which both $t$ and $L-t$ are sums of steps.
+The corresponding vertex is $u+t\bmod\ell$. These residues
+are distinct and different from $u$. Indeed two times with
+the same residue would allow shortening a return by splicing
+the earlier prefix to the later suffix. Include the source
+at time zero and the terminal at $L$. Join times in increasing
+order whenever the difference is a step. Every interior
+vertex belongs to some path between the two ends.
+
+Give the interior vertices independent variables $x_v,z_v$
+over $\F_2$, and give the terminal a variable $T$. For an
+interior vertex $v$ followed by $w$ put
+\[
+                  b_{vw}=\frac{z_v+x_w}{z_v+x_v},
+                 \qquad x_{\rm terminal}=T .
+\]
+For each path let $H$ be the product of these factors, omitting
+the first edge. Define $V$ as the sum of $H$ and $N$ as the
+sum of $x_{\rm first}H$, using the vertex after the source.
+Both $V,N$ have degree at most one in $T$.
+In the formal path test these variables are $x_v=X_v^{p(v)}$,
+$z_v=Z_v^{p(v)}$ and $T=X_u^m$, with $p(v)$ the uniquely
+determined prefix weight. Raising independent variables to
+powers of two preserves algebraic independence.
+
+\begin{lemma}\label{lem:transfer}
+If $V,N$ are linearly dependent as polynomials in $T$ over the
+field in the interior variables, the union of residues visited
+by shortest returns from $u$ is a single coset of a subgroup,
+including every element of that coset.
+\end{lemma}
+
+\begin{proof}
+Let $I$ be the interior set of size $n$ and let
+\[
+ B=\begin{pmatrix}D&t\\s&b\end{pmatrix}
+\]
+be the binary adjacency matrix, with interior diagonal added.
+The last row represents the source and the last column the
+terminal. In particular $D$ is unit upper triangular. Write
+$X,Z$ for the two diagonal variable matrices. Consider
+\[
+ M=\begin{pmatrix}
+ ZD+DX & Zt&t\\
+ s & b&0\\
+ sX &0&b
+ \end{pmatrix}.
+\]
+The leading $n$ by $n$ block is invertible. Its Schur complement
+is precisely the matrix of coefficients of $V,N$ in $1,T$.
+Indeed back substitution with right side $(Z+T)t$ gives at
+each interior row the sum of the products of $b_{vw}$ along
+paths from there to the terminal. The last two rows insert the
+two choices of first weight and the direct path.
+
+Write $B[R,C]$ for the minor on interior row set $R$ and
+column set $C$, \emph{always including} the source row and
+terminal column. In the expansion of $\det M$ the coefficient of
+$\prod_{i\in R}z_i\prod_{j\in C}x_j$ is
+\[
+ \det B[R,I\setminus C]\ \det B[I\setminus R,C],
+\]
+taken as zero for nonsquare matrices. This follows by separating
+the summands $ZD$ and $DX$ in every selected entry. The first
+terminal column and first source row belong to the former
+choice and the other two to the latter.
+
+Take the vector matroid of the $2n$ columns consisting of the
+interior coordinate vectors and the interior columns of $B$,
+in the quotient by the span of its terminal column.
+The latter column is nonzero since a return exists.
+The two displayed determinants are simultaneously nonzero
+exactly when the corresponding columns partition into two
+bases of this $n$-dimensional quotient. For the first basis take
+the coordinate vectors for $I\setminus R$ and the columns
+of $B$ indexed by $I\setminus C$. Its complementary basis
+gives the second determinant.
+
+By the matroid partition theorem of Edmonds~\cite{edmonds}, such
+a partition exists if every subset has size at most twice its
+rank. Taking coordinate vectors indexed by $I\setminus R$ and
+columns of $B$ indexed by $C$, the rank is
+$n-|R|+\operatorname{rank}B[R,C]-1$. Thus the required inequalities are
+\[
+ 2\operatorname{rank}B[R,C]\ \ge\ |R|+|C|-n+2 .
+\]
+Let $a=|R\cap C|$ and $c=|I\setminus(R\cup C)|$. The right
+side is $a-c+2$. If $a+c\ge2$ this follows from the principal
+triangular submatrix of size $a$. If $a=c=0$, every path
+crosses from the source and $R$ to $C$ and the terminal, giving
+rank at least one.
+
+Consequently a zero determinant forces one of two alternatives.
+For $a=0,c=1$, failure means deleting the omitted vertex
+destroys every path between the two ends. For $a=1,c=0$,
+let $w$ be the common vertex. Rank one means that after
+taking the pivot at $w$ the remaining rectangular block is zero.
+In graph terms, remove $w$ and toggle each shortcut $v\to v'$
+for which $v\to w\to v'$ was present. There is then no path
+between the two ends.
+
+Both cases reduce to a vertex mandatory on every return.
+In the second case put $A(t)=\sum_{d\in\mathcal D}t^d$,
+and replace the step set by the support of $A/(1+A)$ modulo
+$t^{L+1}$ over $\F_2$. A new step has an odd number of
+compositions by old steps. As this transformation is involutive,
+the two semigroups up to $L$ coincide, so the interior vertices
+and minimum return length are unchanged. If a path in the
+new graph avoided $w$, each edge would give a path in the
+toggled graph. Indeed between its endpoints the number of
+old paths is odd. All compositions of the difference give
+valid paths by concatenating with a prefix and suffix.
+The toggle preserves this parity, as the paths through $w$
+are counted by substituting its two-edge transitions before
+adding modulo two. Thus $w$ is mandatory in the new graph.
+
+In either graph let the mandatory time be $t_0$.
+Permuting any sequence of steps summing to $L$ must
+again give a path through $t_0$. In a given sequence any
+step before $t_0$ and any step after it can be placed adjacent
+across this time. If they differed, interchanging them would
+miss $t_0$. Therefore all steps in this sequence coincide.
+The same step works for every sequence, by concatenating the
+prefix of one with the suffix of another at $t_0$. Repeating
+this single step until its first return visits the entire coset
+it generates, proving the lemma.
+\end{proof}
+
+\paragraph{Why the toggle matters.}
+It is insufficient to find two paths with disjoint interiors.
+For example take the step set $1,2,\ldots,\ell$ and $L=\ell$,
+realized by $R-1=2+\theta+\cdots+\theta^{\ell-1}$.
+There is a direct return and every two-step decomposition
+is present. Nevertheless the transfer determinant vanishes.
+In the binary matrix $B$, choose an interior time $w$,
+take $R$ in the minor notation to consist of all interior
+times up to $w$, and $C$ all interior times from $w$ onward.
+The block $B[R,C]$ is all ones and has rank one, violating
+the displayed partition inequality. Equivalently the dual
+step series reduces to $t$ modulo $t^{\ell+1}$.
+This example contradicts a possible strengthening of transfer
+independence only. It gives no APN counterexample.

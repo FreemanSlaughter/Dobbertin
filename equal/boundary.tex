@@ -1,0 +1,239 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A boundary with a doubly transitive action}
+\label{sec:boundary}
+
+There remains the case $s=2t+3l$. In this case $n=\zeta$
+in Section~\ref{sec:larger} and the leading coefficient $V_*$
+there vanishes. Instead we allow the ratios of the two summands
+to tend to zero.
+
+\begin{theorem}\label{thm:boundary}
+For $s=2t+3l$ the ratio of Theorem~\ref{thm:contracted}
+is stable.
+\end{theorem}
+
+Keep the notation $m=2^t$, $M=\zeta m$ and put
+\[
+ g=\gcd(M-1,\zeta-1),\quad K=(M-1)/g,
+ \quad L=(\zeta-1)/g,\qquad
+ D_*=K^2+mL^2+MKL .
+\]
+Here $K,L$ are coprime odd integers, $K>mL$, and $D_*$ is odd
+and prime to $mKL$. We first isolate the needed group calculation.
+
+\begin{lemma}\label{lem:boundarypoly}
+The geometric monodromy of the polynomial
+\[
+   F(X)=X^{MKL}(1+X^L)^{mL}(1+X^K)^K
+\]
+in characteristic two is doubly transitive.
+\end{lemma}
+\begin{proof}
+Its degree is $D_*$ and its derivative is
+\[
+       F'(X)=X^{MKL+K-1}(1+X^L)^{mL}(1+X^K)^{K-1}.
+\]
+Write $e$ for the ramification index at a finite point and
+$\delta$ for the order of the derivative minus $e-1$ there.
+Thus $\delta\ge0$, with strict inequality precisely at a
+wild point. The only finite branch value is zero, and the
+fiber there is
+\[
+\begin{array}{c|cc}
+      X & e & \delta\\ \hline
+      0 & MKL & K\\
+      \mu_L\setminus\{1\} & mL & 1\\
+      \mu_K\setminus\{1\} & K & 0\\
+      1 & K+mL & 0 .
+\end{array}
+\]
+Here $\mu_j$ denotes the group of $j$th roots of unity in $k$.
+
+Suppose $F=A\circ B$ with both degrees greater than one, and
+normalize $B$ to be monic of degree $v$ with constant zero.
+We must have $v>mL$. Indeed the second highest exponent of
+$F$ is $D_*-mL$. If $v\le mL$ then a nonleading term of $B$
+of highest positive degree would give a smaller gap, since
+$\deg A$ is odd. Hence $B=X^v$, impossible since $v$ divides
+$D_*$ but is coprime to $MKL$.
+
+A finite wild point of $A$ could only lie over zero and its
+whole $B$-fiber would be wild for $F$. The fiber cannot be
+just the point zero since $v\nmid MKL$. At any other point
+of this fiber the chain rule gives
+\[
+       1=\delta_F=\delta_B+e_B\delta_A,
+\]
+so $e_B=1$ and $e_A=mL$. If the fiber avoids zero, it therefore
+has degree at most $L-1<v$. If it contains zero then at zero
+we have $e_B=MKL/(mL)=\zeta K$, contradicting
+$\delta_F=K\ge e_B$. This excludes every finite wild point
+of $A$.
+
+All finite ramification of $A$ is therefore tame over zero.
+Since its degree is odd, its derivative has degree $\deg A-1$,
+which forces a single point above zero. Then $\deg A$ divides
+all the displayed indices, impossible since $K$ and $K+mL$
+are coprime and $K>1$. This proves indecomposability.
+
+The group is primitive by the intermediate field criterion.
+Indeed L\"uroth's theorem gives a rational generator for any
+intermediate field, and the unique pole allows both maps to be
+chosen polynomial. Tame inertia at infinity gives a full cycle.
+By the Burnside--Schur theorem, see also~\cite[Theorem~1.2]{jones},
+the only alternative to double transitivity is a subgroup of
+the affine group in prime degree. At zero the wild inertia
+subgroup acts nontrivially, but fixes all letters in the tame
+orbit of size $K+mL>1$. Indeed a normal $2$-subgroup in an
+inertia group acts trivially on each odd-sized inertia orbit,
+and the tame quotient has odd order. A nonidentity affine
+permutation in prime degree cannot have two fixed points.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+We have $d=\zeta ac,e=\zeta ab,f=\zeta bc$.
+Use the $P$-normalized chart and let $h=u/v$ be the ratio
+of the summands as before. For $h$ near the zero vector choose
+the solution $v$ near $\mathbf1$ of
+$P_i(v)(1+P_i(h))=1$. Let $S_i=Q_i(v)(1+Q_i(h))-1$.
+We claim the following factorization in $k[[h_A,h_B,h_C]]$,
+giving also the reductions when $h_A=h_B=0$:
+\begin{align*}
+       S_i&=Q_i(h)W_i(h),\\
+       W_A(0,0,H)&=1+H^{a(\zeta-1)},&
+       W_B(0,0,H)&=1,&
+       W_C(0,0,H)&=1+H^{M-1}.
+\end{align*}
+To check this use the exponent matrix $Q/P$ on the principal
+units $1+P_i(h)$ to compute $Q_i(v)$, taking inverse powers.
+The row $A$ of this matrix has diagonal entry odd, entry at $C$
+of two-part $a$ and entry at $B$ of two-part at least $d$.
+Indeed for $T=\theta^t$,
+\[
+      Q/P-1=(1-\zeta)T/(1+\zeta T+\zeta T^2).
+\]
+Multiplying by the adjugate in the cubic field gives the
+coefficient of $T$ a two-adic unit and that of $T^2$ divisible
+by $\zeta$. The same assertions apply after cycling the rows.
+Thus every nonconstant term of $Q_A(v)$ is divisible by one of
+$P_A(h),P_C(h)^a,P_B(h)^d$. Relative to $Q_A(h)$ the three
+monomial quotients are
+\[
+ h_C^{a(\zeta-1)},\qquad h_A^{M-1},\qquad
+ h_A^{\zeta M-1}h_C^{ed-a}.
+\]
+They are integral monomials and all $P_i(h)$ vanish on
+$h_A=h_B=0$. The first two powers have coefficient one.
+Cycling this calculation gives exactly the three reductions.
+
+\paragraph{A set of sheets preserved by the shift.}
+Let $\mathcal K=\ker Q$ on the raw torus and
+$\mathcal H=\ker Q\cap\ker P$. The units $W_i$ have constant
+term one. For each $\kappa\in\mathcal K$, solve
+\[
+         Q_i(r) W_i(rh)=W_i(h),\qquad r(0)=\kappa ,
+\]
+where vector multiplication is entrywise. This gives a unique
+formal solution by the odd determinant of $Q$. It specifies a
+second sheet of the same normalized sum problem with ratio $rh$.
+Two such sheets agree on the image torus exactly for labels
+differing by $\mathcal H$. In one direction the ratio of the
+labels must belong to this kernel by taking the constant term
+of the quotient of the two ratio vectors. In the other direction
+multiplication by an element of $\mathcal H$ does not affect
+the defining sums or the chosen lift of $v$. There are no
+reversals, as the $Q$ ratios tend to zero for all these solutions.
+The source is generic by independence of the three $h_i$,
+with the three free scalings restored as in
+Section~\ref{sec:contracted}.
+
+The one-step shift commutes with the sums and preserves the
+formal chart at zero, including the solution $v$ near one.
+It carries the ordered pair with first sheet $h$ and second
+sheet $rh$ to the analogous pair with label obtained by shifting
+$\kappa$. This follows by uniqueness of the formal solutions,
+substituting the shifted variables into the equations.
+It suffices to show that the ordered distinct pairs from this
+set of sheets all belong to one geometric orbit.
+
+\paragraph{Moving off the origin.}
+Write $h_A=\epsilon U,h_B=\epsilon V,h_C=H$. On dividing
+each $S_i$ by the power of $\epsilon$ occurring in $Q_i(h)$,
+we obtain at $\epsilon=0$ the following map of tori on the
+open where the entries are nonzero:
+\[
+ Y_A=UV^d H^a(1+H^{\zeta-1})^a,\quad
+ Y_B=VH^e U^b,\quad
+ Y_C=HU^f V^c(1+H^{M-1}).
+\]
+All higher coefficients in $\epsilon$ are polynomials in
+$U,V,H$, since every $P_i(h)$ contains a positive power of
+$\epsilon$. This description therefore works for generic $H$
+as well as for $H$ near zero.
+
+Put $I=Y_A/Y_B^d$ and $J=Y_C/Y_B^c$. Eliminating $V$ gives
+\[
+ I=U^{1-M}H^{a-ed}(1+H^{\zeta-1})^a,\qquad
+ J=U^{bc(\zeta-1)}H^{1-M}(1+H^{M-1}).
+\]
+Consequently
+\[
+                 I^{bcL}J^K=F(H^{-g}).
+\]
+For generic target values the equation determines $D_*$
+simple choices for $H^{-g}$. For each there are $g$ choices
+of $H$ and then $g$ choices of $U$, since
+$\gcd(K,bcL)=1$ and the displayed relation is the only
+compatibility for the two powers of $U$. Finally $V$ is
+determined. This also proves separability. The target field
+is purely transcendental over $k(I^{bcL}J^K)$, by extending
+the primitive exponent vector to a lattice basis.
+
+These $g^2$ choices for a fixed $H^{-g}$ form exactly one
+$\mathcal H$-orbit. Indeed an element of $\mathcal H$ has
+every entry in $\mu_{\zeta-1}$ by $P_i/Q_i$, and in
+$\mu_{M-1}$ by identities such as $P_B^c/Q_C=u_C^{M-1}$.
+On $\mu_g^3$ the three $Q$ equations are equivalent, since
+$\zeta\equiv abc\equiv1\pmod g$ and $a,b,c$ are invertible
+modulo $g$. Thus $|\mathcal H|=g^2$. Moreover
+\[
+ |\mathcal K|=\operatorname{Norm}(Q)
+       =1+m+\zeta^3m^2-3\zeta m=g^2D_* .
+\]
+By Lemma~\ref{lem:boundarypoly} the ordered distinct pairs
+of these residual sheets modulo $\mathcal H$ form one orbit.
+
+\paragraph{Returning to the original map.}
+Over independent target entries $Y_i$, lift the simple residual
+solutions to the scaled equations in $\epsilon$ with those
+entries held fixed. The lifts exist uniquely over the series
+ring of the algebraic closure of $k(Y_A,Y_B,Y_C)$. Coefficient
+automorphisms permute them as they permute the residual solutions,
+and the action of $\mathcal H$ gives identical image sheets.
+Thus all ordered distinct image pairs in these lifts belong to
+one original geometric orbit. This assertion persists under
+any substitution of independent constant terms for the $Y_i$
+and the addition of higher terms in $\epsilon$. Indeed such a
+substitution embeds the rational target field into the series
+field. It extends on the finite separable splitting field of
+the residual map by lifting its simple roots with the chosen
+reductions. Applying the substitution to the lifted series
+therefore gives the unique lifts for the new target. In particular
+the original orbit idempotent still takes value one on their
+ordered distinct pairs.
+
+Now substitute the scaled target actually obtained from the
+first sheet $h=(\epsilon U,\epsilon V,H)$, with $U,V,H$
+independent. Its constant entries in $\epsilon$ are independent
+by the residual calculation. The solutions near the origin
+constructed above may be regrouped in
+$k(U,V)((H))[[\epsilon]]$. At $\epsilon=0$ their three
+ratios $r$ have constant terms in $H$ equal to their labels
+$\kappa$. They therefore give $|\mathcal K|$ distinct residual
+solutions on the raw torus, exhausting the simple solutions
+just counted. They are exactly the lifts in the preceding
+paragraph. The substitution of $h$ into the formal ring at the
+origin is injective by independence of $U,V,H$.
+Thus the orbit assertion holds on the original set of formal
+sheets at the origin, and proves shift stability.
+\end{proof}

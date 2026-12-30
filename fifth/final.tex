@@ -1,0 +1,214 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{The last ratio}
+\begin{proposition}\label{last}
+Put $S=2^{s/5}$ with $s>0$ coprime to five and $M=2^s$.
+Then
+\[
+                    R=\frac{1-S^2+S^3}{1-S+S^3}
+\]
+is stable.
+\end{proposition}
+
+\begin{proof}
+Work on the ordered secant map of the image torus as in
+\cite{cross}. For two summands write $X_i$ for the two raw
+entries in row $i$, with $X_{i+5}=X_i^M$. Products, quotients
+and powers of pairs act entry by entry. The two lists are
+\[
+             Q_i=X_i X_{i+3}/X_{i+1},\qquad
+             P_i=X_i X_{i+3}/X_{i+2}.
+\]
+Write $\Sigma$ for the sum of the two entries and
+$q_i=\Sigma Q_i$, $p_i=\Sigma P_i$. The change to this
+indexing permutes the original rows followed by powers of
+two and respects addition. The raw parametrization is
+\'etale over its image since the determinant for $Q$ is odd.
+We can compute in completions at chosen lifts.
+
+Take the intersection $C_0\cap C_1$ of the first two reduced
+identity critical divisors. On $C_0$ write $X_2=k X_1$ with
+$k$ a scalar. Put
+\[
+ X_0=(x,x'),\quad X_1=B,\quad X_3=kB\Lambda,\quad X_4=C,
+ \quad A=X_0^M,\quad Z=B^M.
+\]
+The second divisor $C_1$ says the two entries of $\Lambda$
+are equal. Take a general center with common entry $\lambda$
+and $X_0,B,C,k,\lambda$ independent. No other row is critical.
+The Jacobian of the ordered sums vanishes simply on both
+divisors locally, with no other factor, by the triangular
+row blocks (the slope is $X_{i+1}/X_{i+2}$).
+
+The sums on $C_0$ are
+\[
+\begin{array}{ll}
+ p_0=\Sigma(X_0\Lambda), & q_0=k p_0,\\
+ k p_1=\Sigma(C/\Lambda), & k q_1=\Sigma C,\\
+ p_2/k=\Sigma(BA/C), & q_2=\Sigma(A/\Lambda),\\
+ p_3/k=\Sigma(\Lambda B Z/A), & q_3/k=\Sigma(\Lambda B Z/C),\\
+ p_4=k^M\Sigma C, & q_4/k^M=\Sigma(Z C/A).
+\end{array}
+\]
+Thus set
+\[
+           U=\frac{p_4}{q_1}\left(\frac{p_0}{q_0}\right)^{M+1}-1
+\]
+on the full target. All denominators are units here. The pullback
+cuts out $C_0$ simply. Indeed varying the first entry of $X_2$
+logarithmically at the center, its derivative is the sum of
+the fractions of $p_0$ and $q_1$ contributed by their first
+summands. These are different by independence of $X_0,C$.
+Use as carried parameters
+\[
+                  \mathbf r=(p_0,q_0,q_1,p_1,q_2,q_3,p_3,q_4).
+\]
+Together with $U$ and $H=p_2/k$, using $k=q_0/p_0$, they
+give coordinates on the target.
+
+\paragraph{Source coordinates.}
+We claim $\mathbf r,U,x$ are coordinates on the source. Work
+on $U=0$ and fix $\mathbf r,x$ to first order. Then $k$ is
+fixed, and $\Sigma C$ is fixed. The two equations for
+$p_1,q_2$ fix both entries of $\Lambda$ since at the center
+$\Lambda$ is scalar and the rows $C,A$ are independent.
+Now $p_0$ fixes $x'$. Since $A,Z$ have zero differential,
+$q_4$ fixes $C$ by independence of the rows $\mathbf1,Z/A$.
+Finally $q_3,p_3$ fix $B$ since the rows $\Lambda Z/C,\Lambda Z/A$
+are independent.
+
+On the slice $U=0$ at fixed $\mathbf r$, solve
+$x'=(p_0+x\Lambda_1)/\Lambda_2$, numbering the two entries
+one and two. After this elimination $x$ enters the remaining
+equations only through $X=x^M$. By the invertible implicit
+derivative just proved, $A,B,C,\Lambda$ are series in $X$
+at fixed parameters.
+
+\paragraph{The surviving moment.}
+Put $t=C/A$, $F=A/\Lambda$, $G=\Lambda B/C$.
+For a pair $E$ use $E(f)=\Sigma(E f)$ for its weighted sum.
+The table shows that
+\[
+       F(1),\ F(t),\ Z(t),\ Z(G),\ Z(tG)
+\]
+are fixed and that $H=F(G)$. Since $t_1\ne t_2$, write
+$G=\alpha+\beta t$ with scalar entries $\alpha,\beta$.
+Solving for them gives
+\[
+ \begin{split}
+ H&=\frac{F(1)Z(G)}{Z(1)}
+           +\left(F(t)+\frac{F(1)Z(t)}{Z(1)}\right)\beta,\\
+ \beta&=\frac{Z(tG)+Z(t)Z(G)/Z(1)}
+                  {Z(t^2)+Z(t)^2/Z(1)} .
+ \end{split}
+\]
+Every division is by a unit. For the last denominator, multiply
+by $Z(1)$ to get $Z_1Z_2(t_1+t_2)^2$. The factor of $\beta$
+is nonzero at the center since $F,Z$ are independent there.
+Also $\beta\ne0$ since the entries of $G$ differ. Hence the
+partial derivative of this expression in $Z(t^2)$ is a unit.
+
+The only moving quantities in the formula are $Z(1)$ and
+$Z(t^2)$. The former varies through $X^M$ and the latter through
+$X^2$. For $M>2$ we show that the coefficient of the change of $X^2$
+in the latter is nonzero. Denote derivatives in $X$ at the
+center by dots. As $Z(t)$ is fixed, $Z(\dot t)=0$.
+We cannot have $\dot t=0$. In fact
+$\dot A_1=\dot A_2=1$ by the formula for $x'$ at the scalar
+$\Lambda$. Thus $\dot t=0$ would imply $\dot C=t$, violating
+the constancy of $\Sigma C$. The two entries of $Z$ are
+nonzero and distinct, so $Z(\dot t)=0$ now gives
+$Z((\dot t)^2)\ne0$. This is exactly the coefficient sought,
+since $M>2$.
+
+For $M=2$ we check the coefficient at a more specific center.
+Keep $X_0,t,k,\lambda$ independent, set $C=At$ and
+$B=At^2/\lambda$, so that $G=t$ at the center.
+All preceding units stay nonzero. Indeed the three remaining
+slopes $kt,t,A/Z$ have unequal entries, and $A,C$ and
+$A,Z$ are independent pairs since $Z=A^2t^4/\lambda^2$.
+The derivative for $U$ is still nonzero since the fractions
+from $X_0,C$ are distinct.
+
+At this center $\alpha=0$, $\beta=1$. In the equations
+\[
+ \begin{pmatrix}Z(1)&Z(t)\\ Z(t)&Z(t^2)\end{pmatrix}
+ \binom{\alpha}{\beta}=\binom{Z(G)}{Z(tG)}
+\]
+the variation of $Z(1)$ thus contributes nothing to the
+coefficient of degree two in $X-X_{\rm center}$, since
+both varying moments are series in $X^2$ locally. It remains
+to check that coefficient in $Z(t^2)=(\Sigma(Bt))^2$.
+
+We have $\dot\alpha=\dot\beta=0$, hence $\dot G=\dot t$.
+The identities $F(1)=\Sigma(A/\Lambda)$,
+$F(t)=\Sigma(C/\Lambda)$ with $\Sigma C$ fixed and zero
+first derivative of $\Sigma A$ give
+$\Sigma(A\dot\Lambda)=\Sigma(C\dot\Lambda)=0$ at the
+scalar $\Lambda$, so $\dot\Lambda=0$.
+From $B=GC/\Lambda$, $C=At$, and $\dot A=\mathbf1$ it
+follows that $\dot B=B/A$. Write $\dot C=(d,d)$, as
+$\Sigma C$ is fixed. Then
+\[
+        d=\frac{\Sigma(Zt/A)}{\Sigma(Z/A)}\ne0
+\]
+by $Z(\dot t)=0$ and the explicit $Z$ at this center.
+Consequently
+\[
+   \Sigma(\dot B t+B\dot t)=d\,\Sigma(B/A)
+                  =d(t_1+t_2)^2/\lambda\ne0 .
+\]
+This proves the required nonvanishing for $M=2$ as well,
+since it holds at one specialization of the general center.
+
+All power-subring inclusions on $U=0$ hold with the carried
+parameters present. In particular $H$ on that divisor belongs to
+the series ring in $\mathbf r-\mathbf r_0$ and $(x-x_0)^{2M}$,
+with a unit as first positive coefficient in the latter.
+Consequently, on $U=0$ at fixed $\mathbf r$,
+\[
+                  H(x+\tau)-H(x)=\tau^{2M}\cdot\text{unit}.
+\]
+In particular the order does not jump at the second divisor.
+
+\paragraph{The pair component.}
+At fixed carried parameters and $U$, $H_x$ is a unit times
+the product of the two local divisor equations by the Jacobian.
+The divided difference $(H(x+\tau)-H(x))/\tau$ reduces modulo
+$U$ to a unit times $\tau^{2M-1}$. In a proper factorization
+both factors must vanish modulo $(U,\tau)$, contradicting
+$U^2\nmid H_x$. Weierstrass division gives local finiteness
+and dominance of the resulting unique off-diagonal branch.
+Reversal misses our center. As in \cite{cycle}, the branch
+meets the diagonal over both divisors and every global
+coalescing component would have to give such a branch in
+this completion. Its orbit is therefore preserved by the
+row shift, taking $C_1$ to $C_0$, and by squaring, preserving
+both. These are the $s$th and fifth powers of the original
+shift. Coprimality proves the proposition.
+\end{proof}
+
+\begin{corollary}[Fixed order five]
+For irrational ratios of integral polynomials in $\theta=2^{1/5}$
+of degree below five with odd constant coefficients, the only
+exceptions to stability are
+\[
+             1+\theta^s,\qquad 1-\theta^s+\theta^{2s},
+             \qquad s>0,\quad 5\nmid s,
+\]
+and their inverses.
+\end{corollary}
+\begin{proof}
+The preceding reduction leaves just the two stated families,
+their inverses, and the ratios settled by Proposition~\ref{last}
+up to inversion.
+\end{proof}
+
+For any stable presentation put $H=\max(\|P\|_1,\|Q\|_1)$,
+$\rho_n=2^{5^{-1}\bmod n}$. By the fixed-point estimate
+recalled in \cite{cross}, $P(\rho_n)/Q(\rho_n)$ modulo $2^n-1$
+fails APN if $n\ge5$, $5\nmid n$, the denominator is a unit and
+\[
+                    2^{n/2}>6+3^{39}(2H)^{10}(4H+14)^{10}.
+\]
+This is an eventual classification for fixed order-five ratios.
+It leaves open the unrestricted conjecture in a given field.

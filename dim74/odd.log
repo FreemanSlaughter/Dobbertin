@@ -1,0 +1,37 @@
+m=37 tail=63 generator=6
+reciprocal=0
+G1 inverse=0 H=1 J=1 : 3
+G2 inverse=0 H=2 J=2 : 3 9
+G3 inverse=0 H=1 J=1 : 9
+G4 inverse=0 H=1 J=1 : 15
+G5 inverse=0 H=1 J=1 : 33
+G6 inverse=0 H=1 J=1 : 63
+G7 inverse=0 H=1 J=1 : 129
+G8 inverse=0 H=1 J=1 : 255
+G9 inverse=0 H=1 J=1 : 513
+G10 inverse=0 H=1 J=1 : 1023
+G11 inverse=0 H=1 J=1 : 2049
+G12 inverse=0 H=1 J=1 : 4095
+G13 inverse=0 H=1 J=1 : 8193
+G14 inverse=0 H=1 J=1 : 16383
+G15 inverse=0 H=1 J=1 : 32769
+G16 inverse=0 H=1 J=1 : 65535
+G17 inverse=0 H=1 J=1 : 131073
+G18 inverse=1 H=2 J=3 : 262143 45812897109
+K2 inverse=0 H=1 J=1 : 21
+K3 inverse=0 H=1 J=1 : 57
+K4 inverse=0 H=1 J=1 : 273
+K5 inverse=0 H=1 J=1 : 993
+K6 inverse=0 H=1 J=1 : 4161
+K7 inverse=0 H=1 J=1 : 16257
+K8 inverse=0 H=1 J=1 : 65793
+K9 inverse=0 H=1 J=1 : 261633
+K10 inverse=0 H=1 J=1 : 1049601
+K11 inverse=0 H=1 J=1 : 4192257
+K12 inverse=0 H=1 J=1 : 16781313
+K13 inverse=0 H=1 J=1 : 67100673
+K14 inverse=0 H=1 J=1 : 268451841
+K15 inverse=0 H=1 J=1 : 1073709057
+K16 inverse=0 H=1 J=1 : 4295032833
+K17 inverse=0 H=1 J=1 : 17179738113
+K18 inverse=0 H=1 J=1 : 68719214592

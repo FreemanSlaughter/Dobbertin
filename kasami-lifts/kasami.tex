@@ -1,0 +1,43 @@
+\documentclass[11pt]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,lmodern,microtype}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\begin{center}
+{\Large\bfseries Kasami lifts on quadratic extensions}\\[4pt]
+Freeman Slaughter, University of South Florida, \texttt{fslaughter@usf.edu}
+\end{center}
+\begin{abstract}
+We give an exact two by two matrix criterion for membership in
+the image of a Kasami derivative. For a power on
+$\mathbb F_{q^2}$ with Kasami restriction of index $\ell\ge2$,
+we use the criterion to exclude lifts whose exponent modulo
+$q+1$ admits a small rational representation, except for
+the classical Kasami lifts. The argument counts roots and ordered
+pairs of roots on a cover with projective linear group.
+For fixed index the theorem excludes a positive proportion of
+lifts as the subfield degree tends to infinity through odd primes.
+For inverse Kasami restrictions it excludes all lifts satisfying
+the corresponding size bound.
+\end{abstract}
+
+A power $x^d$ is almost perfect nonlinear (APN) if
+$D_d(x)=(x+1)^d+x^d$ takes each attained value on just one
+pair $\{x,x+1\}$. For powers this suffices for all nonzero
+differences by scaling. We use the classical Kasami theorem,
+as summarized in Table~I of~\cite{apn}. Our bound leaves many
+residues untreated and does not give the general classification.
+\input{membership}
+\input{short}
+\input{fractions}
+
+\begin{thebibliography}{9}
+\bibitem{apn}
+L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski,
+\href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental
+Problems on APN Power Functions},
+\emph{IEEE Transactions on Information Theory} (2022).
+\end{thebibliography}
+\end{document}

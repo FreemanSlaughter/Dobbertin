@@ -1,0 +1,94 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Two strict direct links and two failed comparisons}
+\label{sec:strictdirectnormal}
+
+Let $\theta^3=2$, $R=P/Q$ and write
+\[
+ R-1=A+B\theta+C\theta^2,\qquad
+ Y=\frac{1}{R-1}=r+y\theta+x\theta^2.
+\]
+Put $[a]=2^{v_2(a)}$, with $[0]=\infty$, and
+$m=[A]$, $b=[B]$, $c=[C]$. Assume $P,Q$ have integral coefficients
+with odd constants, $R$ is irrational and $r,r+1,x,y$ are nonzero.
+We consider two strictly direct links with the return loop shorter
+than the two links together. Thus
+\[
+                 b<2c^2,\qquad c<b^2,\qquad m<2bc .
+\]
+The two failed comparisons are $by=mx$ and $2cx=my$.
+
+\begin{proposition}
+In this setting, both comparisons fail and the translated character
+test is inconclusive if and only if $R$ has one of the following
+presentations, with $u$ an odd integer and $v$ a nonzero integer.
+\[
+\begin{array}{c|c|c|c|c}
+ & Q & P-Q & [v] & \text{indices}\\ \hline
+ + & u+v\theta^2 & 2^a\theta^2(2^k\theta-1)
+      &2^{2k}& k\ge0,\ a\ge2k+1\\
+ - & u+v\theta & 2^a(\theta-2^k)
+      &2^{2k-1}& k\ge1,\ a\ge2k
+\end{array}
+\]
+Here $a,k$ are integers. In the two cases $x/y$ is $2^k$ or
+$2^{-k}$ respectively.
+\end{proposition}
+
+\begin{proof}
+If both comparisons fail then $m^2=2bc$.
+Put $\lambda=b/m=x/y$. In the translated character test,
+after division by the first slope character, the two return
+checks have nonzero $\theta^2$ coordinates $(m-1)x,(m-1)y$.
+The two link checks are
+\[
+            m(\lambda\theta-1)Y,\qquad
+            -\frac{m}{\lambda}(\lambda\theta-1)Y .
+\]
+Write $(\lambda\theta-1)Y=\alpha+\beta\theta$,
+which has no $\theta^2$ term by $x=\lambda y$.
+Both scalar multipliers are units of $\mathbb Z[1/2]$.
+Thus a translated edge between integer labels $s,t$ is available
+exactly when $s\alpha+t\beta$ is not dyadic.
+If $\alpha+\beta$ is not dyadic we have the common label one.
+If their sum is dyadic but either is not dyadic then neither is,
+and both edges $(0,1)$ and $(1,0)$ are available. The test
+therefore fails exactly when $\alpha,\beta\in\mathbb Z[1/2]$.
+
+Use the valuation $\nu(\theta)=1$ at the prime above two.
+The three terms in the power basis have distinct valuations
+modulo three when nonzero, so the least gives the valuation
+of their sum. Write $m=2^\mu$. For $\lambda=2^k$, $k\ge0$,
+we have $b=2^{\mu+k}$ and $c=2^{\mu-k-1}$.
+Then $b<2c^2$ gives $a=\mu-k-1\ge2k+1$, and
+$\nu(R-1)=3a+2$. For $\lambda=2^{-k}$, $k\ge1$,
+we have $b=2^{\mu-k}$ and $c=2^{\mu+k-1}$.
+Now $c<b^2$ gives $a=\mu-k\ge2k$, and $\nu(R-1)=3a+1$.
+
+Let $D$ denote the displayed difference $P-Q$ in the corresponding
+row of the table. In each case $\nu(D)=\nu(R-1)$ and $Q=DY$
+has dyadic coefficients. Since $\nu(Q)=0$, all its coefficients
+are integers and its constant is odd. In the first row
+$Q=2^a\theta^2(\alpha+\beta\theta)$, so $Q=u+v\theta^2$.
+In the second row $Q=2^{a+k}(\alpha+\beta\theta)$, so
+$Q=u+v\theta$.
+
+For the first row the coefficients of $D/Q$, after removing
+the common factor $2^a/N(Q)$, are
+\[
+ 2^{k+1}u^2-4v^2,\quad 2v(u+2^{k+1}v),\quad -u(u+2^{k+1}v).
+\]
+Thus $b=2^{a+1}[v]$, which forces $[v]=2^{2k}$.
+For the second row they are
+\[
+ 2v^2-2^ku^2,\quad u(u+2^kv),\quad -v(u+2^kv).
+\]
+This gives $c=2^a[v]$, hence $[v]=2^{2k-1}$.
+Conversely these coefficient identities with the displayed
+two-parts give exactly the stated $m,b,c$ and the strict
+inequalities. Also $(\lambda\theta-1)Q/D$ is dyadic and has
+no $\theta^2$ term. Thus $x=\lambda y$ and both comparisons
+fail, with no translated edge available. This proves the claim.
+\end{proof}
+
+This normal form describes failures of the indicated sufficient
+tests. It gives no stability decision on its own.

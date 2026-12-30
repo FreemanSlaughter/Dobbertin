@@ -1,0 +1,272 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Cubic intersections with zero sums and translated components}
+\label{sec:translatedcubic}
+
+We improve Corollary~\ref{cubic} in two ways. The two summands
+can have equal entries in some rows at the chosen center. Also
+several intersections of translated divisors can identify the
+required pair orbits, even if no single comparison does so.
+Keep the cubic notation $u,b,c,e,h,m,k_0,r,x,y,w$ of that
+corollary. We use additive notation for characters and put
+$D_i=P_i-Q_i$. The shift itself is still denoted by $D$.
+All tests below use only rational arithmetic.
+
+\paragraph{A list of characters.}
+For each direction $i\to j$ in the table take the listed
+weights. The direct edge has weight $d$, and the two edges
+through vertex $2$ have weights $p,l$ in that order.
+\[
+\begin{array}{c|ccc}
+ i\to j& d&p&l\\\hline
+ 0\to1& b&c&2c\\
+ 1\to0& 2c&b&2b
+\end{array}
+\]
+Choose a character $T$ and weight $v$ by the following rule,
+including the extra character in the list when shown.
+\[
+\begin{array}{c|cc|c}
+ &T&v&\text{extra character}\\\hline
+ d<pl &Q_j&d&\\
+ d>pl &Q_2&p&P_2-lQ_j\\
+ d=pl &P_2&p&Q_2-lQ_j
+\end{array}
+\]
+In each direction also include
+\[
+            vT-k_0Q_i,\qquad
+            \begin{cases} (m-1)Q_i & m<eh,\\ T &m=eh.\end{cases}
+\]
+Only finite weights are used in the characters, since the
+ratio is irrational.
+
+For each character $U$ in the resulting list write
+$U/D_0=\alpha+\beta\theta+\gamma\theta^2$ in the cubic field.
+For example the four rows for $Q_0,Q_1,Q_2,P_2$ are
+\[
+      (r,y,x),\quad(2x,r,y),\quad(2y,2x,r),\quad(2y,2x,w).
+\]
+Keep $(\alpha,\beta)$ only if $\gamma=0$.
+For a finite set of integer labels use two copies of this set,
+left and right. Join left $a$ to right $a'$ if
+\begin{equation}\label{translatededge}
+              a\alpha+a'\beta\notin\zm[1/2]
+       \qquad\text{for every retained pair.}
+\end{equation}
+
+\begin{theorem}\label{translatedcubic}
+If some left label and the same right label are connected
+by a path in this graph, the ratio is stable. The same holds
+if both edges $(0,a)$ and $(a,0)$ occur for any label $a$.
+\end{theorem}
+
+\begin{proof}
+We first justify the character list at a general point $t$
+of any component of $t^{D_0}=t^{D_1}=1$.
+Write $q_i=t^{Q_i}$ and $z_i=t^{P_i}$.
+Thus $q_i=z_i$ for $i=0,1$, but $q_2\ne z_2$ by independence
+of the three slope characters. We require $t^U\ne1$ for every
+listed character. Some sums may be zero, so we work in
+additive coordinates. The comparison of Lemma~\ref{local}
+uses distinct summands, smooth critical divisors and the displayed
+formal hypotheses there. It does not otherwise use nonzero sums
+or the choice of identity components. Here the inequality at row
+two ensures distinct summands. The reduced translates are smooth
+divisors and no other critical divisor passes through the point.
+
+\paragraph{Carrying the sums as parameters.}
+Use $(t,\mathbf1)$ as the central pair. The projection to the
+$Q$ list is \'etale. Change the two $Q_i$ entries to
+\[
+                   q_i+\delta_i+Y_i,\qquad 1+Y_i .
+\]
+The three $\delta_i$ are changes of the $Q$ sums.
+With the slope exponents $a_{iv}$ of Section~3 put
+\[
+  1+V_i=\prod_v
+   \left(\frac{1+(\delta_v+Y_v)/q_v}{1+Y_v}\right)^{a_{iv}},
+  \qquad
+  1+N_i=\prod_v(1+Y_v)^{a_{iv}} .
+\]
+These expressions are defined also when some $q_v=1$.
+The two new $P_i$ entries are
+\[
+    z_i\frac{(1+(\delta_i+Y_i)/q_i)(1+V_i)}{1+N_i},
+                   \qquad \frac{1+Y_i}{1+N_i}.
+\]
+The change of the $P_2$ sum has linear coefficient
+$1+z_2/q_2\ne0$ in $Y_2$. Eliminate $Y_2$ by taking that
+change together with the three $\delta_i$ as the vector of carried
+parameters $\mathbf r$. For $i=0,1$ subtract $\delta_i$ from
+the change of the $P_i$ sum, giving
+\[
+        f_i=\frac{(q_i+\delta_i+Y_i)V_i+(1+q_i+\delta_i)N_i}
+                       {1+N_i}.
+\]
+In particular, setting
+\[
+  H_i=1+(q_i+\delta_i)N_i+\delta_i V_i,\quad
+  V_i^*=V_i/H_i,\quad 1+N_i^*=(1+N_i)/H_i
+\]
+gives the exact form
+\[
+        1+f_i=\frac{1+(q_i+Y_i)V_i^*}{1+N_i^*}.
+\]
+The reduced support of $V_i^*=0$ is the selected critical
+translate. The eliminated $Y_2$ depends on $Y_0,Y_1$ only
+through their $2b,2c$ powers respectively, with a variable
+absent for infinite weight. Indeed these are the only powers
+needed in the equation before elimination, and its linear
+coefficient in $Y_2$ is a unit. Thus $V_i^*,N_i^*$ belong to
+the rings in Lemma~\ref{local} by the same path weights,
+with $Y_0,Y_1$ the two variables there. This argument keeps
+all parameters $\mathbf r$.
+
+\paragraph{Leading terms at the center.}
+For the direction $i\to j$ consider the coefficients of
+$Y_j^{\min(d,pl)}$ in $(V_i,N_i)$ at $\mathbf r=0$.
+The direct contribution when shortest is
+\[
+            q_j^{-d}\big(1+q_j^d,\ q_j^d\big).
+\]
+For a path through vertex two put $X=q_2$, $Z=z_2$, $B_*=q_j^l$.
+Solving for $Y_2$ gives coefficient
+$X(Z+B_*)/((X+Z)B_*)$ at degree $l$ in $Y_j$.
+This follows by dividing the linear contribution
+$Z(1+1/q_j)^l+(1+Z)$ by $1+Z/X$.
+Consequently the contribution through two when shortest is
+\[
+       \left(\frac{Z+B_*}{(X+Z)B_*}\right)^p
+                                  (1+X^p, X^p).
+\]
+In a tie the sum of the two contributions is
+\[
+       \left(\frac{X+B_*}{(X+Z)B_*}\right)^p
+                                  (1+Z^p, Z^p).
+\]
+Thus the coefficient pair is $L(1+M,M)$ with $M=t^{vT}$
+and $L\ne0$ by the extra character, when present.
+The corresponding pair for $(V_i^*,N_i^*)$ is
+$L(1+M,(1+q_i)M)$, and the coefficient of $f_i$ is $L(q_i+M)$.
+
+For $m=eh$ the requirements $M\ne1$ and $M\ne q_i$
+give the two nonzero cross coefficients. For $m<eh$ the
+only shortest return is the direct loop. The coefficient pair
+in $(V_i^*,N_i^*)$ at $Y_i^m$ is
+$q_i^{-m}(1+q_i^m,(1+q_i)q_i^m)$.
+Its first entry and the coefficient $q_i^{-m}(q_i+q_i^m)$
+of $f_i$ are nonzero since $q_i^{m-1}\ne1$, which also
+implies $1+q_i\ne0$. The determinant of the return and cross
+pairs is $Lq_i^{-m}(1+q_i)(M+q_i^m)$.
+This proves all the coefficient conditions by construction.
+
+\paragraph{Transverse coefficients.}
+We make explicit the passage from the center to the generic
+point of the selected translate, because the carried parameters
+need not vanish at that point. Fix $\mathbf r,f_j$ there and
+change $Y_i$ by $u'$. The change of $Y_j$ is a series in
+$(u')^{p'}$, where the reverse shortest weight is $p'=h$ for $i=0$
+and $p'=e$ for $i=1$. Its coefficient at that
+power is $C=(f_j)_{Y_i^{p'}}/(f_j)_{Y_j}$. Here all coefficients
+are Taylor coefficients at the generic point. Put $p_0=\min(d,pl)$,
+so $p_0p'=eh$. All changes of $V_i^*,N_i^*$ have degrees divisible
+by $m$. For $E=V_i^*$ or $f_i$ the coefficient at $(u')^m$ is
+\[
+             E_{Y_i^m}+[m=eh]\, E_{Y_j^{p_0}} C^{p_0}.
+\]
+For $f_i$ this uses $V_i^*=0$ on the divisor, so the change of
+$q_i+Y_i$ cannot yet contribute. In the short case the first
+term is a unit at the center. In the equality case the numerator
+of the second term is a unit there and its denominator vanishes
+there while remaining nonzero generically on this divisor. Thus
+the regular first term cannot cancel it. These comparisons take
+place in the local ring of the reduced translate with all the
+carried parameters present. In particular the leading coefficient
+$\lambda_i$ of the change of $f_i$ is nonzero. The coefficient
+$\mu_i$ at $(u')^{m+1}$ equals the degree $m$ coefficient of
+the change of $V_i^*$ divided by the generic value of $1+N_i^*$.
+Indeed only the linear change of $q_i+Y_i$ can contribute in
+this degree. This proves $\mu_i\ne0$ in both directions.
+Lemma~\ref{local} now identifies the two pair orbits.
+
+\paragraph{Choosing compatible translates.}
+Let $\Lambda$ be the character lattice of $Y$ and
+$E=\Lambda\cap(\qq D_0+\qq D_1)$.
+Choose an odd integer $L_0$ clearing the odd parts of all
+denominators of coordinates in $E$ relative to $D_0,D_1$,
+and a primitive $L_0$th root of unity $\zeta$.
+The homomorphism
+\[
+   \epsilon:(1/L_0)\zm[1/2]\to k^*,\qquad
+                          v\mapsto\zeta^{L_0v}
+\]
+uses unique square roots and has kernel $\zm[1/2]$.
+For each pair of labels $a,a'$ prescribe
+\[
+       t^{\alpha D_0+\beta D_1}=\epsilon(a\alpha+a'\beta)
+                      \qquad(\alpha D_0+\beta D_1\in E).
+\]
+The lattice $E$ is saturated and hence a direct summand.
+These equations specify one component of the slope intersection,
+as they give both slopes value one. Characters outside $E$
+vary nontrivially on it. For those inside $E$ the required
+inequalities are exactly~\eqref{translatededge}.
+
+The component of $t^{D_0}=1$ is determined just by $a$, by
+restricting to $\Lambda\cap\qq D_0$. Similarly the component
+of $t^{D_1}=1$ depends just on $a'$. The shift carries the latter
+divisor with label $a'$ to the former with label $a'$,
+since its pullback sends $\alpha D_0$ to $\alpha D_1$
+and it is a finite universal homeomorphism. Each edge identifies
+the pair orbits at its endpoints by the local calculation.
+The unique orbit associated with any incident vertex therefore
+agrees along a path. A path between equal labels on opposite
+sides makes this orbit shift-stable.
+
+For the additional assertion denote the orbit at left label
+$a$ by $\mathcal O(a)$, when defined. An edge $(a,a')$
+identifies this with the orbit at right label $a'$, so
+$\sigma\mathcal O(a)=\mathcal O(a')$ for the shift action.
+The two indicated edges imply $\sigma^2\mathcal O(0)=\mathcal O(0)$.
+The label zero gives the identity component, which squaring
+preserves. Uniqueness at its generic diagonal gives
+$\sigma^3\mathcal O(0)=\mathcal O(0)$ as well, proving stability.
+\end{proof}
+
+\begin{corollary}\label{translatedcount}
+Of the $12{,}938$ classes left by the cubic test in the
+coefficient box above, Theorem~\ref{translatedcubic} certifies
+another $8{,}797$.
+\end{corollary}
+\begin{proof}[Finite verification]
+Use the following commands.
+\begin{verbatim}
+./census misses.csv
+python3 translates.py misses.csv
+\end{verbatim}
+For $R=(A+B\theta+C\theta^2)/d$ the verifier uses the six
+integer rows for numerator $A+B\theta+C\theta^2$ and denominator
+$d$. Multiplying all rows by a common nonzero field element
+does not change $U/D_0$. For each listed $U$ it tests
+$\det(D_0,D_1,U)=0$ and, in that case, solves
+$U=\alpha D_0+\beta D_1$ by Cramer's rule using a third
+independent row. It tests dyadicity by the reduced denominator.
+Only exact integers and fractions are used in those tests.
+The successive new counts are
+\[
+\begin{array}{lr}
+ \text{No retained pair} & 1438\\
+ \text{Single edge between labels one} &6635\\
+ \text{Paths on labels }-1,0,1 &704\\
+ \text{Paths on labels }-1,0,1,2 &12\\
+ \text{Both edges }(0,1),(1,0)&8
+\end{array}
+\]
+The first row uses the identity intersection, allowing zero
+sums. Among the $4{,}141$ remaining classes, $4{,}129$ have a
+retained pair with both entries dyadic. Such a character is
+one on every translate. The other twelve fail the indicated
+finite graph search. These counts describe the scope of this
+local argument. All classes in the box were already certified
+by the finite-field witnesses of~\cite{higher}.
+\end{proof}

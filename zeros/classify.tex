@@ -1,0 +1,257 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{The remaining short return}
+\begin{proposition}\label{zero:contract}
+Let $s,t$ be positive integers with $3\mid s+t$, $3\nmid s$
+and $s<2t$. Then the ratio
+\[
+                       \frac{1+\theta^s}{1+\theta^s+\theta^t}
+\]
+and its inverse are stable.
+\end{proposition}
+\begin{proof}
+We extend the deformation of~\cite[Theorem 1]{equal} to
+$\zeta=0$. We give the changes explicitly because the third
+numerator sum vanishes at the center. Use the cyclic order
+$A,B,C$ advancing by $s$ modulo three with $\{A,B\}=\{0,1\}$.
+In the notation of that proof the denominator and numerator
+rows on the raw torus are
+\[
+\begin{array}{ll}
+ Q_A=u_Au_B^d u_C^a,&P_A=u_Au_B^d,\\
+ Q_B=u_Bu_C^e u_A^b,&P_B=u_Bu_C^e,\\
+ Q_C=u_Cu_A^f u_B^c,&P_C=u_Cu_A^f .
+\end{array}
+\]
+The letters $a,b,c,d,e,f$ in this proof denote powers of two,
+with $af=bd=ce=m=2^{(s+t)/3}$, $def=2^s$, $abc=2^t$.
+The direct return remains uniquely shortest, since the factor
+$\zeta-1$ in the calculation there is still odd. The generic
+diagonal calculation thus gives a unique pair orbit at each
+of the two identity divisors, of transverse degree $m$.
+
+Use summands $u,v$ with ratio $h=u/v$, keep the $Q$ sums one,
+and set
+\[
+ \begin{gathered}
+ h_B=z/(1+z),\qquad h_C=1+\delta^f U,\qquad h_A=1+\delta V,\\
+ (v_A,v_B,v_C)=(1+w_A,(1+z)(1+w_B),1+w_C).
+ \end{gathered}
+\]
+The solution for $w_A,w_B,w_C$ is unchanged since the denominator
+rows are unchanged. At $\delta=0$ the numerator sums are
+$1,1,0$. In particular row $C$ is noncritical, since its two
+denominator entries are distinct. Write $J_A,J_B,J_C$ for
+the changes of the numerator sums divided by
+$\delta^m,\delta^b,\delta^f$, respectively. The first two
+rows have the same initial calculation as in~\cite{equal},
+since $(1+w)^{-a}$ begins with $1+w^a$, and similarly for $b$.
+The last sum itself is
+\[
+    v_C v_A^f\big((1+\delta^f U)(1+\delta V)^f+1\big).
+\]
+Thus the three residual coordinates are
+\[
+\begin{aligned}
+ J_A&=(z^d+z^{ca})U^a+(z^{ca}+z^{dm})V^m,\\
+ J_B&=(z+z^m)V^b,\qquad J_C=U+V^f .
+\end{aligned}
+\]
+For $J_C\ne0$ this yields
+\[
+             (J_A+J_B^d)/J_C^a=(z+z^N)^d,\qquad
+             N=ca/d=2^{(2t-s)/3}>1 .
+\]
+The inner derivative is one. At a transcendental $z$ the
+local fiber therefore has length $db=m$, including when
+just one of $U,V$ vanishes.
+
+The two specializations of~\cite[Theorem 1]{equal} now apply
+without further changes. More explicitly, the increment equations
+for equality of the scaled sums have finite free rank $m$
+over $k(z,U,V)[[\delta]]$ and over $k(z,V)[[U,\delta]]$
+at the zero increments, by these residual lengths. The latter
+gives the former after expansion first in $\delta$ with
+coefficients in $k(z,V)((U))$, by the identical equations and
+equal ranks. In the other order, over $k(z,V)((\delta))[[U]]$,
+all $m$ sheets specialize at $U=0$ to the first critical point
+because the local length there is already $m$. The changes
+from the scaled to the original target coordinates are invertible
+after inverting $\delta$, including the one for row $C$.
+Thus the same generic orbit contains all distinct pairs of the
+$m$ sheets in the first algebra. Interchanging $U,V$ identifies
+it with the orbit at the other divisor. The two are carried to
+one another by a single shift, which proves the assertion.
+\end{proof}
+
+\section{Classification at a vanishing weight}
+\label{sec:class}
+We first extend the two exceptional-link results to rational
+multipliers. In this section $[a]=2^{v_2(a)}$ as in
+Section~\ref{sec:zero}.
+
+\begin{lemma}\label{zero:rational}
+Write $\xi=d\theta^\nu$ with $d=2^j$, $j\ge0$, and $\nu=1,2$. The following are stable.
+\begin{align}
+ 1+\xi/(r(1+\xi))
+     &\qquad(r\in\qq,\ [r]=1,\ r\ne-1),\label{zero:oddq}\\
+ 1+\xi/(1+n\xi^2)
+     &\qquad(n\in\qq\setminus\{0\},\ [n]\ge1).\label{zero:intq}
+\end{align}
+\end{lemma}
+\begin{proof}
+For integral $r,n$ this is Theorems~\ref{zero:adjacent}
+and~\ref{zero:boundary}. Otherwise take the respective reduced
+fractions $r=q/p$ and $n=a/p$ with odd $p>1$.
+The denominators on clearing fractions are $q(1+\xi)$ and
+$p+a\xi^2$, respectively. In each case the numerator minus
+denominator is $p\xi$. On the raw ratio torus put
+$t_{j+3}=t_j^2$. The first two critical divisors have labels
+\[
+             \alpha=t_\nu^d,\qquad \beta=t_{1+\nu}^d
+                   \quad\text{in }\mu_p .
+\]
+Take both $(1,\gamma),(\gamma,1)$ for any nontrivial
+$\gamma\in\mu_p$. They give two edges for
+Proposition~\ref{zero:full}. Indeed the raw torus projects
+finitely and \'etale onto the image torus, so the images of
+these intersections are components of the required intersections.
+The shift takes the image of the second divisor with a given
+label to that of the first with the same label. This suffices
+even if some labels have the same image.
+
+Write $i=\nu-1$, $j=1-i$. Then $t_i$ is free, and the
+other two coordinates are roots of unity. In both lists the
+link $i\to j$ is strictly direct with weight $2^{\nu-1}d$.
+The link $j\to i$ has an indirect path with weights $d,2d$.
+For~\eqref{zero:oddq} it ties the direct edge, and for
+\eqref{zero:intq} it is strictly shorter. In both cases
+$m=eh$. These comparisons follow by rationalizing the displayed
+ratios, or from the valuation computations below.
+
+For~\eqref{zero:oddq} the entries are
+$q_k=(t_k t_{k+\nu}^d)^q$ and $z_k=q_k t_{k+\nu}^{pd}$.
+The direct comparison holds since $q_i$ varies and $q_j$ is
+constant. On the tied link the extra quotient is
+\[
+             q_2/q_i^{2d}=(t_2/t_{i+\nu}^{2d^2})^q .
+\]
+It differs from one since precisely one of the entries in the
+parentheses is one and $q$ is prime to $p$. The comparison
+with $z_2^d$ holds and this character is nonconstant, since
+$q+p\ne0$.
+
+For~\eqref{zero:intq} one has
+$q_k=t_k^p t_{k+2\nu}^{ad^2}$ and again
+$z_k=q_k t_{k+\nu}^{pd}$. The direct comparison uses the
+distinct exponents $p$ and $a\,2^\nu d^3$ of $t_i$ in
+$q_i$ and $q_j^{2^{\nu-1}d}$. The latter is nonconstant.
+On the indirect link the comparison holds since $q_2$ is
+constant while $q_j$ varies. Its extra quotient $z_2/q_i^{2d}$
+equals
+\[
+  \begin{cases}
+   (t_1/t_2^d)^{2ad^2}&\nu=1,\\
+   (t_0/t_2^d)^{4ad^2}&\nu=2 .
+  \end{cases}
+\]
+Again this differs from one for either chosen label pair.
+Thus both sum coefficients and at least one slope coefficient
+are nonzero in each case, as required.
+\end{proof}
+
+\begin{theorem}\label{zero:classification}
+Suppose at least one of $x,y,r,w$ vanishes. Then $R$ is
+stable if and only if neither $R$ nor $R^{-1}$ is
+$1+\theta^j$ for a positive integer $j$ prime to three.
+\end{theorem}
+\begin{proof}
+Inversion replaces $(r,y,x)$ by $(-1-r,-y,-x)$.
+The case of two zeros is Theorem~\ref{zero:pure}.
+We may now assume exactly one zero. Recall that $u=[A-1]\ge2$
+when $A\ne1$, and that $R-1$ has positive valuation at $\theta$.
+
+\paragraph{One of the critical weights vanishes.}
+Write $(R-1)^{-1}=r+z\theta^l$, $l=1$ or $2$, with
+$rzw\ne0$. Orient by inversion to make $\rho=[r]\le1$.
+Set $\delta=[z]$, $L=\min(\rho^3,2^l\delta^3)$ and
+$B=\rho\delta/L$, $C=\delta^2/L$. Rationalizing gives
+$u=\rho^2/L$, and
+\[
+  (b,c)=
+  \begin{cases}
+     (B,C)&l=1,\\
+     (2C,B)&l=2 .
+  \end{cases}
+\]
+In particular the link out of the nonzero critical weight
+is strictly direct since $C/B^2=1/u<1$.
+For the other link the direct weight divided by the indirect
+one is
+\[
+              \frac{B}{2^l C^2}
+                   =\frac{\rho L}{2^l\delta^3}
+                   =\frac{u}{2bc}\le1 .
+\]
+Under strict inequality $m=u<eh$, both links are direct and
+both comparisons in Proposition~\ref{zero:short} hold since
+exactly one critical weight is zero.
+
+In a tie $\rho=1$, $L=2^l\delta^3$ and $\delta\le1/2$.
+We have $m=eh$ and the tied link compares a constant one
+with a power of $z_2$, which is nonconstant since $w\ne0$.
+The reverse link compares a nonconstant character with one.
+Proposition~\ref{zero:full} thus applies unless the extra
+comparison on the tied link fails, namely
+$r=2^l C z=z/\delta$. In that case
+$(R-1)^{-1}=r(1+\xi)/\xi$ with
+$\xi=\theta^{3-l}/(2\delta)$.
+Lemma~\ref{zero:rational} applies since $w\ne0$.
+
+\paragraph{One of the two other weights vanishes.}
+Orient to have $r=0$ and $w=1$. Set
+$\alpha=[x]$, $\beta=[y]$. Then
+$\min(\alpha,\beta)\le1/2$ and with
+$L=\min(2\beta^3,4\alpha^3)$ one has
+\[
+       u=2\alpha\beta/L,\qquad b=2\alpha^2/L,\qquad
+       c=\beta^2/L.
+\]
+If $\beta\le\alpha$, then $c<b^2$, $u/(2bc)=\beta^2/\alpha<1$
+and $u/(4c^3)=2\alpha\beta$. If $\alpha<\beta$, then
+$b<2c^2$, $u/(2bc)=2\alpha^2/\beta<1$ and
+$u/(2b^3)=2\alpha\beta$. Consequently $m<eh$ exactly when
+$2\alpha\beta<1$.
+
+In the short case the short-return theorem of~\cite{short}
+applies unless $x=\alpha,y=\beta$, since $w=1$. In this last
+case write
+\[
+      y\theta+x\theta^2=\theta^{-t}(1+\theta^s).
+\]
+Indeed the two terms are powers of $\theta$ of distinct
+residues $1,2$ modulo three, and the smaller exponent is
+negative. Hence $s,t>0$, $3\mid s+t$ and $3\nmid s$.
+The product of the two terms is
+$\theta^{s-2t}=2\alpha\beta<1$, so Proposition~\ref{zero:contract}
+applies to the inverse ratio.
+
+In the full case the comparisons in
+Proposition~\ref{zero:full} simplify as follows.
+For $\beta\le\alpha$ the forward link is strictly indirect
+and the reverse strictly direct. Their comparison weights are
+$0,2cx$, respectively, against $x,y$. Here
+$[2cx]=\alpha/\beta\ge1>\beta$. The extra condition is
+$1\ne2cy=y/\beta$. If it fails,
+\[
+          (R-1)^{-1}=(1+n\xi^2)/\xi,\qquad
+          \xi=d\theta^2,\quad d=1/(2\beta),\quad n=x/d .
+\]
+For $\alpha<\beta$ the forward link is strictly direct and
+the reverse strictly indirect. Their comparison weights are
+$by,0$, against $x,y$, and $[by]=\beta/(2\alpha)\ge1>\alpha$.
+The extra condition is $1\ne2bx=x/\alpha$. If it fails
+the same expression holds with
+$\xi=d\theta$, $d=1/(2\alpha)$ and $n=y/d$.
+In both exceptional cases $[n]=2\alpha\beta\ge1$, so
+Lemma~\ref{zero:rational} completes the proof.
+\end{proof}

@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Classification of fixed order-five ratios}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Classification of fixed order-five ratios}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} Classification of fixed order-five ratios\par}
+\vspace{5pt}
+{\large\color{teal} A reduction to one additional formula\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+This paper gives an eventual classification for fixed irrational
+ratios of order five. The exceptional formulas are precisely Gold
+and Kasami up to inversion. Sections 1--4 reduce the problem to
+one further ratio. Section 5 resolves it by recovering the
+remaining output from two weighted sums.
+
+\section{The reduction}
+Write $\theta=2^{1/5}$, $R=P(\theta)/Q(\theta)$ irrational
+with integral polynomials of degree below five and odd
+constant terms. Write $\nu(\theta)=1$ for the normalized
+valuation at two. Expand $R-1$ in the power basis, giving
+steps of length $\nu(a_i\theta^i)$ at nonzero terms $a_i\theta^i$.
+Let $s$ be the smallest length among the four nonconstant
+positions. Use the basis $1,S,\ldots,S^4$ with $S=\theta^s$.
+Index the residues by multiples of $s$, so the shortest
+lengths from zero satisfy
+\[
+         d_1=s,\qquad s<d_i\le is\quad(2\le i\le4).
+\]
+A loop never changes these lengths. Call a ratio stable
+if the regular collision variety has a geometric component
+preserved by the one-step shift~\cite{cross}.
+
+\begin{theorem}
+If $d_i<is$ for any $i$, the ratio is stable.
+Thus every remaining possibility has integral coefficients
+at two in the $S$ basis. Up to inversion its reduction
+modulo two in that basis is
+\[
+        1+S+\epsilon S^3+\delta S^4,\qquad
+        \epsilon,\delta\in\{0,1\}.
+\]
+For $\epsilon=\delta=0$ only Gold remains by~\cite{cross}.
+\end{theorem}
+
+Indeed $d_i=is$ for every $i$ is equivalent to this integrality,
+since the direct lengths have to be at least $is$.
+The constant coefficient of $R$ and the linear coefficient
+are then odd. Inversion toggles the quadratic coefficient
+modulo two. More generally inversion preserves the shortest
+distances. To see this, use the basis $\theta^{d_i}$ with
+$d_0=0$ as in~\cite{cross}. Its span over $\zm_{(2)}$ is an
+algebra by the triangle inequality, and $R-1$ in it reduces
+to a nilpotent element modulo two. Thus $R^{-1}$ is also
+integral in this basis. This proves one inequality on all
+distances, and inversion gives the reverse. Furthermore, if
+the only shortest indirect path to $j$ is a two-step path,
+inversion toggles the presence of the direct edge at that
+length. Indeed the geometric series for $R^{-1}$ modulo
+two counts all shortest paths to $j$ modulo two.
+
+\section{Restrictions on a unique path}
+
+Let $Y=1/(R-1)$. For a separation $j$ use the identity
+intersection with critical rows $0,j$.
+Normalize the characters by dividing by $P-Q$. In the
+$S$ indexing the $Q,P$ rows then have characters
+$S^iY,S^i(Y+1)$. Triviality on the intersection means support
+contained in $\{0,j\}$ modulo five.
+For clarity, along a path from zero the numerator factor
+of~\cite[Theorem 1]{cross} after length $L'$ and before a
+step of length $l$ compares a character with one. That
+character in normalized notation is
+$\theta^{L'}(1+(1-\theta^l)Y)$, by the prefix weight
+formula in the original indexing. Its prefactor is a rational
+multiple of $S^i$ at vertex $i$. This observation also
+applies to each possible first edge when shortest paths tie.
+
+Suppose the shortest path to $j$ uniquely repeats step $c$,
+and write $T_c=\theta^{d_c}$. Its first edge itself has
+length $d_c$ since every prefix is shortest. Vanishing
+requires either
+\[
+ \operatorname{supp}((1-T_c)Y)\subseteq\{0,j\},
+ \quad\text{or}\quad
+ \operatorname{supp}(1+(1-T_c)Y)\subseteq\{-i,j-i\}
+\]
+for some internal vertex $i$. The first condition comes
+from the source and the second from an internal vertex.
+The same tests apply after translation of the initial vertex.
+Indeed translation multiplies all numerator and denominator
+characters, including the two critical slope characters,
+by a common power of $\theta$ via the shift. This is an
+isogeny and induces a surjection on the corresponding identity
+intersections. Thus even for paths with ties the two directions
+for a pair amount to testing $j,-j$.
+
+\paragraph{Shortest term constant.}
+Suppose $L=\nu(R-1)<s$. Both supports contain zero by
+valuation, so internal failure is impossible. A source failure
+gives $Y=a(1+X)/(1-T_c)$ with $\nu(a)=-L$, $X$ supported
+at $j$ and $\nu(X)>0$ if nonzero. In
+\[
+                 R-1=a^{-1}(1-T_c)/(1+X)
+\]
+all contributions involving $T_c$ in the convergent geometric
+expansion at two have length greater than $d_c$.
+The direct coefficient at position $c$ has length $d_c$.
+Hence $X\ne0$ and the first pure $X$ term, at position
+$j$, has length $L+\nu(X)\le d_c\le d_j$.
+It gives the shortest nonconstant term, so $j=c=1$.
+Writing $X=bS$ yields $\nu(X)=s-L$.
+The coefficients at $S^i$ for $1\le i\le4$ in this geometric
+series have term valuations $s+(i-1)(s-L)$, since $\nu(b)=-L$.
+These are also their shortest distances. Indeed a path
+with several steps of total index $i$ modulo five has length
+at least $i(s-L)$ plus $L$ per step.
+
+\paragraph{Shortest term nonconstant.}
+Suppose $\nu(R-1)=s$. Both supports contain $-1$.
+A source failure requires $j=4$ and
+\[
+                  R-1=\frac{S(1-T_c)}{b+aS},
+             \qquad \nu(b)=0,\quad \lambda=\nu(aS)>0,
+\]
+allowing $\lambda=\infty$.
+For $c=4$ this gives
+\[
+          d_i=s+(i-1)\min(s,\lambda)\qquad(1\le i\le4).
+\]
+Indeed the terms from $S T_4$ start at position zero and
+are strictly later in each positive position than those
+from $S$ when $\lambda$ is finite. Repeated steps of length
+$s$ suffice if $\lambda\ge s$. If $\lambda<s$, splitting
+a path into more steps cannot help, as in the preceding
+paragraph.
+
+For $c=2$ with $d_2<2s$ and $d_4=2d_2$, such a source
+failure is impossible. The direct length $d_2$ must arise
+from the geometric term of length $s+\lambda$, since the
+term $S T_2$ is already longer. Thus $\lambda<s$. At position
+four the term of length $s+3\lambda$ precedes the competing
+term of length $s+d_2+\lambda$. This gives $d_4<2d_2$.
+An internal failure on this path is also impossible, since
+$\{-2,2\}$ omits $-1$.
+
+For $c=4$, $j=3$, $d_3=2d_4$ and $d_4<3s/2$, an internal
+failure would require
+\[
+           R-1=\frac{S(1-T_4)}{b-S+aS^2},\qquad
+           \nu(b)=0,\quad \lambda=\nu(aS^2)>0.
+\]
+Here $\nu(0)=\infty$ as usual. If $\lambda<s$ the next
+nonconstant term after $S/b$ is
+at position three of length $s+\lambda<2s$, impossible.
+If $\lambda>s$ there is no term at position four of
+length below $3s/2$. Equality is excluded modulo five.
+
+\section{Choice of the two rows}
+Every proper subpath of a shortest path is shortest.
+Consequently an indirect shortest path to $j$ has
+$d_j=d_a+d_b$ for some $a+b=j$ with $a,b$ nonzero.
+We apply this with all indices modulo five.
+
+\paragraph{When $d_2<2s$.}
+If $d_3<s+d_2$, use separations $2,3$.
+The link to two is direct. The link to three is direct or
+uses $4+4$, with both present in a possible tie.
+In the latter situation $d_4<3s/2$ and the step to four
+is strictly direct, so we can remove the tied direct edge
+to three by inversion. Section~2 excludes every failure.
+
+If $d_3=s+d_2$, use separations $1,4$.
+Here $d_4\le2d_2<s+d_3$. Thus four is direct or uses
+$2+2$, again removing a tied direct edge by inversion.
+The repeated step is covered by Section~2. The direct
+source failures there would require distances in arithmetic
+progression, contrary to $d_2<2s$ and $d_3=s+d_2$.
+
+\paragraph{When $d_2=2s$.}
+If $d_4<s+d_3$, then $d_4<4s$ and both links at
+separations $1,4$ are strictly direct. The distance formulas
+of Section~2 exclude source failure, since $d_2=2s$ and
+$d_4<4s$.
+
+The only remaining case outside the four patterns of the
+theorem is
+\[
+           d_2=2s,\qquad d_3<3s,\qquad d_4=s+d_3.
+\]
+Use inversion to ensure the unique link to two is $1+1$.
+The link to three is strictly direct since $2d_4>d_3$.
+If separations $2,3$ fail, Section~2 implies an internal
+failure of $1+1$ with $\nu(R-1)=s$. Thus
+\[
+            W=1+(1-S)Y=b/S+aS,\qquad \nu(b)=0.
+\]
+We examine the link to four, whose indirect paths are
+$1+3$ and $3+1$, each unique in that order.
+
+Let $D_i$ denote the slope character $S^i$ in the normalized
+notation. Within the identity intersection of rows zero
+and four restrict further to the identity subtorus where
+the third slope equals one. Triviality here amounts to support
+contained in $\{0,3,4\}$. Only the path $3+1$ has a denominator
+factor vanishing on this subtorus, coming from the internal
+vertex three. Its second numerator factor corresponds up to
+rational scaling to $S^3W$, with a nonzero term at position
+two. Its first numerator factor corresponds to $(1-T_3)Y$.
+To see this also remains nontrivial write $Y=\sum y_i S^i$,
+$M=S^5$, $T_3=hS^3$. The equation for $W$ gives
+$y_1=y_2=y_3$ and $y_4=y_1+b/M$.
+The two remaining coefficients of $(1-T_3)Y$ are
+\[
+                 y_1-hM y_1,\qquad y_1-hM y_4.
+\]
+Their difference is $hb\ne0$. Thus multiplying the entire
+cross sum by that vanishing denominator and restricting to
+this subtorus gives a nonzero result. This proves nonvanishing
+for four. The source comparison for one passes by Section~2,
+since $d_2=2s$. In every case the successful separation
+generates the group, proving stability by~\cite[Theorem 1]{cross}.
+
+\newpage
+\section{Three remaining residue patterns}
+\begin{theorem}\label{thm:last}
+In order five, up to inversion, every irrational ratio is
+stable except possibly
+\[
+  1+S,\qquad 1-S+S^2,\qquad
+  \frac{1-S^2+S^3}{1-S+S^3}.
+\]
+Here $S=\theta^s$ as in Section~1. The first two are genuine
+exceptions. For the third, the cross test on the identity
+intersections fails at every separation.
+\end{theorem}
+\begin{proof}
+By Section~1 assume the residue pattern there, with
+$(\epsilon,\delta)\ne(0,0)$. All lengths $d_i=is$.
+Write $C_j$ for the cross coefficient from zero to $j$.
+In the $S$ basis all edge weights on shortest paths from
+zero are one. We have $C_1\ne0$ by Section~2.
+
+Put $K=(1-S)Y=\sum k_iS^i$ and $W=1+K$.
+We use slope values as independent variables on the identity
+intersection, omitting positions zero and $j$. A rational
+exponent vector represents a monomial in these variables.
+Formally one may clear all denominators at once by working
+on a finite torus cover. This is legitimate because the
+remaining slope characters are independent and span the
+rational character space. The numerator factor for an edge
+of length $rs$ from vertex $i$ is one plus the monomial of
+character
+\[
+           S^i\big(1+(1+S+\cdots+S^{r-1})K\big),
+\]
+projected to the remaining positions. Each internal
+denominator factor is one plus the corresponding slope value.
+
+\paragraph{A tie at separation three.}
+Suppose $\epsilon=1$. The two shortest paths to three
+are the direct edge and $1+1+1$. Use variables in positions
+$1,2,4$, write $[A]$ for the monomial with vector $A$,
+and set $E=(1,0,0), F=(0,1,0)$. If $C_3=0$ then
+\[
+       (1+[D])(1+[E])(1+[F])=(1+[A])(1+[B])(1+[C])
+\]
+where, with $M=S^5$,
+\[
+ \begin{aligned}
+ A&=(k_1,k_2,k_4),\qquad B=(1+k_0,k_1,k_3),\\
+ C&=(Mk_4,1+k_0,k_2),\qquad D=A+B+C-E-F .
+ \end{aligned}
+\]
+Here $D\ne0$ by the direct source test of Section~2 for
+$c=j=3$ (the source restrictions do not require uniqueness).
+The three factors on the right are therefore nonzero.
+Some right vector is parallel to $E$ and another to $F$.
+Indeed setting the first variable on the cover to one kills
+the left side and must kill a factor on the right, and the
+same holds for the second variable. Similarly some right
+vector is parallel to $D$, by a monomial change of basis
+along its primitive direction.
+
+If $\nu(R-1)=s$ then $k_4\ne0$. Thus $C$ is parallel to
+$E$ and $B$ to $F$. This gives $k_0=-1$, $k_2=k_3=0$.
+Since $D$ and $A$ have equal nonzero last coordinate,
+$D=A$, forcing $k_1=Mk_4=1$.
+Then $W=1/S+S$, giving inverse Kasami.
+
+Otherwise $\nu(k_0)<0$. If $B$ is parallel to $E$ and $C$
+to $F$ then $K$ is constant, impossible by the parity of
+$R-1$ at positions zero and one. If $B$ is parallel to $E$
+and $A$ to $F$ then $K$ is supported at $0,2$, contradicting
+the source restriction for $1+1$ at separation two.
+The remaining possibility has $A$ parallel to $E$ and $C$
+to $F$, so $k_2=k_4=0$. Now $k_3\ne0$ by $C_1\ne0$.
+The last coordinate forces $D=B$, hence $k_0=0$,
+again impossible.
+
+\paragraph{A failure on the chain.}
+We can now assume either $C_2=0$ or $\epsilon=0$ and
+$C_3=0$, since otherwise separations two and three suffice.
+These are unique chains of steps one. Section~2 gives
+$\nu(R-1)=s$ and the first internal vertex is the only
+possible failure. Thus, writing $j=2$ or $3$ respectively,
+\[
+        W=b/S+aS^{j-1},\qquad
+        R-1=\frac{S(1-S)}{b-S+aS^j},\qquad \nu(b)=0.
+\]
+Here $\nu(a)\ge0$. Indeed $\nu(aS^j)>0$ by the leading
+position of $W$. If $\nu(a)<0$, the geometric expansion
+of $R-1$ gives a term of length $s+\nu(aS^j)<(j+1)s$
+at position $j+1$. No term involving $a$ can cancel this
+first one, and terms without $a$ have length at least
+$(j+1)s$ in that position. Reducing modulo two and excluding the already settled pattern $1+S$ now gives
+$\nu(a)=0$, $\delta=1$ and $\epsilon=1$ for $j=2$ or
+$\epsilon=0$ for $j=3$.
+
+To finish, assume also $C_4=0$ and write $x,y,z$ for
+the three slope values in positions $1,2,3$. For $j=2$
+the four paths to four are $4,1+3,3+1,1+1+1+1$.
+At $y=1$ the last two contributions vanish. Indeed the
+path $3+1$ has a factor $1+y^b$, and the chain contains
+$(1+y^a)(1+y^b)/(1+y)$, which vanishes since $a,b$ have
+odd numerator and denominator. Here we specialize the
+chosen root of $y$ to one on the cover.
+The first two terms give
+\[
+ (1+x)(1+x^{a+b-1}z^{a-1})
+              =(1+x^a)(1+x^b z^{a-1}).
+\]
+If $a\ne1$ comparing constant terms in $z$ gives $a=1$,
+a contradiction. Thus $R^{-1}=1+(S^2-S)/b$ and the
+scaled Kasami theorem~\cite{scaled} applies.
+
+For $j=3$ only the direct edge and the chain occur.
+The identity is
+\[
+  1+x^{b-1}y^{b-1+a}z^{a-1}
+     =\frac{(1+y^a)(1+z^a)(1+x^b)(1+y^b)}
+            {(1+x)(1+y)(1+z)} .
+\]
+The right side is a product of univariate functions.
+The exponent $b-1+a$ is nonzero by parity. Comparing
+the two coefficients as a Laurent polynomial in a root
+of $y$ forces $x^{b-1}z^{a-1}$ to be constant. Thus $a=b=1$.
+This gives exactly the third ratio, and the identity indeed
+holds. Both unordered separations fail. The Gold and Kasami
+exceptions are genuine by their APN specializations in
+arbitrarily large prime dimensions, as in~\cite{cross,scaled}.
+\end{proof}
+
+\input{final}
+\begin{thebibliography}{9}
+\bibitem{cycle} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cycle}{A shortest cycle of arbitrary order}.
+\bibitem{cross} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/cross}{A two-coefficient test in arbitrary order}.
+\bibitem{scaled} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/scaled}{Scaled Kasami differences}.
+\end{thebibliography}
+\end{document}

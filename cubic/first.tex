@@ -1,0 +1,238 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A critical surface with three equal characters on the intersection}
+\label{sec:threeequal}
+
+Write $[a]=2^{v_2(a)}$ for $a\in\mathbb Q^\times$ and
+$[0]=\infty$. Let $S=\theta^\ell$ with $\theta^3=2$,
+$\ell>0$ and $3\nmid\ell$, and put $m=S^3$.
+Use additive notation for characters, with $D_i=P_i-Q_i$.
+Multiplication by $S$ advances the row by $\ell$ places, using
+Frobenius powers on wrapping. On a ratio $h$ of two summands
+write $C_i$ for the reduced identity divisor of $h^{D_i}=1$.
+We work on the image torus of the two lists of characters,
+as in~\cite{periods}. The map under consideration adds two
+ordered points of this torus.
+
+\begin{theorem}\label{thm:threeequal}
+Suppose the cubic ratio satisfies
+\[
+ (R-1)^{-1}=r+zS+(w/m)S^2,\qquad w=r+1,
+ \qquad [r],[z]\ge2,\qquad rzw\ne0,\quad r\ne z .
+\]
+Suppose the signed odd parts of $r,z,w$ are not all equal.
+Complete at a general point of the identity intersection defined
+by $h^{D_i}=h^{S^2D_i}=1$, and at the image point, allowing an
+algebraic closure of the coefficient field. On $C_i$ the map
+is finite onto its image in this completion, and has just one
+geometric point over the generic point of this image.
+\end{theorem}
+
+\paragraph{The two-variable calculation.}
+First take a field $K$ algebraically closed of characteristic two,
+and a generic central value $u_0$ in $K$. Use variables $U,V$
+centered at $u_0,1$, and abbreviate $T=V-1$ and $X=L(U)$
+where $L(t)=t/(1+t)$. Rational exponents with odd denominator
+give series at these units after choosing a branch. All branches
+at one are taken with value one, and powers of $U$ use compatible
+roots of $u_0$. Put
+\[
+ J(a,b)=(1+U^aV^b)(1+U)^{b-a}(1+UV)^{-b}.
+\]
+Use compatible branches for the last two factors as well.
+Let $A,Z$ be nonzero rationals of two-parts
+$\alpha=[A]\ge2,\ \tau=[Z]\ge2$, with $A\ne Z$ and
+$(A,Z)\ne(\alpha,\tau)$. Set
+\[
+ q=\min(\alpha,\tau),\quad
+ \lambda=\frac{A-Z}{1-Z},\quad
+ \beta=\frac{Z(1-A)}{1-Z},\quad
+ \gamma=\frac{1-mZ^2}{1-Z},\quad p=[\lambda].
+\]
+Define
+\[
+       F=J(1,\lambda),\qquad G=J(A/q,\beta/q),\qquad
+       W=J(mZ,\gamma).
+\]
+We claim the completed map given by $F,G,W$ is finite onto its
+image and induces a purely inseparable extension of fraction
+fields.
+
+First, for $[b]=d>1$ finite we have
+\begin{equation}\label{eq:leadingJ}
+ J(1,b)=\frac{1+X(V^b-1)}{(1+XT)^b}
+        =1+(X+X^d)T^d+O(T^{d+1}).
+\end{equation}
+In particular $F-1$ is $T^p$ times a unit. At $V=1$,
+$J(a,b)$ reduces to $(1+U^a)/(1+U)^a$, nonconstant unless
+$a=[a]$. Indeed after extracting $[a]$ its logarithmic
+derivative in $U$ is $L(U^{a/[a]})+X$.
+At least one of $G,W$ is therefore nonconstant on $T=0$.
+The common fiber at the center has finite length, which gives
+finiteness by completeness. Furthermore at $T=0$,
+\begin{equation}\label{eq:Wdiff}
+        \partial_U W=0,\qquad
+        \partial_T\log W=L(U^{mZ})+X\ne0 ,
+\end{equation}
+since $\gamma$ is odd and $mZ$ is even in the two-adic sense.
+
+In particular it suffices to find in the fraction field of
+the completed image a function regular in the source whose
+reduction modulo $T$ has nonzero $U$-derivative. Indeed that
+function, with its central value subtracted, and $W-W(u_0,1)$
+give parameters of the source by~\eqref{eq:Wdiff}.
+Adjoining the function to the image ring gives a finite
+subalgebra of the source, complete in the induced topology.
+It therefore contains the entire source by formal inversion.
+Here the induced topology agrees with the finite module topology
+by the Artin--Rees lemma and finiteness at the center. We will
+also use this argument with $T^d,W^d$ replacing $T,W$, passing
+to a purely inseparable subring.
+
+\paragraph{Case $\alpha>\tau$.}
+This is the case where the two powers in the first argument
+of $G,W$ are even. Put
+\[
+ X_E=L(UV),\quad X_D=L(UV^\lambda),\quad
+ X_G=L(U^{A/q}V^{\beta/q}),\quad X_W=L(U^{mZ}V^\gamma).
+\]
+The logarithmic differentials of $F,G,W$ in the basis
+$d\log U,d\log V$ have rows
+\[
+      (f,0),\quad(e,g_1),\quad(e,h_1),\qquad
+ f=X_D+X,\quad e=X_E+X,\quad
+ g_1=X_G+X_E,\quad h_1=X_W+X_E .
+\]
+We have $g_1\ne h_1$. Otherwise equality of the two monomials
+would give $A/q=mZ$ and $\beta/q=\gamma$, hence $Z=q$
+and $A=mq^2$, excluded by the signed odd parts.
+
+The two independent rows of $F,W$ show that the coefficients
+of $d\log G$ in their span lie in $K(F,G,W)$.
+For detail, these three functions lie in a finite separable
+extension of $K(U,V)$ given by odd roots of units. Their
+field has transcendence degree two, with differential space
+of dimension two over this field since $K$ is perfect.
+Independence after extension gives a basis already before
+extension. The coefficients are
+$(e/f)(1+g_1/h_1)$ and $g_1/h_1$. Consequently $e/f$
+belongs to $K(F,G,W)$. Now
+\[
+       \frac e f=\frac{V+1}{V^\lambda+1}
+                  \frac{1+UV^\lambda}{1+UV}.
+\]
+Thus $(F-1)^{p-1}(e/f)^p$ is regular and reduces modulo $T$
+to $(X+X^p)^{p-1}$. This has nonzero derivative and proves
+the claim in this case.
+
+\paragraph{Case $\alpha\le\tau$.}
+If $A\ne\alpha$, then $G$ itself has the required derivative
+at $T=0$ since $A/q$ is odd. We can therefore assume
+$A=\alpha$ and $Z\ne\tau$. Write $b=\beta/\alpha$,
+so $G=J(1,b)$.
+
+If $\alpha=\tau$ then $b$ is odd and
+$[1-b]=p/\alpha=:d>1$. Interchanging the two pivots $U,UV$
+gives $J(1,b)$ as $J(1,1-b)$ in variables $UV,V^{-1}$.
+Equation~\eqref{eq:leadingJ} shows that
+\[
+      \frac{F-1}{(G-1)^\alpha}
+          \ \bmod T=\frac{X+X^p}{(X+X^d)^\alpha}
+\]
+is a regular reduction with nonzero derivative.
+
+Finally suppose $\alpha<\tau$. Now $[\lambda]=\alpha$
+and $[b]=\tau/\alpha$ are both greater than one.
+We have $\lambda\ne b$ since equality implies $Z=\alpha^2$.
+Set $d=\min([\lambda],[b])$. The two functions $F,G$ belong
+to $K[[U-u_0,T^d]]$ by~\eqref{eq:leadingJ}.
+Choose $B_1$ among them of smaller order after subtracting
+one, with either choice at equality. Take $B_2$ to be the
+other if the orders differ and $F/G$ if they agree.
+Then for a power of two $j>d$,
+\[
+ B_1-1=(X+X^d)T^d+\cdots,\qquad
+ B_2-1=(X+X^j)T^j+\cdots .
+\]
+Indeed for equal orders one has $j=[\lambda-b]$, by taking
+the quotient of the exact expressions in~\eqref{eq:leadingJ}.
+The regular function $(B_2-1)/(B_1-1)^{j/d}$ now has reduction
+$(X+X^j)/(X+X^d)^{j/d}$ with nonzero derivative.
+Apply the parameter argument in $K[[U-u_0,T^d]]$ using
+$F,G,W^d$ as the map. This smaller map is finite by the
+same fiber argument since $W(U,1)$ is nonconstant.
+Its fraction fields agree, and adjoining $T$ is purely
+inseparable. This completes the two-variable calculation.
+
+\begin{proof}[Proof of Theorem~\ref{thm:threeequal}]
+On the ratio subtorus $C_i$ the restrictions of the five rows
+\[
+     Q_i,\quad SQ_i,\quad SP_i,\quad S^2 Q_i,\quad S^2 P_i
+\]
+have respective coordinates in the rational basis $SD_i,S^2D_i$
+given by
+\[
+     (z,w/m),\quad(r,z),\quad(w,z),\quad(w,r),\quad(w,w).
+\]
+This follows by multiplying $(R-1)^{-1}$ and $(R-1)^{-1}+1$
+by the appropriate powers of $S$ and discarding the coefficient
+of $D_i$. Put $A=r/w,\ Z=z/w$. Since $[w]=1$, these satisfy
+the hypotheses of the calculation. Choose the monomials
+\[
+     U=h^{SP_i},\qquad V=h^{S^2P_i-SP_i}.
+\]
+Their characters are independent. At the general identity
+intersection $U=u_0$ is generic and $V=1$.
+In the basis of $U,V$ the five ratios are
+\[
+  U^ZV^{\gamma/m},\quad U^A V^\beta,\quad
+  U,\quad UV^\lambda,\quad UV.
+\]
+The rational powers on this identity intersection are coherent,
+by taking roots on a common covering torus of the ratio subtorus.
+All the sums are nonzero there.
+
+We explain the passage to the completed secant map.
+Write the summands as $(hv,v)$ and denote the sum in row $L$
+by $\Sigma L=v^L(1+h^L)$. The rows advanced by $S$ or $S^2$
+are available by raising the corresponding sums to powers of
+two. The three target quantities
+\[
+    \Sigma P_i/\Sigma Q_i,\quad \Sigma(SP_i),\quad
+    \Sigma(S^2P_i)
+\]
+carry the three coordinates of $v$, once the ratio is given.
+Indeed the first equals $v^{D_i}$ on this divisor, and
+$D_i,SP_i,S^2P_i$ are independent. Changing the coordinates of
+a torus by an independent list of characters gives a finite
+map that is purely inseparable on completions at chosen
+geometric points. This follows by Smith normal form, since
+the odd parts of the diagonal powers are locally invertible.
+The same observation applies to the two coordinates $U,V$
+on the ratio subtorus.
+
+For a row $L$ with
+$L=aSP_i+b(S^2P_i-SP_i)+cD_i$, divide its sum by
+\[
+ (\Sigma(SP_i))^{a-b}(\Sigma(S^2P_i))^b
+                 (\Sigma P_i/\Sigma Q_i)^c.
+\]
+On the divisor the result is $J(a,b)$. These rational powers
+of target units are available up to purely inseparable
+extension in the completed image. More precisely, odd roots
+of units exist uniquely with the chosen central values by
+Hensel's lemma, and fixed powers of two clear all remaining
+denominators. Branch choices can always be made with the
+indicated central values, or corrected by constants. Applying
+this to $S^2Q_i,SQ_i,Q_i$ gives $F,G^q,W^{1/m}$ respectively.
+
+It follows that the completed source is finite over its image
+and the fraction field extension is purely inseparable.
+Indeed, after carrying the three free coordinates, the
+two-variable result gives this conclusion over $F,G,W$,
+and it still holds over any fixed simultaneous Frobenius
+powers of these functions. These latter powers belong to the
+completed target image. Passing to the actual source from
+$U,V$ and the carried coordinates adds only finite purely
+inseparable extensions as just observed. This proves the
+assertion on geometric points.
+\end{proof}

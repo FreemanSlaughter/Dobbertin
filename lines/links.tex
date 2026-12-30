@@ -1,0 +1,46 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A comparison at every distance}\label{sec:links}
+For each $a_i\ne0$ use the step $i$ from every residue, with
+length $i+\ell v_2(a_i)>0$. For $0<j<\ell$ let $u,v$ be
+the two vertices $0,j$ in either order. For a shortest path
+$\pi:u\to v$ let $p_a=2^{(u+L_a-a)/\ell}$ where $L_a$
+is the length of its prefix through $a$. Use representatives
+between zero and $\ell-1$. These are powers of two determined
+by the visited vertices since every prefix is shortest.
+
+On the image torus write the characters as $Q_i=\theta^iQ$,
+$P_i=\theta^iP$, $D_i=P_i-Q_i$. For a ratio $t$ of summands
+write $T_i=t^{Q_i}$ and $U_i=t^{P_i}$. Work on any component of
+$t^{D_0}=t^{D_j}=1$. At a general point there are no further
+critical rows by rational independence of the $D_i$. Define
+\[
+ C_{uv}=\sum_{\pi:u\to v}
+ \frac{\prod_{a\to b\ \mathrm{in}\ \pi}
+                (1+U_a^{p_a}/T_b^{p_b})}
+      {\prod_{a\ \mathrm{internal\ in}\ \pi}
+                (1+U_a^{p_a}/T_a^{p_a})}.
+\]
+By \cite[Theorem 1]{cross} if $C_{0j}C_{j0}\ne0$ there is
+a unique off-diagonal pair orbit coalescing generically on
+either incident divisor, the same orbit on both.
+
+\begin{proposition}\label{prop:formal}
+For every connected ratio these tests at \emph{every} distance
+are nonzero rational functions in independent $T_i,U_i$
+subject only to $T_0=U_0$, $T_j=U_j$.
+\end{proposition}
+\begin{proof}
+For each direction choose a shortest path with a maximum
+number of internal vertices. Multiply by the product of its
+internal denominator factors and set $U_a=T_a$ at those vertices,
+canceling the corresponding denominators before substitution.
+All other terms vanish. Indeed the internal vertices have a
+forced order by their prefix lengths, so no other shortest path
+uses them all. The chosen numerator survives since each edge
+has different endpoint variables.
+\end{proof}
+
+The earlier test in \cite{paths} compares return coefficients
+as well. The appendix gives a separate transfer lemma and an
+example of cancellation in that problem. The present counting
+proof uses only the two cross coefficients.

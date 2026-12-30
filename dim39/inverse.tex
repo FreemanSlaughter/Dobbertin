@@ -1,0 +1,119 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{An exact intersection count near the inverse}
+Here $q$ is any power of two. Let $H\subseteq\F_q^\times$ be
+a subgroup of index $h$, and put
+\[
+    W=\{w+w^{-1}\mid w\in H\setminus\{1\}\},\qquad
+    I(r)=|W\cap rW|\quad(r\in\F_q^\times).
+\]
+The set $W$ is the image of the inverse derivative on the
+pairs with ratio in $H$. Both $w$ and $w^{-1}$ give the same
+value and these are its only preimages.
+
+\begin{proposition}\label{prop:intersection}
+For $r\ne1$ write $a=\sqrt r$ and let $C_a$ be the closure in
+$\mathbb P^1\times\mathbb P^1$ of
+\[
+                  Y^h Z^h+1=a(Y^h+Z^h).
+\]
+This curve is smooth and geometrically irreducible of genus
+$(h-1)^2$. Its exact point count is
+\[
+       \#C_a(\F_q)=h^2(1+4I(r))+4h\,\mathbf 1_{r\in H}.
+\]
+\end{proposition}
+
+\begin{proof}
+On the affine chart the derivatives are
+$Y^{h-1}(Z^h+a)$ and $Z^{h-1}(Y^h+a)$, since $h$ is odd.
+At nonzero coordinates simultaneous vanishing on the curve
+would force $a^2=1$. At a zero coordinate the derivative with
+respect to the other coordinate is nonzero. Inverting either
+variable gives the same equation with $a$ replaced by $1/a$,
+so this covers all charts. Geometric irreducibility follows
+from Eisenstein applied to
+\[
+             Z^h-\frac{1+aY^h}{Y^h+a}
+\]
+at any root of $1+aY^h$ over the algebraic closure. Those roots
+are simple, the denominator does not vanish there, and the two
+coefficients of the original polynomial in $Z$ are coprime.
+Adjunction for bidegree $(h,h)$ gives the genus.
+
+On the open torus put $s=Y^h$, $t=Z^h$. Every $(s,t)\in H^2$
+has $h^2$ rational lifts. The change
+\[
+                  w=s/t,\qquad z=st
+\]
+is a bijection on $H^2$ because squaring is invertible on $H$.
+Then $st+1=a(s+t)$ holds exactly when
+\[
+                  z+z^{-1}=r(w+w^{-1}),
+\]
+as seen by squaring and dividing by $st$. The unique solution
+with $w=1$ or $z=1$ has both equal to $1$. For each remaining
+common value there are two choices each for $w$ and $z$.
+The boundary lines $Y=0,\infty$ give $Z^h=1/a,a$, respectively,
+and likewise after interchanging the coordinates. They give
+disjoint sets of $h$ rational points each if $a\in H$ and no
+rational points otherwise. Since $a\in H$ exactly when
+$r\in H$, this proves the formula.
+\end{proof}
+
+For a positive integer $d$, let $N_H(d)$ count unordered
+collisions of $D_d$ on the unordered input pairs
+$\{x,x+1\}$ with $x/(x+1)\in H$. Thus a collision involves two
+distinct pairs, each disjoint from $\{0,1\}$. The definition
+does not depend on the ordering within a pair.
+
+\begin{theorem}\label{thm:inverse}
+Suppose $|H|\mid d+1$, and put $g=\gcd(q-1,d-1)$. Then
+\[
+           2N_H(d)=\sum_{\substack{r^g=1\\r\ne1}} I(r)
+\]
+and
+\[
+   \left|8h^2N_H(d)-(g-1)(q+1-h^2)\right|
+          \le 2(g-1)(h-1)^2\sqrt q .
+\]
+In particular, if $g=1$ there is no such collision for any
+$q$. If $g>1$ and $q+1>2(h-1)^2\sqrt q+h^2$, then
+$N_H(d)>0$, so $x^d$ fails to be APN.
+\end{theorem}
+\begin{proof}
+Write $w=x/(x+1)$ and let $2u\equiv1-d\pmod{q-1}$. Then
+$u\equiv1\pmod{|H|}$, so for $w\in H\setminus\{1\}$,
+\[
+        D_d(x)=\frac{1+w^{-1}}{(1+w)^d}
+              =w^{-1}(1+w)^{1-d}=(w+w^{-1})^u .
+\]
+Translation by one sends $w$ to $1/w$. Therefore the
+unordered input pairs in question are in bijection with $W$,
+and their derivative values are the $u$th powers of its elements.
+Two different elements give the same value exactly when their
+ratio is a nonidentity $g$th root of unity, since
+$\gcd(u,q-1)=g$. Counting both orders proves the equality.
+
+As $|H|$ is odd and divides $d+1$, it is coprime to $g$.
+No nonidentity $g$th root belongs to $H$. Proposition~\ref{prop:intersection}
+and the Hasse--Weil bound give
+\[
+       \left|4h^2 I(r)-(q+1-h^2)\right|\le2(h-1)^2\sqrt q
+\]
+for each summand. Summing gives the assertion.
+\end{proof}
+
+Taking $|H|=\gcd(q-1,d+1)$ gives a threshold quadratic in $h$
+for $\sqrt q$ under the extra fixed-point condition $g>1$.
+The negative-Frobenius test in Report I has the sufficient
+bound $\sqrt q>3+6h^2(h-1)$ without this condition when $h>1$.
+Rotation applies the present theorem also to
+$|H|\mid d+2^i$, replacing $g$ by $\gcd(q-1,d-2^i)$.
+
+In degree $39$ take $|H|=P$, $h=553$ and $d\equiv-1\pmod P$.
+The strict inequality holds since $2(h-1)^2=609408$ and
+$\sqrt q>741455$. Thus exactly the lifts with $g>1$ admit a
+subgroup collision. The three eligible values of $s$ in this
+case are precisely the ones found in Section 2. This conclusion
+about the subgroup by itself leaves the other $231$ lifts
+undecided, which is why the direct check matters.

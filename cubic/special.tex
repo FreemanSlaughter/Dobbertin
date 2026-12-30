@@ -1,0 +1,236 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A multiple of the Kasami difference}
+\label{sec:multiple}
+\begin{theorem}\label{thm:multiple}
+Let $S=\theta^\ell$ with $\ell>0$, $3\nmid\ell$ and
+$\theta^3=2$. Let $c$ be a rational number with odd numerator
+and denominator in lowest terms. Then
+\[
+                          R=1+c(S^2-S)
+\]
+is stable exactly when $c\ne1$.
+\end{theorem}
+\begin{proof}
+Put $m=S^3$ and $D_*=1+(m-1)c$. The case $c=1$ is Kasami,
+hence unstable by the fixed point estimate and the Kasami
+theorem in arbitrarily large prime dimensions. Assume $c\ne1$.
+The identity
+\[
+           (R^{-1}-1)^{-1}=r+wS+(w/m)S^2,\qquad
+           w=-1/((m-1)c),\qquad r=w-1=D_*w
+\]
+handles two special cases. If $D_*=0$ use the vanishing-weight
+classification of~\cite{zeros}. If $D_*$ is a positive integral
+power of two, all four signed odd parts agree, so use~\cite{equal}.
+Indeed $R$ cannot be an inverse Kasami ratio, whose constant
+coefficient is $1/(1+2^j)$ in the power basis, and comparison
+of the two nonconstant terms with $-\theta^j+\theta^{2j}$
+would require $j=\ell,c=1$ for $c>0$, or $j=-\ell$ for $c<0$.
+
+In the rest of the proof put
+\[
+              h=2^{v_2(D_*)},\qquad n=2^{v_2(1-c)} .
+\]
+These are finite powers of two at least two, and $D_*\ne h$.
+
+\paragraph{A local map with one remaining coordinate.}
+Write $c=p/q$ in lowest terms with $q>0$. At indices
+$0,\ell,2\ell$ the two lists on the parameter torus are
+\[
+ Q_i=X_i^q,\qquad
+ P_i=X_i^q(X_{i+2}/X_{i+1})^p,\qquad X_{i+3}=X_i^m
+                     \quad(0\le i<3).
+\]
+As in~\cite{periods} we use the ordered secant map on the
+image torus. These coordinates differ from the original ones
+by permutations and powers of two on both source and target,
+which preserve the geometric component problem by universal
+homeomorphisms. A one-row shift here is the original $D^\ell$.
+The parameter torus maps finitely and \'etale to its image
+because its projection to the $Q$ list does. Thus we may use
+a chosen lift for completions.
+
+Normalize the three $Q$ sums to one by a common torus
+multiplier. This splits off the sums as free parameters,
+since taking $q$th roots of their units is \'etale. Use
+$x,y,z$ for the three $Q$ entries of the first summand and
+$1+x,1+y,1+z$ for the second. The center has
+\[
+                     x=x_0,\qquad y=z=x_0^m,
+\]
+where $x_0$ is transcendental. In each summand take the
+last two raw coordinates to be the $m$th power of the first.
+This is a general point of the normalized identity intersection
+of the first two critical divisors. All rational powers below
+use these lifts and their unique formal continuations. The
+coefficient field $K$ is algebraically closed.
+
+Put $b=x^m$. Write the normalized $P$ sums as
+\[
+\begin{aligned}
+ 1+U&=x(z/y)^c+(1+x)((1+z)/(1+y))^c,\\
+ 1+V&=y(b/z)^c+(1+y)((1+b)/(1+z))^c,\\
+ H&=z(y^m/b)^c+(1+z)((1+y^m)/(1+b))^c .
+\end{aligned}
+\]
+Their Jacobian matrix in $x,y,z$ is upper triangular.
+The three diagonal entries are respectively a unit times
+$y+z$, a unit times $z+b$, and a unit. The last assertion
+uses $(m-1)c\ne0$ and transcendence. The first two reduced
+critical divisors $C_0,C_1$ are thus $y=z$ and $z=b$ locally.
+On $C_0$ we have $U=0$ and
+\[
+             U_y=U_z=(x+y)/(y(1+y))
+\]
+is a unit. Thus $U$ is $y+z$ times a unit, and $U,H,x$ are
+source coordinates, expanded at their central values. The
+remaining output $V=V(U,H,x)$ satisfies
+\begin{equation}\label{eq:multiple-jac}
+                V_x=U(z+b)\cdot\text{unit}.
+\end{equation}
+Here and below derivatives of $V$ in these new coordinates
+fix the other two. The factor $z+b$ has unit $H$ derivative.
+
+\paragraph{The restriction and its first variation.}
+On $U=0$ set $\lambda=y+b=z+b$, and put
+\[
+ P=(1+\lambda/b)^{1-c},\qquad
+ Q=(1+\lambda/(1+b))^{1-c}.
+\]
+The restrictions of $1+V,H$ are
+\[
+\begin{aligned}
+ \Phi(b,\lambda)&=bP+(1+b)Q,\\
+ \Psi(b,\lambda)&=b^{D_*}(1+\lambda/b)^{1+mc}
+       +(1+b)^{D_*}(1+\lambda/(1+b))^{1+mc}.
+\end{aligned}
+\]
+The series $\Psi$ has unit $\lambda$ derivative at the center.
+There $b\mapsto \Psi(b,0)$ has local degree $h$, since after
+taking out the $h$th power the exponent $D_*/h$ is odd and
+different from one. Moreover $\Phi$ is a series in $\lambda^n$
+with
+\[
+ \Phi=1+A(b)\lambda^n+O(\lambda^{2n}),\qquad
+ A(b)=b^{1-n}+(1+b)^{1-n}
+     =\frac{b+b^n}{(b(1+b))^n}.
+\]
+Both $A$ and $A'$ are units. Consequently at $U=0,H=H_0$
+the change of $V$ has order $mhn$ in $x-x_0$, where $H_0$
+is the central value. In particular the local map is finite
+by Weierstrass division.
+
+We also need $V_U$ on this divisor. In the original coordinates
+the two partial derivatives of $V$ in $y,z$ coincide on $y=z$,
+and equal $(b/y)^c+((1+b)/(1+y))^c$. Dividing by $U_y$ gives
+\begin{equation}\label{eq:multiple-first}
+ M(x,\lambda):=V_U(0,H,x)
+      =\frac{\lambda\Phi+b(1+b)(P+Q)}{x+b+\lambda}
+      =\frac{\lambda}{x+b}+O(\lambda^2).
+\end{equation}
+
+\paragraph{A consequence of reducibility.}
+In the completed fiber square at the diagonal over our center,
+take the second $x$ coordinate to be $x+\tau$. After removing
+the diagonal factor the equation is
+\[
+                 F=\frac{V(U,H,x+\tau)-V(U,H,x)}{\tau}=0 .
+\]
+We show that $F$ is irreducible in
+$K[[U,H-H_0,x-x_0,\tau]]$. Suppose $F=F_1F_2$ with nonunits.
+By~\eqref{eq:multiple-jac} their specializations at $\tau=0$
+must be $U$ and $z+b$ up to units, in that order after
+permuting. Indeed these are distinct prime parameters.
+In particular $(F_2)_H$ is a unit. On setting $U=0$ the
+derivative $F_H$ vanishes identically, since $\Phi$ uses
+only $\lambda^n$ and $n\ge2$. Hence on $U=F_2=0$ we have
+$F_1=0$ as well, and therefore $F_U=0$.
+
+Fix $x=x_0$ for the rest of this calculation. Solve
+$U=F_2=0$ for $H$ as a series in $\tau$ starting at $H_0$.
+Write $x'=x+\tau$, $b'=b+\tau^m$, and use $\lambda,\lambda'$
+for the two series vanishing at zero obtained by solving
+$\Psi=H$ over $b,b'$. The equations $F=F_U=0$ give
+\begin{equation}\label{eq:multiple-equalities}
+ \Phi(b,\lambda)=\Phi(b',\lambda'),\qquad
+ M(x,\lambda)=M(x',\lambda').
+\end{equation}
+Neither $\lambda$ nor $\lambda'$ is identically zero. Otherwise
+the $\Phi$ equation forces both zero, contradicting the order
+$mh$ of $\Psi(b,0)-\Psi(b',0)$.
+Let $j=\operatorname{ord}_\tau\lambda$, also the order of
+$\lambda'$ by the $\Phi$ equation. Then
+\[
+ \operatorname{ord}_\tau(\lambda+\lambda')=j+m/n .
+\]
+Indeed changing $\lambda$ alone in $\Phi$ gives a unit times
+$(\lambda+\lambda')^n$, and changing $b$ alone gives a unit
+times $\tau^m\lambda^n$ since $A'$ is a unit.
+Likewise the change of $\Psi$ at fixed $\lambda$ has order at
+least $\min(mh,m+j)$ by separating its constant term in
+$\lambda$. Its derivative in $\lambda$ is a unit. Consequently
+\begin{equation}\label{eq:multiple-order}
+                  j\ge mh-m/n>m .
+\end{equation}
+
+\paragraph{The comparison.}
+Consider the regular quotient
+\[
+ \frac{\Phi-1}{M^n}=J(x)+O(\lambda),\qquad
+ J(x)=\frac{(b+b^n)(x+b)^n}{(b(1+b))^n}.
+\]
+Its values agree by~\eqref{eq:multiple-equalities}, forcing
+$J(x')-J(x)$ to have order at least $j$. If $n\ne m$ this
+difference has order $\min(m,n)$ by the two numerator factors,
+since the denominator changes in order $mn$. If $n=m>2$ the
+numerator is $(x+b)^{2m}$, so the difference has order $2m$.
+In this case $D_*=m+(m-1)(c-1)$ gives $h\ge2m$, and
+\eqref{eq:multiple-order} again contradicts that order.
+
+It remains to consider $n=m=2$, where $J(x)=1$.
+Put $s=x+x^2$, $\xi=\lambda/s$, $e=(1-c)/2$, and use
+$Z=(\Phi-1)^{1/2}$, which is unique. With $u=x/(1+x)$ one has
+\[
+          Z=x(1+\xi/u)^e+(1+x)(1+u\xi)^e+1.
+\]
+Here $e$ is odd. Its reduction modulo four is either one or
+three. Write $\epsilon=0$ or $1$, respectively. The coefficients
+of degrees two and three in $(1+T)^e$ are both $\epsilon$.
+Consequently
+\[
+ Z=\xi+\epsilon(1+1/s)\xi^2
+          +\epsilon(1+1/s+1/s^2)\xi^3+O(\xi^4).
+\]
+Since $b(1+b)=s^2$ and $s^2(P+Q)=\xi^2+O(\xi^4)$,
+\eqref{eq:multiple-first} gives
+\[
+          M=\xi+(1+1/s)\xi^2+(1/s)\xi^3+O(\xi^4).
+\]
+The two points in~\eqref{eq:multiple-equalities} have the
+same $Z$ and $M$, with $Z$ of order $j$. If $\epsilon=0$,
+$(M+Z)/Z^2$ reduces to $1+1/s$ modulo $\xi$. If $\epsilon=1$,
+$(M+Z)/Z^3$ reduces to $1+1/s^2$. The changes of these two
+coefficients under $x\mapsto x+\tau$ have orders one and two,
+respectively. Both are less than $j$, a contradiction in either
+case. This proves irreducibility.
+
+\paragraph{Return to the geometric components.}
+The off-diagonal equation is regular of order $mhn-1$ in
+$\tau$ at the center, so defines a component dominating the
+first source by Weierstrass division. Restoring the carried
+parameters extends a domain by formal variables. Reversal
+does not pass through this diagonal point since the two
+summands are distinct. By~\eqref{eq:multiple-jac} the
+off-diagonal component meets the diagonal over both reduced
+critical divisors. Hence a unique global off-diagonal pair
+component coalesces generically on either, and these two
+components agree. Indeed any such global component contains
+the diagonal over the chosen center in its closure and gives
+a branch in the completion by faithful flatness. Conversely
+the two local divisor germs contract to the corresponding
+generic divisors, since the divisors are smooth and irreducible.
+The shift by $\ell$ carries $C_1$ to $C_0$, and squaring
+preserves both. Thus the common component is preserved by
+$D^\ell$ and $D^3$, hence by $D$. The lifting result
+of~\cite{periods} proves stability.
+\end{proof}

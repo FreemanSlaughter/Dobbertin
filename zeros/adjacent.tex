@@ -1,0 +1,263 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{Two exceptional links}
+\label{sec:adjacent}
+Put $\xi=d\theta^\nu$, $d=2^j$ with $j\ge0$, $\nu=1,2$, and
+$E=\xi^3=2^{3j+\nu}$. We treat two families in which one
+of the link tests can fail identically.
+
+\begin{theorem}\label{zero:adjacent}
+The following ratios are stable, as are their inverses.
+\begin{align}
+ 1+\frac{\xi}{r(1+\xi)}
+    &\qquad (r\text{ odd},\ r\ne-1),\label{zero:family1}\\
+ 1+\frac{\xi}{1+n\xi^2}
+    &\qquad (n\in\zm\setminus\{0\},\ n\ne 2^a\text{ for }a\ge0).
+    \label{zero:family2}
+\end{align}
+\end{theorem}
+
+For $r=1$ the ratio is $(1+2\xi)/(1+\xi)$. In a large prime
+dimension $l$ the two Gold indices are $(3j+\nu)/3$ and
+$(3j+\nu)/3+1$ modulo $l$. Neither index vanishes and neither
+equals plus or minus three times the other, since none of these
+equalities holds in $\qq$. By the Gold-ratio classification
+of~\cite{gold}, the power fails to be APN in every sufficiently
+large prime dimension. Thus the ratio is stable by~\cite{periods}.
+
+\paragraph{The cyclic coordinates.}
+Use $X,Y,Z$ as in Section~\ref{sec:pure}. The polynomials
+$P,Q$ obtained by clearing the displayed denominators have
+$P-Q=\xi$, and again the row lattice is full. Indeed its
+index divides both a power of two and the odd norm of $Q$.
+After reordering and raising rows to powers of two the
+denominator lists for~\eqref{zero:family1} and~\eqref{zero:family2}
+respectively are
+\[
+  ((XY)^r,(YZ)^r,(ZX^E)^r),\qquad
+  (XZ^n,YX^{nE},ZY^{nE}).
+\]
+The numerator list in either case is obtained by multiplying
+the entries by $Y,Z,X^E$, respectively. Write $q_i,p_i$
+for sums of the corresponding entries at $(X,Y,Z),(X',Y',Z')$,
+with indices starting at zero. On both source and target the
+cyclic operation $S$ applies
+\[
+                 (X,Y,Z)\longmapsto(Y,Z,X^E)
+\]
+to each list. This is $D^{3j+\nu}$ in these coordinates.
+The changes made on the source and the target are finite
+universal homeomorphisms, so they preserve geometric
+components of the reduced fiber square and the action on
+generic sheets by invariance under purely inseparable
+extensions.
+
+In both cases the reduced critical locus of the ordered sum
+map consists of the three divisors
+$X=X'$, $Y=Y'$, $Z=Z'$. Indeed the block Jacobian in the
+order of row pairs $2,1,0$ and coordinate pairs $Z,Y,X$
+is triangular. Its diagonal determinants are units times
+$X^E+X'^E,Z+Z',Y+Y'$, respectively.
+
+\begin{lemma}\label{zero:cyclic}
+For either of these lists it suffices to verify the following.
+\begin{enumerate}
+\item The sum map is quasi-finite at a general point of
+$Y=Y',Z=Z'$.
+\item Above the image of a general point of $Y=Y'$ there
+is only one geometric point on this divisor up to reversal.
+\item At such a general point one can fix all sums except
+$p_0$ and vary one source coordinate by $t$, solving uniquely
+for the others. The resulting change of $p_0$ has order $E$
+and nonzero coefficient in degree $E+1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The closures of the three critical images are hypersurfaces
+by quasi-finiteness and cyclicity, and are distinct. Otherwise
+they all coincide by cyclicity, and the restriction of $S$
+to the common hypersurface would have degree whose cube is
+$E^5$, since $S^3$ raises coordinates to the $E$th power.
+This is impossible since $3\nmid 3j+\nu$.
+
+Complete at the general ordered center of the first condition
+and its image, extending the coefficient field to an algebraic
+closure. This gives a finite free map with a transitive action
+on its generic sheets, which form a subset of the global sheets
+containing no reverses, as in the local comparison of~\cite{paths}.
+The generic point of the completed divisor $Y=Y'$ contracts to
+the corresponding generic point before completion, since this
+divisor is smooth. At its branch value the completed map has
+only one geometric critical point. Indeed the other critical
+images are distinct, and reversal belongs to the other ordered
+center. One can see the latter assertion by taking a finite
+extension of the quasi-finite map near the two centers, by
+Zariski's main theorem, and separating the two local factors
+over the completed target.
+
+The transverse calculation in the third condition now gives
+a doubly transitive action supported on $E$ local sheets
+and a unique global off-diagonal pair orbit coalescing
+generically on $Y=Y'$. Explicitly, for the one-variable series
+$F(t)$ the difference quotient $(F(t+v)-F(t))/v$ has a
+Newton segment of width $E-1$ and height $E$. Thus the
+other $E-1$ sheets are transitive over the first one.
+The same calculation rules out a factorization of the
+off-diagonal Weierstrass polynomial at the generic diagonal.
+All other points lift uniquely since they are unramified.
+The completion and generic line arguments are exactly those
+of~\cite{paths}, in the paragraphs on uniqueness and joining
+the orbits.
+
+Applying this argument at the $S$-image of the center and
+transporting back gives the same conclusions for $Z=Z'$ in
+our original completion. Indeed $S$ on both completed spaces
+is finite and purely inseparable, with third iterate a power
+of Frobenius, and carries $Z=Z'$ to $Y=Y'$. Quasi-finiteness
+and the generic sheet actions are preserved, including their
+identifications with the global actions. Finally, translate
+the supports to meet by transitivity. Two common sheets give
+the same pair orbit. For one common sheet $c$ and sheets
+$a,b$ on opposite sides, the two supported actions take
+$(a,c)$ to $(a,b)$ and then to $(c,b)$, with the same
+conclusion. Thus $S$ fixes this orbit. So does $D^3$ by
+uniqueness at the divisor defined over $\F_2$, proving
+stability since $\gcd(3,3j+\nu)=1$.
+\end{proof}
+
+\subsection{A common odd multiplier}
+We verify the lemma for~\eqref{zero:family1}, $|r|>1$.
+Write
+\[
+ T=X^r,\qquad V=Y^r,\qquad U=Z^r,
+\]
+and use primes for the second point. At the central intersection
+$q_1=p_1=0$ forces $Z=Z'$ and then $Y=Y'$ locally. The ratio
+$p_0/q_0$ fixes $Y$, and $q_0,q_2$ then fix $T+T'$ and $U$.
+Finally $p_2$ fixes $X^{r+1}+X'^{r+1}$. The two sums in
+$X,X'$ give a generically finite map. Indeed taking out the
+power of two from the second exponent leaves distinct odd
+exponents $r,(r+1)/[r+1]$, giving nonzero Jacobian.
+
+At a general point of $Y=Y'$, $p_0/q_0$ again determines $Y$.
+Hence the data give $T+T'=B$, $U+U'$ and
+$Z^{r+1}+Z'^{r+1}$. At any competing critical point, denoted
+by subscript $1$, the values $Z_1,Z'_1$ are thus algebraic
+over $k(Z,Z')$ by the preceding Jacobian. The equation for
+$q_2$ gives
+\[
+ T_1^E=T^E+\lambda B^E,\qquad
+ T_1'^E=T^E+(1+\lambda) B^E,\qquad
+ \lambda=\frac{U+U_1}{U+U'} .
+\]
+Suppose $\lambda\notin\{0,1\}$. Use the valuation at $T^E=0$
+in the rational function field in $T^E$ over an algebraic
+closure of $k(Z,Z',B)$. In the equality of the two expressions
+for $p_2$, the term $U X^{E(r+1)}$ has valuation $(r+1)/r$.
+The other three terms have Laurent expansions in integral
+powers, since they use $r$th roots of units with $r$ odd.
+This is impossible for $|r|>1$. Thus after possible reversal
+$U_1=U,T_1=T$ and the primed values also agree. The remaining
+ambiguities are $r$th roots of unity multiplying $Z,Z',X,X'$.
+The sum $p_1$ removes those for $Z,Z'$ by algebraic independence,
+and $p_2$ then removes the others since $\gcd(r,E)=1$.
+
+For the transverse calculation vary $T$ by $t$, an equivalent
+local parameter since $r$ is odd. Solve $q_2,p_2$ for $U,U'$
+and $q_1,p_1$ for $V,V'$ as series in the changes of
+$T^E,T'^E$. Then $q_0$ gives a change $t+O(t^E)$ in $T'$.
+The changes of $U,U',V,V'$ lie in $k'[[t^E]]$ over the residue
+field $k'$. Denote their degree $E$ coefficients by
+$u,u',v,v'$. Since $r+1$ is even,
+\[
+ \begin{aligned}
+ T^E u+T'^E u'&=U+U',&
+ X^{E(r+1)}u+X'^{E(r+1)}u'&=0,\\
+ Uv+U'v'&=V(u+u'),&
+ Z^{r+1}v+Z'^{r+1}v'&=0.
+ \end{aligned}
+\]
+In particular $u+u'$, $v+v'$ and $Tv+T'v'$ are nonzero by
+independence of the original coordinates. In $p_0+Y q_0$
+with $Y$ here held at its initial value the first two
+coefficients are consequently
+\[
+                   Y(Tv+T'v'),\qquad Y(v+v')
+\]
+in degrees $E,E+1$. This proves the three conditions.
+
+\subsection{An integral multiplier on the second shift}
+We verify the lemma for~\eqref{zero:family2}. Let $N=[n]$
+and $l=n/N$, so $l$ is odd and $l\ne1$. At the central
+intersection any positive-dimensional fiber germ lies in
+the critical locus, hence on $Y=Y'$ or $Z=Z'$. On either
+divisor $q_2=0$ gives both equalities locally. Then $p_0/q_0$
+and $p_1/q_1$ fix $Y,Z$, leaving $X+X'$ and $X^n+X'^n$
+fixed. The exponents $1,l$ give a nonzero Jacobian, proving
+quasi-finiteness there.
+
+At a general point of $Y=Y'$, the data give $Y=p_0/q_0$ and
+$Z+Z'=q_2/Y^{nE}$. Put
+\[
+ U=X^E,\quad V=X'^E,\quad z=Z/(Z+Z'),\quad s=U+V,\quad
+ H=U^n+V^n.
+\]
+The sums $q_1,p_2,p_1,q_0$ after rescaling and taking powers
+or unique roots of powers of two give
+\[
+ T=H^{1/N}=U^l+V^l,\quad b=V+sz,\quad a=V^n+Hz,\quad
+ L=Uz^{nE}+V(1+z)^{nE}.
+\]
+The map $(U,V,z)\mapsto(T,L,b)$ has invertible generic
+Jacobian, since the first two rows in $U,V$ are
+$(U^{l-1},V^{l-1})$ and $(z^{nE},(1+z)^{nE})$, and $b_z=s$.
+The derivation with respect to $b$ fixing $T,L$ therefore
+extends uniquely to the separable function field. It fixes
+$U,V$, giving
+\[
+                         \frac{\partial a}{\partial b}=H/s .
+\]
+This determines $s$ from the data. Indeed $a$ is separable over
+$k(T,L,b)$ and the derivative belongs to $k(T,L,b,a)$ by
+differentiating its minimal polynomial.
+
+For a competing point $U_1,V_1$ are algebraic over $k(U,V)$
+by the exponents $1,l$, and $z_1=z+\lambda$ where
+$\lambda=(V+V_1)/s$. If $n<0$, comparison of poles in $L$
+as a function of $z$ gives $\lambda\in\{0,1\}$. If $n>0$,
+compare coefficients of degree $l-1$ in $z^{NE}$ to get
+$V=V_1+s\lambda^{NE}$. Thus $\lambda$ is constant since
+$NE\ge2$. Equality of $a$ now requires
+\[
+ (\lambda U+(1+\lambda)V)^n=\lambda U^n+(1+\lambda)V^n .
+\]
+The mixed coefficient of $U^N V^{n-N}$ shows again that
+$\lambda\in\{0,1\}$. This proves uniqueness up to reversal.
+
+Finally use an increment $t$ of $X$. The sums $q_2,p_2,q_1,p_1$
+determine $Z,Z',Y,Y'$ implicitly as series in the changes
+of $U,V$ by the block Jacobian. The sum $q_0$ gives an
+increment $(Z/Z')^n t+O(t^E)$ of $X'$. Thus the four changes
+lie in $k'[[t^E]]$. Put
+\[
+ \lambda=(Z/Z')^{nE},\qquad
+ C=\frac{Z+\lambda Z'}{U+V},\qquad
+ J=\frac{HC}{Z+Z'},\qquad \epsilon=n\bmod 2.
+\]
+In degree $E$ the changes of $U,V$ have coefficients $1,\lambda$.
+The equations for $q_2,p_2$ give $C$ for both $Z,Z'$.
+Those for $q_1,p_1$ give the coefficients for $Y,Y'$ as
+\[
+ v=Y\left(\frac{J}{U^n}+\frac{\epsilon}{U}\right),\qquad
+ v'=Y\left(\frac{J}{V^n}+\frac{\epsilon\lambda}{V}\right).
+\]
+Consequently $p_0+Y q_0$, with the old value of $Y$, has
+coefficients
+\[
+                    XZ^n v+X'Z'^n v',\qquad Z^n(v+v')
+\]
+in degrees $E,E+1$. For even $n$ these are generically nonzero
+directly, since $J\ne0$ and $Z/Z'$ varies independently of
+$X,X'$. For odd $n$ specialize $Z/Z'$ to a nontrivial
+$|nE-1|$th root of unity, possible since $|nE-1|>1$ is odd.
+Then $J=0$, and both coefficients are nonzero by independence
+of $X,X'$ and $E>1$. This proves Theorem~\ref{zero:adjacent}.

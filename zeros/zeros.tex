@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Cubic intersections at zero sums}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Cubic intersections at zero sums}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} Cubic intersections at zero sums\par}
+\vspace{5pt}
+{\large\color{teal} Classification when a cubic weight vanishes\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+Let $\theta=2^{1/3}$ and $R=P(\theta)/Q(\theta)$ be irrational
+with integral $P,Q$ having odd constant terms. Following~\cite{periods},
+call the ratio stable when the regular collision space has a
+geometric component preserved by the one-step shift $D$.
+Equivalently there is a shift-stable geometric orbit of ordered
+pairs of generic secant sheets on the image torus, excluding
+equal and reversed pairs. We work over $k=\overline{\F}_2$.
+
+Write $(R-1)^{-1}=r+y\theta+x\theta^2$ and $w=r+1$.
+\begin{mainresult}
+If at least one of $x,y,r,w$ vanishes, then $R$ is stable
+except for the Gold ratios $1+\theta^j$ with $j>0$ prime to
+three and their inverses. These exceptions are unstable.
+\end{mainresult}
+
+We extend the local method of~\cite{paths} when a critical
+sum vanishes. In one case we keep this sum as a parameter
+and divide by it at the generic point of the divisor.
+In another case one local action suffices because it is
+doubly transitive on the whole completed fiber.
+Two vanishing weights lead to a one-variable cover and
+curves on the four-point collision space. When an intersection
+contracts, we either compare the global actions by accounting
+for all sheets at the boundary, or deform the contracted
+intersection as in~\cite{equal}. Section~\ref{sec:class}
+assembles the cases.
+
+\input{zero}
+\input{moving}
+\input{adjacent}
+\input{boundary}
+\input{classify}
+\input{census}
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components},
+\texttt{periods/periods.tex}, image torus and pair orbits.
+\bibitem{paths} F. Slaughter, \emph{Local intersections for fractional
+Frobenius powers}, \texttt{paths/paths.tex}, local comparison,
+cubic test and translated components.
+\bibitem{signed} F. Slaughter, \emph{Signed shifts and stable components},
+\texttt{signed/signed.tex}, single-run endpoint.
+\bibitem{fermat} F. Slaughter, \emph{Fractional coefficients on the moving term},
+\texttt{fermat/fermat.tex}, paired curves and primitive monodromy.
+\bibitem{gold} F. Slaughter, \emph{Scaling Gold ratios by spectral duality},
+\texttt{gold-duality/selfdual.tex}, Gold-ratio classification.
+\bibitem{short} F. Slaughter, \emph{Cubic ratios at a short return},
+\texttt{short/short.tex}, overlap of critical rows.
+\bibitem{equal} F. Slaughter, \emph{Four equal odd parts in cubic ratios},
+Theorem 1, deformation at the contracted intersection.
+\bibitem{sample} F. Slaughter, \emph{Cubic ratios left open by the local tests},
+\texttt{residuals/sample.py}, second cubic sample.
+\end{thebibliography}
+\end{document}

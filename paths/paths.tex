@@ -1,0 +1,374 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Local intersections for fractional Frobenius powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Local intersections for fractional Frobenius powers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem*{mainresult}{Classification}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+\newcommand{\kk}{\overline{\mathbb F}_2}
+\newcommand{\vtt}{v_2}
+\newcommand{\zm}{\mathbb Z}
+\newcommand{\qq}{\mathbb Q}
+\newcommand{\pow}[1]{[#1]_2}
+\begin{document}
+{\huge\bfseries\color{ink} Local intersections for fractional Frobenius powers\par}
+\vspace{5pt}
+{\large\color{teal} A density-one theorem in every fixed order at least three\par}
+\vspace{4pt}
+{\large Freeman Slaughter\par}
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}\par}
+
+The simultaneous specializations of~\cite{quadratic} suggest looking
+for pairs of sheets that can coalesce in two different ways. We
+work near the intersection of two critical divisors. Within a
+single local cover we can separate their ramification, even when
+the entire cover could have many other ramified sheets. A shortest
+path calculation gives explicit nonvanishing conditions. In order
+three these reduce to comparisons of four rational numbers.
+
+\section{Statement and scope}
+Fix $\ell\ge3$, let $\theta=2^{1/\ell}$ and take $P,Q\in\zm[T]$
+of degree below $\ell$ with odd constant terms. Write
+$R=P(\theta)/Q(\theta)$ and $P(\theta)\ne Q(\theta)$.
+Use the term \emph{stable} for the existence of a geometric
+component of the regular collision space $U_3$ preserved by
+the one-step shift, as in~\cite{periods}. This depends only on
+$R$ for a fixed order, by the image-torus lifting proposition there.
+
+\begin{theorem}\label{density}
+Among the presentations above with all coefficients of absolute
+value at most $B$, put $T=\log(2B)$ and let $d$ be the largest
+proper divisor of $\ell$. At most
+\[
+       O_\ell(B^4T^\ell+B^{2d})
+\]
+distinct ratios fail the sufficient test below, counting a
+disconnected graph as a failure. Counting presentations with
+multiplicity gives the following upper bounds on failures.
+\[
+\begin{array}{c|cccc}
+ \ell & 3 & 4 & \text{odd},\ \ell\ge5 & \text{even},\ \ell\ge6\\ \hline
+ \text{bound} & O(B^4 T^3) & O(B^4 T^5) &
+ O_\ell(B^\ell) & O_\ell(B^\ell T)
+\end{array}
+\]
+In both conventions the proportion of stable formulas tends to one.
+\end{theorem}
+
+Theorem~\ref{thm:sharper} below removes the logarithmic loss
+for distinct ratios. In particular, for connected graphs it
+bounds the number of distinct ratios missed by $O_\ell(B^4)$, and for
+cubic ratios it bounds even the number of failed presentations
+by $O(B^4)$ out of order $B^6$.
+
+For every stable presentation put
+\[
+ H=\max(\|P\|_1,\|Q\|_1),\qquad
+ L=\ell+1+3^{9\ell-6}(2H)^{2\ell}(4H+14)^{2\ell}.
+\]
+If $n\ge\ell$, $\gcd(n,\ell)=1$, $2^n>L^2$ and the denominator
+is a unit, the power of exponent
+\[
+  P(\rho_n)/Q(\rho_n)\pmod{2^n-1},\qquad
+  \rho_n=2^{[\ell^{-1}]_n}
+\]
+fails APN, by the fixed point estimate in~\cite[Section 3]{templates}.
+Here the exponent on two is the inverse modulo $n$ in $[0,n-1]$.
+The constants in the counting theorem depend on the order. It gives no
+classification for arbitrary powers in a specified field.
+
+We first give the local argument, then the path calculation and
+the counting proof. Section~6 specializes the test to cubic ratios. The appendices
+allow zero sums, compare translated divisors, and prove
+Theorem~\ref{singlemiss}. In the short return case, once the
+four weights and two link coefficients are nonzero, just one
+of the last two comparisons needs to pass.
+Throughout the proof $k=\kk$.
+
+\section{A local comparison of two critical divisors}
+Let $X=\mathbb G_m^\ell$, $t_{i+\ell}=t_i^2$ and $(Dt)_i=t_{i+1}$,
+with indices starting at zero. Write
+$P_i(t)=\prod_j t_{i+j}^{P_j}$ using $P_j$ in the exponent for
+the coefficients, and similarly for $Q$. The image torus $Y$
+has coordinates $(P_i,Q_i)$ on a point, subject to their
+character relations. The map $X\to Y$ is finite \'etale since
+the projection to the $Q$ list has odd determinant. The ordered
+secant map $\pi:Y^2\to\mathbb A^{2\ell}$ adds two such points.
+A sheet is a point of its geometric generic fiber. Reversal
+interchanges the two summands. By~\cite{periods} the orbits of
+geometric monodromy on ordered pairs of sheets that are neither
+equal nor reverses correspond to the collision components on
+the image torus. One orbit preserved by the shift suffices for
+stability.
+
+Write $d_i$ for the character $P_i/Q_i$ on $Y$. For the ratio
+of the two summands let $C_i$ denote the reduced identity
+component of $d_i=1$. More precisely we use the whole inverse
+image of this subtorus under the ratio map $Y^2\to Y$,
+which is irreducible. These divisors are permuted cyclically
+by $D$, since the last step involves only squaring. The
+Jacobian divisor on the open torus is supported on the union
+of the $d_i=1$, including their translates, by the triangular
+Jacobian calculation of~\cite{periods}.
+
+Fix $i<j$ and a point of $C_i\cap C_j$ on no other critical
+divisor, allowing algebraically closed extension of the constants.
+Assume all sums are nonzero. We work in completions at this point
+and its image. Any parameters carried identically by the map
+are included in the vector $r$. Write $K$ for the coefficient field.
+
+\begin{lemma}\label{local}
+Suppose the formal map is
+\[
+   K[[r,s,t]]\longrightarrow K[[r,x,y]],\qquad
+                      s=f,\quad t=g ,
+\]
+with origin mapping to origin. Take powers of two $m\ge2$,
+$e\ge1$, $h\ge2$, $m\le eh$. Suppose
+\[
+  1+f=\frac{1+A(x)V}{1+N},\qquad
+  1+g=\frac{1+B(y)W}{1+J},
+\]
+where $A'(0)B'(0)\ne0$,
+\[
+       V,N\in K[[r,x^m,y^e]],\qquad
+       W,J\in K[[r,x^h,y^m]]
+\]
+vanish at the origin, and $V=0,W=0$ have reduced supports
+$C_i,C_j$ respectively. Subscripts $x^a,y^a$ below mean pure
+coefficients at the origin. Assume one of the following.
+\begin{enumerate}
+\item\label{short} $m<eh$. In the variables $x^m,y^e$ the two
+linear parts of $V,N$ are independent at $r=0$, and likewise
+those of $W,J$ in $x^h,y^m$. Also
+\[
+          V_{x^m} f_{x^m} W_{y^m} g_{y^m}\ne0.
+\]
+\item\label{whole} $m=eh$ and
+\[
+          V_{y^e} f_{y^e} W_{x^h} g_{x^h}\ne0 .
+\]
+\end{enumerate}
+Then there is a unique off-diagonal geometric pair orbit coalescing generically
+on $C_i$, and likewise on $C_j$. The two orbits coincide.
+Here coalescence means that the closure in the fiber square
+contains the diagonal over the generic point of that divisor.
+\end{lemma}
+
+\begin{proof}
+The Jacobian in $x,y$ is triangular, since $g_x=0$.
+Its diagonal entries are $V,W$ times units. We divide the proof
+into four steps.
+
+\paragraph{Finiteness and branch images.}
+In case~\ref{short}, on $C_i$ the equations $V=0$, $N=s/(1+s)$
+solve for $x^m$ and $y^e$ as series in $r,s$, by the assumed
+independence. Consequently the map restricted to this divisor
+is finite and has at most one geometric point above each value
+in its image. To see the assertion about geometric points at
+the level of rings, the completed source is finite free over
+$K[[r,x^m,y^e]]$ with the usual monomial basis. The equations
+give the values of both powers, whose roots are unique.
+The same argument on $C_j$ uses $r,t$.
+A positive dimensional component of the closed fiber would
+have to lie in the Jacobian divisor, which is impossible by
+these two finite restrictions. Equivalently, modulo $r$ a
+common curve factor of $f,g$ divides the Jacobian determinant.
+Thus the map is finite and free, since $r,f,g$ are a system of
+parameters in the regular complete source ring.
+
+The two branch images in this local cover are distinct. On
+$C_i$ the equation for $g$ gives
+\[
+                t^e=L_i(r,s),\qquad \partial_s L_i\ne0 .
+\]
+Indeed $x^{he}$ is an even power of $x^m$, and $y^{me}$
+an even power of $y^e$. Only $B(y)^e$ contributes to this
+derivative. The derivative of $y^e$ with respect to $s$
+is a unit since $V_{x^m}\ne0$, and $W$ does not vanish identically
+on $C_i$. The variables $r,s$ are independent there, also
+formally, by finiteness and dimension. Symmetrically on $C_j$
+one has $s^h=L_j(r,t)$, $\partial_t L_j\ne0$.
+If the images agreed, raising the second identity to the
+$e$th power and substituting the first would express $s^{eh}$
+as a series with nonzero $s$-derivative. Indeed the derivative
+of the outer series evaluates to $(\partial_t L_j)^e\ne0$
+on that common image. This is a contradiction.
+
+In case~\ref{whole}, at $r=0$ assign positive integral weights
+to $x,y$ with ratio $w_x/w_y$ strictly between $e/m$ and $m/h$.
+The interval is nonempty since $m^2>eh$. The unique initial
+monomials are nonzero multiples of $y^e,x^h$, respectively.
+They are relatively prime, so the closed fiber has length $eh=m$
+by the associated graded complete intersection. Thus the local
+map is finite free of rank $m$.
+
+\paragraph{The transverse series.}
+At the generic point of $C_i$, keep $r,t$ fixed, change $x$
+by $u$ and solve for $y$ using $g_y\ne0$. Form Taylor coefficients
+by Hasse differentiation in the complete ring and then reduce
+at the divisor prime, working over an algebraic closure of its
+residue field.
+The change of $y$ is a series in $u^h$ and begins with
+\[
+           (g_{x^h}/g_y)u^h ,
+\]
+where coefficients now denote Taylor coefficients at the moving
+point. We claim that the change of $f$ starts as
+\[
+               \lambda u^m+\mu u^{m+1}+O(u^{m+2}),
+                     \qquad \lambda\mu\ne0 .
+\]
+Indeed $V$ starts at zero and its first possible change and
+that of $N$ have order $m$. In case~\ref{short} the contribution
+from $y$ is of order at least $eh>m$, so the coefficients at $m$
+in the changes of $V$ and $f$ are nonzero by their values
+at the original center. In case~\ref{whole}, the contribution
+to the change of $V$ at degree $m$ is
+$V_{y^e}(g_{x^h}/g_y)^e$ in addition to $V_{x^m}$.
+The first term has a pole on approach to the center in $C_i$,
+since its numerator is a unit and $g_y$ vanishes there.
+The second is regular. The same comparison works for $f$,
+using that $V=0$ on $C_i$ and the change of $A(x)$ cannot yet
+contribute. Thus in both cases these two leading changes are
+nonzero. Since all the changes of $V,N$ have degrees divisible
+by $m$, the coefficient at $m+1$ in $f$ is nonzero by $A'\ne0$.
+
+At the generic point of $C_j$ solve $f$ for $x$ and vary $y$
+instead. The change of $x$ is a series in the $e$th power of
+the increment, including when $e=1$. The same computation with
+the roles interchanged gives the claimed leading two orders for $g$.
+
+\paragraph{A unique local orbit.}
+At either generic critical point the resulting one-variable
+series $F(u)$ has local degree $m$. In the equation
+$(F(u+v)-F(u))/v=0$ the coefficient of $v^0$ has $u$-order $m$,
+that of $v^{m-1}$ has order zero, and all intervening points
+lie strictly above the segment joining these two. This follows
+from the pure $m$th power and the nonzero term of degree $m+1$.
+The $m-1$ other sheets have differences of valuation $m/(m-1)$.
+Coprimality forces transitivity on them over the field of the
+first sheet, hence double transitivity on the $m$ sheets.
+
+We spell out why this identifies a unique global pair orbit.
+At the diagonal over the generic point of $C_i$, or of $C_j$,
+the completed fiber square can be written over the first source
+by using the same invertible coordinates and the difference $v$
+of the remaining source coordinates. Removing the diagonal factor
+$v$ leaves a Weierstrass polynomial of degree $m-1$, with
+coefficients in the completed local ring of the first source at
+the divisor. This is a discrete valuation ring since the reduced
+divisor is smooth. The polynomial is irreducible there. Indeed,
+a nontrivial monic factorization would stay nontrivial on the
+transverse arc just used, since both factors reduce to powers of
+$v$ and the transverse difference polynomial is irreducible.
+The arc is transverse to the reduced divisor in the sense needed
+here that it leaves the divisor, as shown by the nonzero change
+of $V$ or $W$. It need not have contact one. This proves
+uniqueness of the component through the generic diagonal after
+removing the diagonal itself. More explicitly, the computation
+may be made first over the generic point of the divisor of the
+formal neighborhood. Its contraction is the generic point of the
+original divisor, since completion is faithfully flat and the
+divisor remains smooth and irreducible. The Weierstrass argument
+therefore also rules out two distinct global components through
+that point. Reversal does not meet this diagonal since the two
+summands are distinct.
+
+\paragraph{Joining the orbits.}
+Let $\Omega_0$ be the sheets of the finite completed map over
+the fraction field of $K[[r,s,t]]$. They are a subset of the
+original generic sheets by extension of the target field and
+no two are reversals, since all specialize to the same ordered
+pair at the center. Their group over this new field is transitive
+because the completed source is integral. All its actions on
+$\Omega_0$ are induced by elements of the original geometric group.
+
+For each of the two critical divisors the transverse calculation
+gives within $\Omega_0$ a set of $m$ sheets acted on doubly
+transitively, whose distinct pairs belong to the corresponding
+global orbit. In case~\ref{short} every other sheet of $\Omega_0$
+is fixed by this local action. In fact after passing to the
+algebraic closure of the residue field at the generic branch
+value there is only one critical point of this completed cover
+above it by the first step, and all the other points lift
+uniquely on the transverse line. In case~\ref{whole} the set
+is already all of $\Omega_0$.
+
+For precision the line specialization here is an extension of
+the fraction field. On the source Taylor-expand along the arc
+of the second step, with the other target coordinates fixed.
+This is injective on the completed source ring. Its kernel lies
+in the height-one prime of the reduced divisor by evaluation at
+the generic point, and cannot equal that prime since the arc
+leaves the divisor. On the target it factors through the Taylor
+expansion which replaces the varying coordinate by its residue
+plus an independent parameter, followed by substitution of the
+series $F(u)$. Thus the latter generic line embeds the target
+ring too. Base change of the finite algebra to this complete
+line splits it by its special points. At the chosen point the
+completed equation is exactly the one-variable equation above,
+by the implicit function theorem. Equivalently the finite
+algebra is the local factor at our center of a finite map
+obtained by the quasi-finite form of Zariski's main theorem,
+so its local equations on the line are the original secant
+equations at the chosen point. This description only concerns
+the sheets of $\Omega_0$.
+
+Translate one of the two sets by transitivity on $\Omega_0$
+to make them meet. If they have two points in common the
+orbits agree. If the only common point is $p$, choose $a,b$
+on opposite sides outside the intersection. The second action
+takes $(a,p)$ to $(a,b)$ and the first takes $(a,b)$ to $(p,b)$.
+Again the two orbits agree.
+\end{proof}
+
+Write $\mathcal O_i$ for the orbit at a divisor for which the
+lemma applies. The shift carries the generic diagonal at $C_i$
+to the one at $C_{i-1}$, indices modulo $\ell$. Indeed its
+$\ell$th power is squaring, so it permutes components and
+preserves incidences of their closures. Thus a comparison of
+$C_0$ and $C_j$ gives $\sigma^j\mathcal O_0=\mathcal O_0$
+for the action $\sigma$ of the shift. The period divides
+$\ell$ by uniqueness at $C_0$. It suffices to have comparisons
+for a set of $j$ generating $\zm/\ell$.
+
+\input{paths-test}
+\input{count}
+\input{sharper}
+\input{cubic}
+\appendix
+\input{translates}
+\input{oneside}
+\input{tied}
+\begin{thebibliography}{9}
+\bibitem{periods} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/periods}{Periods of secant components}, image-torus lifting and pair orbits.
+\bibitem{templates} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents}, Section 3.
+\bibitem{quadratic} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/quadratic}{Shift stability for quadratic ratios}, Section 18.
+\bibitem{higher} F. Slaughter, \href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/higher}{Higher fractional shifts}, cubic census and finite witnesses.
+\end{thebibliography}
+\end{document}
