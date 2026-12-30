@@ -12,7 +12,7 @@ For each base dimension below, **every APN lift of a Gold or Kasami restriction 
 | 46, 48, 54 | 92, 96, 108 | [Report II](../report-II/) |
 | 62 | 124 | [Degree 62](../dim62/) |
 | 66 | 132 | [Degree 66](../dim66/) |
-| 78 | 156 | Requires degree 78 |
+| 78 | 156 | [Degree 78](../dim78/), dependent on 39 |
 
 The calculation has 193 base rows. Its 590 surviving lifts include 193 with an explicit collision from Report II. The other 397 rotation classes contain 40,848 powers across the eleven dimensions. For instance, the largest prime-power factor of 2^78 + 1 is only 21,841. Combining projections avoids a full loop of length 2^78.
 

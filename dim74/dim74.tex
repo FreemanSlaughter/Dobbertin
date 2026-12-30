@@ -1,0 +1,167 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries APN powers in dimension 74\par}
+\vspace{5pt}
+{\large\color{teal}Three two-bit power sums finish the subgroup calculation\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+Given the dimension $37$ classification, the APN monomials
+in dimension $74$ are precisely the Gold and Kasami powers up
+to Frobenius. There are $35$ rotation classes with $2590$ exponents.
+\end{theorem}
+
+\section{Lifts to a quadratic extension}
+Write $q=2^{37}$, $M=q-1$, $N=q+1=HJ$, where
+\[
+               H=3\cdot1777=5331,\qquad J=25781083 .
+\]
+A positive power with exponent $d$ sends zero to zero. Scaling
+the input shows the APN condition is injectivity of $D_d(x)=
+x^d+(x+1)^d$ on the pairs $\{x,x+1\}$. This passes to
+$\mathbb F_q$. As in the companion paper on quadratic extensions,
+restriction to $\mathbb F_4$ and the zeros of $D_d$ give
+$\gcd(d,MN)=3$. Thus $e=d\bmod M$ is a unit, and
+$t=d\bmod N$ has $\gcd(t,N)=3$. Rotation by $q$ fixes $e$
+and negates $t$. Since $N$ is odd, this lets us choose a sign.
+
+In the $75$ rotation classes for $e$ we keep the inverse of each
+permutation separately. The list consists of $18$ Gold and $17$
+Kasami classes with their inverses, the Welch and Niho classes
+with their inverses, and the inverse function $x\mapsto x^{-1}$
+extended by zero. We write $s=2^i$ for $1\le i\le18$ and take
+$s+1$ for Gold and $s^2-s+1$ for Kasami, skipping $i=1$ on
+the second list. The audit checks distinctness.
+
+For $h\mid N$, take a generator $w$ of order $h$ and put
+$C_j=w^j+w^{-j}$. For $h\nmid j$ the pair containing $w^j/C_j$
+lies outside $\mathbb F_q$ and has derivative $C_{jt}/C_j^e$
+in $\mathbb F_q$. Thus APN requires
+\[
+             C_{jt}/C_j^e\notin I_e=D_e(\mathbb F_q).
+\]
+The powers are evaluated in the same polynomial basis as for
+dimension $37$. The generator of order $N$ has trace $6$,
+verified by the recurrence $C_{j+1}=C_1C_j+C_{j-1}$ and the
+prime divisors of $N$. Project it to each subgroup by taking
+the $(N/h)$th power.
+
+\input{exceptions}
+
+\subsection{The remaining restrictions}
+Use the trace test and matrix test of the companion paper
+\emph{APN powers in eleven quadratic extensions}. In particular,
+for $f=e^{-1}\bmod M$ and $b\ne0$, membership of $b$ in $I_f$
+is equivalent to membership of $b^{-e}$ in $I_e$.
+For the inverse function itself the derivative on $x\ne0,1$
+is $1/(x^2+x)$, so its image consists of $1$ and the nonzero
+elements whose inverses have trace zero.
+
+The program \texttt{odd.cpp} first tests all $888$ possible residues
+up to sign modulo $H$ on each of the remaining $71$ rows, using
+odd $j\le H/2$. It eliminates the inverse function and all inverse
+restrictions except the inverse Gold index $18$. On every direct
+row it also tests all nonzero residues up to sign modulo $J$
+with odd $j\le255$. Combine the two lists by the Chinese
+remainder theorem with both relative signs, and use odd $j\le191$
+for the full order $N$. The direct rows retain the $35$ known
+lifts and two additional Gold lifts.
+
+For the inverse Gold index $18$, \texttt{inverse.cpp} tests
+odd $j\le255$ separately in both groups. There is one survivor
+modulo $H$ and there are three modulo $J$. Of their six joins
+one survives testing odd $j\le1023$ modulo $N$. For this
+inverse restriction the query is a trace test on
+$C_j C_{jt}^{-(1+2^{18})}$ when $C_{jt}\ne0$.
+The log files list all remaining residues.
+
+\section{A short power-sum obstruction}
+For any $q=2^m$ write $N=q+1$ and $M=q-1$. The pairs in
+$x^q+x=0$ and $x^q+x=1$ give $q$ derivative values in
+$\mathbb F_q$, counted once per pair. For APN they exhaust
+that field, so for each $0<k<M$ the $k$th power sums
+on the two halves are equal.
+
+Write $k=u+v$ in all ways with disjoint binary supports and $u>v$.
+For the subfield half, each split contributes
+$\sum_{x\in\mathbb F_q}x^{eu}(1+x)^{ev}$, since switching the
+pair exchanges the two ordered terms. Reduce positive powers
+modulo $M$ into $1,\dots,M$, leaving zero fixed.
+For the reduced exponents $A,B$ the contribution is one
+if their bitwise union is $M$ and they are not both $M$,
+and zero otherwise. Indeed, the coefficient at degree $M$
+is given by the binary binomial rule and the term of degree
+$2M$ cancels it if present.
+
+For the conjugate half write $x=w/(w+w^{-1})$,
+$w\in\mu_N\setminus\{1\}$. This parametrizes all inputs since
+$x/(x+1)=w^2$ and squaring permutes $\mu_N$. Replacing
+$w$ by $w^{-1}$ exchanges the two terms. Set
+$W=M-(ek\bmod M)$, which is positive. Each split now contributes
+\[
+     \sum_{w\in\mu_N} w^{t(u-v)}(w+w^{-1})^W .
+\]
+The added term $w=1$ vanishes. This sum is one precisely if
+\[
+     a=\big((W-t(u-v))/2\bmod N\big)
+     \quad\text{has all its set bits in } W .
+\]
+Indeed $a$ selects the number of factors $w$ in the expansion
+and must satisfy $2a-W+t(u-v)\equiv0\bmod N$. There is at
+most one possible $a$ in $[0,W]$. This proves the rule used in
+\texttt{moments.py}.
+
+\paragraph{What all the moments detect.}
+Under $\gcd(d,q^2-1)=3$, equality of these two binary sums
+for every $1\le k<M$ is equivalent to the two halves together
+taking each field value once. Indeed, on the nonzero elements
+the vector of multiplicities modulo two is then constant, by
+invertibility of the Vandermonde transform (all nonconstant
+frequencies vanish). The two nonidentity cube roots give the
+unique zero pair via $x/(x+1)$. This pair lies in the union
+since it is defined over $\mathbb F_4$ and is stable under
+the $q$th power. The other $q-1$ pairs have odd total size,
+so each nonzero multiplicity is odd and therefore one.
+Equivalently, $x^d+(x+1)^d$ as a polynomial in $T=x^2+x$
+permutes $\mathbb F_q$, since the two halves give precisely
+the pairs above $T\in\mathbb F_q$. This tests one necessary
+condition for APN on the full quadratic extension.
+The script \texttt{test\_moments.py} compares both formulas
+with direct sums for every exponent in degrees $4,6,8,10,12$.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$e$ & $t$ & $k$ & Subfield & Conjugate\\
+\midrule
+$5$ & $9$ & $5$ & 0 & 1\\
+$262145$ & $45812897109$ & $262145$ & 0 & 1\\
+$137438429185$ & $45813159255$ & $131073$ & 0 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each test has only two unordered splits. This eliminates the
+three extra lifts. For each direct row the standard survivor
+up to sign has $t=s+1$ for Gold and $t=s^2-s+1$ for Kasami
+when $i$ is odd. For even $i$ the residues are $s-1$ and
+$s^2+s+1$, using the rotated index $37-i$. The audit
+reconstructs all lifts by the Chinese remainder theorem and
+compares their rotations with the complete family lists.
+The classical Gold and Kasami theorems establish the positive
+cases, proving the claim.
+\end{document}

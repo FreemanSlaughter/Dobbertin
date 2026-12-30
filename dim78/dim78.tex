@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries APN powers in dimension 78\par}
+\vspace{5pt}
+{\large\color{teal}Testing quadratic lifts by matrix products\par}
+\vspace{6pt}
+Freeman Slaughter\\
+{\small University of South Florida\quad\href{mailto:fslaughter@usf.edu}{fslaughter@usf.edu}}
+
+\begin{theorem}
+Given the exhaustive classification in dimension $39$, the APN
+powers of $\F_{2^{78}}$ are exactly the rotations of
+\[
+             1+2^i,\qquad 1-2^i+2^{2i},\qquad
+                   1\le i<78,\quad \gcd(i,78)=1 .
+\]
+These comprise $23$ rotation classes with $1794$ residues
+modulo $2^{78}-1$.
+\end{theorem}
+
+The classical Gold and Kasami theorems give the positive cases.
+For background see
+\href{https://doi.org/10.1109/TIT.2022.3147060}{Budaghyan et al.}
+The exclusion is computer assisted. Its degree-$39$ input is
+the separate classification of all powers in that dimension.
+The other subfield computations are included here.
+
+We take exponents to be positive and send zero to zero. For a
+monomial, scaling reduces the APN condition to injectivity of
+$D_d(x)=(x+1)^d+x^d$ on pairs $\{x,x+1\}$. Hence it passes
+to subfields. Rotation, or multiplication of the exponent by
+two, preserves APN by squaring the output.
+In even dimension $n$ the exponent must satisfy
+$\gcd(d,2^n-1)=3$. Restriction to $\F_4$ forces $3\mid d$
+and each nonidentity $d$th root of unity specifies a distinct
+derivative zero by setting $x/(x+1)$ equal to that root.
+
+\input{kasami}
+
+\section{Quadratic lifts}
+Let $q=2^m$, $M=q-1$ and $N=q+1$. The exponent in dimension $2m$
+is determined by $e=d\bmod M$ and $t=d\bmod N$.
+We first normalize $e$ up to rotation. Then multiplying $d$ by
+$q$ changes the sign of $t$ while fixing $e$.
+For a generator $\gamma$ of the order $N$ group in $\F_{q^2}^*$ put
+$C_j=\gamma^j+\gamma^{-j}\in\F_q$. The conjugate-pair test from
+Report II takes $0<j<N$ and $x=\gamma^j/C_j$. We have
+\[
+              x^q=x+1,\qquad D_d(x)=C_{jt}/C_j^e\in\F_q .
+\]
+Whenever this value belongs to $D_e(\F_q)$ there is another
+pair with the same derivative, because $x$ lies outside $\F_q$.
+
+To compute $C_j$, choose $c=C_1$ and use
+$C_0=0$, $C_{i+j}=C_i C_j+C_{i-j}$.
+For $c\ne0$ the roots of $X^2+cX+1$ are reciprocal,
+so these values are the sums of their $j$th powers.
+The tests $C_N=0$ and $C_{N/p}\ne0$ for every prime $p\mid N$
+certify that the roots have order $N$.
+
+\paragraph{The two smaller restrictions.}
+The program \texttt{small.py} directly tests all rotation classes
+in dimensions $6$ and $13$ using $X^6+X+1$ and
+$X^{13}+X^4+X^3+X+1$, checking that $X$ has full order.
+For each class it takes all polynomial words with zero constant
+bit until a derivative value repeats or the pairs are exhausted.
+The results are one and $27$ rotation classes respectively.
+
+For dimension $26$ it takes the $27$ base classes with $m=13$,
+all $0<t\le4096$ with $\gcd(t,N)=3$, and odd probes
+$j<256$ with $c=3$. It checks the resulting list against the
+Gold and Kasami families and three additional rotation classes.
+For the latter classes it checks the direct collisions from
+\texttt{report-II/all/witnesses.dat} by ordinary powering
+modulo $X^{26}+X^4+X^3+X+1$. The element $X+1$ has verified full
+order in that quotient. The remaining $11$ rotation classes
+are precisely Gold and Kasami.
+
+\paragraph{The base in dimension $39$.}
+From now on $m=39$. We use the classification giving $51$ rotation
+classes, namely Gold, Kasami, Welch, Niho, inverse and their
+inverses, with $1989$ residues in all. In this dimension the
+Welch and Niho expressions are $2^{19}+3$ and $2^{19}+2^{29}-1$.
+Here
+\[
+          N=9\cdot2731\cdot22366891=L p,\qquad
+          L=24579,\qquad p=22366891.
+\]
+For $k=3,13$ we have $2^k-1\mid M$ and $2^k+1\mid N$.
+Thus $t$ must satisfy
+\[
+ t\bmod(2^k+1)\in
+ \{a\bmod(2^k+1)\mid a\text{ is APN in dimension }2k,\quad
+                            a\equiv e\pmod{2^k-1}\}.
+\]
+The program \texttt{rows.py} combines the restrictions modulo
+$L=\operatorname{lcm}(9,8193)$. Precisely $23$ choices of $e$
+admit lifts, comprising $12$ Gold and $11$ Kasami classes. For
+each there are four residues $\pm r,\pm s$ with
+$0<r<s<L/2$ and $\gcd(r,L)=\gcd(s,L)=3$. Retain
+$t\equiv r,s\pmod L$ to account for sign. The two progressions
+supply $2p$ candidates per row, of which two are multiples of $p$
+and thus fail the gcd test. The full count to check is
+\[
+                 23\cdot 2(p-1)=1\,028\,876\,940 .
+\]
+The expected survivor on each row is calculated directly from the
+standard families in dimension $78$. To recover $d$ use
+$d=e+M((e-t)/2\bmod N)$ with division modulo $N$.
+The program verifies the equality of the full rotation sets.
+
+\section{The computation}
+The checker \texttt{lift78.cpp} uses $X^{39}+X^4+1$.
+It verifies $X^M=1$ and $X^{M/h}\ne1$ for $h=7,79,8191,121369$,
+the prime factors of $M$. Thus every nonzero word in the quotient
+is a power of $X$ and the quotient is a field. The order test
+for the conjugate-pair generator succeeds at $c=6$.
+
+On each row the checker tests odd probes $j\le255$.
+For $t$ on an arithmetic progression of step $L$ it uses
+$C_{t+L}=C_L C_t+C_{t-L}$. For odd $j$ it uses
+$C_{(j+2)t}=C_t^2 C_{jt}+C_{(j-2)t}$ with $C_{-t}=C_t$.
+The derivative image on a Gold row is the trace-one hyperplane,
+since $x^{2^k}+x$ has kernel $\F_2$ and trace zero.
+On Kasami rows the checker uses the lemma above.
+For the product $P_j$ of the first $j$ factors starting at
+$A(a)$ on the right, one has
+\[
+                 P_{j+h}=P_h^{(s^j)}P_j .
+\]
+The lengths used are $3,6,12,24,36,39$. Entrywise Frobenius
+powers use tables of the images of individual bytes, combined
+by binary linearity. The checker compares this method with ordinary
+factor-by-factor products on $128$ values per row.
+
+Each exclusion requires a hit in the exact subfield image. The
+checker requires precisely one lift to remain on each row and compares
+its $t$ to the expected survivor. These tests exclude
+$1\,028\,876\,917$ lifts. The $23$ remaining lifts give exactly the
+standard classes, proving the theorem.
+\end{document}

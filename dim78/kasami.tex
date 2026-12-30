@@ -1,0 +1,73 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\section{A matrix test for the Kasami rows}
+Here is an elementary odd-dimensional proof of the two-by-two test
+used in the computation.
+Let $q=2^m$ for odd $m>1$, $s=2^k$ with $\gcd(k,m)=1$,
+and $e=s^2-s+1$. For $b\in\F_q$ put $a=1+b$ and
+\[
+ A(a)=\begin{pmatrix}a&a\\1&0\end{pmatrix},
+ \qquad P=A(a^{s^{m-1}})\cdots A(a^s)A(a).
+\]
+
+\begin{lemma}
+The derivative image $D_e(\F_q)$ contains $1$.
+For $b\ne 1$ it contains $b$ exactly when
+$\operatorname{tr}(P)=0$ and $P\ne I$.
+\end{lemma}
+
+\begin{proof}
+We have $D_e(0)=1$. For the other values, first note that
+$\gcd(s+1,q-1)=\gcd(s-1,q-1)=1$ since $m$ is odd and
+$\gcd(2k,m)=1$. Write $x=u^{s+1}$, $x+1=v^{s+1}$, $z=u+v$,
+$t=z^{-s-1}$ and $w=t^{s-1}$. Then $z\ne0$.
+Conversely every $w\ne0$ gives unique nonzero $t,z$.
+The equation for $u/z$ is
+\[
+                 (u/z)^s+u/z=1+t .
+\]
+It has a solution exactly when the absolute trace $\Tr(t)=1$,
+since the left side has kernel $\F_2$ and image the trace-zero
+hyperplane. Taking $v=u+z$ then gives $x+1=v^{s+1}$.
+Now $e(s+1)=s^3+1$, and telescoping gives
+\[
+ D_e(x)=z^{s^3+1}(t+t^s+t^{s^2})
+       =w+\frac{w+1}{w^s}.
+\]
+Consequently for $b\ne1$ the problem is to solve
+\[
+                     w^s=\frac{w+1}{w+b}
+\]
+subject to $\Tr(t)=1$. No projective solution has $w=0,1,b$ or
+$\infty$. Given one rational solution $w$, a different one
+$w+1/h$ satisfies
+\[
+               (w^s+1)h^s+(w+b)h+1=0.
+\]
+On writing $h=r/(t^s(w+1))$ this reduces to
+$r^s+r=t^{s^2}$. Any solution has $r\ne0$, and solvability
+is equivalent to $\Tr(t)=0$. Thus $b$ is in the derivative image
+exactly when the original equation has a unique rational solution.
+
+Write $B=\left(\begin{smallmatrix}1&1\\1&b\end{smallmatrix}\right)$
+and $T=\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)$.
+Since $TBT^{-1}=A(a)$, the rational solutions correspond to
+projective fixed points of $S(v)=A(a)^{-1}v^{(s)}$, with entrywise
+powers. We have $S^m=P^{-1}$ and $\det P=1$ by the norm.
+The matrix trace lies in $\F_2$ because raising it to the
+$s$th power cyclically permutes the factors.
+If the trace is one, $P$ has no rational eigenline as $m$ is odd.
+If it is zero and $P\ne I$, there is exactly one eigenline,
+preserved by $S$ since $S$ commutes with $S^m$.
+
+If $P=I$, the fixed vectors of $S$ span $\F_q^2$ over $\F_q$.
+Indeed, if a linear functional $f$ vanishes on them, then
+for every $v$ and $c\in\F_q$ we have
+\[
+  0=f\left(\sum_{j=0}^{m-1}S^j(cv)\right)
+      =\sum_{j=0}^{m-1}c^{s^j}f(S^j v).
+\]
+The powers on the right, reduced as functions of $c$, have distinct
+exponents $2^i$ for $0\le i<m$. The degree is less than $q$, so
+$f(v)=0$. Hence at least two projective points are fixed when
+$P=I$, proving the criterion.
+\end{proof}

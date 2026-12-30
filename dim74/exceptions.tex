@@ -1,0 +1,54 @@
+% Freeman Slaughter, University of South Florida, fslaughter@usf.edu
+\subsection{Four exceptional restrictions in dimension 37}
+Take $q=2^{37}$ and $H=5331=3\cdot1777$, a divisor of $q+1$.
+The four base exponents are the Welch and Niho powers
+\[
+              2^{18}+3,\qquad 2^{18}+2^9-1
+\]
+and their inverses modulo $q-1$.
+In each row the exponent $d$ in dimension $74$ is normalized so
+$d\equiv e\pmod{q-1}$ for the corresponding base exponent $e$.
+The gcd condition on $d$ forces $\gcd(d,H)=3$. Up to sign,
+$t=d\bmod H$ therefore runs through $3,6,\ldots,2664$.
+The sign change results from multiplying $d$ by $q$ and preserves $e$.
+
+Work modulo $X^{37}+X^5+X^4+X^3+X^2+X+1$ in polynomial
+coordinates with the constant bit first. The checker verifies that
+$X$ has order $q-1$ by the factorization $q-1=223\cdot616318177$.
+Let $c=107534244134$ and define
+$C_0=0$, $C_1=c$, $C_{j+1}=c C_j+C_{j-1}$.
+Checking $C_H=0$ and all $C_j\ne0$ for $1\le j<H$
+proves that the reciprocal roots of $Z^2+cZ+1$ have order $H$.
+With either root $\gamma$ we have
+$C_j=\gamma^j+\gamma^{-j}$.
+
+Each line of \texttt{exceptions.csv} gives $e,t,j,x$ in decimal.
+The script \texttt{check\_exceptions.py} verifies
+exactly one line for each of the $4\cdot888=3552$ choices of $e,t$,
+with $1\le j<H$, $0\le x<q$ and
+\[
+         \big(x^e+(x+1)^e\big) C_j^e=C_{jt\bmod H}.
+\]
+Since $y=\gamma^j/C_j$ satisfies $y^q=y+1$ and
+$D_d(y)=C_{jt}/C_j^e$, this gives a collision between a
+subfield pair and a pair outside the subfield. This excludes
+every lift in the four rows.
+
+\paragraph{Generating the certificates.}
+For each of the two displayed powers $e$ the optional search
+computes target values for both $e$ and $f=e^{-1}\bmod(q-1)$.
+For a nonzero target $b$ in the $f$ row it searches for
+$D_e(x)=b^{-e}$. If this holds then $u=x^e/D_e(x)$ satisfies
+$D_f(u)=b$. The search uses Frobenius rotations of the target
+and transfers rotations to $j$ before recording a witness.
+With $S=2^{18}$ and $T=2^9$, expansion gives
+\[
+\begin{aligned}
+ D_{S+3}(x)&=1+(x^S+x)(x^2+x+1),\\
+ D_{S+T-1}(x)&=1+\frac{(x^S+x)(x^T+x)}{x^2+x}
+                  \qquad(x\ne0,1).
+\end{aligned}
+\]
+The program uses tables of binary linear maps and batch
+inversion for the second expression. Verification needs only
+the original four powers and the recurrence above.
