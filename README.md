@@ -11,6 +11,7 @@ Research drafts on Dobbertin’s conjecture for APN power functions over binary 
 | [Smaller fields](projection-bases/bases.pdf) | Independent checks in 18 previously reported dimensions, including every even degree from 32 through 42 | [Verification and witnesses](projection-bases/) |
 | [Dimension 31](dim31/dim31.pdf) | Independent verification of 34,636,834 classes, including the input used for 62 | [Search and verifier](dim31/) |
 | [Dimension 35](dim35/dim35.pdf) | All exponents, with 27 classes under rotation and inversion, all standard | [Checks and reproduction](dim35/) |
+| [Dimension 39](dim39/dim39.pdf) | All exponents, 26 standard classes under rotation and inversion, and a general intersection count near the inverse | [Verification and witnesses](dim39/) |
 | [Dimension 62](dim62/dim62.pdf) | All lifts from the independently checked degree-31 list, with 29 surviving rotation classes | [Code and results](dim62/) |
 | [Dimension 66](dim66/dim66.pdf) | All exponents, with independent checks in the three maximal subfields | [Code and results](dim66/) |
 | [Dimension 70](dim70/dim70.pdf) | All exponents via the degree-35 result and subgroups of the norm-one group | [Code and results](dim70/) |

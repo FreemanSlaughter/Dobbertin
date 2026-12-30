@@ -4,7 +4,7 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 [Paper](dim78.pdf) · [Source](dim78.tex) · [Kasami proof](kasami.tex) · [Rows](rows.txt) · [Results](lift78.log)
 
-**Dependency.** This result uses the exhaustive APN power classification in dimension 39. Given those 51 rotation classes, the calculation leaves exactly **1,794 exponents in 23 Frobenius classes** in dimension 78, all Gold or Kasami. The positive direction uses the classical APN theorems. The programs here independently check the other two maximal proper subfields, of degrees 6 and 26.
+**Dependency.** This result uses the [exhaustive APN power classification in dimension 39](../dim39/). Given those 51 rotation classes, the calculation leaves exactly **1,794 exponents in 23 Frobenius classes** in dimension 78, all Gold or Kasami. The positive direction uses the classical APN theorems. The programs here independently check the other two maximal proper subfields, of degrees 6 and 26.
 
 | Stage | Entries |
 | --- | ---: |

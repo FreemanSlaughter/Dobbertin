@@ -6,14 +6,14 @@ Freeman Slaughter, University of South Florida, fslaughter@usf.edu
 
 ## Which dimensions are covered for every exponent?
 
-For a power on $\mathbb F_{2^n}$ the dimension $n$ counts binary input variables. Counting from $n=3$, the combined record in the supplied manuscripts and this repository covers **59 dimensions**, up from **36**. It covers every dimension through **36** and every even dimension through **72**, plus **76, 84, 92, 96, 108, 124 and 132**. The first gaps are **37** overall and **74** among even dimensions.
+For a power on $\mathbb F_{2^n}$ the dimension $n$ counts binary input variables. Counting from $n=3$, the combined record in the supplied manuscripts and this repository covers **62 dimensions**, up from **36**. It covers every dimension through **36** and every even dimension through **72**, plus **39, 76, 78, 84, 92, 96, 108, 124, 132 and 156**. The first gaps are **37** overall and **74** among even dimensions.
 
 | Check of the full conjecture | Previously reported | Including Report II | Combined record |
 |---|---:|---:|---:|
 | Largest consecutive dimension starting at 3 | 34 | 34 | 36 |
-| Largest odd dimension | 33 | 33 | 35 |
-| Largest even dimension | 42 | 60 | 132 |
-| Number of dimensions covered from 3 onward | 36 | 45 | 59 |
+| Largest odd dimension | 33 | 33 | 39 |
+| Largest even dimension | 42 | 60 | 156 |
+| Number of dimensions covered from 3 onward | 36 | 45 | 62 |
 
 The earlier range was $n\le34$ together with $36,38,40,42$. Section 1 of *APN power functions and Moore exponent sets* reports this range, citing [Budaghyan et al. (2022)](https://doi.org/10.1109/TIT.2022.3147060). Page 35 of *Two families of APN exponents and one Moore code* attributes the computation to Edel and describes it as unpublished. This is the baseline reported in the supplied manuscripts. The repository now supplies independent calculations throughout that range.
 
@@ -31,7 +31,9 @@ The [exhaustive check of dimension 35](dim35/) adds one odd dimension. All 236,6
 
 The [quadratic projection calculation](projections/) treats every lift of every Gold and Kasami restriction for eleven even base dimensions. It uses a two-by-two matrix criterion for Kasami derivative images and combines separate tests modulo the prime powers dividing $2^m+1$. The base inputs for 64, 68, 72, 76 and 84 are now independently checked in [smaller fields](projection-bases/). The inputs for 92, 96 and 108 are from Report II, and that for 132 is [dimension 66](dim66/). The [dimension 62 calculation](dim62/) uses the [degree-31 replay](dim31/) and Report II, testing 11,453,246,112 lifts in the remaining 32 rows. This also supplies the input for 124. The row for 156 uses 78.
 
-The [dimension 74](dim74/) and [dimension 78](dim78/) calculations classify the lifts from the standard lists in degrees 37 and 39. Until those two lists have their own exhaustive checks, the tally excludes 74, 78 and 156.
+In [dimension 39](dim39/), 127,800,738 normalized entries left 302 for a separate test. Direct powering eliminated 276 and the remaining 26 classes under rotation and inversion give 1,989 standard exponents. The paper also proves an exact count of subgroup collisions near the inverse power. [Dimension 78](dim78/) uses this degree-39 result and independently checks degrees 6 and 26. Its 23 standard rotation classes give the input for 156.
+
+[Dimension 74](dim74/) classifies the lifts from the standard list in degree 37. Until this input is verified, the tally excludes 74.
 
 The [Kasami lift theorem](kasami-lifts/) applies without fixing the dimension. Put $q=2^m$, $s=2^\ell$, $e=s^2-s+1$ with $2\le\ell<m$ coprime to $m$. For $d\equiv e\pmod{q-1}$, write $jd\equiv\pm i\pmod{q+1}$ with positive coprime $i,j$. If $6(s+1)(s+2)\max(i,ej)\le\sqrt q$, APN forces $j=1$ and $i=e$ or $s^2+s+1$. The paper gives an inverse version and a positive lower density for the excluded region at fixed index along specified sequences of dimensions.
 
