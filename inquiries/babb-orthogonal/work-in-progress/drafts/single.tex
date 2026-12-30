@@ -1,0 +1,236 @@
+\section{The case of independent shifts}
+\label{sec:independent}
+
+Apply Theorem~\ref{thm:commonbinomial} in the stabilized ring.
+For a primitive direction $a$ and a binomial factor $X^a-\alpha$
+of $P$ or $Q$ over $\mathbb C$, one has $\alpha^m=-\theta^j$
+for some integers $m\ne0,j$. Indeed the common binomial
+vanishes identically on $X^a=\alpha$. In coordinates with $X^a$
+as the first variable it must therefore involve only that variable.
+In particular $|\alpha|$ is a rational power of two and its argument
+is a rational multiple of $2\pi$ with even denominator.
+We also use the classification of ratios of Gold powers in
+Slaughter's \emph{Scaling Gold ratios by spectral duality},
+Corollary~2.
+
+\begin{theorem}\label{thm:oneshift}
+The finite list in~\eqref{eq:template} can be chosen with $a=b$. The count is then $O(n)$ up to rotation and
+$O(n^2)$ in total.
+\end{theorem}
+
+\begin{proof}
+Continue the subsequence argument in the proof of
+Theorem~\ref{thm:unittemplates}. We use the case $Z=0$ of~\Reqref{31}.
+
+\paragraph{Testing signs.}
+For a Laurent polynomial $V=\sum_a v_a X^a$ over $K_0$, acting on
+a real array $u$ on $\mathbb Z^s$, write
+$(Vu)_z=\sum_a v_a u_{z+a}$, using the specified real embedding.
+On a finite rectangular torus of periods in the $s$ directions
+let $u$ be any real periodic array, and let $G$ consist of the
+sites of a period where both $Pu,Qu$ are nonzero. Write $N_0$ for
+the size of a period. Then
+\begin{equation}\label{eq:signineq}
+ \left|\sum_{z\in G}\big(\operatorname{sgn}(Pu)_z
+                         -\operatorname{sgn}(Qu)_z\big)\right|
+       \le N_0+2(N_0-|G|).
+\end{equation}
+
+To see this, multiply $P,Q$ by the same power of two so that all
+coefficients have integer coordinates in the basis
+$1,\theta,\ldots,\theta^{\ell-1}$.
+Choose integers $b_{z,r}$, $0\le r<\ell$, approximating
+$H\theta^r u_z$ by rounding for a sufficiently large positive $H$.
+For an integer $L$ define $C\in\Omega$ by
+\[
+          C_{(z,\ell j+r)}
+               =2^j b_{z,r}/(2^L-1)\pmod1 ,
+\]
+with $j$ read modulo $L$. Use its uniform translates in
+\Reqref{31} with $A=Q,B=P,Z=0$.
+For a term $v_{a,t}X^a\theta^t$ of either polynomial, the contribution
+to the new integer numerator at $(z,r)$ before multiplying by $2^j$ is
+\[
+       v_{a,t}\,2^{\lfloor(r+t)/\ell\rfloor}
+                 b_{z+a,[r+t]_\ell} .
+\]
+Thus the full numerators at $z\in G$ have exactly the signs of
+$(Pu)_z,(Qu)_z$ for every $r$ by the choice of $H$.
+For a fixed nonzero integer numerator $b$, the average of
+$\{2^j b/(2^L-1)\}$ over $j$ tends to $\mathbf1_{b<0}$ as $L$ grows,
+by binary weight, and the value at zero is irrelevant on $G$.
+Bounding the difference at the other sites by one and also applying
+the result to $-u$ gives~\eqref{eq:signineq}.
+
+For a positive vector $t$, write $P_t(X)=P(tX)$ and $Q_t(X)=Q(tX)$,
+with componentwise multiplication. On $G=(\mathbb Z/N\mathbb Z)^s$
+the sign bound
+\begin{equation}\label{eq:twistedsign}
+      \left|\sum_{z\in G}\big(\operatorname{sgn}(P_t u)_z
+                         -\operatorname{sgn}(Q_t u)_z\big)\right|
+                    \le |G|
+\end{equation}
+holds for every real array with both outputs everywhere nonzero.
+Indeed use~\eqref{eq:signineq} on $t^z u_z$ in a large box of many
+periods, extending the weighted array periodically. On the interior
+the signs are the twisted signs, and the boundary proportion tends
+to zero.
+
+\paragraph{Independent directions.}
+The only case needing attention
+is when the supports of the reduced $P,Q$ have independent
+directions $a,b$ in the transverse lattice $\mathbb Z^s$.
+After removing monomials write
+\[
+                   P=P_1(X^a),\qquad Q=Q_1(X^b)
+\]
+with both univariate polynomials nonconstant and with nonzero
+constant coefficients. Removing separate monomials preserves the
+sign test, since they just translate the two output sign arrays
+and multiply them by positive scalars in that test.
+In the compact group inequalities, monomials $E_\gamma$ also
+just translate each output separately when $Z=0$, which is the
+only case used below. Choose $a,b$ primitive. By the binomial
+factor result, both $P_1,Q_1$ have no positive roots, and evaluating
+the constant sign test shows they have the same sign on the positive
+axis. Take both positive there.
+
+\paragraph{The sign bound forces two positive terms.}
+The twisted sign inequality~\eqref{eq:twistedsign} applies to
+$P_1(t S_i)$ and $Q_1(u S_j)$ on any periodic rectangular array
+with indices $i,j$, for arbitrary $t,u>0$. Here $S_i,S_j$ advance
+the corresponding index. The twists exist by independence of $a,b$.
+For the periods one can repeat the given array on each coset of
+$\mathbb Za+\mathbb Zb$ modulo a sufficiently divisible period in
+$\mathbb Z^s$. Indeed if the minor $\Delta$ of the two rows is
+nonzero, a relation $i a+j b=0\bmod N$ implies $N\mid i\Delta,j\Delta$.
+Taking $N$ divisible by $|\Delta|$ times both periods makes
+the prescription consistent and gives the asserted average.
+
+Choose $u$ so $Q_1(u S_j)$ has a real periodic kernel vector
+$v_j$ with no zero entries. Use the modulus of a root for $u$,
+and a cosine with its rational argument and a generic phase for
+$v$. The positive and negative signs occur equally often since
+the root direction has even order.
+Take a period in $i$ greater than $\deg P_1$ and choose $t$ so
+that $P_1(t S_i)$ is invertible, avoiding finitely many values.
+For any real vector $z$ on that period with both $z$ and
+$z'=P_1(t S_i)z$ nowhere zero, use the array
+\[
+                             z_i+w_i v_j .
+\]
+The second output has the signs of $z_i$ at every $j$. For the
+first output choose $w$ by prescribing $P_1(t S_i)w$ to be zero
+where $z'_i<0$ and so large where $z'_i>0$ that the resulting
+signs there are the signs of $v_j$. The first output sign thus
+averages to $-1$ or zero over $j$, according as $z'_i<0$ or $z'_i>0$.
+The sign inequality gives
+\[
+                  |\{i:z'_i<0\}|\le 2|\{i:z_i<0\}|.
+\]
+Taking $z$ positive with one arbitrarily large entry excludes
+all negative coefficients of $P_1$. Taking one large negative entry
+and all other entries positive then allows at most two positive
+coefficients. The chosen period ensures different exponents act
+at different positions. Interchanging the polynomials gives the
+same conclusion for $Q_1$.
+
+\paragraph{Normalizing the two binomials.}
+By Corollary~\ref{cor:twoterms} the ratio of the two coefficients
+of each binomial is an integral power of $\theta$.
+Absorb these powers of $\theta$ into the shifts
+to get
+\[
+           \frac{p}{h}
+             =E_\gamma\,c\,\frac{1+E_u}{1+E_v},\qquad
+       c\in K_0,\quad c>0 ,
+\]
+where $u,v$ still have independent transverse components.
+
+We prove $c$ itself is a power of $\theta$. Use the coefficient weight
+$W$ from~\Reqref{40}. For any $U,V\in\mathbb Z[\theta]$
+with all basis coordinates strictly positive and $V/U=c$ we claim
+\[
+                               W(U)=W(V).
+\]
+To obtain such a pair, clear denominators after multiplying $1,c$
+by a common large power of $1+\theta$. Indeed for every positive
+element $b$ of $K_0$, the coordinates of $b(1+\theta)^m$ eventually
+become positive by the finite Fourier inversion formula
+\[
+ [\theta^j]\big(b(1+\theta)^m\big)
+   =\frac{1}{\ell\theta^j}
+       \sum_{\zeta^\ell=1}\zeta^{-j}
+          b(\theta\zeta)(1+\theta\zeta)^m .
+\]
+Here $b(\theta\zeta)$ denotes the corresponding conjugate,
+and the term for $\zeta=1$ dominates since
+$|1+\theta\zeta|<1+\theta$ for $\zeta\ne1$.
+
+\paragraph{An alternating kernel on the second shift.}
+Apply~\Reqref{32} with $Z=0$, $A=U(1+E_v)$,
+$B=E_\gamma V(1+E_u)$. By stationarity the factor $E_\gamma$
+can be omitted in computing the output expectation.
+On the subgroup generated by $u,v$ and $f=(0,1)$ the coordinates
+can be written uniquely as $i u+j v+r f$. A stationary construction
+there extends to all of $\Gamma$ by independent copies on the
+cosets, because $e=\ell f$ is in the subgroup. Thus we may specify
+a two-dimensional array $(C_{ij})$ with entries in the compact group
+$\Omega_0$ of additive characters of $\mathbb Z[1/2,\theta]$.
+The coordinate $r$ of such an entry is its value at $\theta^r$.
+
+In $\Omega_0$ let $J_L$ have value
+$-2^{[k]_L}/(2^L-1)$ at $\theta^{k\ell}$ and value zero at
+$\theta^{k\ell+r}$ for $0<r<\ell$. For $U=\sum_r U_r\theta^r$
+as above, the numerators for $U J_L$ at $0\le r<\ell$ are
+$-U_0$ and $-2U_{\ell-r}$ for $r>0$. Thus, for all sufficiently
+large $L$, the average digit over the $\ell L$ positions of a
+vertical period is $1-W(U)/(\ell L)$, and likewise for $V$.
+
+Take a period $T\ge5$ in $i$ and period two in $j$. Initially set
+$C_{0,0}=J_L$, $C_{0,1}=2^b J_L$ and every other entry zero.
+Here $b$ is a fixed integer larger than all binary lengths of the
+coefficients of $U,V$. Add $(-1)^j R_i$ at every site, with
+$R_{-1}=R_0=R_1=0$ and independent Haar $R_i\in\Omega_0$ at all
+other indices of the period. Use uniform translations in $i,j$ and
+by $f$ modulo $\ell L$. The resulting law is stationary because
+the deterministic part is periodic and the Haar entries are
+invariant under the shift by $f$.
+
+The noise cancels in $A C$. Only row $i=0$ of that input is
+nonzero, with entry $U(1+2^b)J_L$ and mean digit
+$1-2W(U)/(\ell L)$ for large $L$, since the binary supports
+before and after shifting by $b$ are disjoint.
+In the output $V(1+E_u)C$ the rows $i=-1,0$ have no noise and
+each has average digit $1-W(V)/(\ell L)$. Each other row has
+uniform circle marginals since it uses at least one independent
+Haar entry multiplied by $V\ne0$. Thus~\Reqref{32} gives
+\[
+       \frac12+\frac{2(W(U)-W(V))}{T\ell L}\le\frac12 .
+\]
+Inversion reverses this inequality, proving the weight equality.
+
+Use now the scalar classification argument following~\Reqref{40}.
+It uses only strictly positive coefficient pairs through the
+proportionality of the multiplication matrices, and thus gives
+$c=c_0\theta^j$ for a positive rational $c_0$ and integer $j$.
+For the last step write $c_0=p_0/q_0$ with coprime odd positive integers,
+absorbing powers of two into $\theta^j$. To keep strict positivity
+multiply each of $q_0 m$ and $\theta^j p_0 m$ by
+$1+\theta+\cdots+\theta^{\ell-1}$ and by a common large enough
+power of two. The two weights are $\ell w_{\mathbb Z}(q_0m)$
+and $\ell w_{\mathbb Z}(p_0m)$, since multiplication by a power
+of $\theta$ permutes the coefficients up to powers of two.
+The same scalar argument therefore gives $c_0=1$.
+
+Consequently the exponent in every late finite ring, up to rotation,
+is the ratio of the Gold powers with indices $\pi_n(u),\pi_n(v)$.
+Indeed $h$ is a unit there, and both Gold powers are units in odd
+degree. By the cited classification an index must vanish or one
+must equal plus or minus three times the other. None of these
+finitely many relations can hold for large $n$ since they are
+false in $\Gamma$ by independence. This excludes the case.
+The remaining directions can be represented by one primitive
+monomial. Applying the same finite-list argument as before
+proves the result.
+\end{proof}

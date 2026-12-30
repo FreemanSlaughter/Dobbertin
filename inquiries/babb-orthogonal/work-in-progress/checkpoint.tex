@@ -1,0 +1,173 @@
+\input{drafts/style}
+\newcommand{\Rurl}{https://github.com/sneurlax/Dobbertin/blob/3390aef3adbfd50e6a8f813028391e6bacbcc0ed/inquiries/babb-orthogonal/terwilliger-sdp/terwilliger.pdf}
+\newcommand{\Rref}[1]{\href{\Rurl}{R.#1}}
+\newcommand{\Reqref}[1]{\href{\Rurl}{(R.#1)}}
+\setcounter{tocdepth}{1}
+\begin{document}
+{\huge\bfseries\color{ink} Short relations and Walsh tests\par}
+\vspace{5pt}
+{\large\color{teal} Work in progress \quad / \quad 30 December 2026\par}
+\vspace{4pt}
+\textbf{Status.} This is a record of unfinished work on APN powers.
+All theorem statements here are provisional. Their accompanying arguments
+are drafts for review. The integer checks below establish only the stated
+finite facts. The general conjecture remains open.
+
+\paragraph{Companion and notation.}
+An R prefix refers to the numbering in
+\href{\Rurl}{\emph{Trace correlations and formal Walsh spectra}},
+revision \texttt{3390aef}. In the Walsh sections write $n=2k+1$, $q=2^n$, $K=\mathbb F_q$,
+$M=q-1$ and $w$ for the binary weight on $[0,M-1]$. A unit $d$ acts on
+residues modulo $M$. The main question here is how close a large common
+Walsh valuation forces $d$ to a short signed expression.
+
+\paragraph{What remains open.}
+The candidate reduction to one free shift uses stationary digit arrays,
+a simultaneous specialization of Laurent polynomials and the Gold ratio
+criterion in Slaughter's \emph{Scaling Gold ratios by spectral duality},
+Corollary~2. It still needs independent review. The remaining one-shift
+families have no classification here. Neither an effective list nor a
+numerical cutoff follows. The separate argument using digit packets tries
+to control multiplicities. The final sections preserve alternative
+approaches for comparison.
+
+\tableofcontents
+\newpage
+\section{Finite checks and their limits}
+For $j$ of weight at most four with full rotation orbit, the programs
+test the necessary inequality
+\[
+             w(dj\bmod M)\le k+w(j)
+\]
+for $\min_{x\ne0}(w(x)+w(-dx))\ge k+1$.
+Indeed for a unit $d$ and $0<j<M$, complementation gives
+$w(-dj)=n-w(dj)$ on residues. Both sides of the test are invariant
+under rotating $j$ or $d$. Interchanging $j$ and $-dj$ takes each
+weight sum to the same sum for $d^{-1}$. Thus a failure for the
+inverse also excludes the original exponent.
+
+\paragraph{Empirical results.}
+The following counts come from the scalar and block implementations.
+Both use the least rotation of $d$. The primitive column is the
+number of full-length binary necklaces. The last two columns report
+units passing the first test and those whose inverse also passes.
+The independent Python verifier tests the recorded survivors even on
+the short mask orbits. Completeness of the enumeration requires a separate
+replay and review of the two algorithms.
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & Primitive & One side & Both sides\\
+\midrule
+19&27\,594&149&99\\
+21&99\,858&178&118\\
+23&364\,722&328&141\\
+25&1\,342\,176&771&167\\
+27&4\,971\,008&870&190\\
+29&18\,512\,790&1\,310&219\\
+31&69\,273\,666&3\,104&249\\
+33&260\,300\,986&7\,507&280\\
+35&981\,706\,806&11\,017&315\\
+37&3\,714\,566\,310&17\,333&351\\
+39&14\,096\,302\,710&44\,869&388\\
+41&53\,634\,713\,550&132\,111&431\\
+43&204\,560\,302\,842&173\,114&471\\
+\bottomrule
+\end{tabular}
+\end{center}
+Compare these $3\,419$ recorded pairs $(n,d)$ to the rotations of
+$(1+2^a)/(1+2^b)$ for $0\le a,b\le k$ and the following five
+expressions and their inverses. Here $u=\lfloor n/4\rfloor$ and
+$t$ is the least nonnegative inverse of $-4$ modulo $n$.
+\[
+ 2^k+3,\qquad 2^k+2^t-1,\qquad 13/3,\qquad
+ 3\cdot2^{k-1}-1,\qquad 2^{2u+1}-2^{u+1}+1.
+\]
+The four rows outside this comparison set each have a larger test
+mask $j$ giving the displayed cost $w(j)+w(-dj)$.
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $d$ & $j$ & Cost\\
+\midrule
+25&113&16925632&12\\
+25&296943&6151&12\\
+41&481&1140989969&17\\
+41&4572052959&1879289863&17\\
+\bottomrule
+\end{tabular}
+\end{center}
+These witnesses give upper bounds on the valuation. Passing the
+sparse tests does not certify high valuation or the APN property.
+There is no completed list above degree $43$ here.
+
+\paragraph{Trace words.}
+The general prototype stops after forming the monomial sets, bounding
+carry coordinates and finding strongly connected components.
+The transition matrices, product spaces and decision step remain to be
+implemented. The small-field check compares indicator supports to
+direct transforms on $9+49+225+6=289$ input pairs. It checks the
+formula independently of the partial prototype.
+
+\section*{Notation for the three-point tests}
+In the next section $\lambda$ denotes a field ratio. Write $D=d^{-1}$
+modulo $M$, $\chi(z)=(-1)^{\Tr_{K/\mathbb F_2}(z)}$ and
+$W_d(a)=\sum_x\chi(ax+x^d)$. With
+$\alpha=\lambda^D$ and $\beta=(1+\lambda)^D$, equations
+\Reqref{3} and \Reqref{4} are respectively
+\[
+ \sum_a W(a)W(a+c)=q^2\mathbf1_{c=0},\qquad
+ \sum_{a,b}W(a)W(b)W(\alpha a+\beta b)=q^3 .
+\]
+The signs in Theorem~\Rref{1} are
+$H(u)=q^{-1}\sum_a W(a)\chi(a u^D)$.
+For the assignment argument we retain the histogram notation
+$h,s,T,N_i,D_i,A_0$ and the unit trace label in Section~\Rref{1}.
+
+\input{drafts/probes}
+\input{drafts/transfer}
+\clearpage
+\section*{Stationary arrays and the two approaches}
+The next sections use the notation of Sections~\Rref{10} and~\Rref{11}.
+In particular $\theta^\ell=2$, $\Gamma=\mathbb Z^s\times\mathbb Z$,
+$E_{(a,j)}=X^a\theta^j$, and $R$ is the Laurent ring with coefficients
+in $\mathbb Z[1/2,\theta]$. The sign argument asks for a binomial
+containing each distinct factor. The packet argument makes the stronger
+claim that the multiplicities are also controlled. The one-shift
+conclusion is conditional on the corresponding route and the cited
+Gold ratio classification.
+
+\input{drafts/antipodes}
+\input{drafts/unit}
+\input{drafts/single}
+\input{drafts/packets}
+\input{drafts/singlepacket}
+\clearpage
+\section*{A proposed strengthening of the valuation gap}
+Section~\Rref{10} gives an absolute constant in the error term.
+The following two approaches would allow each fixed positive constant
+if the signed weights may depend on that constant. A separate check
+is needed that the proof of Theorem~\Rref{11} still applies after
+this change. The intended extension of the unit argument would also
+allow its bound $C'$ to depend on that same constant.
+
+\input{drafts/boundedroot}
+\section{An alternative moment estimate}
+This variant modifies the proof of Theorem~\Rref{10} directly.
+\input{drafts/optional-moment}
+\appendix
+\input{drafts/perturb}
+\input{drafts/rootangle}
+\input{drafts/cubic-check}
+\begin{thebibliography}{9}
+\small
+\bibitem{companion} Orthogonal inquiries,
+\href{\Rurl}{Trace correlations and formal Walsh spectra},
+revision \texttt{3390aef}.
+\bibitem{gold} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/blob/45a3d6fab41612f31ea78c6e57605e0adebf3457/gold-duality/selfdual.tex}{Scaling Gold ratios by spectral duality},
+Corollary 2, research draft.
+\input{drafts/references}
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,94 @@
+\section{Independent shifts force a ratio of Gold powers}
+\label{sec:packetindependent}
+
+\begin{theorem}\label{thm:packetshift}
+The finite list in~\eqref{eq:template} can be chosen with $a=b$.
+The count is then $O(n)$ up to rotation and $O(n^2)$ in total.
+\end{theorem}
+
+\begin{proof}
+Continue the subsequence argument in the proof of
+Theorem~\ref{thm:unittemplates}. It remains to exclude the case
+where both reduced polynomials have at least two transverse
+positions and their directions are independent. After removing
+monomials write
+\[
+                      P=P_1(X^a),\qquad Q=Q_1(X^b)
+\]
+with $a,b$ primitive independent directions and $P_1,Q_1$
+ordinary polynomials with nonzero constant terms.
+Removing the monomials is harmless since it rotates the
+finite exponent, preserving the digit bound.
+Put $X^a=U$, $X^b=V$.
+
+By Theorem~\ref{thm:packetbinomial},
+$Q_1$ divides $V^m+\theta^j$ for some $m>0,j\in\mathbb Z$.
+We may take $m$ to be the least positive integer for which
+$V^m$ is a scalar in $K_0[V^{\pm1}]/(Q_1)$.
+Indeed the powers giving scalars form a subgroup, and the scalar
+at its positive generator has a power equal to $-\theta^r$
+for some integer $r$.
+It is thus $-\theta^j$ with integral $j$.
+For the integrality, a positive rational power $2^{c/d}$ in
+lowest terms lying in $K_0$ has $d\mid\ell$, since it generates
+$\mathbb Q(2^{1/d})$ by Bezout, of degree $d$ by Eisenstein.
+The same reasoning applies to $P_1$.
+
+Write $Q_1(V)T(V)=V^m+\theta^j$.
+Apply the first packet assertion in the proof of
+Theorem~\ref{thm:packetbinomial} with
+\[
+        A=Q_1(V)T(V),\qquad B=P_1(U)T(V),
+\]
+clearing a common positive integer denominator.
+In the rational basis of $B$ no two inverse monomials are even
+rationally proportional modulo $QS$. Indeed modulo $Q_1(V)$
+different $U$ powers are in distinct Laurent degrees transverse
+to $b$, by independence. For a fixed $U$ power, the $V$ degrees
+differ by less than $m$ since $\deg T<m$.
+A proportionality at different $V$ powers would contradict the
+minimality of $m$, and distinct basis powers of $\theta$ have
+irrational ratios. Thus $B\ge0$.
+
+In the positive real embedding, all nonzero coefficients of $P_1$
+and of $T$ therefore have one common sign. By inversion, the
+nonzero coefficients of $Q_1$ also have a single sign. Hence
+there is no cancellation in $Q_1 T=V^m+\theta^j$, forcing $T$
+constant, and likewise for the other polynomial.
+After rotations and absorbing powers of $\theta$ in the shifts,
+\[
+              p/h=c\,(1+E_u)/(1+E_v)
+\]
+with independent transverse shifts $u,v$, and $c\in K_0$
+positive by~\Reqref{34}.
+
+For any nonzero $H,J\in\mathbb Z[\theta]$ with nonnegative
+basis coefficients and $J/H=c$, apply the second packet
+assertion to $A=H(1+E_v)$, $B=J(1+E_u)$.
+The inverse monomials of the support of $B$ are linearly
+independent modulo $QS$. Indeed the two transverse positions
+are distinct modulo the direction $b$, and within each position
+the relevant powers of $\theta$ are rationally independent.
+Thus $2W(J)\le2W(H)$. Inversion proves equality.
+Such pairs exist by multiplying $1,c$ by
+a sufficiently large power of $1+\theta$ before clearing denominators. To verify positivity, in
+\[
+ [\theta^j]\big(c(1+\theta)^k\big)
+    =\frac1{\ell\theta^j}\sum_{\zeta^\ell=1}
+                   \zeta^{-j}c(\theta\zeta)(1+\theta\zeta)^k
+\]
+the positive real term dominates for large $k$, by the strict
+triangle inequality for the other terms. Here $c(\theta\zeta)$
+denotes the corresponding conjugate. Use this for $1,c$.
+The scalar argument following~\Reqref{40} now shows
+that $c$ is itself a power of $\theta$.
+
+In the late finite rings $d$ is therefore a ratio of Gold powers
+up to rotation. The two Gold powers are units in odd degree.
+By Slaughter's \emph{Scaling Gold ratios by spectral duality},
+Corollary~2, APN requires one index zero or one index equal
+to plus or minus three times the other. None of these relations
+can hold for late terms by independence in $\Gamma$.
+The remaining directions can be represented by a single primitive
+monomial, so the previous finite-list argument gives the result.
+\end{proof}

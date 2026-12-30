@@ -1,0 +1,97 @@
+\paragraph{A stronger result for a larger set of short relations.}
+In the theorem on bounded signed weights one can replace $\delta$
+by any fixed $\nu>0$ if $64$ is replaced by a sufficiently large
+constant $B_\nu$. Thus as $n$ tends to infinity through prime degrees,
+for APN power permutations with $\lambda<n/2$ the quotient
+$(n/2-\lambda)/\sqrt n$ tends to infinity.
+
+Fix the integer $J$ and then $B$ as below before passing to
+a sequence on which the least image weight for a nonzero input of
+signed weight at most $B$ tends to infinity. Use the contradiction
+argument of Theorem~\Rref{10}, requiring
+$w(dx)-w(x)\le n/2+\nu\sqrt n$, and let the bound $B=B_\nu$ replace
+$64$ in the definition of $R$. In the case $r\le n^{8/15}$ replace
+the upper bound on $F(Y')$ by $(1+\nu)t+o(mr/D)$ and take
+$A>(2+\nu)/c_0$. The estimates and the scalar argument are otherwise
+unchanged. We now exclude $R>n^{8/15}$ directly, so that this second
+case suffices.
+
+Choose $J$ so that $\sqrt{2(2J+1)}/\pi>\nu+1$, and
+$B\ge\max(64,4J+8)$ sufficiently large in terms of $J$.
+With $R>n^{8/15}$ take $p=\lfloor n/2\rfloor$, $N=p^4$ in the
+smoothing construction. Then
+$2N\le\min(n^4,(R-1)^{24})$ for large $n$.
+Take $Y=dX$ where $X$ is a sum of
+$t=\lceil1000(J+1)n\log n/R\rceil=o(\sqrt n)$ independent uniform
+powers of two. All nonexceptional frequencies have character
+expectation of absolute value at most $n^{-50(J+1)}$ by the same
+digit-change estimate. Write
+\[
+ H(y)=\sum_{0\le i<n,\ \sigma=\pm1}\mathrm i\sigma e_{\sigma2^i}(y),
+ \quad Z=H(Y)/\sqrt n,\quad V=F(Y)/\sqrt n .
+\]
+Here $i$ runs through $0,\ldots,n-1$, and $H$ is real.
+For $0\le m\le2J+4$ one has
+\[
+    \mathbb E Z^m=\mu_m+o(1),\qquad
+    \mu_{2a}=2^a(2a-1)!!,\quad \mu_0=1,\quad\mu_{2a+1}=0 .
+\]
+Indeed in the expansion of $H^m$ a nonzero frequency is nonexceptional
+by minimality. At frequency zero the gap argument, cutting beyond
+$\lceil\log_2(16J+32)\rceil$, gives at most $\lfloor m/2\rfloor$
+vanishing groups. The contribution with fewer than $m/2$ groups is
+$o(n^{m/2})$. For $m=2a$ every contribution with $a$ groups pairs
+equal positions of opposite sign, with product of coefficients one.
+There are $(2a-1)!!$ pairings, $2^a$ choices of signs, and
+$n^a+O_J(n^{a-1})$ choices of positions separated beyond the cutoff.
+
+For $0\le m\le2J+2$ we claim
+\[
+ \mathbb E(V Z^m)=\pi^{-1}\mathbb E Z^{m+1}
+                   +O_J(2^{-B/2})+o(1).
+\]
+The constant coefficient of $F$ is $O(1)$ and the terms with
+$u=\sigma 2^a$ in its defining harmonic expansion give
+$H/\pi+O(\log n)$ uniformly. Indeed
+$\sum_{a\ge0,\ 2^a\le N}\widehat g(\sigma2^a)
+    =\mathrm i\sigma/\pi+O((\log n)/n)$.
+All these errors disappear after normalization since
+$\mathbb E |Z|^m=O_J(1)$. It remains to consider
+$k=u2^i$ for nonzero integers $|u|\le N$ that are not signed powers.
+In multiplying by $H^m$, nonexceptional frequencies have total
+absolute contribution $O_J(n^{m+1}\log n\cdot n^{-50(J+1)})$
+before normalization.
+
+For each $k$ there is at most one residue $z$ represented by $m$
+signed powers for which $k+z$ is exceptional. Indeed the difference
+of any two uses at most $2m\le B$ powers, with image of weight
+below $2R/5$. This $z$ cannot be zero, by the scalar condition on $R$.
+If $w_{\pm}(z)=b$, it has $O_J(n^{(m-b)/2})$ representations by
+$m$ signed powers. Compare with a fixed representation by $b$
+terms and apply the gap argument to their difference. Groups
+meeting the fixed representation involve positions with only
+$O_J(1)$ choices. At least $b$ of the $m$ terms are in these groups
+by the minimality of $b$, as all other groups sum to zero.
+Each remaining group has at least two terms and $O_J(n)$ choices.
+For $b\ge2$, summing against the absolute coefficients of $F$
+thus costs $O_J(n^{m/2}\log n)$ before normalization.
+
+For $b=1$ one has $z=\sigma2^a$. Here $k+z\ne0$ since
+$u$ is not a signed power and $N<M/4$.
+By the Sidon estimate for $u+\sigma 2^{a-i}$, these $u$ have
+reciprocal absolute sum $O(2^{-B/2})$ for each sign.
+Indeed a possible dyadic range starts at $2^{B-1}$ or higher,
+and the bound of five times the square root of its left endpoint
+is independent of $B$.
+The total cost is $O_J(2^{-B/2}n^{(m+1)/2})$, proving the claim.
+
+Finally, put $a=1/\sqrt{2(2J+1)}$ and $P(Z)=Z^J(1+aZ)$.
+The moment formulas give
+\[
+ \frac{\mathbb E[V P(Z)^2]}{\mathbb E[P(Z)^2]}
+      =\frac{\sqrt{2(2J+1)}}{\pi}+O_J(2^{-B/2})+o(1),
+\]
+since $\mu_{2J+2}=2(2J+1)\mu_{2J}$.
+The implicit constant depends only on $J$, so choose $B$ large
+enough to make the right side strictly greater than $\nu$ by a
+fixed amount. This is impossible since $V\le\nu+t/\sqrt n$ pointwise.

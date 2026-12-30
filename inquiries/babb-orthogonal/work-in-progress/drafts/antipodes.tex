@@ -1,0 +1,186 @@
+\section{One binomial containing every distinct factor}
+\label{sec:antipodes}
+
+The next result uses the stationary inequality with $Z=0$ on
+finite orbits. It applies after stabilizing a bounded relation
+with the upper digit bound, independently of the choice of the
+old degree used in Section~\Rref{11}. Use the same $R,\Gamma$,
+and $p/h=P/Q$ reduced over the field $K_0=\mathbb Q(\theta)$.
+Clear denominators simultaneously so that $P,Q\in R$.
+The positive separation argument in the companion uses only the
+upper bound and $Z=0$, independently of the strict witness in
+the old degree. In this section, factorization is always in the Laurent variables
+over a field. A monomial with a nonzero coefficient is a unit.
+
+\begin{theorem}\label{thm:commonbinomial}
+If $Q$ is a nonunit, there exists $\gamma=(a,j)\in\Gamma$
+with $a\ne0$ such that the product of all distinct irreducible
+factors of $Q$ divides
+\[
+                           1+E_\gamma=1+\theta^j X^a .
+\]
+The assertion holds also for $P$, possibly with a different
+$\gamma$. In particular, the support of each polynomial lies
+on a translate of a single integral line, or is a single point.
+\end{theorem}
+
+\begin{proof}
+We use $\psi$ and $\psi^+$ from \Reqref{31}. First suppose
+$f:R\to\mathbb Z/H\mathbb Z$ is a unital homomorphism for a squarefree
+odd $H>1$, with $f(Q)=0$ and $f(P)$ a unit. We claim that
+\begin{equation}\label{eq:minus}
+      -1\in G_f:=\{f(E_\gamma):\gamma\in\Gamma\}
+                    \le(\mathbb Z/H\mathbb Z)^* .
+\end{equation}
+
+For $0<c<H$ consider the array in $\Omega$ given by
+$C(b)=c f(b)/H\bmod 1$. Take uniform translates of $C$.
+We have $QC=0$ and every coordinate of $PC$ is nonzero. To use
+the limiting inequality at this input, choose $L\in R$ with $QL$
+a nonempty sum of monomials with positive integer coefficients.
+Indeed $Q$ divides the $A$ of \Reqref{34} over
+$K_0$ by coprimality. Multiply by a positive integer to clear the
+denominators in $A/Q$.
+Use $C+LJ$ in \Reqref{31} with $A=Q,B=P,Z=0$ and the
+independent sparse digit noise $J$ from \Reqref{32}.
+As its bit probability tends to zero, $\mathbb E\psi^+(QLJ)$
+tends to zero by positivity and absence of atoms, while
+$\mathbb E\psi(PC+PLJ)$ tends to $\mathbb E\psi(PC)$ by continuity
+away from zero. Hence the latter expectation is at most $1/2$.
+Taking $-c$ gives the reverse inequality. As $f(P)$ is a unit,
+the resulting identity is
+\[
+       \sum_{g\in G_f}\left(\{c g/H\}-1/2\right)=0
+                  \qquad (c\not\equiv0\bmod H).
+\]
+
+If \eqref{eq:minus} failed there would be a character of the
+unit group trivial on $G_f$ and odd, by separating $-1$ from the
+identity on the finite abelian quotient. Write $\chi$ for its
+primitive character of conductor $h_0\mid H$. Use the identity
+at $c=(H/h_0)b$ for units $b\bmod h_0$, multiply by $\chi(b)$
+and sum. Changing variables gives
+\[
+                 \sum_{b=1}^{h_0-1}\chi(b)(b/h_0-1/2)=0 .
+\]
+But this sum equals $-\tau(\chi)L(1,\overline\chi)/(\pi\mathrm i)$
+by the sine series of $x-1/2$ on $0<x<1$. Indeed summing the
+exponentials with coefficient $\chi(b)$ at harmonic $m$ gives
+$\overline\chi(m)\tau(\chi)$, where $\tau(\chi)$ is the sum for
+$m=1$. This follows by substitution for units $m$. For nonunits
+it is zero by summing over a prime factor dividing $m$, using
+squarefreeness and primitivity. In particular $\tau(\chi)\ne0$
+by Fourier inversion. Dirichlet's nonvanishing theorem
+\cite[\S19.4]{nonvanishing} gives the contradiction. This proves
+\eqref{eq:minus}.
+
+\paragraph{Lifting the simultaneous sign.}
+Take a nonempty finite list of algebraic torus points $x$ with
+$Q(x)=0$, $P(x)\ne0$, in a number field $K$ containing $K_0$.
+For each point let $G_x\le K^*$ be the image of
+$\gamma\mapsto E_\gamma(x)$. Write
+\[
+        E_\gamma(x)=\zeta_x(\gamma)
+             \prod_{j=1}^{r_x} u_{xj}^{F_{xj}(\gamma)},
+\]
+where $\zeta_x$ is a homomorphism to the finite torsion subgroup
+of $G_x$, the $u_{xj}$ lift a basis modulo torsion, and the
+$F_{xj}$ are integral linear forms. Here $r_x\ge1$ since
+$\theta\in G_x$. We show that one $\gamma$ gives $E_\gamma(x)=-1$
+at \emph{every} point on the list.
+
+For each point separately we can prescribe the two-adic orders
+of the multiplicative orders of the reductions of the $u_{xj}$
+at a positive Dirichlet density of primes of $K$. This is
+Perucca's Proposition~4.2 \cite{perucca} applied to copies of the
+multiplicative group and the prime two. The required independence
+holds since these basis elements are multiplicatively independent.
+Indeed their simultaneous powers are Zariski dense in the torus by
+the Vandermonde determinant on the distinct monomial values.
+We can use degree-one primes since the sum of inverse norms of
+primes of higher residue degree converges. Discard the finitely
+many primes where reductions of the data are undefined, the
+variables or $P(x)$ vanish, the residue characteristic is two,
+or reduction fails to be injective on the roots of unity of $K$.
+
+Let $2^c$ be the order of the two-primary part of this group of
+roots of unity. For a large integer $B>c$, choose for each $x$
+one prime where all prescribed orders are odd, and for each $j$
+one prime where just the $j$th order has two-adic valuation $B$
+and the others have valuation zero. Choose distinct underlying
+rational primes throughout. Evaluation and reduction at the
+designated points give by Chinese remainders one homomorphism
+as in \eqref{eq:minus}, with $H$ the product of the rational primes.
+For the $\gamma_B$ supplied by \eqref{eq:minus}, the first primes
+show that the two-primary part of every $\zeta_x(\gamma_B)$
+is $-1$. The other primes give
+\[
+                       2^{B-c}\mid F_{xj}(\gamma_B)
+                                \quad\text{for all }x,j
+\]
+by raising the two-primary components to $2^c$.
+
+For large enough $B$ we may replace $\gamma_B$ by an element in
+the common integral kernel of the forms congruent to it modulo
+$2^c\Gamma$. Indeed use Smith normal form for the fixed matrix of
+the forms. A nonzero diagonal entry $d$ forces the corresponding
+input coordinate to be divisible by $2^{B-c-\vord(d)}$. Set
+these coordinates to zero. This preserves all the indicated
+two-primary signs. Finally multiply the new element by the odd
+part of the order of the roots of unity of $K$. It now evaluates
+to $-1$ at every point, as claimed.
+
+\paragraph{Passing to the whole divisor.}
+Over $\overline{\mathbb Q}$ the polynomials $P,Q$ are still
+coprime. Otherwise the product of the distinct conjugates of a
+common irreducible factor, normalized to have first coefficient
+one and minimum exponent zero in each variable, would descend
+to a common nonconstant factor over $K_0$.
+For a finite list as above take the kernel of the evaluation map
+on $\Gamma$ modulo torsion at every point of the list.
+Choose a list minimizing the rank of this kernel, and append
+a point of $Q=0,\ P\ne0$ on each irreducible component of $Q=0$.
+All these kernels are saturated subgroups of $\Gamma$, so further
+points cannot shrink the kernel without lowering its rank.
+Thus for any member of this kernel the corresponding monomial
+takes only roots of unity on $Q=0,\ P\ne0$. It is constant on
+each component. Otherwise its image from that open part of the
+component would contain a nonempty open subset of the multiplicative
+group over $\overline{\mathbb Q}$, by
+\href{https://stacks.math.columbia.edu/tag/054K}{Chevalley's theorem}.
+Such a subset contains elements of infinite order.
+
+Apply the simultaneous sign result to the chosen list. Its element
+lies in the kernel and hence evaluates to $-1$ on the full divisor.
+It must have nonzero transverse exponent $a$ since $\theta$ is
+positive real. This proves the divisibility assertion by the
+Nullstellensatz in the Laurent ring. For the support, extend the
+primitive direction of $a$ to an integral basis. In these
+coordinates all irreducible factors of $1+E_\gamma$ are univariate
+up to monomials, so the same holds for $Q$ including multiplicities.
+The proof for $P$ interchanges the variables of the graph, using
+the digit bound for $d^{-1}$.
+\end{proof}
+
+\begin{corollary}\label{cor:twoterms}
+Suppose one of $P,Q$, up to a monomial, is $u+vX^a$ with
+$u,v\in K_0^*$ and $a\ne0$. Then $v/u$ is an integral power of
+$\theta$.
+\end{corollary}
+\begin{proof}
+The sign of $u/v$ is positive by the nonnegative multiples
+constructed in \Reqref{34}, since a negative
+ratio would give a zero on the positive real torus.
+The binomial is squarefree. In a basis along the primitive
+direction of $a$, it reads $u+vT^b$ with $b>0$, and divides
+$1+\theta^j T^m$ with $m\ne0$ by Theorem~\ref{thm:commonbinomial}.
+Indeed vanishing at every choice of the other variables forces
+their exponents in the latter binomial to vanish.
+Taking absolute values at a root gives $(v/u)^m=\theta^{jb}$.
+In the normalized valuation of $K_0$ at two, $\theta$ has value
+one and every element of $K_0^*$ has integral value.
+This follows by taking the least of the distinct values
+$\ell\vord(c_i)+i$ for nonzero terms of
+$\sum_{0\le i<\ell}c_i\theta^i$ with rational $c_i$.
+Thus $jb/m$ is integral, proving the assertion by positivity.
+\end{proof}

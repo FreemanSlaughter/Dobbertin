@@ -1,0 +1,111 @@
+\section{Bounded unit denominators and a count by two shifts}
+\label{sec:unit}
+
+The proof of Theorem~\Rref{11} suggests a structural consequence even when the
+minimum may exceed $(n-1)/2$. In this section a rotation means
+multiplication by a power of two modulo $M$.
+
+\begin{theorem}\label{thm:unittemplates}
+Let $\delta$ be the constant in Theorem~\Rref{10}.
+There is an absolute constant $C'$ such that
+for every odd prime $n$, an APN power permutation
+satisfying~\Reqref{16} has a unit
+$h$ with $w_{\pm}(h),w_{\pm}(dh)\le C'$. Moreover, up to
+rotation, all such $d$ have the form
+\begin{equation}\label{eq:template}
+       d=\frac{P(\rho,2^a)}{Q(\rho,2^b)}\bmod M,\qquad
+       \rho=2^{[\ell^{-1}]_n}\bmod M,\qquad 0\le a,b<n ,
+\end{equation}
+from a finite list of triples $(\ell,P,Q)$ independent of $n$. Here $\ell\ge1$ is prime to $n$, $P,Q$ are integer
+polynomials in two variables, and both evaluated polynomials are
+units. In particular there are $O(n^2)$ exponents
+up to rotation and $O(n^3)$ in total.
+\end{theorem}
+
+\begin{proof}
+Suppose the unit assertion fails, so along a sequence of growing
+prime degrees there is no choice of units with both weights bounded.
+Perform the construction of Theorem~\Rref{11} through the
+limiting inequalities~\Reqref{31} and~\Reqref{32}.
+The construction uses only the upper bound in~\Reqref{28}.
+Both ideals $I,I'$ contain no nonzero integer, since such an integer
+would be a unit for all sufficiently large terms.
+Thus the nonnegative polynomial construction and single-position
+case of that proof apply. The latter case contradicts APN.
+For a nonconstant reduced denominator, possibly after inversion,
+the only missing ingredient for the activated boxes is a periodic pair
+as in~\Reqref{33}.
+
+Let $a_1,\ldots,a_m$ generate $I$. For every sufficiently late term
+in the sequence we have
+\[
+             g=\gcd(M,\iota_n(a_1),\ldots,\iota_n(a_m))>1 .
+\]
+Otherwise take independent uniform shifts $j_i\bmod n$ and consider
+$\sum_i 2^{j_i}\iota_n(a_i)$. For every prime $p_0\mid M$, condition
+on all shifts except one attached to a coefficient nonzero modulo
+$p_0$. Since two has order $n$ modulo $p_0$, the conditional
+probability that the sum is zero there is at most $1/n$.
+There are fewer than $n$ distinct prime divisors of $M$.
+Thus some choice gives a unit, and its signed weight and that of
+its product with $d$ are bounded by the fixed expansions of
+$a_i,p_{a_i}$, contradicting the sequence hypothesis.
+
+Fix a late degree $n$ with this $g$. One of
+$Y=\Phi_n(\pm M/g)$ has average digit strictly greater than $1/2$
+since the two words are complements of odd length. Also $Y\in\mathcal Z$,
+since $g$ divides the images of all of $I$.
+Use $A,B$ as in the nonnegative polynomial construction.
+For an integer $T$ put
+\[
+        (C_T)_{(z,\ell j+r)}=2^{[j]_T}/(2^T-1)\bmod 1
+                      \qquad(0\le r<\ell).
+\]
+The periodic array $x=A C_T$ has no zero coordinates for all
+sufficiently large $T$, by positivity of the fixed integer numerators
+after clearing powers of two. Its average digit tends to zero.
+The array $y=Y+B C_T$ has average digit tending to the average for $Y$.
+Indeed $B C_T$ tends to zero in probability under uniform translations,
+by its fixed finite expansion and the average $1/T$ of the fractional
+parts of $C_T$, while the coordinates of $Y$ stay away from $0,1/2$.
+Also $a y=p_a x$ for all $a\in I$.
+
+To ensure strict separation from $0,1/2$ for all coordinates of $y$,
+take arbitrarily large $T$ coprime to $n$. The summands of $y$ have
+denominators dividing $2^n-1$ and $2^T-1$, respectively, which are
+coprime. The first summand never vanishes, so their sum is nonzero
+and has odd denominator. For such $T$ large enough, $x,y$ have the
+required improvement in~\Reqref{33}. The argument using selected
+boxes applies verbatim, since only periodicity, non-dyadic coordinates
+and~\Reqref{33} were required. This contradiction proves the unit
+assertion.
+
+\paragraph{Restricting the directions.}
+Take any sequence as in the theorem with $n\to\infty$ and stabilize
+the positions of the bounded \emph{unit} relation just proved.
+Use the same ring $R$ and reduced quotient $P/Q$ as in the proof
+of Theorem~\Rref{11}. The case $Z=0$ of~\Reqref{31}
+only uses the upper bound in~\Reqref{28}.
+Theorem~\ref{thm:commonbinomial} now shows that each of $P,Q$
+is supported on a translate of a single integral line or at a
+single point.
+\paragraph{From subsequences to a finite list.}
+When $s=0$ both are scalars in $K_0$.
+After extracting monomials, each is an ordinary polynomial in one
+monomial with coefficients in $K_0$. Clearing integer denominators
+gives the form~\eqref{eq:template} along the chosen subsequence,
+since $\iota_n(\theta)=2^{[\ell^{-1}]_n}$ and the extracted monomials
+account only for rotations. The denominator is a unit in the finite
+rings for late terms. Indeed $Q$ divides $h$ in the Laurent ring
+over $K_0$ by coprimality and $hP=pQ$. Hence $Q$ divides a fixed
+nonzero integer multiple of $h$ in $R$, whose image is a unit
+for large primes. The numerator is a unit by the same argument.
+
+If no finite list sufficed, enumerate all triples and choose
+examples escaping the first $j$ triples for increasing $j$.
+The degrees must tend to infinity after extraction since every
+fixed example has a constant polynomial representation. Applying
+the preceding argument to a subsequence gives one fixed triple
+representing all late terms of that subsequence, a contradiction.
+Each triple has at most $n^2$ choices of the shifts, proving the count.
+\end{proof}
