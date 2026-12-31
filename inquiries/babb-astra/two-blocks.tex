@@ -1,0 +1,634 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24.5mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Two binary blocks at every position}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Draft for review}
+\fancyfoot[L]{\small\color{ink}Two binary blocks at every position}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Two binary blocks at every position\par}
+\vspace{5pt}
+{\large\color{teal} A shift-invariant orbit for the quadratic denominator\par}
+\vspace{5pt}
+{\small Research note for Joshua Babb and Freeman Slaughter
+\quad $\cdot$ \quad Based on revision \texttt{1f71b95}\par}
+
+\section{The proposed extension}
+For odd $a,b\ge3$, the all-position argument in \cite{poles} leaves an
+interval near the middle of the binary word. This note gives a proof
+for review that the interval can be removed. It uses the geometric
+setup and the fixed point estimates in Slaughter's drafts. We need
+one invariant component. Geometric integrality is a stronger assertion
+and is left open here.
+
+\begin{theorem}\label{main}
+Let $a,b\ge3$ and $k\ge1$ be odd integers. For $\ell=2$, $P=a+bT^k$,
+$Q=1$, the space $U_3$ of \cite{templates} has a geometric component
+preserved by the one-step shift. Put
+\[
+ H=a+b,\qquad C_*=8(H-1)(H+1)^2,\qquad
+ B_*=3+C_*^2(20/9)^{2k}.
+\]
+For odd $n\ge3$, $0\le t<n$ and $2t\equiv k\pmod n$, $X^{a+b2^t}$ on $\F_{2^n}$
+fails to be APN if $2^n>B_*^2$.
+\end{theorem}
+
+\begin{corollary}\label{all}
+Let $a,b\ge3$ be odd, $0\le t<n$, $\gcd(n,210)=1$ and
+$n>100\log_2(2a+2b+2)$. Then $X^{a+b2^t}$ is APN precisely when
+one of the following conditions holds.
+\begin{enumerate}
+\item $9t\le n$ and the odd part of $a+b2^t$ is Gold or Kasami.
+\item $9(n-t)\le n$ and $b+a2^{n-t}$ is Gold or Kasami.
+\end{enumerate}
+Here the forms are the integers $2^j+1$ and $2^{2j}-2^j+1$ with
+$j\ge1$ coprime to $n$.
+\end{corollary}
+\begin{proof}
+Use the proof of the final corollary of \cite{poles}. At either end
+the indicated odd integer is less than $2^{n/8}$, so the integer
+theorem used there and subfield restriction give the stated tests.
+The positive cases follow from the standard families and rotation.
+In the interior, two of $0,t,\ldots,8t$ on the circle modulo $n$
+give $jt\equiv\pm u$, $0<u\le n/9$, $2\le j\le8$ after reduction,
+with $\gcd(j,u)=\gcd(j,n)=1$. Rotate and exchange the coefficients
+for the negative sign. Use \cite[Theorem 1]{blocks} for $j\ge3$
+and Theorem~\ref{main} for $j=2$. With $A=\log_2(2H+2)$ the
+logarithm to base two of the squared bound in either case is less than
+$2+48A+4.62n/9<n$, as in \cite{positions}.
+\end{proof}
+
+\paragraph{Strategy.}
+We select one branch of the critical locus. Usually its generic image
+has just two critical points. When more points coincide we distinguish
+the local extensions using the first two coefficients of a power
+series, following \cite{positions}. A permutation argument turns one
+such local action into an invariant orbit. This avoids any estimate
+for the total different at infinity.
+
+\section{The curve and its symmetries}
+Use $K_0=\overline{\F}_2$, $q=2^k$ and the notation
+\[
+ E=2^{v_2(a-1)},\quad g=\min(E,q),\quad r=\gcd(a-1,b),\quad
+ U=\frac{a-1}{rE},\quad B=\frac br,\quad
+ \Delta=qb^2-a(a-1).
+\]
+In particular $U,B$ are coprime and odd. Put $p(Z)=Z/(1+Z)$ and
+\[
+ F(X,Y)=X^aY^b+(X+1)^a(Y+1)^b,\qquad
+ (c,M)=(F(X,Y),F(Y,X^q)).
+\]
+As in \cite{blocks}, this is the derivative map in the reordered
+coordinates $X=u_0$, $Y=u_k$, where $u_{i+2}=u_i^2$. The reordering
+is a universal homeomorphism on source and target. It preserves
+generic geometric sheets and their Galois action since the induced
+field extensions are purely inseparable. The simultaneous translation
+$\tau(X,Y)=(X+1,Y+1)$ commutes with the shift and preserves the map.
+Use $F_z,F_w$ for the two partial derivatives.
+
+Take $c$ transcendental and $K=\overline{K_0(c)}$. By the
+two-row calculation in \cite{poles}, the projective curve $C$ given
+by $F(X,Y)=c$ in $\mathbb P^1_K\times\mathbb P^1_K$ is smooth,
+integral and of bidegree $(a,b)$. The map $\Phi=F(Y,X^q)$ is
+separable. Its poles are exactly the boundary points. At
+$(\infty,\infty)$ the order is $a+qb-1$. At points with only $X$
+infinite the orders are $qb$ or $qb-1$, and at those with only $Y$
+infinite they are $a$ or $a-1$. Each drop by one requires
+$\gcd(a,b)>1$. Both coordinate pole divisors are reduced.
+
+\begin{lemma}\label{deck}
+The only automorphisms of $C$ over $K(\Phi)$ are $1,\tau$.
+\end{lemma}
+\begin{proof}
+The order at the double infinity is uniquely largest. The other two
+sets of pole orders are disjoint. Indeed a coincidence requires
+$a=qb\pm1$ by parity, contradicting the common factor needed for
+a drop. Hence each coordinate pole divisor is preserved. Its space
+of sections has dimension two. For example restriction of
+$\mathcal O(1,0)$ to $C$ has this property since
+$H^0$ and $H^1$ of $\mathcal O(1-a,-b)$ vanish by K\"unneth.
+Thus the automorphism acts by independent affine changes
+$X'=uX+v$, $Y'=wY+z$. By the bidegree,
+\[
+ F(X',Y')=\lambda F(X,Y)+(1-\lambda)c,\qquad \lambda\ne0
+\]
+as polynomials. The left side has coefficient matrix of rank at
+most two. On the right $1,X^a,(X+1)^a$ are independent, as are
+their counterparts for $Y$. Hence $\lambda=1$. Equality of the
+two rank-two matrices implies that $(X')^a,(X'+1)^a$ belong to
+the span of $X^a,(X+1)^a$. In that span the constant and linear
+coefficients agree. Thus $v,v+1\in\{0,u\}$, so $u=1$ and
+$v\in\{0,1\}$. Likewise for $Y$. Translating just one coordinate
+changes the polynomial by the nonzero product
+$(X^a+(X+1)^a)(Y^b+(Y+1)^b)$, proving the lemma.
+\end{proof}
+
+\section{One local action suffices}\label{group}
+Let $G$ be the geometric Galois group on the generic sheets of the
+two-variable map over $K_0(c,M)$. It is transitive and commutes
+with the fixed-point-free $\tau$. The group over $K(M)$ is a
+subgroup. The centralizer of $G$ on sheets is therefore contained
+in $\{1,\tau\}$ by Lemma~\ref{deck}. Indeed the centralizer of a
+transitive Galois action on embeddings is the automorphism group
+of the corresponding extension, by precomposition.
+
+Write $\sigma$ for a permutation of the generic sheets realizing the
+one-step shift on components. As in \cite{signed}, in the original
+coordinates extend substitution by the shift on the target function
+field to an automorphism $\gamma$ of its algebraic closure fixing
+$K_0$. This is possible since the image has finite purely inseparable
+index. Then $\gamma^{-1}D$ on the sheets commutes with $\tau$ and
+normalizes $G$. In particular invariance of a $G$-orbit on ordered
+sheets under $\sigma$ implies invariance of its component under $D$.
+This is also the orbit interpretation used in the fixed-sheet test
+of \cite{periods}.
+
+\begin{lemma}\label{one}
+Suppose that over a finite value of $\Phi$ there is a pair of
+ramified points interchanged by $\tau$, of index $m\ge2$.
+Suppose inertia acts doubly transitively on the $m$ sheets at the
+first point. For each sheet outside these two local sets suppose
+its inertia stabilizer is transitive on the first set.
+Then there is a $\sigma$-invariant $G$-orbit on ordered sheets in
+distinct translation pairs.
+\end{lemma}
+\begin{proof}
+Let $L$ preserve every $G$-orbit on ordered sheets setwise, taking
+the full group of such permutations. It has the same ordered-pair
+orbits as $G$, commutes with $\tau$ and is normalized by $\sigma$.
+The local action on the first set and its translate, extended by
+the identity elsewhere, is in $L$. Indeed on two inside sheets its
+effect is realized by inertia, and on one inside and one outside by
+the stabilizer hypothesis. On two outside sheets use the identity.
+
+On the set of translation pairs this subgroup is doubly transitive
+on a support of size $m$. Generate $J$ by all its conjugates under
+$\langle L,\sigma\rangle$. Form blocks by joining pairs in the
+same support and taking connected components. These blocks are
+permuted by $L$ and $\sigma$ and have a common size $h\ge m$.
+On each block $J$ is doubly transitive on pairs. Indeed start
+with one support and repeatedly add an intersecting support
+enlarging the union. All supports have size $m$, so the old set
+cannot be contained in the enlarging support. The two actions generate a transitive action
+on the union, and a point of the old set outside the new one has
+stabilizer transitive on the remainder, since the two sets overlap.
+
+If $h=2$, the relation of ordered sheets above different pairs in
+one block has outdegree two. A splitting into several $G$-orbits
+would give an orbit of outdegree one. By transitivity such a
+relation is the graph of a permutation centralizing $G$, impossible
+by Lemma~\ref{deck}. Hence the whole relation is one invariant orbit.
+
+Let $h\ge3$. The block stabilizer in $L$ is transitive on its
+sheets by transitivity of $L$. If it is transitive on ordered
+sheets in distinct pairs within the block, the whole relation
+again suffices. Otherwise label the sheets in each pair by $\F_2$.
+The subgroup fixing two pairs individually induces a proper
+subspace of $\F_2^2$ on their labels, invariant under exchanging
+the pairs. Thus it lies in the diagonal. Transporting an ordered
+sheet pair to pairs $i,j$ gives a well-defined label sum $s_{ij}$,
+with
+\[
+ s_{li,lj}=s_{ij}+\epsilon_i(l)+\epsilon_j(l)
+\]
+where $\epsilon_i(l)$ is the label change under the block
+stabilizer element $l$.
+
+On a chosen support label the two local orbits by zero and one.
+Then $s_{ij}$ is constant for distinct pairs inside by local double
+transitivity. For $t$ outside the support, $s_{it}$ is independent
+of $i$ inside since the local action fixes both sheets at $t$.
+Consequently $s_{it}+s_{jt}$ is independent of $t\ne i,j$ for
+$i,j$ inside. This independence survives arbitrary relabeling and
+holds for all $i\ne j$ by double transitivity on the block.
+Also $s_{ij}=s_{ji}$, first on the chosen support and then on
+the whole block by double transitivity and the transformation law.
+The sum of the three entries on a triangle is therefore independent
+of the third vertex for each fixed edge. All triangles have the
+same sum $d$, since any triple can be changed to any other one
+vertex at a time. Fix $i_0$ and change the label at each $i\ne i_0$
+by $s_{i_0 i}+d$. The triangle identity makes every entry equal
+to $d$.
+
+Every element now flips all labels on the block or none. Every
+generator of $J$ preserves them. This is immediate for proper
+supports. For a full support its local labeling also makes $s$
+constant, so the two labelings differ by a constant since $h\ge3$.
+Thus $J$ has precisely two sheet orbits above this block, each
+mapping bijectively to the block. The relation of belonging to the
+same $J$-orbit in distinct pairs is preserved by $\sigma$. It is
+one $L$-orbit by double transitivity within each orbit and
+transitivity of $L$ on sheets. Hence it is one $G$-orbit.
+\end{proof}
+
+\section{Critical branches and the local test}\label{critical}
+The affine critical locus of the two rows consists of
+$C_0=\{F_z(X,Y)=0\}$ and $C_1=\{F_z(Y,X^q)=0\}$, by the
+triangular Jacobian. All finite ramification of $\Phi$ occurs
+there. We work at generic points of branches, since $c$ is
+transcendental. No omitted binary coordinate is a component of
+either critical equation. Write
+\[
+ V=p(X),\quad W=p(Y),\quad Z=V^aW^b,\quad z=p(Z),\qquad
+ P_0=\frac{EU}{g},\quad Q_0=\frac{qB}{g}.
+\]
+On $C_1$ the equation $W^{a-1}V^{qb}=1$ gives the reduced branches
+\begin{equation}\label{param}
+ V=v^{P_0},\qquad W=\xi v^{-Q_0},\qquad
+ \xi^{P_0}=\zeta,\quad \zeta^r=1.
+\end{equation}
+Indeed $P_0,Q_0$ are coprime. Each $\zeta$ gives one branch,
+and the choices of $\xi$ differ by rescaling $v$. Translation
+inverts both $V,W$. On a branch,
+\begin{equation}\label{values}
+ c=\frac{1+Z}{(1+V)^a(1+W)^b},\qquad
+ M=\frac1{(1+W)^{a-1}(1+V)^{qb}},\qquad
+ Z=\xi^b v^{-\Delta/(rg)}.
+\end{equation}
+Only branches with $c$ nonconstant will be used. The special case
+$Z=1$ identically gives $c=0$ and is omitted.
+
+The images of $C_0$ do not interfere with those of $C_1$ at a
+generic point with both coordinates nonconstant. Indeed the only
+zeros of $M$ on \eqref{param} are $0,\infty$, each of order
+$(a-1)Q_0=qbP_0$. The order of $c$ at each is
+$\min(aP_0,bQ_0)$. Thus at every place over the origin the
+ratio of the orders of the second coordinate to the first is the
+same positive rational $\rho$, independent of the branch. This
+ratio is unchanged on passing to the normalization of an image
+curve. The shift $(X,Y)\mapsto(Y,X^q)$ carries $C_1$ onto $C_0$
+and acts on images by $(c,M)\mapsto(M,c^q)$. Hence the ratio for
+$C_0$ is $q/\rho$, different because $k$ is odd. A branch sent
+to a coordinate axis cannot coincide with the selected image either.
+
+\subsection{Local coefficients}
+Here and below derivatives $dX/dY$ for local expansions are taken
+on $F(X,Y)=c$, keeping $c$ fixed. The identities
+\[
+ X(X+1) F_z(X,Y)=c(X+z),\qquad
+ Y(Y+1) F_w(X,Y)=c(Y+z)
+\]
+follow by direct differentiation. The equality $X=z$ identically
+would require $(a-1)^2=qb^2$, impossible. Thus $Y$ is a local
+coordinate. Put
+\[
+ L=\frac{dX/dY}{X(X+1)}
+   =\frac{Y+z}{(X+z)Y(Y+1)} .
+\]
+On incrementing $Y$ by $t$, write the first terms as
+$\Phi-M=Ct^g+Dt^{g+1}+O(t^{g+2})$. The coefficients are
+\begin{align}
+ C/M&=[E=g]\frac{Y+Y^E}{(Y(Y+1))^E}
+        +[q=g](Y+X^q)L^q,\label{coef}\\
+ D/M&=[E=g]\frac1{(Y(Y+1))^E}+[q=g]L^q .\nonumber
+\end{align}
+Brackets are indicators. Indeed $Y^{a-1}X^{qb}=(Y+1)^{a-1}
+(X+1)^{qb}=M$ and the expansion of $(1+t)^a$ starts with
+$1+t+t^E+t^{E+1}$. Variation in $X^q$ first contributes the
+$q$th power of the linear increment and its product with $t$.
+
+For $E<q$ both coefficients are nonzero. For $E>q$ both are
+nonzero unless $z=Y$, since $Y=X^q$ contradicts the opposite
+exponents. The equality $z=Y$ requires
+$a(a-1)=qb(b-1)$ and $\xi^{b-1}=1$. It implies
+$\zeta^{b-1}=1$, hence $\zeta=1$. For $E=q$ the formulas give
+\begin{equation}\label{equal}
+ \frac DM=\left(\frac{X+Y}{(X+z)Y(Y+1)}\right)^q,\qquad
+ \frac CD=Y+z^q .
+\end{equation}
+These are nonzero since $X\ne Y$ and $W=\xi v^{-B}$ has odd
+exponent. The exceptional case $E>q$, $z=Y$ will be treated
+separately when needed.
+
+For an expansion of order $m$ a power of two with nonzero
+coefficients $C,D$ in degrees $m,m+1$, put
+\[
+ I=C^{m+1}/D^m .
+\]
+The calculation at the end of Section~\ref{sec:negative-tie},
+from \cite{positions}, shows that the local action is doubly
+transitive. Two points of the same order over the same value
+with different $I$ have independent local translations. Thus
+Lemma~\ref{one} applies if we can distinguish one ramified point
+up to $\tau$ by $(c,M,I)$, with all other ramified points in the
+fiber having the same order and expansion type. Unramified
+sheets are individually fixed by inertia. Frequently $(c,M)$
+alone already suffices.
+
+\section{Separating the critical images}\label{ordinary}
+First suppose $\Delta\ne0$, and put $J=2^{v_2(|\Delta|)}$.
+This section handles all cases except
+\begin{align}
+ &U=1,\qquad \Delta=-rJ,\label{neg}\\
+ &r=1,\qquad \Delta=bJ.\label{pos}
+\end{align}
+Use the auxiliary function
+\[
+ A=(1+\eta v^{-B})^U(1+v^U)^B,\qquad
+ \eta^{q/g}=\xi,\qquad M=A^{-rEq/g}.
+\]
+Here $\eta$ is the unique indicated Frobenius root. The poles
+of $A$ are $0,\infty$ of order $UB$ each.
+
+\subsection[One branch when r = 1]{One branch when $r=1$}
+Choose $\xi=1$. Both $A$ and $c$ are invariant under inversion.
+On the line $s=v+1/v$ the only pole of $A$ is infinity of order
+$UB$. At $v=1$ its zero has order $U+B$ on the $v$-line, hence
+$(U+B)/2$ on the $s$-line. The signed pole order of $c$ divided
+by the zero order of $A$ there, multiplied by $g$, is
+\[
+ \frac{aE+qb-J}{U+B}.
+\]
+At all other zeros of $A$ the corresponding possibilities are
+$aE/B$ when $V=1$, and $qb/U$ or $(qb-J)/U$ when $W=1$.
+Indeed the sets $v^U=1$ and $v^B=1$ are disjoint away from one.
+When $V=1$ there, $W^b\ne1$ by coprimality. A zero of $1+Z$
+always has order $J/g$.
+
+Equality of the first ratio with $aE/B$ or $(qb-J)/U$ forces
+$\Delta=bJ$. Equality with $qb/U$ forces $\Delta=-UJ$, whence
+$U\mid qb^2$ and $U=1$. Outside \eqref{neg}--\eqref{pos},
+the place $s=0$ is therefore alone over its image in $K_0(A,c)$,
+as is $s=\infty$. The index of this subfield in $K_0(s)$ divides
+both $(U+B)/2$ and $UB$, which are coprime. Thus it is one.
+Passage to $K_0(c,M)$ is purely inseparable here. The only generic
+ambiguity is $\tau$. In particular $z=Y$ for $E>q$ was excluded
+since it would give $\Delta=qb=bJ$.
+
+\subsection[A primitive branch when r is greater than one]{A primitive branch when $r>1$}
+Choose $\zeta$ of order $r$ in \eqref{param}. The two zero sets
+of $A$ are disjoint, since $\eta^U$ has order $r$. There are $B$
+points with $v^B=\eta$ of multiplicity $U$ and $U$ with $v^U=1$
+of multiplicity $B$. At the former $W=1$, $V^{Q_0}=\zeta$ and
+$V^a\ne1$ because $\gcd(a,r)=1$. In particular $c$ has pole
+order $bq/g$ there.
+
+We claim $K_0(A,c)=K_0(v)$. The map to this subfield is separable
+since $A$ has odd pole order. Its target has genus zero by
+L\"uroth. If $0,\infty$ have different images, each is totally
+ramified, so a map of degree $e$ is, up to target coordinates,
+$v\mapsto v^e$. Here $e\mid UB$ is odd. Any scaling preserving
+$A$ has to preserve both zero sets when $U\ne B$, so is trivial
+by coprimality. When $U=B=1$ already $e=1$.
+
+If the two poles have the same image, their indices are equal,
+say $e$, since the pole orders agree. The degree is $2e$ and
+$e\mid UB$. A fiber above a zero of $A$ meeting only the first
+type of zero has even cardinality, since all local indices in
+it are odd. The first type has odd cardinality, so there is a
+mixed fiber. Its target zero has order one by coprimality. Thus
+$2e=iU+jB$ for positive integers $i,j$. Write $e=e_1e_2$ with
+$e_1\mid U$, $e_2\mid B$. Then $e_2\mid i$, $e_1\mid j$,
+forcing $2\ge U/e_1+B/e_2$ and $e=UB$. Consequently $c$ is a
+rational function of $A$.
+
+Compare poles of $c$ over $A=0$. At every $v^U=1$ the pole order
+would have to be $(bq/g)B/U=bQ_0/U$. The actual order is at
+most $aE/g=aP_0/U$, impossible for $\Delta>0$. For $\Delta<0$
+a drop is necessary at every such point. Its size must be $J/g$,
+giving $\Delta=-rUJ$. At $v=1$ the drop requires $\xi^b=1$.
+Since $\xi^{P_0}$ has order $r$ and $b=rB$ with
+$\gcd(P_0,B)=1$, this implies $\xi$ has order $r$ and
+$\gcd(r,U)=1$. Now $U\mid qb^2$ from $\Delta=-rUJ$ implies
+$U=1$, just \eqref{neg}. This proves the claim.
+
+It remains to descend from $A$ to $M$. The extension over
+$K_0(c,M)$ is separable on this branch. Indeed with $v$ varying
+in \eqref{param},
+\[
+ d\log c=\big[P_0(X+z)+Q_0(Y+z)\big]\,d\log v
+\]
+is nonzero by the exclusions $X\ne z$, $Y\ne z$, $X\ne Y$
+above. Since a power of $A$ is in the base, this extension is
+Galois with group of odd order dividing $r$. To see this, the
+$r$th power of $A$ is purely inseparable over the base and hence
+already there, and all roots of unity lie in $K_0$. Its group
+preserves the two poles of $A$ and must fix them individually.
+The resulting scalings preserve the two zero sets individually
+even if $U=B=1$, by odd order. They are trivial. This proves
+$K_0(c,M)=K_0(v)$.
+
+Any branch with this same image has the same field index because
+$\deg M$ is independent of the branch. The resulting isomorphism
+of parameter lines preserves $\{0,\infty\}$ and the zero divisor
+of $A$ (which is determined by $M$). If $U\ne B$, the two sets
+are distinguished by their multiplicities. The change $v\mapsto
+\lambda v$ or $\lambda/v$ must have $\lambda^U=1$, so
+$\eta'=\lambda^B\eta$ or $\lambda^B/\eta$, respectively. Thus
+$\zeta'=\zeta$ or $\zeta^{-1}$. If $U=B=1$, the ratio of the
+two zeros determines $\eta$ up to inversion, with the same
+consequence. A branch with intersecting zero sets cannot have
+this divisor. Since $\tau$ already realizes inversion and each
+map is birational, only the two translated points occur.
+
+This proves the hypotheses of Lemma~\ref{one} throughout the
+present section with $m=g$ by \eqref{coef}. We next treat the
+two exceptions and the case $\Delta=0$.
+\input{negative-tie}
+
+\section{The positive monomial case}\label{positive}
+Assume \eqref{pos}, so $b\mid a(a-1)$ and $r=1$ give
+$a=bh$ with $h$ odd. Put $P_0=(a-1)/g$, $Q_0=qb/g$ as before.
+Then $qb=h(a-1)+J$. On the unique branch take $\xi=1$, so
+\[
+ V=v^{P_0},\qquad W=v^{-Q_0},\qquad Z=v^{-bJ/g},\qquad
+ c=v^{aP_0}(1+v^{P_0})^{-a}(1+v^b)^{-hP_0}.
+\]
+The formula follows from \eqref{values} since $J/g$ and $q/g$
+are powers of two. The only zeros of $c$ are $0,\infty$ of
+order $aP_0$. At a point over generic $c$, the two expansions
+related by $v\mapsto1/v$ are translates. We show
+\begin{equation}\label{field2}
+ [K_0(v):K_0(c,M,I)]=2 .
+\end{equation}
+For this it suffices to show that the local index at $v=0$ is one.
+Indeed inversion gives the same index at infinity and both points
+have the same image, with no other point in that fiber.
+
+\paragraph{A local observation.}
+Write $F_*=K_0(c,M,I)$. Suppose it contains a function $T$ of
+order $b$ at zero, with
+\[
+ T/v^b=f(v^b)+O(v^{P_0+1}),\qquad f(0)\ne0.
+\]
+Use $w=T^{1/b}$ as a parameter in the completed field above zero.
+The local index $e$ divides $b$. As $b$ is odd, the extension
+$K_0((w))/K_0((T))$ is cyclic. The intermediate completion of
+$F_*$ must equal $K_0((w^e))$. Series inversion gives
+$v=w f_1(w^b)+O(w^{P_0+2})$ with $f_1(0)\ne0$, since the inverse
+of $v$ times a unit in $v^b$ has the same form. But the expansion
+of $c$ in $w$ has orders $aP_0$ and $aP_0+P_0$ with nonzero
+coefficients. Indeed the latter correction from $(1+v^{P_0})^{-a}$
+cannot cancel with a correction of degree divisible by $b$,
+since $\gcd(b,P_0)=1$. Hence $e\mid P_0$ and $e=1$.
+
+\paragraph{Case $E<q$.}
+By \eqref{coef} with $m=E$,
+\[
+ I/M=\frac{(Y+Y^E)^{E+1}}{(Y(Y+1))^E}.
+\]
+This has a simple zero as a function of $Y$ at $Y=1$. Since
+$Y=1/(1+v^{Q_0})$, the completion of $F_*$ contains
+$K_0((v^{Q_0}))$ by local inversion. The latter extension in
+$K_0((v))$ has a purely inseparable part. More explicitly, put
+$e_0=q/g$. Then $c^{e_0}$ and $v^{Q_0}$ both belong to the
+completion of $F_*$. As functions of $w=v^{e_0}$ they are
+\[
+ w^{aP_0}(1+w^{P_0})^{-a}(1+w^b)^{-hP_0},\qquad w^b .
+\]
+By the preceding cyclic argument they generate $K_0((w))$ as
+a complete field. Since $\ord_0 c=aP_0$ is odd here, the local
+index divides both this odd integer and $e_0$, and is one.
+
+\paragraph{Case $E=q$.}
+Here $P_0$ is odd, $Q_0=b$, and $J/g\ge2$. Put
+$\mathcal Q=I/M$ for $m=q$. By \eqref{equal} and differentiation
+along the branch, as in Section~\ref{sec:negative-tie},
+\[
+ d\log c=(X+Y)d\log v,\qquad
+ R=\frac{d\log\mathcal Q}{d\log c}
+   =\frac{Y(Y+1)}{(X+Y)(Y+z^q)},\qquad
+ T=\mathcal Q R^q=\frac{Y+z^q}{(X+z)^q}\in F_* .
+\]
+At zero $Y=1/(1+v^b)$, $z=1/(1+v^{bJ/g})$. The numerator has
+order $b$ and is a series in $v^b$. In the denominator
+$X^q$ has order $qP_0>P_0$ and $z^q$ is a unit in $v^b$.
+The local observation applies.
+
+\paragraph{Case $E>q$.}
+Now $J=q$, $P_0=(a-1)/q$, $Q_0=b$ and $z=Y$. The first
+nonconstant term has to be recomputed since $L=0$ in \eqref{coef}.
+Put $s=E/q$. The equality $q(b-1)=h(a-1)$ gives
+$2^{v_2(b-1)}=s$. With $Y$ incremented by $t$, the change in $X$
+on the fixed curve $F(X,Y)=c$ starts with
+\[
+ \frac{X(X+1)}{X+Y}\frac{Y^s+Y}{(Y(Y+1))^s}\,t^s .
+\]
+Indeed $F_w(X,Y)=0$, and the coefficients of $t^s$ from varying
+$Y$ alone and of the linear increment in $X$ are respectively
+$c(Y^s+Y)/(Y(Y+1))^s$ and $c(X+Y)/(X(X+1))$.
+Raising the increment to the $q$th power now gives degree $E$.
+The same expansion as \eqref{coef}, with both contributions
+in degrees $E,E+1$, gives $m=E$ and
+\[
+ D/M=\frac1{(Y(Y+1))^E}\left(\frac{X+Y^s}{X+Y}\right)^q,
+ \qquad C/D=Y+Y^q.
+\]
+For the ratio use
+$(Y^E+Y)(X^q+Y^q)+(Y+X^q)(Y^E+Y^q)
+=(Y+Y^q)(X^q+Y^E)$. The coefficients are nonzero.
+Consequently
+\[
+ T=I/M=\frac{(Y+Y^q)^{E+1}}{(Y(Y+1))^E}
+             \left(\frac{X+Y^s}{X+Y}\right)^q .
+\]
+The first factor is a series in $v^b$ of order $b$ at zero.
+The second is a unit in $v^b$ up to terms of order at least
+$qP_0>P_0$. The local observation again applies.
+
+This proves \eqref{field2}. In particular the only points with
+the same generic triple $(c,M,I)$ are the translated pair. All
+ramification at that value comes from this one branch by
+Section~\ref{critical}. The local calculation of
+Section~\ref{sec:negative-tie} applies with $m$ in place of $q$
+and $\log_2 m$ in place of $k$, giving Lemma~\ref{one}.
+
+\section{The zero difference}
+Let $\Delta=0$. Since $a,a-1$ are coprime and $a$ is odd, we
+have
+\[
+ a=d^2,\qquad a-1=qr^2,\qquad b=dr,\qquad E=g=q.
+\]
+In fact the prime powers of $b$ split between $a$ and $a-1$,
+and $r=\gcd(a-1,b)$ is the factor belonging to $a-1$. If
+$r=1$ then $(d-1)(d+1)=q$ forces $d=3$, $q=8$. The triple
+$(9,3,3)$ is covered by the finite theorem of \cite{poles}.
+For a short direct check of its certificate take prime $13$.
+The specialized exponent is $777$. With the modulus
+$Z^{13}+Z^4+Z^3+Z+1$, the four inputs $7829,7828,1284,1285$
+in binary polynomial encoding have derivative value $288$ in
+pairs and distinct slopes. The list $9,3,32,24,8,23$ passes the
+pole test there, as verified in \texttt{check\_blocks.py}.
+
+For $r>1$ choose any nonidentity $\zeta$ in \eqref{param}.
+Then $V=v^r$, $W=\xi v^{-d}$, $\xi^r=\zeta$ and
+$Z=\zeta^d\ne1$. In particular $z$ is constant. The identity
+branch is omitted since $c=0$ there. Formula \eqref{equal} and
+the calculation in the $E=q$ case above again give
+\[
+ T=\frac{Y+z^q}{(X+z)^q}\in K_0(c,M,I).
+\]
+Indeed $d\log c=(X+Y)d\log v$, since $r,d$ are odd.
+The two zeros $0,\infty$ of $c$ have order $rd^2$ each and
+$T$ takes the distinct values $Z^{-q}, Z^q$ there. Thus both
+are totally ramified over $K_0(c,M,I)$. A map to this rational
+subfield is a power of $v$ up to target coordinates, of odd
+degree dividing $rd^2$. A scaling preserving $c$ preserves its
+two disjoint pole sets $v^r=1$ and $v^d=\xi$, distinguished by
+orders $d^2$ and $rd$. Hence it is trivial, proving index one.
+The unordered pair of values of $T$ determines $\zeta$ up to
+inversion since $\gcd(dq,r)=1$. Here $T$ is intrinsic on the
+image, being obtained by the same logarithmic derivative on
+every branch. Thus equality of the images of two branches under
+$(c,M,I)$ is possible only for translation partners. This gives
+Lemma~\ref{one} once more.
+
+\section{Passage to the shift-stable component}
+We conclude the proof of Theorem~\ref{main}. Except for the
+already certified triple, Lemma~\ref{one} gives a shift-invariant
+orbit on ordered sheets from distinct translation pairs.
+By the generic fiber correspondence this gives one irreducible
+component dominating the target in the collision of two derivative
+lists, preserved by $D$. On this component both lists are
+generic. If any one row of the lists agreed up to addition of one,
+then invariance under $D$ would propagate the same identity to
+every row. This would give one of the two excluded translation
+relations. Thus the four columns $u,u+\mathbf1,v,v+\mathbf1$
+have distinct nonzero entries in each row generically.
+
+As in the conclusion of \cite{blocks}, divide the columns in each
+row by the last entry. The sum and the monomial sum vanish, and
+the difference of the slopes of the first two columns before
+normalization is the generically nonzero derivative
+$F_z(u_i,u_{i+k})$. Division preserves its nonvanishing. The
+normalization commutes with $D$ and the first two normalized
+columns sum to the reciprocal of the divisor. This gives a
+birational image of dimension two in the smooth space $U_3$ of
+dimension two, hence a shift-stable component. Finally the
+larger smooth open and the Betti and fixed point bounds in
+\cite{blocks,poles} use only existence of such a component.
+With $\ell=2$ their bound is precisely $B_*$ in
+Theorem~\ref{main}. \hfill$\square$
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents},
+\texttt{templates/templates.tex}.
+\bibitem{blocks} F. Slaughter, \emph{Two moving blocks},
+\texttt{blocks/blocks.tex}.
+\bibitem{poles} F. Slaughter, \emph{A local test for stable components},
+\texttt{poles/poles.tex}.
+\bibitem{positions} F. Slaughter, \emph{Every position of one moving bit},
+\texttt{positions/positions.tex}, \texttt{positions/reverse.tex}.
+\bibitem{signed} F. Slaughter, \emph{Signed shifts and stable components},
+\texttt{signed/signed.tex}, \texttt{signed/rotations.tex},
+\texttt{signed/component.tex}.
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components},
+\texttt{periods/cosets.tex}.
+\end{thebibliography}
+\end{document}

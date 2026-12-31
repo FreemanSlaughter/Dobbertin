@@ -1,0 +1,97 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23.5mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array,calc,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={APN powers of weight four in large dimensions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Draft for review}
+\fancyfoot[L]{\small\color{ink}Weight four \quad / \quad Babb and Astra}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{2}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\notesurl}{https://git.cypherstack.com/math-research/dobbertin/src/branch/babb-astra/inquiries/inquiries/babb-astra/compression}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} APN powers of weight four in large dimensions\par}
+\vspace{5pt}
+{\large\color{teal} A circle cover and a reduction to prime-index lifts\par}
+\vspace{5pt}
+{\small Research note for Joshua Babb and Freeman Slaughter\par}
+\subsection*{Proposed theorem}
+Let $S\subset\mathbb Z/n$ consist of four distinct positions, represented
+by integers from $0$ to $n-1$. On $\mathbb F_{2^n}$ set
+\[
+            f_S(x)=x^{d_S},\qquad d_S=\sum_{i\in S}2^i.
+\]
+Call $S$ APN if $f_S(x+1)+f_S(x)$ is injective on unordered pairs
+$\{x,x+1\}$. Scaling the input gives the same condition in every nonzero
+direction. Translating the positions composes the power with a Frobenius,
+preserving APN.
+
+Under the geometric inputs in the
+\href{\notesurl/inputs.md}{companion inventory}, for every
+\[
+                \boxed{n\ge9\,000\,000}
+\]
+$S$ is APN exactly when $3\nmid n$ and $S$ is a translate of
+$\{0,3,4,5\}$. The exponent of this support is $57$, a Kasami power.
+We also give much lower thresholds in prime dimensions and in dimensions
+whose odd part has no small prime factors.
+
+\subsection*{How the argument fits together}
+\begin{enumerate}
+\item Section 1 uses two exact coverings of a three-dimensional region
+to find a short multiplier. For every prime from 4831 on this gives a
+presentation of every support within the existing counting bound.
+\item Section 2 allows the multiplier to have a common divisor with the
+degree. A first exceptional lift would have prime index at most 89.
+The lift arguments of Babb and Gemini then leave a moving position,
+treated by Section 3, and short cyclic configurations.
+\item Section 3 restricts to a subfield before applying a signed
+approximation. Only the lift prime can still contribute to the
+common divisor in the cost. A shortest lattice vector and a neighboring
+basis vector then suffice.
+\item Section 4 orders the lifts and uses Babb and Gemini's projection
+theorem from index 23 on. For index 19 three short slopes require
+rounding on a specified side. This gives the earlier cutoff of
+$20\,620\,000$.
+\item Section 5 shortens the grid argument and applies the weighted
+lift theorem. A directed choice of the companion vector handles
+twelve negative slopes at index 19. This gives the stated cutoff.
+\\item Section 6 uses both intermediate positions to cover the circle
+from 2600. A mixed-volume estimate and finite checks extend this
+argument to every prime from 2003.
+\end{enumerate}
+\subsection*{Scope and verification}
+The result concerns only binary weight four. The
+\href{\notesurl}{companion files} give arithmetic checks and a table
+of 244 exceptions to one size test for the prime interval from 4500 through 5099.
+The two covering programs use different coordinates and share the
+integer thresholds. Neither computation verifies the underlying
+geometric theorems. The full claim is conditional on the cited drafts.
+\clearpage
+\input{build/README.tex}
+\clearpage
+\input{build/descent.tex}
+\clearpage
+\input{build/subfield.tex}
+\clearpage
+\input{build/ordered.tex}
+\clearpage
+\input{build/projection.tex}
+\clearpage
+\begingroup
+\fontsize{10.5}{12.7}\selectfont\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}
+\input{build/weighted.tex}
+\endgroup
+\end{document}

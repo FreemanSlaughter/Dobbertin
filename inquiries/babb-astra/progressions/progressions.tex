@@ -1,0 +1,125 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23.5mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,longtable,array,calc,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Four-term progressions in binary APN powers: a smaller list of open cases}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Draft for review}
+\fancyfoot[L]{\small\color{ink}Four-term progressions \quad / \quad Babb and Astra}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\setcounter{secnumdepth}{2}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\newcommand{\sourceurl}{https://git.cypherstack.com/math-research/dobbertin/src/commit/ac0276fb160c259711b9bc7a36237ddfef3334c5/inquiries/babb-gemini/quartic-progressions}
+\newcommand{\notesurl}{https://git.cypherstack.com/math-research/dobbertin/src/branch/babb-astra/inquiries/inquiries/babb-astra/progressions}
+\input{build/tables.tex}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} Four-term progressions in binary APN powers\par}
+\vspace{4pt}
+{\Large\color{teal} From 229 open pairs to \numLeft\par}
+\vspace{4pt}
+{\small Research note for Joshua Babb and Freeman Slaughter
+\quad $\cdot$ \quad Companion to \href{\sourceurl}{\texttt{ac0276f}}\par}
+
+\subsection*{Scope of the proposed reduction}
+For $n\ge 4$ consider the power function on $\mathbb F_{2^n}$ given by
+\[
+ F_t(x)=x\,x^{2^t}x^{2^{2t}}x^{2^{3t}},\qquad
+ D_t(x)=F_t(x+1)+F_t(x).
+\]
+It is almost perfect nonlinear (APN) if every derivative in a nonzero direction
+takes each value at most twice. Scaling reduces this to checking $D_t$.
+Replacing $t$ by $-t$ modulo $n$ amounts to an output Frobenius, so record
+only the smaller step. A common shift of the four positions also preserves APN.
+
+The \href{\sourceurl}{earlier draft} reduces the problem to 229 pairs. We propose to
+exclude \textbf{\numFound{} of these}. Together the arguments leave exactly the
+following pairs undecided. Outside this table, the proposed classification gives
+APN precisely for $n=5,7$ and $\gcd(n,t)=1$. The general Dobbertin conjecture
+remains open.
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$n$ & Count & Steps still open, up to sign\\
+\midrule
+\openRows
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection*{What can be checked independently}
+The geometric bounds in Sections 1 and 2 cover 125 and six disjoint
+cases. Section 3 gives a separate proof for every $n>127$ using two fixed
+matrices and a lattice argument. Section 4 confirms three cases by a Walsh
+moment congruence. Sections 5--8 give \numDirect{} explicit derivative
+collisions, including all entries in dimensions 67, 71, 73 and 79 that were
+still open after the earlier Astra estimates. Section 7 uses Babb and
+Gemini's vertical cuts to add five exclusions and prove the cutoff
+\textbf{for every $n>113$}. Section 8 adds six more estimates from two newer drafts. The direct checks require no geometry.
+
+The \href{\notesurl}{companion files} include the input, the coverage table and
+the arithmetic checks. For review, the main dependencies are the earlier
+dimension and component results, the comparison of traces in Section 1,
+and specialization in Section 2. The appendix lists all direct witnesses.
+\clearpage
+\begingroup\setlength{\parskip}{2pt}\input{build/geometry.tex}\endgroup
+\clearpage
+\begingroup\setlength{\parskip}{1.8pt}\setlength{\LTpre}{3pt}\setlength{\LTpost}{3pt}\input{build/newton.tex}\endgroup
+\clearpage
+\input{build/cutoff.tex}
+\clearpage
+\begingroup\fontsize{10.5}{12.65}\selectfont\setlength{\parskip}{1.8pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{4pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}\input{build/parity.tex}\endgroup
+\clearpage
+\begingroup\fontsize{10.5}{12.5}\selectfont\setlength{\parskip}{1.6pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}\setlength{\LTpre}{4pt}\setlength{\LTpost}{5pt}\input{build/short.tex}\endgroup
+\clearpage
+\input{build/orbits.tex}
+\clearpage
+\input{build/followup.tex}
+\clearpage
+\begingroup\fontsize{10.5}{12.4}\selectfont\setlength{\parskip}{1.6pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\input{build/campaign.tex}
+\endgroup
+\clearpage
+\appendix
+\section{Direct certificates}
+Each row is a separate proof that $F_t$ fails the APN condition.
+Use the binary polynomial basis with modulus $Z^n+\mathrm{tail}(Z)$.
+The tail is a decimal mask. The last two columns are hexadecimal.
+The bit in position $i$ gives the coefficient of $Z^i$.
+
+\begingroup
+\small\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}rrr>{\ttfamily}r>{\ttfamily}r@{}}
+\toprule
+$n$ & $t$ & Tail & $x$ & $y$\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\witnessRows
+\end{longtable}
+\endgroup
+
+\subsection*{Verification}
+All degrees in this table are prime. For each modulus $p$, verify
+$Z^{2^n}\equiv Z\bmod p$ and $p(0)p(1)\ne 0$. The irreducible factors
+then have degree $n$, proving irreducibility. With the two inputs interpreted
+in that field, verify $x+y\notin\{0,1\}$ and
+\[
+ x^d+(x+1)^d=y^d+(y+1)^d,
+ \qquad d=\sum_{j=0}^3 2^{jt\bmod n}.
+\]
+Thus $x,x+1,y,y+1$ are four distinct inputs with the same derivative.
+The program \href{\notesurl/verify.py}{\texttt{verify.py}} checks every row
+by polynomial multiplication, long division and binary exponentiation.
+\end{document}

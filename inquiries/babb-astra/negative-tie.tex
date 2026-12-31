@@ -1,0 +1,212 @@
+\section{The negative monomial case}\label{sec:negative-tie}
+
+Assume $U=1$ and $\Delta<0$ with $-\Delta/r$ a power of two.
+In this case several ramified points can have the same image.
+We show that inertia acts doubly transitively on the local sheets at
+each point of $C_1$ above the generic $c$.  For any two such points
+over the same value of $\Phi$ other than a translation pair, the wild
+translations on their local sheets act independently.  We use the local
+calculation of \texttt{positions/reverse.tex} and prove the separation
+of its invariants here.
+
+\subsection{Parametrizing the fiber}
+
+Since $a=Er+1$ and $b=rB$, the number
+\[
+   -\Delta/r=aE-qrB^2
+\]
+is a positive power of two.  If $E<q$, its exact power of two divisor
+is $E$, so $aE-qrB^2=E$ and $E^2=qB^2$, impossible for odd $k$.
+Thus $g=q$.  Put
+\[
+ s=E/q,\qquad J_0=as-rB^2.
+\]
+Both $s$ and $J_0$ are powers of two.  If $s>1$ then $J_0=1$ by parity.
+If $s=1$ then $J_0\ge 2$ by parity.
+
+Let $p(Z)=Z/(1+Z)$ and write $V=p(X)$, $W=p(Y)$.
+On $C_1$ we have $W^{a-1}V^{qb}=1$.
+The reduced branches have parametrizations
+\[
+ V=v^s,\qquad W=\xi v^{-B},\qquad \xi^r=1 .
+\]
+Indeed $\gcd(s,B)=1$ and $\xi\mapsto\xi^s$ permutes the $r$th
+roots of unity.  Set
+\[
+ z=p(V^aW^b)=p(v^{J_0}),\qquad
+ f=(1+v)^B(1+W),\qquad M=F(Y,X^q).
+\]
+Here $p$ is its own inverse. On the branch we have
+\[
+ c=F(X,Y)=\frac{1+v^{J_0}}{(1+v^s)^a(1+W)^b}=f^{-b},
+ \qquad
+ M=(Y+1)^{a-1}(X+1)^{qb}=f^{-Er}.
+\]
+In particular $M^B=c^E$.  For $C_0$ the corresponding relation
+is $M^E=c^{qB}$, by the shift $(c,M)\mapsto(M,c^q)$.
+These two relations cannot both hold for transcendental $c$ since
+$E^2\ne qB^2$.  All boundary points of the curve $F(X,Y)=c$ are
+poles of $\Phi$.  Thus at a value under consideration every ramified
+point lies on $C_1$.
+
+\subsection{The first two local coefficients}
+
+Use $X,Y$ for the coordinates of a point on this fiber and vary $Y$
+by $t$.  The identities
+\[
+ X(X+1)F_z(X,Y)=c(X+z),\qquad
+ Y(Y+1)F_w(X,Y)=c(Y+z)
+\]
+follow by differentiating the two monomials in $F$.
+Here $X+z\ne0$ since $s\ne J_0$, and $Y+z\ne0$ by the opposite
+exponents of $v$.  Hence $t$ is a parameter on the curve and
+\[
+ L=\frac{dX/dY}{X(X+1)}
+   =\frac{Y+z}{(X+z)Y(Y+1)} .
+\]
+Define $u,w$ by
+\[
+ (u,w)=
+ \begin{cases}
+   (X,z),&s=1,\\
+   (z,X),&s>1 .
+ \end{cases}
+\]
+Equivalently $u=p(v)$ and $w=p(v)^{sJ_0}$. We claim that
+\[
+ \Phi-M=Ct^q+Dt^{q+1}+O(t^{q+2}),\qquad
+ D=M\left(\frac{Y+u}{(u+w)Y(Y+1)}\right)^q,\qquad
+ C=D(Y+w^q).
+\]
+To check this, use
+$Y^{a-1}X^{qb}=(Y+1)^{a-1}(X+1)^{qb}=M$.
+The second argument of $F(Y,X^q)$ changes first in degree $q$.
+Its contribution to $C/M$ is $(Y+X^q)L^q$ and the mixed
+term contributes $L^q$ to $D/M$.
+For the first argument alone the linear term vanishes.
+Since $a=1+Er$ with $r$ odd, the remaining contributions through
+degree $q+1$ vanish for $s>1$.  For $s=1$ they are
+\[
+ \frac{Y+Y^q}{(Y(Y+1))^q}\quad\text{and}\quad
+ \frac{1}{(Y(Y+1))^q}
+\]
+respectively.  Adding gives the formulas, using
+$Y(X+z)+X(Y+z)=z(X+Y)$ when $s=1$.
+All displayed factors of $C,D$ are nonzero at the generic point.
+In particular the ramification index and different exponent are both $q$.
+
+\subsection{Separation by the local invariant}
+
+Define
+\[
+ I=C^{q+1}/D^q,\qquad
+ Q=I/M=(Y+w^q)^{q+1}
+       \left(\frac{Y+u}{(u+w)Y(Y+1)}\right)^q .
+\]
+Now differentiate \emph{along the branch} over $K_0$, with variable $v$.
+The formulas for $c$ and $W$ give
+\[
+ d\log c=(u+Y)d\log v,\qquad dY=Y(Y+1)d\log v .
+\]
+In particular $K_0(v)/K_0(c)$ is separable.
+The subfield $K_0(c,M,I)$ therefore contains
+\[
+ R=\frac{d\log Q}{d\log c}
+  =\frac{Y(Y+1)}{(Y+u)(Y+w^q)},\qquad
+ T=QR^q=\frac{Y+w^q}{(u+w)^q}.
+\]
+Indeed the derivation with respect to $c$ extends uniquely through
+the separable field extension, including its intermediate fields.
+
+On the $v$-line the only zeros of $c$ are $0,\infty$, each of order
+$bB$. At both points $T$ has pole order $q$, since $sJ_0>1$ and the
+numerator tends to one.  Thus both points are unramified over
+$K_0(c,M,I)$ by $\gcd(bB,q)=1$. The field index is at most two,
+by counting the points over the image of zero.
+If the index is two, the nontrivial automorphism must exchange the two
+zeros, so it acts by $v\mapsto\lambda/v$ for some $\lambda\ne0$.
+
+Among the poles of $c$, the point $v=1$ is characterized by the
+regularity of $T$. There $u$ has a simple pole, $w$ has pole order
+$sJ_0>1$, and $Y$ has at most a simple pole. At any other pole of $c$
+we have $W=1$, so $Y$ has a pole while $u,w$ are finite, and $T$ has
+a pole. Hence $\lambda=1$. Invariance of $c$ under $v\mapsto1/v$
+then forces $\xi=\xi^{-1}$ by the pole set $v^B=\xi$ when $\xi\ne1$,
+which is impossible.  For $\xi=1$ the involution $v\mapsto 1/v$
+is the simultaneous translation $\tau$, which fixes $c,M,I$ by their
+definitions. Thus the index is exactly two on the identity branch
+and one on every other branch.
+
+Finally, if two branches have the same image under $(c,M,I)$, their
+indices agree since $\deg c=2bB$ on each.  Two distinct branches
+with the same image must therefore both have index one. The induced
+isomorphism of parameter lines preserves the zero set $\{0,\infty\}$
+of $c$ and fixes the distinguished pole $1$, so is either $v\mapsto v$
+or $v\mapsto1/v$.  The remaining poles of $c$ force the parameters
+$\xi$ to agree or to be inverses, respectively. The latter change
+is precisely $\tau$. Consequently points over the same generic
+$(c,M)$ with equal $I$ are identical or related by $\tau$.
+
+\paragraph{The six-point example.}
+At $(a,b,k)=(5,3,1)$ the two coordinates alone leave six
+critical points, as in \cite{blocks}. For a concrete illustration,
+use $\F_{256}$ modulo $Z^8+Z^4+Z^3+Z+1$ with binary polynomial
+encoding. The script \texttt{check\_blocks.py} solves the fixed-row
+equation in truncated power series and obtains the following
+points on $C_1$ above $(c,M)=(163,71)$.
+\[
+\begin{array}{rcc}
+\toprule
+ I &(X,Y)&\tau(X,Y)\\
+\midrule
+24 &(42,112)&(43,113)\\
+132 &(248,94)&(249,95)\\
+172 &(210,118)&(211,119)\\
+\bottomrule
+\end{array}
+\]
+This example illustrates the separation. The proof above uses
+the generic parameter.
+
+\subsection{Independence of two local actions}
+
+For completeness let $h=\Phi-M$ and make the tame base change
+$h=\rho^{q-1}$ over $K$.  Its degree is coprime to $q$, so the local
+field $K((t))$ still gives degree $q$ after base change.  In this
+compositum normalize the valuation by giving $\rho$ value one. Then
+$Z=t/\rho$ has value $-1/q$ and
+\[
+ Z^q=\frac1{C\rho}+\frac{D}{C^2}Z+O(\rho Z^2).
+\]
+Choose $\gamma^{q-1}=D/C^2$ and set $\lambda=1/(C\gamma^q)$.
+The error term is integral, even for $q=2$. Since the residue field
+is algebraically closed, Hensel's lemma corrects $Z/\gamma$ by an
+integral term to a solution of
+\[
+ y^q+y=\lambda/\rho,\qquad \lambda^{q-1}=I .
+\]
+Its valuation forces degree at least $q$, so it generates the full
+compositum.  Translations of $y$ by $\F_q$ act regularly on the
+$q$ local sheets.  The automorphisms
+$(\rho,y)\mapsto(\omega\rho,\omega^{-1}y)$ for $\omega\in\F_q^*$
+supply all nonzero scalar actions by conjugation on translations.
+Together these automorphisms give the full degree $q(q-1)$ over
+$K((h))$.  The local point stabilizer projects onto the scalar group
+because the translations are regular, giving double transitivity.
+
+The quadratic subextensions over $K((\rho))$ are given by
+\[
+ u_\alpha=\sum_{i=0}^{k-1}(\alpha y)^{2^i},\qquad
+ u_\alpha^2+u_\alpha=\alpha\lambda/\rho,\qquad
+ \alpha\in\F_q^* .
+\]
+This follows from the nondegenerate trace pairing.
+An element of $K((\rho))$ of the form $x^2+x$ cannot have a simple pole.
+Thus two such elementary abelian extensions with a common quadratic
+subextension would have $\alpha\lambda=\alpha'\lambda'$ for some
+nonzero $\alpha,\alpha'\in\F_q$, forcing equal $I$.
+Any nontrivial intersection would contain a quadratic subextension.
+The separation just proved therefore gives independent translations
+for every two points other than a translation pair in the same fiber.
+These automorphisms extend to the local algebraic closure, hence act
+through inertia on the geometric sheets.

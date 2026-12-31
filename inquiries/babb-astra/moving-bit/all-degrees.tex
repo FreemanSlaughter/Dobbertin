@@ -1,0 +1,310 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24.5mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={One moving bit in every large dimension}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Draft for review}
+\fancyfoot[L]{\small\color{ink}One moving bit in every large dimension}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+{\huge\bfseries\color{ink} One moving bit in every large dimension\par}
+\vspace{5pt}
+{\large\color{teal} A uniform bound for $m+2^t$, including even dimensions\par}
+\vspace{5pt}
+{\small Research note for Joshua Babb and Freeman Slaughter
+\quad $\cdot$ \quad Based on revision \texttt{7e480dd}\par}
+
+\section{The classification}
+
+\begin{theorem}\label{main}
+Suppose $m\ge3$ is odd, $0\le t<n$, and
+\[
+ \boxed{\qquad n>72A,\qquad A=\log_2(2m+4).\qquad}
+\]
+There is no divisibility restriction on $n$. The power $X^{m+2^t}$
+on $\F_{2^n}$ is almost perfect nonlinear (APN) if and only if at
+least one of the following tests succeeds.
+\begin{enumerate}
+\item $9t\le n$ and the odd part of $m+2^t$ is Gold or Kasami.
+\item $9(n-t)\le n$ and $1+m2^{n-t}$ is Gold or Kasami.
+\item $m=3$, $n$ is odd and $t=(n-1)/2$.
+\end{enumerate}
+The Gold and Kasami integers here are $2^i+1$ and $2^{2i}-2^i+1$
+for $i\ge1$ with $\gcd(i,n)=1$.
+\end{theorem}
+
+This proposed extension of \cite{positions} uses Slaughter's positive
+and reverse monodromy proofs and the fixed-point estimate of
+\cite{closed}. For odd $n$ it improves the size condition in
+\cite{odd}. For even $n$, the additional issue is the half of a
+binary word. At the exact half a simple tangent singles out a
+component in a collision surface \cite{half}. Near the half we use
+the unreduced monodromy calculation of \cite{chain}. These dependencies
+are part of the proof and merit independent review.
+
+\subsection*{The two ends}
+The standard Gold, Kasami and Welch results give sufficiency. A
+Frobenius power on the output preserves APN, and restriction to a
+subfield preserves it as well. When $n$ is even we may discard
+$m=3$ at once, since $3+2^t$ is nonzero modulo three and therefore
+gives a linear power on $\F_4$.
+
+We use the following integer test. For $D\ge50$, an odd positive
+integer $a<2^{0.24D}$ giving an APN power in dimension $D$ must be
+Gold or Kasami with index coprime to $D$. Indeed $a=1$ is linear.
+Outside the two forms use \cite[Theorem 3]{integer} with
+$2+(a-3)^2-3(a-3)\le a^2$ and
+\[
+ 2^{-0.02D}+10\cdot2^{-0.76D}<1 .
+\]
+For either form with $\gcd(i,D)>1$, the restriction to that common
+subfield is linear.
+
+\newpage
+For any integer $s\ge A$, neither $m+2^s$ nor $1+m2^s$ can have
+either form. The first has weight at least three and an isolated
+leading bit, whereas a Kasami integer of weight at least three has
+adjacent top bits. In the second the index would have to be $s$ by
+the bottom nonzero bit after the units bit. This would force
+$m=1$ or $m=2^s-1$, both impossible.
+
+Set $z=t/n$. If $\min(z,1-z)\le0.22$, rotate as needed, removing
+powers of two. The odd integer obtained is at most
+$(m+1)2^{0.22n}<2^{0.24n}$. By the integer test and the preceding
+paragraph the distance to the closer endpoint in bits is less than
+$A<n/9$. This gives test 1 or 2.
+
+\section{Three possible denominators}
+
+In the remaining interval there is a reduced $b/j$ with
+\begin{equation}\label{arcs}
+ |jz-b|\le c_j,\qquad
+ (c_2,c_3,c_4)=(0.207,0.190,0.170),\qquad 0<b<j .
+\end{equation}
+Indeed on $[0.22,1/2]$ use the intervals about $1/4,1/3,1/2$
+of radii $c_j/j$. They overlap since $3c_4+4c_3\ge1$ and
+$2c_3+3c_2\ge1$. Reflect for the other half.
+
+First suppose $\gcd(j,n)=1$ and put $r=jt-bn$, $u=|r|$. Then
+$u>0$ and $\gcd(j,u)=1$. For $r>0$ use the positive shift of
+\cite{moving}. For $r<0$ rotate to $1+m2^{n-t}$ and use
+\cite{reverse}. The sole exception $m=3,j=2,r=-1$ gives test 3.
+We detail the size estimate for all other cases.
+
+Write $h_m(Z)=Z^m+(Z+1)^m$ and $F_c(Z)=(Z+1)^m+c h_m(Z)$.
+Use lists $x$ of length $j$ with $x_{i+j}=x_i^2$, and define
+\[
+ H_i(x)=
+ \begin{cases}
+ F_{x_{i+u}}(x_i)&r>0,\\
+ F_{x_i}(x_{i+u})&r<0.
+ \end{cases}
+\]
+The closed scheme $H(x)=H(y)$ has pure dimension $j$. Given the
+subscript, each equation is monic in the argument of $F$ before
+any squarings. The dependencies form one cycle. Omitting one row
+leaves at most one free coordinate over fixed $y$. The generic fiber
+has dimension zero by the triangular Jacobian with generically
+nonzero diagonal. The locus of one-dimensional fibers therefore
+has dimension at most $j-1$, proving the assertion by the number
+of equations. Two components are $y=x$ and $y=x+\mathbf1$. The
+shift $S$ advancing indices by one preserves both and a third
+component by \cite{moving,reverse}, taking closure from the
+nontrivial open.
+
+Adjoin $2u$ graph equations of degree two to store all indices up to
+$j+u-1$. This leaves $j$ row equations of degree $m$. For dimension
+$a$ and degree bounds $d_i\ge2$, the estimate of
+\cite[Theorem 4.2.1(ii)]{wan} as applied in \cite{closed} bounds
+the total compactly supported geometric Betti number by
+\begin{equation}\label{betti}
+ B=a+1+\left(\prod_i d_i\right)[T^a]\,
+ \frac1{1-T}\prod_i\frac1{1-(d_i-1)T}.
+\end{equation}
+
+\newpage
+By the closed fixed-point argument of \cite{closed}, there are at
+least $3\cdot2^n-B2^{n/2}$ fixed points of $S^n$. Here $S^j$ is
+squaring, $n\ge j$, and $\gcd(n,j)=1$. The lower-weight cancellation
+and the top component count apply to the entire reduced space.
+Fixed lists comprise conjugates of their first entry under the
+$2^{j^{-1}\bmod n}$ power. Thus the first row gives equality of
+direction-one derivatives, with exactly $2\cdot2^n$ fixed points on
+the two trivial components. It suffices to show $2\log_2 B<n$.
+
+In \eqref{betti} bound the coefficient by the product without
+$(1-T)^{-1}$ evaluated at $x=1/(8(m+2))$, times $x^{-j}$.
+This bounds the partial sum by positivity. Then
+\[
+ B\le j+1+\left(\frac{m}{x(1-(m-1)x)}\right)^j
+ \left(\frac2{1-x}\right)^{2u}.
+\]
+The first base is less than $(16/7)\,2^{2A}$ and the second at
+most $80/39$. Using $(16/7)^5<2^6$, $(80/39)^{80}<2^{83}$ and
+absorbing the additive $j+1$ by doubling the product gives
+\begin{equation}\label{cost}
+ 2\log_2 B < 2+(4A+2.4)j+4.15u .
+\end{equation}
+Since $A\ge\log_2 10>3.32$, division by $n$ bounds the ratio by
+\[
+ \frac{4j+(2.4j+2)/3.32}{72}+4.15c_j
+ <\begin{cases}
+ 0.999 &j=2,\\
+ 0.994 &j=3,\\
+ 0.977 &j=4.
+ \end{cases}
+\]
+
+\subsection*{A denominator sharing only a factor two}
+If $j=4$ and $n\equiv2\bmod4$, restrict to dimension $D=n/2$,
+which is odd. Now $r'=2t-bD$ is odd and $|r'|\le0.170D$.
+Reduction of $t$ modulo $D$ preserves the congruence. Apply the
+preceding coprime calculation with denominator two in dimension $D$.
+There is no Welch exception since $m=3$ was discarded for even $n$.
+As $D>36A$, the analogue of \eqref{cost} divided by $D$ gives
+\[
+ \frac{8+6.8/3.32}{36}+4.15\cdot0.170<0.985.
+\]
+Thus the restriction fails APN, a contradiction.
+
+\section{A denominator dividing the dimension}
+
+It remains that $j\mid n$. Put $h=n/j$, $t=bh+v$, so
+$|v|\le c_j h$. We have $h>18A>50$. For $v\ne0$ restriction to
+dimension $h$ gives, up to rotation, $m+2^v$ for $v>0$ or
+$1+m2^{-v}$ for $v<0$. The indicated odd integer is less than
+$2^{(c_j+j/72)h}<2^{0.24h}$. Our integer test forces $|v|<A$.
+This last inequality also holds for $v=0$.
+
+\newpage
+Put $p=3$ for $j=3$ and $p=2$ for $j=2,4$. Work on the subfield
+of dimension $ph$, with $Q=2^h$. Here $t$ reduces to $b'h+v$
+where $b'=b\bmod p$ is nonzero. For $v=0,p=2$ the exact half
+argument of \cite{half} applies. For $v=0,p=3$ we use the local
+calculation of \cite[Section 4]{odd}.
+
+Take $p$ cyclic coordinates, $s=|v|$, $R=2^s$, and
+\[
+ H_i(x)=\begin{cases}
+ F_{x_{i+1}^{R}}(x_i)&v\ge0,\\
+ F_{x_i}(x_{i+1}^{R})&v<0.
+ \end{cases}
+\]
+Again $V=\{H(x)=H(y)\}$ has pure dimension $p$ by the monic path
+argument. For $s>0$ the Jacobian is diagonal with generically
+nonzero entries. For $s=0$ the determinant is one at $(0,1)$ or
+$(0,1,0)$, respectively. There are always two trivial components.
+
+\subsection*{A third invariant component}
+For $s=0$ work at the generic point of the line with all entries equal.
+For two rows a simple linear factor of the initial form selects one
+prime. For three rows solve the first two equations for $y_1,y_2$ and
+write $(H_2(y)+H_2(x))/h_m(x_0)=\tau P$ with $\tau=y_0+x_0$.
+The initial form of $P$ is irreducible, linear for $m\equiv1\bmod4$
+and cubic otherwise. Differentiating the solved equations gives
+\[
+ P|_{\tau=0}=\frac{\det H'(x)}{h_m(x_0)^2 h_m(x_1)}\ne0 .
+\]
+Thus $P$ is distinct from the diagonal factor even when its initial
+form is proportional to $\tau$. In both cases the selected component
+is defined over $\F_2$ and preserved by cyclic permutation for every $h$.
+
+For $s>0$ put $X_i=x_i^{R^i}$ and apply the same change to the
+target. The change is a finite universal homeomorphism. The maps
+become $F_{X_{i+1}}(X_i)$ or $F_{X_i}(X_{i+1})$ with
+$X_p=X_0^{2^{ps}}$. The unreduced monodromy argument in \cite{chain}
+applies with length $p$ and signed twist $pv$. Except when $p=2$,
+$v>0$ and $m=2^v+1$, it gives a unique nontrivial geometric component
+dominating the target. Coefficient Frobenius and cyclic permutation
+of the original rows preserve this component since both preserve
+dominance and the two trivial components.
+
+In the exception the exponent is $1+R(1+Q)$, giving $f(X)=X N(X)^R$
+on $\F_{Q^2}$ with $N$, $T$ the norm and trace to $\F_Q$.
+Choose $u\in\F_Q$ with $u^R\ne u$,
+possible since $0<v<h$. By trace surjectivity choose $X$ with
+$T(X)^R=(u^{2R}+u)/(u^R+u)$. Then $\Delta f(X)=f(X)+f(X+1)$ satisfies
+\[
+ \begin{aligned}
+ \Delta f(X)&=X(T(X)+1)^R+(N(X)+T(X)+1)^R,\\
+ \Delta f(X+u)+\Delta f(X)&=u(T(X)+1)^R+(u^2+uT(X))^R=0 .
+ \end{aligned}
+\]
+Since $u\notin\F_2$ this excludes APN directly.
+
+\subsection*{Descent and count}
+Let $a=b'$ for $v\ge0$ and $a=p-b'$ for $v<0$. The negative case
+uses the rotated exponent $1+m2^{ah+s}$. For an element $\alpha$
+of degree $p$ over $\F_Q$ use the invertible Vandermonde matrix
+$M_{i,k}=(\alpha^{Q^{ia}})^k$ with $0\le i,k<p$. Substitution of
+$x=Mx',y=My'$ gives a variety and at least three components descending to
+$\F_Q$, because coefficient $Q$-Frobenius permutes the rows
+cyclically. Its rational points correspond to $x_i=X^{Q^{ia}}$,
+$y_i=Y^{Q^{ia}}$ with $X,Y\in\F_{Q^p}$. The first row is the
+required derivative equality.
+
+\newpage
+The row degrees are bounded by $D=m2^s<2^{2A-1}$. Apply
+\eqref{betti} with $p$ equations of degree at most $D$. The bounds
+for two and three rows are respectively
+\[
+ \begin{aligned}
+ B_2&=3+D^2(3D^2-4D+2)<3D^4,\\
+ B_3&=4+D^3(10D^3-24D^2+21D-6)<10D^6 .
+ \end{aligned}
+\]
+Consequently
+\[
+ 2\log_2 B_2<16A<18A<h\quad(j=2,4),\qquad
+ 2\log_2 B_3<24A<h\quad(j=3).
+\]
+For ordinary Frobenius over $\F_Q$ the trace formula and upper
+weight bounds now give at least $3Q^p-B_pQ^{p-1/2}>2Q^p$ points.
+The top compactly supported cohomology counts the fixed components
+even if they intersect, by removing lower-dimensional intersections.
+Exactly $2Q^p$ points are accounted for by the two trivial families.
+The remaining points contradict APN. This proves Theorem~\ref{main}.
+
+\section{How to check the argument}
+The theorem is uniform in $m$ as well as $n$. For example, $m=11$
+gives the classification from dimension 339 onward by the uniform
+bound alone. The companion paper \emph{Eleven plus one moving bit}
+fills in all smaller dimensions by combining more precise degree
+bounds and direct witnesses. Its proof of the large-dimension range
+is independent of the improved constant 72.
+
+The main mathematical checks are the extension of the two-row
+monodromy proof to even twists in \cite{chain} and the simple tangent
+calculation in \cite{half}. Run \texttt{python3 -B check\_bounds.py}
+for the exact rational inequalities above. The local expansion checks
+are in \texttt{../closing/check\_half.py} and \texttt{../check\_odd.py}.
+They sample identities and leave the geometric arguments to review.
+
+\begin{thebibliography}{10}\small
+\bibitem{positions} F. Slaughter, \emph{Every position of one moving bit}, \texttt{positions/positions.tex}.
+\bibitem{moving} F. Slaughter, \emph{A moving binary position}, \texttt{moving/moving.tex}.
+\bibitem{reverse} F. Slaughter, reverse shift proof, \texttt{positions/reverse.tex}.
+\bibitem{integer} F. Slaughter, Report III, \texttt{report-III/source/geometry.tex}.
+\bibitem{closed} F. Slaughter, uniform fixed-point estimate, \texttt{subtraction/closed.tex}.
+\bibitem{wan} D. Wan and D. Zhang, \emph{Betti number bounds for varieties and exponential sums},
+\href{https://arxiv.org/pdf/2501.12623v1}{arXiv:2501.12623v1}, Theorem 4.2.1(ii).
+\bibitem{odd} \emph{One moving bit in every large odd degree}, \texttt{../odd-degrees.md}.
+\bibitem{chain} \emph{The generic closing polynomial for one positive block}, \texttt{../closing/chain.md}.
+\bibitem{half} \emph{A moving bit exactly halfway around the word}, \texttt{../closing/half.md}.
+\end{thebibliography}
+\end{document}
