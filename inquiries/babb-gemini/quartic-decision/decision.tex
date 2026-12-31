@@ -1,0 +1,509 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A finite test for weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A finite test for weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} A finite test for weight four\par}
+\vspace{5pt}
+{\large\color{teal} All binary dimensions, including noninvertible denominators\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\delta}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+\section{The decision problem}
+
+For $n\ge14$ let $\cC(n)$ be the following assertion about supports
+$S\subset\Z/n$ of size four. If $3\nmid n$, the APN supports
+are exactly the translates of
+$\cK_n=\{0,3,4,5\}$, and if $3\mid n$ there are none.
+Here a support gives the exponent $d=\sum_{i\in S}2^i$ using
+residues in $[0,n-1]$. The power $x^d$ on $\F_{2^n}$ is almost
+perfect nonlinear (APN) if its derivative $x^d+(1+x)^d$ is
+injective on unordered pairs $\{x,1+x\}$. This formulation follows
+by scaling the input difference to one. Translating the support
+composes the output with a Frobenius.
+
+The indicated exponents are APN by the Kasami theorem with
+parameter three~\cite{kasami}. If $3\mid n$, the restriction of
+$57$ to $\F_8$ is linear, so it fails. Thus a failure of
+$\cC(n)$ means there is an APN support of size four which is
+not a translate of $\cK_n$.
+
+\begin{theorem}\label{thm:finite}
+Put
+\[
+ H=2^{48000},\qquad N=2H,\qquad d_* = H(3H+2)2^N,\qquad
+                         B=2^{16d_*^2}.
+\]
+If $\cC(n)$ holds for every odd $n$ with $55\le n\le B$,
+then it holds in every degree $n\ge14$.
+\end{theorem}
+
+The bound is for decidability only. The finite test has not been
+carried out. The point is to bound the first possible exception
+simultaneously over all degrees, including composite degrees with
+large powers of small primes. The proof first restricts its
+support to bounded congruences. We then prove a periodicity
+statement for those congruences, allowing common factors between
+the degree and the multiplier. No smoothness assumption on the
+collision variety will be needed.
+
+\section{Bounded congruences for the first exception}
+
+\begin{lemma}\label{lem:bounded}
+If the least counterexample $n\ge14$ exceeds $14\cdot2^{1024}$,
+then $n$ is odd and, after translation, one of its exceptional
+supports $\{s_0,s_1,s_2,s_3\}$ satisfies
+\begin{equation}\label{eq:bounded}
+       e s_i\equiv a_i\pmod n,\qquad
+          1\le e\le H,\qquad |a_i|\le H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By the quadratic lift in~\cite{reduction}, $\cC(m)$ implies
+$\cC(2m)$ for $m\ge14$, so $n$ is odd.
+If every prime divisor of $n$ exceeds $2^{1024}$, use the
+bounded list theorem of~\cite{rough}. It gives
+$e\le2^{264}$ and $|a_i|\le2^{266}$.
+
+Otherwise take a prime $p\le2^{1024}$ dividing $n$, and put
+$m=n/p>14$. Over $\F_{2^m}$ reduce the four labelled positions
+modulo $m$. The power remains APN since any collision in the
+subfield persists upstairs. A pair of equal positions can be
+replaced by one at its successor in $\Z/m$, representing the
+same positive power even at zero. Repeat until all are distinct.
+The resulting weight cannot be one since the derivative would
+be constant.
+
+If the weight is four, $\cC(m)$ gives the positions $0,3,4,5$
+after a translation. Lift the translation arbitrarily and take
+$e=p$, $a_i$ equal to $p$ times the indicated positions.
+If the weight is three, the all-degree theorem of~\cite{cubic}
+gives, up to translation, $\{0,2,3\}$ or $\{0,1,(m-1)/2\}$.
+The four original residues are obtained by splitting one of
+these positions into two copies of its predecessor. After
+doubling all the residues we can thus start with $\{0,4,6\}$
+or $\{0,2,-1\}$ and replace one entry $u$ by $u-2,u-2$.
+Taking $e=2p$ yields~\eqref{eq:bounded} with $|a_i|\le6p$.
+
+In weight two exactly two carries have occurred. Translate a pair
+used in the first carry so it has positions $0,Am$, with
+$0\ne A\in\Z/p$. The second carry either uses two other original
+positions equal modulo $m$, or it uses the carried position $1$.
+In the first case we have the pattern $\{0,Am,t,t+Bm\}$
+with $B\ne0\bmod p$. In the second case we get
+$\{0,Am,1+Bm,-t\}$, hence $\{0,t,t+Am,t+1+Bm\}$ after
+translation. This argument also allows a triple at the first
+residue and either ordering of two disjoint carries.
+By~\cite{torsion} we have
+\[
+       a+bt=0\bmod n,\qquad |a|,b\le p(4096p^4)^{11},\qquad b>0 .
+\]
+Use $e=pb$ to kill the multiples of $m$. The values $a_i$
+then belong to $\{0,-pa,-pa+e\}$ and
+\[
+       \max(e,\max_i|a_i|)\le2p^2(4096p^4)^{11}
+             \le 2^{47237}<H .
+\]
+This includes $p\mid m$. No division in $\Z/n$ was used.
+\end{proof}
+
+\section{A fixed system for each congruence pattern}
+
+We work with any integral $H\ge2$ and use $N,d_*$ as in
+Theorem~\ref{thm:finite}. Suppose an exceptional support satisfies
+\eqref{eq:bounded} at $n>7H$, and use representatives $0\le s_i<n$.
+Take $k=\lceil n/e\rceil$, $z=ek-n$. Then
+\begin{equation}\label{eq:line}
+  e s_i=a_i+l_i n,\qquad
+  0\le l_i\le e,\qquad 0\le z<e,\qquad
+  s_i=c_i+l_i k,\qquad c_i=(a_i-l_i z)/e\in\Z .
+\end{equation}
+Indeed $-n<e s_i-a_i<(e+1)n$, and
+$|c_i|\le H/e+e-1\le H$. For any integer $k'$ with
+$n'=ek'-z>7H$ use the positions $c_i+l_i k'$ modulo $n'$.
+These stay distinct and are never a translate of $\cK_{n'}$.
+To see this, an equality of their difference with an integer
+$b$ of absolute value at most five modulo $n'$ requires
+$n'\mid a_i-a_j-eb$. The latter integer has absolute value
+at most $7H$, so is zero. The original equality is then
+equivalent to $e\mid l_i-l_j$, independently of $k'$.
+Use $b=0$ for distinctness and the differences of the Kasami
+positions for each possible matching.
+
+Set $u_i=c_i-\min_j c_j\in[0,2H]$. This common translation
+preserves APN. Work over $\kk$. Let $F$ denote coordinatewise
+squaring, and extend lists $X_0,\ldots,X_{e-1}$ by
+$X_{j+e}=X_j^{2^z}$. Do the same for $Y$.
+The shift $U$ by one satisfies $U^e=F^z$ and commutes with
+$F$. Form the affine closed set $V\subset\A^{2e}$ defined by
+\[
+ L_j(X)=L_j(Y)\qquad(0\le j<e),\qquad
+ L_j(X)=\prod_{i=0}^3 X_{j+l_i}^{2^{u_i}}
+          +\prod_{i=0}^3(1+X_{j+l_i})^{2^{u_i}} .
+\]
+Remove the closed set $E$ of the two sections $Y=X$ and
+$Y=\one+X$. Use reduced sets throughout. The shifts $F,U$
+are universal homeomorphisms preserving $V$ and $E$ in both
+directions, by their power relations and the equations.
+These definitions also apply when $z=0$ or $e=1$.
+
+\begin{lemma}\label{lem:fixed}
+For $n'=ek'-z>7H$ with $k'>z$ the corresponding power fails
+APN if and only if $V\setminus E$ has a geometric fixed point
+of
+\[
+                   R_{k'}=U^{e-1}F^{k'-z}.
+\]
+This map has $R_{k'}^e=F^{n'}$.
+\end{lemma}
+\begin{proof}
+On geometric points the fixed equation is $U=F^{k'}$, since
+$U R_{k'}=F^{k'}$ and $U$ is bijective. Each list is consequently
+determined by its first entry, with
+$X_j=X_0^{2^{jk'}}$ and $X_0^{2^{ek'}}=X_0^{2^z}$. This last
+condition says precisely $X_0\in\F_{2^{n'}}$ since Frobenius
+is injective. The same holds for $Y$. Row zero becomes the
+derivative equation for the translated positions, and every
+other row is a Frobenius power of it. Excluding $E$ forbids
+precisely the two trivial choices. The power relation follows
+from $U^e=F^z$.
+\end{proof}
+
+\section{Singular intersections and explicit bounds}
+
+We give the degree and cohomology details to allow for components
+of different dimensions and their intersections. Let
+$\dd(X)$ denote the sum of degrees of the geometric irreducible
+components of an affine closed set $X$, using projective closures
+and assigning zero to the empty set.
+Write $B_c$ for the total compactly supported Betti number with
+coefficients in $\mathbb Q_\lambda$ for an odd prime $\lambda$.
+
+\begin{lemma}\label{lem:degrees}
+For affine closed sets in $\A^r$ one has
+$\dd(X\cap Y)\le\dd(X)\dd(Y)$. For $1\le r\le N$ and
+$\dd(X)\le A$ with $A\ge1$ one has
+\[
+      B_c(X)\le 2^{N+1}\big((N+1)A\big)^N .
+\]
+\end{lemma}
+\begin{proof}
+The intersection inequality is affine B\'ezout. For clarity,
+cutting by a hyperplane does not increase the sum of degrees,
+by projective B\'ezout on each component not contained in it.
+Apply this to $X\times Y$ and the linear equations of the
+diagonal. For irreducible factors the degree of the affine
+product in ordinary coordinates is the product of degrees.
+Indeed for the degree filtrations of their coordinate rings
+the associated graded Hilbert series multiply, by taking bases
+adapted to both filtrations. The coefficients at the leading
+poles at one are the degrees, by the Hilbert polynomial of the
+projective closure. This proves the formula also for sums over
+components.
+
+For a proper nonempty $X$, polynomials of degree at most $A$
+vanishing on $X$ cut it out set-theoretically. Here is a
+separation argument. Given an outside point and one irreducible
+component of dimension $b$, project its projective closure
+linearly to $\PP^{b+1}$ from a general center of dimension
+$r-b-2$. In the hypersurface case take the identity. The center
+avoids the join of the point with the component, which has
+dimension at most $b+1$, by the dimension inequality. Thus
+the projection separates the point and is finite on the
+component. Indeed any positive-dimensional projective fiber
+would meet the center, a hyperplane in its ambient fiber
+subspace. The image is a hypersurface of degree at most the
+degree of the component, by the projection formula for a
+finite map with hyperplane bundle pulled back to the hyperplane
+bundle. This bound also holds for an inseparable projection.
+Pull back its equation and multiply the resulting equations
+over the components to separate the point from $X$.
+
+At most $r+1$ polynomials in this vector space suffice.
+Successively take a polynomial not vanishing identically on
+any current component outside $X$. This is possible over
+$\kk$ by avoiding a finite union of proper subspaces. Each
+step drops the maximum dimension outside $X$, starting at $r$.
+
+For $b'$ resulting hypersurfaces, the Betti number of their
+intersection is at most the sum over nonempty subsets of the
+Betti numbers of the corresponding unions. This follows by
+induction using the compactly supported Mayer--Vietoris sequence
+for a closed union. At the induction step the union of the
+last hypersurface with the preceding intersection is the
+intersection of its unions with the preceding hypersurfaces.
+Each union is a hypersurface of degree at most $b'A$, with
+total Betti number at most $(b'A)^r$ by
+\cite[Example~4.2.3]{wan}. Thus the asserted estimate follows.
+The empty set and affine space satisfy it directly.
+\end{proof}
+
+Set
+\[
+                     D=2^{d_*},\qquad L=16H^2d_* .
+\]
+Starting at $V_0=V$, let $V_{i+1}$ be the union of the
+intersections of all pairs of distinct geometric irreducible
+components of $V_i$. Stop at the empty set. The maximum dimension
+drops at each nonempty step, hence there are at most $N+1$
+nonempty levels. On each level and each component $A$ take the
+piece
+\[
+                  A^\circ=A\setminus(V_{i+1}\cup E)
+\]
+if it is nonempty. We have partitioned $V\setminus E$ into
+disjoint irreducible locally closed subsets permuted by $U$ and
+$F$. A point at the intersection of two components belongs to
+a piece on a later level.
+
+Every defining equation of $V$ has degree at most $2^{3H+2}$
+because an index wraps at most once, $u_i\le2H$ and $z<H$.
+Ignoring identically zero equations, Lemma~\ref{lem:degrees}
+gives $\dd(V_0)\le2^{H(3H+2)}$ and
+$\dd(V_{i+1})\le\dd(V_i)^2$. Hence every level has sum of
+degrees at most $D$, and in particular at most $D$ components.
+The part removed from $A$ has sum of degrees at most
+$D(D+2)\le4D^2$, since $E$ consists of two affine planes.
+By the long exact sequence for a closed set and its complement
+and Lemma~\ref{lem:degrees},
+\begin{equation}\label{eq:betti}
+        B_c(A^\circ)
+        \le 2^{N+2}\big(4(N+1)D^2\big)^N
+        \le D^{4N}.
+\end{equation}
+Here $d_*\ge N+2$ and $D\ge4(N+1)$.
+
+\begin{proposition}\label{prop:period}
+For $n'=ek'-z>L$, the corresponding support is APN if and only
+if the permutation $U^{-1}F^{k'}$ of the pieces has no fixed
+piece. Thus failure of APN above this bound is a union of
+congruences
+\[
+              k'\equiv c\bmod h,\qquad
+              1\le h\le D,\qquad ec\equiv z\bmod h .
+\]
+\end{proposition}
+\begin{proof}
+Here $n'>7H$ and $k'>z$. A fixed point of $R_{k'}$ must
+lie in a piece preserved by it. The permutation it induces is
+$U^{-1}F^{k'}$. Conversely, let $A^\circ$ be a preserved piece
+of dimension $r$. Since $R_{k'}^e=F^{n'}$, the reduced
+locally closed set is invariant under $F^{n'}$ and descends
+to $\F_{2^{n'}}$. Indeed the ideals of its closure and of the
+boundary in that closure are invariant under coefficient
+Frobenius. One can take reduced row echelon bases in each
+bounded degree to see descent.
+
+We justify the twisted point estimate on this possibly singular
+piece. Take the graph of $(1,U,\ldots,U^{e-1})$ on the ambient
+affine space, and its closure in the product of $e$ projective
+spaces. The shift appending $F^z$ of the first factor extends $U$,
+and $F$ extends diagonally. Their power relations hold there.
+Restrict to the closure of the graph of $A^\circ$. The map
+$R_{k'}$ preserves this closure and its boundary in both directions,
+by the homeomorphism property. Its fixed points are finite by
+the power relation. At each such point the map sends the maximal
+ideal into its square since $k'-z\ge1$. This follows in local
+coordinates of the ambient product, and remains true in the
+quotient local ring of the closure.
+The contracting trace formula~\cite[Theorem~2.1.3]{varsh}
+for the correspondence $(R_{k'},\operatorname{id})$, applied
+to extension by zero, gives the compactly supported alternating
+trace as
+the number of fixed points on $A^\circ$. Indeed, writing $j$
+for its open immersion in the graph closure, preservation in
+both directions gives
+$R_{k'}^* j_!\mathbb Q_\lambda\simeq j_!\mathbb Q_\lambda$.
+Each fixed
+point is an isolated fixed component. Contraction towards that
+point identifies its local term with the stalk trace, which is
+one on the open piece and zero on the boundary.
+
+Top compactly supported cohomology in degree $2r$ has dimension
+one by geometric irreducibility. The $e$-th power of the
+endomorphism there is $2^{n'r}$, the Frobenius action, so its
+trace has absolute value $2^{n'r/e}$. In lower degrees the
+absolute values of eigenvalues are at most
+$2^{n'(r-1/2)/e}$, by taking $e$-th powers and using the
+weight bound for compact supports~\cite{deligne}. These facts
+for the top degree also follow by removing a closed subset
+of smaller dimension to reach a smooth dense open for Frobenius.
+By~\eqref{eq:betti},
+\[
+                 B_c(A^\circ)\le D^{4N}<2^{n'/(2e)}
+\]
+since $2e\cdot4N d_*\le L$. The lower terms cannot cancel
+the top trace. Hence the preserved piece has a fixed point.
+This proves the equivalence by Lemma~\ref{lem:fixed}.
+
+Finally take an orbit of $F$ on the pieces. It lies on a single
+level and has length $h\le D$. If $U$ does not preserve it,
+none of its pieces can be fixed by $U^{-1}F^{k'}$.
+Otherwise $U$ acts on it by $F^c$ for some $c\bmod h$ since
+it commutes with the cycle. Its power relation gives
+$ec=z\bmod h$. Such an orbit contributes exactly the indicated
+congruence.
+\end{proof}
+
+\section{Bounding a first counterexample}
+
+We could now take a period divisible by all integers up to $D$.
+A smaller bound follows by avoiding the small prime factors
+outside $e$. We include the elementary estimate.
+
+\begin{lemma}\label{lem:sieve}
+Let $D=2^d$ for an integer $d\ge1$. For any positive integer
+$e$ and any integer $a$, among $X=D^{8d+3}$ consecutive integers
+$t$ there is one for which $a+e^{d+1}t$ has no prime divisor
+$q\le D$ with $q\nmid e$.
+\end{lemma}
+\begin{proof}
+Each such prime forbids a single residue class of $t$.
+For a set of $j$ such primes the count of integers in all their
+classes differs from $X$ divided by their product by less than
+one, by the Chinese remainder theorem. Use the lower
+inclusion--exclusion bound through the odd order $8d-1$.
+The total rounding error is at most
+$\sum_{j=0}^{8d-1}D^j\le D^{8d}$.
+For the corresponding densities the same truncation falls
+short of the product of $1-1/q$ by at most the next elementary
+symmetric sum, hence by at most
+\[
+      \frac{1}{(8d)!}\left(\sum_{q\le D}\frac1q\right)^{8d}
+       \le \frac{d^{8d}}{(8d)!}<2^{-8d}.
+\]
+Indeed $\sum_{j=2}^D1/j\le\log D\le d$ and
+$r!\ge(r/\exp(1))^r$ by integrating $\log x$.
+The product is at least $\prod_{j=2}^D(1-1/j)=1/D$.
+Thus at least $X(1/D-2^{-8d})-D^{8d}>0$ integers survive.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+By~\cite{reduction} the degrees through $54$ in the asserted range
+are settled, and a least counterexample is odd.
+Suppose its degree $n$ exceeds $B$. Use
+Lemma~\ref{lem:bounded} and the notation of~\eqref{eq:line}.
+There is a degree
+\[
+        L<n'\le L+e^{d_*+1} D^{8d_*+3},\qquad
+        n'\equiv n\bmod e^{d_*+1}
+\]
+with no prime factor at most $D$ outside the primes dividing
+$e$. Indeed this interval contains $D^{8d_*+3}$ consecutive terms
+of the indicated progression, so apply Lemma~\ref{lem:sieve}.
+We have $n'\le B$. For example, $H\le d_*$ and $d_*\ge 4$ give
+\[
+ L\le16d_*^3\le2^{16d_*^2-1},\qquad
+ e^{d_*+1}D^{8d_*+3}
+      \le2^{9d_*^2+4d_*}\le2^{16d_*^2-1}.
+\]
+
+Write $n'=ek'-z$. We have $k'\equiv k\bmod e^{d_*}$.
+If the new support were not APN, Proposition~\ref{prop:period}
+would give a congruence $k'\equiv c\bmod h$ with
+$ec\equiv z\bmod h$ and $h\le D$. Consequently $h\mid n'$.
+Every prime in $h$ therefore divides $e$ and has exponent
+at most $d_*$ in $h$, giving $h\mid e^{d_*}$.
+This includes $e=1$, when $h=1$.
+The same congruence would hold at $k$, contradicting APN there.
+Thus we have an APN support at $n'<n$ with four distinct
+positions, still outside the Kasami orbit by~\eqref{eq:line}
+and the argument following it. This contradicts minimality.
+\end{proof}
+
+One finite algorithm is now to enumerate supports up to translation
+in the indicated odd degrees, testing the derivative on each pair
+in a polynomial model of the field. For instance an irreducible
+modulus can be found by finite trial division. This algorithm
+does not require computing any of the geometric pieces. It
+does not yet resolve whether the only orbit in the specified
+degrees is the predicted one when it is present.
+
+\section{How to use one congruence pattern}
+
+For example, take $n=3k$ and positions $0,k,2,k+2$ for $k>2$.
+Here $e=3$, $z=0$, the constants are $0,0,2,2$, and the slopes
+are $0,1,0,1$. The three blocks wrap without squaring and
+$U$ is a cyclic permutation. The condition $U=F^k$ reconstructs
+the three conjugates over the subfield, and the first row compares
+derivatives of $(x x^{2^k})^5$. This example illustrates why the
+fixed system still works when division by $e$ modulo $n$ is
+impossible.
+
+There is a second finite algorithm for the range $n>L$.
+For each $e\le H$ and residue class of $n$ modulo $e^{d_*+1}$,
+choose one $n'$ in that class in the interval of the proof with
+no prime factor at most $D$ outside $e$. Such a choice is
+independent of the entries of the support. Test the exceptional
+supports of~\eqref{eq:bounded} in those degrees by enumerating
+$|a_i|\le H$ and $0\le l_i\le e$, retaining integral positions
+from~\eqref{eq:line}. A first counterexample above $L$ would
+produce one at the chosen representative by the same argument.
+This reduces the number of distinct degrees above $L$ to at most
+$\sum_{e=1}^H e^{d_*+1}$, which is still enormous.
+
+\small\raggedright
+\begin{thebibliography}{9}
+\bibitem{kasami}
+L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski,
+\href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental
+Problems on APN Power Functions}, IEEE Trans.\ Inform.\ Theory (2022).
+\bibitem{cubic}
+F. Slaughter, \emph{Weight-three APN powers. Classification in every
+dimension by affine monodromy}, research draft,
+\texttt{cubic-classification/classification.tex}, Theorem 1.
+\bibitem{reduction} \emph{Quadratic lifts of weight-four APN powers},
+companion draft, \texttt{weight-four-reduction/reduction.tex}.
+\bibitem{rough} \emph{Weight four in degrees with large prime factors},
+companion draft, \texttt{quartic-rough/rough.tex}.
+\bibitem{torsion} \emph{Weight four over a subfield of prime index},
+companion draft, \texttt{quartic-torsion/torsion.tex}.
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{varsh}
+Y. Varshavsky,
+\href{https://arxiv.org/abs/math/0505564}
+{Lefschetz--Verdier trace formula and a generalization of a theorem of
+Fujiwara}, \emph{Geometric and Functional Analysis} 17 (2007).
+\bibitem{deligne}
+P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\end{thebibliography}
+\end{document}

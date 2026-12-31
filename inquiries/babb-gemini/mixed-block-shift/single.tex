@@ -1,0 +1,172 @@
+\section{One increase at equality}
+
+Assume $j=1$, $q=\kappa$ forward. Rotate the indexing
+so the increase is last, writing
+\[
+    s=s_i\ (0\le i\le L),\qquad
+    A=1+qK,\qquad K>B,\qquad K\text{ odd}.
+\]
+The chart degree is $q(K-B)$. We will need the following
+description, allowing root differences of positive valuation.
+
+\begin{lemma}\label{single}
+This chart partitions into classes of $r\ge q$
+solutions, with $r$ a power of two. Either
+$\tau$ pairs distinct classes, or each class is
+stable and the labels on letters are obtained by
+quotienting by one translation. The signs are even
+as in Lemma~\ref{bounded}, with the following provisions.
+\begin{enumerate}
+\item At $q=4$, if distinct classes of size four are
+paired, the sum of the internal signs on letters is
+even.
+\item A stable class of size four can occur only for
+$q=4$, $8\mid K-B$. In this case the classes are
+precisely those given by bounded increments, with
+residues in $\F_4$ as for all low steps.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Set $x=x_L$, $y=x_0$ and
+\[
+       P=x^K/y^B,\qquad Q=(x+1)^K/(y+1)^B,\qquad
+       T_*=P+Q.
+\]
+Vary $x$ by an integral increment $b'$.
+Across the ties solve backwards for the other
+increments. Each tie has the residue equation of a
+low step in~\eqref{diff}, so there is a unique
+bounded solution for this choice of $b'$ and each
+increment reduces to $\bar b'$. These increments
+are restricted power series in $b'$ over the chart
+field. Indeed after division by $XY$ the equation
+has reduction $d+d'$ with all further terms of
+positive valuation. Successive substitution converges
+in the complete ring of restricted series.
+
+Write $\Delta F$ for the corresponding change of a
+series $F$ in the chart. Then for $F\ne0$, all the
+coefficients of $\Delta F$ have valuation at least
+$\nu(F)+s$. In fact the chart variables of~\cite{flips}
+are $Z_0$ and
+\[
+    R_i=1+(1+Z_i)^A/(1+Z_{i+1})^B
+            =c_i Z_i^A/Z_{i+1}^B \quad (i<L).
+\]
+The $c_i$ for these ties are held fixed. Each variable
+changes by a factor one plus terms of valuation at
+least $s$, proving the assertion monomial by monomial
+and then by convergence.
+
+The last row is $P^q+(x+1)T_*^q$. In particular
+$T_*\ne0$ by generic separability, since varying $x$
+along the ties gives derivative $T_*^q$ in this row.
+Its difference is
+\begin{equation}\label{one}
+   G(b')=b'T_*^q+(\Delta P)^q+(x+1+b')(\Delta T_*)^q .
+\end{equation}
+The roots include $0,1$ by translation.
+Writing $G=\sum_i g_i (b')^i$, put
+\[
+  \lambda_0=\max_{i\ge2}\frac{\nu(g_1)-\nu(g_i)}{i-1}\ge0 .
+\]
+The maximum exists, since $g_1=T_*^q\ne0$, some higher
+coefficient has valuation at most $\nu(g_1)$ by the
+root one, and the valuations tend to infinity.
+Give $b'$ weight $\lambda_0$.
+The last term in~\eqref{one} has weight strictly above
+$\nu(g_1)+\lambda_0$ by the relative change bound,
+as $\Delta T_*$ has zero constant coefficient.
+
+The initial polynomial of $\Delta P$ for this weight
+is additive in the scaled increment.
+Indeed the change for two successive increments is
+the sum of the first change and the second evaluated
+on the displaced ties, by uniqueness of lifting.
+Each coefficient of the second change is a chart
+series. On moving the base its variation has strictly
+higher valuation by the preceding relative bound.
+Thus the initial changes add. More formally the
+identity holds for two independent restricted-series
+variables by the same unique lifting, and taking
+initial terms gives the polynomial identity for
+additivity.
+
+Putting $b'=t^{\lambda_0}z$ in~\eqref{one} and dividing
+by $g_1 t^{\lambda_0}$ therefore gives, upon reduction,
+an additive polynomial with linear coefficient one
+and at least one higher term. All higher degrees
+are multiples of $q$, so its degree $r$ is a power
+of two at least $q$. It has $r$ distinct roots and
+each lifts uniquely by Hensel's lemma. These roots
+label precisely the solutions with increments of
+valuation at least $\lambda_0$ in $x$ and bounded
+increments throughout. This is an equivalence relation,
+and $\lambda_0,r$ are common to the chart since the
+coefficient valuations are determined in its series
+field. All embeddings preserve that valuation and
+the initial weights. For $\lambda_0=0$ translation
+is internal. For $\lambda_0>0$ it pairs distinct
+classes.
+
+As in Lemma~\ref{bounded} the actions on the labels
+are affine. To compare different cuts one can label
+each chart after rotating the increase to the last
+step by a power of $\rho$. The only change in making
+a full turn is then $\rho^\ell$, coordinatewise
+$q$th powers followed by $\Lambda^{-\ell}$. This
+respects valuations and acts by $q$th powers on
+the scaled residues. Conjugating $\varphi$ by such
+a rotation changes its action on labels at most by
+an automorphism over $E$, since the underlying two
+automorphisms of $E$ commute.
+
+For $r\ge8$ the only quotient of dimension below
+three has $r=8$ and $\lambda_0=0$. The polynomial
+then has roots $\F_8$. Indeed the coefficients of
+the reduced polynomial are binary in this case.
+They are residues of ratios of series with binary
+coefficients in the chart variables, whose weights
+are rationally independent. The chart substitutions,
+including the tie lifts, use leading coefficients
+one or zero. Thus the coefficient of degree eight
+is one, and any term of degree four is ruled out
+by the root one. The linear action on $\F_8/\F_2$
+therefore has odd order. This settles these signs.
+
+Suppose now $q=4$ and $r=4$.
+We claim $8\mid K-B$. To see this, let $X=1/x$.
+Every $R_i$ has valuation $(A-B)s-w_i$,
+strictly above $((q-1)B+1)s$ since $w_i<w_L=(C-qB)s$.
+Solving the ties with $R_i=0$ gives
+\[
+       Z_0=(1+X)^{(B/A)^L}+1 .
+\]
+In the actual series the difference from this
+expression has valuation greater than $10s$, by
+successive simple lifts. Here $L$ is even and
+$(B/A)^L\equiv1\bmod8$, so $y/x=1+O(t^{7s})$.
+Throughout $O(t^\mu)$ denotes valuation at least
+$\mu$, coefficientwise for restricted series.
+If $d=2^{v_2(K-B)}<8$ then
+\[
+ \frac{T_*}P=X^d+O(t^{(d+1)s}),\qquad
+ \frac{\Delta P}P=(b')^d X^d+O(t^{(d+1)s}).
+\]
+Indeed $P=x^{K-B}(1+O(t^{7s}))$, and this
+approximation also holds after the displacement.
+Consequently at weight zero~\eqref{one} reduces
+after normalization to $z+z^{dq}$. This would
+give $\lambda_0=0$ and $r=dq\ge8$, a contradiction.
+
+For $\lambda_0>0$ the number of pairs of classes
+is $q(K-B)/8$, now even.
+The labels form a scalar multiple of $\F_4$, by
+the degree-four additive polynomial. Thus each
+internal map under $\varphi$ has odd sign through
+squaring, even sign under any automorphism over $E$.
+After identifying paired classes by translation,
+the total sign is even. For $\lambda_0=0$ the
+polynomial is $z+z^4$, by the root one. This proves
+the remaining assertions.
+\end{proof}

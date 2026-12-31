@@ -1,0 +1,748 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Weight four with four distinct slopes}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Weight four with four distinct slopes}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Weight four with four distinct slopes\par}
+\vspace{5pt}
+{\large\color{teal} Incidence equations on a torus and a reduction to fixed rational differences\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\calB}{\mathcal B}
+\newcommand{\calJ}{\mathcal J}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calS}{\mathcal S}
+\newcommand{\calV}{\mathcal V}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\ph}{\varphi}
+\section{Result}
+
+Over $\F_{2^n}$ call a support $S\subset\Z/n$ APN if
+$x\mapsto x^d$, $d=\sum_{s\in S}2^s$ with representatives
+$0\le s<n$, is almost perfect nonlinear. This is equivalent to
+injectivity of $x^d+(x+1)^d$ on unordered pairs $\{x,x+1\}$, by scaling.
+Translating the support composes the output with a Frobenius.
+
+\begin{theorem}\label{thm:lines}
+Fix integers $D>0$, $c_0,\ldots,c_3$ and \emph{distinct} integers
+$b_0,\ldots,b_3$. There is an effectively computable integer $M$
+with the following property. For a prime $n>M$, if $t\in\Z/n$
+gives an APN support of size four
+\[
+            S(t)=\{(c_j+b_jt)/D:0\le j\le3\}\subset\Z/n ,
+\]
+then $p+qt=0$ modulo $n$ for some integers $p,q$ with
+$|p|\le M$ and $1\le q\le M$. In particular only a bounded
+number of parameters can work, independently of $n$.
+\end{theorem}
+
+The theorem concerns positions, so division by $D$ takes place
+modulo $n$. Section~\ref{sec:bound} gives $M$ explicitly. In the application the denominator may be large and
+need not be odd.
+
+\begin{corollary}\label{cor:fixed}
+There is an effectively computable finite set $\mathcal R\subset\Q$
+such that in every sufficiently large prime degree each APN support
+of size four has two different positions whose difference belongs to
+$\mathcal R$ modulo $n$. One can take $n>2^{235}$ and rationals
+with numerator and denominator of absolute value at most $2^{235}$.
+\end{corollary}
+\begin{proof}
+By the two short relations in~\cite{prime}, after translating one
+position to zero and relabeling, the other three have the form
+\[
+        (A_1+B_1t)/D,\qquad (A_2+B_2t)/D,\qquad t
+\]
+with $0<D\le2\cdot16384^2$ and $|A_i|,|B_i|\le2\cdot16384^2$.
+If two slopes agree, the corresponding difference is fixed.
+Otherwise apply Theorem~\ref{thm:lines}. Taking the union over the
+finitely many coefficient lists and the bounded rational parameters
+gives the assertion.
+\end{proof}
+
+This reduces the one-parameter families with four different slopes
+to fixed rational templates. The corollary leaves open the classification
+of those templates and the families with repeated slopes.
+
+The main argument works on the equations for two lists of field
+elements with equal derivatives. We first put the lists equal except
+at a widely spaced set of sites. This prescribes multiplicative
+relations on three neighbours at a time. We then change which sites
+are exceptional. At the intersection of two such families, a
+Jacobian entry needed for the usual implicit function argument
+vanishes. We recover full rank after changing Frobenius powers.
+The new issue is cancellation between different paths in this
+Jacobian. Section~\ref{sec:transfer} treats that issue in
+characteristic two.
+
+\section{Lifts and counting}
+
+Subtract the minimum slope and the corresponding constant by
+translation, and index the four entries by their slopes
+\[
+            \calB=\{0,a,b,B\},\qquad 0<a<b<B,\qquad c_0=0 .
+\]
+We can assume $\gcd(a,b,B)=1$ by absorbing this common divisor
+into $t$. Any bounded relation for the new parameter gives a bounded
+relation for the original one, after multiplying its coefficient
+of $t$ by that divisor. We may also reverse the slope order by
+subtracting the last entry and replacing $t$ by $-t$.
+
+\begin{lemma}\label{lem:lift}
+Let $N>2B$ be any fixed integer. Prescribe a nonempty bounded
+open interval of real values $z$ with rational endpoints on which
+\[
+      V_j(z)=(c_j+jz)/D>0\quad (j>0).
+\]
+For all sufficiently large primes $n$, apart from $t$ satisfying
+a bounded relation as in Theorem~\ref{thm:lines}, we can find
+integers $\ell,U_j$ such that
+\[
+ \begin{split}
+ &0<\ell<n,\qquad N\mid\ell,\qquad U_0=0,\qquad
+ U_j\equiv\ell(c_j+jt)/D\pmod n,\\
+ &U_j\equiv j\pmod N,\qquad U_j/\ell=V_j(z)
+       \text{ at a common }z\text{ in the interval},\\
+ &14\ell+6\max_j U_j<n .
+ \end{split}
+\]
+All bounds are effective.
+\end{lemma}
+\begin{proof}
+We use the following elementary approximation statement from
+\cite[Lemma on approximation]{prime}. For each integer $m\ge1024$,
+if there is no nonzero relation $p+qt\equiv0\bmod n$ with
+$|p|,|q|\le m$, the set $(k/n,kt/n)\bmod1$, $k\in\Z$, meets
+every open square of radius $1/m$ in $\T^2$ in the maximum norm.
+Indeed the proof in four coordinates applies in two. In brief,
+use in each coordinate the squared modulus of the trigonometric
+polynomial with coefficients $\sin(\pi j/(m+1))$, $1\le j\le m$.
+For the product centered at any target, and the product times the
+cosine of $2\pi$ times either coordinate error, averaging over this
+subgroup equals integration, by the frequency bound $m$.
+The normalized mean of each cosine is $\cos(\pi/(m+1))$ by the
+sine recurrence. Thus the weighted mean of the sum of squared
+sines of $\pi$ times the two errors is
+$2\sin^2(\pi/(2(m+1)))<\sin^2(\pi/m)$, by the double-angle
+formula and $m\ge1024$. This proves the assertion.
+
+Choose $\alpha>0$ and $\beta$ near a point with $\beta/\alpha$
+strictly in the prescribed interval. Require
+\[
+    0<\alpha<1,\qquad
+    14DN\alpha+6N\max_{j\in\calB}(c_j\alpha+j\beta)<1.
+\]
+This open region is nonempty by scaling. Choose a rational center
+and a rational radius giving a square in it. Take $m\ge1024$ with
+$1/m$ smaller than the radius. We may take $n>\max(m,N,D)$.
+Fix $J$ with $Jn\equiv-1\bmod N$.
+Approximate the center after adding $J/N$ to its second coordinate.
+This gives an integer $k$ and an integer $s$ with
+\[
+        (\alpha,\beta)=(k/n,kt/n-s-J/N)
+\]
+in the square. With $L=Nk$, $R=Nkt-(Ns+J)n$ we have
+$R\equiv1\bmod N$ and $R\equiv Lt\bmod n$. Take
+$\ell=DL$, $U_j=c_jL+jR$, $z=R/L$. A nonzero relation in
+the alternative must have $q\ne0$ since $n>m$, and we can
+take $q>0$ by changing signs.
+\end{proof}
+
+In what follows use nonnegative offsets $U_j$ as above. Let
+$k=\overline{\F}_2$. On lists of length $\ell$ extend entries by
+$X_{i+\ell}=X_i^2$. This is a polynomial convention for $i\ge0$.
+For negative indices we use unique square roots on geometric
+points only. Write $\mathcal D$ for the shift by one, appending
+the square of the first entry, so $\mathcal D^\ell=\Fr_1$.
+
+\begin{proposition}[Size test of~\cite{prime}]\label{prop:size}
+On two lists $x,y$ set
+\[
+ L_i(x)=\prod_{j\in\calB}x_{i+U_j}
+           +\prod_{j\in\calB}(1+x_{i+U_j}),\qquad
+ H_i(x)=\prod_{j>0}x_{i+U_j}+\prod_{j>0}(1+x_{i+U_j}).
+\]
+Throughout, $j>0$ in these products ranges over $\calB\setminus\{0\}$.
+If $L_i(x)=L_i(y)$ for $0\le i<\ell$ has a geometric component
+stable under $\mathcal D$ on which all $H_i(x)$ are generically
+nonzero and neither $y=x$ nor $y=x+\one$ holds identically,
+then $S(t)$ is not APN.
+\end{proposition}
+\begin{proof}
+These are precisely the hypotheses used in the counting part
+of the circular gap criterion of~\cite{prime}. More explicitly,
+inverting the $H_i(x)$ gives a smooth scheme of dimension $\ell$
+by the upper triangular Jacobian in $x$. Its two trivial sections
+are open and closed by \'etaleness over the $y$-coordinates.
+For $s=\max U_j$ the Wan--Zhang complete-intersection estimate with
+$2s$ quadrics and $2\ell$ cubics bounds the total compactly
+supported Betti number minus one by
+$(243/2)^\ell(144/25)^s$. This is below $2^{n/2}$.
+The twisted fixed point estimate of~\cite{prime} applies to the
+complement of the sections, since $n>\ell$ and $\gcd(n,\ell)=1$.
+A stable component gives a positive count for $\mathcal D^n$.
+A fixed point has entries $x_i=x_0^{2^{i/\ell}}$ and similarly
+for $y$ with division modulo $n$. The row at zero is the required
+collision.
+\end{proof}
+
+\section{Multiplicative conditions at separated sites}
+
+Use coordinates at site $i$ given by
+\[
+             P_i=(1,Z_i,1+W_i,Z_i+W_i)
+\]
+and the same wrap convention on $Z,W$. Let $\calV$ in $\A^{2\ell}$
+be the scheme of $\ell$ equations
+\begin{equation}\label{eq:rows}
+       \sum_{d=1}^4 \prod_{j\in\calB} P_{i+U_j,d}=0
+                    \qquad(0\le i<\ell).
+\end{equation}
+When $Z_i\ne1$ at every site we can divide $P_i$ by $1+Z_i$,
+giving $(x_i,1+x_i,y_i,1+y_i)$ with $x_i\ne0$.
+This is an isomorphism to that open in the incidence of
+Proposition~\ref{prop:size}. It commutes with the shift.
+In these coordinates the two trivial sections have
+$W_i=0$ for all $i$, or $W_i=1+Z_i$ for all $i$.
+
+Call $i\bmod N$ the label of a site $i\bmod\ell$. In a row of
+label $d$ the sites have labels $d,d+a,d+b,d+B$. Assume $N>20B$.
+Use a set $\calA$ of one or two labels, separated in circular distance
+by more than $6B$ if there are two. Call every site whose label belongs
+to $\calA$ active. No row contains two active sites.
+
+Set $W_i=0$ at all inactive sites and leave it free at active sites.
+For $Z_i\ne0$ impose on each active site $u$ the four equations
+\begin{equation}\label{eq:mon}
+    C_{u,j}=\prod_{h\in\calB,\ h\ne j}Z_{u+U_h-U_j}=1
+                      \qquad (j\in\calB).
+\end{equation}
+Clear negative Frobenius powers by a common squaring power wherever
+necessary. Take the reduced identity component $T_\calA$ of these
+multiplicative conditions. It is a torus. Indeed Smith normal form
+changes a system of character equations to one-variable power
+equations and free coordinates. This also shows that a monomial
+is identically one on this torus exactly when its exponent vector
+belongs to the rational span of the constraint vectors, including
+when a power equation is inseparable. Fractional powers with
+power-of-two denominators are interpreted in the perfect closure.
+
+Denote the product of $T_\calA$ with the specified space of $W$'s
+by $\calS_\calA$. This is irreducible and contained in $\calV$.
+For a row without an active site the two pairs of products cancel.
+If $u$ occurs at offset $U_j$ the row left side factors as the
+wrapped $W$ at $u$ times one plus the product of the three remaining
+$Z$ entries. This vanishes by~\eqref{eq:mon}. These families are
+carried to one another by subtracting one from the labels under
+$\mathcal D$, since that map permutes geometric points by coordinate
+shifts and squarings and preserves the identity components.
+
+\begin{lemma}\label{lem:tri}
+Use integer representatives of the labels around each active label $d$.
+The least labels of the variables in the four equations
+\eqref{eq:mon} at a site with label $d$, in increasing order,
+are $d-B,d-b,d-a,d+a$. The associated least-label variables of
+all equations are different. In a linear combination of character
+vectors, a nonzero coefficient on any equation of least starting
+label forces a nonzero coefficient at its starting variable.
+In particular, in any linear ordering of a window containing the
+constraint supports without wrapping, a variable that is not a
+starting variable is transcendental over the field generated by
+all strictly later variables on the torus.
+\end{lemma}
+\begin{proof}
+The list follows from the offsets. At each starting label the
+map from $u$ to the starting site is a translation, hence bijective
+between the respective label classes. Different active labels have
+disjoint label windows. Thus the first nonzero coefficients in a
+combination cannot cancel. A monomial relation involving the stated
+variable and only later ones would contradict this fact.
+Independence of torus characters in the rational character lattice
+gives algebraic independence of the corresponding monomials, by
+the Laurent polynomial description of the torus. This proves the
+field assertion, which persists in perfect closures.
+\end{proof}
+
+
+\begin{lemma}\label{lem:no-extra}
+Suppose the four pairs $(j,V_j)$ do not have
+\begin{equation}\label{eq:prog}
+             b=2a,\qquad B=3a,\qquad V_b=2V_a,\qquad V_B=3V_a.
+\end{equation}
+Then $C_{u,j}$ is not identically one on $T_\calA$ for any
+inactive site $u$ and any $j\in\calB$.
+\end{lemma}
+\begin{proof}
+Suppose its character vector lies in the rational span.
+The labels on the left have span at most $B$ and meet at most
+one of the windows $[d-B,d+B]$ of active labels $d$. If they
+meet none there is no relation. Otherwise we may discard every
+other window, since equations there are supported away from
+this character. Center the integer labels at this $d$ and write
+$e$ for the label of $u$ relative to $d$. Thus $e\ne0$.
+Use the linear map sending the basis vector of a site
+$0\le i<\ell$ to
+\[
+                    2^{i/\ell}X^{\operatorname{label}(i)-d}
+\]
+in a real Laurent polynomial ring, with the labels lifted in the
+local window. This is a map on exponent vectors, not on field
+elements. Put $w_j=2^{V_j}$ and $G=\sum_j w_j X^j$.
+By the wrap convention the images of the constraints are scalar
+multiples of
+\[
+              F_j=X^{-j}G-w_j .
+\]
+Indeed the exponent from a wrap at an ordinary integer $t$ converts
+$2^{(t\bmod\ell)/\ell}$ to $2^{t/\ell}$. The image of the proposed
+character is a nonzero multiple of $X^e F_j$. Consequently
+$X^e F_j$ lies in the span of the four $F_h$.
+Reduction modulo $G$ shows that $X^e$ is scalar there, and that
+scalar is nonzero since $G(0)=1$. In particular $G$ divides
+$X^{|e|}-L$ for a nonzero real $L$. This is impossible if
+$0<|e|\le B$.
+
+If $j$ is interior, the extreme exponents of $X^e F_j$ are
+$e-j,e+B-j$. Both must lie in $[-B,B]$, a contradiction.
+For $j=0$ the least exponent $e+a$ must be one of
+$-B,-b,-a,a$, the distinct least exponents in the four $F_h$.
+Thus $B<|e|\le B+a$. The quotient of $X^{|e|}-L$ by $G$
+has degree at most $a$. Its coefficients of degrees $1$ through
+$a-1$ vanish, by the gap to the first positive term of $G$.
+It must therefore have degree $a$ and the form $u+vX^a$
+with $uv\ne0$. The coefficient at $a$ forces $v=-u w_a$.
+Cancellation at $b$ forces $b=2a$ and $w_b=w_a^2$,
+and cancellation at $B$ forces $B=3a$ and $w_B=w_a^3$.
+This gives~\eqref{eq:prog}. For $j=B$ reverse the order by
+replacing $X$ by $X^{-1}$ and using
+$X^B G(X^{-1})/w_B$. The four $F_h$ become the corresponding
+four polynomials in reverse order, up to a common scalar.
+The conclusion~\eqref{eq:prog} is unchanged.
+\end{proof}
+
+\section{Jacobian minors after taking Frobenius roots}
+
+Give each site a nonnegative real number $\ph_i$ depending only
+on its label. Suppose
+\begin{equation}\label{eq:potential}
+                 \ph_i\le V_j+\ph_{i+U_j}
+                          \qquad(j\in\calB).
+\end{equation}
+Call an occurrence in a row tight if equality holds.
+Every central occurrence ($j=0$) is tight. Put
+$p_i=\lfloor i/\ell+\ph_i\rfloor$ for $0\le i<\ell$,
+substitute the $2^{p_i}$-th powers of two new variables for
+$Z_i,W_i$, and extract the common $2^{p_i}$-th root of row $i$.
+The new equations are polynomials. Indeed for $i+U_j=h+q\ell$,
+$0\le h<\ell$, the exponent of Frobenius at that occurrence
+is now $p_h+q-p_i\ge0$. Tight occurrences have exponent zero.
+The substitutions induce a homeomorphism on geometric spaces,
+since Frobenius powers are universal homeomorphisms and the
+row extractions do not alter zero sets. In particular, a point
+of full row rank after the operation implies uniqueness of the
+geometric component at the corresponding original point. We do
+not infer smoothness of the original scheme.
+
+\begin{lemma}\label{lem:tight}
+It suffices to prove full row rank after retaining \emph{only}
+the tight occurrences in the transformed Jacobian.
+\end{lemma}
+\begin{proof}
+Only occurrences of exponent zero can contribute.
+For such an occurrence at site $h$ in row $i$, the fractional part
+of $h/\ell+\ph_h$ is at least the fractional part of
+$i/\ell+\ph_i$, with equality exactly at a tight occurrence,
+by~\eqref{eq:potential}. In a minor having a matching of tight
+entries, the sums of the respective column and row fractional
+parts are equal. Every nonzero determinant term must therefore
+use only tight entries.
+\end{proof}
+
+We record the entries needed below. In a row with all $W=0$
+the only derivatives are in $W$ columns. At a tight occurrence
+$j$ the entry equals
+\begin{equation}\label{eq:diff}
+        1+\prod_{h\ne j}\widetilde Z_{i,h},\qquad
+        \widetilde Z_{i,h}=(Z_{i+U_h})^{2^{-p_i}} .
+\end{equation}
+In a row meeting a unique site $w$ with $W_w\ne0$, the derivative
+in the $Z$ column of any tight occurrence other than $w$ is
+nonzero. This follows by differentiating the factorization used
+in~\eqref{eq:mon} after extracting the root, with every $Z$
+nonzero. At $w$ itself both derivatives vanish under~\eqref{eq:mon}.
+
+From now on assume~\eqref{eq:prog} fails and the $V_j$ for $j>0$
+have a unique minimum $V_m$. For a first application put
+$\ph_i=V_m$ at active labels and zero elsewhere.
+At a generic point of $\calS_\calA$, rows meeting an active
+site $w$ use as $Z$ pivots their central columns, except the
+row centered at $w$, which uses the site $w+U_m$.
+All these columns are distinct by the separated label windows
+and the positive slopes. These are the only possible tight
+$Z$ entries in those rows. All other rows use their own $W$
+columns by Lemma~\ref{lem:no-extra}. Thus there is a unique
+component containing $\calS_\calA$.
+
+\subsection{Joining two families}
+
+Take $\calA=\{v,w\}$ and set $W=0$ also on the entire class $v$,
+keeping the torus $T_{\{v,w\}}$ and generic nonzero $W$ at class
+$w$. Denote this family by $I(v,w)$.
+It lies in both $\calS_{\{v,w\}}$ and $\calS_{\{w\}}$. Indeed
+the identity component for both sets of equations maps into the
+identity component for either set. In the remaining arguments
+we use $v,w$ as labels and specify sites explicitly when needed.
+
+At a point of $I(v,w)$ the rows meeting class $w$ still have
+nonzero $Z$ derivatives in the indicated columns if tight.
+The other rows have only $W$ derivatives. Among these latter
+rows precisely the centers with label $v$ have zero central entry
+at a generic point, by Lemma~\ref{lem:no-extra}. We must find
+replacement columns. We will use the free $W$ columns of rows
+meeting class $w$. In particular we always consider the two
+blocks in this order of dependence. The rows having only $W$
+entries must be independent, and the other rows must be independent
+on the $Z$ columns alone.
+
+If both $I(v,w)$ and $I(w,v)$ have unique components at their
+general points, the components containing $\calS_{\{v\}}$ and
+$\calS_{\{w\}}$ coincide, via $\calS_{\{v,w\}}$.
+The shift carries the component for a singleton to that for the
+preceding label. Thus if $w-v$ generates $\Z/N$ this common
+component is stable under $\mathcal D$.
+
+It then meets the desired open in Proposition~\ref{prop:size}.
+At a singleton configuration there are sites away from every
+constraint, with $Z$ free. There are also rows there with
+$1+\prod_{j>0}Z_{i+U_j}\ne0$. Shift stability and irreducibility
+give $Z_i\ne1$ and all the required $H_i(x)\ne0$ on a common
+dense open. At an active site $W_i$ is free, so the component is
+contained in neither trivial section. The isomorphism after
+\eqref{eq:rows} identifies its open part with a component on the
+corresponding open of the original incidence. Taking its closure
+therefore gives the component in the size test.
+
+\section{One slope meeting the origin first}\label{sec:single}
+
+Consider the largest value of $-c_j/j$ for $j>0$. Suppose it
+is attained only at $j=m$. Take a prime $N>40B$, choose two
+labels $v,w$ at circular distance greater than $6B$, and work
+in a small open interval just above this maximum, where
+\[
+       V_m=\alpha>0,\qquad V_j>(N+5)\alpha
+                                      \quad(j\ne0,m).
+\]
+Such an interval with rational endpoints can be chosen directly
+by the strict inequalities. It supplies the lifts of
+Lemma~\ref{lem:lift}. In particular~\eqref{eq:prog} fails.
+
+Starting at $v$, advance by $m$ modulo $N$ until the first label
+$r$ of a row meeting class $w$. This occurs no later than $w-m$
+in this cyclic walk, since $m$ generates $\Z/N$ and the initial
+label is separated from $w$. Neither $w$ nor $w+m$ lies on
+the walk up to $r$. At each label on the walk assign $\ph$
+equal to $\alpha$ times the number of remaining steps to $r$.
+Set $\ph=\alpha$ at $w$ and zero everywhere else.
+This meets~\eqref{eq:potential}. The only tight positive
+occurrences are steps $m$ along the walk and the step from $w$
+to $w+m$.
+
+For $I(v,w)$ the rows meeting class $w$ therefore have independent
+$Z$ pivots as before. Each initial site at $v$ gives a disjoint
+path of sites with step $U_m$ up to label $r$, since this physical
+translation bijects successive label classes. At each site of the
+path except the last, use the $W$ column of the next site.
+Its coefficient is nonzero by Lemma~\ref{lem:no-extra} and
+\eqref{eq:diff}, since the next label is not $v$ or $w$.
+These rows give a triangular block with nonzero diagonal.
+Every other row meeting no active $W$ uses its own $W$ column.
+This proves the required rank. Interchanging $v,w$ gives the
+other intersection and proves the theorem in this case.
+
+If the largest value is attained more than once, subtract its
+supporting line from the constants, that is, consider
+$c_j+j\max_{h>0}(-c_h/h)$. These numbers are nonnegative,
+with at least three zeros including the origin. If $B$ is not
+among the zeros, the other three are zero. In reversed order
+the unique first contact is then the adjacent slope to the
+new origin. Indeed each of the three positive jumps to those
+zeros has the same constant drop, and the smallest jump has
+the largest drop per unit slope. Subtracting a line merely
+translates the parameter interval. Thus we have only to treat
+a tie including $B$.
+
+
+\section{Tied slopes and the transfer calculation}\label{sec:transfer}
+
+Suppose $B$ and at least one interior slope attain the maximum
+of $-c_j/j$. Choose $z$ in a bounded open interval sufficiently
+far to the right that the four $V_j$ are strictly increasing.
+Write
+\[
+      \lambda=\min_{j>0} V_j/j>0,\qquad
+      \calJ=\{j>0:V_j=\lambda j\},\qquad g=\gcd(\calJ).
+\]
+The set $\calJ$ is constant on this interval and contains $B$.
+If~\eqref{eq:prog} holds, then the constants are proportional to
+the slopes and the normalized slopes are $0,1,2,3$.
+In that case choose instead an interval with
+$2/3<V_1<1$. The four lifts on a circle of circumference
+$3\ell$ have three successive gaps $\ell V_1$ and a final gap
+$3\ell(1-V_1)$, all below $\ell$. The circular gap criterion
+of~\cite{prime} applies with multiplier one.
+We henceforth exclude~\eqref{eq:prog}.
+
+\subsection{Choice of labels}
+
+For $g=1$, take $t_0=10B^2$, $N=2t_0+1$.
+For $g>1$, there are exactly two critical steps $\calJ=\{k,B\}$.
+Write $l$ for the remaining positive slope. Since
+$\gcd(a,b,B)=1$, we have $\gcd(l,g)=1$. Take
+\[
+            t_0=g(10B^2l+1),\qquad N=2t_0+l .
+\]
+In both cases $\gcd(t_0,N)=1$. Use these integers in
+Lemma~\ref{lem:lift}. We join labels $0,t_0$ in both directions.
+After rotating labels write the added class as $v=0$ and the
+still active class as $w$, with $w=t_0$ or $N-t_0$. Choose the
+terminal label
+\[
+ r=\begin{cases}
+        w-l&g>1,\ w=t_0+l,\\
+        w-B&\text{otherwise}.
+     \end{cases}
+\]
+The label $r$ is a multiple of $g$, and its row meets $w$.
+Every label in $[0,r)$ divisible by $g$ is the center of a row
+missing $w$. Indeed the only possible earlier centers when
+$r=w-l$ are $w-k,w-B$, neither divisible by $g$.
+Moreover $r-B$ is a nonnegative sum of steps from $\calJ$.
+To see this, divide the steps by $g$. They generate all residues
+modulo $B/g$, even as a semigroup since the residue group is finite.
+A shortest path from zero to any residue needs at most $B/g-1$
+steps, hence has total at most $(B/g-1)B/g$. Larger integers
+in that residue are reached by adding copies of $B/g$.
+Now $(r-B)/g$ exceeds this bound.
+
+Assign
+\[
+          \ph_i=\lambda(r-s)\quad\text{at labels }0\le s\le r,
+          \qquad \ph_i=V_a\quad\text{at label }w
+\]
+and zero elsewhere. This satisfies~\eqref{eq:potential}.
+For $0\le s\le r$ the tight positive occurrences are precisely
+the steps $j\in\calJ$ with $s+j\le r$. At $w$ only the positive
+step $a$ is tight. There are no others. No integer label wraps
+in the interval enlarged by $B$ at either end, when lifted
+to $[-B,w+B]$.
+
+At $I(0,w)$, the rows meeting $w$ have independent $Z$ pivots.
+Indeed in increasing label order use each noncentral meeting's
+own central $Z$ column, followed by the $Z$ column at offset $a$
+for the row centered at $w$. All other tight occurrences in
+the first of these rows have strictly larger label than that row.
+This gives a triangular minor, also across all physical sites of
+a given label.
+
+\subsection{The equations on a single path of labels}
+
+We must prove independence in the remaining rows on the $W$
+columns. Give the $W$ columns at label $r$ to this block, in
+place of those at zero. Rows with no positive tight occurrence
+outside $[0,r]$ use their own columns. Within the interval, all
+positive tight steps preserve the residue modulo $g$.
+In residues other than zero, the rows still needing a $W$ pivot
+use their own central columns by triangularity and
+Lemma~\ref{lem:no-extra}. Thus consider just $0,g,\ldots,r$.
+
+Since $\ell\lambda j=U_j$ for $j\in\calJ$, B\'ezout gives
+$\ell\lambda g\in\Z$ and $\ell\lambda g\equiv g\bmod N$.
+For each physical site $i_0$ of label zero take
+\[
+                i_s=i_0+\ell\lambda s\bmod\ell,\qquad
+                        s=0,g,\ldots,r .
+\]
+These lists are disjoint and exhaust the indicated classes.
+The tight steps in a list go literally from $i_s$ to $i_{s+j}$.
+
+For clarity write $Z_s^*$ for the central $Z$ variable after the
+Frobenius substitution at $i_s$. It also equals
+\[
+     Z_s^*=\left(Z_{i_0+\ell\lambda s}\right)^{2^{-p_{i_0}}}
+\]
+by the wrap convention and the heights defining $p_i$.
+For each $s<r$ in the list let $Y_{s,j}=\widetilde Z_{i_s,j}$
+as in~\eqref{eq:diff} and $P_s=\prod_{j>0}Y_{s,j}$.
+In particular $Y_{s,j}=Z_{s+j}^*$ whenever $j\in\calJ$ and
+$s+j\le r$. All these calculations take place at the generic
+point of the torus, with Frobenius roots allowed.
+
+In the homogeneous system on the selected $W$ columns,
+write $F_s$ for the coefficient of the terminal unknown at $r$
+after solving the equations backwards, with $F_r=1$. For
+$0<s<r$ the recurrence is
+\begin{equation}\label{eq:transfer}
+ (1+P_s)F_s=
+ \sum_{\substack{j\in\calJ\\s+j\le r}}
+      \left(1+Z_s^*P_s/Z_{s+j}^*\right)F_{s+j}.
+\end{equation}
+The factors $1+P_s$ are nonzero by Lemma~\ref{lem:no-extra}.
+At $s=0$ we have $P_0=1$. To prove invertibility we must show
+that the right side of~\eqref{eq:transfer} at zero is nonzero.
+
+\subsection{Noncancellation}
+
+For $a<s<r$ in this list, $Z_s^*$ is transcendental over all
+symbols of later labels. In fact the only starting labels in
+Lemma~\ref{lem:tri} are
+\[
+          -B,-b,-a,a,\qquad w-B,w-b,w-a,w+a .
+\]
+The choice of $r$ avoids every right-hand starting label in the
+list before $r$. This applies also for $g=2$, even if a variable
+of the list occurs in a constraint whose starting label is in a
+different residue class. It also gives independence for $Z_0^*$.
+
+We claim that for $a<s<r$, vanishing of $F_s$ would imply
+vanishing of every successor $F_{s+j}$ occurring on the right.
+Since the later symbols are independent of $Z_s^*$ in the sense
+just proved, the constant and linear coefficients in $Z_s^*$ would
+give
+\begin{equation}\label{eq:two}
+                  \sum_j F_{s+j}=0,\qquad
+                  \sum_j F_{s+j}/Z_{s+j}^*=0 .
+\end{equation}
+With one or two successors this suffices. In the two-successor
+case the earlier of the two variables is transcendental over the
+later. For three successors eliminate $F_{s+a}$ from the second
+equation using the first, and multiply by $Z_{s+a}^*$. This gives
+\[
+ F_{s+b}+F_{s+B}
+ +Z_{s+a}^*\left(F_{s+b}/Z_{s+b}^*+F_{s+B}/Z_{s+B}^*\right)=0 .
+\]
+Both coefficients are independent of $Z_{s+a}^*$ since the
+recurrence uses only the current and later labels.
+They must vanish, giving zero for the last two successors, hence
+also for the first. This proves the claim.
+As $r-B$ is a sum of critical steps, it follows that
+$F_B\ne0$ by following a path from $B$ to $r$.
+
+Suppose now that the right side of~\eqref{eq:transfer} vanishes
+at zero. Again we have~\eqref{eq:two}, this time with $s=0$.
+For two successors their $Z$ values are distinct. Indeed at zero
+$Y_{0,a}Y_{0,b}Y_{0,B}=1$ and $Y_{0,b},Y_{0,B}$ are algebraically
+independent by Lemma~\ref{lem:tri}, since $b,B$ are not starting
+labels. Thus $F_B=0$, a contradiction.
+For three successors write $U=Z_b^*$, $V=Z_B^*$.
+Then $Z_a^*=1/(UV)$. Eliminate $F_a$ and multiply by $U$ to obtain
+\[
+                (U^2V+1)F_b+(U^2V+U/V)F_B=0 .
+\]
+By~\eqref{eq:transfer} the function $F_b$ is affine in $U$
+over the field of later symbols, and $F_B$ belongs to that field.
+The cubic and constant coefficients in $U$ force both coefficients
+of $F_b$ to vanish, and then $F_B=0$. This final contradiction
+proves full rank at each intersection in both directions.
+
+The two singleton labels therefore give the same component.
+Since their difference generates $\Z/N$, this is the stable
+component needed in Proposition~\ref{prop:size}. All auxiliary
+choices involved fixed integer searches or rational open intervals.
+Together with Lemma~\ref{lem:lift} this proves
+Theorem~\ref{thm:lines}. \hfill$\square$
+
+\section{A uniform choice of the bound}\label{sec:bound}
+
+To make the dependence explicit put
+\[
+ H=\max\big(4,D,\max c_i-\min c_i,\max b_i-\min b_i\big)
+\]
+using the original data. With $h$ the gcd of the original slope
+differences, the normalized maximum slope satisfies $hB\le H$.
+We give a square for Lemma~\ref{lem:lift} in all cases. In the
+following choices $z_*$ is its central ratio and $\rho$ is a
+permitted error in that ratio.
+
+\begin{itemize}
+\item For a unique contact use a prime $40B<N<80B$ by Bertrand's
+postulate. In the chosen orientation put $z_0=\max_{j>0}(-c_j/j)$,
+with unique maximizing index $k$. Set
+\[
+ E=\min\left(1,\min_{j\ne 0,k}
+            \frac{c_j+jz_0}{(N+6)k}\right),
+ \qquad z_*=z_0+E/2,\qquad \rho=E/4 .
+\]
+This meets the strict inequalities of Section~\ref{sec:single}.
+Each positive $c_j+jz_0$ is at least $1/B$, so
+$\rho\ge1/(512B^3)$.
+\item For a tied contact excluding~\eqref{eq:prog}, use the $N$ of
+Section~\ref{sec:transfer}. Take $z_*=2H+2$ and $\rho=1/2$,
+which ensure the required strict ordering. For~\eqref{eq:prog}
+take $N=20B+1$, $z_*=5D/6-c_1$, $\rho=1/12$.
+In these two cases $N\le24B^4$ and $\rho\ge1/12$.
+\end{itemize}
+
+In all cases $|z_*|\le3H$, $0<\rho\le1/2$.
+Set $C=\max_j(c_j+jz_*)\le4BH$ and choose
+\[
+ \alpha=\frac{1}{2N(14D+6C)}>\frac{1}{60NBH},
+ \qquad \beta=\alpha z_*,\qquad m=2^{25}B^5H^2 .
+\]
+We have $m>480NBH^2/\rho$ by
+$480\cdot80\cdot512<2^{25}$ and $480\cdot24\cdot12<2^{25}$.
+With errors at most $1/m$ the first coordinate stays in $(0,1)$
+and above $\alpha/2$, so the ratio changes by at most
+$2(1+|z_*|)/(m\alpha)<\rho$. The left side of the size
+inequality in Lemma~\ref{lem:lift} changes from $1/2$ by at most
+$26NH/m<1/2$. Thus the approximation lemma applies.
+By the parameter normalization, $M=hm\le2^{25}H^7$ works in
+Theorem~\ref{thm:lines}. In Corollary~\ref{cor:fixed} the
+Cramer bounds give $H\le2^{30}$. In the distinct-slope case
+the parameter $t$ itself is a position relative to the origin.
+In the repeated-slope case a fixed difference has numerator
+and denominator bounded by $2^{30}$. We conclude that
+$n>2^{235}$ suffices with
+\[
+        \mathcal R=\{p/q: 0<|p|\le2^{235},\ 1\le q\le2^{235}\}.
+\]
+The bound is coarse. Its use is to give a finite set independent of $n$.
+
+\begin{thebibliography}{9}
+\bibitem{prime}
+\emph{Short relations for weight-four APN powers}, companion
+draft, \texttt{quartic-prime/prime.tex}. See the counting part of
+the circular gap criterion and the torus approximation lemma.
+\end{thebibliography}
+\end{document}

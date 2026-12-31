@@ -1,0 +1,162 @@
+\section{Bounds on the two gaps}
+
+Let $T$ act on columns of length $e$ by shifting left with
+$(Tv)_{e-1}=2v_0$. Thus $T^e=2I$ and its characteristic
+polynomial $X^e-2$ is irreducible over $\Q$. Put
+\[
+ \begin{gathered}
+ G=I+T^r+T^s,\qquad M=T^aG,\qquad N=|\det G|,\\
+ \Delta=\den(G^{-1}),\qquad m_j=\den((T^j-I)G^{-1})
+ \end{gathered}
+\]
+where $\den$ denotes the least positive integer clearing
+all denominators. The determinant $N$ is odd by reduction
+modulo two. It has the same prime factors as $\Delta$ since
+the inverse exists over the local integers at a prime exactly
+when the determinant is a unit.
+
+Recall that an occurrence $d$ in a list of positive integers
+is exposed if $e\nmid d$ and the only sum of entries allowing
+repetitions congruent to $d\bmod e$ and at most $d$ is the
+singleton occurrence itself. In particular the least entry
+not divisible by $e$ is exposed if it occurs once.
+We use the following implications of~\cite[Theorem~1 and
+Proposition~10]{infinity} when APN holds.
+\begin{enumerate}
+\item If $a\nmid e$, every exposed entry of $r,s,b,c$ is
+divisible by $a$.
+\item For any exposed $d$ in $a,b,c$,
+\begin{equation}\label{eq:prob}
+                  \frac{(2e+1)e}{m_a}+\frac{4e}{m_d}\ge1 .
+\end{equation}
+\end{enumerate}
+
+\begin{lemma}\label{lem:options}
+If APN holds, $e\mid a$ is possible only for $a=e$.
+Moreover
+\begin{equation}\label{eq:options}
+ a\mid e\quad\text{or}\quad a\mid r\quad\text{or}\quad
+ \bigl(e\mid r\ \text{ and }\ (a\mid s\ \text{ or }\ a=s-r)\bigr).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $e\mid a$ and $a>e$, then $r$ is not divisible by $e$
+by the three-residue hypothesis. It is exposed and not
+divisible by $a$, impossible. Suppose $a\nmid e$.
+When $e\nmid r$, the exposed entry $r$ forces $a\mid r$.
+Otherwise the first entry of $r,s,b,c$ not divisible by $e$
+is $s$ or $b$. If these agree then $a=s-r$.
+Otherwise the smaller forces $a\mid s$ or $a\mid b$,
+the latter equivalent to $a\mid r$.
+\end{proof}
+
+Put $\theta=2^{1/e}$ and $L=\theta^s-\theta^r-1$.
+For the next bounds suppose~\eqref{eq:options} holds and
+$e\mid a$ only for $a=e$.
+When $L>0$, we have $N^{1/e}\ge L$ by evaluating at all
+complex roots of $X^e-2$. More generally for any polynomial
+$P\in\Z[X]$ with $P(T)$ nonsingular,
+\[
+ \den(P(T)G^{-1})\ge N^{1/e}/|\det P(T)|^{1/e}
+\]
+by the nonzero integral determinant after clearing denominators.
+
+If $a\mid e$, $T^a-I$ is unimodular since
+$(T^a-I)(I+T^a+\cdots+T^{e-a})=I$. Thus $m_a=\Delta\ge L$.
+Otherwise $a\le s$, and at least two of $0,r,s$ coincide
+modulo $a$. Rotate the residues by a common nonnegative
+integer $u$ to lie in $[0,\lfloor a/2\rfloor]$, using
+the shorter arc. Let $P$ be the sum of the three powers of
+$X$ with these exponents, retaining multiplicity. Then
+$P(T)=T^uG+C(T)(T^a-I)$ with $C\in\Z[X]$.
+The matrix $P(T)$ is nonsingular since $P(\theta)>0$
+and $X^e-2$ is irreducible. Thus
+\[
+ m_a\ge\den(P(T)G^{-1})\ge\frac{L}{3\theta^{\lfloor a/2\rfloor}} .
+\]
+Directly $m_a\ge L/(1+\theta^a)$ as well.
+
+Take $d=a$ if $e\nmid a$, and $d=b$ if $a=e$.
+In the latter case $b=e+r$ is not divisible by $e$
+since there are three residues. Thus $d$ is always exposed
+in $a,b,c$. When $a=e$ use
+\[
+        (T^b-I)(I+T^{s-r})=2G-(3I+T^{s-r}).
+\]
+Hence $m_b$ clears the denominators of $(3I+T^{s-r})G^{-1}$.
+Using this and $T^b-I=2T^r-I$ gives
+\[
+       m_b\ge\frac{L}{\min(1+2\theta^r,\,3+\theta^{s-r})}
+                  \ge\frac{L}{4\theta^{s/2}} .
+\]
+The last bound follows by taking the first entry for $r\le s/2$
+and the second otherwise.
+
+\begin{proposition}\label{prop:range}
+If APN holds then, with $\kappa=2e^2+5e$,
+\begin{equation}\label{eq:bound}
+                 s\le S_e=\lfloor2e\log_2(16e\kappa)\rfloor.
+\end{equation}
+Write $J_t=2^{\lceil t/e\rceil}$ and put
+\[
+ U=\left\lfloor\frac{2^{\lfloor s/e\rfloor}\min(e,s-r)}{2e}\right\rfloor-1,
+ \qquad V_a=
+ \begin{cases}
+   1 & a\mid e,\\
+   \min(1+J_a,3J_{\lfloor a/2\rfloor}) & a\nmid e .
+ \end{cases}
+\]
+Then necessarily
+\begin{equation}\label{eq:size}
+ U\le
+ \begin{cases}
+    \kappa V_a & a\ne e,\\
+    (2e+1)e+4e\min(1+2J_r,3+J_{s-r}) & a=e .
+ \end{cases}
+\end{equation}
+\end{proposition}
+\begin{proof}
+By concavity $1-2^{-x}\ge\min(1,x)/2$ for $x\ge0$.
+Thus $L\ge U$ and $L\ge\theta^s/(2e)-1$.
+If~\eqref{eq:bound} fails then $\theta^{s/2}>16e\kappa$,
+so $L>\theta^s/(4e)$ and both $m_a$ and $m_d$ exceed
+$\theta^{s/2}/(16e)>\kappa$, contradicting~\eqref{eq:prob}.
+Similarly if~\eqref{eq:size} fails we can substitute the
+preceding lower bounds directly into~\eqref{eq:prob}
+using $L\ge U>0$, again a contradiction.
+\end{proof}
+
+\section{A prime divisor test}
+
+\begin{proposition}\label{prop:prime}
+With the exposed $d$ above, suppose $N$ has a prime divisor
+$p>4e$ with $p\nmid2^{d/\gcd(d,e)}-1$. Then APN fails.
+\end{proposition}
+\begin{proof}
+Since $p\mid\Delta$ we can use the matrix
+$H=\Delta M^{-1}\bmod p$ of~\cite{infinity}. This matrix
+is well-defined and nonzero, because $M=T^aG$ and
+$T$ is invertible modulo the odd prime $p$.
+The matrix $T^d-I$ is invertible modulo $p$. Otherwise
+a nonzero vector fixed by $T^d$ would also be fixed by
+$T^{ed/\gcd(d,e)}=2^{d/\gcd(d,e)}I$.
+The same holds for $T^a-I$, since $a=d$ or $a=e$.
+For $j\in\{a,d\}$ each matrix $(T^j-I)H$ therefore has
+no zero rows, by commutation with the cyclic shift $T$.
+
+As in the proof of~\cite[Proposition~10]{infinity}, choose a
+column $z\in\F_p^e$ with every entry of $(T^j-I)Hz$ nonzero
+for both $j$. Indeed the union of at most $2e$ hyperplanes has
+size at most $2ep^{e-1}<p^e$. The same conditions hold for
+$Tz$. Change one coordinate at a time in $z$ and $Tz$ to a common
+value preserving all conditions. At each step there are at
+most $4e$ forbidden values. Consecutive labels differ by a
+multiple of the corresponding column of $H$. By
+\cite[Lemmas~7--8]{infinity} these moves join the label $Hz$ to
+its shift on one geometric component. The label is nonzero, so
+the resulting stable component excludes APN as claimed.
+\end{proof}
+
+The test needs no factorization. Divide $N$ repeatedly by its
+gcd with $(4e)!\,(2^{d/\gcd(d,e)}-1)$ until the gcd is one.
+The test succeeds precisely when the quotient exceeds one.

@@ -1,0 +1,172 @@
+\section{The exceptional neighbor \texorpdfstring{$A=2B+1$}{A=2B+1}}\label{border}
+
+Here $c=2$, $r=B$, $g=1$. Write
+\[
+ \theta=\frac{U+1}{U},\qquad
+ \beta=\frac{B}{U-1},\qquad
+ \psi=2\beta.
+\]
+Use $i_0,j_0$ for the least positive integers satisfying
+\[
+           2^{i_0}>6qU^2,\qquad
+           \beta^{-j_0}>12q B^2 .
+\]
+Set $R_0=(j_0+2)\psi^{j_0}$.
+
+\begin{lemma}\label{cap}
+In~\eqref{base} one may replace $(4B-2)S$ by $2R_0P$.
+In~\eqref{coarse} one may replace $U S$ by $R_0P$ if
+one uses the outer sums $m\sum\xi'$ in place of the
+suprema. These two replacements can be made simultaneously.
+\end{lemma}
+\begin{proof}
+We bound the excess that can reach the outer map, using
+$m\ge P/(12U)$ by Lemma~\ref{lower}. The partial places
+all have the basic index $qB s_0$. For the full infinity
+places giving poles or zeros the ratio is at most $1/B$.
+Indeed a pattern with $j$ increases has $s_0=1$,
+$s_L=2^j$. For $j<u-1$ we have $e=B(q-2^{j+1})$
+and $\xi\le2^{j+1}-1$. For $j\ge u$ we have
+$e=A2^j-Vq\ge B 2^j$ and $\xi\le 2^j-1$.
+
+At poles an outer ratio exceeding
+$t_b=(A/B)^{i_0-1}/(qB)$ would require only partial
+binary preimages with endpoint $i\ge i_0$, since
+$t_b\ge1/B$. Their total indices are at most
+$q U P\,2^{-i_0}<2m$, impossible. Therefore the partial
+binary excess that can reach the outer map is at most
+\[
+ P\sum_{i<i_0}\theta^i + t_b q U P\,2^{-i_0}
+    \le P(i_0+1)\theta^{i_0-1}\le P R_0 ,
+\]
+by~\eqref{tower}, since $i_0\le j_0+1$ and
+$\theta<\psi$.
+
+At zeros a partial infinity pattern with $j$ increases
+has $s_0=1$ at every place. Its total mass in $s_0$
+over all such partial patterns, including continuations,
+is at most
+\[
+ (B-1)B^j\sum_{l=j}^{\infty}\binom lj U^{L-1-l}
+       =P\frac{B-1}{U-1}\beta^j .
+\]
+Before the derivative bracket the excess at each place
+is $2^{j+1}-1$. The bracket adds at most $q$ except at
+a last partial all-equal transition for $q=2$, where it
+adds at most $q(A-B)$. Thus a ratio greater than
+\[
+                         t_z=(2^{j_0}+q)/(qB)
+\]
+is possible only with $j\ge j_0$. Here we used
+$2^{j_0}>12qB^2$ to cover the all-equal correction as
+well. The total indices in that tail are at most
+$qBP\beta^{j_0}<2m$. Hence the outer ratio at zero is
+at most $t_z$.
+Leaving the derivative bracket covered in $K$, the partial
+infinity excess still needed is bounded by
+\[
+ P\left(\sum_{j<j_0}\psi^j +(2^{j_0}+q)\beta^{j_0}\right)
+                          \le P R_0 .
+\]
+Indeed $2(B-1)/(U-1)<1$ and $q\beta^{j_0}<1$.
+These bounds hold both in the sum for $m\Delta'$
+by~\eqref{tower} and in the sum for the outer excess
+since $e_0\xi'\le\min(\xi,e t)$ under a ratio bound $t$.
+They prove both replacements, one partial type over
+each value.
+\end{proof}
+
+Let $I=1$ if $B=3$ and $2^L>24qU$, and $I=0$ otherwise.
+When $I=1$ we have $m>2qG_0$. In that case an outer
+ramified point over one has a preimage among the open
+critical points. Indeed the boundary preimages over one
+have total index at most $2qG_0+q(A-B)\le3qG_0$
+since $B^L\ge B+1$. Unramified preimages are impossible.
+At an open critical point $\delta=e=2$, so
+$\delta'/e'\le1$ by transitivity of the different.
+Thus the cost from the full binary segments of value one
+in the outer different is at most their total index
+$2qG_0$. All other costs can still be bounded separately
+by the original different. In~\eqref{base} we can
+therefore use $-2D+2I(D-qG_0)$ in place of $-2h$,
+including when the full binary segments are poles.
+
+\begin{lemma}\label{criterion}
+For $L\ge7$ it suffices that
+\begin{equation}\label{threshold}
+ (2B-6+2I)\theta^L+
+  q\left(B-2-\frac{2B+4}{2^L}
+                  -3(V/U)^{L-1}\right)>4R_0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{cap} and the preceding full binary estimate.
+To exceed twice either outer excess sum and to exceed
+$I_*$ it suffices to subtract $2R_0P+2D+2K$ from the
+lower bound for $W'$ and obtain a positive number.
+For $I_1$ subtract $E_0+2qG_0+T$ instead.
+Use
+\[
+ K\le q U V^{L-1}+A^2,\qquad T\le A^2,\qquad
+ E_0\le qP+2D .
+\]
+In both comparisons a lower bound for the difference is
+the left side of~\eqref{threshold} times $P$, minus
+$4R_0P$, plus $P-3A^2>0$.
+\end{proof}
+
+\begin{proposition}\label{last}
+For $A=U+1$ it remains only to check
+\[
+   3\le B\le255,\qquad 1\le u\le19,\qquad
+                         2\le L<L_0(B,u),
+\]
+where $L_0$ is the first $L\ge7$ satisfying
+\eqref{threshold}.
+\end{proposition}
+\begin{proof}
+The left side of~\eqref{threshold} increases with $L$
+and tends to infinity, since eventually $I=1$ if $B=3$.
+For $L\le6$ use~\eqref{ex1} and~\eqref{ex2}, valid
+sufficient inequalities also when $c=2$. Here
+$D\le(7/6)^6P<3P$, $S\le L D/U$,
+$K\le4D$ by~\eqref{K} and $T\le D$.
+Both left sides are at least
+\[
+                q(B-2)P/2-(4L+12)3P ,
+\]
+positive when $B\ge257$ or $u\ge20$.
+
+For $L\ge7$ write $w_0=\lceil\log_2 B\rceil$.
+The coefficient of $q$ on the left of~\eqref{threshold}
+is at least $B/5$ since $B\ge3$ and $V/U\le2/3$.
+For $B\ge257$ it is at least $3B/4$.
+In this range $w_0\ge9$, $\psi\le514/513$, and
+\[
+ j_0\le 2(u+4+2w_0)=j_*,
+\]
+since $\beta^{-2}\ge (5/3)^2>2$. We have
+\[
+ (3/4)\,2^{u+w_0-1}>4(j_*+2)(514/513)^{j_*}.
+\]
+At $u=1,w_0=9$ this is an integer comparison after
+clearing denominators. A unit increase in either parameter
+doubles the left side while multiplying the right by
+at most $(52/48)(514/513)^4<2$.
+
+For $B\le255$, $u\ge20$, use
+\[
+ j_0\le \left\lceil 3(u+4+2w_0)/2\right\rceil
+\]
+since $\beta^{-3}>4$. For $B=3$ use $\psi=6/5$
+and $w_0=2$. Otherwise use $\psi\le10/9$ and $w_0\le8$.
+The two starting comparisons at $u=20$ are
+\[
+ 3\cdot2^{20}/5>4\cdot44(6/5)^{42},\qquad
+ 2^{20}>4\cdot62(10/9)^{60}.
+\]
+Each further unit increase of $u$ multiplies the upper
+estimate on $4R_0$ by at most
+$(46/44)(6/5)^2<2$.
+This proves~\eqref{threshold} in both ranges.
+\end{proof}

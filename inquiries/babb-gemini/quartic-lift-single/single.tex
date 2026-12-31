@@ -1,0 +1,549 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={An adjacent carry over a subfield}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}An adjacent carry over a subfield}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} An adjacent carry over a subfield\par}
+\vspace{5pt}
+{\large\color{teal} Two local constructions for a moving fourth position\par}
+\vspace{8pt}
+
+Let $n=pm$ with odd $p\ge3$. Given four distinct positions
+$S$ modulo $n$, let $d_S$ be the sum of $2^i$ for their
+representatives $0\le i<n$. We call $S$ APN when
+$x\mapsto x^{d_S}$ is almost perfect nonlinear over
+$\F_{2^n}$. This means its derivative in direction one
+is injective on pairs $\{x,1+x\}$, by scaling. Translating
+the positions preserves APN by applying Frobenius to the
+output.
+
+\begin{theorem}\label{thm:main}
+Let $S=\{0,A m,k+B m,t\}$ have size four,
+$\gcd(A,p)=1$, $k\ge1$. Let $d\mid m$ be positive, $M=m/d$,
+and let $\ell,u$ be positive integers with $\gcd(\ell,M)=1$.
+Each row below excludes APN under the indicated hypotheses
+and a strict lower bound on $m$. Either bound in a row
+suffices in the case $p=3$.
+\[
+\begin{array}{lcc}
+\toprule
+\text{Hypotheses}&\text{Bound for all }p&
+                          \text{Bound for }p=3\\
+\midrule
+ k=1,\quad \ell t\equiv u\bmod M&
+ pd^2(19\ell+5s)&d^2(41\ell+14s)\\
+ \ell t\equiv-u\bmod M&
+ pd^2(14\ell+5s)&d^2(43\ell+14s)\\
+\bottomrule
+\end{array}
+\]
+Here $s=\max(\ell,u)$ in the first row and $s=u+k\ell$
+in the second.
+\end{theorem}
+
+\begin{corollary}\label{cor:relation}
+For $k=1$ suppose $l t\equiv\pm r\bmod m$ with integers
+$l,r>0$. Put $d=\gcd(l,m)$. Then $S$ fails APN if
+\[
+               m>p d(19l+5r)
+\]
+for the negative sign, or if
+$m>p d(19l+5\max(l,r))$ for the positive sign.
+\end{corollary}
+\begin{proof}
+Apply the theorem with $\ell=l/d$ and $u=r/d$.
+\end{proof}
+
+The pair at residue zero gives a bit at one over the
+degree-$m$ subfield. When $k=1$ this immediately produces
+another carry. The two directions of the theorem use
+different local charts, one near zero and the other at
+infinity. In both we deform a system whose nonzero
+solutions are described by radicals along cycles.
+
+\section{Conjugate arrays}
+
+We recall the construction of~\cite{pairs}. Put
+$J=\Z/(p d)$, $a=A d$ and $\beta=B d$, and use classes
+$C$ in $J$ modulo $d$. Each such class is a cycle under
+addition of $a$. Take $\ell\delta=1+\eta M$ with
+$\delta>0$, $\eta\ge0$. Choose $b\in J$ with
+$u\delta+bM\equiv t\bmod n$ for the positive sign, or
+$u\delta+bM\equiv-t\bmod n$ for the negative sign.
+On arrays over $K=\overline{\F}_2$ with indices
+$0\le i<\ell$, $j\in J$ use
+\[
+             X_{i+\ell,j}=X_{i,j+\eta}^2.
+\]
+The shifts $\D,\T$ increment $i,j$ respectively.
+Four slots are measured from each $(i,j)$ by adding
+the following offsets, according to the sign.
+\begin{align*}
+ +\qquad & (0,0),\quad(0,a),\quad(\ell,\beta-\eta),
+                           \quad(u,b),\\
+ -\qquad & (0,0),\quad(u,b),\quad(u,b+a),
+                           \quad(u+k\ell,b+\beta-k\eta).
+\end{align*}
+The negative sign uses the translation of the positions
+by $-t$. In each row $L_{ij}(X)$ is the product of the
+four specified slots of $X$ plus the product of their
+translates by one. The incidence equations are
+\[
+                        L_{ij}(X)=L_{ij}(Y)
+\]
+in the two arrays. The number of rows is $N=p d\ell$.
+
+It suffices to find a geometric component dominant over
+the $X$-array, preserved by both shifts and lying in
+neither trivial section $Y=X,X+\one$. For the positive
+sign this is Proposition~3 of~\cite{pairs}. The necessary
+nonvanishings at a generic point follow from Lemma~4
+there, which requires only that the last two slots have
+positive first offsets.
+
+For the negative sign apply the same proof with a
+one-slot central block. We give the details affected by
+this replacement. Every diagonal entry
+$\partial L_{ij}(X)/\partial X_{ij}$ now has constant
+term one. Invert these entries, giving a smooth affine
+scheme by the triangular Jacobian. The trivial sections
+are again open and closed. The degree list for the Betti
+bound consists of $2pds$ quadratics for the wrapped slots
+and $2N$ cubics, including the inverse equations. Indeed
+the central derivative is a sum of two triple products
+whose top terms cancel. The bound after removing both
+sections is therefore at most
+\[
+ z^{-N}\left(\frac{3}{1-2z}\right)^{2N}
+      \left(\frac{2}{1-z}\right)^{2pds}
+\]
+for $0<z<1/2$. At $z=1/8$ it is
+$2^{7N}(16/7)^{2pds}<2^{p d(14\ell+5s)/2}$.
+For $p=3$ one may use $z=1/10$, giving
+$(1125/8)^{3d\ell}(20/9)^{6ds}<2^{d(43\ell+14s)/2}$.
+These follow from $(16/7)^5<2^6$, $(1125/8)^6<2^{43}$
+and $(20/9)^{12}<2^{14}$. In either case the bound
+is less than $2^{M/2}$. The trace argument in~\cite{pairs}
+uses $\D^M\T^{-\delta}$ with $\ell$-th power
+$\Fr_M\T^{-1}$, where $\Fr_M$ is $2^M$-power Frobenius.
+It requires $M>\ell$ and $\gcd(M,\ell)=1$. All these
+conditions hold, so the same estimate gives a collision.
+
+\section{The local criterion}
+
+Write $\theta=2^{1/\ell}$, $R=\theta^u$. At either sign
+use arrays $T,U$ that recover $X,Y$ by one of the
+following changes.
+\begin{align*}
+ +\qquad& X=T/(1+T),\qquad Y=(T+U)/(1+T),\\
+ -\qquad& X=1/T,\qquad Y=(1+U)/T .
+\end{align*}
+All changes are coordinatewise. The sections correspond
+to $U=0,\one$ in the first case and $U=0,T$ in the second.
+
+For a field $L$ of characteristic two, let $\mathcal F(L)$
+denote the field of series in $z$ with coefficients in $L$
+and real exponents, with only finitely many terms below
+each real bound. Write $\mathcal O(L)$ for the ring of
+nonnegative valuation. These are complete, since Cauchy
+sequences stabilize below every bound. A series of valuation
+zero is a unit by geometric series. We call reduction modulo
+positive valuation the initial value.
+
+Index the pairs $(i,C)$ by $g$. Choose a representative
+$j_g\in C$ for each. In $\mathcal F(L)$ make the substitutions
+\begin{equation}\label{eq:scale}
+  T_{ij}=z^{\theta^i}x_{ij},\qquad
+  U_{ij}=z^{W\theta^i} h_g+z^{\lambda W\theta^i} V_{ij},
+   \qquad j\in C,\quad V_{i,j_g}=0 .
+\end{equation}
+Here $W>0$, $\lambda>1$, and $W<1$ for the negative
+sign. The free variables are the $N$ entries of $x$ together
+with the $N$ entries of $h,V$, omitting the fixed zeros.
+The change is invertible over the series field. We give
+the precise criterion used in both cases.
+
+\begin{lemma}\label{lem:criterion}
+After~\eqref{eq:scale} and rescaling each equation by a
+power of $z$, suppose the equations are polynomials integral
+for the valuation, with reduction defined over $K$. Suppose
+over independent $x$ the reduced system with all $h_g\ne0$
+is nonempty, finite and irreducible over $K(x)$, and its
+Jacobian in all $2N$ variables has rank $N$ at its generic
+point. Then there is a component with the required
+stability and dominance.
+\end{lemma}
+\begin{proof}
+Take $L$ to be the residue field of that generic point.
+Lift the point to integral series by an invertible Jacobian
+minor. Explicitly freeze the other coordinates at their
+initial values, and use Newton iteration in the minor.
+Positive error valuations at least double, giving a solution
+by completeness.
+
+The lifted arrays give a point outside the two sections
+by the orders in~\eqref{eq:scale}. The $T$ entries are
+algebraically independent over $K$. In fact the terms of
+least weight of a nonzero polynomial give a nonzero
+polynomial in the independent initial values of $x$.
+Thus the point is generic on a geometric component of
+dimension $N$, using the smooth open of Section~1.
+
+We check independence of the lift. Two solutions with the
+same generic reduction over any common coefficient field
+lie on the same component. Interpolate the frozen coordinates
+linearly between their series using an indeterminate $s'$.
+Over the coefficient ring $L[s']$ with the same series
+convention, the initial values are unchanged, so the same
+minor lifts the interpolation by Newton iteration. A series
+with nonzero constant initial value in $L$ remains invertible
+over this ring. The endpoint evaluations are the original
+lifts by uniqueness for the minor. Indeed subtracting two
+solutions with the same frozen coordinates and initial
+values gives a matrix killing their difference, congruent
+to the invertible minor. The interpolation ring after allowing
+series bounded below is a domain, and the denominators in
+the changes to $X,Y$ have invertible leading coefficients.
+Hence the interpolation has irreducible closure over $K$
+containing both endpoints. Each endpoint lies on just one
+component by smoothness.
+
+For the shift $\T$ use the same scale in~\eqref{eq:scale},
+and for $\D$ use the scale with $z$ replaced by
+$z^\theta$. The shifted arrays solve the equations and
+admit the same form with integral coordinates. In a class,
+the leading term of $U$ is common and differences of two
+entries have order at least $\lambda W\theta^i$ in the
+applicable scale. This description survives a change of
+class representative, also at a wrap where entries are
+squared. The new initial values of $x$ are independent and
+those of $h$ nonzero. By irreducibility and finiteness the
+new reduction is another generic point. Consequently the
+map to these new initial values defines a $K$-embedding
+of $L$ into the coefficient field.
+
+Apply that embedding to coefficients of the original lift,
+with the corresponding change of scale. The resulting
+solution has the same reduction as the shifted one and
+retains all algebraic relations over $K$ of the original.
+By independence of the lift the shifted point is therefore
+on the same component as the original point. This proves
+the criterion.
+\end{proof}
+
+\subsection{The permutation of classes}
+
+Write $i+u=i'+g_i\ell$ with $0\le i'<\ell$, put
+$q_i=2^{g_i}$, and define
+\[
+   j'=j+b+g_i\eta,\qquad
+   g'=(i',C+b+g_i\eta)\quad (g=(i,C)).
+\]
+The future slot $(u,b)$ uses the $q_i$-th power at
+$(i',j')$. The map $g\mapsto g'$ is a permutation. On
+every cycle the product of the $q_i$ is greater than one,
+since summing $g_i$ around that cycle gives its length
+times $u/\ell>0$.
+
+We will use equations on a cycle of this permutation of
+the form
+\begin{equation}\label{eq:rad}
+                        h_{g'}^{d_g}=P_g h_g
+\end{equation}
+for nonzero entries, with $d_g$ powers of two whose
+product $D$ is greater than one. They define a finite
+\'etale algebra over $K(x)$ for $P_g\ne0$.
+Indeed, writing $0,\ldots,a'-1$ for the successive
+vertices of the cycle, the algebra is given by
+\begin{equation}\label{eq:rad2}
+      h_0^{D-1}=P_0 P_1^{d_0}P_2^{d_0d_1}\cdots
+                   P_{a'-1}^{d_0\cdots d_{a'-2}} .
+\end{equation}
+The other entries are recovered backwards. We will
+exhibit on each cycle a valuation where the right hand
+side has order one or minus one. This proves irreducibility
+since a root has valuation with denominator $D-1$.
+The variables on distinct cycles are disjoint. An irreducible
+cover over a rational function field over $K$ remains
+irreducible after extending the field of constants, since
+$K$ is algebraically closed. Thus the product of the
+covers on the separate cycles is irreducible.
+
+\section{The positive sign}
+
+Take $k=1$. For $R=4$ one has $u=2\ell$ and
+$t\equiv2\bmod M$. On $\F_{2^M}$ the reduced
+positions give the exponent $1+1+2+4=8$, whose
+derivative is constant. Here $M>1$ by the dimension
+bound. Thus we may assume $R\ne4$.
+
+Set
+\[
+              \lambda=\min(R,4),\qquad
+              W=\frac{3+R}{\lambda-1}.
+\]
+In particular $W>1$. The equations after clearing the
+denominators in the positive chart are
+\[
+           \prod(1+U)+1+\prod(T+U)+\prod T=0.
+\]
+Divide row $(i,j)$ by $z^{\lambda W\theta^i}$.
+In comparing orders below, measure weights in units
+of $\theta^i$.
+
+The first two slots have a common leading increment
+$z^W h_g$ in these units. The third uses the square
+of the increment at $(i,j+\beta)$, in the same class.
+Thus using the common part alone in the first three
+factors of $\prod(1+U)$ gives
+\[
+           (1+z^W h_g)^2(1+z^{2W} h_g^2)=1+z^{4W}h_g^4 .
+\]
+At weight $\lambda W$ the corrections in the first two
+slots supply $V_{ij}+V_{i,j+a}$, and the last slot
+supplies $h_{g'}^{q_i}$ if $\lambda=R$. All products
+with additional increments have larger weight. In the
+other two products the pure $T$ term of weight $4+R$
+cancels. Replacing one of the first two entries adds
+$W-1$, giving weight $\lambda W$. Every other choice
+of replacements has larger weight. This proves integrality
+and gives the reduced equations
+\begin{equation}\label{eq:plus}
+       V_{ij}+V_{i,j+a}+
+       \begin{cases}h_g^4 & R>4,\\ h_{g'}^{q_i}& R<4\end{cases}
+       + h_g(x_{ij}+x_{i,j+a})x_{i,j+\beta}^2 x_{i',j'}^{q_i}=0 .
+\end{equation}
+
+The operator on $V$ in each class, one entry fixed to
+zero, is an isomorphism onto vectors of sum zero.
+Put
+\[
+ P_g=\sum_{j\in C}(x_{ij}+x_{i,j+a})x_{i,j+\beta}^2 x_{i',j'}^{q_i}.
+\]
+This is nonzero by the parity argument of~\cite[Lemma~4]{pairs}.
+Summing~\eqref{eq:plus} determines the condition on $h$.
+Since $p$ is odd, this is exactly
+\begin{equation}\label{eq:plussum}
+      h_g^3=P_g\quad(R>4),\qquad
+      h_{g'}^{q_i}=P_g h_g\quad(R<4),
+\end{equation}
+with all $h_g$ nonzero. The $V$ entries are then determined.
+The Jacobian in $h,V$ is invertible, since in the latter
+case each cycle has some $q_i>1$, leaving just the product
+of the diagonal $P_g$ in its determinant.
+
+If $g'\ne g$, the polynomial $P_g$ is irreducible.
+Indeed the coefficients
+\[
+                  (x_{ij}+x_{i,j+a})x_{i,j+\beta}^2
+\]
+of the distinct future powers have no common factor
+in the current variables. The linear forms are pairwise
+nonassociate since the cycle has length $p\ge3$ odd,
+and the squared variables are distinct. When $q_i=1$
+primitivity proves the assertion. Otherwise divide
+by one coefficient and view the expression as a monic
+polynomial in that future variable over the remaining
+rational function field. Its constant term is not a
+square there. A ratio of two of the coefficients has
+odd order at one of the linear forms, and the distinct
+even powers of the remaining future variables cannot
+cancel this obstruction to being a square. Equivalently
+a partial derivative in a current variable is nonzero.
+Thus the polynomial of degree $q_i$ is irreducible by
+pure inseparability. These irreducibles for different $g$
+are nonassociate. Even on an edge used in opposite directions
+they have degree three in their own variables and power-of-two
+degree in the future variables.
+
+For $R<4$ a fixed class $g'=g$ requires $u=\ell$, so
+$q_i=2$ and $h_g=P_g$ is unique. On a longer cycle use
+\eqref{eq:rad2} with $d_g=q_i$. The order at the first
+irreducible $P_0$ on the cycle is one. This gives
+irreducibility across all the cycles.
+
+For $R>4$ we need the cube classes of the $P_g$ to be
+independent. On any cycle of length greater than one this
+follows by the orders at their distinct irreducible factors.
+For a fixed class $P_g$ is homogeneous of degree $3+q_i$,
+not a multiple of three. It cannot be a cube in the rational
+function field, by total degree, and uses variables disjoint
+from all other cycles. As $K$ contains the cube roots of
+unity, Kummer theory proves irreducibility in this case
+as well. Lemma~\ref{lem:criterion} proves the positive
+assertion.
+
+\section{The negative sign}
+
+Put
+\[
+       \lambda=\begin{cases}4&k=1,\\2&k\ge2,\end{cases}
+       \qquad
+                      W=\frac{R-1}{\lambda R-1}.
+\]
+Thus $0<W<1$ and $1+\lambda R W=R+W$.
+After clearing the negative chart denominators the equation is
+\[
+        1+\prod(1+T)+\prod(1+U)+\prod(1+U+T)=0.
+\]
+Equivalently it is
+\begin{equation}\label{eq:minus}
+  \sum_{\emptyset\ne I\subseteq\{1,2,3,4\}}
+     \left(\prod_{\nu\in I}T_\nu\right)
+      \left(1+\prod_{\nu\notin I}(1+U_\nu)\right)=0 ,
+\end{equation}
+where the subscripts in this display refer to the four
+slots in order. Divide row $(i,j)$ by $z^{(R+W)\theta^i}$
+and again measure weights in units of $\theta^i$.
+
+The two slots following the center have $T$ weight $R$,
+and the last has $T$ weight $2^k R$. Thus sets $I$ of
+size at least two in~\eqref{eq:minus} give only terms of
+larger weight. The second and third singleton sets
+contribute exactly their $T$ entries times the central
+leading increment. The last contributes nothing at weight
+$R+W$.
+
+For the first singleton set put $H=h_{g'}^{q_i}$.
+The other three slots use the same future class because
+$\beta$ is a multiple of $d$. The common parts of the
+increments in their product give
+\[
+            1+(1+z^{RW} H)^2(1+(z^{RW} H)^{2^k}).
+\]
+Its first term is $z^{\lambda RW}H^\lambda$ for both
+choices of $\lambda$. At that weight the two corrections
+from the second and third slots also occur. Consequently
+the rescaled equations are integral, and their reductions,
+after dividing by $x_{ij}$, are
+\begin{align}
+   (V_{i',j'}+V_{i',j'+a})^{q_i}
+               +h_{g'}^{\lambda q_i}+h_g Q_{ij}&=0,
+                                   \label{eq:q}\\
+        Q_{ij}&=\frac{(x_{i',j'}+x_{i',j'+a})^{q_i}}{x_{ij}} .
+                                   \notag
+\end{align}
+Take $P_g=\sum_{j\in C}Q_{ij}$. Since $p$ is odd,
+summing gives
+\begin{equation}\label{eq:minussum}
+              h_{g'}^{\lambda q_i}=P_g h_g .
+\end{equation}
+
+\subsection{Irreducibility of the reduced system}
+
+For a fixed class $g'=g$, the rational function $P_g$
+has a simple pole at each $x_{ij}=0$. Indeed the two
+entries in the corresponding numerator are distinct, so
+that numerator does not vanish identically at this
+coordinate hyperplane. All other terms are regular.
+This gives order minus one in~\eqref{eq:rad2}.
+
+On longer cycles $P_g$ is irreducible in the Laurent
+polynomial ring. It is linear in the reciprocals of
+the current variables and its coefficients, powers of
+the distinct edge sums in the next class, have no
+common factor. Localizing preserves this irreducible
+since it is not a monomial. Also these irreducibles
+for different $g$ are nonassociate. To see this, clear
+the denominator by multiplying by $\prod_{j\in C}x_{ij}$.
+This is the normalized representative with all minimum
+exponents zero. It uses both classes, and exactly $p-1$
+current variables but only one future variable in each
+monomial. Thus even the two orientations of one edge
+give different representatives. The order at the first
+$P_g$ in~\eqref{eq:rad2} is one.
+The system~\eqref{eq:minussum} is therefore irreducible
+on nonzero entries over $K(x)$.
+
+For each $g$ the entries $V$ in its successor $g'$
+are now uniquely determined on geometric points. Indeed
+the required powers of their successive differences in
+\eqref{eq:q} sum to zero. Taking the unique roots gives
+a vector of sum zero, hence a unique solution with the
+chosen entry zero. This is a finite purely inseparable
+extension on reduced fields, so the full initial system
+remains irreducible. We check its Jacobian separately.
+
+\subsection{The missing differentials}
+
+Replace one row per class by its sum
+\eqref{eq:minussum}, and divide the remaining equations
+by the corresponding sum relation using the nonzero
+entries. More explicitly, setting $V'_{ij}=V_{ij}/h_g^\lambda$,
+one can use~\eqref{eq:minussum} and the equations
+\[
+      (V'_{i',j'}+V'_{i',j'+a})^{q_i}
+                     =1+Q_{ij}/P_g
+\]
+with one equation omitted per class. This uses invertible
+changes of coordinates and row operations at the generic
+point. The summed rows have invertible differential in
+$h$, with diagonal $P_g$, while the other equations in
+the new coordinates involve no $h$.
+
+When $q_i=1$ the difference matrix with one row and
+one column omitted is invertible. These rows can thus
+use their own $V'$ columns in $g'$. Each $g'$ occurs
+only once as a successor. When $q_i>1$ all $V'$ derivatives
+vanish. The differentials of the $Q_{ij}$ are then
+\[
+                d Q_{ij}=(Q_{ij}/x_{ij})\,d x_{ij}
+\]
+because each numerator is a proper power, even in a
+class taken to itself. They are independent. Normalizing
+by their sum has rank $p-1$, with image the vectors of
+sum zero, since for a nonzero sum the kernel is just the
+common scaling direction. Thus deleting any one row leaves
+independent differentials. They use only the $x$ entries
+of the current class, disjoint across these classes.
+This proves the requisite rank in all coordinates.
+Lemma~\ref{lem:criterion} supplies the stable component
+and the count in Section~1 finishes the negative assertion,
+proving Theorem~\ref{thm:main}. \hfill$\square$
+
+\small
+\begin{thebibliography}{9}
+\bibitem{pairs}\emph{Paired positions over a subfield},
+companion draft in \path{quartic-lift-pairs/}.
+\end{thebibliography}
+\end{document}

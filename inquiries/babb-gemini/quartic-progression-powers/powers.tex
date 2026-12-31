@@ -1,0 +1,262 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Joint powers in a cyclic trace bound}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Joint powers in a cyclic trace bound}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+{\huge\bfseries\color{ink} Joint powers in a cyclic trace bound\par}
+\vspace{5pt}
+{\large\color{teal} Three auxiliary variables per selected row\par}
+\vspace{7pt}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Mon}{\mathcal M}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\Ql}{\mathbb Q_\lambda}
+\newcommand{\Fl}{\mathbb F_\lambda}
+\newcommand{\proj}{\partial}
+\newcommand{\fst}{\mathsf F}
+\newcommand{\lat}{\mathsf L}
+\newcommand{\om}{\mathsf O}
+\newcommand{\X}{\mathsf X}
+\newcommand{\Y}{\mathsf Y}
+
+In characteristic two, two lower terms in a derivative
+collision can be combined into a single power. We retain
+that power in a lift and use the graph of its root together
+with two graphs for the leading coefficients.
+An extension of the slicing identity of~\cite{slices} treats
+rows with no lower terms left. This includes a sign when an
+equation disappears on a torus stratum.
+
+\begin{theorem}\label{main}
+In each row of the following table, the power with exponent
+$\sum_{i=0}^3 2^{it\bmod n}$ on $\F_{2^n}$ fails to be
+almost perfect nonlinear. This includes the opposite step
+and all translates of the support.
+\[
+\begin{array}{rr}
+\toprule
+ n&t\\\midrule
+ 97&18,37\\
+ 103&16,19\\
+ 107&23\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\section{The collision space and a lift}
+
+Work with $\ell\ge4$, $s\ge1$, $(\ell,s)=1$,
+$n>\ell$, $(n,3s\ell)=1$ and $\ell t\equiv\pm s\bmod n$.
+Write $q=2^n$.
+Over $\overline{\F}_2$ extend each list of length $\ell$ by
+$X_{i+\ell}=X_i^2$. Use simultaneous left shift $D$ and
+$R=D^n$. Let $V$ be given by $f_i(X)=f_i(Y)$ for
+$0\le i<\ell$, where
+\[
+         f_i(X)=\prod_{h=0}^3 X_{i+hs}
+                       +\prod_{h=0}^3(1+X_{i+hs}).
+\]
+This is pure of dimension $\ell$ with at least three geometric
+components preserved by $R$ by~\cite[Proposition 2 and Lemma 3]{prog}.
+Reorder rows and variables by $is\bmod\ell$ and use the
+matrix of lengths
+\[
+   w_{i,i+j\bmod\ell}=2^{\lfloor(i+j)s/\ell\rfloor-\lfloor is/\ell\rfloor}
+   \quad (0\le j\le3),\qquad w_{ij}=0\text{ elsewhere}.
+\]
+Thus $w_{ii}=1$. Write $B_Z$ for the box on side $Z=X,Y$
+whose intervals run from zero to the row lengths,
+suppressing the row index $i$. Let $L_Z$ be its face with
+the first length, that of $Z_i$, set to zero.
+
+In each selected row use $d=w_{i,i+1\bmod\ell}\ge2$,
+a power of two dividing all three positive late lengths.
+Lift the entire row to characteristic zero as
+\begin{equation}\label{model}
+   (aX_i+b)G(X)^d+(cY_i+e)H(Y)^d+k J(X,Y)^d=0
+\end{equation}
+with independent generic coefficients in the following supports.
+The polynomials $G,H$ use the lattice points of $L_X/d,L_Y/d$
+and $J$ uses the union of both lattice sets. In particular
+$J$ is the sum of two separate polynomials. At reduction
+modulo two take $a=c=k=1$, $b=e=0$. For the three late slots
+$U_i=\{i+1,i+2,i+3\}\bmod\ell$, put
+\[
+     U_Z=\prod_{j\in U_i} Z_j^{w_{ij}/d},\qquad
+     V_Z=\prod_{j\in U_i}(1+Z_j^{w_{ij}/d}).
+\]
+Prescribe the residues $G=U_X+V_X$, $H=U_Y+V_Y$,
+$J=V_X+V_Y$. The Frobenius identity then gives the required
+binary row. Lift every unselected row to a generic sum
+of two separate polynomials on $B_X,B_Y$.
+
+Call the lifted intersection $V'$, and let $V'_I$ be its
+section by independent generic $X_j=t_j$ for $j\in I$.
+Set
+\[
+       B=(-1)^\ell\sum_I(-1)^{|I|}\chi_c(V'_I).
+\]
+Here we take compact support Euler characteristics over
+$\mathbb C$.
+
+\begin{lemma}\label{bound}
+If $B^2<q$, the conclusion of Theorem~\ref{main} holds
+at the indicated $n,t$.
+\end{lemma}
+\begin{proof}
+We check applicability of the vertical cuts
+of~\cite[Lemmas 2, 4--6]{vertical}. Write $j$ for the open
+immersion removing the cuts on either geometric fiber, and
+$M(Z,\Lambda)=R\Gamma_c(Z,Rj_*\Lambda)$. For an odd
+coefficient prime $\lambda$, the error from the component
+main term in counting $R$-fixed points on $V$ is at most
+$\sqrt q\dim H^\ell M(V,\Ql)$ by the cited Lemma 5.
+
+For the specialization of the cited Lemma 6 take each
+parameter to its prescribed residue plus twice its own
+indeterminate. Work over the strict henselization at $(2)$
+of the polynomial ring over $\ZZ$ in these indeterminates
+and the cut constants. This gives a flat affine local complete
+intersection. At special points use purity in codimension
+$\ell$ modulo two and permute the uniformizer through the
+regular sequence. For the generic fiber each fixed input
+$(X,Y)$ imposes one nonzero polynomial equation per row on
+the coefficient space, with independent parameters across
+rows. Thus the generic fiber has dimension at most $\ell$
+by the incidence bound, and is a local complete intersection
+of pure dimension $\ell$ by the number of equations and
+nonemptiness from flatness at special points. The universal
+cut parameters can be translated by $X_i$ over this family.
+Consequently commutation of the cut direct image with fiber
+restriction and the perverse specialization argument of
+that lemma give
+\[
+       \dim H^\ell M(V,\Ql)\le\dim H^\ell M(V',\Fl).
+\]
+This part requires no smoothness of $V'$.
+
+For concentration on the generic fiber consider triples
+$(X,Y,Z)$ with the second and third lists differing exactly
+on $U$. They have $2\ell+|U|$ ambient parameters. Every row
+imposes one condition and each row $i\in U$ imposes two.
+For the latter claim in~\eqref{model}, the difference
+between the two evaluations is independent of $a,b,G$
+and is a nonzero polynomial, as is seen from the coefficient
+of $c$ by setting $H=1$. On its zero set the first evaluation
+still gives a nonzero polynomial in $a,b,G$ at every fixed
+choice of the other parameters, by the free term $bG(X)^d$.
+For an unselected row use the free constant and the coefficient
+of $Y_i$. The incidence bound therefore gives
+$\dim(V'\times_{\A^\ell_X}V')\le\ell$. By the cited Lemmas 2
+and 4 the shifted compact direct image to $X$ is perverse
+and $M(V',\Fl)$ is concentrated in degree $\ell$.
+The Kummer description of the generic cuts and comparison
+over $\mathbb C$ identify the last dimension with $B$.
+
+It follows that $\#\Fix(R\mid V)\ge3q-B\sqrt q>2q$.
+For the positive congruence, fixed lists are obtained
+from one entry in $\F_q$ by successive $2^{\ell^{-1}\bmod n}$th
+powers since $D^\ell$ squares and the period divides $n$.
+The first equality is precisely equality of derivatives
+in direction one, all others following by Frobenius. There
+are only $2q$ ordered pairs on the two translation graphs,
+so the power is not almost perfect nonlinear. Negating the
+step translates the support, and translation applies a
+Frobenius power to the output.
+\end{proof}
+
+\input{graph}
+\input{transfer}
+
+
+\section{Two exact checks}
+
+The file \path{cases.csv} encodes the selected indices as
+$\sum_{i\in R}2^i$. Both programs construct the enlarged matrix
+and evaluate every nonzero minor in the indicated search.
+Here are details of the arithmetic.
+
+The generator \path{generate.cpp} uses first-row determinant
+expansion and cost $u_i=\delta^i$ for sufficiently small
+positive $\delta$. Cramer's rule gives the signs from the
+first nonzero cofactors. For an endpoint row $i$ test the
+coefficients of that row in the minor basis at earlier indices,
+in order. Compute these by row replacement. The opposite
+of the first nonzero sign gives the reduced-cost sign.
+If none is nonzero the sign is positive. A changed diagonal
+is handled by subtracting its signed cofactor.
+The sum of absolute determinant expansion terms on any
+minor is at most
+$\prod_i(1+\sum_j\widehat w_{ij})<2^{42}$.
+The largest entry is at most $32$ and the largest $d$ is four.
+Thus the signed determinant and single-assignment calculations
+fit in signed $64$ bits. In particular a local assignment
+has absolute weight at most $4(4!)^3 32^4$ before the row
+multiplier. The generator sums transfer products modulo
+$2^{64}$ using unsigned arithmetic.
+
+The independent \path{verify.py} uses arbitrary precision
+throughout. It appends rows in increasing order, computing
+determinants by last-row expansion. Write $M$ for the largest
+absolute value among all minors of $\widehat W$. The cost
+$u_i=(2M+2)^i$ implements the reverse order. Indeed the
+coefficients of a sign test after clearing the determinant
+are minors by Cramer's rule, including reduced costs by
+row replacement. A diagonal correction adds at most one more
+minor at each power. Thus all coefficients have absolute
+value at most $2M$, and the last nonzero one decides the sign.
+The verifier explicitly forms these cost determinants.
+
+For each local matrix the verifier recomputes the slot weights
+and decomposes the $16$ by $16$ integer array into a sum of
+outer products, checking every entry after reconstruction.
+For each term the cyclic trace factors into the two traces on
+three-bit states. Multiplication in two halves allows repeated
+products to be reused. The program checks the graph integrals
+by exact rational arithmetic on each monomial through degree
+six, the dimension of the largest joint late box. It reproduces
+all five displayed integers below $2^{64}$ and verifies the
+squared inequalities without rounding.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{prog}
+\emph{Four-term progressions in binary APN powers},
+companion draft in \path{quartic-progressions/}.
+\bibitem{vertical}
+\emph{Vertical cuts for four-term progressions},
+companion draft in \path{quartic-vertical/}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+companion draft in \path{quartic-zonotope/}.
+\bibitem{slices}
+\emph{Square coefficients in a cyclic trace bound},
+companion draft in \path{quartic-progression-slices/}.
+\end{thebibliography}
+\end{document}

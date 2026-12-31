@@ -1,0 +1,766 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Three slopes and a fixed rational gap}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Three slopes and a fixed rational gap}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\begin{document}
+{\huge\bfseries\color{ink} Three slopes and a fixed rational gap\par}
+\vspace{5pt}
+{\large\color{teal} A finite reduction for weight-four powers in prime degree\par}
+\vspace{8pt}
+
+Let $n$ be prime and $S$ a four-element subset of $\Z/n$. Use the
+least nonnegative representatives to define
+$d=\sum_{s\in S}2^s$. The power $x^d$ on $\F_{2^n}$ is almost
+perfect nonlinear (APN) if each derivative in a nonzero direction
+has fibers of size at most two. By scaling, this is equivalent to
+\[
+ x^d+(x+1)^d=y^d+(y+1)^d\quad\Longrightarrow\quad y=x
+ \text{ or } y=x+1 .
+\]
+Translating $S$ composes the output with a Frobenius.
+
+\begin{theorem}\label{thm:main}
+Fix integers $D>0$, $b_1,\ldots,b_4$ and $c_1,\ldots,c_4$.
+Suppose there are exactly three different $b_j$ and
+$c_i\ne c_j$ for the pair $i\ne j$ with $b_i=b_j$.
+Put
+\[
+ H=\max(4,D,\max_j b_j-\min_j b_j,\max_j c_j-\min_j c_j),
+ \qquad M=2^{24}H^7 .
+\]
+For every prime $n>M$, if the four positions
+\[
+           S(t)=\{(c_j+b_jt)/D:1\le j\le4\}\pmod n
+\]
+are distinct and give an APN power, then
+$p+qt\equiv0\bmod n$ for some $|p|\le M$ and $1\le q\le M$.
+\end{theorem}
+
+Thus the only possible parameters in large prime dimensions
+are the reductions of a finite list of rational numbers. For
+example this applies to $\{0,t,t+r,2t\}$ and $\{0,t,2t,2t+r\}$
+for any fixed positive rational $r$. We leave the APN decision on the resulting
+fixed templates open here.
+
+We use the geometric construction with separated sites
+from~\cite{lines}. The two positions with equal slope use the
+same label in a system of twisted equations. They can occur at
+different sites or be related by a Frobenius power at one site.
+We vary them while prescribing a rational function of their
+coordinates as a product at two other sites. A degeneration of
+this family gives a torus whose characters control the Jacobian
+on the intersections of the families.
+
+\section{Choosing integer representatives}
+
+Translate by a position of extreme slope that occurs once.
+Replace $t$ by $-t$ if necessary, and absorb the greatest common
+divisor $g$ of the nonzero slope differences into $t$.
+It suffices to work with the resulting parameter, still denoted
+by $t$, since in the conclusion the coefficient of $t$ can be
+multiplied by $g$ and both signs reversed if needed. Use the
+slope itself as an index. We now have
+\[
+ \J=\{0,a,B\},\qquad 0<a<B,\qquad \gcd(a,B)=1,\qquad
+ s_j=(c_j+jt)/D,\qquad c_0=0 .
+\]
+Here $c_j$ are the translated constants, taking the lesser one
+at the repeated slope $d_*\in\{a,B\}$. The positions are
+$s_j$ for $j\in\J$ and $s_{d_*}+r$ with $r$ a fixed positive
+rational with $Dr$ integral.
+
+We have $gB\le H$, $|c_j|\le H$, $rD\le H$ and
+$|c_{d_*}+rD|\le H$. Choose the least prime
+$N>\max(100B,4B^2+10B)$ and put $h=(N-1)/2$.
+By Bertrand's postulate $N+1\le100 B^2$ since $B\ge2$.
+Write
+\[
+        \gamma=\max(-c_a/a,-c_B/B),\qquad
+        V_j(z)=(c_j+jz)/D.
+\]
+We use the open interval $I=(\gamma,\gamma+\Delta)$, as follows.
+\begin{itemize}
+\item If exactly one slope $k>0$ gives the maximum, let $l$
+be the other positive slope. Set
+\[
+       \delta=c_l+l\gamma\ge 1/k,\qquad
+       \Delta=\min\left(1,\frac{\delta}{(N+1)k}\right).
+\]
+Then $V_l(z)>(N+1)V_k(z)>0$ throughout $I$.
+\item If the slopes tie, use $\delta=0$ and $\Delta=1$.
+Then $V_j(z)=j\lambda$ with $\lambda=(z-\gamma)/D>0$.
+\end{itemize}
+
+\begin{lemma}\label{lem:lift}
+For prime $n>M$, except for parameters satisfying the bounded
+relation of Theorem~\ref{thm:main} before normalization, there are integers
+$\ell,U_j$ with $0<\ell<n$, $DN\mid\ell$, $U_0=0$ and
+\[
+ U_j\equiv\ell s_j\pmod n,\qquad U_j\equiv j\pmod N,\qquad
+ U_j/\ell=V_j(z)\quad(j\in\J)
+\]
+for some common $z\in I$. Moreover
+\[
+              14\ell+6\max(U_a,U_B,U_{d_*}+r\ell)<n .
+\]
+All bounds are effective.
+\end{lemma}
+\begin{proof}
+We include the approximation step of~\cite{prime,lines}. Take a
+closed square of positive rational radius in the open region
+\[
+ \begin{gathered}
+ 0<x<1,\qquad y/x\in I,\\
+ 14DNx+6N\max_{j\in\J}
+       \{(c_j+[j=d_*]rD)x+jy\}<1 .
+ \end{gathered}
+\]
+Specifically use center $(x_0,z_0 x_0)$ and radius $\varepsilon$,
+where
+\[
+ z_0=\gamma+\Delta/2,\qquad x_0=\frac{1}{2N(26H+6\delta)},
+ \qquad\varepsilon=\frac{x_0\Delta}{8(1+|\gamma|)} .
+\]
+Indeed $7x_0/8\le x\le9x_0/8$ throughout the square and
+\[
+ \left|\frac yx-z_0\right|
+ \le \frac{(1+|z_0|)\Delta}{7(1+|\gamma|)}
+ < \Delta/2 .
+\]
+For $z\in I$ every $c_j+[j=d_*]rD+jz$ is at most
+$\delta+2H$, so the size expression is at most
+$N(26H+6\delta)x\le9/16$.
+
+Put $m=\lfloor1/\varepsilon\rfloor+1\ge1024$. We have
+\[
+ (26H+6\delta)(1+|\gamma|)/\Delta\le 56(N+1)H^3 .
+\]
+For $\Delta=1$, use $\delta\le H(1+H)$, $26H+6\delta\le14H^2$
+and $|\gamma|\le H$. Otherwise the left side is bounded by
+$(26Hk+6)(k+H)(N+1)$ since $\delta\ge1/k$ and
+$|\gamma|\le H/k$. Thus
+\[
+ gm\le 896gN(N+1)H^3+g\le 8960000 H^7+H<M .
+\]
+In particular $n>\max(m,N,D)$. Suppose there is no nonzero relation
+$p+qt\equiv0\bmod n$ with $|p|,|q|\le m$. Then
+$(u/n,ut/n)\bmod1$, $u\in\Z$, comes within $1/m$ in both
+coordinates of any point of $(\R/\Z)^2$.
+
+Indeed put $\beta=\pi/(m+1)$. Weight both coordinate errors $v$
+by
+\[
+       \left|\sum_{j=1}^m \sin(j\beta)
+                 \exp(2\pi\mathrm i j v)\right|^2 .
+\]
+For the product of these weights and also for its product with
+the cosine of $2\pi$ times either error, the average equals
+the integral since all nonconstant frequencies in the box of
+radius $m$ average to zero. The normalized weighted mean of
+either cosine is $\cos\beta$ by the sine recurrence. Hence
+the weighted mean of the sum of squared sines of $\pi$ times
+the two errors is $2\sin^2(\beta/2)<\sin^2(\pi/m)$, proving
+the approximation.
+
+Choose $J$ with $Jn\equiv-1\bmod N$. Apply the approximation
+to the center of the square shifted by $J/N$ in the second
+coordinate. Thus some
+$(x,y)=(u/n,ut/n-v-J/N)$ lies in the square for integers $u,v$.
+Set $L=Nu$ and $R=N ut-(Nv+J)n$. Then $R\equiv1\bmod N$
+and $R\equiv Lt\bmod n$. The choices
+$\ell=DL$, $U_j=c_jL+jR$ and $z=R/L$ work.
+If there is a nonzero bounded relation then $q\ne0$ since
+$n>m$. Undoing the parameter change gives the required bounds
+by $gm<M$ and we can adjust the signs to make the multiplier positive.
+\end{proof}
+
+\section{An incidence scheme}
+
+Use the representatives just constructed. Set
+\[
+       F=r\ell,\qquad
+       \E=\{0,U_a,U_B,U_{d_*}+F\},\qquad s=\max\E .
+\]
+In particular $F$ is a positive integer divisible by $N$.
+Work over $K=\overline{\F}_2$. For each list of $\ell$ entries
+use the convention $x_{i+\ell}=x_i^2$ and let $\D$ shift all
+lists by one to the left with this wrap. Thus $\D^\ell=\Fr_1$,
+the coordinatewise square. Negative indices are interpreted on
+geometric points by unique square roots.
+
+\begin{proposition}\label{prop:size}
+On two lists $x,y$ define
+\[
+ L_i(x)=\prod_{u\in\E}x_{i+u}+\prod_{u\in\E}(1+x_{i+u}),\quad
+ H_i(x)=\prod_{u\in\E\setminus\{0\}}x_{i+u}+
+         \prod_{u\in\E\setminus\{0\}}(1+x_{i+u}) .
+\]
+Suppose the $\ell$ equations $L_i(x)=L_i(y)$ have a geometric
+irreducible component preserved by $\D$ on which the $H_i(x)$
+are generically nonzero, and neither $y=x$ nor $y=x+\one$ holds
+identically. Then $S(t)$ is not APN.
+\end{proposition}
+\begin{proof}
+This is the counting step of~\cite{prime}. Invert all $H_i(x)$,
+giving a smooth scheme $Y$ of pure dimension $\ell$ by the
+upper triangular Jacobian in $x$. Indeed each wrapped entry has
+zero derivative. The projection to $y$ is \'etale, so the two
+trivial sections over the open $\prod_i H_i(y)\ne0$ are open
+and closed in $Y$, being closed graphs there and in $Y$.
+Write $Y'$ for their complement.
+
+Append $s$ coordinates to each list by $2s$ squaring equations.
+In the extended lists the rows have degrees at most three after
+cancellation, and each $H_i$ has degree at most two. Adjoining
+one inverse variable per $H_i$ costs another $\ell$ cubics.
+The complete intersection bound of Wan and Zhang
+\cite[Theorem~4.2.1(ii)]{wan} gives the total compactly supported
+Betti number at an odd coefficient prime as
+\[
+ B_c(Y)\le[\ell\text{ odd}]+4^s9^\ell
+ \sum_{\substack{0\le j\le\ell\\ j\equiv\ell\bmod2}}
+ [z^j](1-z)^{-2s}(1-2z)^{-2\ell}.
+\]
+Indeed with $c=2s+2\ell$ and degree bounds $d_i$ as above the
+individual bound in degree $2\ell-j$ is
+\[
+ (\textstyle\prod_i d_i)[z^j](1-z)^{c+j}
+   \prod_i(1-d_i z)^{-1}-[j>0](-1)^j .
+\]
+Extracting $1-z$ in each denominator and expanding in $z/(1-z)$
+gives alternating sums whose sum over $j$ leaves the indicated
+parity. The two removed sections are nonempty. Evaluating the
+positive series at $z=1/6$ gives
+\[
+       B_c(Y')\le B_c(Y)-1\le(243/2)^\ell(144/25)^s
+          <2^{(14\ell+6s)/2}<2^{n/2}.
+\]
+
+For clarity, the twisted count of~\cite{prime,templates,cheng}
+applies as follows. For every $d\ge1$, the fixed-point count of
+$\D^{nd}$ is the alternating compactly supported trace. To see
+this, close the graph of $(1,\D,\ldots,\D^{\ell-1})$ in a product
+of projective compactifications over $\F_2$. The cyclic shift
+appending the square of the first factor extends $\D$ and has
+$\ell$th power $\Fr_1$. The graph open and its complement are thus
+preserved in both directions. The fixed points are finite and
+$\D^{nd}$ contains a factor $\Fr_1$ since $n>\ell$. At every
+fixed point the maximal ideal maps into its square. The contracting
+local term theorem of~\cite[Theorem~2.1.3]{varsh} for the
+constant sheaf extended by zero gives contribution one on the
+open and zero at the boundary.
+
+In degree $2\ell$ the trace is $2^{nd}$ times the number of
+components fixed by $\D^{nd}$. Indeed on the top lines of these
+components the generic degree is $2^{nd}$ by taking the $\ell$th
+power. There is at least one fixed component. In lower degrees
+the signed power sums of eigenvalues of $\D^n$ are integers,
+so the signed multiplicities are Galois invariant by the
+Vandermonde matrix on distinct nonzero eigenvalues. For an
+eigenvalue in degree $i<2\ell$ its $\ell$th power is a Frobenius
+eigenvalue. Thus all conjugates have modulus
+$\rho=2^{nH/(2\ell)}$ with an integer $0\le H\le i$ by
+\cite{deligne}. Its monic minimal polynomial $P(X)=\sum_{j=0}^b p_j X^j$
+satisfies $X^bP(\rho^2/X)=p_0 P(X)$ by complex conjugation.
+Hence $p_j\ne0$ implies $\rho^{2j}\in\Q$, or $\ell\mid nHj$.
+A nonzero sum of conjugates requires this for $j=b,b-1$, so
+$\ell\mid H$ since $n$ is prime and $n>\ell$. All surviving
+lower weights are at most $\ell$. Consequently
+\[
+       \#\Fix(\D^n\mid Y')\ge 2^n-B_c(Y')2^{n/2}>0 .
+\]
+A fixed point has entries in $\F_{2^n}$. There $\D$ acts by
+$\Fr_1^k$ for $k\ell\equiv1\bmod n$. Thus each list is
+determined by its first entry and the row at zero gives a derivative
+collision outside translation.
+\end{proof}
+
+We seek the component in the chart
+\[
+ P_i=(1,Z_i,1+W_i,Z_i+W_i)
+\]
+with the wrap convention on $Z,W$. Let $\V$ be the scheme given
+by the equations
+\begin{equation}\label{eq:row}
+       \sum_{m=1}^4\prod_{u\in\E}P_{i+u,m}=0
+                  \qquad(0\le i<\ell).
+\end{equation}
+When every $Z_i\ne1$, division by $1+Z_i$ gives the chart
+$(x_i,1+x_i,y_i,1+y_i)$ with $x_i\ne0$. The two charts are
+isomorphic on these opens, compatibly with $\D$.
+Under this identification the two trivial
+conditions are $W=0$ and $W=\one+Z$ respectively.
+
+\section{Deforming a repeated coordinate}
+
+Call the residue of a site modulo $N$ its label. A row at label
+$i$ uses three distinct labels $i,i+a,i+B$. Let $\cA$ consist
+of a single label or two at circular distance greater than $6B$.
+Call all sites of these labels active. A row meets at most one
+active label. Set $W=0$ at inactive sites and require all $Z$
+to be nonzero. At each active site $u$ let $W_u$ be free
+and nonzero, subject to the open conditions below.
+Put
+\[
+    \E_j=\{b\in\E:b\equiv j\bmod N\},\qquad
+    C_{u,j}=\prod_{b\in\E\setminus\E_j} Z_{u+b-U_j}.
+\]
+For the repeated label define
+\[
+ \begin{aligned}
+    A_u&=W_u+W_{u+F}+W_uW_{u+F},\\
+    B_u&=Z_u W_{u+F}+Z_{u+F}W_u+W_uW_{u+F}.
+ \end{aligned}
+\]
+Both are generically nonzero, even when $F$ is a multiple of
+$\ell$, since then the upper occurrence is a strictly positive
+Frobenius power. Work on the open where $A_uB_u\ne0$.
+Define $\Sfam_\cA$ by imposing at each active $u$
+\begin{equation}\label{eq:C}
+  C_{u,j}=1\quad(j\ne d_*),\qquad
+  C_{u,d_*}=A_u/B_u .
+\end{equation}
+We clear negative Frobenius powers by raising whole equations to
+suitable powers of two and work with the resulting reduced spaces.
+
+\begin{lemma}\label{lem:family}
+The family $\Sfam_\cA$ is irreducible and contained in $\V$.
+The variables $Z_u,W_u$ at active sites are free on the stated
+open. The shift $\D$ takes $\Sfam_\cA$ to $\Sfam_{\cA-1}$.
+\end{lemma}
+\begin{proof}
+A row without an active site holds identically. If $u$ occurs
+at offset $U_j$, take the row with initial index $u-U_j$,
+using Frobenius powers or roots to obtain this lift. For
+$j\ne d_*$ the equation is $W_u(1+C_{u,j})=0$. For $j=d_*$
+its left side is $A_u+B_u C_{u,d_*}$ by direct expansion.
+This proves containment.
+
+To solve the equations at a label $d\in\cA$, first solve
+$C_{u,0}=1$ for the positive offset that occurs once.
+Next solve the equations at $j=a,B$ in that order for
+$Z_{u-U_a},Z_{u-U_B}$. Their other factors have labels
+$d+B-a$ and $d+a-B$ respectively and are already known.
+Every solved variable occurs with exponent one up to a
+Frobenius power. For each given offset, translation bijects
+the two corresponding label classes, so all the equations at
+a given step solve distinct variables. The label windows
+$[d-B,d+B]$ are disjoint. This parametrizes the solution set
+by free variables, allowing only Frobenius roots in the inverse
+to the projection. More explicitly, each step adjoining a root
+of $X^{2^j}=f$ over the parameter space is a universal
+homeomorphism on reductions. This proves irreducibility.
+The shift assertion follows by shifting these conditions and
+using that squaring permutes geometric points.
+\end{proof}
+
+\subsection{Specialization to a torus}
+
+We allow a whole class of active sites to specialize to $W=0$,
+using the following three conditions in place of~\eqref{eq:C}
+at each site $u$ of that class.
+\begin{equation}\label{eq:M}
+         M_{u,j}:=\prod_{b\in\E\setminus\{U_j\}}Z_{u+b-U_j}=1
+               \qquad(j\in\J).
+\end{equation}
+Only the equation at $j=d_*$ changes, to
+$C_{u,d_*}Z_{u+F}=1$. We use $C_{u,j}$ and $M_{u,j}$ also
+for inactive sites by the same formulas.
+
+\begin{lemma}\label{lem:limit}
+The specialization on any subset of the active labels is
+irreducible and contained in the closure of $\Sfam_\cA$.
+The same statement holds for a further specialization on
+the remaining labels.
+\end{lemma}
+\begin{proof}
+The parametrization of Lemma~\ref{lem:family} still applies.
+At sites $0\le u<\ell$ in the classes to be specialized, put
+$W_u=\varepsilon^{\ell+u}$, leaving all free $Z$ variables
+and the other free $W$ variables generic. Then $W_{u+F}$ has
+strictly higher order in $\varepsilon$ than $W_u$. Indeed
+without a wrap the exponent increases by $F$, and with a wrap
+it is at least $2\ell$. It follows that $A_u/B_u$ has limit
+$1/Z_{u+F}$. Every solved $Z$ therefore has nonzero finite
+limit by the successive formulas. Frobenius roots used in
+solving require at most a finite extension by roots of
+$\varepsilon$ over an algebraically closed coefficient field.
+Thus the generic point of the indicated specialization lies
+in the closure. The argument applies one class at a time.
+\end{proof}
+
+When all active labels specialize we obtain an irreducible
+torus $T_\cA$. By Smith normal form a monomial is identically
+one there exactly when its character vector is in the rational
+span of the constraint vectors. Indeed diagonalizing the exponent
+matrix leaves only one-variable power equations and free variables,
+and the reduced solution set is connected and contains the identity.
+This argument allows inseparable powers and, on clearing denominators,
+Frobenius roots.
+
+\begin{lemma}\label{lem:tri}
+Lift labels to integers on windows containing the constraint
+supports without wrapping. For each active label $d$ the least
+labels in the three vectors in \eqref{eq:M} are
+$d-B,d-a,d+a$. A variable not at one of these least labels is
+transcendental over the field of all variables of strictly
+later labels on the torus, also after taking perfect closures.
+\end{lemma}
+\begin{proof}
+At a given least label the starting variables of the equations
+are distinct by the translation bijection of Lemma~\ref{lem:family},
+except that when $a=d_*$ each row at $j=0$ has \emph{two}
+occurrences of that label. This block of character vectors is
+still invertible over $\Q$. In fact, index its rows by the
+site $i=u+U_a\bmod\ell$ and rescale to account for the wrap
+at $u+U_a$. Each row is now
+\[
+            \mathbf e_i+2^{\lfloor(i+F)/\ell\rfloor}
+                         \mathbf e_{(i+F)\bmod\ell}.
+\]
+On a cycle of length $L$ for the permutation $i\mapsto i+F$,
+the product of the weights is $2^{LF/\ell}>1$. A vector in
+the kernel must vanish there by iteration. This includes cycles
+of length one.
+
+Thus in any nonzero combination the earliest
+such variables cannot cancel. In particular no nonzero power
+of the specified variable can be a monomial in later variables
+on the torus. This proves the claim since distinct characters
+are linearly independent and the function field of a torus is a
+field of fractions of a Laurent polynomial ring.
+\end{proof}
+
+\begin{lemma}\label{lem:off}
+For every inactive $u$ and each $j\in\J$, the character $M_{u,j}$
+is not identically one on $T_\cA$.
+\end{lemma}
+\begin{proof}
+Suppose its vector is in the rational span. Its support has
+label span at most $B$, so it meets at most one active window
+$[d-B,d+B]$. It must lie entirely in such a window.
+Center the labels at $d$ and let $e\ne0$ denote the label
+of $u$ relative to $d$. Use the local lift of these labels, so
+the offsets are ordinary integer shifts. In particular a site
+of the proposed vector at offset $U_k-U_j$ has relative label
+$e+k-j$.
+
+As in~\cite{lines}, map the basis vector of each site $0\le i<\ell$
+to $2^{i/\ell}X^{\operatorname{label}(i)-d}$ in a real Laurent
+polynomial ring. This acts on rational exponent vectors.
+A wrap of a site from $i$ to $i+q\ell$ multiplies its exponent
+by $2^q$, exactly the required change of the real coefficient.
+Put $w_j=2^{U_j/\ell}$,
+$A=w_a(1+[a=d_*]2^r)$, $C=w_B(1+[B=d_*]2^r)$ and
+\[
+       G(X)=1+A X^a+C X^B .
+\]
+The images of the constraint vectors in the window are scalar
+multiples of $F_j=X^{-j}G-w_j$. Thus $X^e F_j$ belongs to
+the span of the $F_k$. Modulo $G$ this says $X^e$ is a nonzero
+scalar, since $w_j>0$ and $G(0)=1$. It follows that $G$
+divides $X^{|e|}-L$ for some $L\ne0$. In particular $|e|>B$.
+
+For $j=a$ or $j=B=d_*$ the support condition
+$e-j,e+B-j\in[-B,B]$ is already impossible. For $j=0$ it gives
+$-B-a\le e\le0$. The quotient
+of $X^{|e|}-L$ by $G$ has degree in $[1,a]$ and its coefficients
+of degrees one through $a-1$ vanish by the gap in $G$.
+Therefore it is a scalar multiple of $1-AX^a$. Its product with
+$G$ forces $B=2a$ and $C=A^2$. The remaining case $j=B$ with
+$d_*\ne B$ follows by reversal, replacing $X$ by $X^{-1}$
+and $G$ by $X^B G(X^{-1})/C$. The first positive exponent is
+then $B-a$, and the same argument gives $B=2a$ and
+$1/C=(A/C)^2$.
+
+But $C=A^2$ would give $1+2^r=2^q$ for a rational $q$,
+by taking a positive square root if $a=d_*$. This is impossible
+for positive rational $r$. Take a common denominator $d$ of
+$r,q$. The powers $1,2^{1/d},\ldots,2^{(d-1)/d}$ are linearly
+independent over $\Q$ by Eisenstein's criterion for $X^d-2$.
+Grouping the three terms by fractional part forces $r,q$
+to be integers. Then $1+2^r$ is an odd integer greater than one.
+This proves the assertion.
+\end{proof}
+
+\section{The Jacobian}
+
+We recall how to retain prescribed derivatives in positive
+characteristic~\cite{lines}. Assign nonnegative real numbers
+$\varphi_i$ depending only on the label and satisfying
+\begin{equation}\label{eq:height}
+          \varphi_i\le V_j+\varphi_{i+U_j}\qquad(j\in\J),
+\end{equation}
+where $V_j=U_j/\ell$. Call an occurrence tight if equality holds.
+In particular all central occurrences at $j=0$ are tight. The
+inequality is strict at the additional offset $U_{d_*}+F$,
+which costs $V_{d_*}+r$ and has the same label as $U_{d_*}$.
+Put $p_i=\lfloor i/\ell+\varphi_i\rfloor$ and substitute
+$2^{p_i}$th powers of new variables for $Z_i,W_i$. Take the
+common $2^{p_i}$th root of row $i$ in~\eqref{eq:row}.
+The new equations are polynomials. At $i+b=k+q\ell$ with
+$b\in\E$ and $0\le k<\ell$, the Frobenius exponent is now
+$p_k+q-p_i\ge0$.
+Tight occurrences have exponent zero. The operation preserves
+the underlying geometric space up to a universal homeomorphism.
+Thus full row rank in the new scheme proves uniqueness of the
+component through the point in the original scheme.
+
+We may prove full row rank using just tight entries. Indeed
+an entry with nonzero derivative must have Frobenius exponent
+zero. In this case the fractional part of $k/\ell+\varphi_k$
+is at least that of $i/\ell+\varphi_i$, with equality exactly
+for a tight occurrence. In a square minor admitting a matching
+of tight entries, the sums of column and row fractional parts
+are equal. Hence every nonzero determinant term uses only
+tight entries.
+
+For a row in which all $W$ vanish the only derivatives are
+in $W$ columns. At a tight occurrence $j$ the entry is
+\begin{equation}\label{eq:entry}
+    1+(M_{i+U_j,j})^{2^{-p_i}}
+      =1+\frac{\prod_{b\in\E}\widetilde Z_{i,b}}
+                   {\widetilde Z_{i,U_j}},\qquad
+    \widetilde Z_{i,b}=(Z_{i+b})^{2^{-p_i}} .
+\end{equation}
+Indeed the tight variable has exponent one in that occurrence.
+Even if the additional offset uses the same variable, its
+Frobenius exponent then exceeds zero, so its differential
+vanishes. If a row meets an active label with all its $W$
+nonzero, the $Z$ derivative at a tight occurrence of any other
+label is nonzero under~\eqref{eq:C}. This follows from the
+factorizations in Lemma~\ref{lem:family}. After extracting the
+row root the coefficient of the remaining product is a Frobenius
+power or root of $W_u$ or $B_u$, and the other factors are units.
+
+Let $m\in\{a,B\}$ give the smaller $V_m$. For the generic
+point of $\Sfam_\cA$ take $\varphi_i=V_m$ at active labels and
+zero elsewhere. The only tight positive steps are from active
+labels by $m$. For rows meeting an active site $u$, use their own
+central $Z$ columns, except that the row centered at $u$ uses
+the $Z$ column at $u+U_m$. All these columns are distinct and
+give a triangular minor by the labels. Every other row uses its
+central $W$ column. Its nonvanishing follows by specialization
+to $T_\cA$ and Lemma~\ref{lem:off}. This proves full row rank
+in the transformed system. Consequently each $\Sfam_\cA$ lies
+on a unique geometric component.
+
+\subsection{The two intersections}
+
+Take labels $v,w$ at distance $h$ and put $\cA=\{v,w\}$.
+Specialize the class $v$ by Lemma~\ref{lem:limit}, keeping
+generic nonzero $W$ at label $w$. This family $I(v,w)$ is
+contained in the closure of $\Sfam_\cA$ and in $\Sfam_{\{w\}}$.
+We prove uniqueness of the geometric component at the generic
+point of this intersection.
+
+Rows containing a site of label $w$ will have a full-rank
+minor in $Z$ columns. All remaining rows have only $W$ entries.
+Among the latter rows precisely those at label $v$ have zero
+central entry at a generic point. Indeed \eqref{eq:M} holds at
+$v$, and for all other centers specialize also the remaining
+$W$ to zero and use Lemma~\ref{lem:off}. We shall prove
+nonvanishing of a minor of this entire $W$ block on $T_\cA$.
+This suffices at the generic point of $I(v,w)$, by its
+irreducibility and the presence of this specialization in its
+closure. The $Z$ minor need only be nonzero at the generic
+point.
+
+\section{Connecting the two classes}
+
+\subsection{A unique first slope}
+
+In the first case of the lift construction, take steps by $k=m$
+starting at $v$ until the first label $R$ of a row meeting $w$.
+Such a row occurs no later than $w-k$ in the cyclic walk, since
+$k$ generates $\Z/N$ and $v$ is separated from $w$.
+Neither $w$ nor $w+k$ occurs on the walk up to $R$.
+Assign $\varphi$ equal to $V_k$ times the number of remaining
+steps to $R$ on the walk. Give $w$ the value $V_k$ and put
+zero elsewhere. This satisfies~\eqref{eq:height}, since the
+other positive step costs more than $(N+1)V_k$.
+The only tight positive occurrences are the walk steps and the
+step from $w$ to $w+k$.
+
+The $Z$ pivots for rows meeting $w$ are as before. For the
+$W$ block, each physical site at $v$ gives a path to label
+$R$ by successive increments $U_k$. These paths are disjoint
+and exhaust the classes along the walk. Each row along a path
+except the terminal row uses the $W$ column of the next site.
+The entry~\eqref{eq:entry} is nonzero by Lemma~\ref{lem:off}
+since the next label is neither $v$ nor $w$. The chosen columns
+give a triangular minor with nonzero diagonal. Every other row
+of the block uses its own $W$ column.
+
+\subsection{Equal ratios}
+
+Suppose $V_a=a\lambda$ and $V_B=B\lambda$. Use labels relative
+to $v$ so that $v=0$ and $w=h$ or $N-h$. Take the terminal
+label $R=w-B$ and assign
+\[
+       \varphi=\lambda(R-i)\quad\text{at labels }0\le i\le R,
+       \qquad \varphi=V_a\quad\text{at }w,
+\]
+with zero elsewhere. Then~\eqref{eq:height} holds. In the
+interval the tight positive steps are precisely $j=a,B$ with
+$i+j\le R$. Outside it only the step from $w$ to $w+a$ is
+tight among the positive steps. Again rows meeting $w$ have
+independent $Z$ pivots. These rows start at $R,w-a,w$.
+
+For the $W$ block use the central columns except that those at
+$v=0$ are replaced by the terminal columns at $R$. Rows outside
+$[0,R]$ in this block have only their central entry.
+Put $d=\ell\lambda$. This is an integer, and $d\equiv1\bmod N$,
+by B\'ezout applied to $a,B$ and the relations
+$U_j=jd\equiv j\bmod N$. For each physical site $u$ of label
+zero, take the list of sites $u+id\bmod\ell$ for $0\le i\le R$.
+These lists are disjoint and exhaust the indicated classes.
+Every tight step in this interval remains in its own list.
+
+Work in the perfect closure of the function field of $T_\cA$.
+For one list put
+\[
+ \begin{aligned}
+   Z_i^*&=(Z_{u+id})^{2^{-p_u}},&
+   Z_i^+&=(Z_{u+id+F})^{2^{-p_u}} &&(0\le i\le w),\\
+   P_i&=Z_{i+a}^* Z_{i+B}^* Z_{i+d_*}^+ &&&&(0\le i<R).
+ \end{aligned}
+\]
+For $0\le i\le R$,
+$\lfloor(u+id)/\ell+\lambda(R-i)\rfloor=p_u$, so these
+lifts give exactly the entries in~\eqref{eq:entry}, including
+when a factor at a later label is outside the interval.
+The homogeneous linear system on the chosen $W$ columns has
+unknowns at labels $1,\ldots,R$ and rows at $0,\ldots,R-1$.
+Set $F_R=1$. Solving backwards for the coefficients of the last
+unknown gives
+\begin{equation}\label{eq:rec}
+  (1+P_i)F_i=
+  \sum_{\substack{j\in\{a,B\}\\i+j\le R}}
+       \big(1+Z_i^*P_i/Z_{i+j}^*\big) F_{i+j}
+                      \qquad (0<i<R).
+\end{equation}
+All $1+P_i$ here are nonzero by Lemma~\ref{lem:off}. The row
+at zero has $P_0=1$. We need to show that the right side
+of~\eqref{eq:rec} at $i=0$ is nonzero.
+
+For $a<i<R$, the variable $Z_i^*$ is transcendental over
+the later symbols by Lemma~\ref{lem:tri}. Indeed the only
+least labels in the two constraint windows are
+$-B,-a,a$ and $R,w-a,w+a$. The same independence holds for
+$Z_0^*$. If the right side at such an $i$ vanishes, then
+the constant and linear coefficients in $Z_i^*$ give
+\[
+       \sum_j F_{i+j}=0,\qquad
+       \sum_j F_{i+j}/Z_{i+j}^*=0 ,
+\]
+over the same successors. Hence every successor coefficient
+is zero. With two successors this uses $Z_{i+a}^*\ne Z_{i+B}^*$
+since the earlier is transcendental over the later.
+At $i=0$ distinctness also holds. Here
+$Z_a^* Z_B^* Z_{d_*}^+=1$ and all the $Z$ variables of the
+repeated label $d_*$ are free parameters by the construction
+of the torus. Equality $Z_a^*=Z_B^*$ would give
+$(Z_{d_*}^*)^2 Z_{d_*}^+=1$, a nontrivial monomial condition
+on those free parameters, even if both factors use the same site.
+
+Finally $R-B=w-2B$ is a nonnegative sum of steps $a,B$.
+Indeed the numbers $0,a,\ldots,(B-1)a$ represent all residues
+modulo $B$ and $w-2B>(B-1)a$ by the choice of $N$.
+If the row at zero gave zero, then $F_B=0$ and the same
+argument along a path from $B$ to $R$ would give $F_R=0$,
+a contradiction. This proves invertibility for every list
+and hence full row rank at the intersection.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The two arguments apply in either direction, so both $I(v,w)$
+and $I(w,v)$ have a unique component at their generic points.
+Thus the components containing $\Sfam_{\{v\}}$ and
+$\Sfam_{\{w\}}$ coincide with the one containing
+$\Sfam_{\{v,w\}}$. As $w-v$ generates $\Z/N$, shifting the
+labels shows that every singleton gives this same component,
+which is therefore preserved by $\D$.
+
+It remains to check the open conditions of Proposition~\ref{prop:size}.
+At a singleton there are sites away from all constraints with
+$Z_i$ free, and rows for which
+$1+\prod_{b\in\E\setminus\{0\}}Z_{i+b}$ is generically nonzero by
+Lemma~\ref{lem:off}. By shift stability and irreducibility,
+all $Z_i\ne1$ and all these inequalities hold simultaneously
+on a nonempty open. In the original chart the latter expressions
+give $H_i(x)$ up to nonzero factors. At an active site $W_i$
+is free with $Z_i$, so neither trivial condition holds identically.
+Taking the component closure after changing charts gives exactly
+the component in Proposition~\ref{prop:size}. This proves the
+theorem by Lemma~\ref{lem:lift}.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{lines}
+\emph{Weight four with four distinct slopes}, companion draft,
+\texttt{quartic-lines/lines.tex}. See the separated-site families,
+Jacobian minors and transfer calculation.
+\bibitem{prime}
+\emph{Short relations for weight-four APN powers}, companion
+draft, \texttt{quartic-prime/prime.tex}. See the counting part of
+the circular gap criterion and the torus approximation lemma.
+\bibitem{templates}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}
+{Fractional Frobenius exponents}, research draft.
+\bibitem{cheng}
+K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}
+{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$},
+arXiv:2612.01066v1 (2026).
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{varsh}
+Y. Varshavsky,
+\href{https://arxiv.org/abs/math/0505564}
+{Lefschetz--Verdier trace formula and a generalization of a theorem
+of Fujiwara}, \emph{Geometric and Functional Analysis} 17 (2007).
+\bibitem{deligne}
+P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\end{thebibliography}
+\end{document}

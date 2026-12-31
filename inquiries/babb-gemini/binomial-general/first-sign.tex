@@ -1,0 +1,129 @@
+\section{Boundary characters when the first coefficient is positive}
+
+Here $a=r,\ b=-m$. We construct the character of
+Lemma~\ref{lem:edge}, with one family handled by a known theorem.
+
+\subsection{Poles for \texorpdfstring{$r<2m$}{r below twice m}}
+
+At $x=0$, $z=z_0$ with $(z_0+1)^{-m}=\alpha$ the level has
+\[
+ z=z_0+(z_0+1)x+O(x^2),\qquad
+ B^{-1/m}=z_0^{-r/m}x^2
+ \left(1+\frac{z_0+1}{z_0}x+O(x^2)\right).
+\]
+Any of the $m$ choices of the leading root is allowed.
+Over this tame extension the $m$ quadratic characters have
+leading pole order one and coefficients $E$ satisfying
+\[
+ E^m=\alpha^2 z_0^{2m-r}.
+\]
+For different $z_0$ these powers are different. Indeed the
+points have the form $1+\zeta u$ for a common transcendental
+$u$ and $\zeta\in\mu_m$. A constant ratio would force the
+two affine polynomials to coincide. The copies at translated
+points are identical.
+
+The possible poles through $(0,0)$ have odd indices. The only
+other poles could be at double infinity if $2t^2>m^2$.
+On $Y$ these have odd index $H=(2t^2-m^2)/g$.
+Over $Y$ the local quadratic extension to $X$ is given by
+$x^2+x$, a function on $Y$ with pole order $m/g$ since
+$x$ has this pole order on $X$. This is odd, so the
+Artin--Schreier character has leading pole order $m/g$ there.
+After a common tame base change of degree $L$ divisible by
+$m,H$ and all odd indices, this gives order $mL/(gH)$ versus
+$L/m$ for our selected characters. Equality would force $t=m$.
+Thus the selected character has precisely the two copies
+required by Lemma~\ref{lem:edge}.
+
+\subsection{The fiber over one for \texorpdfstring{$r>2m$}{r above twice m}}
+
+Use a branch at $(0,0)$ and put $M=m/d$, $S=r/d$, $j=S-2M>0$.
+With $x=T^M$ and $z=\lambda T^S+\cdots$ the parameter satisfies
+\[
+ (B-1)^{1/M}=T^2\big(U(T^2)+\lambda T^j+O(T^{j+1})\big)
+ \quad\text{for one choice of the root,}\qquad U(0)=1.
+\]
+Here $x^{-2m}z^r$ has order $(r^2-2m^2)/d>S$,
+and $(1+x)^{-2m}$ contributes only even powers.
+The characters have leading term of order $j$. The possible
+coefficients from one branch are $\zeta^j\lambda^{-2}$
+for $\zeta\in\mu_M$. Since $\gcd(j,M)=1$, the $M$ choices
+are distinct. The $d$ branches are indexed by $\lambda$
+modulo $\mu_M$ and $m$ is odd, so the $m$ characters are
+all distinct, each occurring again at its translate.
+
+For $r>2m+1$ there is no other boundary point over one.
+In the parametrization of Section~\ref{sec:one} one has $P>R$,
+$\delta=rP-mR>R$. Hence $B_0$ is nonconstant except possibly
+if $Q=1$ and $A_0$ is constant, the latter requiring $p=R=1$
+and $c=1$, impossible when $Q=1$. The only possible interior
+ramification over one comes from $\cc_1$ with $p=R=1,\ c=1$,
+so $P=Q>1$, $r=2Qm+1$ and $d=1$. Here $B_0$ is separable in
+$T$ and $A_0=1$. The local computation in
+Section~\ref{sec:characters} below gives index and different two.
+Indeed its numerator factor $1+u^{2b-2}v^a$ has nonzero
+parameter exponent $2(\delta-R)$.
+These quadratic characters lift to leading order $M=m$,
+distinct from $j=r-2m>m$.
+
+Now suppose $r=2m+1$. Put $k_0=2^{v_2(m+1)}$.
+First assume $k_0<m+1$. In~\eqref{eq:principal} the branch
+$w\sim s$ satisfies $\ord_s(w-s)=k_0$, by evaluating the
+first equation after dividing by $s^m$ at $w=s$ and using
+the simple derivative in $w$. Also
+\[
+ B=(w/s)^{2m}\big(1+O(s^{2k_0-1})\big).
+\]
+Indeed $(1+w)^{2m}+(1+s)^{2m}$ has order $2k_0$.
+It follows that the index over one on $X$ is $2k_0-2$.
+The only interior critical component over one is the diagonal
+$x=z$ on $\cc_1$, given by $c=1$. For $c=1$ on $\cc_0$
+the first coordinate is constant one, and every other class
+has nonconstant $A_0,B_0$ by differentiation. On the diagonal
+$A=(x+1)^{m+1}+x^{m+1}$ has inseparable degree $k_0$,
+since $(m+1)/k_0$ is odd and greater than one.
+Also $B-1$ has order two in $x+z$ along the diagonal,
+with leading coefficient $1/(x(x+1))$ by expanding
+\[
+ B=(z+1)\left(1+\frac{x+z}{x+1}\right)^{2m}
+     +z\left(1+\frac{x+z}{x}\right)^{2m}.
+\]
+The index on $X$ at these points is therefore $2k_0$,
+using the intersection multiplicity with $A=\alpha$.
+
+Both $2k_0-2$ and $2k_0$ are less than $m$ since
+$m+1\ge3k_0$. No branch of either index contributes one
+of our characters. Indeed $d=1$ and $j=1$ in this case,
+so the $m$ distinct characters above form a single orbit
+under the local Galois group before adjoining the $m$th root
+of $B-1$. A representation of this group containing one
+after restriction must contain all $m$ after restriction.
+The representations on the other branches have smaller dimensions.
+This proves the required isolation for all the cases considered.
+
+\subsection{Gold ratios}
+
+If $r=2m+1$ and $m=2^h-1$ for $h\ge2$, then
+\[
+ (r-m\sigma)(1+\sigma)\equiv1+2^h\sigma\pmod{q-1}.
+\]
+The denominator is invertible since $n$ is odd.
+The Gold-ratio classification~\cite{gold} with indices
+$(n+1)/2$ and $(n+1)/2+h$ applies in every odd dimension.
+The first index is a unit. Multiplying both indices by two
+in the congruence test, the possible APN dimensions are precisely
+the odd $n\ge3$ dividing at least one of
+\[
+ 2h+1,\quad 2h-2,\quad 2h+4,\quad 6h+2,\quad 6h+4.
+\]
+In particular the power fails APN in every sufficiently large
+prime dimension. This forces a $D$-stable component of $U_3$
+by the decision theorem of~\cite{templates}. Explicitly, in
+such primes the denominator is one and $\gcd(d_n-1,q-1)=1$
+since it divides $|(r-1)^2-2m^2|=2m^2$.
+A collision through zero is excluded by the prime zero-case
+corollary there. Hence the collision test gives a fixed point on
+$U_3$. Its smooth geometric components are disjoint and finite
+in number. Taking the prime larger than this number forces its
+component to be stable under $D$ itself.

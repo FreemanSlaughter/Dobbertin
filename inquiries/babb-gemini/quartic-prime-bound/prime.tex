@@ -1,0 +1,696 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Weighted degrees and the prime threshold}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Weighted degrees and the prime threshold}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Weighted degrees and the prime threshold\par}
+\vspace{5pt}
+{\large\color{teal} Four positions, independent coordinate cuts and a convex compression region\par}
+\vspace{8pt}
+
+\newcommand{\pH}{{}^{\mathrm p}\!H}
+\newcommand{\qq}{{\mathbb Q_\lambda}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Mon}{\mathcal M}
+\newcommand{\om}{\Omega}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+A derivative in characteristic two has two inputs in its
+collision equation. We cut the coordinates of both inputs
+independently. The resulting trace bound uses weighted degrees
+of the row polynomials, even when the collision scheme has
+components of excess dimension. In the compression argument
+the cost depends on the two intermediate positions as well as
+the span. This gives a smaller threshold for the classification
+in prime degrees.
+
+\section{Statement}
+
+For $S\subset\Z/n$ of size four write $d_S=\sum_{j\in S}2^j$
+using representatives in $[0,n-1]$. Call $S$ APN when
+$x^{d_S}$ is almost perfect nonlinear on $\F_{2^n}$.
+By scaling, this means its derivative
+$x^{d_S}+(x+1)^{d_S}$ is injective on the pairs $\{x,x+1\}$.
+Translating $S$ applies a Frobenius to the output.
+
+\begin{theorem}\label{main}
+Write $n=2^j m$, with $m$ odd and $j\ge0$.
+The APN supports of size four are precisely the translates
+of $\{0,3,4,5\}$ under any of the following hypotheses.
+\begin{enumerate}
+\item $m$ is prime and $m\ge3989$.
+\item $m$ is composite with least prime factor at least $137$.
+\item $m\ge40000$ with least prime factor at least $131$.
+\end{enumerate}
+\end{theorem}
+
+We also give a test for individual supports in arbitrary
+degree. Throughout, $h_j(t_1,\ldots,t_r)$ denotes the complete
+homogeneous symmetric polynomial, with generating series
+$\prod_i(1-t_i z)^{-1}$.
+A compression $(e,U)$ of $S$ consists of positive integers
+$e,a,b,s$ with
+\[
+  U=\{0,a,b,s\},\quad 0<a<b<s,\qquad
+ \gcd(e,a,b,s)=\gcd(e,n)=1,
+\]
+such that $S$ is a translate of $U/e$ modulo $n$.
+For $\theta=2^{1/e}$ put
+\begin{equation}\label{eq:cost}
+ C_e=\frac{h_e(1,\theta,\ldots,\theta^{e-1})}
+            {\prod_{i=0}^{e-1}\theta^i},\qquad
+                  D_U=\theta^a+\theta^b+\theta^s .
+\end{equation}
+
+\begin{theorem}\label{test}
+Suppose $S$ has a compression $(e,U)$ with $e<n$ and
+\[
+                   C_e^2 D_U^{4e}<2^n .
+\]
+Then $S$ is APN if and only if $e=1$, $U=\{0,3,4,5\}$
+and $3\nmid n$.
+\end{theorem}
+
+\section{All coordinate cuts}
+
+We first state the estimate in a form also useful for
+conjugate arrays over subfields. Take
+$k=\overline{\F}_2$ and a dominant, generically \'etale
+polynomial map $f\colon\A^N_k\to\A^N_k$.
+Let $W$ be the scheme
+\[
+                        f(x)=f(y)
+\]
+in the two lists of $N$ coordinates. We allow two choices
+of ambient space. For $\kappa=0$ use all of $\A^{2N}$.
+For $\kappa=2$ require every coordinate of both lists
+to avoid $0,1$. Write $\cP=\pH^0(\qq_W[N])$ for the zeroth
+perverse cohomology with coefficients at an odd prime
+$\lambda$, using the middle perversity.
+
+Suppose $R$ acts by pullback on the coordinates $z_i$ of
+each of the two lists as
+\[
+                     R^*z_i=z_{\pi(i)}^{2^{\gamma_i}},
+\]
+where $\pi$ is one cycle of length $N$, $\gamma_i\ge0$
+and $\sum_i\gamma_i=n$. Suppose $W$ is preserved in both
+directions. This finite universal homeomorphism preserves
+the perverse structure by equivalence of \'etale sites
+and preservation of dimensions. Thus $\cP$ inherits an
+equivariant structure from the constant sheaf.
+
+For a threshold $0<L<2^n$ select those eigenvalues algebraic
+over $\Q$ for which every complex conjugate has modulus at
+most $L$. Use fixed embeddings in $\overline{\Q}_\lambda$
+and $\mathbb C$. Let $T_L$ denote the resulting trace
+with alternating signs on complexes. This operation is
+additive in equivariant triangles and the selection condition
+is invariant under multiplication by roots of unity.
+
+\begin{proposition}\label{cuts}
+Give the $2N$ coordinates positive real weights
+$w_1,\ldots,w_{2N}$. Suppose the $N$ row equations of $W$
+have respective weighted degrees at most $d_i$, with every
+$d_i\ge\max_j w_j$. Then
+\[
+ \left|T_L(R^*\mid R\Gamma_c(W,\cP))\right|
+ \ \le\ L\,
+ \frac{\prod_i d_i}{\prod_j w_j}
+ [z^N]\frac{\prod_j(1+\kappa w_j z)}
+               {\prod_i(1-d_i z)} .
+\]
+There is no purity hypothesis on $W$.
+\end{proposition}
+
+\subsection{Concentration and the trace}
+
+We adapt the coordinate cuts of~\cite{vertical} and the
+trace filtration of~\cite{cycle}. Use algebraically
+independent parameters $t_j$ over $k$, one per coordinate
+of $\A^{2N}$, and pass to an algebraic closure of their
+field. Write $\iota$ for the locally closed immersion of $W$
+in $\A^{2N}$ and $j$ for removal of all coordinate cuts
+$z_i=t_i$ there. Write $j_W$ for the induced open immersion
+on $W$. For a complex $A$ on $W$ defined over $k$ put
+\[
+              \cN(A)=R\Gamma_c(W,A\otimes\iota^* Rj_*\qq).
+\]
+All operations are derived and scalar extension is understood.
+We use the following identities.
+\begin{align}
+ \cN(A)&=R\Gamma_c(\A^{2N},Rj_*j^*\iota_! A),
+                 \label{eq:exchange}\\
+ \iota^*Rj_*\qq&=Rj_{W*}\qq .\label{eq:pull}
+\end{align}
+In the square compactifying $\A^{2N}$ in $(\PP^1)^{2N}$,
+let $b$ denote the compactifying immersion, $h$ the open
+immersion removing the same cuts on the compactification and
+$a$ the immersion of the cut complement in $\A^{2N}$ into
+the domain of $h$. Then
+\begin{equation}\label{eq:compact}
+       b_! Rj_*j^*\iota_!A=Rh_*a_! j^*\iota_!A .
+\end{equation}
+
+For clarity, over the whole parameter space the translations
+$t_i\mapsto t_i-z_i$ give independent punctured-line factors
+over the affine chart and over $W$. The product formula
+gives~\eqref{eq:pull} and the tensor identity
+$\iota_!A\otimes Rj_*\qq=Rj_*j^*\iota_!A$ there, which gives
+\eqref{eq:exchange} by the projection formula.
+Near a projective point first omit the cuts in the coordinates
+infinite there, by working on the open avoiding these
+divisors in the product with the parameter space. The other
+coordinates are finite on a chart, so their cuts again become
+punctured-line factors, independent of the boundary of the
+affine chart. The same product formula before restriction to
+that open gives~\eqref{eq:compact}. These identities pass to
+the geometric generic parameters by generic base change for
+ordinary direct image as in~\cite[Lemma 3]{cycle}.
+
+For perverse $A$, the complex $\cN(A)$ is concentrated in
+degree zero. Indeed $\iota_!A$ is perverse since $\iota$ is
+a closed immersion followed by an affine open immersion.
+The affine open immersions have perverse exact $Rj_*$ and
+$a_!$ by affine vanishing and duality~\cite{bbd}.
+By~\eqref{eq:exchange} and Artin vanishing there are no
+negative degrees. By~\eqref{eq:compact} and properness we
+can also take ordinary cohomology of $a_!j^*\iota_!A$ on
+the domain of $h$, which is affine. Thus there are no
+positive degrees. Perverse truncation, followed by
+\eqref{eq:pull}, now gives
+\begin{equation}\label{eq:middle}
+ \dim H^0\cN(\cP)=\dim H^0\cN(\qq_W[N])
+        =\dim H^N_c(W,Rj_{W*}\qq).
+\end{equation}
+
+Combine $R$ with a field automorphism fixing $k$ and
+taking $t_i$ to $t_{\pi(i)}^{2^{\gamma_i}}$ on both lists.
+Such a map is invertible on the perfect closure and extends
+to the algebraic closure. This gives semilinear pullback
+on the spaces and $\qq$-linear action on the cohomology.
+Filter $Rj_*\qq$ by ordinary truncations. By the
+punctured-line calculation its degree $b$ cohomology is
+the sum over sets of $b$ cuts of the constant sheaves
+on their intersections, extended by zero and twisted
+by $(-b)$. The Kummer classes of $z_i-t_i$ identify the
+action taking a set $J$ to $\pi(J)$ with pullback on
+the intersections multiplied by $\pm 2^{\sum_{i\in J}\gamma_i}$.
+Here the sign accounts for ordering, and the field
+automorphism fixes all roots of unity of odd order.
+
+Tensor with $\cP$ on $W$ and apply compact supports.
+Every orbit of sets of cuts of length $b>1$ gives zero
+selected trace, since rescaling the successive summands
+conjugates the action to its multiple by a primitive
+$b$th root of unity. The invariant sets are the empty
+set, either whole list, and both lists. Fixing both lists
+generically gives the empty intersection, since $f$ is
+dominant. Fixing just one gives a finite set in the
+smooth locus of dimension $N$ of $W$. In fact its image
+by $f$ is generic, and $f$ is finite \'etale over a dense
+open of its target. Thus $\cP$ there is constant shifted
+by $N$. The action on these stalks permutes the points
+with the common Kummer factor $\pm 2^n$, so no eigenvalue
+there is selected. The empty set of cuts gives the
+original trace, by invariance under algebraically closed
+base extension. Concentration and~\eqref{eq:middle} show
+that the left side of Proposition~\ref{cuts} is at most
+\[
+                        L\dim H^N_c(W,Rj_{W*}\qq).
+\]
+
+\subsection{Weighted degrees and the torus calculation}
+
+For each equation independently allow all monomials with
+nonnegative exponents of weighted degree at most $d_i$.
+The resulting set of exponent vectors is closed under
+decreasing any exponent and contains zero and all coordinate
+unit vectors. Write $W'$ for a generic system with these
+supports and the same ambient exclusions. The equations need
+no longer be differences of two polynomials.
+
+We claim
+\begin{equation}\label{eq:spec}
+ \dim H^N_c(W,Rj_{W*}\qq)
+             \le\dim H^N_c(W',Rj_{W'*}\qq).
+\end{equation}
+Indeed, deform the equations $F_i$ over the affine line to
+$F_i+u g_i$ with $g_i$ independent generic polynomials
+in the allowed spaces. Choose the cut parameters algebraically
+independent of the new coefficients. On the total scheme
+write $J$ for removal of the cuts. The complex
+$RJ_*\qq[N+1]$ satisfies perverse cosupport. On the open this
+follows from~\cite[Lemma 2.1.1]{wan} by imposing $N$
+equations in dimension $2N+1$ and $RJ_*$ preserves cosupport.
+The projection to the line is affine. The same independent
+parameter translation as above gives commutation of $RJ_*$
+with restriction to the special and geometric generic fibers.
+Indeed it gives the assertion universally by the product
+formula, and then for generic cut parameters by generic
+base change. One can take the geometric generic fiber by
+localization and algebraic extension. Wan and Zhang's
+specialization lemma~\cite[Lemma 3.1]{wan} in degree $-1$
+gives~\eqref{eq:spec}. In particular, no assertion about
+flatness of the original system is needed.
+
+The generic fiber is empty or a pure complete intersection
+of dimension $N$. In fact the incidence over coefficient
+space is an affine bundle over the ambient open since
+the constant terms are independent, giving the dimension
+bound. The height theorem gives the converse bound at
+every component. Hence the shifted constant sheaf is
+perverse there. By concentration and the Kummer calculation
+the right side of~\eqref{eq:spec} is
+\[
+      (-1)^N \sum_J (-1)^{|J|}
+             \chi_c(W'\cap\{z_i=t_i:\ i\in J\},\qq),
+\]
+with $J$ running over subsets of the $2N$ coordinates.
+
+For $\kappa=0$, stratify the uncut coordinates by which
+are zero. A coordinate fixed at zero and the same coordinate
+fixed at its generic cut value give identical projected
+generic supports and opposite signs. Indeed evaluating
+coordinates at constants maps the allowed polynomial space
+onto the projected one, by closure under decreasing
+exponents and the terms independent of those coordinates.
+The induced coefficients are generic as the map is
+surjective. Thus only the stratum with all coordinates
+nonzero and no cuts remains. For $\kappa=2$, start on the
+torus and use inclusion-exclusion for $z_i=1$ as well as
+the generic cuts. Each removed coordinate can be set to
+either of the two distinct constants with the same sign
+and projected generic supports.
+
+For a set of $k$ removed coordinates let $d=2N-k$.
+Terms with $d<N$ are empty by the generic dimension
+argument. The others occur with multiplicity $\kappa^k$
+and sign $(-1)^{d-N}$, using $0^0=1$. Denote the remaining
+coordinate set by $I$. The projected supports consist of
+all lattice points in their convex hulls $\Delta_i$, which
+have dimension $d$ by the unit vectors. By the generic
+torus inequality of Wan and Zhang~\cite[Proposition 5.4.2]{wan},
+the signed Euler characteristic is at most
+\[
+  \sum_{\substack{\sum_i m_i=d\\ m_i>0}}
+       \left(\prod_i m_i!\right)
+       [t_1^{m_1}\cdots t_N^{m_N}]
+              \vol_d\left(\sum_i t_i\Delta_i\right).
+\]
+This uses Euclidean lattice coordinates, so the product
+of factorials converts the coefficient to the normalized
+mixed volume, as in~\cite[Section 3]{boxes}. The use of the
+torus inequality avoids assuming smooth behavior at infinity
+in characteristic two.
+
+By monotonicity of mixed volume we may enlarge each
+$\Delta_i$ to the real simplex
+$\{\xi\ge0:\sum_{j\in I}w_j\xi_j\le d_i\}$. The volume
+polynomial then becomes
+\[
+              \frac{(\sum_i d_i t_i)^d}{d!\prod_{j\in I} w_j}.
+\]
+Thus the bound is $\prod_i d_i$ times
+$h_{N-k}(d_1,\ldots,d_N)/\prod_{j\in I}w_j$.
+Summing over removed sets gives the coefficient in
+Proposition~\ref{cuts}, completing its proof.
+\hfill$\square$
+
+\section{The bound for one support}
+
+\begin{proof}[Proof of Theorem~\ref{test}]
+Over $k$ extend lists of length $e$ by $x_{i+e}=x_i^2$,
+and take
+\[
+       f_i(x)=\prod_{u\in U}x_{i+u}
+                +\prod_{u\in U}(1+x_{i+u}),\qquad 0\le i<e .
+\]
+Its Jacobian is upper triangular since wrapped occurrences
+have zero differential. Its diagonal entries have constant
+term one. In particular $f$ is dominant and generically
+\'etale. Use $W$ of Proposition~\ref{cuts} with $\kappa=0$,
+$N=e$ and $R$ the $n$th power of simultaneous left shift
+appending squares. Each list is a single coordinate cycle
+because $\gcd(n,e)=1$. The wrap exponents sum to $n$.
+
+Let $c$ count the geometric components of dimension $e$
+fixed by $R$. By~\cite[Lemma 4]{count},
+\[
+       T_{2^{n/2}}(R^*\mid R\Gamma_c(W,\cP))
+                 =(-1)^e(\#\Fix(R\mid W)-c\,2^n).
+\]
+That lemma applies to this full incidence, including any
+components of excess dimension. Fixed lists correspond to
+a first entry in $\F_{2^n}$ and its successive
+$2^{e^{-1}\bmod n}$-power conjugates. Thus an APN support
+would give exactly $2^{n+1}$ fixed ordered pairs.
+
+Give each coordinate of index $i$ weight $\theta^i$
+on both lists. A slot $x_{i+u}$ has weighted degree
+$\theta^i\theta^u$ even after any number of wraps.
+Cancellation of the fourfold product gives the bound
+$d_i=\theta^i D_U$ for row $i$. These bounds exceed
+every coordinate weight. Proposition~\ref{cuts} gives
+\[
+        |\#\Fix(R\mid W)-c\,2^n|
+                 \le 2^{n/2} C_e D_U^{2e} .
+\]
+Indeed the degree product divided by the weight product
+is $D_U^e/\prod_i\theta^i$, and the complete homogeneous
+factor is $D_U^e h_e(1,\theta,\ldots,\theta^{e-1})$.
+
+For the component input we use~\cite[Lemma 3 and the
+proof of Theorem 2]{classification}. Under the normalization
+$\gcd(e,a,b,s)=1$, unless $e=1$ and $U=\{0,3,4,5\}$,
+that proof produces a component off the two graphs
+$y=x,x+\one$, fixed by the single shift and smooth of
+dimension $e$ at its generic point. This part uses the
+classification at arbitrarily large auxiliary primes
+for the given fixed rational positions, independently of
+the bound in the target degree. The two graphs themselves
+are fixed components by the Jacobian calculation. Thus
+$c\ge3$, which under the strict size hypothesis rules out
+APN. The remaining support is Kasami $57$, APN for
+$3\nmid n$ by the Kasami theorem~\cite{kasami}. For $3\mid n$ it is
+linear on $\F_8$ since $57\equiv1\bmod7$.
+\end{proof}
+
+\section{A convex region}
+
+All terminating decimals below are exact. Set $A=4.115$.
+Let $\beta$ be the continuous piecewise linear function
+on $[0,\infty)$ with $\beta(0)=0$,
+$\beta(2^j)=3.7+j$ for $0\le j\le7$, and constant beyond
+$128$. We use
+\begin{equation}\label{eq:hecheck}
+              C_e^2<2^{A e-\beta(e)}\qquad(1\le e\le400).
+\end{equation}
+The verification by integer arithmetic is given below.
+The function $A h-\beta(h)$ is increasing and convex
+for $h\ge0$ since the slopes of $\beta$ decrease from
+$3.7$ to zero.
+
+For a triple $v=(v_1,v_2,v_3)$ set $v_0=0$. For $h>0$
+define
+\[
+ G(h,v)=\max_{\substack{i\in\{0,1,2,3\}\\\epsilon=\pm1}}
+        h\log_2\!\left(\sum_{j\ne i}
+                      2^{\epsilon(v_j-v_i)/h}\right).
+\]
+At $h=0$ use the span $\max_i v_i-\min_i v_i$.
+This gives a continuous convex function, nondecreasing
+in $h$. In fact each term is the perspective of a convex
+logarithm of a sum of exponentials. Explicitly, for real
+$c_j$,
+\[
+ h\log_2\sum_j2^{c_j/h}
+   =\max_{\substack{\alpha_j\ge0\\\sum\alpha_j=1}}
+       \left(\sum_j\alpha_j c_j
+                    -h\sum_j\alpha_j\log_2\alpha_j\right)
+\]
+with $0\log_2 0=0$. This follows by concavity of $\log$
+with equality at weights proportional to $2^{c_j/h}$,
+and the formula persists at $h=0$.
+The maximum for each sign uses a minimum or maximum
+among the four entries, respectively.
+
+For $P>0$ take the open centrally symmetric convex body
+\begin{equation}\label{eq:body}
+  K(P)=\{(h,v): A|h|-\beta(|h|)+4 G(|h|,v)<P\}.
+\end{equation}
+Convexity follows by composition with $|h|$ using the
+monotonicity just proved. We sometimes intersect $K(P)$
+with a slab $|h|<p$.
+
+\begin{lemma}\label{compress}
+Let $m\ge P$. Suppose $K(P)$, possibly restricted by a
+slab, has volume greater than $16P^3$. Suppose all its
+positive integral first coordinates $h$ satisfy
+$h\le400$, $h<m$ and $\gcd(h,m)=1$. Then every four-element
+support in $\Z/m$ has a compression meeting the strict
+size bound of Theorem~\ref{test} in degree $m$.
+\end{lemma}
+\begin{proof}
+Translate the support to $\{0,i,j,k\}$. Use the lattice
+\[
+ \left\{(h,Pv/m):\ h\in\Z,\quad v\in\Z^3,\quad
+                 v\equiv h(i,j,k)\pmod m\right\}
+\]
+of determinant $P^3$. Minkowski's convex body theorem
+supplies a nonzero vector. At $h=0$ the span of a nonzero
+triple in this lattice is at least $P$. Thus we can take
+$h>0$. The four integers including zero in the unscaled
+triple are distinct modulo $m$ since $h$ is a unit.
+
+Order those integers and subtract the minimum, obtaining
+$0,a,b,s$. The function $G$ is homogeneous jointly in
+its two arguments. Consequently
+\[
+ \frac{Ah-\beta(h)+4G(h,v)}{m}
+ \ \le\
+ \frac{Ah-\beta(h)+4G(h,Pv/m)}{P}<1
+\]
+by $P\le m$ and monotonicity in the first argument.
+Divide $h,a,b,s$ by their common divisor $r$ to obtain
+$e$ and $U$. The quantity $Ae-\beta(e)$ does not increase,
+and $G(e,v/r)=G(h,v)/r$. The positive sign in the maximum
+at the minimum entry yields $e\log_2 D_U\le G(e,v/r)$.
+The result now follows from~\eqref{eq:hecheck}.
+\end{proof}
+
+To compute volumes, order the four entries, including zero.
+The consecutive gaps give coordinates with absolute
+Jacobian one on each of the $24$ chambers, since their
+inverse uses integral partial sums from the zero entry.
+Reversing the order, we may take the first gap at most
+the last and multiply by two. Write the gaps as
+$x,y,x+z$ with $x,y,z\ge0$. In these coordinates
+\begin{equation}\label{eq:gap}
+ G(h,v)=2x+y+z+h\log_2(1+2^{-x/h}+2^{-(x+y)/h}).
+\end{equation}
+Indeed the last logarithmic term uses the smaller of
+the two outer gaps, giving the larger of the two signs.
+The additional factor two for $h>0$ versus $h<0$
+makes the overall volume multiplier $96$.
+
+\subsection{The prime range}
+
+Take $P=3989$. Then $|h|<400$ in $K(P)$ since
+$G(|h|,v)\ge |h|\log_2 3>1.5|h|$ for $h\ne0$ and
+$\beta\le10.7$. Introduce variables $X,Y,Z$ by
+$(x,y,z)=h(X,Y,Z)$ on $h>0$, with Jacobian $h^3$. Put
+\[
+ B(X,Y)=A+8X+4Y+4\log_2(1+2^{-X}+2^{-X-Y}),\qquad
+                          F=B(X,Y)+4Z .
+\]
+At these ratios the size condition reads
+$hF<P+\beta(h)$. Since $\beta$ is nondecreasing and
+nonnegative, the admissible range includes
+$0<h<(P+\beta(P/F))/F$. Integrating $h^3$ and using
+$(1+t)^4\ge1+4t$ gives
+\[
+  \vol K(P)\ \ge\
+  24 P^4\int_{\R_{\ge0}^3} F^{-4}
+                   \left(1+\frac4P\beta(P/F)\right)dX\,dY\,dZ .
+\]
+Use the lower bound
+$\beta(u)\ge\sum_{j=0}^7 b_j [u\ge2^j]$
+with $b_0=3.7$ and $b_j=1$ for $j>0$.
+Writing $I=\int_{\R_{\ge0}^2} B^{-3}\,dX\,dY$, integration
+in $Z$ yields
+\[
+ \frac{\vol K(P)}{2P^4}\ge I+\frac4P\sum_{j=0}^7 b_j
+   \int_{\R_{\ge0}^2}
+           \max\{0,B^{-3}-(2^j/P)^3\}\,dX\,dY .
+\]
+For $t>0$, the loss in replacing the integral by $I$
+is bounded by
+\[
+ \int_{\R_{\ge0}^2}\min\{(8X+4Y)^{-3},t^3\}\,dX\,dY
+   =\frac1{32}\int_0^\infty r\min\{r^{-3},t^3\}\,dr
+   =\frac{3t}{64},
+\]
+where $t=2^j/P$ and $B\ge8X+4Y$.
+We verify $I>0.001988$ below. Thus
+\begin{equation}\label{eq:prime}
+ \frac{\vol K(P)}{2P^3}\ge
+       (P+4\cdot10.7)I-\frac{12\cdot257.7}{64P}>8 ,
+\end{equation}
+using $\sum b_j 2^j=257.7$. This suffices in
+Lemma~\ref{compress} for every prime $m\ge3989$.
+
+\subsection{Restricted denominators}
+
+Use $|h|<p$, where $(p,P)$ is either $(137,18769)$
+or $(131,40000)$. For $0<h<p$ put $R_h=(P-Ah)/4>0$.
+Discard the allowance $\beta(h)$. In~\eqref{eq:gap} the
+logarithmic term including $h$ is bounded above by
+\[
+                    g(x)=\frac{2h}{\log 2}\,2^{-x/h},
+\]
+where $\log$ without subscript is natural. For fixed $h$
+the region $2x+y+z<R_h$ in the nonnegative octant has
+volume $R_h^3/12$. Imposing $2x+y+z+g(x)<R_h$ loses
+at most $R_h g(x)$ in the $y,z$ slice, by the area
+formula for a triangle. Consequently the total loss
+for this $h$ is at most
+\[
+      R_h\int_0^\infty g(x)\,dx
+       =\frac{2h^2 R_h}{(\log 2)^2}<4.17 h^2 R_h .
+\]
+In both rows one has
+\begin{equation}\label{eq:slab}
+ 96\int_0^p \left(R_h^3/12-4.17 h^2 R_h\right)\,dh
+                     >16P^3 .
+\end{equation}
+Thus the slab satisfies Lemma~\ref{compress} for $m\ge P$
+with all prime factors at least $p$. In the first row
+any such composite $m$ is at least $137^2=18769$.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The two volume estimates, Lemma~\ref{compress} and
+Theorem~\ref{test} give the classification in degree $m$.
+Every such $m$ is prime to three. The quadratic lift
+theorem~\cite[Theorem 1]{lift} propagates this classification
+from degree $r$ to $2r$ whenever $r\ge14$. Apply it $j$ times.
+\end{proof}
+
+\section{Exact comparisons}
+
+We give the details of the short integer checks in
+\path{verify.py}. First,
+\[
+ h_e(1,\theta,\ldots,\theta^{e-1})
+       =\prod_{i=1}^e\frac{2\theta^{i-1}-1}{\theta^i-1},
+    \qquad \left(\prod_{i=0}^{e-1}\theta^i\right)^2=2^{e-1}.
+\]
+For the first identity the general expression for
+$h_r(1,\theta,\ldots,\theta^{e-1})$ is
+$\prod_{i=1}^r(\theta^{e+i-1}-1)/(\theta^i-1)$.
+It is one at $e=1$ or $r=0$ and obeys the recursion
+obtained by removing the last variable or using it
+at least once. This proves the formula by induction.
+Bound $\theta$ by consecutive multiples of $2^{-80}$
+using integer $e$th powers. Round outwards to the same
+grid in successive multiplications for its powers, then
+round upwards in successive multiplications by the
+displayed ratios, using upper numerators and lower
+denominators. The verifier rounds the final upper bound
+up to $80$ significant binary digits before squaring
+and clearing powers in~\eqref{eq:hecheck}. It checks
+all $400$ inequalities separately.
+
+For the integral $I$, use the grid $0,1/2,\ldots,16$
+on both axes. At each vertex use a rational upper bound
+on the logarithm in $B$ with denominator $2^{14}$. To
+verify these bounds one can enclose $2^{-1/2}$ from
+above and $2^{1/2^{14}}$ from below by multiples of
+$2^{-48}$ using integer powers. Successive powers
+rounded in the same directions give the logarithm
+comparisons.
+
+Divide the $32^2$ bounded squares by the diagonal joining
+the upper left and lower right corners. Since $B$ is
+convex, affine interpolation of the three upper values
+$B_0,B_1,B_2$ on a triangle majorizes $B$. The integral
+of the inverse cube of the interpolant equals
+\[
+                  \frac{\mathrm{area}}{B_0B_1B_2}.
+\]
+Indeed the cone on the three vertices at height one
+cut by the homogeneous linear form with these values
+at level one is a tetrahedron. Its volume is both
+one third of this integral, by radial integration, and
+one third of the displayed quantity, by scaling its edges.
+
+On each unbounded rectangle use the logarithm bound
+at its lower left corner $(X_0,Y_0)$ throughout, since
+the logarithm is decreasing. If $B_0$ is the upper value
+of $B$ there, the integral bound for the entire quadrant
+above that corner is $1/(64 B_0)$ by direct integration
+of $(B_0+8(X-X_0)+4(Y-Y_0))^{-3}$. Subtract the shifted
+quadrant for a finite width or height, keeping the same
+logarithm bound. The sum over the $2048$ triangles and
+$65$ unbounded rectangles, even after rounding each
+contribution down to a multiple of $10^{-15}$, exceeds
+$0.001988$. Finally~\eqref{eq:prime} and~\eqref{eq:slab}
+are rational comparisons, using
+$\log 2>\sum_{r=1}^{16}2^{-r}/r>0.693$.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{classification}
+\emph{Weight four in large prime degrees},
+\path{quartic-classification/classification.tex}.
+\bibitem{count}
+\emph{Counting on a derivative fiber square},
+\path{quartic-count/count.tex}.
+\bibitem{lift}
+\emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/reduction.tex}.
+\bibitem{cycle}
+\emph{A cyclic trace bound for weight four},
+companion draft in \path{quartic-cycle-bound/}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+\path{quartic-zonotope/boxes.tex}.
+\bibitem{vertical}
+\emph{Vertical cuts for four-term progressions},
+\path{quartic-vertical/vertical.tex}.
+\bibitem{bbd}
+A. Beilinson, J. Bernstein and P. Deligne,
+Faisceaux pervers, \emph{Ast\'erisque} 100 (1982).
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{kasami}
+C. Carlet, K. H. Kim and S. Mesnager,
+\href{https://arxiv.org/abs/2002.00050}{A direct proof of APN-ness
+of the Kasami functions}, arXiv:2002.00050 (2020).
+\end{thebibliography}
+\end{document}

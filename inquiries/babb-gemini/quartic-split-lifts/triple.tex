@@ -1,0 +1,147 @@
+\section{The last position split}
+
+\begin{theorem}\label{thm:last}
+Let $p$ be an odd prime and $A,B,C$ distinct in $J$.
+For
+\[
+               S=\{0,2+Am,2+Bm,2+Cm\},
+\]
+the same conclusion as in Theorem~\ref{thm:middle} holds.
+For $p=3$ the exclusion holds for every $m>3$.
+\end{theorem}
+
+This is the split of position $3$ of $\{0,2,3\}$, with
+three slots now reducing to position $2$. If $p=3$ set
+$Q=2^m$ and use the norm $N$ from $\F_{Q^3}$ to $\F_Q$.
+The power is $xN(x)^4$. On the set $N(x)=N(1+x)$
+its derivative takes values in $\F_Q$. There are $Q^2+Q$
+such $x$ since $x/(1+x)$ ranges bijectively over the
+norm-one elements other than $1$. Here the norm kernel
+has order $Q^2+Q+1$ by cyclicity. As $Q^2+Q>2Q$,
+the derivative cannot be two-to-one.
+
+For the rest of the proof take $p\ge5$ and put
+\[
+        M=T^A+T^B+T^C,\qquad
+        L(U)=\operatorname{diag}(U)M+M\operatorname{diag}(U^4),
+        \qquad P(U)=\det L(U).
+\]
+The powers of lists here and below are coordinatewise.
+The matrix $M$ is binary. We allow its rank to drop.
+
+\begin{lemma}\label{lem:simple}
+Suppose $P$ has a multiplicity-one irreducible factor over $K$
+whose zero set is preserved by $T$ and squaring.
+Then Theorem~\ref{thm:last} holds.
+\end{lemma}
+\begin{proof}
+Use the chart and notation of Theorem~\ref{thm:middle} with
+the last three slot degrees all changed to $4$. The degree
+bound for each original equation is still $D=12$. Multiply
+each collision equation by
+$z^8 R_{i+A}^4 R_{i+B}^4 R_{i+C}^4$. The leading terms
+at $z=0$ are now those from three pairs of formal slots
+of weight $8$. They give
+\[
+                              L(U)R^4=0 .
+\]
+At the generic point of the stated factor the gradient
+of $P$ is nonzero. Indeed the factor is simple, and some
+partial derivative of its irreducible equation is nonzero
+since $K$ is perfect. Thus $L$ has rank $p-1$. Let $v$
+span its right kernel. We have $Mv\ne0$, since otherwise
+all derivatives of $P$ would vanish there by the adjugate
+formula. In detail, the adjugate is a nonzero multiple
+of $v w^{\rm t}$ with $w$ spanning the left kernel.
+Only row $i$ differentiates with respect to $U_i$,
+giving row $i$ of $M$, so this derivative of $P$
+is proportional to $w_i(Mv)_i$.
+
+By cyclic symmetry, all coordinates of $v$ and $Mv$ are
+generically nonzero. Indeed identical vanishing at one
+site would imply it at every site. These open conditions
+give an irreducible subset of the fiber $z=0$ preserved by
+both maps. To see this, normalize $v_0=1$, solve regularly
+for the kernel vector by the nonzero minors on the rank
+open, and adjoin its fourth roots to get $R$. The same
+radicial argument as before applies. The Jacobian with
+respect to $U$ is diagonal with entries $(Mv)_i$.
+Just as in Lemma~\ref{lem:component}, a unique component
+through this subset dominates the chart base and meets the
+original open. It avoids containment in the two sections,
+since a hypersurface of dimension $p-1$ in the $U$-space
+cannot be contained in the two constant points.
+The descent with $D=12$ finishes the proof.
+\end{proof}
+
+\subsection{Two complementary minors}
+
+Let $r$ be the nullity of $M$. For $I,J'\subset J$ put
+$M_{I,J'}$ for the submatrix in those rows and columns.
+Expanding the determinant gives
+\begin{equation}\label{eq:minors}
+ P=\sum_{\substack{I,J'\subset J\\ |I|=|J'|}}
+    \det(M_{I,J'})\det(M_{I^c,(J')^c})
+     \prod_{i\in I} U_i \prod_{j\notin J'} U_j^4.
+\end{equation}
+Indeed in a permutation term, the rows supplying a first
+power constitute $I$ and the corresponding columns $J'$.
+The two permutations on complementary blocks contribute
+the two determinants in characteristic two.
+These monomials are all distinct, with exponents
+in $\{0,1,4,5\}$.
+
+\begin{lemma}\label{lem:minors}
+One term with $|I|=p-r$ occurs in~\eqref{eq:minors}.
+The order of $P$ at zero is $p+3r$, and each monomial
+of this lowest degree has some exponent $1$.
+For every distinct $i,j$, the linear polynomial $U_i+U_j$
+does not divide $P$.
+\end{lemma}
+\begin{proof}
+Let $\zeta$ range over the $p$th roots of unity.
+Because $p$ is odd the vectors $(\zeta^i)_{i\in J}$
+form a basis. The $r$ roots with
+$1+\zeta^{B-A}+\zeta^{C-A}=0$ give a basis of the
+right kernel, and the inverse roots give the left kernel.
+For two distinct such roots their ratio determines both.
+Indeed if the roots are $\eta,\lambda\eta$ then
+$\eta^{B-A},\eta^{C-A}$ solve two linear equations of
+determinant $\lambda^{B-A}+\lambda^{C-A}\ne0$, and either
+power determines $\eta$. Thus $r(r-1)\le p-1$. It follows
+that $r\le\lceil p/3\rceil<p/2$. For the first inequality
+put $k=\lceil p/3\rceil$ and use
+$k(k+1)>3k-1\ge p-1$.
+
+Fix a nonzero step $h\in J$. Reindex the sites in order
+of step $h$, so the three shifts are divided by $h$ in $J$.
+Together their three cyclic gaps sum to $p$.
+Choose a shift $s$ after a gap at least $\lceil p/3\rceil$.
+Take $I^c$ to be the $r$ consecutive rows $0,\ldots,r-1$
+in this order and $(J')^c$ the $r$ columns obtained by
+adding $s$. The resulting $r$-square submatrix is upper
+triangular with diagonal entries one. A term below the
+diagonal would require a shift between $1$ and $r-1$
+steps before $s$. The empty determinant is one if $r=0$.
+
+The complementary submatrix $M_{I,J'}$ is also invertible.
+Restriction of either kernel to any $r$ consecutive sites
+is an isomorphism by the Vandermonde determinant, since $h$
+is a unit. Thus the rows in $I$ are independent, as
+are the columns in $J'$. The former form a basis of the
+row space, so restriction to them preserves independence
+of the latter. This constructs the claimed term.
+
+A term with $|I|>p-r$ is impossible by rank.
+At $|I|=p-r$ the degree is $p+3r$ and at least $p-2r>0$
+sites have exponent $1$. In the constructed term the
+exponent changes at most four times cyclically, at the
+endpoints of the two intervals just used. Since $p>4$,
+some two adjacent exponents in step $h$ are equal.
+By translating the monomial we get equal exponents at
+any prescribed pair with difference $h$. On identifying
+those two variables this monomial cannot cancel. In the
+set $\{0,1,4,5\}$ each doubled value is the sum of two
+members only if both members are the value before doubling.
+This proves the last assertion.
+\end{proof}

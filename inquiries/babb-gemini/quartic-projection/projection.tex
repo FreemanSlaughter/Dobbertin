@@ -1,0 +1,480 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A smaller cutoff for weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A smaller cutoff for weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} A smaller cutoff for weight four\par}
+\vspace{5pt}
+{\large\color{teal} Subfield projection and simultaneous approximation of two pairs\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\T}{\mathcal T}
+\newcommand{\C}{\mathcal C}
+
+We reduce the uniform cutoff for the weight-four
+classification from $250\,000\,000\,000$ in~\cite{large}
+to $33\,000\,000$. The new ingredient is to restrict
+to a subfield \emph{after} finding a short relation.
+For small indices this removes every common factor prime
+to the index from the cost of the relation. For larger
+indices we compress both pairs at once by a multiplier
+in a specified nonzero residue class.
+
+\section{Statements}
+
+For a subset $S\subset\Z/n$, let $d_S=\sum_{i\in S}2^i$
+with $0\le i<n$. We say $S$ is APN if the power $x^{d_S}$
+on $\F_{2^n}$ is almost perfect nonlinear. By scaling this
+means its derivative $x^{d_S}+(x+1)^{d_S}$ separates the
+unordered pairs $\{x,x+1\}$. Translation of $S$ composes
+the power with Frobenius and preserves APN.
+
+\begin{theorem}\label{thm:main}
+In every degree $n\ge33\,000\,000$ a four-element support
+is APN if and only if $3\nmid n$ and the support is a
+translate of $\K_n=\{0,3,4,5\}$.
+\end{theorem}
+
+Throughout let $p$ be an odd prime, $p\le127$, and $m$
+a positive integer. Write
+\[
+ H_p=
+ \begin{cases}
+ \max(250\,000,200p^3+1),& p\le19,\\
+ 2000p,& p\ge23.
+ \end{cases}
+\]
+Consider the following two supports of size four in $\Z/(pm)$,
+with $p\nmid A$ in both and $p\nmid B$ in case I.
+\[
+ \mathrm{I}\quad\{0,Am,t,t+Bm\},\qquad
+ \mathrm{II}\quad\{0,Am,1+Bm,t\}.
+\]
+
+\begin{theorem}\label{thm:lifts}
+If $m\ge H_p$, neither support is APN.
+\end{theorem}
+
+The rest of the paper proves Theorem~\ref{thm:lifts}
+and then deduces Theorem~\ref{thm:main}.
+An APN power stays APN on every subfield by restriction
+of its derivative. To restrict to degree $h\mid pm$, reduce
+all labels modulo $h$ and replace two copies of any label
+by its successor until there are no repetitions. These
+cyclic carries preserve the exponent modulo $2^h-1$ and
+it stays positive, so also the value at zero is unchanged.
+
+\section{Two ways of using subfields}
+
+Let $g=m/\gcd(t,m)$, the order of $t$ in $\Z/m$. In case
+I, APN forces $g=m$, since the subfield power in degree $m$
+has exponent $2(1+2^t)$ modulo $2^m-1$ and the kernel
+of $x+x^{2^t}$ has size $2^{\gcd(t,m)}$. We first
+record the small-order argument for case II in a form
+which scales with $g$.
+
+\begin{lemma}\label{lem:g}
+In case II, $g\le5p$ and $m>8pg^2$ exclude APN.
+\end{lemma}
+\begin{proof}
+Use the argument of~\cite[Section 4]{large} with
+$M=m/g>8pg$, exactly the base-degree comparison there.
+For clarity, write $t=kM$, $\gcd(k,g)=1$. In degree $NM$
+for $N\mid pg$ the support has labels
+\[
+             0,\quad AgM,\quad kM,\quad 1+BgM.
+\]
+If $p\mid g$, restrict to $N=p^{1+v_p(g)}$. Scaling
+the coefficients of $M$ by $k^{-1}\bmod N$ gives the
+prime-power case of the three-position exclusion in
+\cite[Section 4.1]{large}. Here $N=p^2$, or $p^3$ with
+$p=3,5$. These scalings transport the geometric component
+as in that result.
+
+Otherwise take $N=p$. If the first three residues are
+distinct the prime case there applies. If two coincide,
+translate by $-AgM$ if necessary so $p\mid k$. This
+replaces $(A,k,B)$ by $(-A,k-Ag,B-A)$ and preserves
+$\gcd(k,g)=1$. The carry gives $1,AgM,1+BgM$. If
+$p\nmid B$, this is an impossible cubic by the observation
+below. Thus $p\mid B$, and $g>1$ by distinctness upstairs.
+At any prime $q\mid g$, take $N=pq$. The two coefficients
+$Ag,k$ have orders $p,q$ respectively and the coefficient
+$Bg$ vanishes. For odd $q$ apply the two-prime case there,
+as $p\le127$ and $q\le5p$. For $q=2$ use the quadratic
+lift theorem of~\cite{quadratic} with base $pM\ge14$.
+\end{proof}
+
+Here and below, three distinct positions modulo $pM$
+with a tie modulo $M\ge6$ cannot be APN. By~\cite{cubic}
+there is no even-degree example, and in odd degree
+the supports are translates of $\{0,2,3\}$ and
+$\{0,1,(pM-1)/2\}$. Both have distinct residues modulo
+$M$, since $(pM-1)/2$ reduces to $(M-1)/2$.
+
+Define for $(x,y)\in\R^2$
+\[
+   \Psi(x,y)=\tfrac{24}{5}\big(4|x|+\max(|x|,|y|)\big),
+          \qquad D(x)=p^{v_p(\gcd(x,m))}.
+\]
+\begin{lemma}\label{lem:project}
+Suppose either support is APN. For any $l,r\in\Z$ with
+$lr\ne0$ and $lt\equiv r\bmod m$ one has
+\[
+                m\le pD(l)\Psi(l,r).
+\]
+\end{lemma}
+\begin{proof}
+Assume strict reverse inequality. Write
+$d=\gcd(l,m)/D(l)$, $M=m/d$, $L=l/d$, $R=r/d$.
+These are integers and
+\[
+   M>pD(l)\Psi(L,R),\qquad Lt\equiv R\bmod M,\qquad
+    \gcd(L,M)=D(l).
+\]
+In particular $M\ge6$ and $0<|R|<M$, so $t$ does not
+vanish modulo $M$. On restricting to degree $pM$, replace
+$A,B$ by $Ad,Bd$. The nonzero conditions modulo $p$
+persist. In case I the labels remain distinct. In case
+II the only possible tie is $t\equiv1+Bm\bmod pM$,
+and its carry gives $0,Am,2+Bm$. This is the impossible
+cubic above.
+
+Thus in both cases the result is a four-element support
+of the same type. The proof of the relation estimate in~\cite[Lemma 2]{approx}
+applies in degree $pM$ under just the gcd conditions on the
+coefficients and the displayed relation. It gives
+$M\le p\gcd(L,M)\Psi(L,R)$, a contradiction.
+\end{proof}
+
+\section{Small indices}
+
+Suppose $p\le19$, $m\ge H_p$ and the support is APN.
+Then $m\ge2200p^2$ and $g>5p$, by Lemma~\ref{lem:g}
+and the observation for case I. Indeed $8pg^2\le200p^3$
+for $g\le5p$, while $m>200p^3$.
+
+Take a shortest nonzero vector $v=(x,y)$ of
+$\Lambda=\{(l,r)\in\Z^2:lt\equiv r\bmod m\}$
+in the norm
+\[
+             \T(l,r)=\max(5|l|,|l|+|r|).
+\]
+Write $T=\T(v)$. The lattice has determinant $m$ and the
+ball of radius $T$ has area $4\int_0^{T/5}(T-z)\,dz=18T^2/25$.
+Minkowski's theorem on the open ball gives
+\begin{equation}\label{eq:mink}
+     T\le\sqrt{50m/9},\qquad |x|\le T/5,\qquad
+           \Psi(v)\le192T/25 .
+\end{equation}
+In particular $x\ne0$. The primitive lattice vector $v$
+extends to a basis $v,w_0$ of determinant $m$.
+
+As in~\cite{approx}, on the line $w_0+\R v$ choose
+\[
+ w_*=\begin{cases}
+ (0,m/x),&T=5|x|,\\
+ (-\operatorname{sgn}y,\operatorname{sgn}x)m/T,&\text{otherwise}.
+ \end{cases}
+\]
+In either case $\det(v,w_*)=m$ and $\Psi(w_*)=24m/T$.
+Write $w_*=w_0+\alpha v$. We seek $w=w_0+jv$ with both
+coordinates nonzero, first coordinate prime to $p$, and
+$p\Psi(w)<m$, contradicting Lemma~\ref{lem:project}.
+
+If $y=0$, then $|x|=g$ and $T=5g\ge25p+5$. The two first
+coordinates of the basis are coprime, since $(1,t)\in\Lambda$.
+Thus one of two consecutive integers $j$ at distance at most
+one from $\alpha$ gives the desired condition modulo $p$.
+The second coordinate is $m/x\ne0$. Using
+$\Psi(v)=24T/5$, we have
+\[
+                  \frac{p\Psi(w)}m
+           \le p\left(\frac{24}{T}+\frac{24T}{5m}\right)<1.
+\]
+
+For the last inequality use convexity in $T$ and check at
+$25p+5$ and $\sqrt{50m/9}$, as detailed below.
+
+Suppose $y\ne0$. Then $D(x)>1$ and hence $p\mid x$, since if $D(x)=1$ the bound
+\[
+      p\Psi(v)\le(192/25)p\sqrt{50m/9}<m
+\]
+contradicts Lemma~\ref{lem:project}. We claim $T\ge26p$.
+When $D(x)\le5p$ and $p=3,5$, one has
+$m\le(192/25)pD(x)T$ and $m\ge250\,000$, which suffice.
+For $p\ge7$ and $D(x)\le5p$ the power $D(x)$ equals $p$.
+Then $m>200p^3$ and the same inequality gives the claim.
+For $D(x)>5p$ one has $D(x)\ge7p$ and $T\ge5D(x)$.
+
+Every $j$ gives a first coordinate prime to $p$.
+If $T<\sqrt{2m}$, take a nearest integer to $\alpha$.
+The second coordinate of $w_*$ has absolute value at least
+$m/T>T/2$, so that of $w$ is nonzero. Otherwise use two
+consecutive integers within distance one, choosing one
+which avoids zero in the second coordinate since $y\ne0$.
+In these two intervals, respectively, this gives
+\[
+    \frac{p\Psi(w)}m\le
+       p\left(\frac{24}{T}+\frac{C T}{m}\right),\qquad
+       C=96/25,\quad192/25 .
+\]
+
+Here are the strict endpoint checks for all three intervals.
+At $T=\sqrt{Bm}$ for $B=2,50/9$ use the largest $C=192/25$.
+The squared bound is
+\[
+        \frac{p^2}m (576/B+48C+C^2B)\le800/2200.
+\]
+At $26p$ we have $24/26+(96/25)26/2200<1$.
+At $25p+5$ the expression with $C=24/5$ satisfies
+\[
+    p\left(\frac{24}{25p+5}+
+           \frac{24(25p+5)}{5H_p}\right)<999/1000
+\]
+by substitution at $p=3,5,7,11,13,17,19$.
+Convexity now gives the required strict bound everywhere.
+This proves Theorem~\ref{thm:lifts} for $p\le19$.
+
+\section{Larger indices}
+
+Use $23\le p\le127$ and $m\ge2000p$. Assume the support
+is APN. For $a\in\Z/p$ take the representative in
+$(-p/2,p/2)$. There exists $c\ne0$ modulo $p$ such that,
+writing $a,b$ for the representatives of $cA,cB$, we have
+\begin{align}
+  \text{I:}\quad &\max(|a|,|b|)\le 4p/23,\label{eq:I}\\
+  \text{II:}\quad &\max(0,a,b)-\min(0,a,b)\le 5p/23 .
+       \label{eq:II}
+\end{align}
+
+For a direct check take $\beta=B/A\bmod p$.
+For every $\beta$ from $0$ to $p-1$ try $a=1,\ldots,(p-1)/2$
+and put $b$ equal to the centered residue of $a\beta$.
+In each row separately the minimum on the left satisfies
+the asserted inequality. This finite verification is given
+in \path{verify.py}. Take $c=a/A$. The truncation to half
+the values also follows by sign symmetry.
+
+\subsection{A rational approximation}
+
+By the circular pigeonhole principle there exist $d,k\in\Z$
+with
+\[
+       1\le d\le6p,\qquad (d,k)=1,\qquad
+       r=dt-km,\qquad |r|\le m/(6p+1).
+\]
+Indeed use the smallest gap between the $6p+1$ multiples
+of $t/m$ indexed by $0,\ldots,6p$, taking a zero gap
+for any repetition, then divide by any common factor.
+
+We must have $d\ge14$. Otherwise, if $r=0$ we have
+$g=d\le13$ and $m>8pg^2$, impossible by Lemma~\ref{lem:g}
+or by $g=m$ in case I. If $r\ne0$, then $D(d)=1$ and
+\[
+ p\Psi(d,r)
+      \le24pd+(24/5)p|r|
+      \le312p+4m/5<m,
+\]
+contradicting Lemma~\ref{lem:project}.
+
+Take $c$ centered. Choose $d$ consecutive integers $j$
+with $|j+c/p|\le d/2$, and put $h=c+pj$.
+Thus $0<|h|\le3p^2$ and $p\nmid h$. In the circle
+$\R/\Z$ the $d$ points
+\[
+             z_j=\frac{ht}{pm}
+                =\frac{ct}{pm}+\frac{jk}{d}
+                          +\frac{jr}{dm}
+\]
+differ from an equally spaced grid by at most $1/(6p)$,
+since $|j|\le d$. Also the $z_j$ are distinct. Indeed,
+if $g<d$, then the reduced fractions $t/m$ and $k/d$
+are unequal and have distance at least $1/(gd)$, whereas
+their distance is at most $1/((6p+1)d)$. Hence $g\ge d$.
+
+\subsection{A short interval in the full degree}
+
+Multiply the four labels by $h$ and divide by $pm$ to
+work on the circle. We will place them in an interval
+of length $23/100$, with all four distinct.
+
+In case I the marks are $0,a/p,z_j,z_j+b/p$. Choose a grid
+point nearest $(a-b)/(2p)$. After lifting to the real line,
+the midpoints of the two pairs are at distance at most
+$1/(2d)+1/(6p)$. The full span is at most
+\[
+           \frac4{23}+\frac1{28}+\frac1{138}<\frac{23}{100}.
+\]
+Both pairs stay distinct and cannot overlap. An overlap
+would imply $ht\equiv0\bmod m$, but $\gcd(t,m)=1$
+and $|h|\le3p^2<m/5$.
+
+In case II take the interval spanned by $0,a/p,b/p$
+and its midpoint $u$. There are at least three grid
+points within circular distance $3/(2d)$ of $u$.
+Choose one whose actual $z_j$ is different from both
+$0$ and $a/p$, possible by distinctness. The four marks
+are now
+\[
+           0,\qquad a/p,\qquad b/p+h/(pm),\qquad z_j .
+\]
+Writing $R$ for the length of the initial interval,
+their span after lifting is at most
+\[
+ \max\left(R,\frac R2+\frac3{2d}+\frac1{6p}\right)+
+        \frac{|h|}{pm}
+ \le\max\left(\frac5{23},\frac5{46}+\frac3{28}+\frac1{138}\right)
+        +\frac3{2000}<\frac{23}{100}.
+\]
+The third mark differs from the first two since
+$0<|h|<m/5$. If it coincides with $z_j$, let
+$f=\gcd(h,pm)=\gcd(h,m)$ and $M=m/f>5$. Then
+$t\equiv1+Bm\bmod pM$. As in Lemma~\ref{lem:project},
+the carry gives the impossible cubic $0,Am,2+Bm$
+in degree $pM$, because $p\nmid Af$. Thus all marks are
+distinct in both cases.
+
+\subsection{Applying the compression theorem}
+
+The multiplication by $h$ was a way to find an interval.
+We do not need invariance of APN under this operation.
+Put $f=\gcd(h,pm)$ and $M=m/f>5$ as above. Negate the
+marks if necessary to take $h>0$. In integer coordinates
+their span $s$ is at most $(23/100)pm$. With
+$A_0=24.8071$, $L_0=4.0032$,
+\[
+      \frac{A_0 h+L_0 s}{pm}
+           \le A_0\,\frac3{2000}+L_0\,\frac{23}{100}<1.
+\]
+The four labels modulo $pM$ remain distinct. All four
+integer marks are divisible by $f$ and $h/f$ is a
+unit modulo $pM$. Divide the marks by $f$, subtract the
+least and take denominator $h/f$, then divide the list and
+denominator by their common factor. This compresses the
+support in degree $pM$. The cost inequality, divided by
+$f$, gives the strict Betti bound for this compression.
+Here we use just the coefficient comparison in the proof of
+\cite[Proposition 5]{count}, as in~\cite[Proposition 4]{class}.
+It has no prime-factor or minimum-degree hypothesis.
+By~\cite[Theorem 2]{class}, APN on the subfield forces a
+translate of $\K_{pM}$. But $0,Am$ are equal modulo $M$,
+whereas the four labels of $\K_{pM}$ are distinct there.
+This contradiction proves Theorem~\ref{thm:lifts}.
+
+\section{Ordering the prime indices}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The Kasami statements are recalled in~\cite[Section 1]{large}.
+Suppose an APN support outside the stated orbit exists.
+As $n>234\,984$, apply~\cite[Proposition 4]{class} with
+$P=131$. There exists a divisor $h$ of $n$, $1<h\le130$,
+such that the four original labels in degree $n/h$
+have a tie or give a Kasami translate.
+
+Ascend to $n$ by multiplying by the prime factors of $h$
+in \emph{nondecreasing} order, with multiplicity.
+Take the first level $pm$ where the four original
+labels are distinct and outside the Kasami orbit.
+Thus $m$ is the preceding degree, and $n/m\le130$
+has least prime divisor $p$. For $p=2$ the quadratic
+lift theorem~\cite{quadratic} gives a contradiction.
+For odd $p$ we verify $m\ge H_p$ by grouping the primes up to $127$.
+\begin{itemize}
+\item If $p\le7$, use $m\ge n/130>250\,000$.
+\item If $p=11$, then $n/m$ is $11$ or $121$, and
+$33\,000\,000>121 H_{11}$.
+\item If $p\ge13$, then $n/m=p$ since $13^2>130$.
+For $p=13,17,19$ use $pH_p\le19H_{19}<33\,000\,000$.
+For $p\ge23$ use $pH_p\le2000\cdot127^2<33\,000\,000$.
+\end{itemize}
+
+Here $m>63p$. A Kasami translate or one carry at
+degree $m$ is impossible by~\cite[Section 3]{large},
+which uses precisely this bound and $p\le127$.
+Weight one after carrying would have constant derivative.
+To identify the two-carry forms, translate the first pair to residue zero. The
+next carry uses the two remaining labels or one of
+them with the new position one. Distinctness modulo
+$pm$ gives the required nonzero coefficients modulo $p$.
+This gives cases I and II, both excluded by Theorem~\ref{thm:lifts}.
+\end{proof}
+
+\section{Numerical checks}
+
+The step depending on a finite set of multipliers is small.
+In~\eqref{eq:I}--\eqref{eq:II} there are $1\,643$ ratios
+over $23$ primes. The verifier computes the minima twice.
+First it uses centered integers. For the span it also
+takes the gaps between consecutive residues around the
+circle of circumference $p$ and subtracts the largest gap
+from $p$. For a span less than $p/2$ the two calculations
+give the same minimum since the set contains zero.
+
+The tightest endpoint in the small-index estimates occurs
+for the horizontal vector at $p=11$. The ratio there with
+$m=H_{11}$ is $9\,302\,073/9\,317\,035$. The final
+multiplication checks use the following maxima, with
+$r$ running over the integers from $2$ to $130$ with odd
+least prime factor $p$ in the indicated group.
+\[
+\begin{array}{c|r|r}
+  p & r\text{ attaining the maximum} & \max rH_p\\
+\hline
+  3,5,7 & 129 & 32\,250\,000\\
+  11 & 121 & 32\,210\,321\\
+  13,17,19 & 19 & 26\,064\,219\\
+  23\le p\le127 & 127 & 32\,258\,000
+\end{array}
+\]
+The program also tests the signed subfield reduction on
+$360\,000$ examples, including repeated prime factors.
+The absolute cutoff leaves a finite range below it.
+The proof does not assert that this range has been checked.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{cubic} F. Slaughter,
+\emph{Weight-three APN powers}, \path{cubic-classification/}.
+\bibitem{quadratic} \emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/}.
+\bibitem{count} \emph{Counting on a derivative fiber square},
+\path{quartic-count/}.
+\bibitem{class} \emph{Weight four in large prime degrees},
+\path{quartic-classification/}.
+\bibitem{approx} \emph{Short relations for a lift of a Gold power},
+\path{quartic-approximation/}.
+\bibitem{large} \emph{Weight four in all sufficiently large degrees},
+\path{quartic-all-large/}.
+\end{thebibliography}
+\end{document}

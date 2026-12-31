@@ -1,0 +1,184 @@
+\section{Moving a set of active ratios}
+
+\begin{theorem}\label{thm:ratio}
+Suppose $e\ge25$. If $d_S$ is APN, then
+\[
+                              b\in\{2a,3a,4a\}.
+\]
+\end{theorem}
+
+By Corollary~\ref{cor:coprime} write $r=ka$ with
+$\gcd(a,e)=1$. We will exclude $k\ge4$.
+Use the additive chart throughout. Index rows by $\Z/e$
+in step $a$ order, so index $i$ denotes physical row
+$[ia]$, with brackets for least nonnegative residues.
+For a nonempty set $A$ of indices say that
+\begin{itemize}
+\item $A$ is independent if it contains no two indices
+differing by $k$ modulo $e$,
+\item $A$ covers if every gap between successive elements
+of $A$ on the circle is at most $k$, counting the single
+gap of a singleton as $e$.
+\end{itemize}
+Here $e\nmid k$ by the distinct residues.
+
+\begin{lemma}\label{lem:adjacent}
+To each independent covering set $A$ one can assign a
+geometric component $C_A$ of the additive incidence.
+It is dominant over the chart base and distinct from
+the translation sections. The assignment satisfies
+\[
+                 D^a C_A=C_{A-1}.
+\]
+Two independent covering sets differing at a single site
+have the same component.
+\end{lemma}
+\begin{proof}
+For $i\in A$ keep the cost-$r$ arrow of tail $[ia+a]$,
+with head $[ia+b]$. The heads and tails are disjoint by
+independence. Give $X_j$ weight $2^{(j+l_j)/e}$ with
+$l_j=r$ at those tails and zero elsewhere.
+Since $r$ is the unique least gap, only the chosen ratios
+have weight zero. They have independent exponent vectors,
+so they give an affine space on the chart base.
+Write $P_i=X_{[ia]+b}/X_{[ia]+a}$ for the lifted ratio,
+a power of two of the chosen generator. Only the rows
+indexed by $A$ are altered. Their equations are
+\begin{equation}\label{eq:active}
+ U_{[ia]}+U_{[ia]+a}+P_i\bigl(U_{[ia]}+U_{[ia]+b}\bigr)=0,
+                         \qquad i\in A .
+\end{equation}
+Every other row reads $U_j=U_{j+a}$ in physical coordinates.
+
+Give the $U_{[ia]}$ for $i\in A$ independent parameters.
+On the unaltered links, determine each entry by following
+the cycle forward to the next active row and taking the
+appropriate powers or roots of Frobenius. More explicitly,
+for a lifted address $u\ge0$ let $h\ge0$ be the first
+integer with $[u+ha]$ active in physical coordinates.
+Then $U_u=U_{u+ha}$, a power of the parameter at that
+site. Two different lifted active addresses give different
+functions, since they either refer to different parameters
+or differ by a nonzero number of wraps. This description
+also holds if the step $a$ exceeds $e$.
+
+In~\eqref{eq:active} both sums of two $U$ entries are
+therefore generically nonzero. Solve for $P_i$.
+Also $1+P_i\ne0$ generically since there is an active index
+among $i+1,\ldots,i+k$ by coverage. The next active address
+from $[ia]+a$ thus precedes $[ia]+b=[ia]+(k+1)a$,
+so $U_{[ia]+a}\ne U_{[ia]+b}$ generically.
+The resulting family is irreducible by the uniqueness
+of Frobenius roots on geometric points, using finite
+radicial covers as before.
+
+A generic point of this family lies on a unique component.
+Indeed invert the chosen ratio generators on the base.
+Their exponent vectors have coefficient $-1$ at their own
+tails and zero at every other chosen tail. As in the proof
+of Theorem~\ref{thm:bridge}, the algebra is Laurent in these
+generators over a monomial algebra with positive weights
+at its origin. At every closed point of the family in the
+indicated open the base therefore has integral completion,
+adjoining power series variables for the Laurent coordinates.
+The Jacobian in the $U$ entries is triangular with diagonal
+entries $1+P_i$ at the active rows and one elsewhere.
+Every wrapped occurrence has zero derivative.
+Thus the completed incidence ring is the completed base
+ring. The projection is étale here and gives a dominant
+component, denoted $C_A$. The free parameters exclude both
+translation sections. The construction is equivariant
+under $D^a$ since it shifts the physical rows by $-a$
+and acts by Frobenius powers at wraps.
+
+Let $B=A\cup\{j\}$ be independent with $j\notin A$.
+The generic point of the family at $A$ also lies in the
+family at $B$ when we allow a zero ratio in the latter.
+In fact the denominator for solving the new row is nonzero
+there. From index $j$, the next active address in $A$ is
+at most $k$ steps away and strictly precedes the address
+$[ja]+b$. This gives $U_{[ja]}\ne U_{[ja]+b}$
+generically. The numerator vanishes by the unaltered row.
+In the parameterization for $B$ one simply specializes
+the added parameter to this determined value and obtains
+$P_j=0$. Thus $C_B$ contains the generic family at $A$,
+and uniqueness gives $C_A=C_B$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:ratio}]
+We use Lemma~\ref{lem:adjacent} to join a set to a translate
+by a generator of $\Z/e$. This suffices since $D^e$
+is squaring, which fixes the constructed component.
+Indeed the chart, the family at $A$ and its closure are
+defined over $\F_2$, and the component there is unique.
+Equivalently one can use the repeated shift identity in
+Lemma~\ref{lem:adjacent} together with invariance under
+coordinatewise squaring. As $\gcd(a,e)=1$, the component
+is then preserved by $D$ itself and the point estimate
+in~\cite[Section~2]{infinity} applies.
+
+If $k\ge e$ choose a unit $h$ modulo $e$ avoiding $\pm k$.
+Such a unit exists since $e\ge25$ has at least four units.
+For example besides $\pm1$ use $\pm2$ for odd $e$.
+For $e=2m$ use $\pm(m-1)$ if $m$ is even and
+$\pm(m-2)$ otherwise. Use the sets $\{0\},\{0,h\},\{h\}$.
+
+For $k<e$ we will translate a set by one, moving each
+site one place forward. A move inserts the new site first
+and then removes the old one. Both steps will preserve
+independence and coverage. Note that $k\ne e-1$ since
+$e\nmid b$.
+
+Suppose first that $\lceil e/2\rceil+2\le k<e$.
+Use two sites at distances $\lfloor e/2\rfloor$ and
+$\lceil e/2\rceil$. While shifting both forward all individual
+gaps are at most $\lceil e/2\rceil+1<k$. With a new site
+inserted the sums of two successive gaps are either $e-1$
+or at most $\lceil e/2\rceil+1$, so independence holds also
+at these steps.
+
+Now suppose $5\le k\le\lceil e/2\rceil+1$.
+Put $L=\lfloor k/2\rfloor+1$ and $U=k-1$.
+We claim that $m=\lfloor e/U\rfloor+1$ satisfies
+\[
+                         mL<e<mU .
+\]
+For $5\le k\le10$ one has $LU/(U-L)\le20$, so
+$e>L U/(U-L)$ gives the claim. For $k\ge11$,
+$L/U<2/3$. If $m\ge3$ then
+$mL<(m-1)U\le e$. If $m=2$, then $e\ge2U-1$,
+so $2L<e$ again.
+
+Take $m$ cyclic gaps in $[L,U]$ with sum $e$.
+All such lists give independent covering sets since two
+gaps already sum to more than $k$. To keep each gap in
+range during translation, at a gap of size $L$ move its
+right endpoint first, and at one of size $U$ move the left
+endpoint first. These precedence constraints have no cycle
+since the gaps are neither all $L$ nor all $U$.
+This holds also for $m=2$ with two gaps between the same
+sites. Follow an ordering respecting the constraints.
+When a new site is inserted, the extra gap one together
+with either neighboring gap still has size at most $U$,
+by the bound before and after the move. All other gaps
+are in $[L,U]$, so no sum of consecutive gaps is $k$.
+
+Finally let $k=4$. Put $m=\lfloor e/3\rfloor+1$
+and $h=3m-e$, so $1\le h\le3$ and $m\ge9$.
+Use gaps of three except at positions $0,2,\ldots,2h-2$
+among the $m$ gaps, where they are two.
+A gap two can advance one position by exchanging with
+the next gap three if the gap after that is also three.
+This moves the common site forward one place. The gaps
+two remain isolated. Upon insertion of the new site,
+the two gaps $2,3$ are replaced by $2,1,2$ flanked by
+threes, so four is still absent from all consecutive sums.
+
+Advance the last gap of size two from position $2h-2$ to
+position $m-2$. Then in descending order advance the others
+two positions each, starting with the one at $2h-4$
+if present. Finally advance the gap of size two at $m-2$ twice to
+position zero. Each exchange has the required two following
+threes. Every boundary between adjacent gaps has been used
+once, translating the set by one. This completes the proof.
+\end{proof}

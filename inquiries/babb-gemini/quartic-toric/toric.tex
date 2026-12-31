@@ -1,0 +1,594 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Projective torus bounds for four positions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Projective torus bounds for four positions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+{\huge\bfseries\color{ink} Projective torus bounds for four positions\par}
+\vspace{5pt}
+{\large\color{teal} Four monomials per equation and an exclusion in degree 89\par}
+\vspace{8pt}
+\newcommand{\MV}{\operatorname{MV}}
+\newcommand{\GG}{\mathbb G}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+
+We count collisions among four nonzero field elements, up to
+simultaneous scaling. Each vertex now has four projective coordinates.
+Both the linear condition on a vertex and the condition on the powers
+of the four elements have just four terms. The resulting mixed volume
+uses simplices of dimension three, regardless of the degree of the powers.
+
+\section{The projective count}
+
+Let $n>\ell\ge2$, $\gcd(n,\ell)=1$, $Q=2^n$.
+Fix integers $0<a<b<c$ and write $U=\{0,a,b,c\}$.
+For the power on $\F_Q$ use the representative $1\le d\le Q-1$ of
+\[
+      d\equiv\sum_{u\in U} 2^{[u\ell^{-1}]_n} \pmod{Q-1}
+\]
+with residues in $[0,n-1]$. A power is almost perfect nonlinear
+(APN) if every nonempty fiber of $x\mapsto x^d+(1+x)^d$
+contains exactly two points.
+This is equivalent to the usual definition by scaling any nonzero
+input difference to one.
+
+A list of length $\ell$ uses $z_{i+\ell}=z_i^2$ and
+$D(z)_i=z_{i+1}$, also for projective entries with componentwise squares.
+Write
+\[
+ f_i(z)=\prod_{u\in U}z_{i+u}+\prod_{u\in U}(1+z_{i+u}).
+\]
+We assume that the affine scheme $f_i(X)=f_i(Y)$ for
+$0\le i<\ell$ has a $D$-stable geometric irreducible component
+of dimension $\ell$ other than the graphs $Y=X$, $Y=X+\one$.
+
+In $(\PP^3)^\ell$ require all coordinates nonzero. Write $P_{ik}$
+for the four coordinates of vertex $i$, $0\le k\le3$. On this torus
+let $V$ be cut out by
+\[
+ L_i=\sum_{k=0}^3 P_{ik}=0,\qquad
+ R_i=\sum_{k=0}^3\prod_{u\in U}P_{i+u,k}=0
+      \qquad(0\le i<\ell).
+\]
+Use $P_{i3}=1$ for the affine representatives. The torus
+is the principal open in this affine chart where the product
+of the remaining coordinates is nonzero, and $V$ is affine.
+Let $\Delta=\operatorname{conv}(0,e_0,e_1,e_2)\subset\mathbb R^3$,
+using the coordinate unit vectors. The corresponding Newton polytopes are
+\[
+     \mathcal L_i=e_i\otimes\Delta,\qquad
+     \mathcal R_i=W_i\otimes\Delta,\qquad
+     W_{ij}=\sum_{\substack{u\in U\\i+u\equiv j\bmod\ell}}
+                       2^{\lfloor(i+u)/\ell\rfloor}.
+\]
+Write $\MV$ for mixed volume normalized so that in $m$ variables
+$\MV(K,\ldots,K)=m!\vol_m(K)$. Brackets denote repeated arguments.
+
+\begin{theorem}\label{main}
+Subject to the component assumption, put
+\[
+  B=\sum_{\substack{1\le p_i,q_i\le3\\\sum_i(p_i+q_i)=3\ell}}
+       \left(\prod_i p_i\right)
+       \MV\big((\mathcal L_i[p_i],\mathcal R_i[q_i])_{0\le i<\ell}\big).
+\]
+If $B^2<Q$, then the power $x^d$ is not APN.
+\end{theorem}
+\begin{proof}
+First $V$ has pure dimension $\ell$. Inside the smooth product
+of the vertex planes $L_i=0$ stratify by the set of rows with
+\[
+              P_{i+a}P_{i+b}P_{i+c}=\one
+\]
+in the normalized coordinates, multiplying componentwise.
+For every row outside that set, $dR_i$ gives a pivot in
+vertex $i$, since the coefficients on the four coordinates
+are nonconstant. Indeed if the first three are equal to $t$, then
+$L_i=R_i=0$ and $P_{i3}=1$ force $t=1$.
+Its remaining nonzero derivatives are at later
+vertices, as wrapped powers have zero derivative.
+For an index in the set put $j=(i+a)\bmod\ell$. Taking
+$2^{\lfloor(i+a)/\ell\rfloor}$th roots gives the additional
+condition
+\[
+                     P_jP_{j+b-a}P_{j+c-a}=\one
+\]
+on the reduced stratum. Its first two coordinate equations have
+independent pivots at $j$, since $P_{j0},P_{j1}$ are local coordinates
+on the plane and all entries are nonzero. Again the other
+derivatives can only be at later vertices. Use these two pivots in
+place of any previous one there. Since the $j$ are distinct, the
+total is at least $\ell$. This bounds the dimension of each stratum
+by $\ell$, and the equation count gives the reverse bound on
+every component. In particular the equations define a local
+complete intersection in the torus.
+
+Three geometric components fixed by $D$ come from the three
+partitions of the four positions into two pairs. Require equality
+within each pair at every vertex. Each resulting variety is a torus
+of dimension $\ell$. They are distinct. The chart $P_{i0}\ne P_{i1}$
+for all $i$ permits the representative
+$(X_i,1+X_i,Y_i,1+Y_i)$. The component assumed above meets the
+open where all four entries are nonzero at every vertex.
+Otherwise some $X_i$ or $Y_i$ would be identically zero or one,
+and stability forces the corresponding whole list to be that
+constant. The other list would satisfy $f_0=1$, a nontrivial
+condition since $\partial f_0/\partial z_0$ has constant term one.
+This contradicts dimension $\ell$. Its closure in $V$ gives
+a fourth fixed component, as the third pairing outside the two
+graphs is disjoint from the chart.
+
+A $D^n$-fixed point is specified by a nonzero-coordinate
+projective point over $\F_Q$ in the initial slot, the remaining
+slots being its conjugates under the $2^{[\ell^{-1}]_n}$-power
+map. Indeed $D^\ell=\Fr_1$ is squaring, and on the fixed points
+$D=(D^\ell)^{[\ell^{-1}]_n}$. Conversely this prescription
+satisfies the wrap and the fixed point condition. The two equations
+in slot zero say that both the four entries and their $d$th powers
+sum to zero. If the power is APN this requires a pairing. For
+if the first two entries differ, dividing all entries by their
+sum reduces to the derivative criterion, and otherwise the last
+two agree as well. Each pairing supplies $Q-1$ points and their
+pairwise intersections are the same single point. Thus APN gives
+$3Q-5$ fixed points.
+
+It remains to justify the error term in the projective chart.
+Write $c_n$ for the number of components fixed by $D^n$.
+Take one independently generic linear form $H_i$ in each set of
+four coordinates. On the geometric generic coefficient field
+let $j$ denote the open immersion removing their zero sets from $V$.
+For an odd coefficient prime $\lambda$ put
+\[
+     M_\Lambda(V)=R\Gamma_c(V,Rj_*\Lambda),\qquad
+       \Lambda\in\{\QQ_\lambda,\F_\lambda\}.
+\]
+The argument of~\cite[Lemmas 2--4]{cycle} gives
+\begin{equation}\label{trace}
+  \big|\#\Fix(D^n\mid V)-c_n Q\big|
+                   \le \sqrt Q\dim H^\ell M_{\QQ_\lambda}(V).
+\end{equation}
+We detail its hypotheses on this torus.
+
+Use the closure of the reduction in $(\PP^3)^\ell$. The shift
+extends and preserves the open and its complement in both
+directions. All positive powers of $D^n$ contract maximal ideals
+at fixed points, since every vertex is raised to an even power.
+The contracting trace formula, top component calculation and
+weight cancellation in~\cite[Lemma 2]{cycle} therefore apply.
+The error on the left before absolute values is the alternating
+trace on compact supports selecting only algebraic eigenvalues
+whose complex conjugates all have modulus at most $\sqrt Q$.
+For the comparison with $M$, shift the generic coefficients
+along with the blocks and raise them to the same powers of two.
+The Kummer summands of $R^v j_*$ are indexed by subsets of
+$v$ cuts, with twist $-v$. A proper nonempty subset has a
+nontrivial orbit and hence zero selected trace, by invariance of
+the selection under roots of unity. The full intersection is
+zero-dimensional or empty by generic incidence, and contributes
+only $Q$ times roots of unity. This proves the trace comparison.
+
+For concentration and the Kummer summands, the proof of
+\cite[Lemma 3]{cycle} works unchanged. The open immersion $b$
+of the torus part in its closure is affine, being locally the
+complement of a product of coordinate equations. The open
+obtained by removing the hyperplanes on the closure is affine,
+being closed in a product of affine three-spaces. Universally on
+each projective chart, replace one coefficient of each cut by
+the value of its linear form divided by a nonvanishing coordinate.
+The resulting product description by coordinate hyperplanes
+gives the Kummer summands and exchanges $b_!$ and ordinary
+direct image across the cuts after generic base change.
+Thus Artin vanishing on the two affine opens, applied to the
+perverse shifted constant sheaf of the complete intersection,
+gives concentration of $M_\Lambda$ in degree $\ell$.
+This completes~\eqref{trace} and gives
+\[
+ \dim H^\ell M_\Lambda(V)
+       =(-1)^\ell\sum_{I\subseteq\{0,\ldots,\ell-1\}}
+         (-1)^{|I|}\chi_c\Big(V\cap\bigcap_{i\in I}\{H_i=0\},\Lambda\Big).
+\]
+In particular the dimensions for both coefficient fields agree
+by the universal coefficient sequence. Indeed each compactly
+supported term is obtained from a bounded complex of finite free
+$\mathbb Z_\lambda$-modules by extension of scalars or derived
+reduction, which preserve the Euler characteristic.
+
+Lift the $2\ell$ equations to characteristic zero with independent
+generic coefficients on the same four terms of each. By the proof
+of~\cite[Lemma 2]{boxes}, the resulting generic middle dimension
+bounds the special middle dimension from above. Here are the
+details of adapting that proof. Use one independent variable
+per lifted coefficient, lifting one to one plus twice that
+variable, and keep the independent hyperplane parameters.
+On the strictly henselian trait at the generic point over two
+the ambient torus is smooth. The equations form a regular
+sequence modulo two by the purity above, giving flatness and
+the local complete intersection property. The generic system is
+smooth of the expected dimension by incidence, using independent
+constant terms. Formation of the ordinary direct image across
+the cuts commutes with restriction to both fibers by the same
+universal coordinate change and relative purity as in the cited
+lemma. With torsion coefficients, the shifted complex
+$R\pi_!Rj_*\F_\lambda[\ell+1]$ for the total family over the
+trait satisfies perverse cosupport since $\pi$ is affine.
+Consequently its special degree $-1$ injects into the inertia
+invariants in generic degree $-1$ by localization, as there.
+This proves the comparison without requiring smoothness of
+the special torus section.
+
+In characteristic zero the signed torus Euler characteristic
+with cuts indexed by $I$ is the sum of the normalized mixed
+volumes taking each of the $2\ell+|I|$ polytopes with positive
+multiplicity and total multiplicity $3\ell$. This is the toric
+intersection calculation of~\cite[Section 3]{boxes}. It needs
+only the four vertex monomials here. In a smooth projective toric
+refinement their sections have no base point on any orbit, since
+a vertex on the corresponding face gives a nonvanishing section.
+Independent generic equations thus meet every orbit transversely
+or have empty intersection there. In particular no condition on
+the special coefficients at the toric boundary is used.
+
+For $i\in I$ the cut has polytope $\mathcal L_i$ as well.
+At total multiplicity $p_i$ there are $p_i-1$ ways to use the two
+copies positively, and one contribution from omitting that cut.
+Each simplex can occur at most three times for a nonzero mixed
+volume by its dimension. This gives exactly the number $B$ in
+the statement. As $c_n\ge4$, the bound~\eqref{trace} with
+$B<\sqrt Q$ contradicts the APN count.
+\end{proof}
+
+\section{A sum over vertices}
+
+For the rest of the paper take
+\[
+                  \ell=7,\qquad U=\{0,5,10,15\}.
+\]
+Relabel both rows and columns by multiplication by five modulo
+seven. With $h_i=\lfloor5i/7\rfloor$ the matrix is then
+\begin{equation}\label{weights}
+       W_{i,(i+j)\bmod7}=2^{h_{i+j}-h_i}\quad(0\le j\le3),
+       \qquad W_{ik}=0\quad\text{otherwise}.
+\end{equation}
+Before relabeling, $W=1+T^5+T^{10}+T^{15}$, with $T$ the
+linear shift appending twice the first coordinate. Its eigenvalues
+are evaluated at the seven distinct roots of $T^7=2$.
+The fifth powers of the roots run through those of $z^7=32$,
+and similarly the twentieth powers through the roots of
+$z^7=2^{20}$. Hence $|\det W|=(2^{20}-1)/(32-1)=33825$.
+
+For four indices called colors put $e_3=0$ in $\mathbb R^3$,
+keeping $e_0,e_1,e_2$ as unit vectors. Use real variables
+$x_{ir}$ for $0\le i<7$ and $r=0,1,2$, and $x_{i3}=0$.
+Lift the four vertices of each simplex to independent generic
+rational heights. At $x$ take the minima of the linear forms
+on each simplex plus the respective heights.
+Translating $x$ and adding constants per simplex, the lists of
+values may be written
+\[
+             x_{ir},\qquad (W x)_{ir}+\nu_{ir},
+                \quad 0\le r\le3,\quad \nu_{i3}=0 .
+\]
+Here $\nu$ has $21$ free entries, since the other $35$ height
+parameters were removed by these changes. Subtract the minimum
+in each list, obtaining its four nonnegative slacks $S_{ir}$
+or $T_{ir}$ respectively. Their equations are
+\begin{equation}\label{slacks}
+   T_{ir}-T_{i3}-\sum_j W_{ij}(S_{jr}-S_{j3})=\nu_{ir}
+                                  \qquad(r=0,1,2).
+\end{equation}
+Conversely any nonnegative solution with a zero in each list
+comes from a unique $x$, by setting $x_{ir}=S_{ir}-S_{i3}$.
+Write $A$ for this $21$ by $56$ integer matrix, with the
+$S$ groups before the $T$ groups and colors in ascending order.
+A basis $I$ consists of $21$ independent columns. It is feasible
+if $A_I^{-1}\nu$ is strictly positive. We call it mixed if at
+most two of its columns lie in each group of four.
+
+\begin{proposition}\label{vertex}
+For generic $\nu$ the number in Theorem~\ref{main} equals
+\begin{equation}\label{sum}
+        B=\sum_{I\ {\rm feasible,\ mixed}}
+              |\det A_I|\prod_{i=0}^{6}(3-|I\cap S_i|),
+\end{equation}
+where $S_i$ denotes the group of four $S$ columns of index $i$.
+\end{proposition}
+\begin{proof}
+Introduce a positive dilation variable for every simplex.
+Compute the Euclidean volume of their Minkowski sum and
+multiply the coefficient of each monomial by the factorials
+of its powers. This gives the corresponding normalized mixed
+volume by polarization.
+
+Take the sum of the lifted simplices with the same dilation
+factors, heights included. Its lower facets project to a
+subdivision of the sum. Indeed minimizing height over the
+fiber of every interior point gives the lower envelope, and
+a supporting functional with last coefficient one minimizes on
+each summand separately. The projected cell for a given
+functional is the sum of the dilated faces on which the respective
+minima are attained. The faces depend on $x$ but not the
+positive dilations.
+
+For generic $\nu$ the selected edge vectors in any such cell,
+from one minimizing vertex to each other in its own simplex,
+are jointly independent. A dependence would impose a nontrivial
+linear relation on the original independent heights by taking
+the same combination of ties. There are only finitely many
+subsets to consider. Hence a full cell has exactly $21$ such
+edges, or $35$ minimizing vertices. Its remaining $21$ slacks
+are positive and their columns form a basis in~\eqref{slacks}.
+In fact dependence of those columns would permit a variation
+of the positive slacks through solutions preserving all ties,
+whereas the $21$ ties determine $x$ uniquely. The converse holds
+as well. A feasible basis has at most three columns in each
+group, since the four columns sum to zero. Thus the slacks give
+a unique $x$ and the count of ties gives a full cell.
+
+The determinant of the $21$ edge vectors of this cell has absolute
+value $|\det A_I|$. To see this, form a matrix of $56$ rows
+whose columns are $x$ and one intercept per simplex, sending
+these variables to the two lists of linear forms plus their
+intercepts, with heights omitted. Denote it by $C$. Appending
+the $21$ unit columns for $T_{ir}$ with $r<3$ gives a unimodular
+matrix. Indeed one recovers the intercepts from the fourth colors,
+then $x$ from the first seven groups and then all the remaining
+variables. The bottom $21$ rows of its inverse are $A$ by
+\eqref{slacks}. Complementary minors identify $|\det A_I|$ with
+the absolute determinant of $C$ on the $35$ minimizing rows.
+Subtracting the chosen base row within each group leaves the
+claimed edge determinant.
+
+Each cell is the injective linear image, up to translation,
+of the product of the dilated standard simplices of the
+indicated dimensions. The volume denominators are the
+factorials of those dimensions, canceled by polarization.
+Requiring every power to be positive means precisely that the
+basis is mixed. The first seven dimensions are $3-|I\cap S_i|$,
+which gives~\eqref{sum}.
+\end{proof}
+
+\section{Enumerating just the mixed cells}
+
+For efficiency we traverse only mixed bases. We give the
+connectivity justification, including the effect of the
+different powers in~\eqref{weights}.
+
+\begin{lemma}\label{connected}
+Take generic rational heights as above. The complex of $x$
+where every one of the fourteen minima occurs at least twice
+has connected vertex and bounded-edge graph.
+\end{lemma}
+\begin{proof}
+Work in characteristic zero over the algebraic closure of
+$\mathbb C((t))$ with its valuation. For every simplex use a
+Laurent polynomial on its four vertices with coefficient
+valuations equal to the original heights. Choose these
+coefficients to be algebraically independent over $\QQ$,
+for instance using independent complex leading coefficients
+multiplying the required powers of $t$.
+
+The complex in the statement is the tropicalization of
+the common zero locus in the $21$-torus. The minimum condition
+is necessary at every point. Conversely at a rational point
+of this complex, rescale variables by powers of $t$ and
+remove a common power of $t$ from each polynomial. The
+reduced equations use exactly the minimizing terms.
+After dividing each by one monomial these are independent
+linear equations with nonzero constant terms in disjoint
+sets of monomial variables. The monomial map to these
+variables is smooth and surjective by joint independence
+of the exponent differences and characteristic zero, using
+Smith normal form. Each reduced equation has at least two
+terms, so the reduced system has a torus solution with full
+Jacobian rank. Hensel lifting after adjoining a common root
+of $t$ gives a solution of the required valuation. Rational
+points are dense on each rational polyhedron. This proves
+the assertion about tropicalization, and in particular gives
+nonemptiness whenever we have one feasible mixed basis, as
+will be the case below.
+
+We verify geometric irreducibility of this generic system.
+Over the affine space of $56$ coefficients the incidence of
+one point is an affine bundle over the torus, of dimension
+$56+7$. It dominates the coefficient space by the preceding
+construction. For example, choose the $S$ columns of color zero
+and the $T$ columns of colors one and two as a basis, using
+$\det W\ne0$, and choose $\nu$ in the interior of its positive
+cone with the genericity conditions. The generic fiber is
+smooth of dimension seven by generic smoothness and the
+incidence is integral.
+
+In the incidence of two points, the open where the evaluations
+in each of the fourteen equations are independent is again an
+affine bundle over an open of the pair of tori, irreducible
+of dimension $56+14$. If a nonempty set of $k$ evaluations
+are dependent, the coordinatewise ratio of the points must
+give value one on all differences of exponents of those
+equations. These differences have rank $3r$, where $r$ is
+the rank of the associated $k$ rows of the stacked matrices
+$\mathrm{Id},W$. Since each matrix is nonsingular,
+$r\ge k/2$. These conditions have codimension $3r$ by
+the monomial map, whereas a stratum with exactly this set
+of dependences saves only $k$ linear conditions on the
+coefficients. Thus all such strata have dimension strictly
+less than $56+14$. It follows that the generic fiber square
+is irreducible, since it is smooth of pure dimension $14$.
+If the geometric generic fiber had more than one component,
+the pairs on the same component and those on different
+components would partition this square over a finite Galois
+extension into two nonempty invariant open and closed pieces,
+contradicting descent. This proves geometric irreducibility,
+which persists for the chosen coefficients.
+
+By the connectivity theorem of Cartwright and
+Payne~\cite[Theorem 1]{cp}, the complex is connected.
+Each of its polyhedra is pointed. Indeed a line direction
+must leave all the differences to a chosen minimizing
+vertex constant in each simplex, and already the
+$\mathcal L_i$ span all coordinates by differences.
+Every nonempty face thus has a vertex. The vertices of
+any one polyhedron are connected by bounded edges, as
+one sees by minimizing a generic linear functional positive
+on the nonzero recession directions. Moving along a decreasing
+edge then reaches the unique minimum. The connected union
+of these finitely many polyhedra therefore has the asserted
+connectivity.
+\end{proof}
+
+The vertices of this complex are precisely the feasible mixed
+bases of Proposition~\ref{vertex}. At a vertex the $21$ ties
+are independent, so an incident edge releases one of the
+zero slacks in a group having at least three zero slacks.
+Indeed one minimizing vertex is dropped from that group and
+all other ties are retained. Conversely each such release is
+an allowed direction since at least two minima remain per group.
+For a basis $I$ put
+\[
+      d_I=|\det A_I|,\qquad
+      M=d_I A_I^{-1}A,\qquad z=d_I A_I^{-1}\nu .
+\]
+Increasing the released slack $j$ to $v$ changes the vector
+of basic slacks to $(z-M_{\bullet j}v)/d_I$. If column $j$
+has no positive entry in $M$, this is a ray. Otherwise stop at
+\[
+                  v=\min_{i:M_{ij}>0} z_i/M_{ij}.
+\]
+Replace the basic column in the minimizing position by $j$.
+The determinant magnitude of the new basis is $M_{ij}$,
+by column replacement.
+
+The signs of all these direction tests depend only on $A_I$
+and the entering column. In the computation we require positive
+basic slacks at the initial vertex and a strict minimum in every
+bounded direction used or tested. These finite checks suffice
+even though we use integral $\nu$. Indeed every examined vertex
+remains feasible under all sufficiently small perturbations,
+and its rays and all its neighboring vertices are unchanged.
+For generic rational perturbations the visited set is therefore
+nonempty and closed under adjacency, hence exhaustive by
+Lemma~\ref{connected}. This also justifies skipping the reverse
+direction of an already tested edge.
+
+\section{The degree-89 calculation}
+
+The certificate \path{cases.csv} records
+\[
+  B=18\,575\,470\,885\,291,\qquad
+  \sum_{I\ {\rm feasible,\ mixed}}|\det A_I|=7\,103\,451\,140\,000.
+\]
+The second column of counts drops the weights in~\eqref{sum}
+and gives a second check on the subdivision. The programs
+\path{generate.cpp} and \path{verify.py} start with all seven
+$S$ columns of color zero and all fourteen $T$ columns of colors
+one and two. This basis has determinant magnitude $33825$.
+Each implementation chooses a positive integral vector of basic
+slacks, thus specifying $\nu$. The first uses the C++ generator
+\texttt{mt19937\_64} with seed $343$, the second uses Python's
+\texttt{Random} with seed $122333$. All later steps are exact.
+
+Both enumerate bases by depth-first traversal, using the full
+column masks to identify repeats. In the C++ calculation there
+are $14\,954\,972$ vertices. This number may depend on the
+choice of heights. The sums are independent of that choice by
+Proposition~\ref{vertex} and the same calculation omitting the
+cut weights.
+
+Here are details of the integer arithmetic. On pivoting at $i,j$
+write $\delta=M_{ij}>0$. For the augmented rows $m_r$ of
+$(M,z)$ replace
+\[
+  m'_i=m_i,\qquad m'_r=(\delta m_r-M_{rj}m_i)/d_I
+                \quad(r\ne i).
+\]
+This follows by eliminating the entering column. All divisions
+are exact by Cramer's rule with the new determinant magnitude
+$\delta$. In a table storing only nonbasic columns the slot
+for $j$ now holds the old basic column of position $i$. It
+has entry $d_I$ in row $i$ and $-M_{rj}$ in the other rows.
+The same exchange of positions reverses the step.
+
+Each entry of $M$ is a signed determinant of $21$ columns of $A$.
+It involves at most $15$ columns from the $S$ groups, including
+at most seven of color three. By~\eqref{weights} the squared
+column norms in those groups are at most $1+4+16+64=85$,
+or $3\cdot85$ for color three. In the $T$ groups they are at
+most three. Thus Hadamard's inequality gives the upper bound
+\[
+                  16^7\,10^8\,3^3<2^{60}.
+\]
+It applies also during C++ initialization, with at most seven
+$S$ columns before single-column replacement. The scaled
+right-hand sides are checked to be positive signed 64-bit
+integers along traversal, so all ratio cross products and pivot
+numerators fit in signed 128-bit integers. The table of visited
+masks has $2^{25}$ slots, with full-mask comparison on collisions.
+Each weight is at most $3^7$, so the sums fit in signed 128 bits
+as well. The Python verifier instead retains all columns and
+represents each row of $M$ as an integer in radix $2^{64}$,
+with signed coefficients. Adding $2^{63}$ at each position
+before extracting a digit recovers it without carry, by the
+same norm bound. The pivot identity applies to the packed integer
+by linearity and exact division. Right-hand sides and totals use
+separate unbounded integers.
+
+\begin{corollary}
+For $n\ge89$, $\gcd(n,7)=1$ and $7t\equiv\pm5\bmod n$, the
+power with support $\{0,t,2t,3t\}$ or any translate is not APN.
+In particular this excludes $n=89$, $t=12$.
+\end{corollary}
+\begin{proof}
+The four residues are distinct since $n>15$. Translation
+applies a Frobenius power to the output, so replacing $t$
+by $-t$ is harmless. For the positive sign the support
+comes from $\ell=7$, $U=\{0,5,10,15\}$. By
+\cite[Proposition 2]{prog}, with coprime lengths $7,5$,
+the open collision scheme where the first list has nonzero
+diagonal derivatives and both translation graphs are removed
+has a $D$-stable geometric irreducible component. This open is
+smooth of dimension seven, so the closure gives the component
+required by Theorem~\ref{main}. The integer in the certificate
+satisfies $B^2<2^{89}\le 2^n$. Finally $7\cdot12=89-5$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{cycle}
+\emph{A cyclic trace bound for weight four},
+\path{quartic-cycle-bound/cycle.tex}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+\path{quartic-zonotope/boxes.tex}.
+\bibitem{prog}
+\emph{Four-term progressions in binary APN powers},
+\path{quartic-progressions/progressions.tex}.
+\bibitem{cp}
+D. Cartwright and S. Payne,
+\emph{Connectivity of tropicalizations},
+Math. Res. Lett. \textbf{19} (2012), 1089--1095,
+\href{https://arxiv.org/abs/1204.6589}{arXiv:1204.6589}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,114 @@
+\section{Finite certificate}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} for $p\ge5$]
+We verify the hypotheses of the connections for every
+prime $5\le p\le151$ and every triple $S$ up to multiplication
+by a nonzero element of $J$. Every triple can be scaled to
+contain one. For the coverage check, enumerate the triples
+containing one and take the lexicographically first sorted
+triple among all such scalings. These must give exactly the
+same set of classes as the records, with no repetition
+of classes for different recorded triples.
+
+The certificate is \path{bridges.csv.gz}. Its rows give
+$p$, the three distinct members of $S$ in increasing order,
+the type, the site $t$, and the coordinates for one endpoint.
+The following table counts the classes and the rows used.
+\[
+\begin{array}{lrr}
+\toprule
+\text{Connection} & \text{Classes}& \text{Rows}\\
+\midrule
+\text{No common row, D} &36842&36842\\
+\text{One common row, H and O} &30&60\\
+\text{Two common rows, B at } t,-t\ne0 &1194&2388\\
+\text{Two common rows, B at zero, and YY} &1000&2000\\
+\midrule
+\text{Total}&39066&41290\\
+\bottomrule
+\end{array}
+\]
+The type labels in the table and CSV are codes for rows,
+independent of the map denoted by $D$ in the proof.
+
+Here are the exact decoding and testing procedures.
+Use the binary field with generator $\alpha$ satisfying
+$\alpha^{13}+\alpha^4+\alpha^3+\alpha+1=0$.
+The verifier checks that its powers exhaust the $8191$
+nonzero residue classes, proving the field assertion.
+Use sites $x_0,\ldots,x_{p-1},y_0,\ldots,y_{p-1}$ in that
+order, numbered from zero. The last two columns encode the
+exponents of $\alpha$ giving the $Z$ coordinates. Starting
+from \texttt{seed}, for each site update
+\[
+             a\gets (1664525a+1013904223)\bmod 2^{32}
+\]
+and take $1+(\lfloor a/256\rfloor\bmod8190)$.
+Then apply the \texttt{replace} column, whose entries
+$i{:}b$ set exponent $i$ to $b$.
+All exponents are between $1$ and $8190$ inclusive.
+This formula compresses the list of witnesses and plays
+no role in their validity.
+
+Use $q=y_0$, with $W_q=\alpha$ and all other $W$ zero.
+The verifier first checks the four conditions for $q$.
+It tests all monomial conditions of rows using just one
+of the two indicated sites, with the multiplicities of
+the slots restored. All tests here are modular additions
+of exponents. For every common-row case it checks that
+the six vectors (including the two product vectors in
+the two-common-row case) have rank six modulo the prime
+$8191$. In particular the condition vectors have full
+row rank and the recorded points lie on the required
+identity component. Indeed in Smith form no nonzero
+invariant factor is divisible by $8191$. A finite-field
+point here has order dividing $8191$ in the torus, so
+each of its coordinates constrained to be a root of
+unity of order an invariant factor must equal one.
+
+An endpoint using Lemma~\ref{lem:axis} has only $q$
+critical, with~\eqref{eq:symmetric} checked if needed.
+An endpoint using Lemma~\ref{lem:local} has precisely
+$q$ and the second site critical. All its site hypotheses
+are checked. For the path test take
+$a_{x_{-s}}=\alpha,\alpha^2,\alpha^4$ respectively
+in increasing order of $s\in S$.
+The verifier starts at the second site and enumerates
+the sets of vertices reached by walks of each length.
+It stops on first meeting $I$ and checks case (X) has
+no earlier positive return. It then works backwards
+on the shortest paths for~\eqref{eq:test}. No shortest
+path can revisit its initial vertex, and one must
+pass through $I$ to reach $q$. Thus this computes
+exactly the stipulated test.
+
+The pairings and endpoint checks are as follows.
+\begin{itemize}
+\item A D record has second site $x_t$ for nonzero $t$
+with no common row. It uses Lemma~\ref{lem:local} in
+both orientations. Apply $T^tD$ to $Z$ for the second
+check, with $-t$ in place of $t$. The two freely varying
+differences on the plane allow either endpoint to use
+$W_q=\alpha$ in its own orientation.
+\item H uses second site $x_t$ with nonzero $t$ and
+only $G_0$ common. It uses Lemma~\ref{lem:local}.
+Its O record is written in the other orientation
+with index $-t$ and uses Lemma~\ref{lem:axis}.
+\item B uses second site $x_t$ with both common rows.
+At nonzero $t$ the second B record has index $-t$.
+At zero the same record gives an endpoint in each
+orientation. All these use Lemma~\ref{lem:axis}.
+\item In the last case require a YY record with a new
+nonzero index $j$ and second site $y_j$. This is a
+pair with no common row. Both orientations, related
+by $T^j$ on $Z$, use Lemma~\ref{lem:local}.
+\end{itemize}
+This gives $79132$ verified endpoints, with shortest
+path lengths at most $73$ where the local test is used.
+The standard-library script \path{verify.py} performs
+these checks independently of the search. It also checks
+the shifted Betti estimate by exact coefficient extraction
+for every index used. The symmetry conclusion of the
+preceding section and Proposition~\ref{prop:count} now
+give the stated exclusion.
+\end{proof}

@@ -1,0 +1,243 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Unequal gaps in weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Unequal gaps in weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Unequal gaps in weight four\par}
+\vspace{5pt}
+{\large\color{teal} An all-dimension criterion above a linear bound\par}
+\vspace{8pt}
+
+Fix unequal positive integers $r,s$ and set
+\[
+ m=1+2^r,\quad v=1+2^s,\quad b=\max(r,s),\quad C=10+5b.
+\]
+We classify almost perfect nonlinear (APN) powers
+\[
+ f_t(x)=x^m(x^{2^t})^v\qquad (x\in\F_{2^n},\quad t\in\Z/n)
+\]
+in dimensions $n>36C$. For a power the APN condition is
+injectivity of $f_t(x)+f_t(x+1)$ on unordered pairs
+$\{x,x+1\}$, by scaling. It passes to every subfield.
+Swapping $r,s$ and negating $t$ preserves it by composition
+with an output Frobenius.
+
+\begin{theorem}\label{thm:class}
+Suppose $r<s$ and $n>36C$. Use every applicable row of the
+following table. Then $f_t$ is APN if and only if
+$t\equiv c\bmod n$ for a row with $\gcd(n,i)=1$.
+The last column gives the exponent up to an output Frobenius,
+where $G_i=1+2^i$ and $K_i=1-2^i+2^{2i}$.
+\[
+\begin{array}{cccc}
+\toprule
+(r,s)&c&i&\text{exponent}\\
+\midrule
+(1,s),\ s\ge2&-s&s+2&G_i\\
+(1,s),\ s\ge3&0&s-2&G_i\\
+(1,2)&1&2&K_i\\
+(3,4)&0&2&K_i\\
+(1,3)&-4&3&K_i\\
+(2,4)&-3&3&K_i\\
+(1,5)&-3&3&K_i\\
+\bottomrule
+\end{array}
+\]
+In particular, if all four positions $0,r,t,t+s$ are
+distinct, the only APN possibility is a translate of
+$\{0,3,4,5\}$ with $3\nmid n$, and this suffices.
+\end{theorem}
+
+For a given pair of gaps this leaves only a finite computation
+in dimensions bounded linearly by the larger gap.
+The proof uses the incidence cycles and estimates of~\cite{pairs},
+the square-root binomial covers of~\cite{positive,valuations},
+and the exceptional exponent theorem of~\cite{hm}.
+We give the additional geometric arguments for small orders,
+including the case when a nonzero integer offset lifts from a
+proper subfield.
+
+\section{Short relations}
+
+Write $\mathcal E_{r,s}$ for the integers in the $c$ column
+for the given pair. Take $\mathcal E_{s,r}=-\mathcal E_{r,s}$
+on reversing the order. In either orientation there are at most
+three such integers, each of absolute value at most $b+1$.
+
+\subsection{Integral positions}
+
+For $c\ge0$ use the fixed integer $D=m+2^c v$. For $c<0$
+first exchange $m,v$ and replace $c$ by $-c$. The odd part
+of $D$ is Gold or Kasami exactly at the listed positions.
+Here is the verification. At zero and $r<s$ the integer is
+$2+2^r+2^s$. For $r=1$ it is a power of two when $s=2$,
+and otherwise has odd part $1+2^{s-2}$. For $r>1$ the odd
+part has positions $0,r-1,s-1$. The only weight-three Kasami
+integer is $13$, with positions $0,2,3$.
+
+For $c>0$, now allowing either order of $r,s$, a carry at
+$r=c$ gives $1+2^{c+1}+2^{c+s}$. This is Gold for $s=1$
+and gives $13$ exactly for $(c,s)=(1,2)$. A carry at
+$r=c+s$ gives $1+2^c+2^{c+s+1}$, which cannot be $13$.
+With no carry the only possible Kasami integer is $57$,
+whose three partitions into two pairs starting at $0,c$
+give $(r,c,s)=(3,4,1),(4,3,2),(5,3,1)$.
+The Kasami claims follow from $K_i=1+2^i(2^i-1)$.
+
+In degree $h>C+5|c|$ an APN exponent forces
+$c\in\mathcal E_{r,s}$. Indeed a power of two is linear
+and fails APN. For any other unlisted odd part $d$,
+Hernando--McGuire~\cite{hm} gives a geometrically irreducible
+factor defined over $\F_2$ of
+\[
+ \frac{x^d+(1+x)^d+y^d+(1+y)^d}{(x+y)(x+y+1)}.
+\]
+Neither removed line remains a factor since the derivative of
+$x^d+(1+x)^d$ is nonzero. For $D'=d-3$ the normalization of
+the projective factor has twice its genus at most
+$(D'-1)(D'-2)$ and at most $3D'$ points above infinity and
+the removed lines, by the degrees of pulled-back lines.
+As $d<2^{b+|c|+2}$ and $b\ge2$,
+$2^{h/2}>4d^2$. Hasse--Weil therefore gives a nontrivial
+collision. At listed positions the derivative kernel for
+$G_i$ is $\F_{2^{\gcd(i,h)}}$. For $K_i$ use the classical
+Kasami theorem~\cite[Table I]{two} for sufficiency.
+Necessity follows by restriction to $\F_{2^i}$ when $i\mid h$,
+since the only listed indices for $K_i$ are the primes $2,3$
+and $K_i$ induces the identity on that subfield.
+
+\subsection{The cycle criterion}
+
+Use $k=\overline{\F}_2$. Write $M=2^r$, $V=2^s$ and
+\[
+ E(x,z)=x^m z^v+(x+1)^m(z+1)^v .
+\]
+For a length $\ell\ge2$ and integer $a\ge0$, use $R=2^a$.
+On lists $X,Y$ with $X_\ell=X_0^R,\ Y_\ell=Y_0^R$ write
+$W(\ell,a)$ for the affine incidence
+\[
+ E(X_i,X_{i+1})=E(Y_i,Y_{i+1})\qquad(0\le i<\ell).
+\]
+Let $T$ shift the lists to the left with the specified wrap
+and let $F$ square all entries. We seek a geometric irreducible
+component preserved by $T,F$ beyond the two planes
+$Y=X,X+\one$. Call this the third component condition.
+
+We recall precise inputs from~\cite{pairs}.
+For $a>0$ the incidence has pure dimension $\ell$.
+When $\gcd(\ell,a)=1$ and the third component condition holds,
+a shift with $\ell t\equiv a\bmod h$ fails APN in degree $h$
+whenever
+\begin{equation}\label{eq:cost}
+                       C\ell+5a<h.
+\end{equation}
+Indeed in the proof there, reordering the two lists by $a$
+modulo $\ell$ up to Frobenius powers gives a shift whose
+$\ell$th iterate is squaring. This shift preserves the three
+components by B\'ezout's identity. Counting fixed points of
+its $h$th iterate on the full incidence, with the weight
+cancellation for $\gcd(\ell,h)=1$, gives more than $2^{h+1}$
+points under~\eqref{eq:cost}. The two planes account for just
+$2^{h+1}$. This use of the proof also applies at $\ell=2$.
+The third component condition holds by~\cite{pairs} for
+$a>0$, $\ell\ge3$ since $m\ne v$.
+
+For $\ell=2$ and positive odd $a$ use the same equations
+in two variables $x,z$ per list. The common-value map is
+\[
+         (x,z)\longmapsto (E(x,z),E(z,x^{2^a})).
+\]
+At $a=1$ the dominant component off translation is given
+by~\cite{positive}. At $a\ge3$ use the like-sign result
+of~\cite{valuations} with odd coefficients $m,v$ and
+$k=(a-1)/2$ in its notation. In both cases the geometric
+argument produces a component of this common-value incidence
+off the two translation planes, stable under $(x,z)\mapsto
+(z,x^{2^a})$ and ordinary squaring on both lists. In particular
+the latter paper obtains it before the purely inseparable
+change to the usual square-root coefficients. Taking the
+closure preserves the component because its generic sheets
+are in the indicated open. Thus~\eqref{eq:cost} applies here too.
+
+\begin{lemma}\label{lem:short}
+If $f_t$ is APN in degree $n$ and
+\[
+ l>0,\qquad lt\equiv a\bmod n,\qquad Cl+5|a|<n ,
+\]
+then $a/l\in\mathcal E_{r,s}$ as a rational number.
+\end{lemma}
+\begin{proof}
+Reverse the order if necessary to take $a\ge0$ and write
+$lt=a+kn$. Divide $l,a,k$ by their common divisor.
+Now $g=\gcd(l,a)$ divides $n$ since $\gcd(g,k)=1$.
+Restrict to the subfield of degree $h=n/g$. The resulting
+relation has coprime length $l/g$ and residue $a/g$,
+with the strict cost inequality divided by $g$.
+Length one gives the assertion by the integral argument.
+Every other length has positive residue and contradicts
+the cycle criterion above.
+\end{proof}
+
+\input{untwisted}
+\input{two}
+\input{orders}
+\input{trace.tex}
+\input{negative}
+\input{finite}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{pairs}
+\emph{Two pairs of powers in binary dimension},
+companion draft in \path{quartic-pairs/}.
+\bibitem{positive}
+\emph{Positive binomials in the square root of Frobenius},
+companion draft in \path{binomial-families/}.
+\bibitem{valuations}
+\emph{Binomials with unequal two-adic valuations},
+companion draft in \path{binomial-valuations/}.
+\bibitem{hm} F. Hernando and G. McGuire,
+\href{https://arxiv.org/abs/0903.2016}{Proof of a conjecture on the sequence
+of exceptional numbers, classifying cyclic codes and APN functions},
+\emph{Journal of Algebra} 343 (2011).
+\bibitem{two} L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski,
+\href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental Problems on APN Power Functions},
+\emph{IEEE Transactions on Information Theory} (2022), Table I.
+\bibitem{schur} S. Evdokimov and I. Ponomarenko,
+\href{https://arxiv.org/abs/math/0310373}{A new look at the Burnside--Schur theorem},
+\emph{Bulletin of the London Mathematical Society} 37 (2005).
+\bibitem{reduction}
+\emph{Quadratic lifts of weight-four APN powers},
+companion draft in \path{weight-four-reduction/}.
+\end{thebibliography}
+\end{document}

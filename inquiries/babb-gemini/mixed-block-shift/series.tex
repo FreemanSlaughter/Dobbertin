@@ -1,0 +1,79 @@
+\section{The weighted series and the shift}
+
+Put $k=\overline{\F}_2$, $\theta=q^{1/\ell}$ real and
+$w_i=\theta^i$. Let $\Gamma$ be the $\mathbb Q$-span
+of $w_0,\ldots,w_L$. Use the complete valued field $E$
+of series $\sum_{\alpha\in\Gamma} b_\alpha t^\alpha$,
+$b_\alpha\in k$, with support finite below every bound.
+Multiplication, inversion and completeness follow
+by truncation, inverting a unit by a geometric series
+after removing its leading term. The valuation $\nu$
+is the lowest exponent, with $\nu(0)=+\infty$.
+Embed the target field by $c_i=t^{-w_i}$. These
+weights are rationally independent since
+$\gcd(\ell,u)=1$ and $2^{1/\ell}$ has degree $\ell$.
+For $E$ or any subfield of such series let $\ct$
+denote the coefficient of $t^0$.
+
+The field admits the automorphisms $\varphi$, squaring
+the coefficients, and $\Lambda$, multiplying all
+exponents by $\theta$. Extend them to an algebraic
+closure. They preserve and scale the valuation by
+$\theta$, respectively, by uniqueness of its extension.
+In particular $\Lambda$ induces the identity on the
+residue field. Use the two permutations of solutions
+\[
+        \varphi,\qquad \rho=\Lambda^{-1} S,
+               \qquad S x=(x_1,\ldots,x_L,x_0^q).
+\]
+The latter preserves the target since $Sc=\Lambda c$.
+They give
+\[
+       p(\varphi)=\ell p(\sigma),\qquad p(\rho)=u p(\sigma).
+\]
+Indeed composing squaring with $\varphi^{-1}$ gives
+a lift of the target substitution scaling weights by
+two and fixing constants. Squaring followed by the
+inverse of this lift acts by $\varphi$.
+The second permutation uses the corresponding shift
+substitution. These are the two powers in the
+definition recalled in~\cite[Proposition~3]{letters}.
+The choice of lifts does not matter because $p(G)=0$.
+We compute $p(\varphi)$ if $\ell$ is odd and $p(\rho)$
+otherwise, when $u$ must be odd.
+
+For trace calculations use also the subfield of series
+in the $c_i$ with integral Laurent exponents.
+The charts in~\cite[Section~5]{flips} describe the
+finite separable solution algebra over that subfield.
+In particular, if chart variables $X_i$ give the target
+coordinates by monomials times units of leading term one,
+with nonsingular integer exponent matrix, the chart is
+a series field of degree the absolute determinant.
+The target trace of a function $g$ there satisfies
+\begin{equation}\label{trace}
+        \ct\Tr(g)=
+        \ct_X\left(g\det\left(
+           \frac{\partial\log c_i}{\partial\log X_j}
+                      \right)\right)
+\end{equation}
+by~\cite[Lemma~4]{flips}. Here $\ct_X$ extracts
+the zero exponent vector, since the chart weights are
+rationally independent. Both the trace as the sum
+over all solutions in the chart and this identity
+remain valid on extending scalars to $E$.
+A cyclic change of cut in computing this trace is
+allowed as in that reference, since $S$ on series
+scales all weights by $\theta$ and preserves $\ct$.
+
+We use two elementary sign rules. On a partition
+into sets of common even size a permutation of sets
+contributes even sign. Thus, choosing labels on each
+set, one need only sum the signs of the induced
+bijections on labels. On an affine space over $\F_2$
+of dimension $\ge3$ every affine bijection is even.
+This follows from translations and elementary row
+operations, with $2^{d-1}$ or $2^{d-2}$ transpositions
+respectively for a nonzero translation or a transvection
+in dimension $d$. In dimension two,
+translations are still even.

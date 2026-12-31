@@ -1,0 +1,532 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Minimal generators and shortest paths}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Minimal generators and shortest paths}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Minimal generators and shortest paths\par}
+\vspace{5pt}
+{\large\color{teal} A denominator bound for Sidon supports in weight four\par}
+\vspace{8pt}
+
+\begin{theorem}\label{thm:main}
+Let $0=u_0<u_1<u_2<u_3$ and $e\ge1$ be integers with
+$\gcd(e,u_1,u_2,u_3)=1$. Suppose
+\begin{enumerate}
+\item the twelve ordered differences $u_i-u_j$ with $i\ne j$
+are distinct modulo $e$, and
+\item $u_2$ is not a multiple of $u_1$, and $u_3$ is not a
+nonnegative integer combination of $u_1,u_2$.
+\end{enumerate}
+Take $n>14e+6u_3$ with $\gcd(n,e)=1$. For $s_i$ the least
+nonnegative representatives of $u_i/e\bmod n$, if
+$x\mapsto x^{\sum_i2^{s_i}}$ is almost perfect nonlinear on
+$\F_{2^n}$, then $e\le352$.
+\end{theorem}
+
+Thus in the range of this theorem the bound $2^{36}$
+of~\cite[Theorem 1]{rep} drops to $352$. The first hypothesis
+is the Sidon condition in a cyclic group. The second means
+that the positive numerators minimally generate their additive
+monoid. It allows equalities between sums with several
+summands on both sides.
+
+In Sections~6--8 we remove the second hypothesis. In
+particular Corollary~\ref{cor:sidon} gives the same bound
+for every Sidon support.
+
+The proof uses shortest paths as in~\cite{geo}. With three
+positive steps, vanishing of a single path sum can leave
+three successor values undetermined by two equations.
+We separate them by differentiating on a torus and then
+select a shortest path along which these derivatives suffice.
+
+\section{The incidence and the two sites}
+
+Assume $e\ge353$ throughout. Use $G=\Z/e$, $b_i=u_i\bmod e$,
+$\cB=\{b_0,b_1,b_2,b_3\}$, $D=\cB-\cB$ and $E=D+D$.
+Use positive steps $b_i$ of cost $u_i$ for $1\le i\le3$.
+These steps generate $G$. The Sidon hypothesis excludes a
+zero step, an order-two step and opposite steps.
+
+Work over $k=\overline{\F}_2$ with two lists $Z,W$ of length
+$e$ using $Z_{x+e}=Z_x^2$ and $W_{x+e}=W_x^2$, with unique
+square roots at negative indices on geometric points.
+Write $\D$ for shift appending the squares of the first
+entries of the two lists. For $P_x=(1,Z_x,1+W_x,Z_x+W_x)$
+use the incidence
+\begin{equation}\label{eq:row}
+           \sum_{j=1}^4\prod_{i=0}^3 P_{x+u_i,j}=0
+                                    \qquad (0\le x<e).
+\end{equation}
+As in~\cite[Proposition 2]{rep}, we need a $\D$-stable
+geometric component off the two trivial sections $W=0$,
+$W=\one+Z$ on which
+\[
+                       1+Z_x,\qquad
+                 1+\prod_{i=1}^3 Z_{x+u_i}
+\]
+are generically nonzero at each site. That proposition uses
+the ungrouped incidence~\eqref{eq:row} and applies with four
+distinct residues, as also in~\cite[Section 3]{fixed}.
+The compactly supported Betti bound for the smooth open
+chart used there is at most
+$(243/2)^e(144/25)^{u_3}<2^{n/2}$, and $\gcd(n,e)=1$
+suffices for the twisted trace estimate.
+
+Call a singleton or a pair at difference outside $E$
+separated. At a separated set $\cA$ of active sites let
+their $W$ coordinates be free and set all others to zero.
+For the nonzero $Z$ coordinates take the torus $T_\cA$
+given by
+\begin{equation}\label{eq:torus}
+            C_{w,i}=\prod_{j\ne i}Z_{w+u_j-u_i}=1
+                 \qquad(w\in\cA,\ 0\le i\le3).
+\end{equation}
+We use the reduced equations up to Frobenius roots.
+Different sites $w$ have disjoint windows $w+D$. In a
+window each equation uses three distinct sites and their
+supports are pairwise disjoint by the Sidon condition.
+Thus the torus is irreducible. After taking a common
+Frobenius root in each equation one exponent is one and
+can be solved for. No single coordinate is constant and
+no pair of distinct coordinates satisfies a nontrivial
+character relation. This holds also after raising the
+coordinates individually to powers of two or taking their
+roots.
+
+The resulting irreducible family $\Sfam_\cA$ solves
+\eqref{eq:row}. A row sees at most one active site and then
+the equation follows from~\eqref{eq:torus}. Moreover
+$C_{v,i}\ne1$ generically on $T_\cA$ if $v\notin\cA$.
+Indeed any three-site relation must have exactly the support
+of one of the displayed equations since their supports are
+disjoint. The ordered differences in a triple of translated
+residues determine the underlying ordered pairs by the
+Sidon condition. Thus the omitted index and the translation
+are uniquely determined, forcing $v$ to be active.
+
+Write $R_w=w-\cB$ for the rows seeing the site $w$.
+At the generic family the Jacobian test of
+\cite[Section 4]{rep} gives a unique geometric component
+$V_\cA$. Here are details of its application. Take height
+zero outside the union of these row sets and at each of
+their rows the minimum cost to leave. The heights $p$
+satisfy $p(x)\le u_i+p(x+b_i)$. The row $w$ has three
+direct exits since no steps are opposite. The other rows
+of $R_w$ have central entries away from $w$ and can reach
+an exit, since the steps generate $G$. Set
+$s_x=\lfloor (x+p(x))/e\rfloor$, raise both coordinates
+at $x$ to $2^{s_x}$ and take the $2^{s_x}$-th root
+of the row at $x$. As there, it suffices to retain the
+derivatives at equality in the height inequality. Other
+nonzero entries strictly increase the fractional part of
+$(x+p(x))/e$ from row to column and cannot enter a minor
+with a matching of retained entries. The changes preserve
+the underlying spaces up to universal homeomorphism.
+
+The rows of $R_w$ use the $Z$ columns of $R_w\setminus\{w\}$
+and one cheapest exit from $w$. Their nonzero entries at
+retained slots other than $w$ are products of nonzero $Z$
+values times a nonzero power of the active $W$ value.
+The minor has one term, since an exit from $w$ is immediate
+and positive retained steps cannot form cycles. Outside
+the active rows $Z$ derivatives vanish and only central
+$W$ derivatives are retained. They are nonzero by
+$C_{v,0}\ne1$. This proves full rank, hence uniqueness.
+
+\section{The shortest-path determinant}
+
+For $w-v\notin E$ let $\delta(x)$ be the minimum cost
+from $v$ to $x$. The distances are finite and distinct,
+since $\delta(x)\equiv x-v\bmod e$. A positive step is
+tight if $\delta(x+b_i)=\delta(x)+u_i$. This means
+exactly that it extends a shortest path. Call $w-v$
+usable if at least one tight step leaves $w$, necessarily
+to a site outside $R_w$.
+
+Consider a usable direction and the specialization from
+$\Sfam_{\{v,w\}}$ obtained by putting $W_v=0$.
+This lies also on $\Sfam_{\{w\}}$. We prove
+\begin{equation}\label{eq:compare}
+                        V_{\{w\}}=V_{\{v,w\}} .
+\end{equation}
+Use heights $p(x)=L-\delta(x)$ with
+$L\ge\max_x\delta(x)$ and $L+v\equiv0\bmod e$.
+Make the same changes of variables as before, writing
+$Z_x=X_x^{2^{s_x}}$, $W_x=Y_x^{2^{s_x}}$. The new
+exponent of a slot in the row at $x$ is $2^{d(x,i)}$ with
+\[
+              d(x,i)=\frac{\delta(x)+u_i-\delta(x+b_i)}{e}.
+\]
+This is a nonnegative integer in the exponent, zero exactly
+at the central slot and tight steps. All other slots have
+zero differential. Thus we again have a full rank test on
+$X$ columns for the four rows $R_w$, using one tight exit
+from $w$ and the other central columns.
+
+Outside $R_w$ the $X$ derivatives vanish. Test the $Y$
+derivatives there on the torus $T$ corresponding to
+$T_{\{v,w\}}$ in the $X$ coordinates. Putting $W_w=0$ for
+this test suffices by specialization. Define
+\[
+   D_{x,i}=X_{x+b_i}^{2^{d(x,i)}},\qquad
+                     P(x)=\prod_{i=1}^3 D_{x,i}.
+\]
+At $x\notin R_w$ the central $Y$ entry is $1+P(x)$,
+nonzero generically except at $v$, where $P(v)=1$.
+At a tight positive step it is
+$1+X_xP(x)/X_{x+b_i}$, nonzero unless the target is
+$v$ or $w$. These assertions follow from the character test
+above, since the monomials are the $C$ values up to
+Frobenius powers or roots.
+
+Let $r$ have least distance in $R_w$. We have $r\ne w$
+since a shortest path to $w$ passes through another site
+of $R_w$. Use the $Y$ columns outside $R_w$ with $r$
+replacing $v$. Each determinant term follows a tight
+path from $v$ to $r$ and uses central entries elsewhere.
+Conversely each such path gives a term, since no earlier
+site belongs to $R_w$. We sum over these shortest paths.
+
+For a site $x$ on one of the paths let $I_x$ be the
+positive steps occurring there on any of them, and call
+the corresponding sites $x+b_i$ its successors. Put $F_r=1$.
+Define in decreasing distance for $x\ne v,r$
+\begin{equation}\label{eq:transfer}
+       (1+P(x))F_x=
+       \sum_{i\in I_x}(1+X_xP(x)/X_{x+b_i})F_{x+b_i}.
+\end{equation}
+At the source put
+\begin{equation}\label{eq:start}
+                 F_v=\sum_{i\in I_v}
+                   (1+X_v/X_{v+b_i})F_{v+b_i}.
+\end{equation}
+The determinant divided by the central entries at all
+its rows except $v$ is exactly $F_v$ by expansion in
+characteristic two. We will show $F_v\ne0$.
+
+\section{Separation by derivations}
+
+Call $y$ a descendant of $x$ if it can be reached from $x$
+by a nonempty tight path. We allow paths continuing past
+$r$. If $y=x+b_i$ is tight, its only tight path from $x$
+is this single step. A longer one would express $u_i$ as
+a sum of smaller costs, contrary to minimality. In particular
+two distinct tight successors cannot be descendants of one
+another.
+
+Work on the function field of $T$ before passing to any
+perfect closure. For either $z=v,w$, the four torus equations
+are
+\begin{equation}\label{eq:t}
+             \prod_{j\ne i}D_{x,j}=1,\qquad x=z-b_i .
+\end{equation}
+For $i>0$ their central factor has exponent one, and for
+$i=0$ there is an exponent one from a tight exit. The
+source has a tight exit since the step of minimum cost
+is tight there. All supports are disjoint. Thus these are
+smooth equations, and any assignment of derivatives
+satisfying their differentials defines a derivation.
+The logarithmic differential of each equation sums
+the logarithmic differentials of its tight factors, including
+the central one if present.
+
+If $\delta(x)<\delta(r)$, varying $X_x$ alone respects
+all four equations at $w$ to first order. Indeed all their
+tight occurrences have distance at least $\delta(r)$.
+The following facts describe the corrections at $v$.
+
+\begin{lemma}\label{lem:d}
+Suppose $x$ has at least two successors.
+\begin{enumerate}
+\item If $x=v$ or $x\notin R_v$, there is a derivation
+sending $X_x$ to one and killing all $X_y$ at descendants
+of $x$.
+\item If $x\ne v$, $x\notin R_v$, and $y$ is a successor
+of $x$ with $y\notin R_v$, there is a derivation sending
+$X_y$ to one and killing all $X_z$ at other descendants
+of $x$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At $v$ the variable $X_v$ lies in no constraint. Suppose
+$x\ne v$ and start by varying $X_x$. If a noncentral
+equation at $v$ needs correcting, use its own central
+variable. This is at strictly smaller distance, since
+a correction is needed only along a tight step. If the
+central equation needs correcting, $x$ itself is a tight
+positive step from $v$. At least one other such step is
+tight, because a shortest path through the branching
+site $x$ can be chosen with two different step types,
+and any permutation remains shortest. Correct with this
+other step, which cannot be a descendant of $x$.
+All corrections stay in the source window.
+
+For the second assertion no successor of $x$ is $r$.
+Otherwise a second path to $r$ from $x$ would contradict
+minimality of the positive costs. Thus $\delta(y)<\delta(r)$.
+A variation of $X_y$ cannot need correcting at the central
+equation at $v$, since a tight path of length at least two
+reaches $y$ from $v$. If a noncentral correction is needed,
+its pivot $p$ at the row center in $R_v$ has a tight step
+to $y$. Since $x\notin R_v$, this $p$ is different from
+$x$ and cannot be a descendant of $x$ by uniqueness of
+the direct path to $y$.
+\end{proof}
+
+\begin{lemma}\label{lem:prop}
+If $F_x=0$, all successor values vanish provided $x=v$,
+or $x\notin R_v$, or $x$ has just one successor.
+\end{lemma}
+
+\begin{proof}
+With one successor the entry is nonzero. Otherwise use
+the first derivation of Lemma~\ref{lem:d}.
+It kills $P(x)$ and every successor value, since dependence
+on any coordinate other than those of the descendants
+involves a proper Frobenius power. This follows by
+descending induction from~\eqref{eq:transfer}. Thus
+differentiation and the equation itself give
+\begin{equation}\label{eq:sums}
+           \sum_{i\in I_x} F_{x+b_i}=0,\qquad
+           \sum_{i\in I_x} F_{x+b_i}/X_{x+b_i}=0 .
+\end{equation}
+With two successors their $X$ values are distinct by the
+character test, so both $F$ values vanish.
+
+Suppose $x\ne v$ has three successors. At least one is
+outside $R_v$. Indeed a successor at $v-b_j$ would imply
+$x-v=-b_i-b_j$. A sum of two step residues specifies the
+unordered pair by the Sidon condition, including doubled
+residues. No such pair can contain all three step types.
+Choose a successor $y$ outside $R_v$ and use the second
+derivation of Lemma~\ref{lem:d}. It kills the symbols and
+values at both other successors, since neither can reach
+$y$ by a tight path. Differentiating~\eqref{eq:sums}
+gives first $\partial F_y=0$ and then $F_y=0$.
+The two remaining values now vanish as well.
+
+Finally suppose $x=v$ has all three successors. Write
+$U_i=X_{v+b_i}$, so $U_1U_2U_3=1$. By~\eqref{eq:transfer}
+the three values can be written
+\[
+                   F_{v+b_i}=A_i+U_i B_i ,
+\]
+where $A_i,B_i$ are killed by any derivation supported
+on the three $U_i$. Indeed no positive tight path from
+one reaches any of them, and the denominators involve
+only positive shifts. The two logarithmic derivations
+supported on these coordinates with respective logarithmic
+values $(1,1,0)$ and $(1,0,1)$ preserve all equations.
+Apply them successively to the first sum of~\eqref{eq:sums}.
+Only $U_1B_1$ survives the composition, so $B_1=0$.
+Applying each separately now gives $B_2=B_3=0$.
+The same argument on the second sum with $U_i^{-1}A_i$
+gives $A_1=A_2=A_3=0$. This proves the lemma.
+\end{proof}
+
+\section{A path avoiding the remaining obstructions}
+
+Among shortest words from $v$ to $r$ take one with the
+largest number $m$ of distinct step types. Permuting its
+letters leaves it shortest. We exhibit a permutation on
+which Lemma~\ref{lem:prop} applies at every site before $r$.
+
+We use three observations. First, if a prefix ends at
+$v-b_i$, the remaining letters cannot contain step $b_i$,
+since bringing it forward would give a positive-cost return
+to $v$. Second, a site with a single step remaining has
+only one successor by minimality of the costs. Third, the
+number of occurrences of each step is strictly smaller
+than its order, since a full cycle could be deleted.
+
+If $m=1$, only the initial site can branch, by maximality
+of $m$. If $m=3$, reserve one of each type for the final
+three letters. Before those letters all three remain,
+so no nonempty prefix can end in $R_v$. Write $z$ for
+the site just before the final three. Choosing $b_i$
+next could give a site in $R_v\setminus\{v\}$ only at
+$v-b_i$, by the first observation. This requires
+$z=v-2b_i$, which holds for at most one $i$ by Sidon.
+Choose either other type. Thereafter only one step will
+remain after the next letter, as required.
+
+Suppose $m=2$, with used letters $b_i,b_j$ and unused
+letter $b_k$. Once the prefix contains both used types,
+a site in $\{v-b_i,v-b_j\}$ cannot branch. A return to
+$v$ is impossible and use of the third type would give
+$m=3$. To control earlier prefixes, reserve for the end
+one copy of a letter if its count equals its order minus
+one. There is at most one such type. Otherwise
+$r-v=-b_i-b_j$, so $w-v$ would lie in $E$ since
+$w-r\in\cB$. The order is at least three, so after this
+reservation both types remain available in the unfixed
+word. In that word a prefix with only one type, say $b_i$,
+has length less than its order minus one, and cannot end
+at $v-b_j$ because a copy of $b_j$ remains.
+
+It suffices to avoid $v-b_k$ at all internal positions of
+the unfixed word, since its end has at most one step left.
+All visits to that site on any shortest word occur at
+the same cost $\delta(v-b_k)$. Some permutation avoids
+this cost at internal positions. Indeed suppose all
+permutations attain it there. Adjacent interchanges
+connect all permutations. An interchange of two distinct
+letters changes only one prefix cost and strictly changes
+it, so the index of the prescribed cost stays the same
+and the two counts at that index are unchanged. But a
+fixed nonempty proper prefix length cannot have constant
+counts in all permutations when both types occur.
+This contradiction proves the assertion.
+
+Along the resulting path $F_v=0$ would propagate to
+$F_r=1$. Hence $F_v\ne0$. This proves the required
+Jacobian rank at the specialization and proves
+\eqref{eq:compare}.
+
+\section{Counting the directions}
+
+Starting at zero, choose a triple of nonnegative counts
+of minimum cost for each residue, breaking ties by
+lexicographic order. The resulting set $\mathcal H$ of
+$e$ triples is closed under coordinatewise decreases,
+since an improvement for a smaller triple would give
+an improvement for the original one. A step increasing
+a coordinate within $\mathcal H$ is tight. Thus the set
+$\mathcal L$ of directions with no tight continuation
+has size at most the number $m$ of maximal triples.
+
+\begin{lemma}\label{lem:width}
+We have $2m^3\le(3e-2m)(3e-m)$.
+\end{lemma}
+\begin{proof}
+Write $s(x)$ for the sum of the coordinates of a triple.
+For each fixed coordinate, decreasing that coordinate
+to zero at each maximal triple gives disjoint lists,
+since distinct maximal triples are incomparable.
+Counting in each of the three coordinates gives
+\[
+                        \sum_{x\ \mathrm{maximal}}(s(x)+3)
+                             \le 3e .
+\]
+Start a random increasing chain of triples at zero,
+choosing at $x$ to increase the $i$th coordinate with
+probability $(x_i+1)/(s(x)+3)$. The chain is uniform
+on the $\binom{s+2}{2}$ triples of sum $s$. Indeed at
+a triple of sum $s+1$ the incoming transition probabilities
+sum to $(s+1)/(s+3)$, proving the induction. Since at
+most one maximal triple can occur on the chain,
+\[
+                  \sum_{x\ \mathrm{maximal}}
+                    \frac{2}{(s(x)+1)(s(x)+2)}\le 1.
+\]
+The summand as a function of $s\ge0$ is decreasing
+and convex, by writing it as $2/(s+1)-2/(s+2)$.
+Jensen's inequality and the first estimate give
+$2m/((3e/m-2)(3e/m-1))\le1$, proving the lemma.
+\end{proof}
+
+Put $\mathcal U=G\setminus(E\cup\mathcal L\cup(-\mathcal L))$.
+If this set does not generate $G$, it is contained in $pG$
+for some prime $p\mid e$, giving
+\[
+                     e-e/p\le |E\setminus pG|+2m .
+\]
+We have $|E|\le55$, and $|E\setminus 2G|\le24$ when
+$e$ is even. For these small counts put $d_0=0$ and
+let $d_1,d_2,d_3$ be the unit vectors in $\Z^3$.
+The set of $d_i+d_j-d_k-d_l$ has $55$ members.
+The numbers with odd dot product with a binary vector
+of weights $0,1,2,3$ are respectively
+$0,24,24,24$.
+Project by $d_i\mapsto b_i$ and, for the parity test,
+use the residues of the three positive steps modulo two.
+
+Thus $m\ge e/4-12$ at $p=2$ and $m\ge e/3-27$
+at odd $p$. For $e\ge356$ both give $z=m/e\ge77/356$.
+But Lemma~\ref{lem:width} would imply
+\[
+                  2e z^3\le(3-2z)(3-z),
+\]
+impossible since $z\le1$ and
+$2\cdot77^3>(3\cdot356-2\cdot77)(3\cdot356-77)$.
+For $e=353,354,355$ the integer lower bounds on $m$
+are $91,77,92$ respectively, each contradicting the
+lemma by direct substitution. Thus $\mathcal U$ generates
+$G$.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:main}]
+For a displacement in $\mathcal U$, applying
+\eqref{eq:compare} in both directions gives equality
+of the singleton components. All singleton components
+therefore agree, and their common component is $\D$-stable
+because the shift permutes the families. The free pair
+$Z_w,W_w$ on a singleton excludes both trivial sections.
+At any inactive site $x$ the earlier character test gives
+$C_{x,0}\ne1$ generically. Stability gives both required
+nonvanishings at every site. The incidence estimate
+in Section~1 now excludes APN.
+\end{proof}
+
+\input{redundant}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{rep}
+\emph{Repeated residues in weight four},
+companion draft in \path{quartic-repeated/}.
+\bibitem{fixed}
+\emph{Rational templates in weight four},
+companion draft in \path{quartic-fixed/}.
+\bibitem{geo}
+\emph{Three residues and shortest paths},
+companion draft in \path{quartic-geodesics/}.
+\bibitem{infinity}
+\emph{Weight four at infinity},
+companion draft in \path{quartic-infinity/}.
+\bibitem{four}
+\emph{Four distinct residues in weight four},
+companion draft in \path{quartic-four-residue/}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,354 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Three coincident positions over a subfield}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Three coincident positions over a subfield}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Three coincident positions over a subfield\par}
+\vspace{5pt}
+{\large\color{teal} A two-site construction for cyclic systems with three linear slots\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\jj}{J}
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\G}{\mathbb G}
+We treat a carry pattern in the weight-four problem.
+Three positions coincide over a subfield of degree $M$,
+and the fourth is their successor there. On the subfield
+the power is a Gold power. We give an explicit exclusion
+upstairs for families of prime, prime-power and semiprime
+extension indices. The finite calculations use the field of
+size $128$ even for indices greater than $100\,000$.
+
+\section{Statement}
+
+Let $N\ge3$, $J=\Z/N$, $n=NM$ and $M>1$. Take $0,a,b$
+distinct in $J$, with $c\in J$ arbitrary. Consider
+\begin{equation}\label{eq:support}
+   S=\{0,aM,bM,1+cM\}\subset\Z/n,\qquad d_S=\sum_{j\in S}2^j,
+\end{equation}
+using nonnegative representatives below $n$. The restriction
+to $\F_{2^M}$ is $x^5$. By scaling, almost perfect nonlinearity
+(APN) of $x^{d_S}$ on $\F_{2^n}$ means that its derivative
+$x^{d_S}+(1+x)^{d_S}$ is injective on unordered pairs
+$\{x,1+x\}$.
+
+Regard the data as three unordered indices $0,a,b$ and
+a distinguished index $c$. The allowed changes of labels
+apply the same affine permutation $j\mapsto rj+s$, $r$ a
+unit of $J$, to all four indices, and reorder the first
+three. We always take the first index back to zero.
+We will change coordinates in a geometric system without
+assuming equivalence of the powers as functions on the field.
+
+\begin{theorem}\label{thm:main}
+Assume $M>8N$. In each of the following cases the power
+in~\eqref{eq:support} fails APN. All primes mentioned are odd.
+\begin{enumerate}
+\item $5\le N\le151$ is prime. Normalize to $a=1$
+by taking each ordered pair of different low indices in turn
+to $0,1$, retaining the lexicographically least $(b,c)$.
+Omit the following cases from this assertion.
+\[
+\begin{array}{r|l}
+N & (b,c)\\\hline
+5 &(2,0),(2,1),(2,3)\\
+7 &(2,1),(2,3),(2,4),(3,0),(3,2),(3,6)\\
+11&(2,5),(2,6),(3,5),(3,7),(3,8)\\
+13&(3,9),(4,6)
+\end{array}
+\]
+\item $N=p^2$ with $p\le151$, or $N=p^3$ with
+$p=3,5$, for a prime $p$. The data can be relabeled to
+\[
+           (a,b,c)=(1,B N/p,C N/p),
+           \quad 1\le B<p,\quad 0\le C<p.
+\]
+Omit the orbit of $(N,a,b,c)=(9,1,3,6)$.
+\item $N=pq$ with primes $p<q$, $p\le151$,
+$q\le\max(151,5p)$, and the data can be relabeled
+to $(a,b,c)=(p,q,0)$.
+\end{enumerate}
+\end{theorem}
+
+There is no requirement on $\gcd(N,M)$. In the second
+case it suffices to test $B\le(p-1)/2$.
+Indeed swapping the roles of $0$ and $b$ and multiplying
+the translated labels by $(1-b)^{-1}$ sends $B,C$ to
+$-B,C-B$ modulo $p$ since $b^2=bc=0$ modulo $N$.
+
+\section{A criterion in two lists}
+
+Let $D=(0,a,b,c,c)$ and $D_i=i+D$ as multisets in $J$.
+For differences of sets we ignore multiplicities.
+Work over $K=\kk$. For $x\in K^N$ put
+\[
+             F_i(x)=\prod_{j\in D_i}x_j+
+                         \prod_{j\in D_i}(1+x_j).
+\]
+In the affine incidence $F_i(x)=F_i(y)$, $i\in J$,
+we need a geometric component of dimension $N$, invariant
+under cyclic shift and squaring, and not contained in either
+section $y=x,x+\one$. The leading products cancel, so
+the degree of every equation is at most four. The descent
+and point bound of~\cite[Lemma 3]{lifts} apply with
+$Q=2^M$ and degree bound $4^N$ for the component, since
+$2^M>\tfrac32\,4^{4N}$. In detail, the proof there uses
+only an invariant component of the specified dimension
+cut out as a component by $N$ equations of bounded degree.
+The two excluded sections are the same. The change to
+conjugate coordinates identifies a rational point off the
+sections with a collision on $\F_{Q^N}$, because slot $c$
+is repeated and therefore contributes $x_0^{2Q^c}$ in
+row zero. Relabeling by a unit conjugates shift to a power
+generating the same group. A common translation of the
+indices just reorders the equations.
+
+Write
+\[
+   x_i=(1+Z_i)^{-1},\qquad y_i=(1+W_i)/(1+Z_i)
+\]
+on the open with every $x_i\ne0$. This is an isomorphism
+onto the chart $Z_i\ne1$ for all $i$. Its equations are
+\begin{equation}\label{eq:row}
+ 1+\prod_{j\in D_i} Z_j+\prod_{j\in D_i}(1+W_j)
+                      +\prod_{j\in D_i}(Z_j+W_j)=0.
+\end{equation}
+Fix a site $v$ and put $W_j=0$ except at $v$. Let
+$R_v=\{i:v\in D_i\}$. All rows outside $R_v$ hold identically.
+In a row of $R_v$ write $d$ for the multiplicity of $v$,
+and $E_i$ for the multiset after deleting all copies of $v$.
+For $d=1,2$ the equation is
+\begin{equation}\label{eq:monomial}
+            W_v^d\left(1+\prod_{j\in E_i}Z_j\right)=0.
+\end{equation}
+For $d=3$ put $\lambda=\prod_{j\in E_i}Z_j$.
+The equation, divided by $W_v$, is
+\begin{equation}\label{eq:conic}
+       1+W_v+W_v^2+\lambda(Z_v^2+Z_vW_v+W_v^2)=0.
+\end{equation}
+There is at most one such row at any $v$. Let $M_v$ be
+the integer matrix of multiplicities in $E_i$ for $d=1,2$
+only. Define $A_v(Z)$ on rows $i\notin R_v$ and columns
+$j\in J$ by
+\begin{equation}\label{eq:linear}
+   A_{v,ij}(Z)=
+   \begin{cases}
+   1+\prod_{k\in D_i\setminus[j]} Z_k &
+                       j\in\{i,i+a,i+b\},\\
+   0&\text{otherwise}.
+   \end{cases}
+\end{equation}
+Here $\setminus[j]$ removes just one copy of $j$.
+These are the $W$ derivatives in the unaffected rows,
+including the case of multiplicity three. The two copies
+due to $c$ contribute zero differential.
+
+\begin{lemma}\label{lem:test}
+Choose $h\in J$ with $\gcd(h,N)=1$ and $h\notin D-D$.
+Suppose $Z\in(\F_{128}\setminus\{1\})^N$ has the following
+properties for each $v=0,h$.
+
+\begin{enumerate}
+\item $M_v$ has independent rows modulo two, and all its
+monomials at $Z$ are one.
+\item If a row has multiplicity three at $v$, then
+$Z_v\ne0$ and $\lambda Z_v^2=1$ for that row.
+\item $A_v(Z)$ has full row rank over $\F_{128}$.
+\end{enumerate}
+Then the incidence has a component as required above.
+\end{lemma}
+
+\begin{proof}
+Fix one of the two sites $v$. For the moment allow the
+$Z$'s to vary. In the variables occurring in $M_v$ take the
+identity component of the reduced torus with all the
+monomials set to one. This is a torus by Smith normal
+form. The specified values on these variables belong to
+this component. In fact the monomials being one forces all
+the involved entries to be nonzero, and their orders divide
+$127$. The number of components divides any nonzero maximal
+minor of $M_v$. Each row has squared Euclidean length at most
+$10$ (the largest partition needed is $3+1$), and there
+are at most four rows, so Hadamard bounds this minor in
+absolute value by $100<127$. The rank hypothesis ensures
+a nonzero maximal minor. This argument also works with
+the empty list of monomials.
+
+Leave $Z_j$ with $j\ne v$ not involved in the monomials
+free, and remove all $Z_j=1$. If there is no conic row,
+also take $Z_v\ne1$ free and $W_v\ne0$ free. In the conic
+case remove $\lambda=0,1$ in the base and use
+\eqref{eq:conic} with $Z_v\ne1$ and $W_v\ne0$.
+At the specified $Z$ take $W_v=Z_v/(1+Z_v)$ in this
+case, which satisfies the equation because $\lambda Z_v^2=1$.
+In the other case we may take $W_v=1$.
+All other $W$'s are zero. Call the resulting point $P_v$.
+
+These choices give a geometrically irreducible family
+$\Sp_v$ preserved by squaring. For the only additional
+point to check, homogenize~\eqref{eq:conic} with variable $B$.
+A singular point would have $W_v=0$ and $B=\lambda Z_v$
+from the partials. Substitution gives
+$\lambda(\lambda+1) Z_v^2=0$, impossible in projective
+space. Thus each geometric conic fiber is smooth and
+irreducible, with a nonempty open remaining after the
+exclusions. The family over the torus times the free
+coordinates on the indicated open is smooth there by
+the same calculation. Two nonempty open subsets have
+intersecting images since a smooth morphism is open, and
+then meet in a common fiber by its irreducibility.
+All equations, inequations and the identity component
+are defined over $\F_2$.
+
+At $P_v$ the rows in $R_v$ have independent $Z$
+differentials. For~\eqref{eq:monomial} this follows
+from $M_v$ by rescaling nonzero coordinates and rows.
+The conic row, if present, has nonzero derivative in $Z_v$
+because its original equation has partial $\lambda W_v^2$.
+In rows outside $R_v$ the $Z$ differential is zero
+and the $W$ differential is~\eqref{eq:linear}. Thus
+the full Jacobian has rank $N$. In particular $P_v$ is
+smooth of dimension $N$ and lies on a unique geometric
+component $B_v$. It contains $\Sp_v$, so is preserved
+by squaring by uniqueness of a component containing this
+irreducible family. Neither section contains $P_v$ since
+$W_v\ne0$ and $W_j=0\ne1+Z_j$ for $j\ne v$.
+
+Finally join $P_0$ and $P_h$. No row contains both
+sites. Fix the specified $Z$ at every other site,
+and set all other $W$ to zero. At each of the two
+sites allow the local variables to range over the
+affine plane or the conic~\eqref{eq:conic}, as applicable,
+keeping $Z_v\ne1$ and now permitting $W_v=0$.
+The two sets of equations separate. Each conic contains
+its specified point with $W_v=0$ by condition two.
+The product is irreducible and contains both $P_0$ and
+$P_h$, so $B_0=B_h$. Translation of the indices by $h$
+takes $\Sp_0$ to $\Sp_h$ and thus $B_0$ to $B_h$.
+Since $h$ generates $J$, this component is shift-stable.
+Transporting it out of the chart and taking closure
+gives the required component.
+\end{proof}
+
+\section{Finite certificates}
+
+We describe an exact verification of Lemma~\ref{lem:test}.
+The entries of \path{sites.csv.gz} are
+\[
+              N,\quad a,\quad b,\quad c,\quad h,\quad
+                       \text{mode},\quad\text{powers}.
+\]
+Use $\omega$ with $\omega^7+\omega+1=0$. The $127$
+successive powers from $1$ through $\omega^{126}$ give
+all nonzero elements in this polynomial representation,
+as can be checked by shifting and reducing. Each pair of
+hexadecimal digits gives an exponent $1$ through $126$
+of $\omega$. Assign the resulting field elements in
+increasing order of site, using all sites for mode D.
+For mode S take only sites in
+\[
+     (D-D)\cup(h+D-D),
+\]
+omitting $0,h$ if $c\notin\{0,a,b\}$.
+Every site left out has value zero. These choices allow
+the certificates to stay short even for the large indices.
+
+We include the rank shortcut. Put $T$ for the left
+cyclic shift on lists and $L=I+T^a+T^b$. In mode S
+compute $C(X)$ over $\F_2$ such that
+\[
+       C(X)(1+X^a+X^b)\equiv1\bmod X^N-1.
+\]
+Check this identity for each distinct inverse used.
+For one of the two choices of $v$ let
+\[
+ K_0=\{i: Z_{i+c}\ne0\},\qquad J_0=K_0\cup R_v.
+\]
+For $i\notin J_0$ the row of $A_v$ agrees with that of
+$L$, since every product after a single deletion still
+contains a copy of $Z_{i+c}$. Right multiply $A_v$
+by $C(T)$. These rows become coordinate vectors and it
+suffices to check row rank on rows $K_0\setminus R_v$
+restricted to columns $J_0$. Explicitly the required
+entries are
+\begin{equation}\label{eq:reduced}
+ \sum_{k\in\{i,i+a,i+b\}} A_{v,ik}\,[X^{j-k\bmod N}]C(X)
+                \qquad (j\in J_0),
+\end{equation}
+where $\deg C<N$. Thus even at large $N$ the last
+matrix has bounded size. Mode D uses direct elimination
+on the original row matrix, with no invertibility
+assumption on $L$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For each prime take all $2\le b<N,\ 0\le c<N$
+and retain only the least pair under the six normalizations
+of the first case. For prime powers use the reduction
+following the theorem. In both groups remove the stated
+omissions. Use one tuple per prime pair in the last case.
+The finite calculation gives
+
+\[
+\begin{array}{lrr}
+\toprule
+\text{Index}&\text{Mode S}&\text{Mode D}\\
+\midrule
+\text{Prime}&38\,613&437\\
+\text{Prime power of exponent two or three}&118\,341&0\\
+\text{Two distinct primes}&1\,849&0\\
+\bottomrule
+\end{array}
+\]
+
+For reproducibility the finite assertion checked by
+\path{verify.py} is the following. Each listed tuple
+occurs exactly once, with a unit $h$ outside $D-D$ and
+a list $Z$ in the stated format. For both centers $v$
+form each row through $v$ by translating the multiset
+$D$. Remove all copies of $v$ before testing the
+monomial conditions or computing $\lambda$. Check
+independence of the indicated rows of multiplicities by
+binary elimination. Compute~\eqref{eq:linear}, using
+\eqref{eq:reduced} for mode S, and test full row rank
+by field elimination. All $159\,240$ tuples pass.
+The lemma gives a geometric component for each, and
+the point bound of Section~2 gives the exclusion.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{lifts}
+\emph{Lifts of the Kasami support 57},
+companion draft in \path{quartic-kasami-lifts/lifts.tex},
+Lemma~3 and its proof in \path{quartic-kasami-lifts/count.tex}.
+\end{thebibliography}
+\end{document}

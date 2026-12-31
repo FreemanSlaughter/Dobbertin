@@ -1,0 +1,153 @@
+\section{Connecting two sites}
+
+An endpoint will mean a point with just one nonzero
+$W$ and with a unique local component as established
+by Lemma~\ref{lem:axis} or~\ref{lem:local}, or by
+transforming such a point under $T,D$. Because $D^2$
+is squaring, using $D$ in either direction preserves
+uniqueness. For each site $j$ the irreducible one-site
+locus $\Lambda_j$ then lies on a unique component
+$\mathcal C_j$ of the full incidence. Indeed the
+component through one endpoint contains the locus,
+and the loci form a single orbit of $T,D$.
+
+We describe three ways of joining the components of
+$q=y_0$ and $x_t$. The second endpoint can always be
+checked in the orientation with first site $q$, by
+applying $T^tD$. In that orientation the pair is
+$y_0,x_{-t}$. We also use a connection of two $y$-sites.
+
+\subsection{No common row}
+
+For $t,-t\notin S$ the sites $q,x_t$ occur in disjoint
+sets of rows. Impose the four conditions for each of
+the two sites on the same $Z$. With all other $W$ set
+to zero, their two $W$ values vary freely, giving an
+affine plane of solutions. If this plane contains an
+endpoint for each site, the two components coincide.
+We will check these points in case (X) of
+Lemma~\ref{lem:local} in the two orientations.
+
+Exactly the same plane works for the pair $y_0,y_t$
+if $t\notin S-S$. In this use $0\in S$, and we check
+case (Y) in the two orientations, the second using $T^t$.
+
+\subsection{One common row}
+
+Let $t\in S$ and $-t\notin S$, so that only $G_0$
+contains both $y_0$ and $x_t$. Use the six monomial
+conditions from the six rows that contain just one
+of these two sites. They use neither $Z_{y_0}$ nor
+$Z_{x_t}$. On the torus in all the other $Z$ coordinates
+take the identity component of these conditions and
+then its open with no entry one. Denote this base by $B$.
+Our finite checks include nonemptiness of $B$ and that
+the two endpoints restrict to $B$. A reduced identity
+component here is an irreducible torus by Smith normal form.
+
+Use the chart variables
+\[
+        Y=Z_{y_0},\quad X=Z_{x_t},\quad
+        w=W_{y_0},\quad v=W_{x_t},
+        \qquad R=\prod_{j\in N(y_0)\setminus\{x_t\}} Z_j.
+\]
+With all other $W$ zero the only remaining equation is
+\[
+                w(1+XR)+v(1+YR)+wv(1+R)=0.
+\]
+On $w\ne0$ it solves for $X$, and on $v\ne0$ for $Y$.
+Each gives an irreducible open over $B$, and their
+intersection is nonempty by choosing $v,w\ne0$ and
+avoiding finitely many values of $Y$. Thus all points
+with $(v,w)\ne(0,0)$ lie together on an irreducible
+set. This connects the components as soon as there is
+an endpoint of each type over $B$. The $y_0$ endpoint
+uses case (X) above with $r=x_t$, and the $x_t$ endpoint
+uses Lemma~\ref{lem:axis} after the orientation change.
+
+\subsection{Two common rows}
+
+Now let $t,-t\in S$, allowing $t=0$. The common rows
+are $G_0,F_t$. As before, take the reduced identity
+component for the four monomial conditions from the
+other rows using exactly one of the sites.
+The two products
+\[
+         r=\prod_{j\in N(y_0)\setminus\{x_t\}} Z_j,\qquad
+         s=\prod_{j\in N(x_t)\setminus\{y_0\}} Z_j
+\]
+are required to be algebraically independent there.
+We check this by rational rank of the six exponent
+vectors, since the characters trivial on the identity
+component are the saturation of the integer span of
+the four condition vectors. Work on the open $B$ where
+all these other $Z$ coordinates and $r,s$ avoid one.
+Write
+\[
+                      R=\frac{r}{1+r},\qquad
+                      H=\frac{s^2}{1+s^2}.
+\]
+For this calculation use the original first entries
+$x=X_t,\ y=Y_0$ and the actual additive differences
+$b=\widetilde X_t-X_t,\ w=\widetilde Y_0-Y_0$.
+The two equations become
+\begin{align*}
+               b(y^2+H)+w^2(x+b+H)&=0,\\
+               w(x+R)+b(y+w+R)&=0.
+\end{align*}
+For example, the terms in the first row before taking
+the difference are $xy^2+s^2(1+x)(1+y)^2$ up to a
+nonzero factor. Divide the difference by $1+s^2$.
+
+On $w\ne0$ solve for $x$ in the second equation and
+then solve the first using
+\[
+                b\bigl(y^2+H+w(y+R)\bigr)=w^2(R+H).
+\]
+Where the coefficient of $b$ is nonzero this gives
+an irreducible set, open in the parameters $B,y,w$.
+At a $y_0$ endpoint we have $b=0$, $x=R=H$.
+Thus $r,s$ automatically avoid one, by the monomial
+conditions for $y_0$ and $Z_{x_t}\ne1$.
+For fixed endpoint values of the first coordinates
+the coefficient of $b$ is nonzero for generic $w$,
+since otherwise $y=R$ and $y^2=R$ would give
+$R\in\{0,1\}$. Consequently the closure of this
+irreducible set contains every such endpoint over $B$.
+
+Within the set, impose $R\ne H$ and $H\ne R^2$.
+This gives a dense open by the independence of $r,s$,
+and both differences are then nonzero. Intrinsically
+this open is exactly the mixed solutions over $B$ with
+both differences nonzero and the two inequalities.
+Indeed the coefficient of $b$ cannot then vanish.
+The orientation change $T^tD$ exchanges the two layers,
+squaring one. It carries the identity components to
+one another, by its action on the monomial conditions
+and its inverse on geometric points, and sends
+$(R,H)$ to $(H,R^2)$. Thus it takes this dense open to
+the corresponding one in the other orientation.
+Its closure also contains the $x_t$ endpoints supplied
+in that orientation. We use Lemma~\ref{lem:axis}
+for both endpoints. This proves the claimed connection.
+
+\subsection{The symmetry conclusion}
+
+Each of the preceding mixed connections proves
+$\mathcal C_{y_0}=\mathcal C_{x_t}$. All the one-site
+loci are defined over $\F_2$. By translating and applying
+$D$, we obtain
+\[
+                 \mathcal C_{y_i}=\mathcal C_{x_{i+t}}
+                                      =\mathcal C_{y_{i+2t}} .
+\]
+If $t\ne0$ this proves that all the components agree,
+since $p$ is an odd prime. If $t=0$ we additionally
+use a connection of $\mathcal C_{y_0}$ with
+$\mathcal C_{y_j}$ for a nonzero $j$, giving the same
+conclusion. The common component is preserved by $T,D$.
+It contains a point of $\Lambda$, which lies in neither
+trivial section since just one of the differences is
+nonzero, and at the checked endpoints there are at
+most two critical sites. Thus it satisfies all the
+conditions of Proposition~\ref{prop:count}.

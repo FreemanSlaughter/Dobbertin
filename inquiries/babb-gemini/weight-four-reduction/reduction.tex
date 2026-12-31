@@ -1,0 +1,621 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Quadratic lifts of weight-four APN powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Quadratic lifts of weight-four APN powers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Quadratic lifts of weight-four APN powers\par}
+\vspace{5pt}
+{\large\color{teal} A reduction to odd degrees, subfield gluing and a conditional size test\par}
+\vspace{7pt}
+
+\newcommand{\D}{\partial}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ordtwo}{\operatorname{ord}}
+\newcommand{\Kas}{\mathcal K}
+\newcommand{\Frob}{\operatorname{Fr}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Fq}{\F_Q}
+
+\section{Statement}
+
+Write $S$ for a four-element subset of $\Z/n$, put
+$d=D(S)=\sum_{i\in S}2^i$ with $0\le i<n$, and let
+\[
+ \D_d(x)=x^d+(x+1)^d .
+\]
+We call $S$ APN in degree $n$ if the power $x^d$ on $\F_{2^n}$ is
+almost perfect nonlinear. By scaling, this means that $\D_d$ is
+injective on the unordered pairs $\{x,x+1\}$. Translating $S$ squares
+the output some number of times and preserves APN.
+
+Put $\Kas_n=\{0,3,4,5\}\subset\Z/n$ for $n\ge6$. Its exponent is
+$57=2^6-2^3+1$. Denote by $\mathcal C(n)$ the assertion that in degree
+$n$ the APN supports of size four are exactly the translates of
+$\Kas_n$ if $3\nmid n$, and there are none if $3\mid n$.
+Sufficiency is the Kasami theorem with parameter three~\cite{standard}.
+If $3\mid n$, the restriction of $57$ to $\F_8$ is the identity.
+
+\begin{theorem}[Quadratic lift]\label{thm:lift}
+Let $n=2m$ with $m\ge14$. Every APN support of size four has four
+distinct residues modulo $m$. If its reduction is a translate of
+$\Kas_m$, the support is a translate of $\Kas_n$.
+In particular $\mathcal C(m)$ implies $\mathcal C(2m)$.
+\end{theorem}
+
+\begin{corollary}\label{cor:odd}
+For $n\ge14$, $\mathcal C(n)$ holds whenever the odd part of $n$ is at
+most $53$. More generally it suffices to prove $\mathcal C(n)$ in odd
+degrees $n\ge55$ to obtain it in all degrees $n\ge14$.
+\end{corollary}
+
+We use the all-degree classification of weight three~\cite[Theorem 1]{cubic}
+as an input. The new obstruction in Theorem~\ref{thm:lift} comes from
+power sums on conjugation-stable pairs. We give two finite recurrences
+and certify equality of their full states after specified periods.
+Section~\ref{sec:finite} gives the separate finite checks for
+Corollary~\ref{cor:odd}. Sections~\ref{sec:glue} and~\ref{sec:prime}
+address the remaining odd problem. We isolate the exceptional pattern
+in gluing from two subfields and give an explicit prime-degree bound
+conditional on the existence of a stable geometric component.
+
+\section{Restriction and the shape of a tie}
+
+For $r\mid n$ with $r\ge2$, a collision in $\F_{2^r}$ persists upstairs.
+Reduce the labelled positions modulo $r$, retaining multiplicities.
+Each replacement $i,i\mapsto i+1$ modulo $r$ preserves the exponent
+modulo $2^r-1$ and decreases the number of labels by one. We end with a
+nonempty set of distinct positions, representing the unique exponent
+in $[1,2^r-1]$. This convention also handles the full set of residues
+and keeps the value zero at zero. In particular a tie gives weight at
+most three.
+
+The following tests are exact.
+\begin{itemize}
+\item Weight one fails, since the derivative is constant. A two-bit
+power reduces by translation to $1+2^j$, whose derivative has kernel
+of differences $\F_{2^{\gcd(j,r)}}$. Thus it works exactly when
+$\gcd(j,r)=1$.
+\item By~\cite{cubic}, weight three requires $r\ge5$ odd and a translate of
+\[
+ K_r=\{0,2,3\},\qquad W_r=\{0,1,(r-1)/2\},
+\]
+and both work in those degrees. A full set in degree $r\ge3$ fails
+since the derivative is zero off $\{0,1\}$.
+\item In even degree the restriction to $\F_4$ is APN exactly when
+$3\mid d$. Indeed the two nonzero residue classes of $d\bmod3$
+give linear powers, whereas exponent three gives values one and zero
+on the two pairs. If $a$ of the original four positions are even,
+$d\equiv 2a-4\pmod3$. The condition is precisely $a=2$.
+\end{itemize}
+
+Now take $n=2m$ as in Theorem~\ref{thm:lift} and $Q=2^m$.
+Each residue has at most two lifts. Two tied pairs give a multiple
+of $Q+1$, so $x^d$ takes values in $\Fq$, and $Q^2/2>Q$ rules out APN.
+
+\begin{lemma}\label{lem:second}
+One tied pair cannot give an APN support if a second carry occurs.
+\end{lemma}
+\begin{proof}
+Translate the pair to $0,m$. There must be a singleton at residue
+one. Translating by $m$ if necessary gives
+$S=\{0,m,1,t\}$, with $j=t\bmod m$ in $[2,m-1]$.
+Restriction to $\Fq$ gives $4+2^j$. Thus $j\ne2$ and
+$\gcd(j-2,m)=1$. Its derivative on $\Fq$ is
+$1+x^4+x^{2^j}$, with image the full absolute trace class
+$\Tr(1)$ by kernel size and invariance of trace.
+
+For $x^Q=x+1$ put $z=x^2+x$. These pairs correspond bijectively to
+the $z\in\Fq$ with $\Tr(z)=1$, by the Artin--Schreier criterion.
+Since $x^{Q+1}=z$,
+\[
+ \D_d(x)=z(1+x^2+x^{2^t})
+        =z\left(1+\sum_{i=1}^{t-1}z^{2^i}\right)\in\Fq .
+\]
+Its trace has to be constant on this affine hyperplane to avoid the
+previous image. The polar form of the trace must therefore vanish on
+$\ker\Tr\times\ker\Tr$ (take four values on the hyperplane).
+Using the trace pairing and $F:z\mapsto z^2$ on $\Fq$, the associated
+self-adjoint operator is $S_0(F)$, with
+\[
+ S_0(X)=\sum_{i=1}^{j-1}(X^i+X^{m-i}) .
+\]
+A complete cycle contributes zero since the two sums coincide.
+As $\ker\Tr=\operatorname{im}(1+F)$ and its annihilator is
+$\F_2=\ker(1+F)$, we must have $(1+F)^2 S_0(F)=0$.
+The maps $1,F,\ldots,F^{m-1}$ are linearly independent over $\F_2$
+by the root bound. Yet modulo $X^m-1$,
+\[
+ (1+X)^2 S_0(X)=
+ 1+X^2+X^j+X^{j+1}+X^{m-j+1}+X^{m-j+2}.
+\]
+The constant survives unless $j=m-1$, in which case the result is
+$X^{m-1}+X^3\ne0$. This contradiction proves the lemma.
+\end{proof}
+
+\subsection{The remaining lifts}\label{sec:remaining}
+
+With a unique carry we must have $m=2h+1$ odd and $h\ge7$.
+Translate the resulting triple to $K_m$ or $W_m$. A bit at $i$ can
+come from a pair at $i-1$ only if $i-1$ is absent from the triple,
+as no third lift is available. The pair uses one position of each
+parity, so the other two positions must have opposite parities.
+Translating by $m$ interchanges their halves simultaneously.
+
+For $K_m$ the created bit can be zero or two. In the former case
+rotate by one more step. The pair is then at $0,m$ and the singletons
+can be taken to be $3,4$. In the latter case the pair is at $1,m+1$
+and the singletons can be taken to be $0,3$. Thus the exponents are
+\[
+                  25+Q,\qquad 11+2Q.
+\]
+For $W_m$ the created bit can be $h$ or zero. In the former case we
+can take singletons $0,1$ and a pair at $h-1,m+h-1$. Double the
+exponent. In the latter case rotate by one more step so that the
+pair is at $0,m$ and take the first singleton at $2$. The other
+position is $h+1$ in the upper half exactly when $h$ is odd. Writing
+$U=2^h$ gives the two cases
+\begin{equation}\label{eq:welch}
+ d_0=6+U(1+Q),\qquad d_1=5+Q+2U Q^{h\bmod2}.
+\end{equation}
+
+Finally suppose the four residues are distinct and reduce to $\Kas_m$
+after translation. Take the position at zero in the lower half.
+Apart from $\Kas_n$ itself the exponents are exactly
+\[
+             A+QB,\qquad B=8,16,\ldots,56,\qquad A=57-B .
+\]
+Here $3\nmid m$ is necessary. We will exclude all seven cases as well
+as both pairs of exponents arising from a carry.
+
+
+\section{Power sums on stable pairs}\label{sec:periods}
+
+The $Q$ pairs fixed setwise by the $Q$-power automorphism are indexed
+by $z=x^2+x\in\Fq$. The common derivative $R_d(z)=\D_d(x)$ belongs
+to $\Fq$. Under APN it must therefore permute $\Fq$, giving the
+necessary condition
+\begin{equation}\label{eq:power}
+                   \sum_{z\in\Fq} R_d(z)^k=0
+                   \qquad(0<k<Q-1).
+\end{equation}
+In a sum of a polynomial over $\Fq$ exactly the monomials at
+\emph{positive} multiples of $Q-1$ contribute their coefficients.
+We certify nonzero sums in~\eqref{eq:power} using $k=Q-1-j$ for
+small odd $j$. All arithmetic of the recurrences below is in $\F_2$.
+
+\subsection{Fixed coefficients}
+
+For $d=A+QB$ define $G_0=0$, $G_1=1$ and
+$G_i=G_{i-1}+zG_{i-2}$ for $i\ge2$.
+These are the sums of powers of the two roots of $X^2+X+z$.
+For trace zero the derivative is $P=G_{A+B}$, and for trace one it is
+$L=z^{\min(A,B)}G_{|A-B|}$ since the roots are interchanged by
+$Q$-power Frobenius. Thus the sum in~\eqref{eq:power} is the sum
+over $\Fq$ of
+\[
+                     P^k+\Tr(z)(P^k+L^k).
+\]
+Both polynomials have degree at most $28$ in the nine cases at hand.
+
+For $H=P,L$ and the current bit $b$ of $k$ use two matrices on
+$0,\ldots,30$,
+\[
+ (M_\delta)_{a,c}=[z^{2c-a-\delta}]\,H^b,\qquad \delta=0,1 .
+\]
+Starting from $S=I,T=0$, process the $m$ bits of $k$, low bit first,
+by
+\[
+                (S,T)\ \longmapsto\ (SM_0,TM_0+SM_1).
+\]
+Write $\tau$ for the sum of diagonal entries with indices $1,\ldots,30$.
+The required bit is
+\begin{equation}\label{eq:answer}
+                     \tau(S_P)+\tau(T_P)+\tau(T_L).
+\end{equation}
+
+Indeed $S$ uses no marked position, while $T$ inserts exactly one
+$z^{2^i}$ for the trace. If the chosen exponents including a possible
+mark are $v_i$, a path obeys $a_i+v_i=2a_{i+1}$.
+Returning to the initial carry gives
+$\sum_i 2^i v_i=(Q-1)a_0$. Conversely a positive multiple determines
+$a_0$ uniquely, at most $29$ since each $v_i\le29$. Successive
+division by two in $a_0+\sum_i 2^i v_i=Qa_0$ then determines all
+integer carries, also bounded by $29$. This proves~\eqref{eq:answer}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{rrrr@{\hspace{11mm}}rrrr}
+\toprule
+$A$&$B$&$b_0$&$p$&$A$&$B$&$b_0$&$p$\\
+\midrule
+25&32&10&18&33&24&10&18\\
+41&16&10&180&1&56&6&180\\
+9&48&9&36&25&1&9&12\\
+49&8&9&180&11&2&7&12\\
+17&40&10&198&&&&\\
+\bottomrule
+\end{tabular}
+\caption{Verified starts and periods of the full matrix states.}
+\label{tab:fixed}
+\end{table}
+
+Use every odd $1\le j\le33$. The low six bits of $k$ are the
+complement of those of $j$ and all subsequent bits are one.
+The state consists of all four matrices for each $j$. Thus after
+six bits a single deterministic transition suffices. For each row
+of Table~\ref{tab:fixed}, the accompanying \texttt{moments.py} checks
+the following finite statements by the displayed formulas.
+\begin{enumerate}
+\item The states at lengths $b_0$ and $b_0+p$ coincide.
+\item At every $b_0\le m<b_0+p$ with $3\nmid m$ for the seven lifts
+of $57$, or $m$ odd for the two tied lifts, at least one of
+the bits in~\eqref{eq:answer} is one.
+\end{enumerate}
+Since the periods preserve the indicated congruences and all starts
+are at most $14$, these checks exclude every required $m$.
+
+\subsection{The two lifts of a Welch support}
+
+For~\eqref{eq:welch} write $Q=2U^2$, $U=2^h$ and
+$\omega^2+\omega+1=0$. As $m$ is odd,
+$\omega^Q=\omega^2$. The stable pairs are represented twice by
+$x=y+\delta$, with $y\in\Fq$ and $\delta\in\{0,\omega\}$.
+The two representatives have weights $y$ and $y+1$, with sum one.
+Put $z=y^U$ for this calculation. Set
+\[
+ \begin{split}
+ F_0(y,z;u)&=(y+u)^6(z+u)(z+u^2),\\
+ F_1(y,z;u)&=(y+u)^5(y+u^2)(z+u)^2,\\
+ P_{i,\delta}(y,z)&=F_i(y,z;\delta)+F_i(y,z;\delta+1).
+ \end{split}
+\]
+For $d_0$ the $U$-power permutes $\delta,\delta^2$ for nonzero
+$\delta$. For $d_1$ the extra $Q$-power when $h$ is odd cancels
+this conjugation. Hence $P_{i,\delta}(y,y^U)=\D_{d_i}(y+\delta)$.
+These polynomials have coefficients in $\F_2$, as conjugation
+fixes or exchanges the summands. The contribution at each $\delta$
+to~\eqref{eq:power} is $\sum_{y\in\Fq}yP_{i,\delta}(y,y^U)^k$.
+
+Write $P=P_{i,\delta}$ and use odd $1\le j\le15$.
+Put $y=r^2$, $s=r^U$, so $z=s^2$, $z^U=r$.
+The identity
+$k=U^2+U(U-1)+(U-1-j)$ gives the polynomial to sum as
+\begin{equation}\label{eq:welchpoly}
+          r^2P(r,s)\,P(r^2,s^2)^{U-1-j}\,P(s^2,r)^{U-1}.
+\end{equation}
+A monomial $r^a s^b$ contributes precisely when
+$a+Ub=w(2U^2-1)$ with $w>0$, equivalently
+\[
+                 a+w=lU,\qquad b+l=2wU .
+\]
+The pair $(w,l)$ is unique. The bidegree of $P$ is bounded by $(6,2)$.
+It follows that $a\le14U-6$, $b\le16U-14$ and
+$a+Ub\le16U^2-6$. Thus $1\le w\le8$ and $0\le l\le14$ for $h\ge7$.
+
+For every such $(w,l)$ start with
+$R^{w+2}S^lP(R,S)$. At bit $i'$ of $j$, starting at bit zero,
+multiply by
+\[
+             P(S^2,R)\,P(R^2,S^2)^{1-\operatorname{bit}_{i'}(j)}
+\]
+and retain only monomials even in both exponents, halving those
+exponents. After $h$ steps take the coefficient of $R^l S^{2w}$
+and sum over $(w,l)$ and the two cosets.
+This rule follows from
+$\mathcal E(A B^2)=\mathcal E(A)B$ over $\F_2$ for the even-exponent
+extraction and halving operator $\mathcal E$. It extracts the coefficient
+at $(lU,2wU)$ after the initial shift by $(w,l)$ in~\eqref{eq:welchpoly}.
+At every step the resulting bidegree is bounded by $(16,16)$, since
+the initial one is so bounded and the multiplying factor has bidegree
+at most $(14,16)$.
+
+The state now comprises these polynomials for all $(w,l),j,\delta$.
+After four bits the transition is constant.
+The script checks the following periods by equality of the whole state
+and checks a nonzero sum for at least one $j$ at every length
+$7\le h<b_0+p$.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Exponent&$b_0$&$p$\\ \midrule
+$d_0$&7&8\\
+$d_1$&8&24\\ \bottomrule
+\end{tabular}
+\end{center}
+This proves the required violations of~\eqref{eq:power} for all $h\ge7$
+and completes Theorem~\ref{thm:lift}. \hfill$\square$
+
+\section{The finite part}\label{sec:finite}
+
+For $4\le n\le13$ the verifier tests all pairs in every rotation
+orbit, stopping a negative test at the first collision. The APN
+representatives, chosen as the smallest integers in their orbits, are
+\begin{center}
+\begin{tabular}{cl@{\hspace{10mm}}cl}
+\toprule
+$n$&Representatives&$n$&Representatives\\ \midrule
+4&none&9&27\\
+5&15&10&57\\
+6&none&11&43, 57\\
+7&15, 23, 27, 29, 43&12&none\\
+8&39&13&57, 71\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $14\le n\le27$ and all odd $29\le n\le53$ the certificate
+contains one row for every orbit except the known Kasami cases.
+The $39{,}867$ rows are tuples $(n,a,b,c,m,f,x,y)$.
+Here $\{0,a,b,c\}$ is the least representative,
+$m\mid n$, and in $\F_2[T]/(T^m+f(T))$ we have
+\[
+             x+y\notin\F_2,\qquad \D_d(x)=\D_d(y).
+\]
+Bit $i$ encodes the coefficient of $T^i$. The verifier checks the
+field polynomial by Frobenius powering and polynomial gcds, evaluates
+both sides directly and regenerates the complete orbit list.
+Burnside's formula for the number of orbits is
+\[
+ \frac1n\left(\binom n4+[2\mid n]\binom{n/2}2
+                    +[4\mid n]\,2(n/4)\right)
+\]
+with terms used only under the indicated conditions, since a stabilizing
+rotation has order dividing four. The search uses the cyclic correlation
+method of~\cite{quartic}. The certificates do not rely on the absence
+of hash coincidences or the exhaustion of a search space.
+
+For every even $n\ge28$ we can halve the degree by
+Theorem~\ref{thm:lift}. Iteration stops in $[14,27]$ or at an odd
+degree. This proves Corollary~\ref{cor:odd}. \hfill$\square$
+
+
+\section{Two subfields and the remaining pattern}\label{sec:glue}
+
+\begin{theorem}\label{thm:glue}
+Suppose $p,q$ are distinct primes dividing $n$,
+$h=n/(pq)\ge7$, $m=n/p$ and $r=n/q$.
+Assume $\mathcal C(m)$ and $\mathcal C(r)$.
+Then an APN support of size four is either a translate of $\Kas_n$
+with $3\nmid n$, or $n$ is odd and, up to translation, it is
+\begin{equation}\label{eq:grid}
+              \{0,1,u,v\},\qquad
+              u=A m,\quad v=B r,\quad p\nmid A,\quad q\nmid B.
+\end{equation}
+In the latter case $\gcd(v-2,m)=\gcd(u-2,r)=1$.
+\end{theorem}
+
+\begin{proof}
+Label all four positions. If the residues modulo $m$ are distinct they
+form a translate of $\Kas_m$. Reduction to $h$ preserves all four
+positions, so the projection to $r$ must also be distinct, hence a
+translate of $\Kas_r$. In $\Z/h$ the three consecutive positions
+in $\Kas_h$ form the unique run of length three, with the fourth
+position isolated. This fixes the assignment of the labels to
+$0,3,4,5$ up to the common translation. Differences agree modulo
+$m$ and $r$, hence modulo $n=\operatorname{lcm}(m,r)$.
+At least one of $m,r$ is divisible by three if $n$ is, proving the
+stated necessity. The argument is symmetric in $m,r$.
+
+Assume both projections have a tie. They cannot share any tied pair
+by the least common multiple. Classify the multiplicities modulo $h$.
+The type $(4)$ gives a linear power on $\F_{2^h}$.
+The type $(2,1,1)$ would force the same pair in both projections.
+The following two types remain.
+
+\emph{Type $(2,2)$.} Write the two residues as $x,y\in\Z/h$.
+Each projection has exactly one pair tied, a different pair each time.
+If the projection tying the pair at $x$ needs just one carry, its
+resulting triple must be $K$ or $W$ up to translation. At any divisor
+$h\ge7$ of the corresponding odd degree these triples retain three
+distinct positions, since $2((m-1)/2)\equiv-1\bmod h$ when $h\mid m$
+and likewise for $r$. This contradicts the two remaining labels at
+$y$ modulo $h$. Thus a second carry requires $y=x+1$ modulo $h$.
+Exchanging projections gives $x=y+1$, impossible.
+
+\emph{Type $(3,1)$.} Denote the triple residue by $x$ and the other
+by $y$. In each projection exactly two of the triple agree. All three
+cannot agree as that would share a tied pair with the other projection.
+After one carry the residues modulo $h$ are $x,x+1,y$.
+If the projected result is a triple, it reduces to $K_h$ or $W_h$
+up to translation, with exactly one directed adjacency.
+The unique adjacency at the larger degree must project to $x,x+1$.
+But the new carried bit came from a pair exactly one step behind it.
+This would force the third label at $x$ to join that pair already in the
+larger projection, a contradiction.
+
+Thus both projections require a second carry. The new bit must meet
+the label at $y$ since the remaining label at $x$ differs modulo $h$.
+The two tied pairs have one common label. In both projections the
+label at $y$ is one step past this common label, so the same is true
+modulo $n$. Translate the common label to zero. We obtain
+\eqref{eq:grid}, with the two gcd conditions by the weight-two test.
+In particular $h$ is odd, since the restriction to $h$ is the Gold
+exponent $5$. If $n$ were even, one of $p,q$ would be two and the
+tie modulo $n/2$ would contradict Theorem~\ref{thm:lift}.
+\end{proof}
+
+\begin{corollary}\label{cor:three}
+For odd $n$ with at least three distinct prime divisors,
+$\mathcal C(n)$ follows from $\mathcal C(n/s)$ for the three smallest
+distinct prime divisors $s$.
+\end{corollary}
+\begin{proof}
+Use the two smallest $p,q$ in Theorem~\ref{thm:glue}, and write $t$
+for the third. Then $h\ge t\ge7$. Reduce~\eqref{eq:grid} to
+$n/t\ge15$. The positions $u,v$ retain orders $p,q$ in the additive
+cyclic group, respectively, and both are multiples of integers
+at least three dividing $n/t$, namely $n/(pt),n/(qt)$.
+Thus all four positions are distinct. Neither $u$ nor $v$ can be
+$-1$ or $2$ modulo $n/t$. This is impossible for a translate of
+$\Kas_{n/t}$ containing the adjacent pair $0,1$, which must sit inside
+its run of three.
+\end{proof}
+
+The residual pattern in Theorem~\ref{thm:glue} really can survive all
+proper-subfield tests. For instance take $n=225$, $u=75$, $v=45$.
+The maximal proper degrees are $75$ and $45$. Their Gold steps are
+$43$ and $28$ respectively, both coprime to the corresponding
+degree, and $\gcd(3+2^{75}+2^{45},2^{225}-1)=1$.
+This example makes no assertion of APN in degree $225$.
+
+
+\section{A conditional size test for prime degrees}\label{sec:prime}
+
+Let $n$ be prime. For a positive integer $\ell<n$, multiply the
+positions by $\ell$, translate, and write their residues in the
+form $0<a<b<c=s<n$ besides the origin. Thus after translating the
+original support, $\ell S=\{0,a,b,c\}$ modulo $n$.
+On two lists $x,y$ of length $\ell$ use the convention
+$z_{i+\ell}=z_i^2$ at all nonnegative indices. Write
+\[
+ \begin{split}
+ H_i(z)&=\prod_{u\in\{a,b,c\}}z_{i+u}
+        +\prod_{u\in\{a,b,c\}}(z_{i+u}+1),\\
+ L_i(z)&=z_i H_i(z)+\prod_{u\in\{a,b,c\}}(z_{i+u}+1).
+ \end{split}
+\]
+Define $Y$ by $L_i(x)=L_i(y)$ and $H_i(y)\ne0$ for $0\le i<\ell$.
+The map $D$ shifts both lists one step, appending the square of the
+first coordinate, so $D^\ell=\Fr_1$.
+In the original $\ell$ variables the Jacobian of $L$ is upper
+triangular with diagonal $H_i$ since wrapped entries have zero
+differential. Hence $Y$ is smooth of pure dimension $\ell$ and
+projection to $x$ is \'etale. The two sections $y=x$ and $y=x+1$
+over the open $H_i(x)\ne0$ for every $i$ are closed in $Y$ and open
+by \'etaleness. This open in the base is nonempty since all
+$H_i(0)=1$. Each section is one geometrically irreducible component.
+
+\begin{proposition}\label{prop:conditional}
+Suppose $Y$ has a $D$-stable geometric component other than those two.
+Then the support is not APN provided
+\[
+ 2^n>(B(\ell,s)-1)^2,\qquad
+ B(\ell,s)=4^s9^\ell
+ \sum_{\substack{0\le j\le\ell\\ j\equiv\ell\bmod 2}}
+ [t^j](1-t)^{-2s}(1-2t)^{-2\ell}+[\ell\text{ odd}].
+\]
+If $n\ge9779$, every support has some $\ell$ and translation meeting
+this numerical inequality.
+\end{proposition}
+\begin{proof}
+Introduce $s$ more entries per list with $2s$ quadratic squaring
+equations. With the entries treated as separate variables the leading
+terms in $H_i$ cancel. Thus both $L_i(x)=L_i(y)$ and the equations
+inverting each $H_i(y)$ have degree at most three. There are
+$2s+2\ell$ equations in $2s+3\ell$ variables, a complete intersection
+by the dimension calculation. The affine Betti bound of
+Wan and Zhang~\cite[Theorem 4.2.1(ii)]{wan} gives total compactly
+supported Betti number at most $B(\ell,s)$. Indeed with
+$H_j'=[t^j](1-t)^{-2s}(1-2t)^{-2\ell}$ the bound in degree
+$2\ell-j$ is
+\[
+ 4^s9^\ell\sum_{i=0}^j(-1)^{j-i}H_i'-[j>0](-1)^j .
+\]
+Sum over $0\le j\le\ell$ using affine vanishing.
+
+Apply the smooth fixed point estimate of~\cite[Section 3]{templates}
+to the complement of the two components. This is open and closed,
+affine and smooth, preserved by $D$, with top trace at least $2^n$
+by the assumed component. Its lower Betti numbers sum to at most
+$B(\ell,s)-1$. The estimate uses $D^\ell=\Fr_1$,
+$n\ge\ell$ and $\gcd(n,\ell)=1$. In particular the
+Cheng--Hu cancellation~\cite{cheng} removes all weights strictly
+between $\ell$ and $2\ell$. The number of fixed points of $D^n$ on
+this complement is at least
+$2^n-(B(\ell,s)-1)2^{n/2}$.
+For such a point each list has entries in $\F_{2^n}$, with
+$z_i=z_0^{2^{i/\ell}}$ where division is modulo $n$.
+This follows from $D^n=1$ on the point and $D^\ell=\Fr_1$.
+The row at zero gives a derivative collision and exclusion of the
+two sections ensures $x_0+y_0\notin\F_2$.
+
+For the size assertion set
+\[
+ t=7/200,\quad A=164317/10000,\quad B_0=42056/10000 .
+\]
+Positivity of the series coefficients gives
+\[
+ B(\ell,s)-1\le
+ \left(\frac{9}{t(1-2t)^2}\right)^\ell
+ \left(\frac{4}{(1-t)^2}\right)^s
+ <2^{(A\ell+B_0s)/2}.
+\]
+The two strict comparisons are checked by integer powers in
+\texttt{verify.py}. Start with $S=\{0,i,j,k\}$. In $\Z^4$ take the
+lattice of $(l,u,v,w)$ satisfying $(u,v,w)\equiv l(i,j,k)\pmod n$,
+of determinant $n^3$. The norm
+$\nu(u,v,w)=\max(0,u,v,w)-\min(0,u,v,w)$ has unit ball of volume
+four. Indeed the part with minimum zero is a cube. For each of the
+three other choices of the minimum, subtract that minimum from the
+other three entries including zero. This again gives a unit cube
+with absolute Jacobian one, up to boundaries. Integrating in $l$,
+the symmetric convex body
+\[
+                     A|l|+B_0\nu(u,v,w)<n
+\]
+has volume $2n^4/(A B_0^3)>16n^3$ when
+$n>8A B_0^3$, in particular when $n\ge9779$.
+By Minkowski it contains a nonzero lattice point. If $l=0$ the
+other coordinates must be zero. By changing signs take $0<l=\ell<n$.
+The residues are distinct since $n$ is prime. Translating by the
+minimum yields $s=\nu(u,v,w)$ and gives the desired inequality.
+\end{proof}
+
+The numerical estimate leaves a geometric problem. For a general
+support outside the Kasami case one would need to exhibit a stable
+component off the two sections, or find another source of a collision.
+The proposition alone does not provide this component. The subfield
+argument also leaves prime powers and certain degrees with two
+distinct prime divisors, including the pattern~\eqref{eq:grid}.
+
+\begin{thebibliography}{9}
+\bibitem{cubic}
+F. Slaughter, \emph{Weight-three APN powers. Classification in every
+dimension by affine monodromy}, research draft, repository directory
+\texttt{cubic-classification}, Theorem 1 and Lemma 8.
+\bibitem{standard}
+L. Budaghyan, M. Calderini, C. Carlet, D. Davidova and N. Kaleyski,
+\href{https://doi.org/10.1109/TIT.2022.3147060}{On Two Fundamental
+Problems on APN Power Functions}, IEEE Trans.\ Inform.\ Theory (2022).
+\bibitem{quartic}
+F. Slaughter, \emph{Weight-four monomial search}, Report II,
+search code and certificates in \texttt{report-II/quartic}.
+\bibitem{templates}
+F. Slaughter, \emph{Fractional Frobenius exponents}, research draft,
+repository directory \texttt{templates}.
+\bibitem{cheng}
+K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}{On the APN property of
+$x^{2^t-1}$ over $\F_{2^n}$}, arXiv:2612.01066v1 (2026).
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for
+varieties and exponential sums}, arXiv:2501.12623v1 (2025).
+\end{thebibliography}
+\end{document}

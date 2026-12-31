@@ -1,0 +1,60 @@
+\section{A finite completion through coefficient 31}
+
+\begin{corollary}
+The last column lists exactly the odd dimensions $n\ge3$ in which
+$X^{1+m2^{(n+1)/2}}$ is APN for the indicated $m$. In particular,
+$m=5$ gives precisely dimensions five and seven.
+\end{corollary}
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$m$ & $B(m)$ & $N_0(m)$ & Witnesses & APN dimensions \\
+\midrule
+5 & 200{,}200 & 36 & 15 & 5,7 \\
+7 & 1{,}096{,}620 & 41 & 16 & 5,7,13 \\
+9 & 3{,}890{,}592 & 44 & 19 & 5,7 \\
+11 & 10{,}675{,}588 & 47 & 18 & 3,5,9,11 \\
+13 & 24{,}713{,}208 & 50 & 23 & 5 \\
+15 & 50{,}694{,}300 & 52 & 20 & 3,5,7,9,17 \\
+17 & 95{,}000{,}080 & 54 & 23 & 3,5,9 \\
+19 & 165{,}963{,}252 & 55 & 24 & 5,7 \\
+21 & 274{,}129{,}128 & 57 & 25 & 5,7 \\
+23 & 432{,}516{,}748 & 58 & 27 & 5 \\
+25 & 656{,}880{,}000 & 59 & 24 & 3,5,7,11 \\
+27 & 965{,}968{,}740 & 60 & 28 & 7 \\
+29 & 1{,}381{,}789{,}912 & 61 & 28 & 3 \\
+31 & 1{,}929{,}868{,}668 & 62 & 25 & 3,7,9,11,21 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+Theorem~\ref{thm:positive} excludes all odd $n\ge N_0(m)$.
+The independent checker \texttt{verify.py} evaluates the Betti bounds
+from the Wan--Zhang coefficients, checks the exact thresholds and
+partitions the smaller odd dimensions into the last column and the
+rows in \texttt{witnesses.csv}. It verifies each modulus $Z^n+t$
+over $\F_2$ by testing $Z^{2^n}=Z$ in the quotient and coprimality
+with $Z^{2^i}+Z$ for every proper divisor $i$ of $n$, including one.
+Thus all irreducible factors have degree $n$. Bit $i$ denotes the
+coefficient of $Z^i$. For every listed positive case the checker
+evaluates all $2^{n-1}$ derivatives at the representatives with
+constant coefficient zero and checks distinctness. Each negative
+case has a row $(m,n,t,x,y)$ with $x+y\notin\F_2$ and equal
+derivative values, checked by direct field arithmetic.
+\end{proof}
+
+
+\newpage
+\paragraph{Search method.}
+Rotate to $m+\tau$ with $\tau=2^{(n-1)/2}$. For a derivative value
+$a$ of this power set $L=a+Y^m$ and $J=L+h(Y)$. Off $h=0$ the
+equation is $Y^\tau=J/h$. Raising it to $2\tau$ uses $2\tau^2=2^n$
+and gives the auxiliary polynomial
+\[
+ L^{2m}+Y(L^{2m}+J^{2m})+a^{2\tau}h^{2m}
+\]
+of degree $2m^2$. A gcd with $Y^\tau h+J$ can be computed by
+modular squaring. If removing a known pair leaves $Y^2+Y+c$,
+try $\sum_{i=0}^{(n-1)/2}c^{4^i}$ and check the candidate.
+No completeness property of the search is needed.

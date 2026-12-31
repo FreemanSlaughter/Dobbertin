@@ -1,0 +1,97 @@
+\section{A surface joining binary labels}
+
+The first test needs at least four colors. With two colors we
+can sometimes use a surface in place of an axis.
+\begin{proposition}\label{prop:binary}
+Under the hypotheses on $n$ of Theorem~\ref{thm:main},
+suppose
+\[
+       a\mid e,\qquad b=a+r,\qquad c=a+2r,\qquad
+       a/\gcd(a,r)\ge3.
+\]
+Then $S$ fails APN.
+\end{proposition}
+\begin{proof}
+Here $\gcd(a,r)=1$ by normalization. In the additive chart
+the labels at the origin are binary words indexed modulo $a$.
+We show that the color at site zero can be changed whenever
+the colors at $r,2r$ differ. We can take the latter two
+colors to be zero and one by translating $y$ by $\one$.
+
+Use the two arrows
+\[
+                   a\longrightarrow a+r\longrightarrow a+2r
+\]
+of cost $r$ modulo $e$, and the arrow between their endpoints
+of cost $2r$. These three vertices are distinct modulo $a$.
+Every other path between the endpoints has cost above $2r$.
+Indeed the only gaps are $r,2r,a+r,a+2r$, and $a+r$ cannot
+have the residue $2r$ since $a\nmid r$. As in
+Lemma~\ref{lem:axis}, decrease all unchosen costs by $1/(2e)$
+and use minimum distances to the last endpoint. The minimum
+cost from the first endpoint remains $2r$ and both consecutive
+arrows attain equality in the weight inequality. Thus there
+is a face with the three indicated ratios the only surviving
+generators. More explicitly, the two cost-$r$ generators
+at their unwrapped starting sites have independent exponent
+vectors, as seen at the two end vertices. The cost-$2r$
+generator is their product with the appropriate square wrap
+at the middle site. The face is therefore an affine plane.
+Use the lifted parameters
+\[
+       P=X_{a+r}/X_a,\qquad Q=X_{a+2r}/X_{a+r}.
+\]
+They are powers of two of independent coordinates. Replacing
+either by a Frobenius root does not change the topology on
+geometric points.
+
+The only altered rows are at $0$ and $r$ modulo $e$.
+All single ratios of lengths $a+r,a+2r$ vanish, so the
+remaining terms in~\eqref{eq:add} still vanish on the face.
+Keep the colors of all other cycles fixed. On the two
+altered cycles the unchanged rows force
+$U_a=U_0^2$ and $U_{a+r}=U_r^2$ by following the respective
+chains to the wrap by $e$. Write $U_0=z$ and $U_r=t$.
+The lifted altered rows become
+\begin{align*}
+   t+t^2+Q(t+1)&=0,\\
+   z+z^2+P(z+t^2)+PQ(z+1)&=0 .
+\end{align*}
+We may use a lifted row at $r$ even when $r\ge e$, because
+this takes a Frobenius power. Conversely these equations
+recover the face points with the given fixed colors
+by unique Frobenius roots, a homeomorphism on the underlying
+reduced varieties. Indeed adjoining these roots is finite,
+surjective and radicial.
+
+Take $t=Q$. In the resulting surface
+\[
+             z+z^2+P(z+Q^2)+PQ(z+1)=0
+\]
+the two lines $Q=0,\ z=0$ and $Q=0,\ z=1+P$ meet at
+$(P,Q,z)=(1,0,0)$. The derivative in $Q$ there is one.
+They lie on the same irreducible component, since the point
+is smooth on the surface. At $P=Q=0$ they give both desired
+labels. Their components in the full incidence are unique
+by the additive argument, hence agree.
+
+By shifts the same change is possible at any site with its
+next two colors unequal in the cyclic order of step $r$.
+Keeping two consecutive unequal colors fixed, we can assign
+all the remaining colors arbitrarily. Induct on the number
+of predecessors adjoined to these two sites. Before changing
+the newest predecessor set the next two colors to be unequal
+using the induction hypothesis, and afterwards restore the
+desired colors on the shorter interval. None of these moves
+requires changing a site outside the interval.
+
+Thus the colorings with any fixed ordered unequal pair at
+two consecutive sites are connected. For $a\ge4$, the two
+orientations at the same sites are connected by imposing an
+additional disjoint unequal pair. For $a=3$ the three words
+with one entry equal to one alternate with the three having
+two ones in a cycle of allowed changes. Any two different
+edges of the cyclic order can simultaneously bear unequal
+pairs. Hence all nonconstant words lie on one component.
+It is stable under $D$ and outside both sections.
+\end{proof}

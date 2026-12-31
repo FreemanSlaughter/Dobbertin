@@ -1,0 +1,559 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Ranks of binary powers in composite degree}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Ranks of binary powers in composite degree}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Ranks of binary powers in composite degree\par}
+\vspace{5pt}
+{\large\color{teal} Secants, cubic characters and a census through dimension 24\par}
+\vspace{7pt}
+
+\section{Two obstructions to rank bounds}
+
+For $q=2^n$, $M=q-1$ and positive $d$, write
+$D_d(x)=x^d+(x+1)^d$ on $\F_q$. Let $r_v$ count the unordered
+pairs $\{x,x+1\}$ with $D_d(x)=v$. Define
+\[
+ W(d)=\sum_{v\in\F_q}(r_v\bmod 2),\qquad N_i(d)=\#\{v:r_v=i\}.
+\]
+Here $W$ is the binary rank of the $q/2$ by $q/2$ matrix with
+entries $\sum_v r_v v^{i+j}$ starting at index zero, with $0^0=1$~\cite{rank}.
+Indeed squaring fixes each entry, and the matrix factors as
+$V^{\mathsf T}V$ with $V$ the Vandermonde matrix of the surviving
+values. Its rows are independent since there are at most $q/2$ of
+them. Scaling inputs reduces the almost perfect nonlinear (APN)
+condition to $r_v\le1$ for every $v$, equivalently $W(d)=q/2$.
+
+Work modulo $M$, using the positive representative for the zero
+class. Rotation means multiplication by a power of two. A run is
+a rotation of $2^t-1$ for $1\le t<n$, or its modular inverse when
+defined. We call $d$ locally admissible if
+\[
+ \gcd(d,M)=
+ \begin{cases}1& n\text{ odd},\\ 3& n\text{ even},\end{cases}
+ \qquad\text{and}\qquad
+ x^d\text{ is APN on every }\F_{2^j},\quad 2\le j<n,\ j\mid n.
+\]
+These conditions are necessary. A collision in a subfield persists.
+Also $2r_0=\gcd(d,M)-1$ by using $x/(x+1)$, so the gcd must be
+one or three. In odd dimension $3\nmid M$. In even dimension the
+two pairs of $\F_4$ have different derivatives precisely for $3\mid d$.
+
+There are two distinct phenomena.
+\begin{itemize}
+\item Without local admissibility there are nonrun units, as well
+as nonunits, with $W=q/2-O(\sqrt q)>W(15)$ in infinitely many
+even dimensions. We give exact formulas in Sections 2 and 3.
+\item Even after the sieve, the proposed asymptotic upper bound
+$(1-e^{-1})q/2+o(q)$ fails. Section 4 gives an infinite family of
+admissible nonruns with limiting ratio $1501/4374$. This still
+leaves open the comparison with $W(15)$ for large dimensions.
+\end{itemize}
+
+\section{Powers constant on subfield lines}
+Let $E=\F_q$ have subfield $K=\F_s$ and $d=k(s-1)$.
+Put $U=(E^*)^{s-1}$ and suppose first that $\gcd(k,|U|)=1$.
+The map $[x]\mapsto x^d$ identifies the $K$-projective points of
+$E$ with $U$. For each projective line through $[1]$, take unordered
+pairs of distinct points on that line other than $[1]$, and add
+their two images. This gives the complete derivative multiset outside
+$K$. Indeed each such pair of one-dimensional subspaces admits a
+unique decomposition of $1$ into one vector from each, both nonzero.
+Conversely every $x\notin K$ gives such a decomposition. Inside $K$
+there are $s/2-1$ pairs of value zero and one pair of value one.
+
+For example take $s=8$, $q=512$, $k=11$. Here $|U|=73$.
+The nine projective lines give $9\binom82=252$ pairs.
+Including the four pairs inside $K$, the full nonempty spectrum is
+\[
+ N_1=216,\quad N_3=4,\quad N_6=3,\quad N_{10}=1,\qquad W(77)=220.
+\]
+This finite computation and the comparison $W(7)=212$, $W(15)=210$
+are verified by direct evaluation in \texttt{verify.py}.
+In particular $r_1=10$ for $77$ and $r_1=4$ for $15$.
+The exceptional value one must be included when studying runs.
+
+\begin{theorem}\label{circle}
+Suppose $q=s^2$, $s=2^m$, $m\ge2$. For any $k>0$ put
+$g=\gcd(k,s+1)$, $h=(s+1)/g$ and $\epsilon=[3\mid h]$.
+Then
+\[
+ W(k(s-1))=\binom{h-1}{2}+1-2\epsilon+
+ \left(\left(\frac s2-1+\binom{g-1}{2}+(h-1)\binom g2\right)\bmod2\right).
+\]
+In particular $g=1$ gives $s(s-1)/2+2[2\mid m]$.
+\end{theorem}
+\begin{proof}
+The points other than $[1]$ now correspond to $u=x^{s-1}$ on the
+unit circle $\mu_{s+1}\setminus\{1\}$. Every two occur together.
+Their $k$th powers range over $\mu_h$ with multiplicity $g$ except
+at one, of multiplicity $g-1$. Equal images and the pairs in $K$
+give the zero count in parentheses. Distinct circle elements with
+sum $v$ have product $v^{1-s}$ by taking $s$th powers of the sum.
+Thus each nonzero sum identifies its unordered pair of images.
+Only the pairs omitting one have odd multiplicity. Among these
+the sum one occurs precisely for the two nontrivial cube roots,
+if present. The extra pair $\{0,1\}$ toggles this sum.
+\end{proof}
+
+\section{Powers linear on subfield lines}
+Continue with $s=2^m$, $m\ge2$ and $q=s^2$. A rotation of any
+$d\equiv2^i\bmod(s-1)$ can be written $d=1+k(s-1)$.
+It is $K$-linear on each $K$-line through zero. The $s/2$ pairs
+in $K$ all have value one. For the rest, an exact formula valid for
+arbitrary $k$ is the multiset, one entry per unordered pair,
+\[
+ \frac{u^k(1+w)+w^k(1+u)}{u+w},\qquad
+ u,w\in\mu_{s+1}\setminus\{1\},\qquad u\ne w .
+\]
+Indeed $x^s=ux$, $(x+1)^s=w(x+1)$ give $x=(1+w)/(u+w)$,
+and the preceding projective decomposition applies. In particular
+$W(d)\le s(s-1)/2$. Equality need not hold for every such unit.
+
+\begin{theorem}\label{niho}
+Suppose $k$ is a unit modulo $s+1$ and
+$1-k^{-1}\equiv\pm2^j\bmod(s+1)$ for $1\le j<m$. Put
+\[
+ h=2^{\gcd(j,m)},\quad L=\gcd(2^j+1,s-1),\quad
+ B=1+(h-2)L/2,\quad P=s(s-1)/2 .
+\]
+The derivative multiset consists of the value one with multiplicity
+$s/2$, together with the following other values.
+If $h=2$, there are $P$ simple values.
+If $h>2$, there are $P(1-1/L)$ simple values and $P/(LB)$ values
+of multiplicity $B$. Hence
+\[
+ W(d)=
+ \begin{cases}
+ P&h=2,\\
+ P(1-1/L)&h>2.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+In the projective three-space of the $K$-vector space $E\oplus E$,
+the nonzero graph vectors give $s+1$ points. After extending scalars
+to $E$, use coordinates $(x,x^s,y,y^s)$. This is a nonsingular
+linear coordinate change by independence of the two embeddings.
+Divide the coordinates of a graph point by $x$ to obtain
+$(1,u,u^k,u^{1-k})$ with $u=x^{s-1}$. Dividing by $u^k$ and
+permuting gives $(1,a,b,ab)$ with $a=u^{-k}$, $b=u^{1-k}$.
+By hypothesis $a$ ranges over the circle and $b=a^{\pm r}$ with
+$r=2^j$. Inverting the second parameter if necessary is a
+projective transformation of these rank-one tensors.
+The fractional linear parametrization $a=(t+\alpha)/(t+\alpha^s)$,
+$\alpha\in E\setminus K$, identifies $\PP^1(K)$ with the circle
+by injectivity and counting. Applying the inverse fractional
+linear change in the first factor and its $r$th-power conjugate
+in the second identifies our configuration with
+\[
+ p(t)=(1,t,t^r,t^{r+1})\quad(t\in K),\qquad
+ p(\infty)=(0,0,0,1).
+\]
+These coordinates suffice for counting coincidences of secants.
+Even if the change was over $E$, an intersection of two distinct
+original $K$-secants is $K$-rational by linear algebra.
+
+A fractional linear transformation of $t$ and its $r$th-power
+conjugate act projectively and can send the two endpoints of
+any secant to $0,\infty$. There is no third graph point on that
+line. A different secant meeting it away from its endpoints must
+have parameters $x,y\in K^*$ distinct. To obtain a point
+$(1,0,0,c)$ the two middle coordinates must cancel, forcing
+\[
+ x=zy,\qquad z\in\F_h^*\setminus\{1\},\qquad c=zy^{r+1}.
+\]
+Indeed the coefficients of $p(x),p(y)$ are $1/(1+z),z/(1+z)$.
+Conversely these conditions suffice. Every $z\in\F_h^*$ is an
+$(r+1)$st power since $r+1\equiv2\bmod(h-1)$. If $h=2$ there
+are no such intersections. Otherwise exactly $(s-1)/L$ internal
+points per original secant are shared, each with $(h-2)L/2$
+additional secants after dividing the ordered count by two.
+All other internal points are simple. Here an internal point
+means a $K$-point of the original line other than its two endpoints.
+
+Projection on the first coordinate $E$ is an isomorphism on the
+vector span of any two graph directions, since their inputs are
+independent over $K$. Each internal point with first direction
+$[1]$ therefore represents one pair summing to one per incident
+secant, with second coordinate the corresponding derivative after
+normalizing. No such point equals a graph point. Multiplication
+$(x,y)\mapsto(\lambda x,\lambda^d y)$ for $\lambda\in E^*$ acts
+transitively on first directions and preserves the configuration.
+Thus divide the total number of internal incidences
+$\binom{s+1}2(s-1)$ by $s+1$, giving $P$ for direction $[1]$,
+with the same fractions shared and simple. Divide the shared
+incidences by $B$ to count the shared values. For $h>2$, $L$ is
+odd and $(h-2)/2$ is odd, so $B$ is even.
+\end{proof}
+
+The examples below use $d\equiv 2^i(1+k(s-1))\pmod{q-1}$.
+\[
+\begin{array}{rrrrrrrrr}
+\toprule
+ n&d&i&k&1-k^{-1}\pmod{s+1}& h& L& B&W\\
+\midrule
+ 12&457&4&37&8&8&9&28&1792\\
+ 16&3857&5&137&16&16&17&120&30720\\
+ 16&7399&2&200&-8&2&3&1&32640\\
+\bottomrule
+\end{array}
+\]
+In the last row $L=\gcd(9,255)=3$ does not affect the simple
+fibers. Theorem~\ref{circle} gives $32642$ for
+$765,1275,1785$ in degree sixteen.
+
+\subsection{Two unfiltered families beating the fourth run}
+\begin{corollary}\label{spoil}
+Take even $m\ge8$ with $3\nmid m$, $s=2^m$, $q=s^2$.
+Both $d=3(s-1)$ and $d=1+k(s-1)$ with $9k\equiv1\bmod(s+1)$
+are nonruns and satisfy $W(d)>W(15)$. Their ranks are $P+2$ and
+$P$, respectively. The latter exponent is a unit.
+\end{corollary}
+\begin{proof}
+Here $3\nmid s+1$. The ranks follow from Theorems~\ref{circle}
+and~\ref{niho} with $j=3$. The first power has gcd $s-1$ and
+cannot be inverse to a run. A run of this gcd must have length
+$m$ by $\gcd(2^t-1,2^{2m}-1)=2^{\gcd(t,2m)}-1$. A rotation would
+require $3\equiv\pm2^i\bmod(s+1)$ for $0\le i<m$, impossible.
+The second exponent is one modulo $s-1$ and $7/9$ modulo $s+1$,
+hence a unit since two has odd order modulo seven.
+Any run or inverse run with this restriction to $K^*$ has
+$t\equiv1\bmod m$ because $2^{t\bmod m}-1$ must be a power of
+two modulo $s-1$. Only rotations by zero and $m$ can keep the
+restriction equal to one. The possibilities modulo $s+1$ are
+therefore $\pm1,\pm3,\pm1/3$ from lengths one and $m+1$.
+None equals $7/9$ since $s+1\ge257$.
+
+For clarity we justify the comparison in composite degree.
+In the stated dimensions $r_v(15)\in\{0,1,3,7\}$ and
+\[
+ 8\sum_v\binom{r_v(15)}2\ \ge\ q+1-110\sqrt q-36.
+ \tag{1}
+\]
+Here is a short derivation following the plane curve argument of
+\cite{offset}. Set $Y=X^2+X$ and $G(Y)=1+Y+Y^3+Y^7=D_{15}(X)$.
+The equation $G(Y)=v$ for $Y\ne0$ gives the nonzero vectors of
+the kernel of $Y^8+Y^4+Y^2+(1+v)Y$ that have absolute trace zero.
+For $v=1$, $Y^4+Y^2+Y=0$ implies $Y^8=Y$, so only zero occurs
+since $3\nmid2m$. This proves the multiplicity assertion.
+
+The curve $(G(Y)+G(Z))/(Y+Z)=0$ is geometrically integral.
+Over $\overline{\F}_2(t)$ put $Z=tY$, $u=Y^2$ to get
+\[
+ 1+(1+t+t^2)u+(1+t+\cdots+t^6)u^3=0.
+\]
+A rational root cannot have a finite pole since the leading
+coefficient has simple roots, and a polynomial root is excluded by
+degrees. This irreducible cubic is separable. If $u$ were a square
+in its field, differentiation with respect to $t$ would give a
+quadratic equation for $u$ after dividing by $u$, impossible.
+This proves irreducibility in $Y$, with no vertical factor by the
+constant term and no component on $Y=0$ in the original equation.
+At the six distinct points at infinity the leading form has simple
+zeros with slopes the nonidentity seventh roots of unity.
+All three functions $Y,Z,Y+Z$ have simple poles, so no one of them
+is an Artin--Schreier difference. Substituting $Y=X^2+X$,
+$Z=X'^2+X'$ thus gives a connected degree-four generic extension
+and a geometrically irreducible curve by finite étaleness on the
+affine part. Its smooth projective model has genus at most $55$
+from the plane degree twelve. Outside the line at infinity and
+$X+X'=0,1$, all rational points are smooth since
+$G'=(1+Y+Y^3)^2$ has no rational zero. Each omitted line accounts
+for at most twelve branches by intersection degree. Counting the
+eight lifts of each pair of different unordered inputs by
+Hasse--Weil proves (1).
+For $r=0,1,3,7$ the loss $r-(r\bmod2)$ is at least
+$(2/7)\binom r2$. Thus
+\[
+ W(15)\le q/2-(q-110s-35)/28<q/2-s/2=P
+\]
+since $s\ge256$. The first family is constant on $K^*$ and the
+second restricts to the identity on $K$, explaining their failure
+of the local sieve.
+\end{proof}
+
+\section{A locally admissible family above the Poisson constant}
+
+Take $q=4^m$ with $3\nmid m$. Choose $k\in\{1,2\}$ with
+$km\equiv1\bmod3$. Write $H=(q-1)/3$, $d=kH-1$ and
+$\chi(x)=x^{kH}$ on $\F_q^*$. Since $H=1+4+\cdots+4^{m-1}$,
+$\chi$ restricts to the identity on $C=\F_4^*$ and $x^d=\chi(x)/x$
+away from zero. Assume $m\ge2$.
+
+\begin{theorem}\label{cubic}
+For $i\ge0$ one has
+\[
+ \frac{N_i(d)}q=[T^i]\frac{5+T}{6}\left(\frac{8+T}{9}\right)^3
+ +O(q^{-1/2}).
+\]
+In particular
+\[
+ W(d)=\frac{1501}{4374}q+O(\sqrt q),\qquad
+ N_2(d)=\frac{52}{729}q+O(\sqrt q).
+\]
+For $m$ prime greater than three, $d$ is a locally admissible
+nonrun. For all $m\ge2$ with $3\nmid m$, the power is APN exactly for $m=2,5$.
+\end{theorem}
+\begin{proof}
+We have $\gcd(d,H)=1$ and $3\mid d$, hence $\gcd(d,q-1)=3$.
+For prime $m>3$ the only proper subfields to check have degrees
+two and $m$. The first restriction is APN. On the second
+$\chi$ is trivial since $3\nmid2^m-1$. The inverse function has
+derivative $1/(x^2+x)$ away from $0,1$, with each value occurring
+on at most one pair, and that value cannot be one in odd degree.
+This proves local admissibility. Inversion of a run is excluded
+by the gcd. For $k=1$ the binary support is
+$\{2,4,\ldots,2m-2\}$, and for $k=2$ it is
+$\{0,3,5,\ldots,2m-1\}$, neither consecutive.
+
+\subsection*{Four events over each nonexceptional value}
+Discard $v\in\F_4$. Fix $\gamma=\chi(v)$. For a pair with
+$\chi(x)=a$, $\chi(x+1)=b$ in $C$, its equation is
+\[
+ vx(x+1)=(a+b)x+a .\tag{2}
+\]
+For equal colors, $\chi(x(x+1))=a/\gamma=a^2$ requires
+$a=b=\gamma^{-1}$. There is at most one such unordered pair, and
+a root with $\chi(x)=a$ automatically has $\chi(x+1)=a$.
+For distinct colors fix one order for each of the three two-element
+subsets of $C$. There is at most one qualifying root: if $x$ qualifies,
+the other root $x'$ has $\chi(x')=\chi(x'+1)=\gamma^{-1}$ by the
+products of the roots and of their translates. Thus $r_v$ counts
+occurrences of four events, one diagonal and three off the diagonal.
+
+Choose a subset of these events, containing $a_0\in\{0,1\}$ diagonal
+and $b_0$ other events. Put $l=a_0+b_0$, $c=1+a_0+2b_0$.
+We claim the number of $v\notin\F_4$ with $\chi(v)=\gamma$ and
+all these events is
+\[
+ \frac{q}{3\cdot6^{a_0}9^{b_0}}+O(\sqrt q).
+ \tag{3}
+\]
+To prove it we count one root of (2) per chosen event with the
+required colors. Impose a cubic character condition on $v$, on
+each $x$, and on $x+1$ for each off-diagonal event.
+Each condition $\chi(f)=u$ is imposed by $z^3=f/u$, yielding
+three choices over a rational point satisfying it. Indeed $\chi$
+is the identity on $C$, with kernel the cubes.
+
+\subsection*{Geometric independence and ramification}
+Over $\overline{\F}_2(v)$ the diagonal equation is Artin--Schreier
+with right side $a/v$. For a distinct-color event put $h=a+b$.
+The element $vx/(v+h)$ has Artin--Schreier right side
+$av/(v+h)^2$. Subtracting the Artin--Schreier difference of
+$\sqrt{ah}/(v+h)$ reduces this to
+$\sqrt{ab}/(v+h)$, since $(a+\sqrt{ah})^2=ab$.
+The three possible $h$ are distinct and nonzero. Any nonempty
+sum retains a simple pole, hence the $l$ equations are independent.
+Explicitly the Galois group embeds by translations into $\F_2^l$,
+and a proper subgroup would give a nonzero linear combination of
+roots fixed by the group. This would contradict the pole test.
+The geometric degree is $2^l$.
+
+In the resulting field the $c$ functions used for the cubic
+conditions are independent modulo cubes. Suppose a product of their
+powers is a cube, with exponents read modulo three. Above infinity
+all root choices occur independently and are unramified. There
+each $x$ reduces to zero or one, with the vanishing one of $x,x+1$
+having order one by (2). Comparing valuations on these branches
+forces the exponent of a diagonal $x$ to vanish and the two
+exponents for each distinct-color event to agree. It also imposes
+one relation with the exponent of $v$.
+Above zero the off-diagonal choices are again independent, since
+their local Artin--Schreier equations split. Each has one root
+reducing to $a/h\notin\{0,1\}$ and one with a simple pole over
+the base, by (2). Switching one choice changes the valuation
+of its $x(x+1)$ by $2e$, with $e=2$ if the diagonal was included
+and $e=1$ otherwise. This is prime to three. All the common
+exponents therefore vanish, and then the valuation at infinity
+forces the exponent of $v$ to vanish. By Kummer theory~\cite{st} the degree
+of the cubic extension is $3^c$. Constants $u$ in the twists
+do not change geometric independence.
+
+For precision, at each of the $l$ simple poles only one quadratic
+extension ramifies. Its different exponent is two, since for
+$z^2+z=A/t$ the local parameter $w=1/z$ gives
+$t=Aw^2/(1+w)$ with derivative of order two. All other quadratic
+extensions split locally over algebraically closed constants.
+Riemann--Hurwitz with the different gives $2g_0-2=2^l(l-2)$.
+The cubic extension is tame and can ramify only over zero and
+infinity by (2). These support at most $2\cdot2^l$ places in the
+first field. The smooth projective model of the combined cover
+therefore has genus at most $1+l2^{l-1}3^c$, also when $l=0$.
+Over the line omitting $\F_4$ and infinity the equations give a
+finite étale cover of degree $D=2^l3^c$, geometrically integral
+by the field calculation. Removing at most $5D$ geometric points
+from its smooth completion and applying Hasse--Weil gives (3)
+after dividing by $2^{a_0}3^c$, since each qualifying $v$ gives
+two root choices for the diagonal and only one in the prescribed
+order for the other events. In particular the error in (3) is
+bounded by $66\sqrt q+81$.
+
+Expanding $T^{r_v}$ as the product of $1+(T-1)$ over the events
+that occur, applying (3) and summing over $\gamma$ gives the
+coefficient formula. The four discarded values contribute at most
+four to each count or to $W$. Evaluation at $-1$ gives
+$(1-(2/3)(7/9)^3)/2=1501/4374$ for the rank coefficient.
+The coefficient of $T^2$ gives the stated $N_2$.
+For the rank error, each subset of size $l>0$ enters with
+absolute weight $2^{l-1}$. Summing over the three choices of
+$\gamma$ gives total weight $3(3^4-1)/2=120$. Thus
+\[
+ |W-(1501/4374)q|\le 7920\sqrt q+9724 .
+\]
+For $m\ge20$ this implies $q/3<W<0.39q$ by substitution at
+$\sqrt q=2^{20}$ and monotonicity of the relative error.
+Since $e<3$, the rank coefficient exceeds $(1-e^{-1})/2$.
+Substitution at $m=16$ already gives $W<q/2$ for all $m\ge16$ in
+the family. The remaining nine cases are finite. The verifier tests
+all pairs at $m=2,5$ and checks the seven collisions in
+\texttt{cubic.csv} directly. Each row gives $m$, the binary
+coefficient mask of the lower terms of the monic field modulus of
+degree $2m$, and two distinct representatives of different pairs.
+For each modulus $f$ the code checks $Z^{2^{2m}}=Z\bmod f$ and
+$\gcd(f,Z^{2^i}+Z)=1$ for every proper divisor $i$ of $2m$, which
+excludes every proper irreducible factor.
+\end{proof}
+
+\begin{corollary}
+Among $m\ge2$ with $3\nmid m$, this cubic-character power is
+locally admissible precisely for prime $m$ and for $m=4,10,25$.
+\end{corollary}
+\begin{proof}
+On every odd-degree subfield the restriction is the inverse and
+on $\F_4$ it is APN. For a proper divisor $a\ge2$ of $m$ we have
+\[
+ d\equiv k(m/a)(4^a-1)/3-1\pmod{4^a-1}
+\]
+by the geometric sum, and $ak(m/a)\equiv1\bmod3$. Thus the
+restriction to degree $2a$ belongs to the same family. By
+Theorem~\ref{cubic}, each such $a$ must be two or five, and this
+suffices since the global gcd is three. For composite $m$ every
+prime factor must therefore be two or five, and there can be at
+most two prime factors with multiplicity, giving the list.
+\end{proof}
+
+\clearpage
+\section{The composite census}
+
+\begin{observation}
+In every composite dimension from four through 24, the following
+table enumerates all locally admissible rotation classes, also
+identifying inverses when defined. The column $R$ counts non-APN
+nonruns. For that subset the table gives a maximizer, its rank,
+its number of exact-two fibers and its normalized rank rounded to
+six places. A dash denotes an empty subset.
+\end{observation}
+
+\begin{center}
+\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$&Classes&APN&$R$&$d$&$W$&$N_2$&$W/q$\\
+\midrule
+4 & 1 & 1 & 0 & -- & -- & -- & -- \\
+6 & 1 & 1 & 0 & -- & -- & -- & -- \\
+8 & 8 & 3 & 4 & 111 & 104 & 12 & 0.406250 \\
+9 & 13 & 7 & 6 & 45 & 184 & 36 & 0.359375 \\
+10 & 25 & 4 & 19 & 183 & 396 & 0 & 0.386719 \\
+12 & 24 & 3 & 21 & 1371 & 1518 & 210 & 0.370605 \\
+14 & 231 & 5 & 224 & 81 & 6176 & 1008 & 0.376953 \\
+15 & 376 & 11 & 365 & 3247 & 11694 & 2160 & 0.356873 \\
+16 & 384 & 7 & 376 & 5943 & 22112 & 4608 & 0.337402 \\
+18 & 702 & 5 & 695 & 40395 & 86276 & 19089 & 0.329117 \\
+20 & 1600 & 8 & 1592 & 87381 & 360608 & 74160 & 0.343903 \\
+21 & 12937 & 14 & 12923 & 577 & 713360 & 153300 & 0.340157 \\
+22 & 7843 & 9 & 7832 & 873813 & 1436404 & 301653 & 0.342465 \\
+24 & 2160 & 7 & 2153 & 348087 & 5332184 & 1263420 & 0.317823 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The two classes represented by $521,577$ tie in degree 21.
+In degrees 20 and 22 the recorded maximizers become the exponents
+of Theorem~\ref{cubic} after rotation by two and three places,
+respectively. The table gives no monotonicity law. At $n=8$ it
+even gives a nonrun above the best locally admissible non-APN run
+($W=100$). In degree 16 the nonrun ceiling drops from the
+unfiltered $32642$ of Section 2 to $22112$ after the sieve.
+The upper bound implicit in the unfiltered comparison here is
+checked by a separate exhaustive calculation in the verifier.
+
+\clearpage
+\subsection*{Why the computation is exhaustive}
+Rotation permutes derivative values by Frobenius. For a unit
+$d$ with inverse $e$, a pair $\{x,x+1\}$ has value $v\ne0$.
+The pair $\{x^d/v,(x+1)^d/v\}$ has derivative $v^{-e}$ for the
+inverse power. The reverse construction recovers the original
+pair, and the value map is bijective. These symmetries also
+hold after restricting to each subfield since a unit remains a
+unit there. Thus the minimum representative of an orbit suffices.
+
+The C++ generator builds APN tables recursively for all needed
+divisors, starting with residue zero modulo three in dimension
+two. Every larger table tests exactly the classes passing the gcd
+and smaller subfield conditions, which are necessary by Section 1.
+The zero residue in dimension greater than two fails the gcd test.
+After this sieve it enumerates Frobenius orbits of unordered
+pairs. An input orbit of length $t$ mapping to a value orbit
+of length $h$ contributes $t/h$ pairs at each of its $h$ values.
+The resulting orbit counts give both $W$ and $N_2$.
+
+The independent Python verifier computes every proper subfield
+table without the sieve and enumerates all admissible exponents.
+It checks the disjoint decomposition into the indicated orbits
+and recomputes both statistics of every row using ratios.
+For a primitive element $\alpha$, let
+$Z(a)=\log_\alpha(1+\alpha^a)$ when $a\ne0\bmod M$.
+The pair $\{0,1\}$ contributes one. For other pairs set
+$z=x/(x+1)=\alpha^a$. Translation inverts $z$, and
+\[
+ D_d(x)=\frac{1+z^d}{(1+z)^d}.
+\]
+Thus $a$ is taken modulo sign and doubling. The value is zero for
+$da=0\bmod M$ and otherwise its logarithm is
+$Z(da)-dZ(a)\bmod M$. If $-a$ lies in the doubling orbit of $a$,
+the corresponding input period is halved. This accounts also for
+short orbits and values in proper subfields. Each field table
+checks that the residue of the defining variable cycles through
+all nonzero elements before returning to one, proving that every
+nonzero residue is a unit.
+
+\begin{thebibliography}{9}
+\bibitem{offset} \emph{An odd offset and a fractional Frobenius},
+companion draft in \texttt{offset-all-odd}, Section 6.
+\bibitem{rank} F. Slaughter, \emph{Dobbertin II}, section on the
+moment criterion, and \emph{Polynomial decomposition of binary
+power derivatives}, research drafts in this repository.
+\bibitem{st} H. Stichtenoth, \emph{Algebraic Function Fields
+and Codes}, 2nd ed., Springer, 2009.
+\end{thebibliography}
+\end{document}

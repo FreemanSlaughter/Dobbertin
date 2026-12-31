@@ -1,0 +1,183 @@
+\section{Three sites with unequal Gold exponents}\label{sec:unequal}
+
+Suppose now
+\[
+ M=2^r,\qquad V=2^s,\qquad m=M+1,\qquad v=V+1,\qquad
+ r,s\ge1.
+\]
+We strengthen Proposition~\ref{prop:third} for three sites.
+\begin{proposition}\label{prop:unequal}
+If $m\ne v$, $\ell=3$ and $R>1$, the third stable
+component of Proposition~\ref{prop:third} exists.
+\end{proposition}
+\begin{proof}
+We can arrange $m\nmid v^2$, with the one additional case
+$(m,v)=(9,3)$. Indeed if each divides the square of the
+other then each divides $\gcd(m,v)^2$, by prime valuations.
+Write $d=\gcd(r,s)$. The common divisor of $m,v$ divides
+$2^d+1$ if $r/d,s/d$ are odd and is one otherwise:
+use B\'ezout on $r/d,s/d$ to get $2^d\equiv\pm1$
+modulo the common divisor, and then raise this congruence
+to $r/d,s/d$. The larger of the two odd quotients is at
+least three, so $2^{3d}+1\le(2^d+1)^2$, forcing $d=1$
+and the stated exceptional pair. In either case $m\nmid v$.
+
+To exchange $m,v$ reverse the cyclic order. This moves the
+power $R$ from the right vertex of the wrap edge to the left
+vertex. We call the two possibilities the right and left
+conventions. Both give the same rotation problem, the direction
+of rotation being reversed in the second case. The powered
+edge may be chosen wherever convenient by cyclic relabeling.
+For the right convention, nonzero pairs of diagonal entries
+$P_i$ suffice for smoothness. For the left convention use
+the $G_i$ pairs instead, by starting at the row with no left
+derivative and proceeding backwards. On any boundary of a
+translated word both tests hold by \eqref{eq:diff}, since
+$\Delta_{m-1}=\Delta_{v-1}=1$.
+
+\subsection*{Components of the three singleton words}
+
+Use the three families in the singleton table, with the same
+notation $l,c,r'$ for the preceding, central and following
+sites. Choose the powered edge to be a boundary. The
+equal-letter edge $r'\to l$ has no power $R$. With the outside
+roots $A=X_l\in Z_m$, $B=X_{r'}\in Z_v$ impose
+\[
+ \rho(B)^{m-1}\rho(A)^v\ne1\quad\text{in the right convention},
+ \qquad
+ \rho(B)^m\rho(A)^{v-1}\ne1\quad\text{in the left convention}.
+\]
+For such a pair each of the two intersections in the singleton
+argument is smooth, since the extra condition is exactly the
+nonvanishing needed on the only equal-letter edge.
+
+The bipartite graph of these allowable pairs is connected
+and meets every vertex. If $\gcd(m,v)=1$, every pair works
+by the orders and the fact that $m-1,v-1$ are powers of two.
+Otherwise in the right convention any $\rho(A)$ of nontrivial
+order dividing $\gcd(m,v)$ works with every $B$. For each $A$
+at most one $B$ fails, since raising to $m-1$ is injective.
+In the left convention interchange the roles. As before,
+switching one root through an intersection changes the other
+freely subject to this graph. More explicitly, the two-left
+family at a fixed $A$ meets the left-right family for every
+allowable $B$, independently of the central left root.
+The two-right family at a fixed $B$ does the same for every
+allowable $A$. Thus all the two-left families for the word
+lie on one $C_\delta$, independently of the cut or roots.
+Each $C_\delta$ is preserved by $F$.
+
+\subsection*{A rational curve on one edge}
+
+We connect the words $(1,0,1)$ and $(0,0,1)$, keeping the
+letters $0,1$ at sites $1,2$, respectively. Choose the powered
+edge $1\to2$. Take $X_1\in Z_m$ with $c=\rho(X_1)$ of order
+$m$, put $Y_1=X_1$, $Y_2=X_2+1$, and let $x=X_0$, $y=Y_0$.
+Edge $1\to2$ holds automatically in either convention, since
+the left root stays in $Z_m$ even when raised to $R$.
+On the other two edges neither coordinate is powered.
+Put
+\[
+ A=\frac{1}{1+c^v},\qquad D=x+y .
+\]
+Here $A^M=1+A$ since $c^M=c^{-1}$ and $c^v\ne1$.
+After removing a factor $(1+c^v)D$, the equation of edge
+$0\to1$, divided by $(1+X_1)^v$, becomes
+\begin{equation}\label{eq:curve}
+ x^M+D^{M-1}x+D^M+A(D^{M-1}+1)=0 .
+\end{equation}
+For an independent parameter $w$ take
+\[
+ S=w^M+w+1,\qquad D=1/S,\qquad
+ x=A+1+wD,\qquad y=x+D.
+\]
+Substitution verifies \eqref{eq:curve}. The final edge holds
+if
+\begin{equation}\label{eq:rad}
+ \rho(X_2)^m=\Phi_v(x,y+1).
+\end{equation}
+
+We show that \eqref{eq:rad} defines a degree-$m$ field over
+$k(w)$. Suppose first $m\nmid v^2$. Then $A^V+A\ne1$:
+otherwise $\rho(A)=c^{-v}$ would have order dividing $v$.
+Take any nonidentity $v$th root $\zeta$. Multiplying the
+denominator factor $x+\zeta(y+1)$ by $S$ gives
+\[
+ ((1+\zeta)A+1)S+(1+\zeta)w+\zeta.
+\]
+The leading coefficient and derivative are nonzero since
+$\zeta\notin\{c^v,c^{-v}\}$. There are $M$ distinct roots,
+at most one of them at $S=0$. At the other roots $D\ne0,1$:
+for $D=1$ the factor would give $x=0$, impossible in
+\eqref{eq:curve}. Thus the denominator factor has a simple
+zero, with all other denominator factors nonzero.
+
+If the numerator also vanished, putting $E'=D+1$ gives
+$(E')^{V-1}=1$ by subtracting the two divided polynomials.
+Thus $D\in\F_V$ and $x=\zeta E'/(1+\zeta)$ gives
+$x^V=x+E'$. Adding \eqref{eq:curve} to its $V$th power gives
+\[
+ (1+A^V+A)(D^{M-1}+1)=0.
+\]
+Consequently $D\in\F_M\setminus\{0,1\}$. Each such $D$
+determines $x$ and then $w$, so at most $M-2$ further roots
+are lost. This leaves a simple pole, proving the degree.
+
+For $(m,v)=(9,3)$ put $\theta=c^3$ of order three. Now
+$A=\theta$ and
+\[
+ \Phi_3(x,y+1)=\left(\frac{w+\theta^2}{w+\theta}\right)^7.
+\]
+Indeed the divided denominator and numerator multiplied by
+$S^2$ are $(w+\theta^2)(w+\theta)^8$ and
+$(w+\theta)(w+\theta^2)^8$, respectively. The order seven
+is coprime to nine. This again proves the degree.
+
+\subsection*{Specializations and their ranks}
+
+At $w\in\F_M$ we have $D=1$, $x\in Z_m$.
+Write $z=\rho(x)$, $u=\rho(X_2)$. Then $u^m=z^{-V}\ne1$.
+Choose $u$ with $u^v\ne1$, possible since $m\nmid v$.
+At $w=\infty$ one has $D=0$, $x=A+1\in Z_m$ and
+$z=c^v$. The right side of \eqref{eq:rad} is one there,
+either directly since $x\notin Z_v$ for $m\nmid v^2$, or
+by the exceptional formula. Choose a nonidentity $m$th root
+$u$ with $u^v\ne1$. Both points lie on the closure of the
+irreducible family because the radical equation over the open
+where its right side is a unit is finite free and embeds into
+its generic fiber. The parameters $x,y$ are regular at the
+two specializations. They give the two-left families for the
+two specified words.
+
+At $D=1$ only edge $2\to0$ has equal letters. Its $P_2(X)$
+is nonzero, since otherwise $u^{m-1}z^v=1$ would give $u=z$
+and then $u^m=1$. This proves smoothness in the right convention.
+For the left convention move the powered edge to $0\to1$
+by replacing $X_1,Y_1$ by their $R$th powers, a universal
+homeomorphism on the reduced incidences. Then $G_0(X)\ne0$
+since $X_0\in Z_m$. The $P_1$ pair has nonzero sum since
+$u^v\ne1$, whereas $G_0(X)=G_0(Y)$. In a row dependence
+comparison at column one kills $\lambda_1$ and then
+$\lambda_0$. Finally $P_2(X)\ne0$ kills $\lambda_2$.
+
+At $D=0$ edge zero has equal letters, $P_0(X)=0$ because
+$z=c^v$, and $G_0(X)\ne0$ since $X_0\in Z_m$.
+In the right convention comparison at column one kills
+$\lambda_1$ since the $P_1$ pair has nonzero sum, using
+$u^v\ne1$. Then $\lambda_0=0$ and the $P_2$ pair forces
+$\lambda_2=0$. In the left convention move the powered edge
+to $2\to0$ by raising the variables at $0,1$ to the $R$th
+power. The $P_0$ pair still vanishes and $G_2(X)\ne0$
+since $X_2\in Z_m$. Thus column zero kills $\lambda_2$.
+Comparison at column one again kills $\lambda_1$ and then
+$\lambda_0$. This proves uniqueness of the component at both
+specializations, including in the left convention.
+
+It follows that $C_{(1,0,1)}=C_{(0,0,1)}$. The first word
+has a singleton zero, the second a singleton one. The same
+calculation with every letter complemented (replace all $Y_i$
+by $Y_i+1$) and with the cyclic order shifted connects the
+six nonconstant words: each can change the letter at either
+end of its length-two run. This is a cycle on six words.
+Hence the common component is stable under rotation.
+\end{proof}

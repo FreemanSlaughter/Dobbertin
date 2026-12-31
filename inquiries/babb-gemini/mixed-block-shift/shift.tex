@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={The arithmetic sign on translation pairs}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}The arithmetic sign on translation pairs}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} The arithmetic sign on translation pairs\par}
+\vspace{5pt}
+{\large\color{teal} Closed formulas for both orders of opposite signs\par}
+\vspace{7pt}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gon}{\operatorname{gon}}
+
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\ind}[1]{[\,#1\,]}
+\newcommand{\wpas}{\wp}
+
+The arithmetic sign on unordered translation pairs
+enters the last two moments of a monomial derivative.
+Its definition by rational traces in~\cite{letters}
+works uniformly, but can require very large algebras.
+Here we give formulas using integer comparisons and
+parities. The proof treats the solutions near binary
+points by their leading coefficients. At infinity we
+group solutions by bounded changes of coordinates
+and compute a residual trace for groups of four.
+
+\section{The formulas}
+
+Fix odd $A,B\ge3$ and integers $\ell\ge3$, $u\ge1$
+with $\gcd(\ell,u)=1$. Put $q=2^u$, $L=\ell-1$
+and use either order
+\[
+           (a,b)=(A,-B)\quad\text{or}\quad(-B,A)
+               \qquad\text{(forward or reverse)}.
+\]
+Use independent $c_i$ and the generic system
+\begin{equation}\label{equations}
+ x_i^a x_{i+1}^b+(x_i+1)^a(x_{i+1}+1)^b=c_i,
+ \qquad 0\le i\le L,\qquad x_\ell=x_0^q .
+\end{equation}
+Its $2N$ geometric solutions are the ordered sheets.
+Simultaneous translation $\tau$ by one pairs them into
+$N$ letters. Write $G$ for geometric monodromy and
+$\sigma$ for the fractional shift as in~\cite{density,letters}.
+Use the signs $p,f$ on letters and on sheets respectively,
+additively in $\F_2$.
+
+Assume
+\[
+         J=\min(q,2^{v_2(a-1)})\ge4,
+                  \qquad p(G)=0 .
+\]
+In particular $a\equiv1\bmod4$.
+The first assumption gives $f(G)=0$ by~\cite{flips}.
+The second is decidable by~\cite[Theorem~1]{letters}.
+At $q\ge8$ it excludes precisely the forward cases
+$|A-1-qB|=4$.
+
+Use indicators in brackets and write
+\[
+\begin{gathered}
+  \chi(H)=\ind{H\equiv3,5\bmod 8},\qquad
+  \lambda(H)=\ind{H\equiv3\bmod4}\qquad(H\text{ odd}),\\
+  \epsilon=\ind{q=4},\qquad
+  T=\ind{qB^\ell>A^\ell},\qquad R=\ind{qA^\ell>B^\ell},\\
+  I_j=\ind{(A-1)^j>qB^j},\qquad
+  I^-=\ind{q A^\ell>(B+1)^\ell}.
+\end{gathered}
+\]
+
+\begin{theorem}\label{main}
+Under these assumptions the shift has sign
+\[
+p(\sigma)=
+\begin{cases}
+ \displaystyle
+   \epsilon+(\chi(A)+\epsilon)T+
+         \chi(A) I_1+
+         \epsilon\sum_{j=1}^\ell
+             \binom\ell j (j+(\ell-j)\lambda(B)) I_j
+                    &\text{forward},\\[4pt]
+   \epsilon+(\chi(B)+\epsilon+\ell-1)R+\epsilon I^-
+                    &\text{reverse}.
+\end{cases}
+\]
+\end{theorem}
+
+For $n\ge\ell$ coprime to $\ell$ and
+$\ell t\equiv u\bmod n$, the exponent is $a+b\,2^t$
+modulo $2^n-1$. By~\cite[Corollary~2]{letters}
+the normalized moments of~\cite{density} are one
+through $N-2$, followed by
+\[
+       a_{N-1}(n)=1+(-1)^{np(\sigma)},\qquad
+       a_N(n)=a_{N-1}(n)(1+(-1)^{nf(\sigma)}).
+\]
+The sheet sign in this formula is given by
+\cite[Theorem~1]{flips}. Cases with $p(G)\ne0$
+do not require an arithmetic letter sign.
+
+\input{series}
+\input{binary}
+\input{limits}
+\input{single}
+\input{pairs}
+\input{high}
+\input{low}
+\input{checks}
+\small
+\begin{thebibliography}{9}
+\bibitem{letters} \emph{The sign on translation pairs},
+\path{inquiries/babb-gemini/mixed-block-letters/}.
+\bibitem{flips} \emph{Flip parity for two blocks},
+\path{inquiries/babb-gemini/mixed-block-flips/}.
+\bibitem{density} F. Slaughter, \emph{Derivative densities from secants},
+\path{density/}.
+\end{thebibliography}
+\end{document}

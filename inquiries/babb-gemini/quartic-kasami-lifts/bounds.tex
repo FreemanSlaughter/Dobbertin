@@ -1,0 +1,20 @@
+\section{Application to the four Kasami positions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For $a=3,b=4,c=5$ the four arrows have distinct costs
+$1,2,4,5$. At least one has nonzero displacement since
+otherwise $A=B=C=0$. Choose the least cost among those
+with nonzero displacement. This occurrence is exposed
+since all cheaper arrows have displacement zero.
+Condition~\eqref{eq:linear} holds because neither $4$
+nor $5$ is divisible by $3$. Thus Theorem~\ref{thm:axis}
+applies for all these lifts.
+
+In Lemma~\ref{lem:count} take $M=56^p$. For $p\ge2$,
+\[
+          \tfrac32 M^4< 2M^4=2^{24p}\cdot 2(7/8)^{4p}<2^{24p},
+\]
+since $2\cdot7^8<8^8$. The individual cutoffs in the
+statement use $1+\lfloor\log_2(3\cdot56^{4p}/2)\rfloor$
+directly, computed by integer bit length.
+\end{proof}

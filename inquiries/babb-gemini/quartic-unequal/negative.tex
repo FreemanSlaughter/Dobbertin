@@ -1,0 +1,122 @@
+\subsection{Negative offsets}
+
+For~\eqref{eq:back} put $q=2^a$, $w=U+U'$. We work over $k$.
+If $a=1$ and $w\ne0$, the equality with $U=wv$ reduces to
+\[
+                    v^2+v=1+w+\epsilon/w .
+\]
+When $\epsilon=0$, the requirement $\Tr(w)=0$ rules this
+out for odd $h$. For even $h\ge4$ take $\Tr(v^3)=1$. Such
+$v$ exists, because the polar form of this trace has operator
+$v^2+v^{2^{h-1}}$ for the nondegenerate trace pairing, and
+this operator is nonzero by the root bound. Then
+$w=1+v+v^2$ has trace zero and $wv$ has trace one.
+The case $h=2$ was covered by $s=h+1$.
+
+For $a=1,\ \epsilon=1$ the equation gives a geometrically
+integral curve by the simple pole at zero. In its function
+field $w$ has nontrivial Artin--Schreier class. Otherwise
+the quadratic extensions of $k(w)$ for $w$ and $1+w+1/w$
+would agree, impossible by the simple pole of their sum
+at zero. At infinity the equation forces $w,v$ to have
+pole orders two and one respectively by the quadratic degree.
+Thus $wv,w(v+1)$ have odd pole order three, giving the other
+two nontrivial classes. The closure in $U,U'$ gives a
+geometric factor defined over $\F_2$.
+
+\begin{lemma}\label{lem:negative}
+For $a\ge2$ and either $\epsilon$, the divided difference
+of $G(U)=U^q(T_{a+1}(U)+\epsilon)$ is geometrically integral.
+The classes of $U,U'$ in its geometric function field are
+independent modulo Artin--Schreier differences.
+\end{lemma}
+\begin{proof}
+Put $K=k(w)$ and abbreviate
+\[
+      C=\frac{T_a(w)}{w^q},\qquad
+      R=T_{a+1}(w)+\epsilon,\qquad
+      A(X)=C X^q+T_a(X).
+\]
+Expanding $G(U)+G(U+w)$ and dividing by $w^q$ gives
+\[
+                           A(U)=R.
+\]
+We first show that the splitting field has the full translation
+group over the splitting field $K_0$ of the separable additive
+polynomial $A$. Write $V=\ker A$, a binary vector space of
+size $q$. Over the completion $k((1/w))$ the polynomial $A$
+splits completely. Indeed $C$ vanishes to order $q/2$, so
+the $q/2$ simple roots of $T_a$ give distinct bounded lifts
+by Hensel's lemma. Their translates by $w\in V$ give the
+other $q/2$ roots. In particular all completions of $K_0$
+over this place equal $k((1/w))$.
+
+The binary dual of $V$ has the following explicit realization.
+For the $q$ distinct solutions of
+\[
+                         T_a(d)^2=C d
+\]
+use the additive polynomials
+\[
+                 P_d(X)=\sum_{i=0}^{a-1}T_{i+1}(d)X^{2^i}.
+\]
+Indeed $P_d^2+P_d=dA$. Thus $P_d$ takes binary values on $V$,
+and no two give the same linear functional by the degree
+bound and the coefficient of $X$. This identifies the two
+spaces equivariantly under Galois. In particular all $d$
+belong to $K_0$.
+
+We need a local calculation for the nonzero $d$. At $w=\infty$
+each is bounded, since $T_a(d)^2/d=C$ is a monic polynomial
+equation. Exactly one tends to zero by the simple zero of
+$T_a(d)^2/d$ there in the $d$-line. For every other $d$,
+neither $dR$ nor $dR+w$ is an Artin--Schreier difference in
+the completion. Indeed $d'=d/T_a(w)$ by differentiating the
+equation, so
+\[
+                   (dR)'=d\frac{w^q+\epsilon}{T_a(w)}
+\]
+has pole order $q/2$. Thus $dR$ has a nonzero term of odd
+degree $q/2+1$ in $w$, and total pole order at most $q$.
+An Artin--Schreier difference of pole order at most $q$
+has no odd term of degree greater than $q/2$, since its
+primitive has pole order at most $q/2$. Adding $w$ changes
+nothing. Also the unique nonzero $d$ tending to zero cannot
+belong to $K$. Otherwise $T_a(d)^2/d=C$ forces the rational
+function $d(w)$ to have degree one, since both the polynomial
+in $d$ and $C$ have degree $q-1$. But this $d$ has zero
+order $q/2>1$ at infinity.
+
+Now $\operatorname{Gal}(K_0(U)/K_0)$ acts by a subgroup
+$W\subset V$ of translations. It is invariant under
+$\operatorname{Gal}(K_0/K)$, since conjugation in the splitting
+field acts on translations by its action on their increments.
+A character annihilating $W$ gives $P_d(U)\in K_0$, so $dR$
+must be an Artin--Schreier difference there. In a fixed
+completion above infinity at most one nonzero $d$ is therefore
+possible. If it exists it must be fixed by Galois by invariance
+of the annihilator, contradicting the preceding paragraph.
+Thus $W=V$. In particular $A(X)+R$ is irreducible over $K$.
+In the original divided difference no factor depending only
+on $w$ was lost, since the coefficient of $U^q$ is $T_a(w)/w$
+and that of $U$ is $w^{q-1}$, which are coprime. This proves
+geometric integrality.
+
+The valuations
+of $U,U+w$ needed for the class test are simpler at the other
+projection. Namely write the equation as a polynomial in $w$
+over $k((1/U))$ by dividing by $U^q$ and clearing denominators:
+\[
+       T_a(w)+ w^q U^{-q}\big(T_a(U)+R\big)=0 .
+\]
+Every nonzero constant root of $T_a$ lifts by Hensel's lemma.
+At any such place $U,U+w$ have simple poles. It remains to
+exclude $Y^2+Y=w$ in $K(U)$. If such $Y$ existed, translation
+by $v\in V$ in $K_0(U)$ would change $Y$ by a binary character
+of $v$. This character is Galois invariant: an automorphism
+over $K$ changes $Y$ by at most one, so conjugation does not
+change the character. Let $d$ represent it. Then $d\in K$,
+and $Y+P_d(U)\in K_0$ has Artin--Schreier difference $w+dR$.
+For $d=0$ this contradicts the simple pole at infinity, and
+for $d\ne0$ the local calculation rules it out.
+\end{proof}

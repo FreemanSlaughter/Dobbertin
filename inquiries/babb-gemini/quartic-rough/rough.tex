@@ -1,0 +1,301 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Weight four in degrees with large prime factors}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Weight four in degrees with large prime factors}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Weight four in degrees with large prime factors\par}
+\vspace{5pt}
+{\large\color{teal} Approximating by units and preserving a support on restriction\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\cK}{\mathcal K}
+
+\section{Statement}
+For a four-element subset $S\subset\Z/n$ let $d=\sum_{i\in S}2^i$
+using residues in $[0,n-1]$. We call $S$ APN if
+$x^d+(x+1)^d$ on $\F_{2^n}$ is injective on the unordered pairs
+$\{x,x+1\}$. By scaling, this is equivalent to almost perfect
+nonlinearity of $x^d$. Translation of $S$ preserves this property.
+Write $\cK_n=\{0,3,4,5\}$ in $\Z/n$.
+
+\begin{theorem}\label{thm:main}
+Suppose $n>1$ and every prime factor of $n$ exceeds $2^{1024}$.
+Then any APN support $S$ of size four in degree $n$ is a translate of
+\begin{equation}\label{eq:list}
+ \{0,u_1/e,u_2/e,u_3/e\},\qquad
+ 0<u_1<u_2<u_3\le 2^{266},\qquad 1\le e\le 2^{264}
+\end{equation}
+with division in $\Z/n$.
+For each divisor $m>1$ of $n$ the reduction to $\Z/m$ still
+has size four and is APN. It is a translate of $\cK_m$ if and only
+if $S$ is a translate of $\cK_n$.
+\end{theorem}
+
+In particular, a least degree $\ge14$ with an APN support other
+than the predicted Kasami orbit is either prime or has a prime divisor
+at most $2^{1024}$. The reduction in the theorem is valid even
+for a prime power. The bound on the least prime divisor is chosen
+for a uniform proof. We give a second approximation result with
+no restriction on the prime divisors.
+
+\section{Weighted approximation by units}
+
+Write $\|x\|$ for distance to zero in $\T=\R/\Z$.
+For $b\in\Z^d$ put
+\[
+                L=\{v\in\Z^d:v\cdot b\equiv0\bmod n\}.
+\]
+A target $h\in\T^d$ will satisfy $v\cdot h=0$ in $\T$ for all
+$v\in L$ in the box $|v_i|\le M$. Denote this box by $B_M$.
+
+\begin{lemma}\label{lem:units}
+For $d=2$ or $4$ and $M\ge1024$ integral, let $h$ satisfy the
+target condition. For each $v\in B_M\setminus L$ write
+$d_v=n/\gcd(n,v\cdot b)$. If
+\[
+       \frac{|\mu(d_v)|}{\varphi(d_v)}
+        <\begin{cases}
+            1/(5M^4)& d=2,\\
+            1/(5M^7)& d=4
+          \end{cases}
+\]
+for all such $v$, there is an integer $k$ coprime to $n$ with
+$\|kb_i/n-h_i\|<1/M$ for all $i$.
+\end{lemma}
+\begin{proof}
+For a uniform unit $k$ modulo $n$ the average of
+$\exp(2\pi\mathrm i k v\cdot b/n)$ is $1$ for $v\in L$ and
+$\mu(d_v)/\varphi(d_v)$ otherwise. Indeed units reduce uniformly
+to the units of $\Z/d_v$ by the Chinese remainder theorem and
+lifting of units at prime powers. Multiplication by the reduced
+numerator permutes those units. The sum of the primitive
+$d_v$-th roots is $\mu(d_v)$ by M\"obius inversion of the sum
+of all roots.
+
+Use the kernel of~\cite{prime}. For $\beta=\pi/(M+1)$ take
+$a_j=\sin(j\beta)$ for $1\le j\le M$, extended by zero. Write
+\[
+ K(t)=\left|\sum_j a_j\exp(2\pi\mathrm i j t)\right|^2,
+ \qquad f_r=\sum_j a_j a_{j+r},\qquad
+ P(x)=\prod_{i=1}^d K(x_i).
+\]
+The coefficients $f_r$ of $K$ are nonnegative with support
+$|r|<M$. The sine recurrence inside the interval, with a
+nonnegative residual outside, gives
+$f_{r-1}+f_{r+1}\ge2\cos(\beta) f_r$. Hence for
+\[
+ F(x)=P(x)\Big(\sin^2(\pi/M)-\sum_{i=1}^d\sin^2(\pi x_i)\Big),
+ \qquad c=\sin^2(\pi/M)-d\sin^2(\beta/2),
+\]
+the Fourier coefficients satisfy $\widehat F(v)\ge c\widehat P(v)$,
+with support in $B_M$. We have $c>M^{-2}$ in dimension two
+and $c>M^{-3}$ in dimension four. Indeed
+\[
+ c\ge\frac{\pi^2}{M^2}
+       \left(1-\frac{10}{3M^2}-\frac{d M^2}{4(M+1)^2}\right)
+\]
+by the elementary sine bounds and $\pi^2<10$. The parenthesis
+exceeds $1/4$ in dimension two, and $1/(2M)$ in dimension four
+by $(2M+1)/(M+1)^2\ge1/M$ for $M\ge2$.
+
+The sum of the absolute Fourier coefficients of $F$ is at most
+\[
+          (1+d)P(0)\le5 M^d\widehat P(0)
+\]
+by the triangle inequality and Cauchy--Schwarz.
+In the average of $F(kb/n-h)$ over units the frequencies of $L$
+contribute at least $c\widehat P(0)>0$, since the target condition
+makes their phases one. The other terms have total absolute value
+less than this by hypothesis. Thus some value of $F$ is positive.
+This forces all the claimed strict inequalities.
+\end{proof}
+
+\begin{corollary}\label{cor:rough}
+If the prime divisors of $n$ all exceed $2^{1024}$ the conclusion
+of Lemma~\ref{lem:units} holds for the indicated targets with
+$d=4,\ M=16384$ and with $d=2,\ 1024\le M\le2^{235}$.
+\end{corollary}
+\begin{proof}
+For $d_v>1$ its totient is at least $2^{1024}$, which is
+greater than both $5\cdot 16384^7$ and $5\cdot 2^{940}$.
+\end{proof}
+
+\begin{corollary}\label{cor:any}
+Let $M\ge1024$ be integral, $n>M^{11}$ and $t\in\Z/n$.
+Either
+\[
+             a+bt=0\bmod n,\qquad |a|,b\le M^{11},\quad b>0,
+\]
+or the points $(k/n,kt/n)$ for $k$ coprime to $n$ meet every
+open square of radius $1/M$ in $\T^2$.
+\end{corollary}
+\begin{proof}
+Use $b_{\rm vec}=(1,t)$. Any nonzero $v\in B_M$ giving an
+additive order at most $M^{10}$ yields the displayed relation by
+multiplying by that order and changing sign if needed. Its second
+coordinate cannot vanish since $n>M^{11}$. Otherwise the target
+condition is empty except for zero. For $h\ge1$ one has
+$\varphi(h)^2\ge h/2$ by prime powers. Indeed
+$\varphi(p^a)^2/p^a=p^{a-2}(p-1)^2$ is at least one for odd
+primes and at least $1/2$ at two. Thus every nonzero frequency
+has absolute average below $\sqrt{2}/M^5<1/(5M^4)$.
+Lemma~\ref{lem:units} applies.
+\end{proof}
+
+\section{Passing the four prime-degree arguments to composite degree}
+
+We give the changes to the proofs in~\cite{prime,lines,three,two}
+explicitly. In particular a short dimension parameter $\ell<n$
+alone would not guarantee the weight cancellation in the point
+count.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Translate one position to zero and denote the other positions
+by $s_1,s_2,s_3$. First apply the two-relation proof of~\cite{prime}
+with $M=16384$. In every approximation use
+Corollary~\ref{cor:rough} with $b=(1,s_1,s_2,s_3)$.
+The hypotheses on the targets and the errors are identical to
+those in that proof. We check the arithmetic dependencies.
+
+\begin{enumerate}
+\item If the short annihilators span a rational line, its
+primitive generator is an annihilator. Indeed every factor
+divided out of a nonzero short vector is at most $M$ and is
+invertible modulo $n$. The balanced four coefficients in that
+proof are obtained by adjoining the negative sum of the three
+position coefficients, after taking the primitive vector.
+The simplex and the three exceptional target constructions
+there use just these integer relations and distinct positions.
+\item The first approximation now always gives
+$\gcd(\ell,n)=1$. In the two-target argument one solves
+$d'n\equiv n-3\nu\bmod 3\ell$ using $3\nmid n$. This gives
+$d'\equiv1\bmod3$ and preserves the transfer of the circular
+positions. Subtracting the minimum of the lifts still corresponds
+to translation of the support.
+\item In the point count the shift $\mathcal D$ on the lists
+satisfies $\mathcal D^\ell=\Fr_1$. The signed Galois orbit
+calculation in~\cite{prime} makes the weights $w$ contributing
+a nonzero trace satisfy $\ell\mid nw$, hence $\ell\mid w$.
+At a fixed point of $\mathcal D^n$ the shift acts by the
+$2^j$-th power for $j\ell=1\bmod n$. Both facts use precisely
+the coprimality just ensured. The component constructions depend
+only on the lifted positions, and the size inequalities
+$14\ell+6s<n$ for their span $s$ are unchanged.
+\end{enumerate}
+
+Consequently there are two rationally independent relations in
+$B_M$. Some two position columns of their coefficient matrix
+have nonzero determinant modulo $n$. Indeed if all those minors
+vanished, every minor using the constant column would vanish
+too since that column is a linear combination of the others
+modulo $n$. All minors have absolute value at most $2M^2=2^{29}<n$.
+This would contradict rational independence. A nonzero determinant
+is a unit by the prime factor hypothesis. Cramer's rule now gives
+the four positions in the form
+\[
+        (c_i+b_i t)/D,\qquad
+        1\le D\le2^{29},\quad |c_i|,|b_i|\le2^{29}
+\]
+where two of these expressions are $0,t$.
+
+Write $H=\max(4,D,\max c_i-\min c_i,\max b_i-\min b_i)\le2^{30}$.
+For four distinct slopes use the proof of~\cite{lines}, for three
+use~\cite{three}, and for two use~\cite{two}.
+In the last case choose a singleton as the origin if present,
+order by increasing constant within a slope group and use the
+lowest member of the second group as shift relative to the lowest
+member of the first. The new shift has the form
+$t'=(c+bt)/D$ with $0<|b|\le H$, $|c|\le H$ and the two positive
+gap numerators are at most $H$.
+
+All three proofs lift the positions by first approximating a
+target in dimension two, using a frequency bound $M'$.
+Here are the bounds after normalizing slopes by a common divisor
+$g$ where applicable. The parameter $N$ denotes the number of
+labels on the lists.
+\[
+\begin{array}{c|cc}
+\text{number of slopes}& \text{approximation bound}&
+                 \text{label bound}\\\hline
+4 & gM'\le2^{25}H^7& N\le\max(80H,24H^4)\\
+3 & gM'\le2^{24}H^7& N\le100H^2\\
+2 & M'=2048H' \ (4\le H'\le H)& N=17
+\end{array}
+\]
+Here $H'$ is the maximum of $4,D$ and the two gap numerators.
+Use Corollary~\ref{cor:rough} for these squares, with the same
+normalized parameter as in the relevant proof. A short
+annihilator of the two coordinates, if present, already gives
+the requisite relation. Otherwise the entire square is available
+for approximation by units. In particular $Jn=-1\bmod N$
+is solvable since $N<2^{125}$, and $\ell=DNk$ is a unit for the
+integer $k$ now chosen by approximation. These are the only
+changes required in the lifting and the count. The connecting
+families and their Jacobians in the three proofs are over
+$\overline{\F}_2$ with these lifts, without arithmetic conditions
+on the degree beyond those used in lifting and counting.
+
+We get $a+bt=0\bmod n$ with $1\le b\le2^{235}$ and
+$|a|\le2^{235}$, using $2^{25}H^7\le2^{235}$ and in the two-slope
+case $2048H(1+H)<2^{235}$. The multiplier $b$ is a unit.
+The numerators $bc_i-ab_i$ have absolute value at most $2^{265}$
+with denominator $Db\le2^{264}$. Subtracting the smallest
+numerator gives~\eqref{eq:list}.
+
+Finally each divisor $m>1$ exceeds $2^{1024}$. The reductions
+remain distinct, and APN descends to the subfield since every
+derivative collision there would hold in the full field.
+To test a match with $\cK_m$ up to translation, match the four
+entries by a permutation, subtract one corresponding entry
+on both sides and multiply by $e$. The resulting integer
+differences have absolute value at most $2^{266}+5\cdot2^{264}<m$.
+Thus a match modulo $m$ is an equality over the rationals, hence
+holds modulo $n$. Reduction proves the converse.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{prime}
+\emph{Short relations for weight-four APN powers},
+\texttt{quartic-prime/prime.tex}.
+\bibitem{lines}
+\emph{Weight four with four distinct slopes},
+\texttt{quartic-lines/lines.tex}.
+\bibitem{three}
+\emph{Three slopes and a fixed rational gap},
+\texttt{quartic-three-slopes/three.tex}.
+\bibitem{two}
+\emph{Two slopes in weight four},
+\texttt{quartic-two-slopes/two.tex}.
+\end{thebibliography}
+\end{document}

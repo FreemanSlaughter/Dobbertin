@@ -1,0 +1,502 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Three linear forms in each row}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Three linear forms in each row}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+
+\newcommand{\MV}{\operatorname{MV}}
+\begin{document}
+{\huge\bfseries\color{ink} Three linear forms in each row\par}
+\vspace{5pt}
+{\large\color{teal} A characteristic-zero lift and the last case in degree 1409\par}
+\vspace{8pt}
+
+We retain a common Frobenius power in three coefficients of
+each equation of a collision scheme. In the lift each coefficient
+is a power of an independent form. The orders along its zero
+divisor matter in the equation, while the divisor occurs
+only once in a normal crossings boundary. This distinction
+gives a smaller bound for the point count.
+
+\section{The result}
+
+For a set $S\subset\Z/n$ of four positions write
+$d_S=\sum_{u\in S}2^u$ with representatives $0\le u<n$.
+Call $S$ APN if $x^{d_S}$ is almost perfect nonlinear on
+$\F_{2^n}$. Equivalently, by scaling, $x^{d_S}+(1+x)^{d_S}$
+must be injective on the unordered pairs $\{x,x+1\}$.
+
+\begin{theorem}\label{main}
+For every prime $p\ge1409$ and $j\ge0$, the APN supports of
+size four in degree $n=2^jp$ are exactly the translates of
+$\{0,3,4,5\}$.
+\end{theorem}
+
+By the path bound~\cite[Theorem 1]{paths} and the degree-1439
+bound~\cite[Theorem 1]{torusbound}, the remaining prime case is
+\[
+             p=1409,\qquad S=-\{0,50,396,459\}.
+\]
+Translation preserves the property by applying a Frobenius power
+to the output. The quadratic lift~\cite[Theorem 1]{lift} gives
+the result at successive doublings once we exclude this support.
+
+For an individual test let $U=\{0,a,b,s\}$, $0<a<b<s$, and take
+\[
+      2\le e<n,\qquad \gcd(e,n)=\gcd(e,a,b,s)=1,
+      \qquad S\text{ a translate of } U/e\bmod n.
+\]
+Assume the four residues of $U$ modulo $e$ are distinct.
+Use $\Z[z_0,\ldots,z_{e-1}]/(z_0^3,\ldots,z_{e-1}^3)$,
+reading subscripts on the $z$'s modulo $e$. For $0\le i<e$
+write $w_{iu}=2^{\lfloor(i+u)/e\rfloor}$ and choose
+$h_i$ to be any positive divisor of $w_{ia}$. Put
+\[
+ \begin{aligned}
+ V_i &= \sum_{u\in U\setminus\{0\}}(w_{iu}/h_i)z_{i+u},
+ & W_i &= z_i+h_i V_i,\\
+ T_i &= (1-z_i)(1-V_i)-1,
+ & A_i &= \frac{W_i(1+3T_i)+W_i^2-T_i^3}{(1+T_i)^3}.
+ \end{aligned}
+\]
+\begin{proposition}\label{criterion}
+If
+\[
+ B^2<2^n,\qquad
+ B=[z_0^2\cdots z_{e-1}^2]\prod_{i=0}^{e-1}(1-z_i)A_i,
+\]
+then $S$ is not APN.
+\end{proposition}
+For comparison,
+\begin{equation}\label{correction}
+ A_i=\frac{W_i}{1-W_i}
+      -\frac{(W_i+T_i)^3}{(1-W_i)(1+T_i)^3}.
+\end{equation}
+In particular $h_i=1$ gives $W_i+T_i=z_iV_i$,
+so the correction vanishes and one recovers the full
+multidegree factor of~\cite[Theorem 1]{cycle}.
+
+\section{The incidence and the lift}
+
+Put $q=2^n$. In characteristic two let $P_i=(x_i,y_i,1+x_i+y_i,1)$.
+Extend the list by $P_{i+e}=P_i^2$ with componentwise squaring,
+and let $D$ shift the list one place to the left. In
+$(\A^2)^e$ take the scheme $Y$ defined by
+\begin{equation}\label{eq:inc}
+              \sum_{c=1}^4\prod_{u\in U}P_{i+u,c}=0,
+                      \qquad 0\le i<e.
+\end{equation}
+
+We give the component and purity arguments since the affine
+chart includes zero coordinates. Stratify by the rows $i$ at which
+the componentwise product $P_{i+a}P_{i+b}P_{i+s}$ is $\one$.
+Outside this set a row gives a differential with a pivot in
+$(x_i,y_i)$. Indeed the pivot fails only if the first three
+entries of that product are equal. The row equation then makes
+their common value one. At a row in the set take
+$2^{\lfloor(i+a)/e\rfloor}$th roots and write $j=i+a\bmod e$.
+On the reduced stratum we have
+\[
+                         P_jP_{j+b-a}P_{j+s-a}=\one.
+\]
+Its first two equations have two independent pivots at $j$.
+In both constructions other derivatives can occur only at later
+vertices, since any wrap gives squares. The $j$'s are distinct.
+Using both pivots in place of any previous one there gives at
+least $e$ independent equations on the stratum. This bounds its
+dimension by $e$, so the height theorem gives purity and the
+complete intersection property on $Y$.
+
+The three constant choices of a pairing of the four entries
+give three $D$-stable copies of $\A^e$ in $Y$.
+For a fourth component use the transfer in the proof
+of~\cite[Theorem 2]{prime}. At every such $e,U$ the derivative
+incidence with rows
+\[
+ \prod_{u\in U}X_{i+u}+\prod_{u\in U}(1+X_{i+u})
+        =\prod_{u\in U}Y_{i+u}+\prod_{u\in U}(1+Y_{i+u}),
+ \qquad X_{i+e}=X_i^2,\quad Y_{i+e}=Y_i^2
+\]
+has a $D$-stable geometric component of dimension $e$ off the
+graphs $Y=X$ and $Y=X+\one$. On this component no $Y_i$ can
+be identically one. Stability would force all $Y_i=1$,
+leaving the initial row as a nonconstant constraint on $X$
+(the derivative in $X_0$ has constant term one).
+Divide $(X_i,1+X_i,Y_i,1+Y_i)$ by $1+Y_i$ at every slot.
+This identifies the corresponding open with the part of $Y$
+where the first two entries at each slot differ, with inverse
+given by dividing by their sum. The image has closure of
+dimension $e$, is stable, and lies in none of the three pairings.
+
+A $D^n$-fixed point is specified by $P_0$ over $\F_q$, with
+$P_i=P_0^{2^{[i/e]_n}}$ using residues between zero and $n-1$.
+Indeed $D^e$ is squaring and $D^n$ acts trivially on these
+points. Conversely the prescription gives a fixed point if
+the entries of $P_0$ and their $d_{U/e}$th powers both sum
+to zero. Under APN these four entries pair up, by dividing
+by the sum of the first two if they differ. Each pairing
+contributes $q$ possibilities and all pairwise intersections
+are the single all-one point. Thus APN gives $3q-2$ fixed
+points while at least four components are stable.
+
+
+For the lift work on $\mathcal X=(\PP^2)^e$ with the usual
+affine planes, and use $z_j$ also for the corresponding
+hyperplane classes. For $c=1,2,3$ let $L_{ic}$ be an
+independent generic linear form in plane $i$ and $G_{ic}$
+an independent generic multihomogeneous form of class $V_i$.
+Use the full spaces of forms over characteristic zero. The
+new rows are
+\begin{equation}\label{eq:lift}
+                \sum_{c=1}^3 t_{ic} L_{ic} G_{ic}^{h_i}=0,
+\end{equation}
+with independent generic scalars $t_{ic}$. On reduction modulo
+two prescribe $t_{ic}=1$ and the three $L_{ic}$ to be
+$x_i,y_i,1$ in the affine plane. Put
+\[
+ Q_{ic}=\prod_{u\in U\setminus\{0\}}
+                P_{(i+u)\bmod e,c}^{w_{iu}/h_i}.
+\]
+Prescribe $G_{i1},G_{i2},G_{i3}$ to be
+$Q_{i1}+Q_{i3},Q_{i2}+Q_{i3},1+Q_{i3}$ in affine coordinates.
+Homogenization to $V_i$ is possible in every case. This
+recovers~\eqref{eq:inc} because $h_i$ is a power of two.
+
+Let $Y'$ be the intersection of~\eqref{eq:lift} on the
+affine chart. Remove one independently generic line $H_i$
+in each plane to form $Y'_\circ$. Write $\chi_c$ for the
+compactly supported Euler characteristic over $\mathbb C$.
+
+\begin{lemma}\label{cohom}
+If $c_n$ counts geometric components of $Y$ fixed by $D^n$, then
+\[
+    |\#\Fix(D^n\mid Y)-c_nq|\le \sqrt q\,(-1)^e\chi_c(Y'_\circ).
+\]
+\end{lemma}
+\begin{proof}
+Use the cyclic trace comparison of~\cite[Lemmas 2--4]{cycle}.
+Its hypotheses hold by the affine complete intersection
+argument and the invariance under the shift in both directions.
+For an odd prime $\lambda$ take
+$\Lambda=\Q_\lambda$ or $\F_\lambda$. In each fiber let $j$
+be the open immersion removing the generic lines and put
+$M=R\Gamma_c(-,Rj_*\Lambda)$. In the special fiber the
+comparison bounds the error by $\sqrt q\dim H^e M$ with
+rational coefficients. In particular, only weights at most
+$e$ need be estimated after cancellation under the prime-to-$e$
+shift. The proper nonempty subsets of the cuts contribute
+zero selected trace by cyclic permutation and the full
+intersection contributes only $q$ times roots of unity.
+
+The generic fiber on the affine chart is empty or pure of
+dimension $e$. At a fixed point of that chart each equation
+is a nonconstant polynomial in its own block of parameters.
+The incidence therefore has dimension at most the parameter
+dimension plus $e$. Use the fiber dimension theorem and the
+height bound. Thus the concentration proof of~\cite[Lemma 3]{cycle}
+applies in each fiber with either coefficient field, giving
+cohomology only in degree $e$. It uses Artin vanishing on the
+affine chart and on the chart obtained by removing the generic
+lines from the closure. The Kummer expansion over subsets of
+the cuts and the universal coefficient sequence on each proper
+or improper section show that the dimensions agree for the
+two fields. In characteristic zero the expansion and comparison
+with complex cohomology give precisely $(-1)^e\chi_c(Y'_\circ)$.
+
+For clarity, apply the trait comparison of~\cite[Lemma 2]{boxes}
+with torsion coefficients. Lift every coefficient of the forms
+and scalars to its prescribed residue plus twice a fresh parameter
+over the integers. Include the independent line parameters and
+take the strict henselization at the generic point over two.
+Regularity of the sequence modulo two, proved above, gives
+flatness and the complete intersection condition along the special
+fiber by adjoining the uniformizer and permuting the sequence.
+The ordinary direct image across the lines commutes with passage
+to both geometric fibers by replacing the constant coefficient
+of each affine line by its value, as in the cited comparison.
+In particular the complex $R\pi_!Rj_*\F_\lambda[e+1]$
+for the affine family over the trait satisfies perverse cosupport.
+Localization injects its special degree $-1$ into the inertia
+invariants of generic degree $-1$. This bounds the middle
+dimension in the special fiber by its generic counterpart.
+\end{proof}
+
+\section{Euler characteristic with powers}
+
+We calculate the Euler characteristic in Lemma~\ref{cohom}.
+All operations in this section are in characteristic zero.
+Use the boundary divisors
+\begin{itemize}
+\item the line at infinity and $H_i$ in each plane,
+\item all the divisors $L_{ic}=0$ and $G_{ic}=0$.
+\end{itemize}
+They have simple normal crossings. Indeed the fixed divisors
+at infinity already have this property and the other sections
+come independently from base point free systems. Apply Bertini
+successively to every intersection, allowing an empty section.
+
+Stratify by precisely which $L_{ic}$ and $G_{ic}$ vanish.
+For a stratum write $Z$ for the smooth closed intersection
+of these chosen zero divisors, and take all remaining divisors
+on $Z$ as a boundary $E$. The stratum is $Z\setminus E$.
+Empty intersections contribute zero. A term in row $i$ is
+active if neither of its two divisors was chosen. Write $k_i$
+for the number of active terms. At $k_i=0$ the row is omitted,
+and at $k_i=1$ the section on this stratum is empty. For other
+rows use the maps
+\[
+     F_i:Z\setminus E\longrightarrow\PP^{k_i-1},
+        \qquad [L_{ic}G_{ic}^{h_i}]_{c\ {\rm active}}.
+\]
+For the next lemma omit all rows with $k_i=0$ and assume
+the others have $k_i\ge2$.
+
+\begin{lemma}\label{stratum}
+The compactly supported Euler characteristic of the section
+of $Z\setminus E$ by the remaining rows is
+\[
+ \int_Z \frac{c(TZ)}{\prod_{D\in E}(1+D)}
+             \prod_{i:k_i\ge2}\sum_{m=1}^{k_i-1}(-1)^{m-1}W_i^m .
+\]
+Here divisor classes are restricted to $Z$, and the integral
+takes the degree of the top component.
+\end{lemma}
+\begin{proof}
+First resolve all maps simultaneously by blowups along boundary
+intersections. We describe the procedure to ensure that the
+powers do not require any smoothness of a row along its base locus.
+The ratio of any two active terms in one row is, locally up to
+a unit, a Laurent monomial in the boundary parameters. Along
+each boundary component record its signed order. Where a
+positive and a negative component meet, blow up their intersection,
+adding the exceptional divisor to the reduced boundary. The
+new signed order there is the sum of the old two, and the
+strict transforms of the pair no longer meet.
+
+For a fixed ratio choose a meeting pair whose two absolute
+orders in decreasing order are lexicographically maximal among
+opposite signs. This process terminates. In fact, for a pair
+with orders $a,-b$, $a\ge b>0$ after reversing signs if needed,
+the new order is $a-b$. If positive, any negative component
+meeting it met the old positive component, so its magnitude
+is at most $b$. All new opposite pairs are therefore strictly
+smaller. The number of maximal pairs decreases, and the orders
+are bounded. Blow up the entire intersection at each step,
+using separate components of the new divisor as necessary.
+Once the ratio or its reciprocal is regular locally everywhere,
+further blowups preserve this. Doing this for all pairs in all
+rows makes their local divisibility orders total. Dividing by
+a least term defines the extended morphisms $\widetilde F_i$
+on the resulting smooth projective $\pi:\widetilde Z\to Z$.
+
+Write $\widetilde E$ for the reduced boundary.
+The logarithmic tangent bundle pulls back under each blowup.
+Indeed in coordinates $u,v$ defining the two components, a
+chart has coordinates $u,v/u$. The logarithmic differentials
+$d u/u,d v/v$ are carried to a basis of the corresponding
+logarithmic differentials, and all other parameters are unchanged.
+The Chern class of the logarithmic tangent bundle of $(Z,E)$
+is $c(TZ)/\prod_{D\in E}(1+D)$ by the residue sequence.
+Equivalently the integral of this class gives the Euler
+characteristic of the open by inclusion-exclusion, adjunction
+on all boundary intersections and Gauss--Bonnet.
+
+Use independent hyperplanes in each target, with the coefficients
+$t_{ic}$ in~\eqref{eq:lift}. Their pullbacks are base point free,
+so Bertini again gives a smooth section transverse to every
+boundary stratum, or the empty set. By the same adjunction
+calculation the required Euler characteristic equals
+\[
+ \int_{\widetilde Z}\pi^*
+       \left(\frac{c(TZ)}{\prod_{D\in E}(1+D)}\right)
+               \prod_i\frac{J_i}{1+J_i},
+      \qquad J_i=\widetilde F_i^*c_1(\mathcal O(1)).
+\]
+Here $J_i^{k_i}=0$. For every retained power
+$1\le m_i\le k_i-1$ one has
+\[
+                   \pi_*\left(\prod_i J_i^{m_i}\right)
+                            =\prod_i W_i^{m_i}.
+\]
+Indeed $J_i-\pi^* W_i$ is represented by a divisor supported
+over the base locus of the row. This follows by comparing the
+two line bundles off that locus. For any nonempty subset $I$
+of rows, their common base locus in $Z$ has codimension at
+least $\sum_{i\in I}k_i$ by the normal crossings property.
+Each active term must lose one of its own two factors.
+In expanding the product, first push forward just the powers
+of differences present in any term. For their index set $I$
+the cycle is supported over the common base locus and has
+codimension at most $\sum_{i\in I}(k_i-1)$. Its pushforward
+is zero by dimension. The other factors pull out by the
+projection formula. This proves the displayed equality and
+the lemma.
+\end{proof}
+
+
+\begin{proof}[Proof of Proposition~\ref{criterion}]
+Push the expression of Lemma~\ref{stratum} to $\mathcal X$.
+For each chosen zero divisor $D$, adjunction contributes
+$D/(1+D)$. The other boundary divisors contribute $1/(1+D)$.
+These rules also give zero when the original intersection
+defining $Z$ is empty. Replace all $z_j$ by $-z_j$, which
+preserves integration in dimension $2e$. In the signed Euler
+characteristic $(-1)^e\chi_c(Y'_\circ)$ this gives the following
+rules.
+\begin{itemize}
+\item In plane $i$ the ambient tangent bundle gives $(1-z_i)^3$,
+and the two removed lines leave a net factor $1-z_i$.
+\item A row gives a denominator $(1-z_i)^3(1-V_i)^3$.
+For each of its three terms, retaining it contributes one.
+The three choices making it inactive together contribute
+$-z_i-V_i+z_iV_i=T_i$.
+\item The row with $k_i\ge2$ also contributes
+$\sum_{m=1}^{k_i-1}W_i^m$. A row with one term contributes
+zero and an omitted row contributes $-1$, using one of the
+$e$ minus signs in front of the Euler characteristic for each row.
+\end{itemize}
+Thus the possibilities $k_i=3,2,1,0$ give in the numerator
+$W_i+W_i^2$, $3T_iW_i$, $0$, and $-T_i^3$, respectively.
+This gives $(-1)^e\chi_c(Y'_\circ)=B$ exactly. Lemma~\ref{cohom}
+now rules out the APN count $3q-2$ when $B^2<q$, since $c_n\ge4$.
+\end{proof}
+
+
+\section{An integer comparison in degree 1409}
+
+Take $e=86$ and $U=\{0,167,218,240\}$, since multiplying the
+support in Section~1 by $86$ and adding $240$ gives
+$240,167,0,218$ modulo $1409$.
+Use $h_i=w_{i,167}$ for every row. We describe the verification
+of a strict inequality for $B$ without expanding a polynomial
+in $86$ variables.
+
+Order the slots as $240,218,167,0$. Write $a_i(k,g,u,v)$ for
+the coefficient of those four exponents in $A_i$, equal to zero
+if any index is outside $\{0,1,2\}$. Call the variable of
+slot $240$ the central variable of row $i$. Each other slot
+supplies an exponent to a central variable. In order, these
+are the three directed edges from $i$ to
+\[
+                        i-22,\quad i-73,\quad i-68
+                              \pmod {86}.
+\]
+An edge index runs through $0,1,2$. For incoming indices
+$(l,x,y)$ and outgoing indices $(g,u,v)$ use the local entry
+\[
+     a_i(k,g,u,v)-a_i(k-1,g,u,v),\qquad k=2-l-x-y .
+\]
+The subtraction implements the factor $1-z$ at the central
+variable. Thus summing the product of the local entries over
+all edge indices gives $B$.
+
+For each $r=0,1$ partition the order $r-22j\bmod86$,
+$0\le j<43$, at the boundaries
+\[
+                   0,\ 6,\ 12,\ 18,\ 24,\ 30,\ 36,\ 43
+\]
+in $j$. Only the $-22$ edges can be internal to the resulting
+groups. The $-73$ edges change parity and the $-68$ edges
+advance by $34\cdot 11^{-1}=7\bmod43$ in the indicated order.
+
+The three rows of \path{bases.csv} give integer matrices $B_t$
+in row order, indexed by slots $t=218,167,0$. For an external
+edge at slot $t$ of row $i$, set
+\[
+ c=i+t\bmod86,\qquad R=\lfloor2^{12+c/86}\rfloor,\qquad
+ G=B_t\operatorname{diag}(2^{32},2^{16}R,R^2).
+\]
+Apply $G$ on the outgoing index and $\operatorname{adj}(G)^t$
+on the incoming one, each acting on a column of entries.
+For a group $H$ sum over its internal indices and take the
+squared Euclidean norm $N_H$ of the resulting array.
+As in~\cite[Lemma 5]{paths},
+\[
+                 B^2\prod_{\rm external}(\det G)^2
+                                    \le\prod_H N_H .
+\]
+Indeed the new sum is the original times the product of
+determinants. Each free index is shared by two different
+groups, so repeated Cauchy--Schwarz gives this inequality.
+No sign assumption on the entries is needed.
+
+The verifier expands~\eqref{correction} by the binomial
+theorem and separately checks the defining identity after
+clearing denominators. It checks each root by integer powers
+and each matrix identity by multiplication. To compute $N_H$
+start at the outgoing end of the $-22$ path with $P=G^tG$.
+After transforming the four indices for steps $-73,-68$,
+each row has $81$ matrices $M$ indexed by the choices of
+these four states. A matrix uses the incoming and outgoing
+$-22$ states as row and column, respectively. Update
+$P\gets\sum_M M P M^t$ in reverse path order and finish
+with $\operatorname{tr}(F P F^t)$ for the incoming
+matrix $F=\operatorname{adj}(G)^t$ at the first vertex.
+This is the squared norm by expansion in the two copies of
+each internal index. The comparison in \path{verify.py} is
+\[
+  \left\lfloor
+     \frac{10^6\,2^{1409}\prod_{\rm external}(\det G)^2}
+          {\prod_H N_H}
+  \right\rfloor=6\,919\,234\,247.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The comparison implies $B^2<2^{1409}$, so
+Proposition~\ref{criterion} excludes the remaining support.
+The results quoted in Section~1 give all the stated degrees.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{paths}
+\emph{Path bounds for four positions},
+\path{quartic-prime-sharpening/sharpen.tex}.
+\bibitem{torusbound}
+\emph{Three-state bounds in degree 1439},
+\path{quartic-toric-bound/bound.tex}.
+\bibitem{lift}
+\emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/reduction.tex}.
+\bibitem{cycle}
+\emph{A cyclic trace bound for weight four},
+\path{quartic-cycle-bound/cycle.tex}.
+\bibitem{prime}
+\emph{Weight four in large prime degrees},
+\path{quartic-classification/classification.tex}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+\path{quartic-zonotope/boxes.tex}.
+\end{thebibliography}
+\end{document}

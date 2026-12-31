@@ -1,0 +1,174 @@
+\section{The finite exclusion}
+
+For $8\le e\le24$ enumerate the pairs $0<r<s$ in
+\eqref{eq:pairs} with $r,s,\delta$ nonzero modulo $e$.
+Use all positive $a<2e$ satisfying the alternatives in
+Theorem~\ref{thm:gap}. Retain normalized triples
+$(a,a+r,a+s)$ with four residues.
+
+For $25\le e\le128$ use Corollary~\ref{cor:coprime}
+and Theorem~\ref{thm:ratio}. They reduce the triples to
+\begin{equation}\label{eq:smallratio}
+  a<2e,\quad \gcd(a,e)=1,\quad r=ka,\quad s=la+te,\quad
+  1\le k\le3,\quad l>k,\quad t\in\{0,1,2\}.
+\end{equation}
+In this range we can require $s<5e$. Indeed put $x=\theta^a$.
+By Theorem~\ref{thm:gap}, $x<4$ and
+$x^k(x-1)\le\theta^s-\theta^r\le 3+2x$.
+For $k=2$ this forces $x<3$ since $x\ge3$ gives
+$x^2(x-1)\ge6x$. For $k=3$ it forces $x<2$ since
+$x\ge2$ gives $x^3(x-1)\ge4x>3+2x$.
+Thus $x^k<9$ in every case and $\theta^s<20<32$.
+Use all four-residue triples in~\eqref{eq:smallratio}
+with $s<5e$, removing duplicates and projecting to gap
+pairs $(r,s)$.
+
+For each pair in either enumeration strip the prime factors
+at most $2e$ from $N$ by successive division by the gcd with
+$(2e)!$ until the gcd is one. A quotient greater than one
+excludes the whole pair by Theorem~\ref{thm:gap}.
+
+\subsection{Seven tests}
+
+Apply the following tests in order, stopping at the first success.
+For the first three use the notation of Section~2.
+\begin{description}
+\item[C] If $a=1$ and $N$ has a prime divisor at least five,
+apply the third test in~\cite[Theorem~1]{infinity}.
+\item[B] Take the first column $w$ of $\Delta G^{-1}$.
+Form $H$ as the gcd of $\Delta$ and all two-by-two minors
+of the columns $w,Tw$. Test $T^aw\ne w$ modulo $H$.
+Indeed $w$ is primitive modulo $\Delta$, since any prime
+dividing $\Delta$ and all entries of $w$ would divide
+the full matrix by commutation with $T$.
+Take a linear combination of its entries equal to one modulo
+$\Delta$. Applying it to $Tw$ gives $\lambda$ with
+$Tw=\lambda w\bmod H$ by the vanishing minors.
+Also $\lambda^e=2\bmod H$, so $\lambda$ is a unit.
+Success gives $H>1$ and $\lambda^a\ne1\bmod H$.
+The column $T^{-a}w$ has the same eigenvalue, as needed in
+the second test of~\cite[Theorem~1]{infinity} with $d=a$.
+\item[G] Test for a nonintegral coefficient of $V$ and
+failure of~\eqref{eq:rho}.
+\item[P] If $r=a,\ s=2a$, use~\cite[Proposition~4]{progressions}
+with $(\ell,s')=(e,a)$. Normalization gives $\gcd(e,a)=1$,
+the step $t'$ satisfies $et'\equiv a\bmod n$, and
+$n>14e+18a>10e+15a$.
+\item[L] If $a\ge3$, $a\mid e$ and $s=2r$, then $\gcd(a,r)=1$
+by normalization. Apply~\cite[Proposition~6]{infinity}.
+\item[F] Test Proposition~\ref{prop:fan}. Exposure is checked
+by finding the minimum cost to the desired residue using
+strictly smaller gaps, first ruling out duplicated occurrences.
+\item[Z] Use a record of \path{paths.csv} as described below.
+\end{description}
+
+For each Z row, take the given $m$ and compute the unique
+solution of~\eqref{eq:column} over $\Q$.
+Indeed $R$ is nonsingular, being unipotent modulo two.
+The record verifies integrality of $w$ and both legality
+conditions in Proposition~\ref{prop:torus} with the given $q,j$.
+A positive $k$ specifies Lemma~\ref{lem:arc}.
+For $k=0$ the record gives the word $y$ by its integer
+bit mask starting at bit zero, the position of the change
+making only row zero monochrome, and the successive positions
+of changes through proper words ending at $Dy$.
+
+\subsection{Integer determinant computation}
+
+Here are details for reproducing the largest part of the sieve.
+Put $h=\gcd(e,r,s)$ and $(E,R',S')=(e,r,s)/h$.
+The matrix $T^h$ is the direct sum on the residue classes
+modulo $h$ of copies of the shift $X$ of size $E$ with
+$X^E=2I$. Hence $N$ is the $h$th power of the absolute value
+of the determinant of $I+X^{R'}+X^{S'}$.
+
+Write $A=uX^{R'}+vX^{S'}$. In $\det(I+A)$ the coefficient
+of $u^iv^j$ vanishes unless $E\mid iR'+jS'$. Otherwise
+it is $d_{ij}2^{(iR'+jS')/E}$ for an integer $d_{ij}$
+computed as follows. Put $d_{00}=w_{00}=1$. In the adjugate
+of $I+A$ write the coefficient as $w_{ij}X^{iR'+jS'}$.
+For $1\le i+j\le E$, using zeros at negative indices, put
+\[
+ \begin{aligned}
+ t_{ij}&=w_{i-1,j}+w_{i,j-1},\\
+ d_{ij}&=[E\mid iR'+jS']\,E t_{ij}/(i+j),\\
+ w_{ij}&=d_{ij}-t_{ij}.
+ \end{aligned}
+\]
+Indeed the determinant derivative under scaling of $A$
+uses $\tr(A\,\operatorname{adj}(I+A))$. The trace of a
+power of $X$ is zero unless the exponent is divisible by
+$E$, in which case the power is scalar. Multiplication
+by $I+A$ then gives the last recurrence, proving the
+coefficient assertions by induction. The integrality
+of the $d_{ij}$ also follows by using the same recurrence
+for the shift with $X^E=I$.
+
+Only the linear congruence defining the vanishing test
+matters for this table. For $g=\gcd(E,R')$ it is equivalent
+to $g\mid j$ and
+$i+S'(R'/g)^{-1}(j/g)\equiv0\bmod E/g$, since
+$\gcd(g,S')=1$. This allows caching the coefficients.
+The independent verifier instead groups congruences by
+multiplication by units modulo $E$. It expands the formal
+logarithmic derivative using the power traces, giving
+\[
+ (i+j)d_{ij}=
+ \sum_{\substack{0\le x\le i,\ 0\le y\le j,\ x+y>0\\
+                  E\mid xR'+yS'}}
+ (-1)^{x+y-1} E\binom{x+y}{x}\,d_{i-x,j-y}.
+\]
+This follows by expanding $(I+A)^{-1}$ in the determinant
+derivative and collecting terms. Inverse columns are
+also computed differently, by adjugates in the generator
+and polynomial division modulo $X^e-2$ in the verifier.
+
+\subsection{Totals}
+
+\begin{proof}[Proof of Theorem~\ref{thm:finite}]
+The files \path{sieve.csv} and \path{paths.csv} give the
+counts at each denominator and the records needed by Z.
+Here is the complete partition. A smooth pair means that
+$N$ has no prime divisor above $2e$. Candidates count the
+triples from these pairs before the seven tests.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$e$ & Pairs & Smooth & Candidates & C & B & G & P & L & F & Z\\
+\midrule
+8--24 & 54680 & 567 & 1307 & 444 & 186 & 300 & 15 & 63 & 86 & 213\\
+25--72 & 138345 & 536 & 693 & 224 & 175 & 88 & 48 & 0 & 0 & 158\\
+73--128 & 408786 & 659 & 899 & 191 & 301 & 151 & 65 & 0 & 0 & 191\\
+\midrule
+All & 601811 & 1762 & 2899 & 859 & 662 & 539 & 128 & 63 & 86 & 562\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Among the $562$ records, $538$ use the interval construction
+and $24$ use explicit binary paths. Only three rows use a
+second torus move, each with $(q,j)=(2,1)$. They are
+\[
+         (e,a,b,c)=(8,1,3,10),\ (12,1,5,9),\ (20,2,8,15).
+\]
+Run \texttt{python3 verify.py} with assertions enabled.
+The verifier recomputes the partition, checks all moves
+including the bit changes given by intervals, and matches
+the Z records one to one. It also checks the schedules in Theorem~\ref{thm:ratio} for the
+$15184$ pairs $25\le e\le128,\ 4\le k<2e$ with
+$e\nmid k$ and $e\nmid(k+1)$.
+For $k\ge e$ the schedule depends only on $k\bmod e$.
+It compares the raw and transformed Betti formulas for
+$58186$ pairs $(e,c)$, using
+\[
+ 3\le c\le
+ \begin{cases}
+    e(2+\operatorname{bitlength}(22e-1))-2 & (8\le e\le24),\\
+    7e-2 & (25\le e\le128).
+ \end{cases}
+\]
+These ranges follow from $a<2e$ together with
+\eqref{eq:pairs} or $s<5e$, respectively.
+This covers every remaining candidate and proves the theorem.
+\end{proof}

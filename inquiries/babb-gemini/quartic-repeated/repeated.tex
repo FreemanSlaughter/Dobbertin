@@ -1,0 +1,826 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Repeated residues in weight four}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Repeated residues in weight four}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Repeated residues in weight four\par}
+\vspace{5pt}
+{\large\color{teal} Uniform bounds on the denominator of an APN template\par}
+\vspace{8pt}
+
+Let
+\[
+           0=u_0<u_1<u_2<u_3,\qquad e\ge1,\qquad
+                  \gcd(e,u_1,u_2,u_3)=1
+\]
+be integers. For $\gcd(n,e)=1$ take the four positions
+$u_i/e\bmod n$ and their least nonnegative representatives $s_i$.
+The template is APN in degree $n$ if $x^{\sum_i2^{s_i}}$
+is almost perfect nonlinear on $\F_{2^n}$. By scaling it suffices
+that its derivative in direction one is injective on the pairs
+$\{x,x+1\}$.
+
+\begin{theorem}\label{thm:main}
+Suppose $n>14e+6u_3$ and $\gcd(n,e)=1$. Let $t$ be the number
+of distinct residues $u_i\bmod e$. If the template is APN then
+\[
+\begin{array}{c|cccc}
+ \toprule
+ t&1&2&3&4\\
+ \midrule
+ \text{upper bound on }e&1&6&98\,571&2^{36}\\
+ \bottomrule
+\end{array}
+\]
+\end{theorem}
+
+For $t=1$ the normalization forces $e=1$. For $t=2,3$ we
+construct the components here. For $t=4$ we sharpen the
+$2^{108}$ bound of~\cite[Theorem 1]{distinct} in
+Section~\ref{sec:four}.
+No bound on the quotients of the $u_i$ by $e$ is needed beyond
+the dimension condition. The theorem applies in composite
+degrees as well. It gives necessary conditions and leaves the
+classification for denominators within the indicated bounds
+open here.
+
+\section{Incidence and separated sites}
+
+Use $G=\Z/e$ and $k=\overline{\F}_2$. In each residue class
+represented in the template, take its smallest numerator.
+Write these as $0=a_0<a_1<\cdots<a_{t-1}$, with residues $b_i$,
+and put
+\[
+            m_i=\sum_{u_j\equiv a_i\bmod e}2^{(u_j-a_i)/e}.
+\]
+All $m_i$ are odd. We use $t=2,3$, with $e$ larger than the
+bound in the theorem for the case in question.
+
+Take lists $Z,W$ of length $e$ with $Z_{x+e}=Z_x^2$ and
+$W_{x+e}=W_x^2$. On geometric points use unique square roots
+at negative indices. Let $\D$ be the shift appending the
+square of the first entry of each list, so $\D^e$ is squaring.
+With $P_x=(1,Z_x,1+W_x,Z_x+W_x)$ impose
+\begin{equation}\label{eq:row}
+        \sum_{h=1}^4\prod_{i=0}^{t-1} P_{x+a_i,h}^{\,m_i}=0
+                                       \qquad(0\le x<e).
+\end{equation}
+The powers group together precisely the original four slots.
+We recall the incidence count of~\cite[Section 2]{three}.
+
+\begin{proposition}\label{prop:count}
+A $\D$-stable geometric component of~\eqref{eq:row} excludes
+APN under the size and gcd hypotheses of Theorem~\ref{thm:main},
+provided neither $W=0$ nor $W=\one+Z$ holds identically
+and all
+\[
+           1+Z_x,\qquad 1+\prod_{i=1}^3 Z_{x+u_i}
+\]
+are generically nonzero there.
+\end{proposition}
+
+\begin{proof}
+Divide $P_x$ by $1+Z_x$ to obtain the chart
+$(X_x,1+X_x,Y_x,1+Y_x)$ with $X_x\ne0$. Take the closure of
+the component on this chart. In the incidence for $X,Y$ invert
+each derivative
+\[
+  H_x(X)=\prod_{i=1}^3 X_{x+u_i}
+               +\prod_{i=1}^3(1+X_{x+u_i}).
+\]
+These are nonzero generically by the hypotheses. The resulting
+scheme is smooth of dimension $e$ by the triangular Jacobian,
+since all wraps have zero derivative. The two trivial sections
+are open and closed by \'etaleness over the second list.
+After removing them the total compactly supported Betti number
+at an odd coefficient prime is at most
+\[
+ [e\text{ odd}]-1+4^{u_3}9^e
+ \sum_{\substack{0\le j\le e\\j\equiv e\bmod 2}}
+     [z^j](1-z)^{-2u_3}(1-2z)^{-2e}
+ \le (243/2)^e(144/25)^{u_3}<2^{n/2}.
+\]
+Indeed the complete intersection calculation in~\cite{three}
+uses $2u_3$ quadratic squaring equations and $2e$ cubics,
+including the inverses of the $H_x$. It applies unchanged
+because we have the same ungrouped four-slot equations.
+By the twisted trace estimate there, the stable component
+contributes $2^n$ and the error is bounded by this Betti
+number times $2^{n/2}$. The estimate requires only
+$\gcd(n,e)=1$ and $n>e$. Thus there is a fixed point
+of $\D^n$ off both sections. As $\D$ acts there by
+$2^{1/e\bmod n}$-th powers, row zero is the required
+nontrivial derivative collision.
+\end{proof}
+
+Use $\cB=\{b_i\}$, $D=\cB-\cB$ and $E=D+D+D$.
+Call a set $\cA$ of sites in $G$ separated if differences of
+distinct sites lie outside $E$ for $t=3$. For $t=2$ require
+only that they lie outside $D+D$, so windows $w+D$ are still
+disjoint. Sites of $\cA$ are called active.
+Set $W=0$ elsewhere, keep all $Z$ nonzero and use generic
+$Z_w,W_w$ at each active site $w$.
+
+Write, for odd $m$,
+\[
+  A_m(W)=1+(1+W)^m,\qquad
+  B_m(Z,W)=Z^m+(Z+W)^m,\qquad
+  R_m(Z,W)=A_m(W)/B_m(Z,W) .
+\]
+These functions are nonzero at a generic pair.
+The quotient equals one for $m=1$, and has limit
+$Z^{1-m}$ at $W=0$ after cancelling the common factor $W$.
+A row can see only one active site. When this site is at
+offset $a_j$, the row at unwrapped address $w-a_j$ becomes
+\begin{equation}\label{eq:active}
+          C_{w,j}=\prod_{i\ne j}Z_{w+a_i-a_j}^{\,m_i}
+                  =R_{m_j}(Z_w,W_w).
+\end{equation}
+Use the open where these ratios and denominators are units
+for nonzero $W_w$. When $W_w$ specializes to zero impose
+\begin{equation}\label{eq:special}
+                        M_{w,j}=Z_w^{m_j-1}C_{w,j}=1 .
+\end{equation}
+We also use the monomials $M_{v,j}$ at inactive sites.
+
+\section{The active families and their limits}
+
+\begin{lemma}\label{lem:families}
+At each separated set $\cA$ we can choose an irreducible
+family $\Sfam_\cA$ satisfying~\eqref{eq:active}, with all
+$Z_w,W_w$ at its active sites independently free on the stated
+open. The shift takes these families into one another under
+$w\mapsto w-1$. When a subset of the active sites specializes
+to $W_w=0$, take the reduced identity component of the
+monomial equations~\eqref{eq:special} in their windows,
+keeping the original family on the other windows. This gives
+an irreducible family in the closure of $\Sfam_\cA$ and
+inside the family for the remaining active sites.
+\end{lemma}
+
+\begin{proof}
+Different windows are disjoint and all unused $Z$ coordinates
+are free. It suffices to work at one active site $w$ in
+relative unwrapped addresses. Replacing any one site coordinate
+by a fixed Frobenius power or root gives a homeomorphism on
+the reduced geometric spaces. Negative powers in equations
+can always be cleared by raising the whole equation to a
+power of two.
+
+\subsection*{Two residues}
+
+Put $a=a_1$, $m=m_0$, $l=m_1$ and
+$X=Z_{w-a}$, $Y=Z_{w+a}$. Equations~\eqref{eq:active} are
+\[
+                Y^l=R_m(Z_w,W_w),\qquad
+                X^m=R_l(Z_w,W_w).
+\]
+When $m=1$ choose $Y=1$, and when $l=1$ choose $X=1$.
+The other entry is then prescribed. When $m=l>1$ choose
+$Y=X$ and impose the one remaining equation.
+
+For $m,l>1$ unequal we take both equations without a further
+choice. To see irreducibility over $k(Z_w,W_w)$, interchange
+$m,l$ and $X,Y$ if necessary to have $m<l$.
+Each nonidentity $m$th root $\zeta$ gives a simple zero of
+$R_m$ at $W_w=1+\zeta$. Indeed the numerator has a simple
+zero there and the denominator is nonzero as a polynomial
+in $Z_w$ because $\zeta\ne1$. Hence adjoining $Y$ gives
+degree $l$ by the valuation denominator. At $W_w=1+\xi$
+for a primitive $l$th root $\xi$, $R_l$ has a simple zero
+and $R_m$ is a unit since $l>m$. The first extension is
+unramified there by oddness of $l$ and the unit equation.
+Adjoining $X$ now gives degree $m$. The argument with one
+simple zero also proves the degree for the equation selected
+when $m=l>1$.
+
+Cancel $W_w$ in the ratios to include the locus $W_w=0$
+with $Z_w\ne0$. On the open where the new numerators and
+denominators are units, the monic equations give a finite
+free algebra which embeds in its generic fiber, a field.
+Thus the locus $W_w\ne0$ is dense and its closure includes
+the specialization at zero. The reduced identity component
+of~\eqref{eq:special} is contained in that specialization.
+Indeed the only extra choices were $Y=1$, $X=1$ or $Y=X$,
+and in each such case the omitted roots of unity are
+nonidentity components.
+
+\subsection*{Three residues}
+
+Write $\kappa$ for the repeated index, with
+$m_\kappa=1+Q$, $Q=2^f$, $f\ge1$, and $m_i=1$ otherwise.
+Use the monomial map on all noncentral $Z$ variables in
+$w+D$ with three coordinates $C_{w,j}$.
+There is a section for the target
+\[
+              C_{w,\kappa}=R,\qquad C_{w,j}=1
+                      \quad(j\ne\kappa)
+\]
+given by powers of $R$ with exponents in $\Z[1/2]$.
+Here is a direct construction. The only sites used by
+$C_{w,\kappa}$ are the two offsets $b_i-b_\kappa$ for
+$i\ne\kappa$, each with exponent one up to a Frobenius
+power. If one is private to this equation, solve with
+that variable and set all other variables to one.
+
+For completeness, coincidences among the six nonzero
+ordered differences are of only two kinds. Reversing a
+pair gives a coincidence if its difference has order two.
+Otherwise the two pairs must involve three distinct
+indices, and their common index is a midpoint:
+$2b_i=b_j+b_k$. Thus the three residues are in arithmetic
+progression in $G$. Its step generates $G$, since all
+differences do. The two kinds cannot then coexist.
+With only an order-two coincidence at most one of the
+two offsets is shared. In a progression both can be shared
+only when $b_\kappa$ is the midpoint. In that case set one
+of the two variables at the single steps to $R$, adjusted
+for its Frobenius power, and the other to one. Solve the
+two endpoint equations using the private variables at
+the double steps in opposite directions. Their exponents
+are again one up to Frobenius powers because the two
+endpoints occur once.
+
+Fix this section in relative coordinates and multiply it
+by the reduced identity component of the kernel of the
+monomial map. With $R=R_{m_\kappa}(Z_w,W_w)$ this gives the
+claimed irreducible family. The same section at $W_w=0$
+uses $R=Z_w^{-Q}$ and gives the identity component of
+\eqref{eq:special}. Indeed after multiplication by the
+inverse section the special equations become the product
+of the free coordinate $Z_w$ and the unchanged kernel,
+up to Frobenius homeomorphisms. The section is regular on
+the indicated open after adjoining the necessary Frobenius
+roots, so the special family lies in the closure.
+
+All choices in both cases are in relative unwrapped
+coordinates and commute with squaring. They therefore
+respect the shift, proving the lemma.
+\end{proof}
+
+\section{No extra monomial equations}
+
+Let $T_\cA$ denote the specialization of all active sites in
+Lemma~\ref{lem:families}. A monomial is identically one there
+if and only if its exponent vector belongs to the rational
+span of the constraint vectors in~\eqref{eq:special}.
+This follows from Smith normal form after clearing all
+Frobenius roots, since the reduced identity component
+selects the identity root regardless of the multiplicities
+in a diagonal system.
+
+\begin{lemma}\label{lem:off}
+For $v\notin\cA$ none of the $M_{v,j}$ is identically one
+on $T_\cA$.
+\end{lemma}
+\begin{proof}
+For two residues use $a,m,l$ as in Lemma~\ref{lem:families}.
+At the three consecutive sites $w-a,w,w+a$ the exponents
+of the coordinates as rational multiples of the free
+character at $w$ are
+\[
+                    -(l-1)/m,\quad 1,\quad -(m-1)/l .
+\]
+This calculation uses unwrapped variables. A common wrap
+only rescales the exponents. For $M_{v,0}=Z_v^{m-1}Z_{v+a}^l$
+with $v=w-a$, the exponent is $(m+l-1)/m\ne0$.
+For $M_{v,1}=Z_{v-a}^m Z_v^{l-1}$ at $v=w+a$ it is
+$(m+l-1)/l\ne0$. These cover all instances within one window.
+For two consecutive entries in different windows they must be
+the right end of one and the left end of the other.
+Their characters are independent if both are nonconstant.
+The two conditions cannot both be constant since $m,l$
+are not both one. More explicitly, in the first test with
+$v$ the right end, its exponent contribution is nonzero
+if $m>1$, and the left end's contribution is nonzero if
+$l>1$. In the second test the right end contributes if
+$m>1$ and the left end if $l>1$. Free entries outside
+the windows give the assertion immediately unless the
+exponent of that entry is zero. For $m=1$ the only fixed
+entries are at right ends, and $M_{v,0}=Z_{v+a}^l$ could
+use such an entry only for active $v$. For $l=1$ the
+reversed argument applies.
+
+For three residues the support of a proposed character has
+pairwise differences in $D$, so it must lie in a single
+window $w+D$ if it is in the constraint span. Indeed meeting
+two windows would put active sites at a difference in $E$.
+Following~\cite{distinct}, map a coordinate basis vector at
+$0\le x<e$ to $2^{x/e}X^x$ in the real group algebra
+$\R[G]$. Put
+\[
+ \mu_i=2^{a_i/e},\qquad \lambda_i=m_i\mu_i,\qquad
+ P=\sum_i \lambda_i X^{b_i},\qquad
+ F_i=X^{-b_i}P-\mu_i .
+\]
+The subtracted weight is $\mu_i$ even at the repeated index,
+since only the lower occurrence is removed.
+Every wrap gives the corresponding power of two on the
+exponent. Membership would therefore give
+\begin{equation}\label{eq:member}
+               X^{v-w}F_j=\sum_i c_i F_i,\qquad c_i\in\R .
+\end{equation}
+
+Choose integer labels $\beta_0=0,\beta_1,\beta_2$ preserving
+all relations $\sum_{i=1}^2 r_i b_i=0$ with
+$\sum_i|r_i|\le8$. The space spanned by these relations
+has dimension at most one. Otherwise an independent pair
+has nonzero determinant of absolute value at most $64$
+by Hadamard's inequality, divisible by $e$ by the adjugate
+identity since the $b_i$ generate $G$. Choose the labels
+by clearing denominators on a generic rational vector of
+the common nullspace. Then at least two are distinct,
+and any repeated pair has difference in $G$ of order
+at most eight. Indeed its difference vector is proportional
+to a relation row whose entries have absolute value at most
+eight.
+
+\subsection*{Three labels}
+
+The label of a difference $b_i-b_j$ is $\beta_i-\beta_j$.
+That of $v-w\in D-D$ is given by the corresponding difference
+of labels. All are well defined by the relations of length
+at most eight. The same relations ensure that labels add in
+each product on the left of~\eqref{eq:member}.
+Projecting each basis element to the corresponding Laurent
+monomial gives
+\[
+      z^\eta f_j=\sum_i c_i f_i,\qquad
+      p=\sum_i\lambda_i z^{\beta_i},\qquad
+      f_i=z^{-\beta_i}p-\mu_i ,
+\]
+where $\eta$ is the label of $v-w$. The $f_i$ are independent,
+since $p$ is a nonunit and the labels are distinct.
+If $\eta=0$, equation~\eqref{eq:member} gives
+$X^{v-w}F_j=F_j$, forcing $v=w$ because the nonzero
+coefficients are distinct. Indeed each coefficient is a
+rational multiple of a different $2^{a_i/e}$, and the residues
+are distinct.
+
+Otherwise reduce modulo $p$. Then $p$ divides
+$z^{|\eta|}-c$ for a nonzero real $c$.
+Subtracting the minimum label put $p=A+Bz^h+Cz^l$
+with $0<h<l$. We must have $|\eta|>l$. Since the
+$f_i$ are supported in $[-l,l]$, the label of $j$ cannot
+be interior, nor can $j=\kappa$ since $f_\kappa$ has
+nonzero constant term. Reverse the labels using
+$z^l p(z^{-1})$ if necessary to put $j$ at the least
+label. The exponents $\eta+h,\eta+l$ must be in $[-l,l]$,
+so $|\eta|\le l+h$. The quotient by $p$ now has degree
+at most $h$ and its coefficients of degrees one through
+$h-1$ vanish. Hence it is a scalar multiple of $1-(B/A)z^h$.
+Cancellation at $l$ forces $l=2h$ and $AC=B^2$.
+But exactly one of $A,B,C$ includes the factor $1+Q$,
+and all the other factors are powers of two with rational
+exponents. Such an equality would make a positive power of
+the odd integer $1+Q>1$ a power of two, impossible.
+
+\subsection*{Two labels}
+
+The repeated pair generates by its difference a subgroup
+$H$ of size at most eight. The remaining residue is in a
+different coset since $G$ is generated by the three residues.
+Translate them all to place $b_j$ in $H$ without changing
+the weights or $F_i$. The other coset has representative
+$\xi$ generating $G/H$. Write $Y=X^\xi$ and
+$P=A+YB$ with $A,B\in\R[H]$, supported on one and two
+terms in some order. Each is a unit. In fact if $m=|H|$,
+evaluation at an $m$th root $\zeta$ of unity for the generator
+$e/m$ is a nonzero scalar times the value of a nonzero
+rational polynomial of degree less than $m$ at $2^{1/m}\zeta$.
+This follows by collecting the $a_i$ modulo $e/m$ on each
+coset and using the rational multipliers $m_i$.
+The value is nonzero by Eisenstein for $X^m-2$, and evaluation
+at all roots detects invertibility.
+
+Write $b_i=g_i$ on the first coset and $b_i=\xi+g_i$ on the
+second, with $g_i\in H$. By the $Y$ term of $F_j$ we have
+$X^{v-w}=X^zY^s$, $z\in H$, $s=0,-1,-2$, since the right
+side of~\eqref{eq:member} uses only powers $-1,0,1$ of $Y$,
+in distinct cosets. At $s=0$ comparison at $Y^{-1}$ removes
+all coefficients from the second coset by invertibility
+of $A$. Comparison at $Y$ leaves a single coefficient one
+by invertibility of $B$. Comparing the subtracted terms
+now forces $z=0$, a contradiction.
+
+For $s=-1,-2$, comparison at $Y$ removes the first coset.
+Write $T=\sum c_i X^{-g_i}$ and $c=\sum c_i\mu_i$ over the
+second. For $s=-1$, the two layers give
+\[
+          TA=X^{z-g_j}A-\mu_j X^z,\qquad
+          TB-c=X^{z-g_j}B .
+\]
+This forces $cA=-\mu_j X^z B$, impossible by the different
+support sizes. For $s=-2$ the absence of a $Y^{-2}$ term
+requires $A$ to have just one term. We get $TA=X^{z-g_j}B$
+and $TB=c$, forcing $cA=X^{z-g_j}B^2$. The right side has
+at least two terms by positivity. This proves the lemma.
+\end{proof}
+
+
+\section{Jacobian tests}
+
+A site $x$ has positive steps $b_i$ of costs $a_i$ for $i>0$.
+The steps generate $G$ because the $u_i$ do modulo $e$.
+Write
+\[
+                R_w=w-\cB,\qquad R=\bigcup_{w\in\cA}R_w .
+\]
+These are the rows meeting still active sites. We work at the
+generic point of $\Sfam_\cA$, or in the specialization from
+$\Sfam_{\cA\cup\{v\}}$ at which $W_v=0$, keeping $W_w\ne0$
+for $w\in\cA$. The two row blocks will use different columns.
+
+\subsection{Heights and derivatives}
+
+Start with nonnegative heights $p_0(x)\le a_i+p_0(x+b_i)$.
+Leave them unchanged off $R$. In $R$ put $p(x)$ equal to
+the minimum cost of a walk to a first exit $y$ plus $p_0(y)$.
+Each $R_w$ has at most three sites. At least one step has
+order greater than three by generation and the bounds on $e$,
+and no step goes directly between different $R_w$ by separation.
+Thus exit is possible in at most $t$ steps. The height inequalities
+for $p_0$ give $p\ge p_0$ by summation. The new heights satisfy
+the same inequalities by taking the first step, and by
+$p\ge p_0$ on targets of steps from outside $R$.
+Call an occurrence tight when $p(x)=a_i+p(x+b_i)$, including
+every central occurrence.
+
+For $0\le x<e$ put $s_x=\lfloor(x+p(x))/e\rfloor$. Substitute
+$Z_x=(Z'_x)^{2^{s_x}}$, $W_x=(W'_x)^{2^{s_x}}$
+and take the
+$2^{s_x}$-th root of row $x$ in~\eqref{eq:row}. Indeed if
+$x+a_i=y+ce$, $0\le y<e$, the new Frobenius exponent of the
+slot is $c+s_y-s_x\ge0$, so the equations are polynomial.
+These operations preserve underlying spaces up to universal
+homeomorphisms. Full row rank of the new Jacobian therefore
+suffices to give uniqueness of a geometric component at the
+original point.
+
+Retain the entries of the new Jacobian at tight occurrences,
+all with new Frobenius exponent zero. Each additional nonzero
+entry strictly increases the fractional part of $(x+p(x))/e$
+from row to column, whereas the retained entries preserve it.
+In any maximal minor with a matching using retained entries
+the sums of these fractional parts on rows and columns agree.
+Hence no term with a strict increase contributes. It suffices
+to prove rank on retained entries.
+
+On rows outside $R$ every $Z$ derivative vanishes and at a tight
+occurrence the $W$ derivative is
+\begin{equation}\label{eq:w}
+                       (1+M_{x+a_i,i})^{2^{-s_x}} .
+\end{equation}
+This follows from oddness of $m_i$. Higher occurrences at the
+same site have zero differential. On a row meeting $w\in\cA$,
+the $Z$ entry at every other tight occurrence is nonzero.
+Indeed the row factors as $A_{m_j}+B_{m_j}C_{w,j}$ in the
+lift of~\eqref{eq:active}. The coefficient $B_{m_j}$ is
+nonzero, as are all the $Z$ factors, and the other occurrence
+has odd exponent. The column of the active site itself will
+not be used.
+
+\subsection{The rows meeting active sites}
+
+Choose a minimum exit walk from $w$, where the terminal height
+is included, and let $y$ be its endpoint. It is tight throughout.
+On $R_w$ use the $Z$ columns
+\[
+                      (R_w\setminus\{w\})\cup\{y\}.
+\]
+Nonzero determinant terms correspond to tight paths from $w$
+to $y$ and central entries elsewhere, since positive tight
+steps strictly decrease height and cannot form a cycle.
+There is just one possible such path. For $t=2$ the single
+step leaves immediately. For $t=3$ the two steps leave
+immediately unless they are opposite, or one has order two.
+Opposite steps generate the circle individually, and the two
+possible exits by repeating one of them give distinct endpoints.
+For a step $q$ of order two and the other step $d$, the order
+of $d$ is at least $e/2$. Exits are by $d$ or $q,d$, again
+with distinct endpoints. A return to $w$ is never tight.
+This proves full rank on the $Z$ columns for $R$, using
+disjointness of the windows.
+
+At generic $\Sfam_\cA$ use $p_0=0$. Outside $R$ only the
+central $W$ entries are tight, and they are nonzero by
+specializing to $T_\cA$ and applying Lemma~\ref{lem:off}.
+Thus each such family lies in a unique geometric component
+$V_\cA$. At an intersection as above, the $W$ block on rows
+outside $R$ may similarly be tested at $T_{\cA\cup\{v\}}$.
+This suffices for its rank at the generic intersection since
+that torus lies in the closure by Lemma~\ref{lem:families}.
+The $Z$ block needs full rank only at the generic intersection.
+
+\subsection{A single shortest walk}
+
+Suppose a step $b$ of cost $c$ has the property that the only
+walk of cost at most $ic$ from zero to $ib$ is the walk with
+$i$ copies of this step, for $1\le i\le L$. Suppose $v\notin\cA$,
+the union with $v$ is separated, and the first $h>0$ with
+$r=v+hb\in R$ satisfies $h+t\le L$.
+Then
+\begin{equation}\label{eq:add}
+                       V_\cA=V_{\cA\cup\{v\}} .
+\end{equation}
+Indeed $r$ is not active, since otherwise $r-b$ belongs to
+$R$. Write $\delta(x)$ for the minimum cost from $v$.
+Use
+\[
+                    p_0(x)=\max(0,(h+t)c-\delta(x)).
+\]
+These heights satisfy the required inequalities. The walk
+from $v$ to $r$ and its continuation to a first exit from $R$
+within $t$ steps are tight for $p_0$ by the cost hypothesis.
+Thus $p(r)=p_0(r)$ and the walk to $r$ remains tight.
+
+Use the $W$ columns outside $R$ with $r$ replacing $v$.
+By the height decrease, a determinant term is a tight path
+from $v$ to $r$ and central entries elsewhere. Its cost
+$p(v)-p(r)=hc$ gives exactly the walk just exhibited.
+The derivatives~\eqref{eq:w} along it are nonzero by
+Lemma~\ref{lem:off} since no target is $v$ or active, and
+all the remaining central entries are nonzero as well.
+The transformed point belongs to just one component, proving
+\eqref{eq:add} by Lemma~\ref{lem:families}.
+
+
+\section{Cycles of comparisons}
+
+On sites declare $v\sim w$ if $V_{\{v\}}=V_{\{w\}}$.
+This equivalence is translation invariant by
+Lemma~\ref{lem:families} and the action of $\D$.
+For $t=2$ the single step $b_1$ generates $G$ and has the
+cost property through $L=e-1$. Take two sites differing
+by $3b_1$ or $4b_1$. In either direction the distance in
+steps is $k$ with $3\le k\le e-3$. These two sites are
+separated and the first contact has $h=k-1$.
+Equation~\eqref{eq:add} in both directions identifies the
+two singleton components. The two consecutive choices of
+distance give equivalence under translation by $b_1$,
+so all sites are equivalent.
+
+For the rest of the proof take $t=3$ and put
+\[
+                  J=73,\qquad K=3J+3=222 .
+\]
+We have $|E|\le37$, since
+\[
+ E\subseteq\{\,r b_1+s b_2:\max(|r|,|s|,|r+s|)\le3\,\}
+\]
+and there are $1+6(1+2+3)=37$ such pairs.
+Suppose one step $b$ has the cost property through $K$.
+Its order $L$ exceeds $K$ by considering the empty walk.
+By~\eqref{eq:add}, we may add a site $v$ to a separated
+family, preserving separation, if there is an already active
+site at
+\[
+                 v+kb+b_i,\qquad 1\le k\le3J,\quad 0\le i\le2 .
+\]
+Indeed the first contact occurs by $k$. Thus on any separated
+cyclic list with these successive displacements, all sites
+are equivalent. Start at any singleton and add predecessors
+one by one to identify its component with that of the entire
+list.
+
+Here is a selection argument refining~\cite[Lemma 3]{fixed}.
+In each coset of $\langle b\rangle$ use a circle of $L$
+positions in steps of $b$. From disjoint blocks of $J$
+consecutive positions we can select one point per block so
+the selection is separated. Process the blocks successively.
+For each of at most $36$ nonzero forbidden differences the
+translate of the current block meets at most two previous
+blocks of this length, ruling out at most two positions.
+Thus $J=2\cdot36+1$ suffices.
+
+On one circle write $L=fJ+r$, $0\le r<J$. Use just the
+first $f-1$ consecutive blocks, starting at zero. We can
+prescribe both zero and one as alternatives in the first
+block, making all later choices compatible with both.
+Indeed any interval of length $J$ containing both meets
+no other block, since at least $J$ positions at the end
+are unused. Thus the same bound of two forbidden positions
+per difference applies. Either choice gives a cyclic list
+of the required type, since the final gap is at most
+$2J+r+1\le3J$. There are at least two blocks and the lists
+share a point. Thus adjacent sites are equivalent and
+translation invariance gives equivalence throughout each
+coset.
+
+Let $b'$ be the other step and $g$ its order modulo
+$\langle b\rangle$. If $g>1$ choose
+\[
+                  gJ\le T<gJ+L,\qquad Tb=-gb' .
+\]
+Write $T$ as a sum of $g$ integers $T_s$, $0\le s<g$,
+differing by at most one. Then $J\le T_s\le L$, since
+$g\ge2$ and $L>3J$. In coset $s b'+\langle b\rangle$
+start at $s b'+(\sum_{i<s}T_i)b$ and take
+$\lfloor T_s/J\rfloor$ consecutive blocks.
+Make a separated selection from these disjoint blocks.
+Within each coset successive gaps use at most $2J-1$ copies
+of $b$, and between cosets the displacement is $b'+kb$
+with $1\le k\le3J-2$ since the unused remainder of $T_s$
+is less than $J$. The same holds for the final transition
+by the choice of $T$. This identifies adjacent cosets under
+$b'$, proving equivalence on all $G$.
+
+\section{Two steps of equal cost at one endpoint}
+
+Suppose both steps fail the cost property at $K$. Cancelling
+copies of the replaced step in each competing walk gives
+\[
+ \begin{aligned}
+  p b_1&=q b_2,&\qquad p a_1&\ge q a_2,\\
+  r b_2&=s b_1,&\qquad r a_2&\ge s a_1 ,
+ \end{aligned}
+\]
+where $1\le p,r\le K$ and $q,s\ge0$.
+As $b_1,b_2$ generate $G$, we have $e\mid pr-qs$, whereas
+$0\le pr-qs\le K^2<e$. Thus both cost comparisons are
+equalities and
+\[
+             a_1=hd,\qquad a_2=jd,\qquad
+               1\le h<j\le K,\qquad \gcd(h,j)=1
+\]
+for some $d$ coprime to $e$.
+
+Take two sites $v,w$ with $w-v=kd$ in $G$ for
+$k=\lfloor e/2\rfloor,\lfloor e/2\rfloor-1$ or their
+complements in $e$. We have
+\[
+           k\ge K^2+1\ge (j-1)h+2j,\qquad
+                      k+4j<e .
+\]
+Indeed $e>98\,571=2K^2+3$. Both circular distances exceed
+$3j$, so the sites are separated. The first positive integer
+$r$ with $v+rd\in R_w$ is $k-j$. Every integer at least
+$(j-1)h$ is a nonnegative sum of $h,j$ by taking up to $j-1$
+copies of $h$ to specify the residue modulo $j$. Thus $r-j$
+and all integers from $r$ through $r+3j$ are such sums.
+For each of these integers $s$, the minimum cost from $v$
+to $v+sd$ is $sd$, by the order $e$ of $d$.
+
+As before use minimum costs $\delta$ starting at $v$, setting
+\[
+                     p_0(x)=\max(0,(r+3j)d-\delta(x)).
+\]
+The height at $v+rd$ stays equal to $p_0$ by continuing in
+steps $hd$ through an exit within three steps. Thus all paths
+summing to $r$ in steps $h,j$ are tight, by the endpoint
+heights. These are precisely the paths that can occur in the
+$W$ minor with $v+rd$ replacing $v$. They stay outside $R_w$
+until the terminal site.
+
+\subsection{The path sum on the torus}
+
+Use unwrapped variables $X_s=Z_{v+sd}$ for $-j\le s\le k+j$.
+The sites are distinct. Put $\tau=a_\kappa/d\in\{0,h,j\}$
+and as before $m_\kappa=1+Q$, $Q$ a positive power of two
+greater than one. Define
+\[
+                 P_s=X_{s+h}X_{s+j}X_{s+\tau}^{\,Q}.
+\]
+On $T_{\{v,w\}}$ we have $P_0=1$ and $P_s\ne1$ for
+$0<s<r$ by Lemma~\ref{lem:off}. With $F_r=1$ define in
+descending order
+\begin{equation}\label{eq:rec}
+ (1+P_s)F_s=\sum_{\substack{i=h,j\\s+i\le r}}
+              (1+X_s P_s/X_{s+i})F_{s+i}\qquad (0<s<r).
+\end{equation}
+As in~\cite[Section 7]{fixed}, invertibility follows from
+\begin{equation}\label{eq:test}
+             (1+X_0/X_h)F_h+(1+X_0/X_j)F_j\ne0 .
+\end{equation}
+Indeed in the determinant expansion divide by the product of
+all the central entries except at $v$, which are nonzero.
+Each path contributes the forward entry at $v$ and the ratios
+of forward to central entries along its interior. Tightness
+ensures the relation $s_y+c=s_x$ for a step from $x$ to $y$
+wrapping by $ce$. Thus~\eqref{eq:w} along any path is
+computed on the unwrapped variables up to a single field
+automorphism determined by $v$. Summing these ratios gives
+precisely~\eqref{eq:test} after that automorphism, by
+\eqref{eq:rec}.
+
+In the projection on indices $0$ through $k+j$, the two
+source equations from~\eqref{eq:special} at steps $hd,jd$
+can be discarded, since their least indices $-h,-j$ are
+distinct and negative. This follows on the rational character
+span even for inseparable powers. Thus the only source
+condition is $P_0=1$. The three terminal conditions involve
+only indices at least $r$. In particular every $X_s$ with
+$h<s<r$ is transcendental over the later symbols. For $s=j$
+when $X_j$ occurs in $P_0$, this uses the presence of $X_h$
+with positive exponent, so that no relation on indices
+above $h$ can arise from $P_0=1$.
+
+If $F_s=0$ for $h<s<r$, differentiate~\eqref{eq:rec} in
+$X_s$ over the field of later symbols. The derivative of
+$P_s$ vanishes even for $\tau=0$ because $Q$ is even.
+The derivative and the original equation give
+\[
+           \sum_i F_{s+i}=0,\qquad
+           \sum_i F_{s+i}/X_{s+i}=0
+\]
+over all indicated successors. Thus every successor value
+vanishes. With two successors the earlier variable is
+transcendental over the later one, so the two are distinct.
+Since $r-j$ is a sum of steps, this propagation proves
+$F_j\ne0$.
+
+At the source there is a derivation sending $X_0$ to one
+and killing all later variables in the recurrence. For
+$\tau\ne0$ this follows from independence of $X_0$. For
+$\tau=0$ eliminate $X_h$ using
+\[
+                         X_h=1/(X_j X_0^Q).
+\]
+Differentiating in the free coordinate $X_0$ then kills
+$X_h$ too, since $Q$ is even. These derivations are taken
+on the projected function fields, before adjoining any
+further Frobenius roots. Also $X_h\ne X_j$. For $\tau=0$
+this follows from the independent coordinates $X_j,X_0$.
+For $\tau=h,j$ the single relation $P_0=1$ prescribes one
+as the inverse $(1+Q)$th power of the other free coordinate.
+Thus failure of~\eqref{eq:test} gives the two vanishing
+sums at zero and implies $F_j=0$, a contradiction.
+
+We obtain full rank at the generic intersection. Applying
+the comparison in both directions gives
+$V_{\{v\}}=V_{\{w\}}$. The two consecutive choices of
+distance imply equivalence under translation by $d$, which
+generates $G$.
+
+\begin{proof}[Conclusion for two and three residues]
+For both $t=2$ and $t=3$ above the stated bounds the singleton
+components all agree. Thus their common component is stable
+under $\D$. Some $Z$ coordinate lies outside the window of
+a singleton and is free there. By Lemma~\ref{lem:off},
+$1+M_{v,0}$ is generically nonzero for each inactive $v$
+on that singleton, using its specialization. Since
+$M_{v,0}=\prod_{i=1}^3 Z_{v+u_i}$, the shift now gives
+both nonvanishings of Proposition~\ref{prop:count} at every
+site on the component. The independent $Z_w,W_w$ at the
+active site exclude both trivial sections. The proposition
+therefore excludes APN, as required.
+\end{proof}
+
+\input{denominator}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{three}
+\emph{Three slopes and a fixed rational gap},
+companion draft in \path{quartic-three-slopes/}.
+\bibitem{fixed}
+\emph{Rational templates in weight four},
+companion draft in \path{quartic-fixed/}.
+\bibitem{distinct}
+\emph{Distinct residues in weight four},
+companion draft in \path{quartic-distinct/}.
+\bibitem{prog}
+\emph{Four-term progressions in binary APN powers},
+companion draft in \path{quartic-progressions/}.
+\end{thebibliography}
+\end{document}

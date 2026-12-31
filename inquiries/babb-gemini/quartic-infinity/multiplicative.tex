@@ -1,0 +1,135 @@
+\section{Multiplicative ratios}
+
+Use gaps $a,b,c$ and put $y_i=x_i C_i$ with $C_i\ne0$.
+Multiply the common-value row by $X_{i+a}X_{i+b}X_{i+c}$.
+The row becomes
+\begin{equation}\label{eq:mult}
+ 1+\prod_{d=a,b,c} C_{i+d}
+  +\sum_{d=a,b,c} P_{i,d}
+       \left(1+C_i\prod_{s\in\{a,b,c\}\setminus\{d\}}C_{i+s}\right)
+  +\text{remaining terms}=0 .
+\end{equation}
+Terms from degrees at most two in $x$ become multiples in
+the chart ring of some $X_{i+d}$ for $d=a,b,c$. For instance
+the term retaining the factors at $0$ and $a$ has monomial
+$P_{i,b}X_{i+c}$. These terms all vanish at the origin and
+on any single axis. The points over the origin are the labels
+$C$ satisfying
+\[
+                      \prod_{d=a,b,c} C_{i+d}=1
+                         \qquad(0\le i<e).
+\]
+This is the monomial system with exponent matrix $M$.
+It is finite since $\det M\ne0$, by the adjugate.
+Both trivial sections have the identity label at the origin
+since they give $C_i=1$ and $C_i=1+X_i$, respectively.
+
+\subsection{An integral completed local ring}
+
+\begin{lemma}\label{lem:unique}
+A label with $C_i\ne C_{i+a}$ at every site lies on a unique
+geometric component.
+\end{lemma}
+\begin{proof}
+Denote the chosen label by $C^*$ and write
+$C_i=C_i^*(1+z_i)$. Give $z_i$ the positive weight
+$\theta^i(1-\theta^{-a})$, with the base weights used above.
+On the completed local ring of the ambient chart at this point
+the associated graded ring for least weight is $B[z_0,\ldots,z_{e-1}]$.
+In row~\eqref{eq:mult} the terms of least weight are
+\begin{equation}\label{eq:initial}
+             z_{i+a}+(1+C_i^*/C_{i+a}^*)P_{i,a}.
+\end{equation}
+Indeed the first product contributes $z_{i+a}$ at weight
+$\theta^{i+a}-\theta^i$. Later occurrences have strictly
+larger weight, as do the other ratios and all the remaining
+terms.
+
+The initial forms~\eqref{eq:initial} are a regular sequence.
+They are monic powers of distinct variables plus base elements,
+and the quotient by them is free over $B$ on the monomials
+of degree in each variable less than its displayed power.
+This quotient is a domain. To see it, write $i+a=j_i+q_i e$
+with $0\le j_i<e$. Evaluate $z_{j_i}$ using the unique
+$2^{q_i}$th root of the indicated monomial times its nonzero
+coefficient in a purely inseparable extension of $K(X)$.
+The row vectors of $T^a-I$ are exactly the exponents of
+$P_{i,a}$, and this matrix is invertible modulo two.
+Thus all fractional exponent vectors
+\[
+       \sum_i 2^{-q_i} t_i\,
+                  \operatorname{row}_i(T^a-I),\qquad
+                          0\le t_i<2^{q_i},\quad t_i\in\Z ,
+\]
+are distinct modulo $\Z^e$. Indeed a difference integral
+would give coefficients integral at two by matrix inversion,
+hence integral as dyadic rationals, and then all zero.
+The corresponding monomials are independent over $K(X)$ by
+clearing denominators in a putative relation and grouping
+exponents modulo $\Z^e$. This proves injectivity on the
+free basis and hence the domain assertion.
+
+For completeness, these initial forms present the associated
+graded ring of the completed incidence as well. At each step
+the initial form of the next equation is a nonzero divisor
+modulo the preceding initial forms. Thus multiplication by
+this equation adds its weight exactly and multiplies initial
+forms, giving the indicated principal ideal on the graded
+ring. Passing to each successive quotient keeps the filtration
+separated since the weight filtration is equivalent to the
+maximal ideal filtration and ideals are closed in the complete
+Noetherian local ring. The possible weights are locally finite
+by positivity on a finite generator set. Induction proves the
+claim, and the graded domain gives an integral completed local
+ring. In particular the local incidence has a unique component.
+\end{proof}
+
+\subsection{Moving between labels}
+
+Fix $m>1$ dividing $\Delta$ and choose a primitive $m$th root
+of unity $\zeta\in K$. Write $h_i$ for column $i$ of $H_m$
+and
+\[
+ W=\operatorname{im} H_m\subset(\Z/m)^e,\qquad
+ \ell_{i,d}(v)=(T^dv-v)_i .
+\]
+Every vector $v\in W$ defines the label
+$C(v)_i=\zeta^{v_i}$ by $MH_m=0$ modulo $m$. Each column $h_i$
+is nonzero modulo each prime dividing $m$, since $H_m$ is
+nonzero modulo that prime, commutes with $T$ and $T$ cyclically
+permutes the coordinate axes.
+Under $D$ the label $C(v)$ goes to $C(Tv)$.
+
+\begin{lemma}\label{lem:move}
+Let $d$ be exposed in $a,b,c$, and let $v,v'\in W$ with
+$v'-v\in(\Z/m) h_i$ and both
+$\ell_{i,d}(v),\ell_{i,d}(v')$ nonzero.
+If the two labels have unique components, those components agree.
+\end{lemma}
+\begin{proof}
+Multiply $\Delta M^{-1}$ by a power of two $D_0$
+to clear its denominators. Its resulting column $w$
+at site $i$ satisfies $Mw=D_0\Delta\mathbf e_i$ over the integers
+and $w=D_0 h_i$ modulo $m$, with $\mathbf e_i$ the coordinate
+vector. On the axis in Lemma~\ref{lem:axis}, vary the ratios by
+\[
+                 C_j=\zeta^{v_j} z^{w_j},\qquad z\in K^*.
+\]
+Every row except $i$ remains satisfied. Taking $z=1$ and
+a suitable $m$th root of unity gives the two labels.
+The coefficient of $P_{i,d}$ at the first label is
+$1+C_i/C_{i+d}$, and likewise at the second, so both are
+nonzero. On the open where it is nonzero solve
+row~\eqref{eq:mult} for $P_{i,d}$. This gives an irreducible
+family through both points, proving the assertion.
+\end{proof}
+
+For the second test the entries of $h_0$ are successive
+multiples by $\lambda$. Each entry is a unit because the
+column is nonzero modulo each prime dividing $m$. Thus
+$h_0$ and $Th_0=\lambda h_0$ satisfy all the required
+inequalities at $a$ and $d$. Their difference is a multiple
+of $h_0$. By Lemmas~\ref{lem:unique} and~\ref{lem:move}
+their labels lie on the same component, stable under $D$.
+It is outside the two sections since the label is nonidentity.
+This proves the second test.

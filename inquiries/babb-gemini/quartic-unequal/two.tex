@@ -1,0 +1,196 @@
+\section{Order two}
+
+\subsection{A positive even twist}
+
+For a nonzero offset lifting from a quadratic subfield, the twist
+exponent will be even. The following form of the critical curve
+argument uses no parity hypothesis on the twist exponent.
+
+\begin{lemma}\label{lem:twist}
+Let $Q=2^a>M\ge4$. Then $W(2,a)$ satisfies the third component
+condition.
+\end{lemma}
+\begin{proof}
+We give the relevant part of~\cite{valuations} in our notation,
+to verify that the change of parity introduces no coincidences.
+Write $H=Q/M$, a power of two at least two. On a generic level
+$A=\alpha$ of $A(x,z)=E(x,z)$ consider $B(x,z)=E(z,x^Q)$.
+Work over an algebraic closure of $k(\alpha)$. The level has
+a geometrically integral smooth projective model and is smooth
+in the open $x,z\notin\{0,1,\infty\}$ by the generic level
+lemma of~\cite{valuations}, which depends only on $m,v$.
+The map $B$ on this curve is separable since the determinant
+$A_x B_z$ of the common-value map is generically nonzero.
+All points with an infinite coordinate are poles by the
+positive-sign boundary calculation in that paper. In detail,
+at $x=\infty$ the leading factor in $B$ can lose at most
+one order, since $z^v+(1+z)^v$ has simple roots, $z$ moves
+to first order in $1/x$ and the changes from $(1+1/x)^Q$
+start at order $Q$. At $z=\infty$ with finite $x$ one loses
+at most one order by the linear term of $(1+1/z)^m$.
+At double infinity the leading equation in $1/x,1/z$ is
+$1/x+1/z$ and the pole order is $Qv+m-1$. Finite binary
+coordinates give unramified points by $A_x B_z\ne0$ there.
+
+In the ratios $u=x/(1+x)$ and $z/(1+z)$ the two interior
+critical loci $A_x=0,\ B_z=0$ are parametrized respectively by
+\[
+             (w^v,w^{-M}),\qquad (w^{-M},w^{vQ}).
+\]
+Indeed the defining monomial equations are that the product
+with exponents $(M,v)$ or $(Hv,1)$ equals one. They are distinct
+because $M\ne Hv^2$ as $v$ is odd and greater than one.
+The second parametrization is birational in $T_0=w^M$.
+The corresponding image pairs are $(A_0,B_0)$ and
+$(B_0,A_0^Q)$, with
+\[
+ A_0=\frac{1}{(1+T_0^v)(1+T_0^{-1})^v},\quad
+ B_0=\frac{1+T_0^\delta}{(1+T_0^v)^{Hv}(1+T_0^{-1})^m},
+ \qquad\delta=Hv^2-m .
+\]
+Since $\delta$ is odd, logarithmic differentiation shows
+$B_0'(T_0)\ne0$ unless $\delta=-1$, already ruled out.
+The second coordinates have respectively nonzero and zero
+differential on the image normalizations, since $B_0$ has
+nonzero differential on the parameter line. In particular the
+parameter field is separable over each image function field. Thus a branch value from the second
+locus on a transcendental level has competitors only on the
+same locus. These branch values are transcendental since
+$A_0$ is nonconstant.
+
+At a point on that locus use $l=\Delta z/(1+z)$ as parameter
+since $A_x\ne0$. Put $U=u^Q$ with $u=w^v$ from the first
+parametrization. After dividing by $(x+1)^{Qv}(z+1)^m$ at the
+point the expansion of $B$ begins
+\[
+ 1+U+(1+U^{1-M})l^M+(1+U^{-M})l^{M+1},
+\]
+since $Q>M+1$. Both coefficients are nonzero, giving index
+and different exponent $M$. Write $c,d$ for the corresponding
+coefficients before division. Then
+\[
+ \frac{c^{M+1}}{d^M B}=
+ \left(\frac{u(1+u^{M-1})^{M+1}}{(1+u)^{M^2+1}}\right)^Q
+ =: K_M(u)^Q .
+\]
+We use the local inertia and orbit criterion of~\cite{valuations}.
+Its hypothesis for $M\ge4$ is that a chosen branch and its
+translate by $(1,1)$ are the only branches with their nontrivial
+quadratic characters after the tame base change of order $M-1$.
+At a fixed branch value this amounts to uniqueness of the triple
+$(A_0,B_0,K_M(u))$ up to simultaneous inversion of the ratios.
+Indeed the tame change gives additive groups of order $M$
+with characters indexed by the $(M-1)$st roots of $c^{M+1}/d^M$.
+Distinct such invariants give disjoint character sets.
+The conclusion is a monodromy orbit of ordered sheets in
+different translation pairs, preserved by the normalizers
+induced by $T,F$. This is precisely a dominant component
+of the full common-value incidence off both planes, stable
+under the two operations. These lemmas use the local expansion
+and sheet action only. Here $T(x,z)=(z,x^Q)$ normalizes the
+action because its square is the $Q$th power map and the map
+commutes with the common-value map and with translation.
+
+For clarity we supply the separation argument. The map
+$\xi\mapsto K_M(\xi^m)$ has poles precisely on $\mu_m$,
+of order $M(M-1)$, and zeros on
+$\PP^1(\F_{M^2})\setminus\mu_m$, each of order $m$.
+The transformation $y\mapsto(y+\lambda)/(y+\lambda^M)$
+for $\lambda\in\F_{M^2}\setminus\F_M$ takes $\PP^1(\F_M)$
+onto $\mu_m$. The resulting conjugate of
+$\operatorname{PGL}_2(\F_M)$ preserves the divisor and hence
+scales the function. It acts trivially on the function, since
+translations and maps $y\mapsto c/y$ generate the original
+group and are involutions or the identity. Its order
+$mM(M-1)$ equals the degree, so every generic fiber is a
+single orbit.
+
+Let $g=\gcd(m,v)$, $w=y^{m/g}$, $\xi=y^{v/g}$, so
+$u=\xi^m$. For a competing parameter use primed symbols.
+By this group calculation $\xi'$ is a M\"obius function of
+$\xi$, so $u'\in k(y)$. The second ratio $Z'=(w')^{-M}$
+is then in $k(y)$ too. Indeed $(Z')^v=(u')^{-M}$ by
+criticality and $(1+Z')^v=(1+u')^{-M}/A_0$. The two powers
+determine $Z'$ uniquely, since any other value would differ
+by a constant root of unity both before and after adding one.
+As $Z'$ is transcendental the two multipliers must equal one,
+and the extension is separable since $v$ is odd.
+Using $\gcd(M,v)=1$ recovers $w'$, and $\gcd(m/g,v/g)=1$
+recovers $y'$ rationally. By symmetry $y'$ is a M\"obius
+function of $y$. As $A_0$ has zeros only at $0,\infty$,
+this function is a scaling or a scaled inversion. The same
+is true of $\xi'$ in $\xi$, with multiplier in $\mu_m$
+by preservation of the pole set. Hence $u'=u$ or $1/u$.
+The other ratio is uniquely determined as before, giving
+exactly translation equivalence. This proves the hypothesis
+of the criterion.
+\end{proof}
+
+\subsection{Zero offset}
+
+Suppose $n=2h>36C$ and $t=h$ with $0\in\mathcal E_{r,s}$.
+The restriction to $\F_4$ forces $3\mid m+2^h v$ since
+the other two nonzero residues give linear powers there.
+Thus $r,s$ cannot have opposite parities. By the table, after
+swapping if necessary we have $r=1$ and $s\ge3$ odd.
+
+Write $\bar x=x^{2^h}$ on the quadratic extension.
+Define
+\[
+                    f(u)=u\sum_{i=1}^{s-1}u^{2^i}.
+\]
+We claim that there are distinct $u,u'$ of absolute trace
+one in $\F_{2^h}$ with $f(u)=f(u')$.
+The divided difference $(f(U)+f(U'))/(U+U')$ has a smooth
+$\F_2$ point at $(1,1)$, since $s$ is odd and
+$f(1+z)=z^2+z^3+O(z^4)$. Its linear term there is the
+sum of the two increments. Thus the unique geometric factor
+through that point is defined over $\F_2$. It differs from
+the diagonal since $f'$ is nonzero.
+
+The top homogeneous form of the divided difference is
+\[
+              \frac{U^{d+1}+(U')^{d+1}}{U+U'},\qquad
+                       d=2^{s-1}.
+\]
+Its factors are distinct since $d+1$ is odd, and each ratio
+$U/U'$ there is nonzero, finite and different from one.
+Consequently on the normalization of the chosen projective
+factor the three functions $U,U',U+U'$ have simple poles
+at every point above infinity, by transverse intersection
+with that line. Such a point exists by positive degree.
+
+Choose $\eta\in\F_{2^h}$ of absolute trace one.
+The substitutions
+\[
+              U=z^2+z+\eta,\qquad U'=(z')^2+z'+\eta
+\]
+therefore give a geometrically integral affine plane curve.
+Indeed the two Artin--Schreier classes over the geometric
+function field are independent since each nonzero binary
+combination has a simple pole. The degree-four free algebra
+on the affine factor embeds in this generic field. Its plane
+degree is at most $2d$, since we substituted into a factor
+of degree at most $d$.
+The three lines at infinity and $z+z'=0,1$ are not components.
+Thus the normalization has at least
+\[
+     2^h+1-(2d-1)(2d-2)2^{h/2}-6d>0
+\]
+rational points outside them by Hasse--Weil, since
+$h>18C$ and $d=2^{s-1}$. This proves the claim without
+a tame ramification assumption.
+
+Choose $\tau\ne0,1$ in the subfield with
+$\tau^2+\tau=u+u'$, possible by the trace condition.
+Put $T_0=1/\tau$, and choose $Z$ with $Z^2+Z=u$.
+Then $\bar Z=Z+1$. For $x=T_0 Z$ we have $\bar x=x+T_0$.
+As $x\bar x=T_0^2 u$, direct multiplication gives
+\[
+ f_t(x)+f_t(\bar x)
+  =T_0^{4+V}u (Z^2+Z^V)=T_0^{4+V} f(u).
+\]
+Replacing $x$ by $x+1$ replaces $Z$ by $Z+\tau$ and $u$
+by $u'$. The two traces agree, so the derivative at $x$
+equals that at $\bar x$, contrary to APN since
+$T_0\notin\{0,1\}$.

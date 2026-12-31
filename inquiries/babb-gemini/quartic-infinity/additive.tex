@@ -1,0 +1,125 @@
+\section{Additive differences}
+
+Use the first gap list in Theorem~\ref{thm:main}, consisting
+of $\sigma-\rho$ for $\rho=0,a$ and $\sigma=b,c$.
+Set $y=x+U$ and multiply the common-value row $i$ by
+$X_{i+b}X_{i+c}$. This construction extends the use of a
+chart at double infinity in~\cite[Section 9]{valuations}.
+
+In $L_i(x)+L_i(x+U)$ the terms of degree two in the four
+occurrences of $x$ are
+\[
+    \sum_{\{k,l\}\subset I} x_{i+k}x_{i+l}
+                \sum_{s\in I\setminus\{k,l\}}U_{i+s}.
+\]
+This follows by expanding the four cubic terms after
+cancellation of the degree-four monomial. The expression
+is valid also for different powers of one coordinate.
+Thus the normalized row is
+\begin{equation}\label{eq:add}
+ U_i+U_{i+a}+
+ \sum_{\rho=0,a\,;\,\sigma=b,c}
+ \frac{X_{i+\sigma}}{X_{i+\rho}}
+     (U_{i+a-\rho}+U_{i+\sigma})
+   +\text{remaining terms}=0 .
+\end{equation}
+The remaining quadratic term uses the product of a ratio
+from $0$ to $b$ and one from $a$ to $c$.
+The terms from degree at most one each have a factor
+$X_{i+b}$ or $X_{i+c}$ after expressing their coefficients
+in $B$. All these terms vanish at the origin and on a
+chosen axis for an exposed gap. In particular the two ratios
+in the remaining quadratic term cannot both be supported
+on that axis, since the exposed gap occurs just once.
+
+Over the origin the equations give
+\[
+                      U_i=U_{i+a}\qquad(0\le i<e).
+\]
+At every solution the Jacobian in $U$ is triangular with
+unit diagonal, since a wrapped term is a square.
+The completed local ring of the incidence is therefore the
+completed local ring of the base by formal implicit solution,
+so is a domain. This proves uniqueness of the component at
+each such point.
+
+Put $g=\gcd(a,e)$, $m=e/g$, $d_0=a/g$ and $q_0=2^{d_0}$.
+A point over the origin assigns a color in $\F_{q_0}$ to
+each cycle of the step $a$ on $\Z/e$. There are $g$ cycles,
+indexed by residues modulo $g$. In fact extension by
+$U_{i+e}=U_i^2$ and $U_{i+a}=U_i$ shows
+$U_i=U_{i+ma}=U_i^{q_0}$. Conversely a chosen value in this
+field at one site extends uniquely to all entries of its
+cycle by powers of Frobenius, since $\gcd(d_0,m)=1$.
+Use unique inverse Frobenius powers on geometric points.
+
+Choose an exposed gap $\sigma-\rho$ in that array with
+$a\nmid\sigma$. Call a coloring admissible in this proof
+when
+\begin{equation}\label{eq:colors}
+                         U_i\ne U_{i+\sigma}\quad\text{for all }i.
+\end{equation}
+This is invariant under $D$. We claim that any two such
+colorings differing only on one cycle lie on the same component.
+Choose a row $i$ of that cycle and take the axis for the
+ratio $X_{i+\sigma}/X_{i+\rho}$. All other rows remain
+$U_j=U_{j+a}$. Indeed the chosen gap occurs once and the
+starting site $i+\rho$ specifies $i$ modulo $e$.
+The surviving ratio is a power of two of the axis coordinate,
+allowing for the wrap.
+
+Keep the other colors fixed. The remaining equations on the
+chosen cycle, except row $i$, form a chain with one free
+parameter. Explicitly, take $U_i=t$. Then
+$U_{i+ka}=t^{q_0}$ for $1\le k\le m$ in the lifted entries,
+and recover the actual list entries by inverse powers of
+Frobenius. This gives an irreducible reduced curve before
+adjoining the axis coordinate, since one further common
+power substitution for $t$ clears all inverse Frobenius powers.
+Restrict to $U_{i+a-\rho}+U_{i+\sigma}\ne0$, which holds
+at both chosen points by~\eqref{eq:colors}.
+Now row~\eqref{eq:add} solves for the indicated power of the
+axis coordinate. This still gives an irreducible curve,
+as adjoining a pure Frobenius root preserves irreducibility.
+Both points occur on it at axis coordinate zero, proving
+the claim.
+
+It remains to check that the colorings in~\eqref{eq:colors}
+exist and are connected by these changes. The conditions
+on one residue modulo $g$ are all equivalent by the two
+extension rules. If $g\mid\sigma$ each condition is on
+one color alone. It excludes the fixed field of a nonidentity
+Frobenius power. Indeed write $\sigma=la+ve$ with integers
+$l,v$. Then $d_0\nmid v$ since $a\nmid\sigma$ and
+$\gcd(d_0,m)=1$. This proves existence and connectivity
+by independent choices.
+
+Otherwise use the arrows $j\to j+\sigma$ on $\Z/g$.
+Each arrow forbids equality after a specified permutation
+of the colors, a Frobenius power, and each vertex has two
+incident arrows counted with multiplicity.
+Greedy coloring works with $q_0\ge4$. Connectivity follows
+by induction on vertices for any graph with these constraints
+and at most two incident arrows at each vertex. Temporarily
+delete a vertex and join the restricted colorings by induction.
+Before each step choose a color there compatible with its
+neighbors both before and after the step. At most three
+colors are forbidden if there is one arrow to the changing
+neighbor. With two parallel arrows there can be four forbidden
+colors, a case treated next. At the end set the deleted color
+to its target.
+
+For a two-vertex cycle with parallel constraints the permitted
+ordered pairs form the edges of a bipartite graph on two
+copies of the palette. Every degree is at least $q_0-2$.
+Both permutations fix zero, so the left zero connects to all
+nonzero right vertices, and the right zero to all nonzero left
+vertices. There is also an edge with both entries nonzero since
+$q_0\ge4$. Thus this graph is connected, which joins its
+edges by changes of one entry at a time. Such a cycle is a
+whole connected component of the constraint graph, so one
+can treat it separately before the induction.
+
+Thus all the admissible colorings lie on one component,
+preserved by $D$. They exclude the sections $U=0,\one$.
+The incidence estimate proves the first test.

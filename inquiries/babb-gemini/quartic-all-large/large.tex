@@ -1,0 +1,401 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Weight four in all sufficiently large degrees}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Weight four in all sufficiently large degrees}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Weight four in all sufficiently large degrees\par}
+\vspace{5pt}
+{\large\color{teal} Prime-index lifts, cyclic carries and an absolute cutoff\par}
+\vspace{7pt}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathcal C}
+\newcommand{\W}{\mathcal W}
+\newcommand{\G}{\mathcal G}
+The classification of binary APN powers of weight four is
+proved here for all sufficiently large dimensions. The proof
+covers even dimensions and arbitrary prime powers. It uses
+the earlier classification for short coprime compressions
+and a series of results on lifts. The point of this paper
+is to account for every remaining support without requiring
+the conjecture in the proper subfields.
+
+\section{Result}
+
+For a four-element subset $S\subset\Z/n$, write
+$d_S=\sum_{i\in S}2^i$ using representatives $0\le i<n$.
+We say $S$ is APN if $x\mapsto x^{d_S}$ on $\F_{2^n}$ is
+almost perfect nonlinear. Scaling reduces this condition
+to injectivity of $x^{d_S}+(1+x)^{d_S}$ on the unordered
+pairs $\{x,1+x\}$. Translation of the support is a
+Frobenius on the output and preserves APN.
+
+\begin{theorem}\label{thm:large}
+For every $n\ge250\,000\,000\,000$, a four-element support
+in $\Z/n$ is APN if and only if
+\[
+                  3\nmid n
+      \quad\text{and}\quad S\text{ is a translate of }
+                  \K_n=\{0,3,4,5\}.
+\]
+\end{theorem}
+
+Write $\C(n)$ for the conclusion at an individual degree
+$n\ge14$. The theorem gives an unconditional range. We
+have not checked every smaller degree. As a separate
+consequence we give a finite reduction far below the bound
+in~\cite{decision}. The size of the remaining test still
+precludes direct enumeration with the present methods.
+
+The exponent of $\K_n$ is $57=2^6-2^3+1$, which is APN
+when $\gcd(3,n)=1$ by the Kasami theorem~\cite{kasami}.
+For $3\mid n$, restriction of this power to $\F_8$ is
+the identity since $57\equiv1\bmod7$. Its derivative is
+constant there. Thus any failure of $\C(n)$ must have a
+support outside the displayed orbit.
+
+\section{Passing to one prime index}
+
+At any divisor $m$ of the degree, restrict the power to
+$\F_{2^m}$. All collisions there persist upstairs. The
+restriction first reduces the four labels modulo $m$,
+keeping their multiplicities. Then a pair of equal labels
+can be replaced by their common successor modulo $m$.
+This operation preserves the power since it preserves the
+exponent modulo $2^m-1$ and the exponents stay positive.
+Continue until all labels are distinct. We call this
+operation carrying.
+
+We use the following consequence of the compression theorem.
+\begin{lemma}\label{lem:index}
+If $\C(n)$ fails at $n\ge250\,000\,000\,000$, then for some
+odd prime $p\le127$ and some
+$m\ge1\,920\,000\,000$ with $pm\mid n$, there is an APN
+support $S$ of size four in degree $pm$ outside the orbit
+of $\K_{pm}$ such that its restriction to degree $m$ has
+one of the following forms.
+\begin{enumerate}
+\item Four distinct positions giving a translate of $\K_m$.
+\item Three positions after carrying.
+\item Two positions after carrying.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Apply~\cite[Proposition 4, third choice]{classification}
+with $P=131$ and $n_0=234\,984$ to a counterexample.
+That proposition imposes no restriction on the prime
+divisors of $n$. It gives a divisor $h$ with $1<h<131$
+such that at degree $r=n/h$ the restriction either has
+a tie among the labels or is a Kasami translate.
+The proof uses a nonzero short multiplier $b$ with
+$|b|<131$ and $h=\gcd(n,b)$. Only after dividing by
+$h$ is the multiplier inverted, in degree $r$.
+
+Factor $h$ into primes with multiplicities. Starting at
+$r$, multiply by one prime at a time until the degree
+is $n$. At every level restrict the four original labels
+and carry. Every resulting power is APN. Take the first
+level $pm$ at which the labels are distinct and outside
+the Kasami orbit. It is above $r$, and the preceding
+level $m$ satisfies
+\[
+        m\ge r\ge n/130>1\,920\,000\,000 .
+\]
+The preceding restriction cannot have weight one, since
+a Frobenius has constant derivative. This gives the three
+listed alternatives. The quadratic lift
+theorem~\cite[Theorem 1]{quadratic} rules out $p=2$,
+both for a tie and for the Kasami orbit below.
+The largest prime at most $130$ is $127$.
+\end{proof}
+
+\section{Restrictions of weight four and three}
+
+In the rest of the proof take $S,p,m$ as in
+Lemma~\ref{lem:index}. A translation below can be
+lifted to an arbitrary translation above.
+With four distinct labels below, first translate and
+choose the lift of zero as zero. Then
+\[
+             S=\{0,3+Am,4+Bm,5+Cm\}
+\]
+with at least one of $A,B,C$ nonzero modulo $p$.
+This contradicts~\cite[Theorem 1]{lifts} since $m\ge24p$.
+
+If three positions remain, exactly one carry occurred.
+By the all-degree weight-three theorem~\cite[Theorem 1]{cubic},
+$m$ is odd and, up to translation, the result is
+\[
+          K=\{0,2,3\},\qquad
+          \text{or}\qquad W=\{0,1,b\},\quad b=(m-1)/2 .
+\]
+Reverse the carry by splitting one bit at $j$ into two
+copies at $j-1$. This includes triples at a single
+residue when the predecessor was already occupied.
+Here is the full list up to translation. The third
+column retains multiplicities.
+\[
+\begin{array}{ccllr}
+\toprule
+ & j & \text{residues modulo }m &\text{exclusion}&
+                                  \text{sufficient size}\\
+\midrule
+ K&0&(0,0,3,4)&\text{\cite[Cor.~6]{pairs}}&m>39p\\
+ K&2&(0,1,1,3)&\text{\cite[Thm.~1]{split}}&m\ge15p\\
+ K&3&(0,2,2,2)&\text{\cite[Thm.~3]{split}}&m\ge15p\\
+ W&0&(0,0,b+1,2)&\text{\cite[Cor.~6]{pairs}}&m>58p\\
+ W&1&(0,0,0,b)&\text{\cite[Thm.~1]{welch}}&m\ge33p\\
+ W&b&(0,0,b+2,b+3)&\text{\cite[Cor.~6]{pairs}}&m>63p\\
+\bottomrule
+\end{array}
+\]
+In applying each theorem, equal residues have distinct
+lift indices modulo $p$ since all four original labels
+are distinct modulo $pm$. Differences of these lift indices
+are therefore units, as $p$ is prime. The Welch theorem
+requires $p\le151$, which holds. Every size condition
+is satisfied, independently of $\gcd(p,m)$.
+
+\section{Restrictions of weight two}
+
+Here exactly two carries occurred. Put one of the two
+labels used in the first carry at zero. Its mate is
+$Am$ with $A\ne0\bmod p$. The next carry either uses
+two of the other original labels or it uses the new
+position one and another occurrence of one. Thus the
+original support has one of the forms
+\[
+          \{0,Am,t,t+Bm\},\qquad
+          \{0,Am,1+Bm,t\}.
+\]
+In the first, $B\ne0\bmod p$. This list also handles
+four coincident residues (which in fact give weight one)
+and three labels at zero with one at one.
+
+By~\cite[Theorem 1]{approx} the first case is impossible.
+In the second we have
+\[
+             g=m/\gcd(m,t)\le5p,\qquad M=m/g.
+\]
+Write $t=kM$ with $\gcd(k,g)=1$, taking a representative
+of $t$ modulo $pm$. This gives
+\begin{equation}\label{eq:torsion}
+     S=\{0,AgM,kM,1+BgM\}\subset\Z/(pgM).
+\end{equation}
+For each $N\mid pg$ we can restrict to the field of
+degree $NM$. In particular
+\begin{equation}\label{eq:size}
+        M\ge\frac{1\,920\,000\,000}{5\cdot127}
+                >8(5\cdot127^2)\ge8pg.
+\end{equation}
+Our remaining steps use only these restrictions.
+
+\subsection{What the three-position results give}
+
+Use labels $(0,a,b;c)$ modulo $N$ for a support
+$\{0,aM,bM,1+cM\}$ in degree $NM$, with $0,a,b$ distinct.
+We record the joint consequence of~\cite[Theorem 1]{sites}
+and~\cite[Theorem 1]{small} for $M>8N$. Each of the
+following fails APN, including all simultaneous affine
+relabelings of the indices by a unit slope and any reordering
+of the first three labels.
+\begin{enumerate}
+\item Every choice for an odd prime $N\le151$.
+\item For $N=p^2$ with odd prime $p\le151$, or $N=p^3$
+with $p=3,5$, the labels
+$(0,1,B'N/p;C'N/p)$ with $B'\ne0\bmod p$.
+\item For $N=uv$ with odd primes $u<v$, $u\le151$ and
+$v\le\max(151,5u)$, the labels $(0,u,v;0)$.
+\end{enumerate}
+Indeed the small-index theorem treats the $17$ omitted
+orbits in the other theorem and the norm case at index three.
+The relabeling is justified there by transport of an
+invariant geometric component, or by the norm identity.
+One need not assume arbitrary permutations of positions
+preserve the APN property.
+
+\subsection{Order divisible by the extension index}
+
+Let $p^\alpha$ be the exact $p$-part of $g$ with $\alpha\ge1$.
+Take $N=p^{\alpha+1}$. From $g\le5p$ one has $\alpha=1$
+or $\alpha=2$ with $p=3,5$. Since $\gcd(k,g)=1$, $k$
+is a unit modulo $N$. The other two coefficients $Ag,Bg$
+are multiples of $N/p$, and $Ag$ is nonzero modulo $N$.
+Thus reducing~\eqref{eq:torsion} and scaling the labels
+by $k^{-1}$ gives exactly case two. This contradicts APN.
+
+\subsection{Order coprime to the extension index}
+
+First take $N=p$. The low labels $0,Ag$ are different
+modulo $p$. If $k$ gives a third distinct residue, case
+one applies. Thus $k\equiv0$ or $Ag\bmod p$. In the
+second situation translate~\eqref{eq:torsion} by $-AgM$.
+This replaces $A,k,B$ by $-A,k-Ag,B-A$, preserving
+$\gcd(k,g)=1$ and giving the first situation.
+We can therefore assume $p\mid k$.
+
+In degree $pM$ we now have two zeros. Carrying gives
+the positions
+\[
+                         1,\quad AgM,\quad 1+BgM .
+\]
+If $p\nmid B$ these are distinct. They cannot give
+an APN power. For even $pM$ this follows from the
+weight-three theorem. For odd $pM$ both possible
+weight-three supports have three distinct residues
+modulo $M$. Indeed the third position $(pM-1)/2$
+of the Welch support reduces to $(M-1)/2$ since $p$
+is odd, and $M\ge5$. Here the two positions congruent
+to one prevent this. Thus $p\mid B$, which eliminates
+$BgM$ modulo $pgM$.
+
+We have $g>1$, since otherwise $p\mid k$ would violate
+distinctness in~\eqref{eq:torsion}. Take any prime $q\mid g$.
+In degree $pqM$ the low labels $0,Ag,k$ are distinct.
+In fact $Ag$ has order $p$ and $k$ has order $q$ modulo
+$pq$, by $p\nmid Ag$, $p\mid k$ and $q\nmid k$.
+The fourth label is distinguished and zero.
+If $q=2$, these four positions are distinct modulo
+$2pM$ with a tie modulo $pM$. The quadratic lift theorem
+excludes this since $pM\ge14$.
+
+Suppose $q$ is odd. A unit modulo $pq$ sends $Ag$ to
+$q$ and $k$ to $p$ simultaneously. Choose it congruent
+to $(Ag/q)^{-1}$ modulo $p$ and $(k/p)^{-1}$ modulo $q$.
+These inverses exist and the Chinese remainder theorem
+applies to $p,q$ without any condition on $M$.
+If $p<q$, then $q\le g\le5p$. If $q<p$, then $p\le127$.
+Thus the two primes in increasing order satisfy the
+bounds of case three, which again gives a contradiction.
+This exhausts the possibilities for $g$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:large}]
+A failure of $\C(n)$ in the stated range gives an APN
+support by Lemma~\ref{lem:index}. Section~3 excludes
+the first two alternatives, and Section~4 the third.
+The two directions for $\K_n$ were checked in Section~1.
+\end{proof}
+
+\section{A finite remainder}
+
+\begin{corollary}\label{cor:check}
+For the classification in all degrees $n\ge14$, it suffices
+to verify $\C(n)$ in the following finite ranges.
+\begin{enumerate}
+\item Primes $55\le n<7687$.
+\item Odd composites $55\le n<250\,000\,000\,000$
+outside the ranges of~\cite[Theorem 1]{classification}.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:large} and the cited classification
+for degrees covered by them. Odd degrees below $55$ and the
+reduction from arbitrary degrees to odd degrees are supplied
+by~\cite[Corollary 2]{quadratic}.
+\end{proof}
+
+No exhaustive check of these ranges is asserted. The
+accompanying verification checks the arithmetic and label
+reductions used here. The cited geometric and computational
+results have separate proofs and certificates. The
+reproduction guide includes an audit of the companion
+calculations.
+
+\section{Checking the reduction}
+
+The lattice volume used for $P=131$ comes from the row
+$1/t=1804$ in~\cite{count}, used in~\cite{classification}.
+For clarity, with $A=24.8071$ and $L=4.0032$, the strict
+volume comparison reduces to
+\[
+  x\bigl(1-(1-131A/x)^4\bigr)>8A L^3,\qquad x=234\,984 .
+\]
+The accompanying \path{verify.py} checks the inequality and
+the two power comparisons underlying that row by exact
+arithmetic. It verifies the six reverse splittings symbolically,
+using integer pairs to encode twice a position modulo twice
+the base degree.
+
+The same program takes all $8\,590$ orders $1\le g\le5p$
+for the $30$ odd primes up to $127$. In the prime-power case
+the effect of scaling $Ag,Bg$ depends only on the residue
+of the unit modulo $p$. In the coprime case we separately
+check the two possible coincidences modulo $p$ and the
+normalization for $1\,668$ ordered prime pairs $(p,q)$.
+For each pair the verifier takes every nonzero multiple
+of $q$ and every nonzero multiple of $p$ modulo $pq$.
+It checks $26\,618\,744$ simultaneous changes of labels.
+These checks supplement the arguments in Sections 2--4.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{kasami}
+C. Carlet, K. H. Kim and S. Mesnager,
+\href{https://arxiv.org/abs/2002.00050}{A direct proof of APN-ness
+of the Kasami functions}, arXiv:2002.00050 (2020).
+\bibitem{cubic}
+F. Slaughter, \emph{Weight-three APN powers},
+\path{cubic-classification/classification.tex}.
+\bibitem{quadratic}
+\emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/}.
+\bibitem{decision}
+\emph{A finite test for weight four},
+\path{quartic-decision/}.
+\bibitem{count}
+\emph{Counting on a derivative fiber square},
+\path{quartic-count/}.
+\bibitem{classification}
+\emph{Weight four in large prime degrees},
+\path{quartic-classification/}.
+\bibitem{lifts}
+\emph{Lifts of the Kasami support 57},
+\path{quartic-kasami-lifts/}.
+\bibitem{pairs}
+\emph{Paired positions over a subfield},
+\path{quartic-lift-pairs/}.
+\bibitem{split}
+\emph{Splitting a Kasami bit},
+\path{quartic-split-lifts/}.
+\bibitem{welch}
+\emph{Splitting the middle Welch bit},
+\path{quartic-welch-split/}.
+\bibitem{approx}
+\emph{Short relations for a lift of a Gold power},
+\path{quartic-approximation/}.
+\bibitem{sites}
+\emph{Three coincident positions over a subfield},
+\path{quartic-triple-rise/}.
+\bibitem{small}
+\emph{Three coinciding positions},
+\path{quartic-lift-triples/}.
+\end{thebibliography}
+\end{document}

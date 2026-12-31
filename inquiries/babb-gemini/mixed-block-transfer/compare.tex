@@ -1,0 +1,191 @@
+\section{The comparison}
+
+Let $p_i$, $0\le i<j$, be the successive target values
+on the increasing edges, reciprocated in reverse order.
+The other prescribed targets are parameters.
+Use $\varepsilon=1$ forward and $-1$ in reverse.
+Write
+\[
+ S_i=C^iD^{j-i}\quad(0\le i\le j),\qquad S_{j+1}=qm,
+ \qquad \Delta_i=S_{i+1}-S_i .
+\]
+All $0<\Delta_i<S_i$ by the preceding bounds.
+
+\begin{lemma}\label{comparison}
+Consider the coefficient of
+$t^{-k}\prod_{i<j}p_i^{-n_i}$ for the traces of
+one pattern, with the choice in Lemma~\ref{trace4}
+at $q=4$. Put $n_j=k\sgn E$. A nonzero coefficient
+requires integers $a_i\ge-1$, $t_i\ge0$ and
+$w_i=D n_i+a_i$ for $0\le i\le j$, satisfying
+\begin{align}
+ Cn_i+a_i-t_i &= w_{i-1}\quad (0\le i\le j),
+                      &w_{-1}&=q(w_j-1),       \label{rec}\\
+ \sum_{i=0}^j(\Delta_i a_i+S_i t_i)
+                    &=qm-k|E|.                 \label{budget}
+\end{align}
+If $a_i=-1$ require $t_i\ge 2^{v_2(C)}-1$.
+If $t_i=0$ require
+\[
+                    \binom{\varepsilon n_i-1}{a_i}
+                                     \equiv1\bmod2
+\]
+with generalized binomial coefficients.
+A unique solution with all $t_i=0$, with no other
+solution for these $n_i$, gives coefficient one.
+\end{lemma}
+
+\begin{proof}
+The comparison for $q=2$ is the one in
+\cite[Section 7]{flips}, with the exponent of $V$
+shifted down by one. We give the common calculation
+including the extra factor for $q=4$.
+
+Group the coordinates into $j+1$ blocks, each consisting
+of an initial slot and the slots reached by its
+successive equal steps, before an increase or the closing row.
+Let $X_i$ denote the reciprocal of the initial slot of
+block $i$. The last reciprocal in that block is
+$H_i(X_i)=X_i+O(X_i^2)$ by simple lifting along the ties.
+Use $Y=X_{i+1}$ with $X_{j+1}=X_0^q$, and $V_i=Y/X_i$.
+Then the outgoing target, reciprocated in reverse, is
+\[
+ P_i=X_i^{-C} Y^D U_i(X_i,V_i),\qquad U_i(0,V)=(1+V)^\varepsilon .
+\]
+Indeed the original expression before reciprocation
+is $H_i^{-a}Y^{-b}(1+(1+H_i)^a(1+Y)^b)$.
+Each $U_i$ is a unit series in the indicated variables.
+We have $P_i=p_i$ for $i<j$, $P_j=\Psi$.
+Write $D_i,B_i$ for its two logarithmic derivatives
+with respect to $X_i,Y$, holding the other fixed.
+Then $B_i$ is a unit, and
+\[
+ D_i(0,V)=V/(1+V),\qquad
+ D_i(X,0)=O(X^{\kappa-1}),\qquad
+                      \kappa=2^{v_2(C)} .
+\]
+For the latter assertion the bracket divided by $H_i$
+at $Y=0$ is $1+O(H_i^{\kappa-1})$ since
+$a\equiv1\bmod\kappa$, and the exponent $C$ is even.
+
+At $q=4$ view $v^{-3}$ as a series in the row
+variables $X_i,V_i$, temporarily independent, allowing
+negative powers of $V_i$. To do so use the increment
+equations \eqref{increment} along every edge,
+substituting the tie lifts until the outgoing row.
+A tie gives the linear term $d+d'$ and otherwise only
+positive powers of the $X_i$ of its own block.
+At each outgoing row the terms other than $d+d'$
+have positive degree in $X_i$ and Laurent polynomial
+dependence on $V_i$. Its only negative exponent is
+$-1$, with degree at least $\kappa-1$ in $X_i$.
+Here $H_i/X_i$ only adds units in $X_i$.
+Solving in total degree in the $X_i$ now works by
+the same invertible linear system as in
+Lemma~\ref{trace4}. The resulting corrections have
+no negative degree in any $X_i$. Every factor of
+$V_i^{-1}$ costs at least $\kappa-1$ units of
+$X_i$ degree, and there is no dependence on $V_i$
+in degree zero in $X_i$. All these properties are
+preserved by forming $v^{-3}$ from the solution.
+After substitution every nonconstant correction
+has positive weight for weights $S_i,\Delta_i$
+on $X_i,V_i$. This follows also from the strict order
+inequalities used in Hensel lifting.
+
+Put $R_0=v^{-3}$ for $q=4$, $R_0=1$ for $q=2$.
+The requested coefficient is
+\begin{equation}\label{coef}
+       \ct_X X_0^{1-2q} R_0\prod_{i=0}^j P_i^{n_i} D_i .
+\end{equation}
+Here and below there is one derivative factor per row.
+For clarity we detail the trace argument.
+Set $X_0=T^m$ and $X_i=T^{S_i}z_i$ for $1\le i\le j$,
+with $z_0=1$. The leading monomials of the $p_i$
+are $z_i^{-C} z_{i+1}^D$, of lattice index $D^j$.
+Over $T$, solving for all choices of leading roots
+gives the trace for this substitution. Indeed the
+series ring in $T$ with Laurent polynomial coefficients
+in $z_1,\ldots,z_j$ is finite free over the corresponding
+ring with the $p_i$ instead. Lift a basis of monomial
+representatives at degree zero successively in $T$.
+The leading monomials have odd lattice index, so each
+choice of leading roots lifts simply.
+Each original place is counted $s$ times by the
+embeddings over $X_0$, and changing its parameter
+by the additional power $m/s$ multiplies residues by
+$m/s$. Both factors are odd.
+
+Holding the $p_i$ fixed gives
+\[
+      \frac{d\log t}{d\log T}=D_j\prod_{i<j}D_i/B_i
+\]
+since $m$ is odd and the wrap is inseparable.
+In the coefficient of $t^{-k}$ multiply the residue
+expression by $\prod_{i<j}p_i^{n_i}$ and take its
+constant coefficient in $p$. The logarithmic
+constant-coefficient identity of \cite[Sections 2 and 7]{flips}
+for the preceding trace introduces the logarithmic
+Jacobian $\prod_{i<j} B_i$ by triangularity.
+This cancels the denominators.
+The Laurent expansions have finitely many terms at
+each $T$ degree after the fixed initial monomials.
+Passing from $(T,z)$ to $X$ preserves the constant
+coefficient since the substitution is injective on
+exponent vectors. This proves~\eqref{coef}.
+
+Choose terms with exponents $t_i$ in $X_i$ and
+$1+a_i$ in $V_i$ in $R_0\prod U_i^{n_i} D_i$.
+Balancing powers gives \eqref{rec}, and balancing
+weights gives \eqref{budget}.
+If $a_i<0$, the bounds on negative exponents and on
+$D_i(X,0)$ give $t_i\ge-\!a_i(\kappa-1)$.
+Each row therefore has nonnegative cost in
+\eqref{budget}. At $q=2$ there are no negative
+$V_i$ exponents at all. At $q=4$ the cost for
+$a_i\le-2$ would be at least
+$2(3S_i-\Delta_i)>4m$, impossible.
+At $t_i=0$ dependence on $V_i$ comes only from
+$V_i(1+V_i)^{\varepsilon n_i-1}$, and $R_0$ has
+constant term one. This proves all the conditions.
+\end{proof}
+
+\begin{lemma}\label{one}
+Suppose $q=4$, $(C,D)=(8,5)$ and precisely one
+$t_i=1$, all others zero. At this row the factor
+for the $V_i^{1+a_i}$ coefficient is
+\[
+ V(1+V)^{\varepsilon n_i-1}\!
+  \begin{cases}
+     (n_i+1)V+V^2&\text{forward},\\
+     (n_i+1)V/(1+V)&\text{reverse}.
+  \end{cases}
+\]
+The remaining factors are the degree-zero ones.
+\end{lemma}
+
+\begin{proof}
+Here $(a,b)=(9,-5)$ or $(-7,5)$.
+The ties in the first case have reciprocal output
+$(1+X)^{9/5}+1+O(X^4)=X+O(X^3)$ by the tie equation.
+Hence $H_i=X_i+O(X_i^3)$ in both orders.
+A tie has outgoing coordinate $x+O(1/x)$ at $x=1/X$.
+A bounded change $d$ in its input thus gives output
+change $d+O(X^2)$.
+Write $\eta=1$ forward, $0$ in reverse.
+At the selected row, suppressing the subscript,
+\[
+ U=(1+V+X(V+\eta V^2))^\varepsilon+O(X^2),
+ \qquad
+ D_i=\frac{V}{1+V}+(1+\eta)X\frac{V^2}{(1+V)^2}+O(X^2).
+\]
+The degree-one correction to $v^{-3}$ is
+$\eta X(V+V^2)$ at this row. Indeed in~\eqref{increment}
+the terms with $(r,l)=(1,2),(0,3)$ at the common
+residue $\omega$ have coefficient $\eta$.
+The resulting correction propagates to $d_0$ through
+the linear equations, with no return through the
+fourth power at degree one. It appears unchanged in
+$(d_0^2+d_0)^{-3}$. Multiplying the three expansions
+gives the displayed factors.
+\end{proof}

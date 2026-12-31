@@ -1,0 +1,112 @@
+\section{Lifting an exceptional shift}
+
+Suppose that $t=c+u$ with $c\in\mathcal E_{r,s}$ and $u$
+of additive order $d$ in $\Z/n$. If necessary swap $m,v$
+and negate $c,u$ to assume $c\ge0$. Write
+\[
+ b'=\max(r,c+s),\qquad C'=10+5b'.
+\]
+The table gives $b'\le b+2$ and $C'\le7C/5$.
+Indeed for $b=2$ we have $b'\le3$, and for $b\ge3$
+we have $C\ge25$.
+
+\begin{lemma}\label{lem:low}
+For $n>36C$ none of the orders $2\le d\le5$ yields APN.
+\end{lemma}
+\begin{proof}
+Order two with zero offset was settled above. For order two
+and positive $c$, the only row with $r=1$ after the sign
+choice is $(r,s,c)=(1,2,1)$. Opposite parity excludes it
+by the restriction to $\F_4$. In each remaining row with
+$c>0$ we have $2c>r\ge2$ by inspection.
+
+Use cyclic lists $Z,Z'$ of length $d$ with ordinary wrap
+$Z_d=Z_0,\ Z'_d=Z'_0$ on the affine incidence
+\[
+ E(Z_i,Z_{i+1}^{2^c})=E(Z'_i,(Z'_{i+1})^{2^c}).
+\]
+Denote rotation by $S$ and entrywise squaring by $F$.
+The substitutions
+$X_i=Z_i^{2^{ic}},\ Y_i=(Z'_i)^{2^{ic}}$ give a universal
+homeomorphism on reductions to $W(d,dc)$. Indeed row $i$
+pulls back to a $2^{ic}$th power, and the ambient coordinate
+powers are universal homeomorphisms. The operator $T$ there
+corresponds to $F^c S$ here, and $F$ commutes with this
+map of incidences.
+There are thus at least three components fixed by both $S,F$:
+use Proposition~\ref{prop:untwisted} for $c=0$,
+Lemma~\ref{lem:twist} for $c>0,\ d=2$, and the positive
+twist result of~\cite{pairs} for $c>0,\ d\ge3$.
+The incidence has pure dimension $d$ by the fiber argument
+of~\cite{pairs}. For $c=0$ its generic determinant test
+applies already to $d\ge3$, as setting all but two consecutive
+ratios to zero isolates a single edge.
+
+Append $b'$ successive squares at each site of each list.
+There are $2b'd$ quadratic equations and $d$ equations of
+degree at most three after cancellation of the top terms,
+forming an affine complete intersection. The Wan--Zhang bound
+in~\cite[Section on the numerical exclusion]{pairs} applies,
+with the total compactly supported Betti number bounded by
+\[
+ B=[d\text{ odd}]+4^{b'd}3^d
+ \sum_{\substack{0\le j\le d\\j\equiv d\bmod2}}
+       [z^j](1-z)^{-2b'd}(1-2z)^{-d}.
+\]
+At $z=3/20$, this gives
+\[
+ B-3<(200/7)^d(1600/289)^{b'd}<2^{C'd/2}.
+\]
+This estimate does not require smoothness.
+
+Write $h=n/d,\ u=kh,\ \gcd(k,d)=1$.
+Choose $j$ with $jk\equiv-1\bmod d$. For
+$\Psi=S^j F^h$ the untwisted count of~\cite{pairs} gives
+\[
+               \#\Fix(\Psi)\ge
+               3\cdot2^n-(B-3)2^{n(1-1/(2d))}.
+\]
+Indeed rotation acts over $\F_2$, commutes with $F$ and has
+order dividing $d$, so $\Psi^d=F^n$.
+The trace formula applies as in that count, or directly
+by descending over $\F_{2^{hd}}/\F_{2^h}$ with the rotation
+as descent automorphism. The stable top component lines
+contribute $2^n$ apiece and the other top contributions
+are nonnegative. The lower weights are bounded by $2d-1$.
+As $C'd^2\le35C<n$, there are more than $2^{n+1}$ fixed
+points. On them $S=F^{kh}$ since $S^j=F^{-h}$.
+Thus the two initial entries determine the lists, and the
+first equation gives a collision at shift $c+kh=t$.
+At most $2^{n+1}$ initial pairs are trivial.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:class}]
+Assume APN. Put $L=\lfloor n/(6C)\rfloor$.
+Two terms of $0,t,\ldots,Lt$ coincide, or two have circular
+distance at most $n/(L+1)<6C$. Thus $lt\equiv a\bmod n$
+with $1\le l\le L,\ |a|<6C$, and
+$Cl+5|a|<n/6+30C<n$. By Lemma~\ref{lem:short}
+we have $c=a/l\in\mathcal E_{r,s}$.
+The order $d$ of $t-c$ divides $l$, so $h=n/d\ge6C$.
+For $d\ge6$ choose $1\le j\le d/2$ with
+$j(t-c)\equiv\epsilon h\bmod n$, $\epsilon=\pm1$.
+Since $5|c|<C$,
+\[
+ Cj+5|cj+\epsilon h|<2Cj+5h\le n/6+5n/d\le n .
+\]
+Hence $c+\epsilon h/j\in\mathcal E_{r,s}$.
+For $6\le d\le10$ this is impossible as
+$h/j\ge6C/5>2(b+1)$. For $d\ge11$ the two indices $d\pm j$
+also give short relations, since
+\[
+ C(d\pm j)+5|c(d\pm j)\pm\epsilon h|
+      < 3Cd+5h\le n/2+5n/d<n .
+\]
+Thus $c+\epsilon h/(d+j)$ and $c-\epsilon h/(d-j)$
+belong to the same list. Together with $c,c+\epsilon h/j$
+they are four distinct rational numbers, contradicting its
+size. Orders two through five were excluded by
+Lemma~\ref{lem:low}, so $t=c$ modulo $n$.
+The integral argument now gives exactly the stated gcd
+criteria and proves sufficiency.
+\end{proof}

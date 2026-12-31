@@ -1,0 +1,209 @@
+\section{Computing the constant coefficients}\label{packets}
+
+We now compute the signs in Lemma~\ref{arith}.
+Keep its series field with positive numbers
+$w_i=\theta^i$, so $\ord c_i=-w_i$ and
+$w_{i+\ell}=q w_i$. We describe the factors of the
+ordered solution algebra over this field. Only their
+traces of $x_0^3$ and $x_0x_1$ are needed.
+
+Suppose that we give $\ell$ series coordinates on a
+factor, rational in the $x_i$, in which each $c_i$
+has a prescribed leading monomial with nonsingular
+integer exponent matrix. Assign the coordinates the
+weights given by these monomials. They are independent
+over $\mathbb Q$ by independence of the target weights.
+When the indicated leading terms hold, Lemma~\ref{trace}
+constructs a field extension of degree the absolute
+determinant. It gives a factor of the ordered solution
+algebra. Indeed the $x_i$ formed in this field have
+independent targets, so embed the generic solution
+field $k(x)$, and generate the series extension by
+the monomial basis since our series coordinates are
+rational in the $x_i$. In particular the extension is
+separable, even when the determinant is even.
+Different orders of the $x_i$ or $x_i+1$ distinguish
+the factors by uniqueness of the valuation on a finite
+extension of a complete valued field.
+
+We may rotate the indices in constructing an individual
+factor, using $S$ and moving the wrap to the last step
+in the new ordering. More precisely the substitution
+$c\mapsto Sc$ scales weights by $\theta$ and becomes
+an automorphism over the perfection of the series field.
+Finite separable factors retain their degrees and
+remain distinct there. The solution sets correspond
+bijectively by $S$ and its inverse using $q$th roots.
+Hence one can work with any cyclic cut, keeping track
+of the powers of $q$ on the traced coordinates.
+
+Substituting $S$ in a target series preserves its constant
+coefficient, and raising the traced function to the $q$th
+power just raises the trace and constant coefficient
+to the $q$th power. All constant coefficients computed
+in the charts are in $\F_2$.
+
+\subsection{Binary limits}
+
+For each binary vector $(b_i)$ set $X_i=x_i+b_i$,
+$b_\ell=b_0$, $X_\ell=X_0^q$ and
+$d_i=\ind{b_i=b_{i+1}}$.
+The leading monomials at the binary limits and the
+equations on the positive orders $s_i=\ord X_i$ are
+\[
+\begin{array}{c|cc}
+ &\text{monomial}&\text{equation}\\\hline
+ \text{forward}& X_i^{A d_i}X_{i+1}^{-B}
+          &Bs_{i+1}=w_i+A d_i s_i\\
+ \text{reverse}& X_i^{-B}X_{i+1}^{A d_i}
+          &Bs_i=w_i+A d_i s_{i+1}.
+\end{array}
+\]
+Use $s_\ell=qs_0$. If any $d_i=0$ there is a unique
+positive solution by successive substitution. If every
+$d_i=1$ it exists exactly when $qB^\ell>A^\ell$
+forward or $B^\ell>qA^\ell$ in reverse, by iterating
+the positive recurrence once around the cycle. The
+monomials then follow because the indicated term has
+negative order while the other term is bounded.
+
+The absolute determinants for the nonconstant vectors
+are $qB^\ell$ forward and $B^\ell$ in reverse.
+For the two constant vectors the positive differences
+above are the absolute determinants.
+These factors together contribute zero to both
+expressions of Lemma~\ref{arith}, including their
+share of $N$. Indeed the two vectors differing by
+translation contribute their common degree to
+$\ct_c\Tr(x_0^3)$, since these functions are bounded
+and reduce to their binary limits. They give the same
+contribution to $\ct_c\Tr(x_0 x_1)$ if $b_0=b_1$
+and zero otherwise. The number of translation pairs
+of vectors with $b_0\ne b_1$ is $2^{\ell-2}$, even.
+
+\subsection{Infinity in reverse order}
+
+When $I^-=1$ there is a factor with $X_i=1/x_i$
+of orders $s_i=w_i/(A\theta-B-1)$. All steps have
+$s_{i+1}>s_i$ and $s_\ell=qs_0$. Equation~\eqref{edgem}
+now has leading target monomial
+$X_i^{B+1}X_{i+1}^{-A}$, giving absolute determinant
+$qA^\ell-(B+1)^\ell$.
+
+\subsection{Infinity in forward order}
+
+For each set of $j\ge1$ increase positions among the
+$\ell$ cyclic edges with $I_j=1$ we construct one
+factor. Here $\alpha=(A-1)/B$ and
+$\alpha^j>q$. Cut just after an increase. Put $Z_i=1/x_i$,
+$Z_\ell=Z_0^q$, and assign orders by
+\[
+  s_{i+1}=
+  \begin{cases}
+    \alpha s_i-w_i/B &\text{increase},\\
+    s_i &\text{tie},
+  \end{cases}
+  \qquad s_\ell=q s_0.
+\]
+
+If $i_0,i_1,\ldots$ are the increases at or after
+$i$ repeated periodically, then
+\[
+       s_i=\frac1B\sum_{h\ge0}\alpha^{-h-1} w_{i_h}
+                >\frac{w_i}{B(\alpha-1)}.
+\]
+The series converges by $\alpha^j>q$ and gives the
+unique solution by the recurrence. This verifies every
+strict increase.
+
+Each block starts after an increase and ends at the slot
+preceding the next increase's output. A block of $b$
+ties thus has $b+1$ slots. Keep the first reciprocal
+coordinate in each block and, at each tie, take
+\[
+            R_i=1+\frac{(1+Z_i)^A}{(1+Z_{i+1})^B},
+       \qquad \ord R_i=(A-B)s_i-w_i>s_i .
+\]
+The remaining coordinates are recovered successively
+in the series field by
+\[
+          Z_{i+1}=(1+Z_i)^{A/B}(1+R_i)^{-1/B}+1 .
+\]
+In particular every slot has the prescribed order,
+with the same leading term along a tie.
+
+For a block with first coordinate $X$ and next block
+starting at $Y$, the leading monomials are
+$X^{B-A}R_i$ at its ties and $X^{1-A}Y^B$ at its
+increase, by~\eqref{edgep}. In the last block $Y$ is
+the $q$th power of the initial coordinate. Eliminating
+the $R_i$ columns gives absolute determinant
+$(A-1)^j-qB^j$.
+
+\subsection{Exhaustion and the logarithmic determinant}
+
+All these factors have been distinguished by their orders
+and binary limits. Their degrees sum to
+\[
+\begin{cases}
+ \displaystyle (2^\ell-2)qB^\ell+2(qB^\ell-A^\ell)_+
+      +\sum_{j=1}^\ell\binom\ell j
+              \big((A-1)^j-qB^j\big)_+ ,&\text{forward},\\
+ (2^\ell-2)B^\ell+2(B^\ell-qA^\ell)_+
+                 +(q A^\ell-(B+1)^\ell)_+ ,&\text{reverse},
+\end{cases}
+\]
+with $z_+=\max(z,0)$. This is $M$ by
+\cite[Theorem~1]{forward} and \cite[Theorem~1]{reverse}.
+For the forward sum use Pascal's relation and
+\[
+ \big(Ay-qBx-\min(y,qx)\big)_+
+   =\big((A-1)y-qBx\big)_++(y-qx)_+
+\]
+for $x=B^i$, $y=(A-1)^i$, $0\le i\le L$ when $A>B$.
+When $A\le B$ both infinity sums in the forward
+comparison vanish. Hence there are no other factors.
+
+For the forward computation let
+\[
+       H_b(X)=(1+X)^{(A/B)^b}+1,\qquad
+       D(X,Y)=\frac{(1+Y)^B+(1+X)^{A-1}}
+                    {(1+Y)^B+(1+X)^A}.
+\]
+
+When taking the constant coefficient of the trace of
+either function, we may set each tie variable $R_i$ to
+zero in the function and in the logarithmic determinant
+of Lemma~\ref{trace}. Indeed after factoring out $R_i$
+in its target row no negative powers of it remain in
+the logarithmic derivatives. The same holds in the
+traced function. In the determinant the columns for
+these variables then give the coordinate vectors of the
+corresponding tie rows. After removing them,
+the other rows involve only the current block and its
+successor. The last wrap has zero derivative in the
+successor since $q$ is even. Thus the determinant
+contributes a product over blocks of
+\begin{equation}\label{block}
+       D_b(X,Y)=\frac{X H_b'(X)}{H_b(X)}
+                         D(H_b(X),Y).
+\end{equation}
+The successive reciprocal slots in the block are now
+$H_0(X),\ldots,H_b(X)$. These formulas follow by
+differentiating the closing increase row with respect
+to $X$ and using the tie equations at $R_i=0$.
+
+In reverse order each block has a single slot and the
+same triangular calculation gives a product with factors
+\begin{equation}\label{rev}
+       D^-(X,Y)=\frac{(1+X)^{B+1}+(1+Y)^A}
+                       {(1+X)((1+X)^B+(1+Y)^A)}.
+\end{equation}
+Indeed here the target is
+$X^B Y^{-A}(1+(1+X)^{-B}(1+Y)^A)$, whose logarithmic
+derivative in $X$ at fixed $Y$ is
+\[
+ 1+\frac{X(1+Y)^A}{(1+X)((1+X)^B+(1+Y)^A)}.
+\]
+In both cases $Y$ has larger weight than $X$, as needed
+for expansion in the next slot.

@@ -1,0 +1,97 @@
+\section{The remaining family at double infinity}
+
+Consider~\eqref{eq:residual}, writing $J=e$, $h=J^3$,
+$a=1-J$, $b=1$. In~\eqref{eq:crit} we have $A_0=1$ and
+$B_0=(1+T^{J^2-J+1})/(1+T)^{J^2-J+1}$.
+Thus $1+B_0^{1/J}=K_J(w)$, as seen by multiplying both
+sides by $(1+w)^{J^2+1}$. The critical characters on a
+given level coincide. We construct a stable component directly
+on the incidence of two lists of equal $\HH$-value.
+In this case
+\[
+ z=x^J+(A+1)F(x),\qquad x^h=z^J+(B+1)F(z),\qquad
+ F(t)=\frac{(t(t+1))^J}{t^J+t}.
+\]
+Indeed the coefficient of $z$ in $A$ is $1/F(x)$ and
+substitution of $z=x^J$ gives one. The other identity
+follows by the shift. For additions $u,v$ to $x,z$ in
+the second list, put
+\[
+ R(X)=X^J F(1/X)=\frac{(1+X)^J}{1+X^{J-1}},\qquad
+ L(X,u)=F(1/X+u)+F(1/X).
+\]
+The identity $F(t)=t^J+t+1+(t^2+t)/(t^J+t)$ shows that
+$L$ is regular along $X=0$, with $L(0,u)=u^J+u$,
+since $J>2$.
+
+Introduce $X=1/x$, $Z=1/z$ and two additional ratios
+\[
+ P=Z/X^J,\qquad Q=X^h/Z^J.
+\]
+Use the base surface
+\[
+ X^{h-J^2}=P^J Q,\qquad Z=P X^J
+\]
+in coordinates $X,P,Q$. This is birational to the original
+$(x,z)$-plane. At the origin its completed local ring is
+a domain. Indeed for $M=h-J^2>0$ that ring is
+$K_0[[P,Q]][X]/(X^M+P^JQ)$ by division by the monic
+polynomial, and the polynomial is Eisenstein at $Q$.
+In particular this check allows a singular base chart.
+
+On the open where all displayed functions are regular and
+$1+P,1+Q$ are nonzero impose
+\begin{equation}\label{eq:chart}
+ \begin{aligned}
+ L(X,u)+\frac{P R(X)}{1+P}(v+u^J)&=0,\\
+ L(Z,v)+\frac{Q R(Z)}{1+Q}(u^h+v^J)&=0.
+ \end{aligned}
+\end{equation}
+Generically the fractions are $1/(A+1)$ and $1/(B+1)$.
+Thus the equations give precisely equality of the two
+$\HH$-values, by subtracting the first two identities in
+this section for the two lists. At the base origin the
+solutions are all $(u_0,v_0)\in\F_J^2$.
+The Jacobian in $u,v$ is the identity there.
+Hence at each such point the completed local ring is the
+completed local ring of the base, by formal implicit solution.
+Each point lies on exactly one geometric component, of
+dimension two, dominant over the base since the homomorphism
+on completed local rings is injective. The generic point has
+both lists in the original open. In fact $u,v$ are regular
+at the points over the origin, so $1+Xu,1+Zv$ and the
+versions with $u+1,v+1$ are units there. The pole coordinates
+of the second list thus cause no identically binary value.
+All denominators of $F$ are likewise nonzero generically.
+
+For fixed $v_0\in\F_J$ the locus
+\[
+ X=Q=0,\qquad v=v_0,\qquad
+ 1+P=(u+v_0)^{J-1}\ne0
+\]
+is an irreducible curve in~\eqref{eq:chart}. Indeed the
+first equation becomes $u^J+(1+P)u+Pv_0=0$ after clearing
+the denominator. This curve contains every point over the
+origin with $v=v_0$ and $u_0\ne v_0$. They therefore lie
+on the same component. Similarly $X=P=0$, $u=u_0$ and
+$1+Q=(v+u_0)^{J-1}\ne0$ connect all points with that fixed
+$u_0$ and $v_0\ne u_0$, since $u_0^h=u_0$. As $J>2$ these
+connections join all unequal pairs. For example any two
+choices of the first entry admit a common second entry
+different from both.
+
+The shift acts generically by
+\[
+ (X,P,Q,u,v)\longmapsto(Z,Q,P^h,v,u^h),
+\]
+regular at the points just used, and maps unequal residue
+pairs to unequal pairs. Ordinary squaring also preserves
+these points as a set. The common component is therefore
+stable under both maps. Indeed the generic images have the
+same dimension since the shift squares to Frobenius, and
+their closures contain the corresponding residue points
+by regularity. Uniqueness of the component there proves the
+claim. It is outside both translation planes, as witnessed
+by the unequal residue pairs. This supplies exactly the
+dominant component obtained by the orbit argument in the
+other cases.

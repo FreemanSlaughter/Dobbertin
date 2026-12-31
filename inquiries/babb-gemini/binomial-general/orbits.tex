@@ -1,0 +1,138 @@
+\section{A stable orbit from local inertia}
+
+Use $k=\overline{\F}_2$ and the open of $\A^2$ with
+$x,z\notin\{0,1\}$. Define
+\[
+ A=(x+1)^a(z+1)^b+x^az^b,\qquad
+ B=(x+1)^{2b}(z+1)^a+x^{2b}z^a,\qquad \HH=(A,B).
+\]
+Then $\tau(x,z)=(x+1,z+1)$ preserves $\HH$, and
+$D(x,z)=(z,x^2)$ satisfies $\HH D=D\HH$ and $D^2=\Fr_1$,
+coordinatewise squaring. The determinant $A_x B_z$ is generically
+nonzero, so $L=k(x,z)$ is finite separable over $F=k(A,B)$.
+Over an algebraic closure of $F$ its $2N$ sheets are in $N$ pairs
+$\{i,i'\}$ under $\tau$. The geometric monodromy group
+$G$ over $F$ is transitive on the sheets and commutes with $\tau$.
+
+There is a permutation $\pi$ on the sheets, commuting with $\tau$
+and normalizing $G$, whose action on $G$-orbits of ordered pairs
+tests stability under $D$. To see this, extend
+$\psi\colon (A,B)\mapsto(B,A^2)$ fixing $k$ to an automorphism of
+the algebraic closure. This is possible since $F/\psi(F)$ is purely inseparable, so the algebraic closure
+is also an algebraic closure of $\psi(F)$. Put
+$\pi(P)=\psi^{-1}(D(P))$ for a sheet $P$.
+This is bijective and conjugates the Galois action to itself
+since fixing $\psi(F)$ pointwise and fixing $F$ pointwise are
+equivalent. In the generic fiber of the common-value incidence,
+irreducible components over $F$ correspond to the orbits of $G$
+on ordered pairs. Applying $D$ on coordinates and transporting the
+generic target back by $\psi^{-1}$ gives exactly $\pi$ on those
+orbits. Taking closures gives the assertion for all components
+dominant over the target.
+
+Take a transcendental $\alpha$, put $K=\overline{k(\alpha)}$
+and identify $A$ with $\alpha$. Over $K(B)$ use $X$ and $Y$
+for the disjoint unions of smooth projective curves of the
+finite separable algebras from $L$ and $L^\tau$, respectively,
+after this base change. Equivalently $X$ is the smooth model of
+the generic level $A=\alpha$, component by component, and $Y$
+is its quotient by $\tau$. In fact this level is the generic
+fiber of the integral source projected by $A$, and $B$ is
+nonconstant on every component after base extension since the
+extension of constants is algebraic and $A,B$ are independent.
+All local permutations of the sheets over $K(B)$ belong to $G$
+by restriction. No geometric connectedness of the level is assumed.
+
+We say a \emph{matching} exists if $G$ preserves a partition
+of the $N$ pairs into sets of size two. This is impossible for
+odd $N$. In general it would give an intermediate field
+$F\subset M\subset L^\tau$ with $[L^\tau:M]=2$, by the
+block correspondence. Its involution acts on $Y$ over $B$.
+On every component preserved by this involution the action
+is nontrivial, since a nonzero difference of field elements
+remains a unit in the base-changed algebra. Consequently any
+fixed point has even index for $B$, by the local degree in
+the quotient. An odd count of points of a given odd index
+over one value of $B$ excludes a matching.
+
+\begin{lemma}\label{lem:edge}
+Suppose there is no matching. Let $I\le G$ preserve a two-element
+set of sheets $\{i,j\}$ in distinct $\tau$-pairs, acting on it
+by a nontrivial quadratic character $\chi$. Suppose the entire
+$\chi$-eigenspace of $I$ in the complex permutation representation is
+\[
+ \mathbb C(e_i-e_j)\oplus\mathbb C(e_{i'}-e_{j'}),
+\]
+in standard basis notation. Then the $G$-orbit of $(i,j)$ is
+$\pi$-stable.
+\end{lemma}
+\begin{proof}
+Draw the graph of all translates of the edge between the vertices
+$\bar i=\{i,i'\}$ and $\bar j=\{j,j'\}$ on the $N$ vertices.
+The graph is undirected since $I$ reverses the edge. Its common
+valency is at least two by the matching hypothesis.
+
+We first show that the stabilizer of the \emph{sheet} $i$ can
+move $\bar j$. Otherwise $hi\mapsto h\bar j$ defines an equivariant
+choice of neighbor for each sheet, $h\in G$. The two choices
+at each vertex exhaust all its neighbors by edge transitivity
+with reversal. Thus the graph is a union of cycles, and the choices
+at each vertex are distinct. On the cycle through $\bar i,\bar j$
+the group $I$ acts by identity and reflection through the edge,
+according to $\chi$. In a cycle of length $l$ such a reflection
+swaps $\lfloor l/2\rfloor$ pairs of vertices. Every swap contributes
+a copy of $\chi$ to the symmetric subspace under $\tau$, where
+by hypothesis there is just one. Thus $l=3$. But the reflection
+then swaps the two choices at the third vertex, and therefore the
+sheets there, contributing an additional copy of $\chi$. This
+is impossible.
+
+Since $\pi$ normalizes $G$, the same mobility holds for the image
+edge. Choose $h\in G$ so that $h\pi i=i$, $h\pi j=l$ with
+$\bar l\ne\bar j$. Put $v=e_i-e_j$, $u=e_i-e_l$. For any
+$0,1$ matrix $M$ indicating a $G$-orbit of ordered sheets
+from distinct pairs, $M$ and its adjoint commute with $G$.
+Thus $Mv$ lies in the span of $v,\tau v$ and $M^*u$ lies in
+the span of $u,\tau u$ by using the conjugate subgroup.
+The coefficients on $v$ and $u$ respectively are $-M_{ij}$
+and $-M_{li}$ by entry $i$. The inner product of $v,u$ is one,
+and the two cross products with their translates vanish. Hence
+$M_{ij}=M_{li}=M_{il}$, the last equality using reversal in
+the conjugate subgroup. Taking the indicator of the original
+orbit proves the lemma.
+\end{proof}
+
+\subsection{Quadratic characters over a local field}
+
+At a target point with local parameter $\beta$, the completed
+field is $K((\beta))$. A ramified quadratic branch of the form
+\[
+ \beta=c t^2\big(U(t^2)+h t^j+O(t^{j+1})\big),\qquad
+ c h\ne0,\quad U(0)=1,\quad j>0\ \text{odd},
+\]
+has Artin--Schreier character whose reduced polar part has
+highest term $c^j h^{-2}\beta^{-j}$. In fact the involution sends
+$t$ to $t+h t^{j+1}+\cdots$. This follows by the different formula
+$\ord_t(d\beta/dt)=j+1=\ord_t(t-\bar t)$ and equating the terms
+of degree $2j+2$ in $\beta(t)=\beta(\bar t)$. Then
+$Z=t/(t+\bar t)$ satisfies $\bar Z=Z+1$, and
+$Z^2+Z$ has that leading term. Lower even poles can be reduced
+by squares plus the corresponding first powers, and the regular
+part is soluble by Hensel's lemma. Distinct reduced polar parts
+give distinct characters since a pole of a square plus its base
+has even order. This argument includes $j=1$, with coefficient
+$c^3/c_3^2$ if $c_3$ is the cubic coefficient of $\beta$.
+
+We may first adjoin an odd root of the target parameter. Restriction
+to the local Galois group after such a base change still gives a
+subgroup of $G$. Each resulting quadratic branch contributes one
+copy of its character. More explicitly the action is the direct
+sum of the permutation actions on the sheets of all the branches,
+by the decomposition of a finite separable algebra over a complete
+field. Unramified branches split since the residue field is
+algebraically closed. An index $2r$ branch with $r$ odd splits
+into $r$ quadratic branches after adjoining an $r$th root,
+by extracting the $r$th root of the unit in its parameter expansion.
+Further tame base change of odd degree multiplies the leading pole
+order by that degree and preserves distinction of the leading
+coefficients.

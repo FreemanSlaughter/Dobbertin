@@ -1,0 +1,95 @@
+\section{An input difference at one site}
+
+Denote the sites for $X_i,Y_i$ by $x_i,y_i$. Use $v$ for
+a site, and write
+\[
+  N(x_i)=\{y_{i+s}:s\in S\},\qquad
+  N(y_i)=\{x_{i+s}:s\in S\},\qquad
+  e_{x_i}=2,\quad e_{y_i}=1.
+\]
+For each site use the chart of~\cite{rise}
+\[
+     \text{first entry}=(1+Z_v)^{-1},\qquad
+     \text{second entry}=(1+W_v)/(1+Z_v).
+\]
+We work with $Z_v\ne0,1$ on every site, an open chart.
+Let $P_v=\prod_{j\in N(v)} Z_j$. The row at $v$ is
+\begin{equation}\label{eq:row}
+ E_v=1+Z_vP_v^{e_v}
+       +(1+W_v)\prod_{j\in N(v)}(1+W_j)^{e_v}
+       +(Z_v+W_v)\prod_{j\in N(v)}(Z_j+W_j)^{e_v}=0.
+\end{equation}
+Nonvanishing of the corresponding diagonal entry in
+Proposition~\ref{prop:count} is equivalent to $P_v\ne1$.
+We call $v$ critical at a given $Z$ if $P_v=1$.
+
+When only $W_q$ is nonzero, the equations involve
+exactly four rows. In the row centered at $q$ require
+$P_q=1$. In the other three, centered at $v$ with
+$q\in N(v)$, require
+\begin{equation}\label{eq:mono}
+             Z_v\prod_{j\in N(v)\setminus\{q\}}Z_j^{e_v}=1.
+\end{equation}
+Call these the four conditions for $q$. They follow by
+dividing by $W_q$ or $W_q^{e_v}$ respectively, and taking
+a square root for the critical condition if necessary.
+Every other equation holds identically.
+
+Take $q=y_0$ and $I=\{x_{-s}:s\in S\}$. Write $\Lambda$
+for this one-site locus, with $W_q=w\ne0$.
+The same notation with a site subscript designates its
+images under $T,D$, for all sites. These maps on $Z,W$
+use the same permutations and squarings as on the original
+coordinates.
+
+\begin{lemma}\label{lem:axis}
+If $\Lambda$ is nonempty, it is irreducible. At a point
+where only $q$ is critical the incidence is smooth
+of dimension $2p$, subject in the case $S=-S$ to one
+additional condition. In that case require that at least
+one of the following coefficients be nonzero:
+\begin{equation}\label{eq:symmetric}
+       c_i=\frac{1+Z_q^2/Z_i}{w}+1+Z_q/Z_i,\qquad i\in I.
+\end{equation}
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:mono} for $v\in I$ we solve for $Z_v$ in
+terms of the $y$-layer. If $S\ne-S$, a site of $N(q)$
+outside $I$ remains available to solve $P_q=1$.
+If $S=-S$, then $S=\{0,a,-a\}$ up to ordering.
+Substitution in $P_q=1$ gives after taking the square root
+\[
+     Z_{y_a}^2 Z_{y_{-a}}^2 Z_{y_{2a}} Z_{y_{-2a}}=1.
+\]
+The four sites are distinct since $p\ge5$. Thus either
+way the locus is open in a torus.
+
+For the differential at the stated point, first use all
+rows outside $I\cup\{q\}$. They have zero differential
+in $Z$ and can eliminate $dW_v$ for these same sites.
+Indeed the $x$-rows use only their own $dW_v$, and the
+$y$-rows use their own and those in the opposite layer.
+Their diagonal coefficients are $1+P_v^{e_v}\ne0$.
+In the remaining rows only $dW$ at $I\cup\{q\}$ enters
+the $x$-row differentials. Each row at $i\in I$ solves
+\[
+        \frac{dZ_i}{Z_i}=
+         \left(\frac{1+Z_q^2/Z_i}{w^2}+1+1/Z_i\right)dW_i .
+\]
+The last row at $q$ has differential
+\[
+        w\sum_{i\in N(q)}\frac{dZ_i}{Z_i}
+        +\sum_{i\in N(q)}
+                   \bigl(1+Z_q/Z_i+w(1+1/Z_i)\bigr)dW_i .
+\]
+If $N(q)\ne I$ this eliminates another $dZ$. Otherwise
+substitution gives $\sum_{i\in I}c_i\,dW_i$ as required.
+The rank is $2p$.
+\end{proof}
+
+Thus any smooth point as above puts all of $\Lambda$ on
+a unique geometric component. A point of $\Lambda$ where
+the incidence has only one local component suffices for
+the same conclusion, even without smoothness. We will
+use both criteria. The following section deals with
+one more critical site.

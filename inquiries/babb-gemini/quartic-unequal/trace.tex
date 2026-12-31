@@ -1,0 +1,164 @@
+\section{Collisions outside the quadratic subfield}\label{sec:trace}
+
+We sharpen the zero-offset calculation by prescribing the
+configuration of a collision. In this section $h\ge1$, $n=2h$,
+$1\le s<2h$ is odd and $\bar x=x^{2^h}$.
+Consider the power
+\[
+              P(x)=x^3\bar x^{1+2^s}.
+\]
+We seek a collision at step one with inputs $x,\bar x$ satisfying
+$\bar x\notin\{x,x+1\}$. Thus all four elements are outside
+$\F_{2^h}$. This is stronger than mere failure of APN, which
+in the four-position case for $h\ge14$ already follows
+from~\cite{reduction} since two positions coincide modulo $h$.
+
+\begin{theorem}\label{thm:trace}
+Put $a=\min(s,|h-s|,2h-s)$. Assume
+\[
+                   h\le135\qquad\text{or}\qquad h\ge4a+8 .
+\]
+A collision of the prescribed form exists except in exactly
+the following cases:
+\[
+\begin{array}{cl}
+\toprule
+\text{condition}&s\\
+\midrule
+ h\text{ odd}&h,\ 2h-1\\
+ h\text{ even}&h+1\\
+ h=4&3\\
+\bottomrule
+\end{array}
+\]
+In particular this decides the question for every $a\le32$
+and all $h$.
+\end{theorem}
+
+Write
+\[
+ T_j(U)=\sum_{i=0}^{j-1}U^{2^i},\qquad
+ L_j(U)=T_j(U)+U,\qquad
+ f_s(U)=U L_s(U)
+\]
+for $j\ge1$. A collision as in Theorem~\ref{thm:trace} exists
+exactly when $f_s$ fails to be injective on the hyperplane
+$\Tr_{\F_{2^h}/\F_2}U=1$. Indeed the calculation in the zero-offset
+case works in both directions. For an input $x$ use
+$c=x+\bar x$ and $Z=x/c$. Then $\bar Z=Z+1$.
+The trace-one arguments are $Z^2+Z$ and
+$(Z+1/c)^2+(Z+1/c)$. Conversely, their difference
+determines $1/c$ up to addition of one by Artin--Schreier.
+
+At $s=h$ or $s=h+1$ the restriction is $U^2+U$ or $U$,
+respectively. The first is injective on the hyperplane
+for odd $h$. The case $h=4,s=3$ has exponent $147$,
+a translate of $57$ in degree eight, so is APN.
+At $s=1$ the function $f_s$ is zero, giving a collision
+for $h\ge2$.
+
+\subsection{Reduction to short distances}
+
+It remains to consider $a>0$ away from the stated elementary cases.
+Choose a nearest multiple of $h$ to $s$. On the hyperplane
+we have the following descriptions, with $\epsilon\in\{0,1\}$:
+\begin{align}
+ s=\epsilon h+a:\qquad&
+       f_s(U)=U(L_a(U)+\epsilon),\label{eq:forward}\\
+ s=(2-\epsilon)h-a:\qquad&
+       f_s(U)^{2^a}=U^{2^a}(T_{a+1}(U)+\epsilon).\label{eq:back}
+\end{align}
+For the second identity, shift the sum of powers by $a$ and
+complete the $(2-\epsilon)$ full periods of length $h$.
+Taking an output Frobenius preserves equality.
+
+Here is the point estimate to be used on either side. For a
+polynomial $G$ on the right of~\eqref{eq:forward} or \eqref{eq:back}
+suppose the divided difference has an absolutely irreducible
+factor of degree $d$ defined over $\F_{2^h}$, off $U=U'$.
+Assume also that the classes of $U,U'$ are independent modulo
+$Z^2+Z$ over its geometric function field. As in the zero-offset
+argument, two translated Artin--Schreier substitutions give
+a geometrically integral curve of degree at most $2d$.
+Removing the three lines there leaves at least
+\[
+                2^h+1-(2d-1)(2d-2)2^{h/2}-6d
+\]
+points on its normalization. This is positive under
+$h\ge4a+8$, since $d\le2^{a+1}-1$ and
+$2^{h/2}\ge 2^{2a+4}>4d^2$. Any such point gives a collision.
+For~\eqref{eq:forward} with $a\ge2$, the weaker hypothesis
+$h\ge4a$ suffices since $d\le2^{a-1}$, so $2^{h/2}\ge4d^2$.
+Indeed $4d^2-(2d-1)(2d-2)=6d-2$ gives ample margin.
+
+\subsection{Positive offsets}
+
+Consider~\eqref{eq:forward}, with $a\ge2$. If $a$ is even then
+$\epsilon=1$ by oddness of $s$. Whenever $L_a(1)=\epsilon$,
+the expansion at one is $z^2+z^3+O(z^4)$ exactly as in the
+zero-offset argument, giving the required geometric factor.
+For every $a\ge2$ the degree $2^{a-1}+1$ is odd, so on any
+geometric factor the needed independence follows from the
+simple poles at infinity proved there.
+
+The remaining case has odd $a\ge3$ and $\epsilon=1$, hence
+even $h$. At $a=3$ the divided difference of $G=U^5+U^3+U$
+has the conic factor
+\[
+       U^2+(U')^2+\omega UU'+\omega^2,\qquad
+                          \omega^2+\omega+1=0
+\]
+over $\F_4\subset\F_{2^h}$. Indeed its product with its
+conjugate gives the divided difference. The conic is smooth
+since both affine partials vanish only when $U=U'=0$, which
+does not lie on it, and the two points at infinity are simple.
+
+For $a\ge5$ we prove that the entire divided difference is
+geometrically integral. Over $k=\overline{\F}_2$ write
+\[
+             G(U)=U(1+T_{a-1}(U))^2 .
+\]
+We first exclude a nontrivial polynomial composition $A(B(U))$.
+Both degrees would be odd and we may arrange $B(0)=A(0)=0$.
+Over zero all roots of $G$ except zero have multiplicity two,
+and zero is simple. Each root of $A$ has at least one preimage
+of odd multiplicity by oddness of $\deg B$. Thus every root of
+$A$ except zero must be double, and every root of $B$ except
+zero must be double as well. Write
+$A(U)=U g(U)^2,\ B(U)=U b(U)^2$ with $g,b$ nonconstant,
+squarefree and nonzero at zero. We obtain
+\[
+  1+T_{a-1}(U)=b(U)g(B(U)),\qquad
+  1=b'(U)g(B(U))+b(U)^3g'(B(U)).
+\]
+Reduction modulo $b$ gives $b'=1/g(0)$ by degree.
+If $g(t)-g(0)$ has initial degree $j\ge1$, at a root of $b$
+the two terms $b'(g(B)-g(0))$ and $b^3g'(B)$ have orders
+$2j$ and at least $2j+1$, respectively. They cannot cancel.
+
+The cover is separable, and polynomial indecomposability
+gives primitive geometric monodromy. Indeed an intermediate
+field is rational by L\"uroth, and the unique pole of the original
+map allows both factors to be made polynomial by choosing its
+image as infinity. The inertia at infinity contains a full
+cycle by tameness. By the Burnside--Schur theorem~\cite{schur},
+the group is doubly transitive unless it is contained in an
+affine group of prime degree.
+
+The inertia at zero fixes the simple root, and its action on
+each double root gives a quadratic character. For such a root
+$\alpha$ the local parameter $y=U+\alpha$ satisfies
+$t=G(\alpha+y)=\alpha y^2+y^3+O(y^4)$.
+The corresponding Artin--Schreier class is $\alpha^3/t$:
+subtracting $(\alpha/y)^2+\alpha/y$ leaves a regular series
+in $y$, itself an Artin--Schreier difference by Hensel's lemma,
+and the simple pole in $t$ proves nontriviality.
+There are $2^{a-2}>3$ roots, so at least two cubic values
+are distinct. Their characters are distinct by the same pole
+test. A cyclic group cannot have two distinct quadratic
+characters, whereas the point stabilizers in a prime-degree
+affine group are cyclic. This excludes the alternative.
+Double transitivity gives the claimed irreducibility because
+the generic off-diagonal ordered pairs of sheets form one
+orbit. The divided difference is monic in $U'$ and generically
+separable, ruling out vertical and repeated factors.

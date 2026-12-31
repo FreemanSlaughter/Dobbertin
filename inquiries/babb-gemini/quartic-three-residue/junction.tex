@@ -1,0 +1,146 @@
+\section{A sparse test for a smooth junction}
+
+Write $I_0=\{0,a,b,c\}$ and $R=I+M$, with $I$ the identity.
+Use a column $w\in\Z^e$ and an odd $m>1$ satisfying
+\begin{equation}\label{eq:column}
+                         Rw=m\mathbf e_0.
+\end{equation}
+The extension rule is $w_{i+e}=2w_i$. We will supply a divisor
+$h>1$ of $m$ for which
+\begin{equation}\label{eq:eigen}
+ Tw=\lambda w\bmod h,\qquad
+  \gcd(\lambda,h)=1,\qquad w_j\not\equiv0\bmod h\quad(0\le j<e).
+\end{equation}
+The divisor need not be prime.
+
+Recall the original collision incidence of~\cite[Section~2]{infinity}.
+Over $K=\kk$ extend the two lists $x,y$ by squaring after $e$
+steps, and let $D$ shift both lists with this wrap.
+The equations are $L_i(x)=L_i(y)$ for $0\le i<e$, where
+\[
+       L_i(x)=\prod_{s'\in I_0}x_{i+s'}
+                       +\prod_{s'\in I_0}(1+x_{i+s'}).
+\]
+For a binary list $y$, $L_i(y)=0$ precisely when the bits
+in the row $i+I_0\bmod e$ are mixed. Call $y$ proper when
+all rows are mixed. A single-bit change through proper lists
+keeps all rows zero even as the relevant coordinate varies
+over $K$.
+
+Use the parameterization
+\[
+   \frac{x_j}{1+x_j}=t^{w_j},\qquad t\in K^*,\qquad
+   t^{w_j}\ne1\quad(0\le j<e).
+\]
+On this open~\eqref{eq:column} ensures that all rows except
+the zeroth vanish. The remaining row has value
+\[
+                 f(t)=\frac{1+t^m}{\prod_{u\in I_0}(1+t^{w_u})}.
+\]
+For $\zeta$ primitive of order $h$, the parameters
+$\zeta,\zeta^\lambda$ give simple zeros whose first lists
+are shifts of each other. For a row of value zero,
+$H_i(x)=\partial L_i(x)/\partial x_i$ is nonzero on this open
+by~\cite[Section~8]{infinity}. In row zero the exact
+nonvanishing condition is $t^{m-w_0}\ne1$ from the product
+omitting the factor at zero.
+
+We recall how~\cite[Lemma~11]{infinity} applies with these
+two zeros. Suppose $y$ is proper, and changing one bit gives
+a word $y^*$ in which row zero alone is monochrome.
+Either of the following suffices to exclude APN.
+\begin{enumerate}
+\item There is a path from $y$ to $Dy$ by single-bit changes
+through proper lists.
+\item The word $Dy$ also differs from $y^*$ in just one bit,
+and $f(t)=1$ for some $t$ in the open with $t^{m-w_0}\ne1$.
+\end{enumerate}
+Indeed, varying the changing bit from its original value by $z$
+gives $z^k=f(t)$ with $k$ the sum of the Frobenius powers at
+that site in row zero. The curve is irreducible by Eisenstein
+at a simple zero, including when $k$ is even. In the second
+case two such curves meet at $z=1$ with every $H_i(x)$ nonzero,
+hence on a unique component. This joins a point to its shift
+on the derivative open. The binary and nonbinary lists exclude
+both translation sections. The count in~\cite{infinity} applies.
+
+For example, if the residues contain a pair $p,p+e/2$ then
+a word for the second case can always be chosen before testing
+$f$. Put zeros in the $e/2$ consecutive positions ending at
+$p$ and ones elsewhere. Each position has the opposite bit
+at distance $e/2$, so the word is proper. Its shift differs
+exactly at $p,p+e/2$. Take $y^*$ by making the two bits
+there equal to the bit at the third site of row zero.
+The only other row using the same opposite pair as its pair
+is row $e/2$, and the remaining site of that row has the
+opposite bit to the third site of row zero. Thus only row
+zero becomes monochrome.
+
+\subsection{Finding a regular solution at value one}
+
+Put
+\[
+ P(t)=\prod_{u=a,b,c}(1+t^{w_u}),\quad
+ F(t)=(1+t^{w_0})P(t)+1+t^m,\quad
+ \delta=m-w_0.
+\]
+Let $A\subset\Z$ be the exponent set of the Laurent polynomial
+$F$ after all cancellations in characteristic two.
+Suppose $A\ne\varnothing$ and $\delta\ne0$. For a nonzero
+integer $x$ write $o(x)=|x|/2^{v_2(x)}$. Define the set
+\[
+       \mathcal N=\{o(w_j):0\le j<e\}\cup\{o(\delta)\}.
+\]
+
+For $N'\in\mathcal N$ and an integer $k$ coprime to $N'$
+multiply the elements of $A$ by $k$ and reduce them modulo
+$N'$, retaining the residues occurring an odd number of times.
+Define $W(N',k)$ to be the length of a shortest circular arc
+containing those residues, or $N'$ if none remain.
+For a singleton this length is zero. For at least two residues
+it is $N'$ minus the largest circular gap.
+
+\begin{lemma}\label{lem:width}
+Assume~\eqref{eq:column} and~\eqref{eq:eigen}.
+Suppose $w_0$ is odd, all $w_a,w_b,w_c$ are even and exactly
+one is two modulo four. Under the conditions just stated, if
+there are choices $k_{N'}$ with $\gcd(k_{N'},N')=1$ and
+\begin{equation}\label{eq:width}
+                 3\sum_{N'\in\mathcal N}W(N',k_{N'})
+                          <\max A-\min A,
+\end{equation}
+then $f(t)=1$ has a solution on the required open
+with $H_0(x)\ne0$.
+\end{lemma}
+\begin{proof}
+First every root of $F$ in $K^*$ has multiplicity at most
+three. Indeed
+\[
+ F=(P+1)+t^{w_0}(P+t^\delta),\qquad
+ F'=t^{w_0-1}(P+t^\delta).
+\]
+At a multiple root $P=1$. The Laurent polynomial
+$Q=\prod_{u=a,b,c}(1+t^{w_u/2})$ has $Q^2=P$ and its
+derivative is nonzero there. Just one factor contributes
+to the derivative, and the others are nonzero since $P=1$.
+Thus $P+1$ has order two. If $P+t^\delta$ has order greater
+than two then $F$ has order two. Otherwise $F'$ has order
+at most two and $F$ has order at most three. This calculation
+also covers negative exponents since the parameter is nonzero.
+
+On the group of $N'$th roots of unity the map $t\mapsto t^k$
+is a permutation. After multiplying by a monomial we can
+evaluate $F(t^k)$ on that group by a polynomial of degree
+$W(N',k)$ when some residue remains. Indeed rotate a shortest
+arc so that it starts at zero. Thus the group contains at most
+$W(N',k)$ distinct roots of $F$ in every case, including the
+empty residue set by definition.
+
+The ordinary polynomial $t^{-\min A}F(t)$ has nonzero constant
+coefficient and degree $\max A-\min A$. All forbidden roots
+lie in the union of the groups indexed by $\mathcal N$, since
+in characteristic two a power of two in the order does not
+add geometric roots. The count with multiplicities in these
+groups is bounded by the left side of~\eqref{eq:width}.
+A remaining root yields the asserted regular solution.
+\end{proof}

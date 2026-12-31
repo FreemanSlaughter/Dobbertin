@@ -1,0 +1,137 @@
+\section{The local character at four sheets}
+
+We use the reductions in \cite[Sections 3--4]{flips}
+and \cite[Sections 5--6]{letters}.
+We spell out the transfer from the quadratic local
+character to an ordinary trace, including the choice
+of numerator that gives the integer comparisons.
+
+Hold $c_0,\ldots,c_{L-1}$ fixed over the algebraic
+closure of their rational function field, and vary
+\[
+            \Psi=c_L\quad\text{forward},\qquad
+            \Psi=1/c_L\quad\text{in reverse}.
+\]
+The cited reductions show that the geometric sign
+is detected on this line by Artin--Schreier classes
+at the places of the normalized path curve.
+A simple pole from a path with all pole orders equal
+accounts for items 1 and 3 of Theorem~\ref{main}.
+The other possible contributions are as follows.
+Take a candidate $j$ and put
+\[
+ \alpha=C/D,\quad g=\gcd(C,D),\quad s=(D/g)^j,\quad
+        m=D^j,\quad e=|E|/g^j .
+\]
+The path has all coordinates infinite with $x_0$
+of pole order $s$. At each of the $L$ steps the
+order stays equal or increases by the factor $\alpha$.
+There are exactly $j$ increases. Each choice of
+their positions is a pattern. In reverse order
+only the pattern with every step increasing occurs.
+The local target parameter $t$ is $\Psi^{\sgn E}$
+of order $e$. Use $z$ such that $1/x_0=z^s$.
+
+In this range
+\[
+        1<\alpha<2,\qquad 1<q/\alpha^j<2 .
+\]
+At $q=2$ this follows from the window.
+At $q=4$ we cannot have $j=1$ because $4\mid C$
+gives $|4D^2-C^2|\ge8D-4>4D$.
+Now $\alpha^{j+1}\le4(1+1/D)<8$.
+Also $\alpha^j\ge(16/5)^{2/3}>2$ for $D\ge5$.
+At $D=3$ one has $C=4$ and $j\ge3$, so again
+$\alpha^j>2$.
+
+The case $q=2$ takes the trace of $x_0^3$
+as in~\cite{flips}. For $q=4$,
+\cite[Sections 3 and 5]{letters} gives a tower
+at each such place
+\[
+        K((z))\ \supset\ B_0\ \supset\ K_1\
+                       \supset K((t))
+\]
+of degrees $2,2,e/4$ in succession. The coefficient
+field $K$ here is algebraically closed.
+The field $B_0$ is fixed by translation by one.
+Over $K_1$ the four conjugates of $z$ have pairwise
+differences of order $s+1$, and constitute the
+group of nearest conjugates. The required class is
+the trace to $K((t))$ of the quadratic class of
+$B_0/K_1$.
+
+\begin{lemma}\label{trace4}
+At $q=4$ let $y=x_0^2+x_0\in B_0$ and let $y'$ be
+its other conjugate over $K_1$. Then
+$v=y+y'$ is a unit with residue one.
+The required local class is represented, up to
+regular terms, by
+\[
+             \Tr_{K((z))/K((t))} x_0^7 v^{-3}.
+\]
+\end{lemma}
+\begin{proof}
+Take a bounded change $x_i\mapsto x_i+d_i$ and
+use $d_\ell=d_0^4$. In one row abbreviate
+$X=1/x_i,\ Y=1/x_{i+1},\ d=d_i,\ d'=d_{i+1}$.
+The normalized difference after division by
+$x_i^a x_{i+1}^bXY$ is
+\begin{equation}\label{increment}
+ \sum_{\substack{r,l\ge0\\r+l>0}}
+ \binom ar\binom bl X^{r-1}Y^{l-1}
+       \big(d^r(d')^l+(d+1)^r(d'+1)^l+1\big).
+\end{equation}
+Set $\kappa=2^{v_2(C)}\ge4$.
+The pure powers of $X$ in the numerator before
+division by $XY$ start no earlier than $X^{\kappa+1}$
+and those of $Y$ no earlier than $Y^3$.
+This follows by the binary binomial formula since
+$a\equiv1+\kappa\bmod2\kappa$ and the pure powers
+of two cancel. The same formula works for negative
+exponents by truncating at any fixed degree.
+By the order inequalities, including the wrap,
+the reduction is just $d+d'$.
+The residue solutions are constant vectors in $\F_4$,
+each simple since the fourth power has zero derivative.
+The series converge in the valuation ring for bounded
+increments and lift these vectors uniquely by Hensel's
+lemma.
+
+The four solutions belong to the same place.
+Indeed put $z'=z(1+d_0 z^s)^{-1/s}$ with initial
+multiplier one. Every leading coefficient along the
+path is preserved, so uniqueness of the successive
+lifts over $z'$ as in \cite[Section 3]{flips}
+identifies the resulting conjugate. For nonzero residue
+of $d_0$ the order of $z'-z$ is $s+1$.
+Thus these are exactly the nearest conjugates.
+Choosing residue $\omega\in\F_4\setminus\F_2$
+gives $v=d_0^2+d_0$ with residue one.
+In particular $y$ is a quadratic generator, and its
+class is $yy'/v^2$.
+
+Now $x_0^7+(x_0+1)^7=1+y+y^3$.
+Summing over the two letters therefore gives
+\[
+       \Tr_{K((z))/K_1}x_0^7 v^{-3}
+                           =1+v^{-2}+yy'/v^2 .
+\]
+The extra terms are integral and their trace stays
+integral. Such terms represent zero in the local
+Artin--Schreier quotient by Hensel's lemma.
+\end{proof}
+
+The coefficient of $t^{-k}$ for $k>0$ in the trace
+of an element $R$ is
+$\res_z(R\,t^k\,d\log t)$ by the wild residue identity
+of~\cite[Section 2]{flips}.
+Here $R=x_0^{2q-1}$ times $1$ or $v^{-3}$.
+The cited local calculations give
+$1+\ord_z(dt/dz)=e+(q-1)s$. Thus only
+\[
+                       1\le k\le qm/|E|
+\]
+is needed. Coefficients from all places at a given
+target are added before reducing by Artin--Schreier
+equivalence.

@@ -1,0 +1,742 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Fourth moments for four positions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Fourth moments for four positions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+\newcommand{\bound}{1459}
+{\huge\bfseries\color{ink}Fourth moments for four positions\par}
+\vspace{5pt}
+{\large\color{teal}Sparse derivative equations and a finite cover in prime degree\par}
+\vspace{7pt}
+
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\ct}{\operatorname{CT}}
+\newcommand{\Ex}{\mathbb E}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\wm}{\mathbf W}
+\newcommand{\pp}{\mathbf p}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\const}{\tfrac{23}{16}}
+A position in a binary power gives one entry in every row
+of the derivative system. We use the resulting sparsity
+twice. A product of triangles gives a coefficient bound on
+the relevant cohomology. Each variable of that coefficient
+occurs in at most four factors, so fourth moments on the unit
+circle give a uniform estimate. We give applications to prime
+degrees and to lifts over a subfield.
+
+\section{Statements}
+
+Let $S\subset\Z/n$ consist of four distinct positions, and put
+$d_S=\sum_{i\in S}2^i$ with representatives in $[0,n-1]$.
+We call $S$ APN when $x^{d_S}$ is almost perfect nonlinear on
+$\F_{2^n}$. By scaling, its derivative $x^{d_S}+(x+1)^{d_S}$
+must then be injective on the pairs $\{x,x+1\}$, and conversely.
+Translation of $S$ applies a Frobenius to the output.
+
+\begin{theorem}\label{main}
+For $n=2^j m$ with $j\ge0$ and $m$ a prime exceeding $\bound$,
+the only APN supports of size four are the translates of
+$\{0,3,4,5\}$.
+\end{theorem}
+
+As in~\cite{weighted}, a compression of $S$ consists of an
+integer $1\le e<n$ and $U=\{0,a,b,s\}$ with $0<a<b<s$,
+$\gcd(e,a,b,s)=\gcd(e,n)=1$,
+such that $S$ is a translate of $U/e$ modulo $n$.
+
+\begin{theorem}\label{uniform}
+Suppose $S$ has a compression $(e,U)$ with
+\begin{equation}\label{eq:uniform}
+           \const e+4e\log_2\Big(\sum_{u\in U}2^{u/e}\Big)<n .
+\end{equation}
+Then $S$ is APN if and only if $e=1$, $U=\{0,3,4,5\}$ and
+$3\nmid n$.
+\end{theorem}
+
+The use of $\sum_{u\in U}$ includes $u=0$. Section~\ref{mom}
+gives a more precise individual test. There is no upper
+cutoff on $e$ other than the compression convention above.
+
+\begin{corollary}\label{co:lifts}
+Let $p\ge3$ be odd, $m\ge1$, $n=pm$, $\gcd(A,p)=1$.
+Let $l,r$ be nonzero integers with $lt\equiv r\bmod m$
+and put $d=\gcd(l,m)$. The following conditions rule
+out APN for the indicated supports of size four.
+\[
+\begin{array}{ll}
+ \{0,Am,t,t+Bm\},\quad\gcd(B,p)=1 &
+ m>pd(9.4375|l|+4|r|),\\
+ \{0,Am,1+Bm,t\} &
+ m>pd(10.726|l|+4|r|).
+\end{array}
+\]
+\end{corollary}
+
+\section{A polynomial for the trace bound}
+
+We retain the setting of~\cite[Proposition 3]{weighted}
+with no coordinate exclusions. Thus $X,Y$ are two lists
+of $N$ coordinates over $\overline{\F}_2$ and
+$V=\{f(X)=f(Y)\}$ for a dominant, generically \'etale
+polynomial map of $\A^N$ into itself. On both lists $R$
+acts by a single permutation cycle with powers of two,
+the wrap exponents summing to $n$ on each list. Assume
+invariance of $V$ in both directions.
+Let $\wm=(W_{ij})$ be a nonnegative integral matrix
+bounding the degree of $f_i$ in each coordinate $j$.
+
+\begin{proposition}\label{coefficient}
+For $0<L<2^n$, the absolute value of the selected trace
+in~\cite[Proposition 3]{weighted} is at most $L\,C(\wm)$,
+where
+\begin{equation}\label{eq:coefficient}
+ C(\wm)=[z_1^2\cdots z_N^2]
+   \prod_{i=1}^N \sum_{m\ge1}
+                  \left(\sum_{j=1}^N W_{ij}z_j\right)^m .
+\end{equation}
+\end{proposition}
+\begin{proof}
+We specify the comparison with mixed volume since the
+polytopes here can have codimension. Use Euclidean volume
+in lattice coordinates. In the $j$th pair of variables
+let $\Delta_j$ denote the triangle with vertices the origin
+and the two unit vectors. In the $i$th equation allow all
+monomials of
+\[
+                     P_i=\sum_j W_{ij}\Delta_j .
+\]
+This product of triangles contains the support by separation
+of the two lists, even when several slots of one row use
+the same coordinate. The spaces contain constants and are
+closed under decreasing any exponent.
+
+We recall the cohomological steps. The selected trace is
+the alternating trace on compact supports of the zeroth
+perverse cohomology of the constant sheaf shifted by $N$,
+retaining eigenvalues with every conjugate of modulus at
+most $L$. Coefficients are $\Q_\lambda$ for an odd prime
+$\lambda$. Let $J$ be removal of one independent generic
+cut $x=c$ in each of the $2N$ coordinates, restricted to
+the scheme in question. By the concentration and
+specialization steps of~\cite[proof of Proposition 3]{weighted},
+the absolute trace is at most
+\[
+                   L\dim H^N_c(V',RJ_*\Q_\lambda),
+\]
+where $V'$ uses independent generic equations supported
+on the $P_i$ in characteristic two. Indeed, the coordinate
+cut argument applies directly to $V$ under the stated
+hypotheses. For specialization take the original equations
+plus a parameter times independent polynomials in our
+spaces. The cosupport argument on this total scheme uses
+only the number of equations. The commutation of $RJ_*$
+with passage to the two fibers uses the independent cut
+parameters. Thus neither step requires full-dimensional
+$P_i$ or purity of $V$. The new fiber $V'$ is empty or
+pure of dimension $N$, by the independent constants in
+the incidence over coefficient space and the height
+theorem. We can assume it is nonempty.
+
+For clarity, the full-dimensional hypothesis in
+\cite[Proposition 5.4.2]{wan} prevents a direct application
+to these $P_i$. Instead lift $V'$ and the cuts to
+characteristic zero by the trait argument
+of~\cite[Lemma 2]{boxes}. Here are the details of the
+adaptation. Take independent coefficient and cut parameters
+over the integers and the strict henselization of the
+localization at $(2)$. Their reductions give the required
+generic data. The equations and the uniformizer form a
+regular sequence locally at every point of the special
+fiber by the dimension just established. Permuting the
+sequence gives flatness and a relative complete intersection.
+On the generic fiber the independent constants give the
+same dimension argument. For ordinary direct image from
+the cut complement one first works over the whole space
+of cut parameters. Subtracting the corresponding variable
+from each parameter gives independent coordinate divisors
+over the original scheme. The smooth-pair calculation and
+localization triangle of the cited lemma therefore give
+the required restriction identities after localization
+and strict henselization.
+
+The specialization injection of that lemma applies with
+the same shifts $N+1$ on the trait and $N$ on each fiber.
+It bounds the middle compactly supported dimension with
+$\F_\lambda$ coefficients by that on the generic fiber.
+On both geometric fibers the middle dimension agrees for
+$\F_\lambda$ and $\Q_\lambda$. Indeed concentration for
+generic coordinate cuts holds for the shifted constant
+sheaves of these pure complete intersections with either
+coefficient field, by the two affine vanishing arguments
+of~\cite[Proposition 3]{weighted}. The Euler characteristics
+then agree by the Kummer expansion on the cuts and the
+universal coefficient sequence for each intersection,
+as in~\cite[Section 2]{boxes}.
+
+Over characteristic zero the resulting dimension is
+$(-1)^N$ times the alternating sum of compactly supported
+Euler characteristics of the generic scheme cut by each
+subset of the coordinate cuts. Stratify each term by which
+of the remaining coordinates vanish. Setting a coordinate
+to zero or its corresponding cut value gives the same
+generic projected spaces by downward closure. For each
+nonempty set of coordinates thus fixed, summing over their
+two choices cancels by the alternating signs. We obtain
+just $(-1)^N$ times the generic torus Euler characteristic.
+By the toric calculation in~\cite[Section 3]{boxes}, valid
+also for lower-dimensional polytopes, this is
+\[
+  \sum_{\substack{m_i>0\\\sum m_i=2N}}
+       \left(\prod_i m_i!\right)[t_1^{m_1}\cdots t_N^{m_N}]
+       \prod_j\frac{(\sum_i W_{ij}t_i)^2}{2}.
+\]
+In fact the product is the volume of the Minkowski sum
+$\sum_i t_iP_i$. The multinomial expansion assigns
+$k_{ij}\ge0$ copies of $W_{ij}$ with column sums $2$ and
+row sums $m_i$, with multiplier
+$\prod_i m_i!/\prod_{ij} k_{ij}!$. This gives exactly
+\eqref{eq:coefficient}.
+\end{proof}
+
+\section{The fourth moment}\label{mom}
+
+Suppose now that there are $N=b_0 e$ rows and columns,
+labeled by $(i,j)$ with $0\le i<e$, $j\in\Z/b_0$.
+Each of four slots $u$ has a nonnegative first offset
+$a_u$ and sends every row to a column by a permutation
+$\pi_u$ increasing the first index by $a_u$ modulo $e$.
+To entry $((i,j),\pi_u(i,j))$ it contributes
+$2^{\lfloor(i+a_u)/e\rfloor}$ in $\wm$. Assume the
+partition into coincident slots is independent of the row,
+as holds for simultaneous translations with a fixed wrap
+shift in the second index. Put
+\[
+ \theta=2^{1/e},\quad Z=\sum_u\theta^{a_u},\quad
+ p_g=Z^{-1}\sum_{u\in g}\theta^{a_u}
+\]
+for the groups $g$ of coincident slots. Pad $\pp$ with
+zeroes to length four. Define
+\[
+ H(y_1,y_2,y_3,y_4)=
+ \sum_{\substack{\nu\in\{0,1,2\}^4\\|\nu|>0}}
+       \frac{|\nu|!}{\prod_i\nu_i!}\,y^\nu,\qquad
+ v_k=[y^k]H(y)^2,\quad k\in\{0,1,2,3,4\}^4 .
+\]
+For $-2\le j\le12$ put
+\[
+  \mu_0=1,\qquad
+  \mu_j=\frac{2^j-2^{-j}}{2j\cdot0.693}\quad(j\ne0),\qquad
+  F_t(\pp)=\sum_{k:v_k\ne0} v_k^2\mu_{|k|-4}
+                      t^{2|k|-8}\pp^{2k}\quad(t>0).
+\]
+
+\begin{lemma}\label{moment}
+For every $t>0$ one has
+\[
+    C(\wm)^2\le\left(Z^8 F_t(\pp)\right)^{N/2},\qquad
+    F_{24/25}(\pp)<73/10<2^{23/8}.
+\]
+\end{lemma}
+\begin{proof}
+In~\eqref{eq:coefficient} every exponent of an individual
+variable can be truncated at two in each factor. This
+gives $H$ on the entries $W_{ij}z_j$, using one variable
+per distinct column of the row and padding with zeroes.
+For a column in layer $i$, set
+\[
+             z_{ij}=Z^{-1}r_i\zeta_{ij},\qquad
+             r_i=t\,2^{(i-(e-1)/2)/e}
+\]
+with $\zeta_{ij}$ independent uniform phases on the unit
+circle. Then the arguments of $H$ for a row in layer $i$
+are $r_i p_g$ times the corresponding phases, including
+for wrapped slots.
+
+Fourier coefficient extraction bounds $C(\wm)$ by the
+product of the inverse squares of the radii times the
+expectation of the product of absolute values. Each phase
+occurs in at most four factors. This expectation is at
+most the product of their fourth norms. Indeed one may
+integrate one variable at a time using H\"older with
+exponent four on the dependent factors and padding with
+ones. Taking fourth powers at the next integration then
+keeps exactly the partial fourth moments.
+For row $i$ the fourth moment equals
+\[
+              \sum_k v_k^2 r_i^{2|k|}\pp^{2k}
+\]
+by applying Parseval to the square. Including the radii
+and using the arithmetic-geometric mean gives
+\[
+    C(\wm)^{4/N}\le Z^8\sum_k v_k^2\pp^{2k}
+                                  \frac1e\sum_i r_i^{2|k|-8}.
+\]
+For $j=|k|-4$ the midpoint rule for the convex function
+$2^{2jx}$ on $[-1/2,1/2]$ bounds the average by
+$t^{2j}\mu_j$. Here $\log 2>0.693$ for the natural
+logarithm, by summing $\sum_{a=1}^{16}2^{-a}/a$.
+
+The remaining check is a finite coefficient comparison.
+At $t=24/25$ multiply each term by
+$(p_1+\cdots+p_4)^{32-2|k|}$, which equals one.
+For every weakly decreasing $\nu$ of size $32$ and
+length four including zeroes, the ratio to the coefficient
+of $\pp^\nu$ in $(\sum_i p_i)^{32}$ is
+\begin{equation}\label{eq:bernstein}
+   \sum_{2k\le\nu}v_k^2\mu_{|k|-4}
+          (24/25)^{2|k|-8}
+          \frac{(32-2|k|)!}{32!}
+          \prod_i\frac{\nu_i!}{(\nu_i-2k_i)!}
+       <73/10 ,
+\end{equation}
+where terms with $v_k=0$ are omitted. The verifier
+evaluates all $351$ ratios by exact arithmetic. Symmetry
+gives all coefficients, and $73^8<2^{23}10^8$.
+\end{proof}
+
+\subsection{Applying the mixed volume estimate}
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+Use the full derivative incidence of~\cite[Theorem 2]{weighted}.
+Its $e$ rows are $f_i(X)=f_i(Y)$, with
+\[
+ f_i(X)=\prod_{u\in U}X_{i+u}+\prod_{u\in U}(1+X_{i+u}),
+ \qquad X_{i+e}=X_i^2 .
+\]
+The Jacobian is upper triangular with diagonal entries
+of constant term one. Use $R$ the $n$th power of the shift
+appending squares. Coprimality gives one permutation cycle
+in each list. The component argument of the cited theorem,
+using~\cite{classification}, gives at least three fixed
+components of dimension $e$ unless $(e,U)=(1,\{0,3,4,5\})$.
+The trace identity there uses $L=2^{n/2}$ and includes
+excess-dimensional components. If $C(\wm)^2<2^n$,
+Proposition~\ref{coefficient} forces more than $2^{n+1}$
+fixed pairs and hence failure of APN. Lemma~\ref{moment}
+with $b_0=1$ gives this inequality under~\eqref{eq:uniform}.
+The exceptional case is the Kasami support $57$, APN when
+$3\nmid n$ and linear on $\F_8$ when $3\mid n$,
+as in~\cite[Theorem 2]{weighted}.
+\end{proof}
+
+Consequently the following is also sufficient in place
+of~\eqref{eq:uniform}, for any positive $t$.
+\begin{equation}\label{eq:extra}
+                    \left(Z^8F_t(\pp)\right)^e<2^{2n}.
+\end{equation}
+
+\begin{proof}[Proof of Corollary~\ref{co:lifts}]
+Negate both integers if necessary so $l>0$.
+Take $e=l/d$, $u=|r|/d$, $M=m/d$ and $b_0=pd$.
+Then $d\mid r$ and $\gcd(e,M)=1$. Use the arrays
+of~\cite[Theorem 1 and Corollary 2]{lifts}, with
+$\ell=e$, each pair of offsets acting by a translation
+and the wrap convention there. The four first offsets are
+\[
+\begin{array}{cl}
+ (0,0,u,u)&\text{for two pairs, exchanging pairs when }r<0,\\
+ (0,0,e,u)&\text{for the second support with }r>0,\\
+ (0,u,u,u+e)&\text{for the second support with }r<0 .
+\end{array}
+\]
+Wraps shift the second index by a fixed amount. Two slots
+with first offsets congruent modulo $e$ have wraps differing
+by a constant, so the coincident groups do not depend on the
+row. In these three cases $Z\le4\theta^u$, $5\theta^u$,
+$5\theta^u$, respectively. We have $4\log_2 5<9.2885$ by
+raising to the $2000$th power. The stated inequalities
+therefore imply
+\[
+                      2^M>2^{\const N} Z^{4N}.
+\]
+We have $M>e$. In the positive single-bit case $u=2e$,
+one has $t\equiv2\bmod M$ and the exponent on
+$\F_{2^M}$ reduces to $1+1+2+4=8$, whose derivative
+is constant. In the positive single-bit case $u=e$, the direct
+$\ell=1$ argument in~\cite[Section 6]{lifts} applies,
+since $2^M>\tfrac32\,5^{4pd}$. In the other cases the
+selected trace bound in that paper uses $L=2^{n-M/2}$.
+The verified dominance, generic \'etaleness and cyclic
+permutation hypotheses there give Proposition~\ref{coefficient}
+on the original full incidence. Thus the error is at most
+$L\, C(\wm)<2^n$ by Lemma~\ref{moment}. The same component
+and fixed-point arguments as in~\cite{lifts} exclude APN.
+\end{proof}
+
+
+\section{A cover in three coordinates}
+
+We prove the prime case of Theorem~\ref{main}. Denote the
+prime degree by $p>\bound$. The first such prime is $1471$.
+We work with positions divided by $p$ on the unit circle.
+Translate so that zero follows a largest gap and represent
+the four positions by
+\[
+                   \sigma(0,x,y,z),\qquad \sigma\in\{1,-1\},
+\]
+where
+\begin{equation}\label{eq:chamber}
+ 0\le x\le y\le z\le3/4,\qquad
+ \max(x,y-x,z-y)\le1-z,\qquad x+y\le z.
+\end{equation}
+Indeed the gap has length at least $1/4$ and its two
+neighboring gaps may be ordered by reading in the appropriate
+direction. Both signs are tested throughout. In particular
+we use no invariance of APN under reflection.
+
+For $1\le h\le200$ multiply the signed coordinates by $h$
+and lift from the circle to the line, taking zero to zero.
+Subtract their minimum and write $d_0=0,d_1,d_2,d_3$ for the
+distances in increasing order. At a rational support
+$d_j$ have denominator dividing $p$. We look for
+\begin{equation}\label{eq:short}
+    23h/16+4h\log_2\left(\sum_{j=0}^3 2^{P d_j/h}\right)<P
+\end{equation}
+at some $P\le p$. This implies the same inequality
+with $P$ replaced by $p$. In fact after division by $P$
+the logarithmic term is $4h$ times the logarithm of the
+$\ell^P$ norm of $(2^{d_j/h})_j$, and that norm is
+nonincreasing. At $p$, divide $h$ and all the $pd_j$
+by their common gcd. The resulting denominator $e$ and
+numerators form a compression since $h<p$, the positions
+are distinct, and $h$ is invertible modulo $p$. The cost
+on the left is divided by the gcd. This gives
+Theorem~\ref{uniform}.
+
+\subsection{Interval and point tests}
+
+For a box at depth $b$ write $N=2^b$ and
+\[
+              (x,y,z)\in\frac1N
+                         \big((i,j,k)+[0,1]^3\big).
+\]
+With $M=2N$, reduce $h(2i+1,2j+1,2k+1)$ to centered
+residues modulo $M$, each in $[-M/2,M/2)$, then multiply
+by $\sigma$. Use these numbers with radius $h$ and
+adjoin a fourth interval consisting of zero alone, all in
+units of $1/M$. These intervals contain suitable lifts of
+every multiplied point, irrespective of any crossing of
+the chosen cut on the circle. For an exact point of prime
+denominator $p$, take $M=p$, multiply its integer numerators
+by $h$ before centering, use radius zero and take $P=p$.
+
+Write $l$ for the least lower endpoint and $r_0\le\cdots\le r_3$
+for the upper endpoints in order. Then
+\[
+                   D_0=0,\qquad D_j=r_j-l\quad(1\le j\le3)
+\]
+give $Md_j\le D_j$ by monotonicity of ordered values.
+With $A_h=16P-23h$, the test is as follows.
+\begin{enumerate}
+\item Skip if $64P D_3\ge M A_h$. The largest term alone
+prevents certification by these upper bounds. For a box
+one can skip $8h\ge M$ in advance since $D_3\ge2h$.
+\item Accept immediately if $64P D_3<M(A_h-128h)$,
+by bounding the sum by four times the largest term.
+This width comparison applies to both signs.
+\item Otherwise put $K=4096$, $B=2^{40}$,
+$Q=1099325578240$, and form
+\[
+  E_0=B,\qquad E_{j+1}=\left\lceil Q E_j/B\right\rceil
+                        \quad(0\le j<16K).
+\]
+We have $2Q^K\ge B^K$, so $E_j\ge B2^{-j/K}$.
+For each sign accept if
+\begin{equation}\label{eq:lookup}
+ \sum_{i=0}^3 E_{t_i}< B,\qquad
+ t_i=\min\left(16K,
+    \left\lfloor\frac{K(M A_h-64P D_i)}{64hM}\right\rfloor\right).
+\end{equation}
+Indeed $E_{t_i}/B$ bounds the $i$th summand of
+\eqref{eq:short} inside the logarithm divided by
+$2^{A_h/(64h)}$, proving~\eqref{eq:short}.
+\end{enumerate}
+
+The independent checker packs the width comparisons for
+all $h$ into bit sets. The union of the four intervals
+has span below a threshold $T\le M/4$ exactly when each
+pair of centers has distance plus the two radii below $T$.
+Here the widths of the three nonconstant intervals are
+all the same, so the comparisons of those pairs also
+bound each individual width. One may use circular distances
+in these comparisons. The tests against zero put all
+centers strictly inside $(-M/4,M/4)$, where their pairwise
+distances agree with the circular ones.
+
+\subsection{Subdivision and the finite list}
+
+The recursion starts at depth zero with both signs.
+Discard a box if any of
+\[
+ \begin{gathered}
+  i>j+1,\quad j>k+1,\quad4k>3N,\quad i+k>N,\\
+  j+k-i>N+1,\quad2k-j>N+1,\quad i+j>k+1
+ \end{gathered}
+\]
+holds, since then it misses~\eqref{eq:chamber}.
+Remove the signs certified by some $1\le h\le200$ with
+$P=1471$. Bisect each of the three coordinates of every
+box with a remaining sign, passing on those signs.
+At depth $12$ separate the unhandled portion as follows.
+\begin{enumerate}
+\item For $p\ge1900$, apply the same recursion starting
+at that box with $P=1900$ instead. Every sign is
+certified by depth $15$.
+\item For each prime $1471\le p<1900$ the box has at most
+one point with coordinates in $\frac1p\Z$ since $p<4096$.
+Test all such points with four distinct positions in
+\eqref{eq:chamber} using the exact point test above.
+A positive numerator less than $p$ cannot lie on a
+dyadic boundary. The verifier enumerates numerators by
+placing each one in its unique interval on each axis
+and intersecting the prime sets.
+\end{enumerate}
+
+The certificate \path{cover.csv} gives the number visited,
+discarded by the chamber inequalities and left unresolved at
+each depth. Here are the totals for the two targets and
+the last levels of the second recursion.
+\[
+\begin{array}{rrrrr}
+\toprule
+P & b &\text{visited}&\text{outside}&\text{unresolved}\\
+\midrule
+1471&0\text{--}12&11006121&20867&1703799\\
+1900&12&328034&0&265\\
+    &13&2120&0&11\\
+    &14&88&0&4\\
+    &15&32&0&0\\
+\bottomrule
+\end{array}
+\]
+The first recursion has $328034$ unresolved depth-$12$
+boxes, with $1318911$ discrete points over the indicated
+primes. The exact point test leaves $1997$ signed points.
+The verifier recomputes all subdivisions and compares the
+set of remaining tuples $(p,px,py,pz,\sigma)$ to the two
+certificate files described next.
+
+\subsection{The scalar comparisons}
+
+The file \path{moments.csv} gives $1991$ signed points
+and the witnesses $e,t$, recording the numerator of $t$
+in units of $1/16$. To recover $U$, multiply the four
+signed integer numerators by $e$ modulo $p$, translate
+the point after the unique gap longer than $3p/4$ to zero
+and read in increasing order. Existence of that gap and
+the compression conditions are verified. This prescription
+also applies to the six remaining points.
+
+For each of these $1991$ rows the verifier checks
+\eqref{eq:extra} by integers. Bound $\theta^r$ for
+$0\le r<e$ between successive multiples of $2^{-32}$
+by taking $e$th powers, then scale by powers of two for
+all larger exponents. Form upper and lower bounds for
+$Z$ by addition. Use upper bounds for grouped numerators
+and the lower bound for $Z$ in $\pp$. All coefficients of
+$F_t$ are nonnegative. The ceiling of the resulting upper
+bound on $Z^8 F_t(\pp)$ raised to the $e$th power is
+strictly less than $2^{2p}$ in every case.
+
+
+\section{Taking six coefficients in groups}\label{groups}
+
+For the six rows of \path{groups.csv} we evaluate a
+sharper fourth-moment bound on~\eqref{eq:coefficient}.
+The following calculation uses only the compression,
+selected columns, four radii and one integer $d$ per row.
+All angular expectations refer to independent phases
+uniform on the unit circle. We give the details so the
+large coefficients need never be materialized.
+
+\subsection{Eliminating selected columns}
+
+Use row and column labels in $\Z/e$ represented by
+$0,\ldots,e-1$. Let $J$ be the selected column set.
+For each $j\in J$ combine the four rows $i=j-u$, $u\in U$,
+into a group. The sets of rows are disjoint as checked in
+the certificate. The other twelve column occurrences in a
+group are all distinct. Indeed the twelve ordered nonzero
+differences in $U$ are distinct modulo $e$, also checked
+in every case. None of these twelve columns is selected.
+Call each remaining row a singleton. Write $I$ for the
+union of the four-row groups.
+
+The column radii $\rho_j=R_j/1000$ are constant on four
+half-open intervals with left endpoints the four residues
+of $U$ in sorted order and last right endpoint $e$.
+The CSV supplies the four values of the numerator.
+After substituting $z_j=\rho_j\zeta_j$, the factor of
+\eqref{eq:coefficient} in row $i$ can be truncated to
+\[
+       H_i=H\left(
+       2^{\lfloor(i+u)/e\rfloor}\rho_{i+u}\zeta_{i+u}
+                                     :u\in U\right),
+\]
+where only subscripts are read modulo $e$.
+For a group centered on $j$ take
+$G=[\zeta_j^2]\prod_{i\in j-U} H_i$.
+For a singleton use $G=H_i$. This performs the exact
+coefficient extraction at all selected columns.
+
+The following weights improve the application of H\"older
+to the remaining variables. Put
+\[
+       w_D(\zeta)=1+\tfrac12(D/100)^2+(D/100)\Re\zeta .
+\]
+For a column $j\in I\setminus J$ apply $w_d$ to its
+occurrence in the row with offset $0$ and $w_{-d}$ to
+its occurrence with offset $s=\max U$. The other weights
+are one. Here we identify row and column label sets.
+Both weights are positive, and their product is at least
+one since $(\Re\zeta)^2\le1$. Let $W_G$ be the product
+of all weights on occurrences in a group or singleton.
+Fourier extraction on the remaining columns, followed
+by insertion of $(\prod_G W_G)^{1/4}\ge1$, gives
+\begin{equation}\label{eq:group}
+          C(\wm)^4\le
+       \frac{\prod_G \Ex(|G|^4 W_G)}{\prod_j \rho_j^8}.
+\end{equation}
+Indeed one applies the same successive H\"older inequality
+as in Lemma~\ref{moment} to $|G| W_G^{1/4}$. Each remaining
+phase still occurs in at most four such functions. The
+denominator includes every column, since the selected
+coefficients were also taken after the radial substitution.
+
+\subsection{Integral evaluation}
+
+Take the selected column first in each row of a group and
+take the offset-zero column first in a singleton. The
+first column in either case is unweighted by the rule
+above. Expand the row polynomial in this first phase as
+$H_i=\sum_{a=0}^2 \zeta^a P_{i,a}$.
+Over the three other phases of that row form the 81 entries
+\[
+     T_i(a,b,c,f)=
+       \Ex\!\left(P_{i,a}P_{i,b}
+         \overline{P_{i,c}P_{i,f}}\,
+                   \prod_{\text{row}} w_D\right).
+\]
+The unweighted choice means $D=0$. The singleton moment
+is $\sum_{a+b=c+f}T_i(a,b,c,f)$. The moment of a group
+is the coefficient of $x_1^2x_2^2x_3^2x_4^2$ in
+\[
+       \prod_{i\in j-U}
+          \sum_{a,b,c,f=0}^2 T_i(a,b,c,f)x_1^a x_2^b x_3^c x_4^f.
+\]
+This follows by expanding the four occurrences of the
+extracted coefficient and using disjointness of the three
+other phases across the four rows.
+
+The verifier clears $1000^8$ in each $P_{i,a}$ because
+$H$ has total degree at most eight. With $L_0=20000$ the
+Laurent coefficients of $L_0w_D$ are $L_0+D^2$ at zero,
+$100D$ at $\pm1$ and zero elsewhere. Thus the verifier
+computes integral entries $1000^{32}L_0^3 T_i$ by
+multiplication and constant-term extraction in three
+variables. Write $V$ for the product of the resulting
+integral moments. The upper bound in~\eqref{eq:group}
+is below $2^{2p}$ precisely when
+\[
+                 V<2^{2p}1000^{24e}L_0^{3e}\prod_j R_j^8.
+\]
+For each row the table gives the floor of the base-two
+logarithm of the ratio of the right side to the left side,
+computed by integer comparison. The sets $J$ are obtained
+by reading $0,h,2h,\ldots,(e-1)h$ modulo $e$, retaining a
+column whenever all four incident rows are still unused.
+Here $\mathbf R$ lists the four radius numerators.
+{\small
+\[
+\begin{array}{rrrrrrrrr}
+\toprule
+ p&(px,py,pz)&\sigma&e&h&d&\mathbf R&|J|&\text{floor}\\
+\midrule
+1471&(136,611,963)&-1&55&1&30&(12,15,19,25)&9&8\\
+1471&(143,242,695)& 1&42&11&40&(3,3,4,6)&8&9\\
+1471&(156,194,404)& 1&113&1&20&(60,72,89,109)&22&1\\
+1483&(42,352,690)& 1&105&23&25&(58,74,90,105)&20&24\\
+1483&(426,556,998)& 1&104&17&25&(61,72,88,110)&21&24\\
+1531&(43,370,711)&-1&108&11&25&(58,73,90,105)&24&3\\
+\bottomrule
+\end{array}
+\]}
+This gives $C(\wm)^2<2^p$ for each of these six
+compressions.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The subdivision and the two finite checks produce a
+compression meeting the coefficient bound for every
+support in prime degree $p>\bound$. The component and
+counting argument of Theorem~\ref{uniform} now applies.
+Since $3\nmid p$, precisely the translates of the Kasami
+support occur. The quadratic lift theorem
+\cite[Theorem 1]{lift} propagates the classification
+from degree $r$ to $2r$ whenever $r\ge14$. Iteration
+gives the result for every indicated $j$.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{weighted}
+\emph{Weighted degrees and the prime threshold},
+\path{quartic-prime-bound/prime.tex}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+\path{quartic-zonotope/boxes.tex}.
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{classification}
+\emph{Weight four in large prime degrees},
+\path{quartic-classification/classification.tex}.
+\bibitem{lifts}
+\emph{Weighted bounds for conjugate arrays},
+\path{quartic-weighted-lifts/weighted.tex}.
+\bibitem{lift}
+\emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/reduction.tex}.
+\end{thebibliography}
+\end{document}

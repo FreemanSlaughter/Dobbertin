@@ -1,0 +1,74 @@
+\section{Dimension of the full cycle}\label{sec:pure}
+
+To sharpen the estimate we can omit all the inequalities
+$H_i(x)\ne0$ when counting. We need a dimension statement even
+on strata where many rows lose their diagonal derivatives.
+
+\begin{lemma}\label{lem:pure}
+The projective scheme $W$ of \eqref{eq:rows} has pure dimension
+$\ell$. The affine scheme $\widehat Y$ given by $L_i(x)=L_i(y)$
+alone is therefore of pure dimension $\ell$ as well.
+\end{lemma}
+\begin{proof}
+Stratify according to the vanishing coordinates of the vertices
+and according to whether
+\[
+ V_i=P_{i+1}P_{i+2}P_{i+3}
+\]
+is zero, proportional to $(1,1,1,1)$ and nonzero, or neither.
+Here the product uses arbitrary representatives componentwise.
+Let $z_i$ be the number of zero coordinates of $P_i$, at most
+two since $P_i\in\mathcal H$. Work modulo $\ell$ on indices.
+
+We count independent differentials vanishing on each stratum in
+the smooth ambient product. Use local coordinates of the vertices
+in order. Any row with $z_i=0$ and $V_i$ nonconstant across
+coordinates has one pivot at vertex $i$. Indeed the derivative
+there is the nonzero form induced by $V_i$ on the tangent space
+to $\mathcal H$, since the form vanishes on $P_i$ itself.
+The remaining nonzero derivatives can occur only at later vertices
+because wrapped powers have zero derivative.
+For $z_i>0$ use instead the $z_i$ independent zero-coordinate
+conditions on that vertex.
+
+There are two kinds of missing pivot, both at zero-free vertices.
+First suppose $V_i$ is a nonzero constant vector. Its next three
+vertices are all zero-free. For $i<\ell-1$, requiring the projective
+class of $V_i$ to be $(1:1:1:1)$ gives two independent pivots at
+vertex $i+1$. Indeed the differential in this vertex is that of
+a projective diagonal scaling of the plane by nonzero coefficients,
+of rank two. Only the unwrapped occurrence of $P_{i+1}$ matters
+for this derivative, even for $\ell=2$. Replace the previous
+at-most-one pivot at $i+1$ by these two. Distinct $i$ use distinct
+successors. Unless all indices are missing this way, we may rotate
+the stratum so that the last index is not of this kind. Rotation
+preserves dimensions by the universal homeomorphism and permutes
+the stated conditions. If all indices are of this kind, the first
+$\ell-1$ successors already give $2(\ell-1)\ge\ell$ independent
+pivots.
+
+Second, for $z_i=0$ and $V_i=0$ the next three vertices must
+cover every coordinate with a zero. In particular
+$z_{i+1}+z_{i+2}+z_{i+3}\ge4$. We can assign each such index
+a distinct vertex with $z=2$, using its second zero-coordinate
+pivot to fill the deficit. For $\ell=2$ such an index is
+impossible. For $\ell=3$ there is at most one because
+both other vertices must have $z=2$. In longer cycles consecutive
+indices $i,i+1$ of this kind force $z_{i+2}=z_{i+3}=2$.
+Assign them those two vertices and note that there cannot be
+three consecutive indices. Each isolated index takes the first
+vertex with $z=2$ in the next three. To check disjointness, order
+the singletons and consecutive pairs cyclically. The two vertices
+assigned to a pair precede the start of the next group.
+For a singleton at $i$, if the next group starts at $i+2$ then
+$z_{i+1}=z_{i+3}=2$ so $i+1$ is taken. If it starts at $i+3$
+then $z_{i+1}=z_{i+2}=2$. For larger gaps the claim is immediate.
+Thus each assignment uses only vertices before the next group.
+
+This gives at least $\ell$ independent pivots by block triangularity.
+The tangent-space dimension bound on every stratum gives
+$\dim W\le\ell$. Each component has dimension at least $\ell$
+by the number of equations. The affine assertion follows from
+the open chart and the same universal homeomorphism as in Section~1,
+now without the inequalities or the removal of the graphs.
+\end{proof}

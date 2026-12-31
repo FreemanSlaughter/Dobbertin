@@ -1,0 +1,282 @@
+\section{Ordered choices and special fibers}
+
+For $j\ge1$ let $Z_j$ be the space of $j$ lists $(x_i,z_i)$
+with common $\HH$ value and satisfying
+\[
+ \prod_{1\le i<k\le j}
+    (x_i+x_k)(x_i+x_k+1)(z_i+z_k)(z_i+z_k+1)\ne0 .
+\]
+It is preserved by $D$ in both directions. Every nonempty
+component has dimension at least two by the $2(j-1)$ equations.
+Since $\HH$ has finite fibers, all have dimension exactly two
+and dominate the common target. In particular, there are no
+extra components above the omitted lines of $B$. On $B$ the
+inequalities just say we use distinct pairs. Indeed the
+equation linear in $x$ recovers it from $z$, and the equation
+linear in $z$ recovers it from $x$. Both respect translation.
+
+\begin{proposition}\label{prop:counts}
+For $1\le j\le N$ the numbers of geometric components and of
+components fixed by $D^n$ are $s_j,c_j$ of~\eqref{eq:table}.
+For $j>N$ the space is empty.
+\end{proposition}
+\begin{proof}
+It suffices to work with the finite \'etale cover over $B$.
+Its components correspond to the geometric monodromy orbits
+on ordered choices of $j$ representatives from distinct pairs.
+For $j\le N-2$ both possible groups on pairs are transitive
+on the ordered choices of pairs. One unused pair allows any
+specified flips to extend to an even set. Thus there is one
+component.
+
+For $j=N-1$ the ordering of the pairs uniquely extends to
+an ordering of all of them. There is still an unused pair
+for the flips. This gives one component in the symmetric case,
+and two exchanged by $D$ in the alternating case, by
+Lemma~\ref{lem:order}. For $j=N$ each ordering orbit splits
+in two according to $S_z$, since every even set of flips is
+available. By Lemma~\ref{lem:flip} the shift adds $\delta$ to
+this label, and in the alternating case it also exchanges the
+ordering orbits. Taking an odd power leaves exactly the counts
+in~\eqref{eq:table}. The assertion for $j>N$ follows from
+dominance, since the generic choices are empty.
+\end{proof}
+
+A fixed list for $D^n$ is exactly $(x,x^\sigma)$ with $x\in\F_q$.
+Indeed $D^{2n}$ is the $q$th power, and $D^{n+1}$ raises to
+$\sigma$. On such lists the target is $(v,v^\sigma)$ for
+$v=x^d+(x+1)^d$. The inequalities reduce to avoidance of the
+same pair. Thus for $A_j=\#\Fix(D^n\mid Z_j)$ and $A_0=q$,
+\begin{equation}\label{eq:mom}
+                      A_j=2^j j!\sum_v\binom{r_v}j .
+\end{equation}
+
+\begin{lemma}\label{lem:maximum}
+Every fiber has $r_v\le M$, including over targets outside $B$.
+\end{lemma}
+\begin{proof}
+All fibers of $\HH$ have length at most $2N$ by finiteness
+and B\'ezout for the two affine equations of degrees $m,2m$.
+Hence $r_v\le N$. On $B$ the finite \'etale ordering covers
+used above have disjoint components. When $\delta=1$ there
+is no fixed ordering with $N$ representatives. In the
+alternating case there is none even at length $N-1$.
+This gives the required sharpenings over $B$.
+
+If the target $(v,v^\sigma)$ lies outside $B$, then
+$v\in\mathcal B$ since this set is stable under squaring
+and its inverse. Choose $z$ with $h(z)=0$ and $g(z)=v$.
+The second equation is of degree $2m$ in $x$, so there is
+at least one point with this $z$. The Jacobian determinant
+$h(z)h(x)^2$ vanishes there. The zero-dimensional fiber has
+length at least two at this point, so the number of distinct
+points is less than $2N$. This implies $r_v\le N-1$.
+When $m+1$ is a power of two, the exceptional target can
+only be $(1,1)$. All $(m-1)^2$ combinations of roots of
+$h$ in the two entries are in the fiber, each with length
+at least two. The number of distinct points is at most
+$2N-(m-1)^2$, which implies the stronger $r_v\le N-2$.
+\end{proof}
+
+\section{Effective estimates}
+
+\begin{lemma}\label{lem:estimate}
+For $2\le j\le N$ one has $|A_j-c_j q|\le E_j\sqrt q$.
+\end{lemma}
+\begin{proof}
+Adjoin an inverse variable for the product in the definition
+of $Z_j$. This presents the affine surface by a complete
+intersection with degree list $\mathbf d_j$. For coefficients
+$\QQ_\lambda$ at an odd prime $\lambda$, Wan and Zhang
+\cite[Theorem 4.2.1(ii)]{wan} bound its total compactly
+supported Betti number by $B_j$ even if it is singular.
+
+Indeed, putting $P=\prod_{b\in\mathbf d_j}b$ and
+$H_i=[z^i]\prod_b(1-(b-1)z)^{-1}$, their three bounds for
+degrees four, three and two are
+\[
+            P,\qquad P(H_1-1)+1,\qquad
+                    P(H_2-H_1+1)-1 .
+\]
+These follow by expanding $1-bz=(1-z)(1-(b-1)z/(1-z))$
+in their coefficient formula. Other degrees vanish by
+dimension and affine vanishing for complete intersections.
+
+We recall the twisted trace argument to account for the
+boundary. Use the projective closure of the reduced surface in
+a product of projective lines for the $x_i,z_i$, with the
+given open conditions. The shift extends, has square the
+coordinatewise squaring over $\F_2$, and preserves both the open
+and the boundary in both directions. For every $h\ge1$,
+$D^{nh}$ has finitely many fixed points by taking its square.
+It factors through squaring and sends the maximal ideal at
+each fixed point into its square. By the contracting local term
+theorem~\cite[Theorem 2.1.3]{varsh}, applied to extension by
+zero from the open, the local terms are one there and zero at
+the boundary. Thus the point counts are the alternating traces
+on compactly supported cohomology.
+
+The top cohomology has one line per component. This follows
+by removing the complement of the open over $B$, of dimension
+at most one. On that open the components are smooth and
+disjoint. Pullback permutes these lines with generic degrees
+as factors, and a component fixed by $D^{nh}$ has generic
+degree $q^h$ for this map since its square has degree $q^{2h}$.
+In particular the top trace at $h=1$ is $c_j q$.
+
+In degrees below four, every eigenvalue of $(D^n)^*$ has
+square a Frobenius eigenvalue. Its conjugates all have modulus
+$\rho=2^{nw/4}$ with integral $w\le3$ by Deligne's
+theorem~\cite{deligne}. The signed multiplicities in these
+degrees are invariant under Galois conjugation, by the integer
+power sums just computed and the Vandermonde determinant on
+the distinct nonzero eigenvalues and their conjugates.
+For $w=3$, the monic minimal polynomial $P_0(X)$ of the
+eigenvalue satisfies
+\[
+         X^{\deg P_0}P_0(\rho^2/X)=P_0(0)P_0(X)
+\]
+by complex conjugation. As $\rho^2$ is an irrational square root
+of an integer, no odd power can have nonzero coefficient.
+The conjugate sum therefore vanishes, as in~\cite{cheng}.
+Every remaining contribution has modulus at most $\sqrt q$.
+Subtracting the $s_j$ top dimensions gives the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine~\eqref{eq:mom} and Lemmas~\ref{lem:maximum}
+and~\ref{lem:estimate}. The moments at zero and one both
+equal $q$ after the indicated scaling. The formula for the
+fiber counts is binomial inversion, since $r_v\le M$.
+In particular $c_M>0$ in every row of~\eqref{eq:table},
+so $r_v=M$ occurs if $\sqrt q>E_M/c_M$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rank}]
+Expand $r\bmod2=(1-(1-2)^r)/2$ and apply the moment bound.
+In the first row of~\eqref{eq:table} the main term is half
+the even partial sum of the alternating series for $1-e^{-1}$.
+In the last row it is half an odd partial sum, and in the
+middle row it is half an odd partial sum with a further
+positive $1/(2N!)$. This proves the comparisons.
+
+For the last two estimates use the integer inequalities
+\[
+ r\bmod2\le r-2\binom r2+4\binom r3,\qquad
+             [r=2]\ge\binom r2-3\binom r3 .
+\]
+The first holds with equality through three and has increasing
+right side thereafter. The second follows from
+$3\binom r3=(r-2)\binom r2$. In terms of the moments,
+\[
+       W(d)\le q/2-A_2/4+A_3/12,\qquad
+                  N_2(d)\ge A_2/8-A_3/16 .
+\]
+Both $c_2,c_3$ equal one. The effective estimates follow.
+\end{proof}
+
+\begin{corollary}
+If $m$ tends to infinity with odd $n$ and $\log m=o(n)$, the
+distribution of $r_v$ for uniform $v$ converges to Poisson of
+mean $1/2$. In this regime $W(d)/q\to(1-e^{-1})/2$ and
+$N_2(d)/q\to e^{-1/2}/8$.
+\end{corollary}
+\begin{proof}
+For each fixed $j$ the factor $B_j$ is polynomial in $m$ and
+eventually $c_j=1$. Thus the factorial moments tend to $2^{-j}$.
+For fixed $t$ the alternating sums in the first theorem truncated
+at $j=t+h$ bound the desired proportion from above for even $h$
+and below for odd $h$. Indeed, before averaging the sum is
+$\binom{r_v}t\sum_{i=0}^h(-1)^i\binom{r_v-t}i$
+when $r_v\ge t$, and zero otherwise. The claim follows by
+Pascal's identity. Taking limits first at fixed $h$ and then
+as $h\to\infty$ gives $e^{-1/2}2^{-t}/t!$. The tail beyond
+$L$ has probability at most $1/(2L)$ by the first moment,
+so the limiting odd probability is the sum over odd $t$.
+\end{proof}
+
+\section{Sharper bounds from unrestricted tuples}
+
+The first two nontrivial estimates improve considerably by keeping
+tuples that repeat a translation pair. Define
+\[
+ \begin{aligned}
+ C_2&=4m^4+12m^3+2m^2+3m,\\
+ C_3&=32m^6+96m^5+64m^4+84m^3+8m^2+6m .
+ \end{aligned}
+\]
+
+\begin{proposition}\label{prop:raw}
+The following bounds apply to all the odd dimensions in this paper.
+\begin{align*}
+          |A_2-q|&\le C_2\sqrt q,\\
+             W(d)&\le q/3+(9C_2+C_3)\sqrt q/12,\\
+             N_2(d)&\ge q/16-(8C_2+C_3)\sqrt q/16 .
+\end{align*}
+In prime degree $n\ge17$ one has $W(d)<0.39q<W(15)$ whenever
+$17\sqrt q>25(9C_2+C_3)$. For $m=5$ the APN exclusion,
+rank bound $W(d)<0.39q$ and bound $N_2(d)>q/24$ hold at all
+odd $n$ starting at $25,41,43$, respectively.
+\end{proposition}
+\begin{proof}
+For $j=2,3$ omit the inequalities defining $Z_j$ and denote
+the resulting affine scheme by $Y_j$. The same dimension
+argument applies. Its generic fiber consists of all ordered
+choices with repetition from the $2N$ sheets. The components
+are indexed by partitions into $k$ blocks of common translation
+pairs, with a choice in each block of which sheets are
+translates of the first. Indeed $k\le3\le N-2$, so the
+monodromy is transitive on the remaining choices. All these
+components are fixed by the shift, which respects the equality
+and translation relations. There are $3$ components for $j=2$
+and $1+6+4=11$ for $j=3$. The fixed point counts $T_j$
+on the whole schemes satisfy the exact identities
+\[
+               T_2=A_2+2q,\qquad T_3=A_3+6 A_2+4q.
+\]
+
+Use the cyclic trace bound~\cite[Theorem 1]{cycle} with two
+blocks, the $j$ coordinates $x_i$ and the $j$ coordinates $z_i$.
+We specify its extension from block size two to size $j$.
+The shift length and pure dimension are both two. Take one
+generic hyperplane per block as in that theorem, with $j+1$
+coefficients instead of three. On the projective closure in
+$\PP^j\times\PP^j$ the two complementary affine charts used
+in the exchange argument remain affine. The universal hyperplane
+coordinate change in each chart uses one coefficient as before.
+Thus the middle group is concentrated in degree two by the same
+perverse Artin vanishing, and the full section is zero-dimensional
+or empty by the two independent incidence conditions.
+The one-hyperplane terms are exchanged, and the full section
+contributes no selected eigenvalues since its Kummer factor
+is $q$. The trace estimate of~\cite[Lemma 4]{cycle} therefore
+continues to hold. Deform the $2(j-1)$ equations of bidegrees
+$(1,m)$ and $(2m,1)$, $j-1$ of each, to generic forms on
+the new projective product. The affine pencil still has the
+shifted cosupport condition in dimension three. The transverse
+intersection argument there uses only independent first jets
+on the factors of positive degree, available here in every
+boundary stratum. For the Euler calculation each projective
+factor supplies $(1+X)^{j+1}$ and its two boundary hyperplanes
+remove two factors of $1+X$, and likewise for $Z$.
+Thus the bound for the filtered error, in units of $\sqrt q$,
+is
+\[
+  [X^jZ^j](1-X)^{j-1}(1-Z)^{j-1}
+      \left(\frac{(X+mZ)(2mX+Z)}
+         {(1-X-mZ)(1-2mX-Z)}\right)^{j-1}.
+\]
+Expansion gives exactly the displayed $C_j$. In particular
+$|T_2-3q|\le C_2\sqrt q$ and $|T_3-11q|\le C_3\sqrt q$.
+
+Substituting for $A_2,A_3$ in the proof of
+Corollary~\ref{cor:rank} gives the estimates. The bound on
+$W(15)$ is~\cite[Theorem 2]{offset}. Finally
+$C_2=4065$, $C_3=850730$ at $m=5$. The three strict tests are
+\[
+ \sqrt q>C_2,\qquad
+ 17\sqrt q>25(9C_2+C_3),\qquad
+ \sqrt q>3(8C_2+C_3).
+\]
+Squaring gives the stated odd cutoffs.
+\end{proof}

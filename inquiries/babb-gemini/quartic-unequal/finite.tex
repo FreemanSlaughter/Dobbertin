@@ -1,0 +1,46 @@
+\subsection{Finite trace certificates}
+
+The preceding arguments cover $h\ge4a+8$. For the remaining
+range we give certificates for every pair with
+\[
+        2\le h\le135,\qquad 1\le s<2h,\quad s\text{ odd},
+                         \qquad h<4s ,
+\]
+except the injective cases in Theorem~\ref{thm:trace}.
+This includes some overlap with the analytic argument.
+When $h\ge4s$ use the sharper positive bound above or
+the constant function at $s=1$. For $h=1$ there is just one
+trace-one element.
+
+Each of the $7\,821$ rows of \texttt{witnesses.csv} gives
+$h,s$ in decimal and $b,t,u$ in hexadecimal. Read each bit
+string from the low bit up as polynomial coefficients.
+Over $\F_2$ the field modulus is $X^h+b(X)$.
+The conditions are $t\notin\F_2$, $\Tr(u)=1$ and
+\[
+                     f_s(u)=f_s(u+w),\qquad w=t^2+t .
+\]
+To generate these data, \texttt{trace.cpp} tests successive
+values of $t$ followed if necessary by a deterministic list of
+longer bit strings. For each $t$ it solves the binary linear system
+\[
+         w L_s(u)+u L_s(w)=w L_s(w),\qquad \Tr(u)=1.
+\]
+The first equality is the expansion of the required collision.
+The verifier \texttt{verify.py} instead evaluates the original
+power in the quadratic extension with $Z^2+Z=u$. It checks
+\[
+           P(Z)+P(Z+t)=P(Z+1)+P(Z+t+1).
+\]
+Since $\bar Z=Z+1$ and $t$ is a nonbinary element of the
+subfield, scaling by $1/t$ gives the two required inputs
+at step one. The verifier checks every modulus, trace and row
+and the exact set of parameter pairs. This completes the proof
+of Theorem~\ref{thm:trace}.
+
+\paragraph{Open range.}
+For odd $s$ with $h>135$ and $4a+8>h$ the argument does
+not decide injectivity in general. The quadratic lift theorem
+quoted above still excludes APN when all four positions
+are distinct. A collision with the prescribed conjugation
+symmetry is a separate question.

@@ -1,0 +1,460 @@
+\section{One moving bit with a general fixed coefficient}\label{sec:general}
+
+We now allow every odd $m>1$ such that
+\[
+ m-1=e u,\qquad e=2^{v_2(m-1)},\qquad u\ge3\ \text{odd}.
+\]
+This excludes the Gold coefficients. Write
+\[
+ 2^{w-1}\le m<2^w,\qquad
+ \alpha=4w+4,\qquad B_0=\alpha+10w,\qquad
+ C_0^*=\max(16w^2,7 B_0).
+\]
+For any integer $v$ define an odd representative
+\[
+ d(v)=
+ \begin{cases}
+ m+2^v & v>0,\\
+ (m+1)/2^{v_2(m+1)} & v=0,\\
+ 1+2^{-v}m & v<0.
+ \end{cases}
+\]
+Call $v$ admissible here if $d(v)$ is $2^i+1$ or $2^{2i}-2^i+1$
+for an integer $i\ge1$. In either case call $i$ its index.
+The two forms overlap only at $3$, with the same index.
+
+\begin{theorem}\label{thm:general}
+Suppose $0\le t<n$. For $n>10 C_0^*$, or for prime $n>10\alpha$,
+the power $X^{m+2^t}$ is APN on $\F_{2^n}$ if and only if
+\[
+ t\equiv v\bmod n\quad\text{for some admissible }
+ v\in[-2w,2w]\quad\text{whose index is coprime to }n.
+\]
+\end{theorem}
+
+The interval contains every admissible $v$. For $v\ge w$ the
+valuation of $d(v)-1$ is $i=v_2(m-1)<w$. Either permitted form
+would give $2^v\le d(v)-1<2^{2w}$. For $v<0$ necessarily
+$i=-v$ and $m=2^i-1$, so $i=w$. The representative $d(v)$
+acts up to a Frobenius whenever $v\equiv t\bmod n$. Both permitted
+forms have the stated APN criterion by the Gold and Kasami results
+used above. For necessity in the Kasami case, if $j=\gcd(i,n)>1$
+the restriction to $\F_{2^j}$ is linear. The integer $1$ also
+fails in every dimension under consideration.
+
+\subsection{The two twists for a general coefficient}
+
+\begin{proposition}\label{prop:general-twists}
+Proposition~\ref{prop:three} holds for these coefficients for
+both signs, all $\ell\ge2$ and all $R=2^s\ge2$. Under
+\eqref{eq:relation} a sufficient exclusion is
+\[
+ n>g_0(\alpha\ell+5s).
+\]
+\end{proposition}
+
+\begin{proof}
+We give the changes in the two monodromy arguments.
+Lemma~\ref{lem:poles} uses only oddness and $m>1$.
+
+\emph{Positive twist.}
+In Section~\ref{sec:pos} replace the exponent three in $b,c$ by
+$u$. The functions remain separable since $b+1,c$ have order $u$
+at zero. The graph and conormal arguments in
+Lemma~\ref{lem:image} hold because $(m-1)^2$ is still not a power
+of two. The centering argument for $L\ge2$ uses only the odd
+binomial coefficients in degrees $e,e+1$, which follow from
+$m=eu+1$ with $u$ odd. For $L=1$ the orders on the $V$-line after
+the same coordinate change are
+\[
+ (m-1)/D,\qquad \min\{m(m-1)+e,R\}/D,
+\]
+provided $R\ne m(m-1)+e$. They are coprime since for $R>e$ the
+first is $u$ and the second is a power of two or $mu+1$. This
+gives the same geometric fiber conclusion. We treat the equality
+case separately below.
+
+The computation of the index $D$ in
+Lemma~\ref{lem:positive-ram} holds without change, including the
+case of equality just set aside. It uses genericity on each graph
+and the Taylor expansion, independently of the fiber count on
+that graph. In row zero, $C(X)=a_0$ gives $u$ quotient points,
+since $c$ has degree $2u$. Their different exponents are $e$.
+For $e\le R$ this gives a doubly transitive orbit by
+Lemma~\ref{lem:additive}. For $e>R$ use row $L$ instead.
+Its projection to $H_0,\ldots,H_{L-1}$ is dominant by the
+independent differentials in Lemma~\ref{lem:image}. Hence there
+are points over the generic parameters, and they are generic on
+$C_L$. The factor
+\[
+ p_L=h'(x_L)(B(x_L)+X^R)
+\]
+then vanishes to order $R$, as $B$ is an $e$th power and $e>R$.
+All other derivative factors are units, giving different exponent
+$R=D$ and again the required local action. Outside the equality
+case, Proposition~\ref{prop:positive} now applies. Its two degree
+comparisons use $ue=m-1$ in place of $3e$, and
+$m-1\ge3e$.
+
+\emph{Positive twist with $L=1$ and $R=m(m-1)+e$.}
+The identities
+\[
+ C(X)=X^{m-1}B(X)=(X+1)^{m-1}(B(X)+1)
+\]
+give
+\[
+ \frac{F_{X^R}(B(X))}{C(X)^m}
+ =\frac{1+X^R}{(X+1)^{m(m-1)}}+
+   \frac{X^R}{X^{m(m-1)}}=(X+1)^e+X^e=1 .
+\]
+Thus row zero gives the single value $a_0^m$. Row one has
+$z=x_1$, $X^R=B(z)$ and value $\beta=C(z)$, with
+\[
+ a_0^R=F_{z^R}(X^R)=C(z)^m=\beta^m.
+\]
+There are $m$ such values $\beta$, none equal to $a_0^m$ since
+$m^2\ne R$. Conversely each of the $2u$ distinct solutions of
+$C(z)=\beta$ gives a point, taking the unique root of $X^R=B(z)$.
+The equality of $R$th powers forces the first row, and translation
+pairs these solutions. Thus there are $u$ ramified quotient points
+at each such value.
+
+We distinguish their local extensions. With $\gamma=x_1'(X)\ne0$
+at the point, the coefficients of orders $e,e+1$ are
+\[
+ q(z)\gamma^e,\qquad h'(z)b'(z^e)\gamma^{e+1}
+\]
+in the parameter measuring change in $X$. Indeed $R>e+1$ and the
+second coefficient follows by differentiating. Both are nonzero
+at the generic point. Put $V=z(z+1)$ and
+$P=z^{e-1}+(z+1)^{e-1}$. Since
+$b'(z^e)=V^{m-1-e}/h'(z)^2$, the invariant $E^{e-1}$ of
+Lemma~\ref{lem:additive} equals
+\[
+ J(z)=\frac{q(z)^{e+1}}{(h'(z)b'(z^e))^e}
+     =C(z)V P^{e+1}.
+\]
+The functions $C,J$ belong to $k(V)$. At the only zero $V=0$ of
+$C$, the ratio $J/C$ has order one. Hence
+$k(C,J)=k(V)$ by the place argument in Lemma~\ref{lem:image}.
+The invariants on these quotient points are therefore distinct
+at generic $\beta$. Each orbit has a multiplicity-one irreducible
+augmentation by the character argument in
+Proposition~\ref{prop:negative}.
+
+For any proper decomposition $\phi=f\circ v$ of inner degree $b$,
+all these $mu$ ramified points of row one contribute their whole
+different to $v$. Indeed the primitive local action rules out two
+nontrivial local steps, and ramification of $f$ at their images
+under $v$ would give $b$ equal completed extensions above a single
+value, contrary to separation. Thus
+\[
+ 2b-2\ge mue=m(m-1),\qquad
+ \deg f=N/b<\frac{2m^2-m+e-1}{m(m-1)}<3 .
+\]
+A quadratic outer map is impossible. Over each finite value
+inertia fixes a sheet on the quotient since the total ramified
+index there is at most $ue=m-1<N$. At infinity there is an
+odd orbit of size $m$. Hence no inertia exchanges two blocks, in
+contradiction with Riemann--Hurwitz for a separable degree-two map
+of projective lines. The partition into two classes on the full
+cover is excluded as in Proposition~\ref{prop:positive}.
+Lemma~\ref{lem:rep} proves the assertion also in this case.
+
+\emph{Negative twist.}
+The local expansions and pole table of Section~\ref{sec:neg}
+still hold, including the proof that
+$K_0(f_c,J_c)=K_0(X)$ for $L\ge2$. To compare the resulting
+affine identities in that case, write $M_i=x_i(X)$ and
+$\widetilde M_i=x_i(U(X))$. As before, $U$ has coefficients in
+$k$ by comparison at infinity. The two arguments of
+\[
+ F_c(M_{L-1})=F_d(\widetilde M_{L-1})
+\]
+are nonconstant affine functions of the fresh parameter $a_{L-2}$.
+The leading and centering comparisons show
+$\widetilde M_{L-1}=V_{L-1}(M_{L-1})$ for an affine $V_{L-1}$
+over $k$. Indeed its slope is an $m$th root of unity, and the
+centers $1+c,1+d$ determine its constant term.
+
+Whenever $\widetilde M_i=V_i(M_i)$ for $i\ge1$, substitute
+$z=M_i$ for the fresh parameter $a_{i-1}$. By the recurrence this
+gives
+\[
+ F_z(M_{i-1})=F_{V_i(z)}(\widetilde M_{i-1}).
+\]
+Here $z$ is independent of the preceding variables. The two
+arguments are affine in $a_{i-2}$ if $i>1$, and in $X$ if $i=1$.
+The centered comparison of Lemma~\ref{lem:image} with transcendental
+parameter $z$ forces the slope between these arguments to be one,
+$V_i(z)=z+\epsilon$ and
+$\widetilde M_{i-1}=M_{i-1}+\epsilon$ for $\epsilon\in\F_2$.
+Descending shows $U(X)=X+\epsilon$ and $d=c+\epsilon$, giving
+separation for $L\ge2$.
+
+For $L=1$ put $\delta=[K_0(X):K_0(f_c,J_c)]$. This divides $m$.
+Since infinity is the unique pole of $f_c$, it is alone over its
+intermediate place and has index $\delta$. The total finite pole
+order of $J_c$ is therefore divisible by $\delta$. The count in
+Lemma~\ref{lem:separate} gives
+\[
+ \delta\mid R(m-2-[c^R\ne c]).
+\]
+Thus $\delta=1$ unless $\delta=3$, $3\mid m$ and $c^R\ne c$.
+In this last case $c^R$ is a simple zero of $J_c$. The zero at $c$
+has order $R(e-1)$, and every other zero has order $Re$, since
+$F'_c$ has $u$ distinct roots of multiplicity $e$ by the same
+root-of-unity calculation. The place under $c^R$ is a simple zero
+with one unramified preimage. The other two sheets above it must
+give a double zero since there is no other simple zero.
+Hence $R=e=2$. At infinity we also have
+\[
+ \frac{J_c^m}{h'(c)^{Rm}f_c^{R+1}}
+ =1+\frac{c^R+1+c}{X}+O(1/X^2).
+\]
+Index three requires $c^R+1+c=0$, hence
+$c\in\F_4\setminus\F_2$.
+
+It follows that separation holds for every point with the possible
+exception of the points belonging to these two constants when
+$L=1$, $R=e=2$, $3\mid m$. Indeed if $\delta=1$ for the first
+point and $J_c(r)=J_d(w')$ for another, then
+$K_0(r)\subseteq K_0(w')$. Their degrees over $K_0(a_0)$ are
+both $m$, so they agree. The affine argument for $L=1$ in
+Lemma~\ref{lem:separate} applies unchanged, with the $u$th power
+replacing the cube when counting the roots of $F'_c$.
+The comparison of orders at $c,d$ gives $U(c)=d$ as before.
+
+Outside this possible exception the rest of
+Proposition~\ref{prop:negative} applies verbatim. In the exceptional
+case $m\ge15$ because $m\equiv3\bmod4$, $3\mid m$ and $u\ge3$.
+At most $m$ quotient points belong to the two constants. The
+remaining $m(m-3)/2$ ramified points are separated from all others
+over their values. By the local argument used above each contributes
+its entire different to any inner map of degree $b$ in a proper
+decomposition. Therefore
+\[
+ 2b-2\ge m(m-3),\qquad N=m^2,\qquad
+ \deg f<2m/(m-3)<3 .
+\]
+An outer degree two cannot divide $N$. The exclusion of two
+classes on the full cover uses no separation, and one of the
+remaining points supplies the multiplicity-one constituent.
+This finishes the monodromy proof.
+
+For the estimate use the bound of Corollary~\ref{cor:exclusion}
+before substituting numerical values. Now
+$(4m(m-1))^2<2^\alpha$ and
+$4(m-1)/(2m-3)\le24/11$ since $m\ge7$. The same argument proves
+the assertion.
+\end{proof}
+
+\subsection{A cycle with no Frobenius in its closing equation}
+
+The case $\ell t\equiv0\bmod n$ requires a separate component
+argument. We need it only for prime cycle lengths.
+
+\begin{lemma}\label{lem:zero}
+Let $p$ be a prime, $n=p h_0$ and $t\equiv a h_0\bmod n$ with
+$p\nmid a$. If $h_0>\alpha p$, then $X^{m+2^t}$ fails APN.
+\end{lemma}
+\begin{proof}
+If $m+1$ is a power of two, the restriction to the subfield of
+degree $h_0$ is linear. Otherwise take $p$ rows
+$H_i(x)=F_{x_{i+1}}(x_i)$ with subscripts modulo $p$,
+and let $A$ be cyclic left rotation. Define $W$ by equality of
+the two output lists as before.
+
+The map $\HH$ is quasi-finite. As in Lemma~\ref{lem:poles}, if an
+$h(x_i)$ vanishes there are just finitely many choices.
+Otherwise each rational step $R_a$ has degree at least two even
+after cancellation. A smaller degree would give $R_a(X)=X+b$
+by its expansion at infinity. This would make
+\[
+ (X+1)^{m+1}+X^{m+1}+b h(X)
+\]
+constant. Its derivative forces $b=0$, and the first two terms
+have nonconstant sum since $m+1$ is not a power of two. The
+composition of the $p$ steps therefore has degree at least $2^p$,
+so has only finitely many fixed points. Thus $W$ has pure dimension
+$p$ by the same dimension argument as before.
+
+We find a unique component through the all-zero point besides the
+diagonal, over $k$. Work in completed local rings and write
+\[
+ y_i=x_i+(1+x_i)z_i.
+\]
+The equality of row $i$ becomes
+\[
+ (1+x_i)^m(1+x_{i+1})
+ \big((1+z_i)^m(1+z_{i+1})+1\big)
+   =x_i^m x_{i+1}+y_i^m y_{i+1}.
+\]
+It determines $z_{i+1}$ as a power series in $x,z_i$ with zero
+constant term, since the coefficient of $z_{i+1}$ at the origin
+is one. The series is divisible by $z_i$ since $z_i=0$ gives
+$z_{i+1}=0$. Modulo terms of total degree at least $m+1$, the
+step is $z_{i+1}=(1+z_i)^{-m}+1$.
+Starting with $z=z_0$, apply the $p$ steps to obtain $z_p$.
+The completed equation is $z_p+z=z\,S(x,z)=0$. Consequently
+\[
+ S(x,z)=\frac{(1+z)^{(-m)^p}+(1+z)}{z}
+       +\text{terms of total degree at least }m.
+\]
+The first summand has initial term $z^{E-1}$ for
+$E=2^{v_2((-m)^p-1)}$. For odd $p$ one has
+$E=2^{v_2(m+1)}$. For $p=2$ it is $e\,2^{v_2(m+1)}$.
+In each case $E-1<m$. Indeed $m+1$ has odd part at least three.
+For $p=2$ one of $e,2^{v_2(m+1)}$ equals two and the other is
+bounded by $(m+1)/3$ since also $u\ge3$.
+
+To compute $S(x,0)$, linearize each row in the increment. The
+linear factors $(1+x_i)/(1+x_{i+1})$ from the change of variable
+cancel around the cycle. Thus
+\[
+ \begin{aligned}
+ S(x,0)
+ &=1+\prod_i\frac{F'_{x_{i+1}}(x_i)}{h(x_i)}\\
+ &=1+\prod_i\left(1+
+ \frac{(x_i+x_{i+1})x_i^{m-1}}{(1+x_{i+1})h(x_i)}\right).
+ \end{aligned}
+\]
+The second line follows by multiplying the $i$th factor by
+$(1+x_i)/(1+x_{i+1})$. Assign weight $m$ to $z$ and $E-1$ to all
+$x_i$. The initial form of $S$ is exactly
+\[
+ z^{E-1}+P(x),\qquad P(x)=\sum_i x_i^{m-1}(x_i+x_{i+1}).
+\]
+Indeed any term of total degree at least $m$ involving $z$
+has larger weight.
+
+For odd $p$ the polynomial $P$ is squarefree. The common zero
+locus of the partial derivatives
+$x_i^{m-1}+x_{i-1}^{m-1}$ has dimension one. A repeated factor
+would put a hypersurface of dimension $p-1>1$ there.
+Eisenstein at a simple prime factor of $P$ gives irreducibility
+of the initial form. For $p=2$,
+\[
+ P=(x_0+x_1)(x_0^{m-1}+x_1^{m-1}).
+\]
+At a factor $x_0+\zeta x_1$ with $\zeta^u=1$ and $\zeta\ne1$,
+the valuation of $P$ is $e$, coprime to $E-1$.
+A root of $Z^{E-1}+P$ has valuation $e/(E-1)$ and hence degree
+at least $E-1$ over $k(x_0,x_1)$. This proves irreducibility also
+in that case.
+
+Initial forms multiply, so $S$ is irreducible in the formal power
+series ring. It is not divisible by $z$. The completed local
+hypersurface has exactly two minimal primes, one the diagonal.
+Faithful flatness of completion gives at most two components in
+the local ring. There must be another component since $z$ is not
+nilpotent in the completion, and would be nilpotent in the local
+ring if the diagonal were the only component there. Thus the
+second component is unique. It is defined over $\F_2$ and preserved
+by rotation because the origin and diagonal are preserved. The
+translated diagonal does not pass through the origin.
+
+Choose $j$ with $aj\equiv-1\bmod p$ and take $T=A^j F^{h_0}$.
+Then $T^p=F^n$. Its fixed points are exactly the lists with
+$A=F^t$ on the point and coordinates in $\F_{2^n}$. Indeed a
+fixed point has $F^{h_0}=A^{-j}$ there, and conversely
+$jt+h_0$ is a multiple of $n$. The same compactification and
+contracting trace proof as in Lemma~\ref{lem:fixed} applies
+directly with $B=A^jF^{h_0-1}$. At least three components are
+fixed, each contributing $q=2^n$ in top degree. Permuted components
+add zero trace. Without any weight cancellation the lower degrees
+contribute at most
+\[
+ B_c(W) q^{1-1/(2p)}.
+\]
+The list of $p$ degrees $m$ in \eqref{eq:betti} gives
+$B_c(W)\le 1+\prod_i d_i\sum_{j\le p}[z^j](1-(m-1)z)^{-p}$.
+More precisely $B_c(W)-3<(4m(m-1))^p$ by the same evaluation
+as above. As at least three dimensions of cohomology occur in top
+degree, the lower bound for the fixed count is
+\[
+ 3q-(4m(m-1))^p q^{1-1/(2p)}>2q
+\]
+when $h_0>\alpha p$. This supplies a collision off the two graphs.
+\end{proof}
+
+\subsection{Short relations and subfields}
+
+\begin{proof}[Proof of Theorem~\ref{thm:general}]
+First observe the following consequence of
+Proposition~\ref{prop:general-twists}. If the power is APN in
+dimension $h_0$ and
+\[
+ l t\equiv r\bmod h_0,\quad l>0,\quad
+ \gcd(l,r)=1,\quad \alpha l+5|r|<h_0 ,
+\]
+then $l=1$ and $r$ is admissible. Indeed for $l\ge2$ we have
+$r\ne0$ and the appropriate signed relation has $g_0=1$,
+contradicting the proposition. For $l=1$ the integer $d(r)$ is
+less than $2^{w+|r|}$, also when $r=0$. Hence
+$2^{h_0/2}>4d(r)^2$. If $d(r)$ is neither permitted form nor
+one, this implies \eqref{eq:fixed}, since $G<d(r)^2$ and
+$2^{h_0-1}>10(d(r)-3)$. The linear case fails as well.
+
+For prime $n>10\alpha$, use Minkowski on the diamond
+$\alpha |l|+5|r|<n$ of area $2n^2/(5\alpha)>4n$.
+A nonzero relation has $l\ne0$, and its common divisor is a unit
+modulo $n$. After changing its sign and dividing, the preceding
+observation proves necessity.
+
+For arbitrary $n>10C_0^*$ use instead the diamond
+$C_0^*|l|+5|r|<n$, again of area greater than $4n$. Choose a
+nonzero relation with $l>0$ and write $l t=r+k n$.
+Divide $l,r,k$ by their common divisor. With
+$g=\gcd(l,r)$ we have $\gcd(g,k)=1$, so $g\mid n$. Put
+$h_0=n/g>C_0^*$. An APN power restricts to an APN power in
+dimension $h_0$. Applying the observation there with $l/g,r/g$
+forces $l=g$ and $v=r/g$ admissible. Thus
+\[
+ t=k h_0+v,\qquad |v|\le2w,\qquad \gcd(k,g)=1 .
+\]
+If $g=1$ this gives necessity, including the index condition
+from the APN criterion for the two forms.
+
+Otherwise choose a prime $p\mid g$. The restriction to dimension
+$p h_0$ must still be APN. If $p\le7$ and $v=0$, this contradicts
+Lemma~\ref{lem:zero} because $h_0>7 B_0$. For $p\le7$ and
+$v\ne0$, use $\ell=p$, $s=p|v|$ with the corresponding sign
+in that dimension. The relation is primitive by $p\nmid k$,
+even if $t$ has been reduced modulo $p h_0$. Here $g_0=p$ and
+\[
+ g_0(\alpha\ell+5s)\le p^2 B_0<p h_0,
+\]
+contradicting Proposition~\ref{prop:general-twists}.
+
+For $p\ge11$ take both integers $l_+,l_-$ in $[1,p-1]$ with
+$l_\pm k\equiv\pm1\bmod p$. Write $l'=l_\pm$ and
+$r'=\pm h_0+l'v$ with the matching sign. Then
+$l't\equiv r'\bmod p h_0$ and
+\[
+ \alpha l'+5|r'|\le B_0 l'+5h_0
+ < (p/7+5)h_0<p h_0 .
+\]
+Divide by $\Delta=\gcd(l',h_0)=\gcd(l',r')$ and use the
+observation on the subfield of degree $p h_0/\Delta$.
+It follows that $l'=\Delta$ and $|r'/l'|\le2w$,
+so each $l_\pm$ divides $h_0$ and $h_0/l_\pm\le4w$.
+But $l_++l_-=p$, so the two divisors are coprime. Hence
+\[
+ h_0\le (h_0/l_+)(h_0/l_-)\le16w^2,
+\]
+a contradiction. This completes the proof.
+\end{proof}
+
+\begin{corollary}
+Suppose $m=1+2^a+2^b$ with $1\le a<b$ fixed, and
+$t\notin\{0,a,b\}$. In the range of Theorem~\ref{thm:general}
+the power is APN precisely when $3\nmid n$ and either
+$\{a,b,t\}=\{3,4,5\}$ or $m=7,\ t=n-3$.
+\end{corollary}
+\begin{proof}
+The zero shift is excluded. A positive admissible shift here gives
+an integer of weight four since $n>4w$. The only such permitted
+integer is $57$. A negative shift also gives weight four, so
+$1+2^{-v}m=57$, forcing $v=-3$ and $m=7$. Both have index three.
+\end{proof}

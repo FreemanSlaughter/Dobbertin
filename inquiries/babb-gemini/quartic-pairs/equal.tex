@@ -1,0 +1,280 @@
+\section{Equal Gold exponents}\label{sec:equal}
+
+Let $m=v=M+1$, $M=2^r$, $r\ge2$. Here we obtain a
+stronger range, including short cycles without a twist.
+\begin{proposition}\label{prop:equal}
+The third stable component exists for $\ell\ge2$, $R>1$,
+and for $\ell\ge3$, $R=1$.
+\end{proposition}
+
+\subsection{Untwisted cycles of length at least four}
+
+We first extend the singleton and length-two arguments for $R=1$
+and $\ell\ge4$. At fixed roots from $Z_m$ both diagonal and
+forward derivatives are nonzero whenever both ends are roots,
+since $\Delta_{m-1}=1$. The same generic nonvanishing holds
+if at least one end is free. In a length-two root switch the
+other boundary retains only its left root with a free right
+site. The preceding edge has equal letters. Subtraction at
+the left site kills the coefficient of that row as in
+\eqref{eq:dep}, giving smoothness and all the required switches.
+
+In a singleton switch the two outside roots $A,B$ and the central
+root are fixed. There is at least one free site. The cyclic
+determinant in the proof of Lemma~\ref{lem:pure} is nonzero
+generically provided the two neighbors of a free site differ
+in their $\rho$-coordinates. Indeed write the three ratios
+as $a,u,b$ in cyclic order, with $u$ free. The two products
+as polynomials in $u$, up to nonzero factors independent of
+$u$, are
+\[
+ (1+a^{m-1}u^m)(1+u^{m-1}b^m),\qquad
+ (1+a^mu^{m-1})(1+u^m b^{m-1}).
+\]
+Both displayed polynomials have constant term one, so proportionality
+would mean equality. Their coefficients of $u^m$ differ when $a\ne b$. Thus we may make every such switch
+for $\ell\ge5$, and those with $A\ne B$ for $\ell=4$.
+The bipartite graph of unequal outside roots is connected
+because $|Z_m|=M\ge4$. These switches again identify all
+the two-left and two-right families and the intermediate
+families on the stated edges of the graph.
+
+Use \eqref{eq:kummer} for $j=1,\ell-2$. The length-two
+families use two adjacent roots only when $\ell=4$, and
+\eqref{eq:allowed} always holds. At the left match all
+$P_i(X)$ are nonzero. For $j=1$, compare at column one:
+$G_0(X)+G_0(Y)\ne0$ since $x$ is transcendental and
+$P_1(X)=P_1(Y)$ since both sites are roots. For $j=\ell-2$,
+compare at column $j$: $P_j(X)+P_j(Y)\ne0$ since $X_L$
+is transcendental, while the preceding edge has equal letters.
+In either case one coefficient vanishes and propagation gives
+full rank. At the right match the same comparisons and
+propagation as for $R>1$ apply. In detail, for $j=1$,
+$G_1(X)+G_1(Y)\ne0$ and the next edge has equal letters,
+so $\lambda_1=0$. Then $G_0(X)\ne0$ gives $\lambda_0=0$
+and all later diagonal entries are nonzero. For $j=\ell-2$
+comparison at $L$ kills $\lambda_L$, and then $G_j(X)\ne0$
+and the remaining forward derivatives kill every coefficient
+back to zero. We have therefore proved the rotation argument
+for these lengths.
+
+\subsection{The projective plane and two sites}
+
+For $\ell=2,3$ use the projective plane
+\[
+ \mathcal H=\{P\in\PP^3:\textstyle\sum_{j=0}^3 P_j=0\}
+\]
+and the equations
+\[
+ J(P_i,P_{i+1})=0,\qquad
+ J(P,Q)=\sum_{j=0}^3 P_j^m Q_j^m,\qquad P_\ell=P_0^R .
+\]
+The chart at every vertex with first two coordinates unequal
+normalizes to $(X_i,1+X_i,Y_i,1+Y_i)$, giving exactly
+\eqref{eq:rows}. The operations $T,F$ extend to the projective
+cycles. It suffices to find a stable component meeting this
+chart off both translation planes. We use the coordinate-line
+specialization of~\cite{product}.
+
+For $P\in\mathcal H$ let $C_P$ be the degree-$m$ curve
+$J(P,Q)=0$ in $Q$. The forms $Q_j^m$ on $\mathcal H$
+are independent since only the $m$th power of the eliminated
+coordinate contains mixed terms. A singular point requires the four
+$P_j^m Q_j^{M}$ equal, by the differential restricted to
+the plane. Therefore $C_P$ is smooth for $P$ in the open
+$\mathcal U$ having exactly one zero coordinate or having
+no zero coordinate and $\sum_j P_j^{-m}\ne0$.
+Conversely if two coordinates vanish we may support $Q$ on
+that pair, and with no zeros a vanishing sum gives a singular
+point by extracting $M$th roots. This proves openness too,
+by properness or the gradient test. Such smooth plane curves
+are geometrically integral by B\'ezout. Every $P\in\mathcal U$
+has distinct entries since one equality would force two pairs.
+
+For $\ell=2$, $R>1$, project to $P=P_0$ and consider
+$C_P\cap C_{P^R}$. Specialize to
+$P=(1,t,1+t,0)$, $t$ transcendental. Writing $P_1=(1,u,v',1+u+v')$
+gives the two linear equations
+\[
+ t^m u^m+(1+t)^m(v')^m=1,\qquad
+ t^{mR}u^m+(1+t)^{mR}(v')^m=1 .
+\]
+The determinant is nonzero, and a point whose first coordinate
+is zero would have all coordinates zero. At $t=0$ the orders
+of the determinant and the two Cramer numerators are $m,1,m$.
+At $t=1$ they are $m,m,1$. Thus the two radicals give a
+separable degree-$m^2$ field over $k(t)$, by the coprime
+orders $1-m$ and the unit in the other radical at each place.
+Also $P_1\in\mathcal U$: the fourth coordinate is nonzero
+and its $m$th power does not lie in $k(t)$ by the independent
+monomials $u^i(v')^j$, $0\le i,j<m$. In the expansion the
+coefficient of $u$ is one.
+
+Over the discrete valuation ring of $\mathcal H$ at the generic
+point of this line the intersection is proper with finite fibers,
+hence finite. Indeed the curves are distinct and smooth at both
+the generic and special parameters. Their two intersection
+lengths are $m^2$ by B\'ezout, so the finite module is free
+over the valuation ring. Its special fiber is separable, making
+the algebra \'etale by Nakayama's lemma on relative differentials.
+It is normal and a product of domains, each with nonempty
+special fiber. Thus it has just one factor. The generic
+intersection is a field and lies in $\mathcal U$ as well.
+
+On the locus with both vertices in $\mathcal U$, every
+component dominates the first vertex. Indeed the fibers have
+dimension zero except when the curves coincide. Coincidence
+forces the projective vector $(P_j^m)_j$ fixed by $R$th
+power, a finite set with finite preimages. Fibers there have
+dimension at most one, and every component has dimension at
+least two by the equations. The generic field therefore gives
+one irreducible open preserved by $T,F$. This proves the
+two-site case.
+
+\subsection{Three sites and a Fermat curve}
+
+Write $P(t)=(1,t,1+t,0)$. Require $P_0=P(t)$ and $P_1=P(u)$.
+Their equation is
+\begin{equation}\label{eq:fermat}
+ J_0(t,u)=1+(tu)^m+((1+t)(1+u))^m=0 .
+\end{equation}
+This affine curve is integral. In the variables $A=tu$ and
+$B=(1+t)(1+u)$ the base $A^m+B^m=1$ is a smooth integral
+Fermat curve, and $t$ satisfies
+\[
+ t^2+(1+A+B)t+A=0,\qquad u=1+A+B+t.
+\]
+At $(A,B)=(0,1)$ the function $A$ has a simple zero and $1+B$
+has order $m$. The Artin--Schreier right side $A/(1+A+B)^2$
+has a simple pole, hence cannot be a square plus its base.
+This proves the assertion by the monic quadratic presentation.
+
+Set $P_2=(1,x,y,1+x+y)$ in the remaining equations. They are
+\[
+ u^m x^m+(1+u)^m y^m=1,\qquad
+ t^{mR} x^m+(1+t)^{mR} y^m=1 .
+\]
+We first consider $R>1$. At $(t,u)=(0,0)$ on
+\eqref{eq:fermat} the two partial derivatives are one, and
+$u=t+O(t^2)$. As in the two-site case the determinant and
+the numerators have orders $m,1,m$, and at $(1,1)$ they
+have orders $m,m,1$. Again the two radicals give a field
+of degree $m^2$. For $R=1$ we supply a different computation
+below. In each case we use the irreducible family obtained
+on the open where the determinant and both numerators are
+nonzero, and its closure. It is preserved by $F$ since
+the equations and the open conditions are defined over
+$\F_2$. Irreducibility on this open follows from the free
+monic algebra embedding into its generic fiber.
+
+For $R=1$ one has $t+u\not\equiv0$ since
+$J_0(t,t)=(t^M+t)^2$. Write $d=\ord_{(0,0)}(t+u)>1$.
+The determinant is
+\[
+ [u(1+t)]^m+[t(1+u)]^m .
+\]
+Its order is $d+M$: the two bases have order one and their
+difference has order $d$, so their divided difference of
+$m$th powers has order $m-1=M$ by oddness. The two numerators
+have orders $d,d+M$ by the same reasoning. Thus the orders
+of $x^m,y^m$ are again $1-m,0$, and translation by one gives
+the opposite pair of orders at $(1,1)$. This proves the same
+field assertion without a twist.
+
+We seek a common point of the family and its rotation.
+Let $A(t)=(t^m,(1+t)^m)$ and write $\cdot$ for the standard
+bilinear pairing on two coordinates. It suffices to find
+$t,u,z$ outside $\{0,1\}$ with
+\begin{equation}\label{eq:norms}
+ A(t)\cdot A(u)=A(u)\cdot A(z)=A(z)\cdot A(t)^R=1,\qquad
+ A(u)\ne A(t)^R,\qquad A(z)\ne A(u)^R.
+\end{equation}
+Indeed these give $P(t),P(u),P(z)$ in the open above, and the
+rotation is in it too. The two inequalities ensure nonzero
+determinants: proportional coefficient vectors admitting a
+common right side one must be equal. All three vertices have
+exactly one zero coordinate. The differential of each edge
+at its left vertex is nonzero on $\mathcal H$ since the
+four coefficients $P_{ij}^{M}P_{i+1,j}^m$ have exactly one
+zero. For $R>1$ the triangular test gives full rank.
+For $R=1$ the two incident rows at site two give independent
+forms there, since the coefficients from neighbors $P(t)$
+and $P(u)$ are not proportional. Indeed the fourth coefficient
+of each is zero, so proportionality after restriction to the
+plane would imply ordinary proportionality, hence
+$A(t)=A(u)$, contrary to \eqref{eq:norms}. This gives full rank, killing
+the two incident rows first. Therefore a common point gives
+a unique component through the family, preserved by $T,F$.
+
+\subsection{Finding the overlap}
+
+First let $r\nmid a$, so $R$ acts nontrivially on $\F_M$.
+Choose $U\in\F_M$ of absolute trace one with $U^R\ne U$.
+For $M>4$ the fixed field has size at most $\sqrt M<M/2$.
+For $M=4$ its two elements have trace zero. Put
+\[
+ D=1/U,\qquad h=D/(1+D)^2 .
+\]
+We use the following norm test. For $D'\ne1$, the vector
+$(T,D'+T)$ is $A(t)$ for some $t\in\F_{M^2}\setminus\F_M$
+if
+\[
+ \Tr_{\F_M/\F_2}\!\left(\frac{T}{(1+D')^2}\right)=1 .
+\]
+Indeed $X^2+(1+D')X+T$ is then irreducible over $\F_M$,
+and its conjugate roots give the two required norms of
+$t$ and $1+t$. In particular $(U,U)$ is such a vector.
+Seek the three vectors
+\[
+ (Dx,D(1+x)),\qquad (U,U),\qquad (Dy,D(1+y)),
+ \qquad y=x^R+1+U^{R+1},
+\]
+with $x\in\F_M$. The three pairings in \eqref{eq:norms}
+are one by construction, and both inequalities follow from
+the different coordinate sums. We require
+$\Tr(hx)=\Tr(hy)=1$. The two linear forms in $x$ are
+independent unless $h^R=h$, by nondegeneracy of the trace
+pairing. In that case $U^R=U$ or $U^{-1}$, since
+$1/h=U+U^{-1}$. The former was excluded, and in the latter
+case $y=x^R$, so the two requirements coincide. This constructs
+the overlap.
+
+Now suppose $r\mid a$ and $r\ge3$. Choose
+$t=z\in\F_M\setminus\F_4$. In $J_0(t,u)=0$ the root $u=t$
+is simple since the derivative there is $1+t+t^2$.
+The degree in $u$ is $m$ since $\Delta_m(t)=1$.
+Choose any other root. It lies outside $\F_M$ since on
+that field $J_0(t,u)=(t+u)^2$. The coordinate sum of $A(u)$
+is then different from one, while $A(t)=A(t)^R$ has sum one.
+Thus \eqref{eq:norms} holds, including for $a=0$.
+
+For $M=4$, $R=1$, a direct witness is
+\[
+ t=1186,\qquad u=2434,\qquad z=3360
+ \quad\text{in }\F_2[T]/(T^{12}+T^3+1).
+\]
+The integers use bit $i$ for the coefficient of $T^i$.
+The verifier checks irreducibility and \eqref{eq:norms} directly.
+
+It remains to consider $M=4$, $R>1$, $a$ even. Let
+$\omega^2+\omega+1=0$. The triple with $t=u=z=\omega$
+gives a smooth point in the full projective cycle by the
+triangular test. We show it lies in the closure of the family,
+since the determinant there vanishes. In \eqref{eq:fermat}
+put $t=\omega+A$, $u=\omega+B$. The pure terms are $A^5,B^5$
+and the coefficient of $AB$ is one, as follows by expanding
+the two fifth powers. Substituting $A=B^4 c$ and dividing
+by $B^5$ gives $1+c$ modulo $B$. Formal implicit solution
+therefore gives $A=B^4+O(B^5)$. Since $\omega^R=\omega$,
+the two coordinates of $A(u)+A(t)^R$ on this branch start
+with $\omega B,\omega^2 B$, respectively, where $A(\cdot)$
+denotes the vector of powers. The determinant starts with
+$B$. Hence the two Cramer ratios have limits
+$\omega^2,\omega$, respectively. Both are units, so their
+fifth roots can be chosen by Hensel's lemma with limits
+$\omega,\omega^2$. This proves the closure assertion.
+The point is fixed by $T$ and the family is preserved by
+$F$, so the unique component through it is preserved by both.
+All overlap points used here lie in the required chart off the
+two translation planes. This finishes the proof of
+Proposition~\ref{prop:equal}.\hfill$\square$

@@ -1,0 +1,198 @@
+\section{Critical curves when \texorpdfstring{$e<h$}{e below h}}
+
+Let $a\ne1$ and $J=e<h$. Write
+\[
+ r=|a|,\quad m=|b|,\quad g=\gcd(a-1,m),\quad
+ p=\frac{|a-1|}{Jg},\quad R=\frac m g,\quad H=h/J.
+\]
+Here $p,R$ are odd and coprime and $H$ is even.
+Set $\eta=-\operatorname{sgn}((a-1)b)$, so $\eta=1$ for
+opposite signs and $\eta=-1$ for like signs.
+In the ratios $u=x/(x+1),v=z/(z+1)$ the interior critical
+curves are
+\[
+ \cc_0:\ u^{a-1}v^b=1,\qquad
+ \cc_1:\ u^{Hb}v^{(a-1)/J}=1 .
+\]
+They meet only at constant points by $(a-1)^2\ne h b^2$.
+The reduced components of $\cc_0$ have parametrizations
+\[
+ u=w^R,\quad v=cw^{\eta Jp},\quad c^m=1.
+\]
+The labels are taken modulo $\mu_R$ since $\gcd(R,Jp)=1$.
+Translation inverts $c,w$ simultaneously.
+The images under $D_s$ have ratios $(v,u^h)$ and parametrize
+all components of $\cc_1$, birationally in $T=w^J$ by
+$\gcd(p,HR)=1$. The $\HH$-images of the two critical loci are
+$(A_0,B_0)$ and $(B_0,A_0^h)$, respectively, with
+\begin{equation}\label{eq:crit}
+ \begin{aligned}
+ A_0&=(1+T^R)^{(1-a)/J}(1+cT^{\eta p})^{-b},\\
+ B_0&=(1+c^a T^\delta)(1+T^R)^{-Hb}(1+cT^{\eta p})^{-a},
+ &\delta&=HbR+\eta ap .
+ \end{aligned}
+\end{equation}
+The integer $\delta$ is odd. In every class $B_0'(T)\ne0$,
+since vanishing of the logarithmic derivative would require
+$\delta=\eta p$, forcing $(a-1)^2=h b^2$.
+Consequently the two kinds of image are distinct. The second
+coordinate has nonzero differential on the normalization of
+each first image and zero differential on each second image,
+since $B_0$ is separating.
+
+At a point of $\cc_1$ on the generic level, $A_x\ne0$ and
+$z$ is a local coordinate. The intersection with the level
+is transverse by $B_0'(T)\ne0$. The derivative $B_z$ is a unit
+times the $J$th power of the reduced equation of $\cc_1$, giving
+different exponent $J$. To compute the index, take increments
+$l=\Delta z/(z+1)$ and divide the expansion of $B$ by
+$(x+1)^{hb}(z+1)^a$. Terms from changing $x$ start in
+degree at least $h>J+1$. The ratio $v'=z/(z+1)$ here equals
+$u^h$ in the parametrization. Since $a=1\bmod J$ and
+$(a-1)/J$ is odd, the expansion through degree $J+1$ is
+\[
+ 1+v'+(1+(v')^{1-J})l^J+(1+(v')^{-J})l^{J+1}.
+\]
+The binomial calculation holds also for negative exponents by
+expanding $(1+l)(1+l^J)^{(a-1)/J}$. Both displayed coefficients
+are nonzero. Dividing the local invariant of~\eqref{eq:local}
+by the common value of $B$ now gives
+\begin{equation}\label{eq:K}
+ \frac{\mathcal E}{B}=K_J(u)^h,\qquad
+ K_J(u)=\frac{u(1+u^{J-1})^{J+1}}{(1+u)^{J^2+1}} .
+\end{equation}
+It suffices to separate the triples $(A_0,B_0,K_J(u))$
+up to translation. Indeed points of a common branch value
+have equal $B_0$ and $A_0$, and at a transcendental first
+coordinate all coincidences are generic on their image curves.
+The pure powers between parameters and between these character
+invariants preserve equality on geometric points. Different
+$\mathcal E$ give disjoint sets of nontrivial characters by
+Lemma~\ref{lem:inertia}.
+
+\subsection{Boundary check}
+
+We detail the boundary of $X$ both to check the character test
+and to deal with a possible matching. Put $d=\gcd(r,m)$ and
+$t=|a-1|=Jgp$. All values and indices below are for $B$.
+At double infinity let $w=1/x,\ y=1/z$ be local coordinates
+on the two factors of the ambient surface, reusing $w$ locally.
+Indices refer to $X$ unless stated otherwise.
+
+If both signs are positive, all points over infinite coordinates
+are poles. At $x=\infty$ with $z$ finite the roots of
+$(z+1)^m+z^m$ give $m-1$ points. The order is $hm$ except
+at the $d-1$ common roots of $(z+1)^r+z^r$, where it is $hm-1$.
+Indeed the level there is
+$(1+w)^r(z+1)^m+z^m=\alpha w^r$, with $r>1$ and both
+linear partials nonzero. The derivative of $(z+1)^r+z^r$
+is nonzero at its roots and changes of $(1+w)^{hm}$ start
+in degree $h$. At $z=\infty$ and $x$ finite the $r-1$ points
+have order $r$ except for $d-1$ with order $r-1$, by the
+linear term in $(1+y)^r$. At double infinity the level has
+linear term $w+y$ and the pole order is $hm+r-1$.
+Finite points with binary coordinates are unramified, by
+$A_x B_z\ne0$ there.
+
+If both signs are negative, the only boundary points are
+$(0,1),(0,\infty),(\infty,0)$ and their translates. They
+give $d$ branches each, with the orders
+\[
+ -\max(r^2,hm^2)/d,\qquad
+ (r^2-hm^2)/d,\qquad (hm^2-r^2)/d
+\]
+respectively. In fact the leading equations are respectively
+$(z+1)^m\sim x^r$, $y^m\sim\alpha x^r$ and
+$w^r\sim\alpha z^m$, all with odd exponents.
+In particular there are no boundary values outside zero
+and infinity.
+
+For opposite signs we give the orders in detail.
+When $a=r,\ b=-m$, clear the first equation as
+\[
+ (x+1)^r z^m+x^r(z+1)^m=\alpha (z(z+1))^m.
+\]
+There are $m$ points on $x=0$ with $(z+1)^{-m}=\alpha$,
+of pole order $hm$. At $(0,0)$ the leading equation is
+$x^r\sim(\alpha+1)z^m$. The $d$ branches have orders $m/d,r/d$
+on $x,z$. When $r^2<hm^2$ their pole order is $(hm^2-r^2)/d$.
+Otherwise $B=1$ there, with index
+$\min(hm,r,r^2-hm^2)/d$ by expanding the two summands.
+The possible tie $r=r^2-hm^2$ has noncancelling coefficient
+since the leading value of $z/x^{r/m}$ is transcendental.
+At $x=\infty$, $z$ finite, there are $m-1$ points with
+$(z+1)^m+z^m=0$. They give zeros of order $hm$ or $hm+1$,
+by the simple-root calculation above applied to the negative
+exponent $-m$. Include the translates of the finite points.
+
+At double infinity we have
+\[
+ y^m\left(\frac{(1+w)^r}{(1+y)^m}+1\right)=\alpha w^r,\qquad
+ B=w^{hm}y^{-r}\left(\frac{(1+y)^r}{(1+w)^{hm}}+1\right).
+\]
+The two brackets start with $w+y$ and $y+w^h$ respectively
+in their indicated variables. For $r\le m$ the first equation
+forces the order ratio $(m+1):r$ on $w,y$, and $B$ vanishes.
+For $r>m$ there is a principal branch $w\sim y$ with
+$B$-order $hm-r+1$. There are $g$ other branches with orders
+$m/g,t/g$ on $w,y$, of $B$-order
+\[
+ \begin{cases}
+ (hm^2-t^2)/g&t<hm,\\
+ (hm(m+1)-rt)/g&t>hm .
+ \end{cases}
+\]
+Here $t=hm$ is excluded by $J<h$.
+
+When $a=-r,\ b=m$, interchange the variables and the absolute
+exponents in the level equation just analyzed.
+At $z=0$, $x$ nonbinary, the $r$ poles have order $r$.
+At $(0,0)$ the $d$ branches have poles of order
+$(r^2-hm^2)/d$ if $r^2>hm^2$ and otherwise give $B=1$
+with index $\min(r,hm^2-r^2)/d$ by the leading terms.
+Again any tie has nonzero coefficient by transcendence.
+The points with $z=\infty$ and finite $x$ give zeros.
+At double infinity
+\[
+ w^r\left(\frac{(1+y)^m}{(1+w)^r}+1\right)=\alpha y^m,\qquad
+ B=y^r w^{-hm}\left(\frac{(1+w)^{hm}}{(1+y)^r}+1\right).
+\]
+For $m\le r$, the $g$ branches have orders $m/g,t/g$ on
+$w,y$ and $B$-order
+\[
+ \begin{cases}
+ (t^2-hm^2)/g&t<hm,\\
+ (rt-hm(m-1))/g&t>hm .
+ \end{cases}
+\]
+For $m>r$ the principal branch has pole order $hm-t$,
+and the other $j=\gcd(r,m-1)$ branches have orders
+$(m-1)/j,r/j$ on $w,y$ and pole order $(hm(m-1)-rt)/j$.
+
+These lists exhaust the boundary by clearing the two denominators
+of $A$ and taking the leading terms at infinity.
+For clarity, whenever a leading binomial forces coprime orders
+$i,j_0$ on two local variables, take the one of odd order,
+say $i$, as $T^i$ and the other as $T^{j_0}U$. In the
+calculations above the leading equation in $U$ has odd
+exponent, so each nonzero root lifts uniquely. The $i$ choices
+of the root of the first variable act freely on the leading
+values by coprimality, and each orbit gives one branch with
+these orders. This accounts for all branches by pulling back
+by that odd root. The equal-order principal branches are given
+by simple implicit solution after setting $w=yU$.
+Each branch at double infinity is preserved by $\tau$ since
+$(w,y)\mapsto(w/(1+w),y/(1+y))$ preserves the leading values.
+Its index on $Y$ is half that on $X$. Elsewhere the boundary
+branches are paired and have unchanged indices.
+
+In particular there is no interfering boundary contribution
+to the character test. For nonconstant $A_0$ the selected
+values on $\cc_1$ are transcendental. The only constant
+$A_0$ in~\eqref{eq:crit} occurs for opposite signs with
+$p=R=1$ and $c=1$, giving $A_0=1$. Then $r=Jm+1$ or
+$Jm-1$, in either case $r<hm$. Any boundary ramification
+over one has odd index by the formulas and is tame, and
+hence gives no nontrivial quadratic character after a tame
+base change. The same observation applies if other ramified
+points of $\cc_1$ share this constant value.

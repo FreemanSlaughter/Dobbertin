@@ -1,0 +1,113 @@
+\section{The finite comparison}\label{finite}
+
+We verify the union of~\eqref{box} and the range in
+Proposition~\ref{last}. The standing hypotheses, including
+$\gcd(L+1,u)=1$, apply throughout.
+
+\begin{lemma}\label{finitelemma}
+All $13\,883$ settings in this union give transitive $H$.
+\end{lemma}
+\begin{proof}
+We describe the finite certificate in detail. The unknown
+inner degree is $m$. Start with the lower bound
+\[
+ m_1=\max\big\{5,J+2,\ \one_{\{A>U\}}\lceil P/(12U)\rceil\big\}
+\]
+from Lemma~\ref{lower}. In each pass take $m_*=m_i$
+and bound $m\Delta'$ using~\eqref{tower}.
+The bound applies for every $m\ge m_*$. The computations
+use just integer operations and rational comparisons.
+
+For each of $0,\infty,1$ list records $(e,\xi)$ of
+the corresponding places of the path, with multiplicities,
+omitting unramified places. Upper records can be used
+whenever their index, excess and ratio all dominate the
+actual ones. Use the formulas of Section~2, with these
+conventions.
+\begin{itemize}
+\item A pattern of $n_0$ infinity places has the same
+local data at every place, with the excess allowed its
+stated upper estimate. Divide the aggregate data by $n_0$
+to get a record, repeating it $n_0$ times and using the
+pattern and continuation counts.
+\item At one insert $E_0'/J$ copies of $(J,1)$ from
+\eqref{Esharp}, in addition to the full binary places
+when $Y>0$. The possible all-equal infinity point over
+one is bounded by $(q(A-B),q(A-B))$ since its ratio
+is at most one.
+\item Sum $w+b_*-n_0$ over all full infinity patterns
+with $v=0$ and $j>0$ to bound $I_*$.
+\end{itemize}
+An upper bound for $I_*$ below $2m_*$ rules out
+outer ramification there. Otherwise include this bound
+in the cost. Within each list, write
+\[
+       F(s)=\sum_{\xi/e\ge s}e ,
+\]
+with multiplicities. If $F(0)<2m_*$, there can be
+no outer ramification at this value, so the cost is zero.
+Otherwise let $t$ be the largest positive ratio in the
+list satisfying
+\[
+                F(t)\ge2m_*,\qquad tF(t)\ge m_*,
+\]
+or zero if none exists.
+Every outer ratio at the value is at most $t$.
+Indeed an outer wild point of ratio $s$ requires both
+inequalities at $s$ by~\eqref{tower}, and rounding up
+to the next listed ratio retains both inequalities.
+The cost from each record for $m\Delta'$ is thus at most
+\[
+                      e-1+\min(\xi,\lfloor et\rfloor).
+\]
+
+For $A=U+1$ at a partial binary record with endpoint $l$,
+put $k=B^{l+1}$. If
+\[
+                F(\xi/(2e))<(k+1)m_*,
+\]
+use the smaller cost $e-1$. The record is exact, and
+Lemma~\ref{wild} would require at least $(k+1)m_*$ in
+indices at ratios at least half this place's ratio if
+the outer point were wild.
+
+The total of the costs is the certificate entry $D_i$.
+If there is no possible outer ramification away from
+zero and infinity, and neither list there allows a
+positive outer ratio, the proof ends by Lemma~\ref{test}
+and its simple-zero argument. Otherwise $D_i<2M$
+in the certificate, and $W'\le2m$ gives
+\[
+ \frac M m\le d_i=\left\lfloor\frac{2M}{2M-D_i}\right\rfloor,
+ \qquad
+                 m_{i+1}=\left\lceil\frac{M}{d_i}\right\rceil .
+\]
+The use of the floor is justified by the integral outer
+degree. This proves validity of the successive lower bounds.
+
+The standard-library program \path{verify.py} reconstructs
+the parameter set and all local costs independently of
+\path{generate.py}. It checks the records in
+\path{bounds.csv.gz}, which give $A,B,L,u,N$, the
+termination type and the successive $m_i,D_i$.
+The two ranges have $5\,232$ and $8\,920$ settings
+respectively with $269$ in common. The maximum $L_0$
+is $55$. Every record ends with the tame argument,
+marked \texttt{T}. The distribution by number of passes is
+\[
+ \begin{array}{c|rrr}
+     \text{passes}&2&3&4\\\hline
+     \text{settings}&13\,844&38&1
+ \end{array}
+\]
+The four-pass record is $(A,B,L,u)=(7,3,7,1)$,
+$N=4\,483\,359$, with
+\[
+\begin{array}{r|rrrr}
+ i&1&2&3&4\\\hline
+ m_i&3\,888&11\,112&1\,120\,840&4\,483\,359\\
+ D_i&17\,911\,225&15\,739\,417&9\,407\,376&8\,614\,413
+\end{array}
+\]
+Thus all the outer degrees must be one.
+\end{proof}

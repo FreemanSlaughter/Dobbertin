@@ -1,0 +1,255 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Three-state bounds in degree 1439}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Three-state bounds in degree 1439}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+
+\newcommand{\MV}{\operatorname{MV}}
+\begin{document}
+{\huge\bfseries\color{ink} Three-state bounds in degree 1439\par}
+\vspace{5pt}
+{\large\color{teal} A mixed-volume estimate for the projective torus\par}
+\vspace{8pt}
+
+\section{Result and criterion}
+
+For a set $S\subset\Z/n$ of four positions let
+$d_S=\sum_{u\in S}2^u$, using representatives in $[0,n-1]$.
+We call $S$ APN if $x^{d_S}$ is almost perfect nonlinear
+on $\F_{2^n}$. By scaling this is equivalent to injectivity
+of $x^{d_S}+(1+x)^{d_S}$ on the pairs $\{x,x+1\}$.
+
+\begin{theorem}\label{main}
+Let $p>1409$ be prime, $j\ge0$ and $n=2^j p$.
+The APN supports of size four in $\Z/n$ are exactly the
+translates of $\{0,3,4,5\}$.
+\end{theorem}
+
+By~\cite[Theorem 1]{paths} and the quadratic lift theorem
+\cite[Theorem 1]{lift}, the only new calculation required
+is the exclusion of
+\[
+                   S=\{0,329,464,828\}\pmod{1439}.
+\]
+We give a bound suitable for larger systems than those for
+which one can compute the individual mixed volumes directly.
+
+Take a compression $e,U=\{0,a,b,s\}$ of $S$, so
+$2\le e<n$, $0<a<b<s$,
+$\gcd(e,n)=\gcd(e,a,b,s)=1$ and $S$ is a translate of
+$U/e$ modulo $n$. Suppose the residues of $U$ modulo $e$
+are distinct. Define
+\[
+ w_{iu}=2^{\lfloor(i+u)/e\rfloor},\qquad
+ W_{ij}=\sum_{\substack{u\in U\\i+u\equiv j\bmod e}}w_{iu},
+                 \qquad 0\le i,j<e .
+\]
+Set
+\[
+ C(W)= [z_0^2\cdots z_{e-1}^2]\,
+       \prod_{j=0}^{e-1}(1+2z_j+3z_j^2)
+       \prod_{i=0}^{e-1}\sum_{r=1}^{3}
+                      \Big(\sum_j W_{ij}z_j\Big)^r .
+\]
+\begin{proposition}\label{test}
+If $C(W)^2<2^n$ then $S$ is not APN.
+\end{proposition}
+\begin{proof}
+Write $\Delta$ for the standard simplex in $\R^3$ with
+vertices zero and the three coordinate unit vectors.
+Denote by $\mathcal L_j$ its copy in block $j$ of $\R^{3e}$
+and put $\mathcal R_i=W_i\otimes\Delta$ with $W_i$
+the $i$th row of $W$.
+Use the component argument in~\cite[proof of Theorem 2]{prime}.
+For these coprime compressions the affine derivative incidence
+has a component of dimension $e$ preserved by the shift
+appending squares, off the two translation graphs.
+The exceptional template there has $e=1$ and is excluded.
+Thus the hypotheses of~\cite[Theorem 1]{torus} apply. Its
+conclusion is the assertion of the present proposition with
+$C(W)$ replaced by
+\[
+  \sum_{\substack{1\le l_j,r_i\le3\\
+                    \sum_j l_j+\sum_i r_i=3e}}
+       \Big(\prod_j l_j\Big)
+       \MV\left((\mathcal L_j[l_j])_j,
+                (\mathcal R_i[r_i])_i\right)
+\]
+using repetitions in brackets, with mixed volume normalized
+to be the factorial of dimension times volume on equal inputs.
+
+Retain the ranges of the integers $l_j,r_i$ and enlarge
+each $\mathcal R_i$ to $\sum_j W_{ij}\mathcal L_j$.
+This gives an upper bound by monotonicity. Equivalently, one
+may use the toric intersection description of~\cite[Section 3]{boxes}.
+On a smooth projective refinement of the finitely many normal
+fans, each polytope has a globally generated divisor, and
+inclusion gives an effective difference by the support
+function formula. Intersection with the remaining globally
+generated divisors is nonnegative, by taking general members.
+The enlarged volume polynomial is
+\[
+         \prod_j \frac{(y_j+\sum_i W_{ij}t_i)^3}{3!}.
+\]
+The coefficient at $\prod_j y_j^{l_j}\prod_i t_i^{r_i}$,
+multiplied by $\prod_j l_j!\prod_i r_i!$, is exactly the
+enlarged mixed volume. In the expansion let $k_{ij}$ be the
+number of copies of $W_{ij}t_i$ at block $j$. Its row sums
+are $r_i$ and column sums $3-l_j$. The coefficient after
+including the factors $l_j$ from the bound is a sum of
+\[
+                \prod_j l_j \prod_i r_i!
+                         \prod_{i,j}\frac{W_{ij}^{k_{ij}}}{k_{ij}!}.
+\]
+For the sum over all $l_j,r_i$ this is $C(W)$, since the
+power of $z_j$ supplied by the first product is $l_j-1$.
+The limit $r_i\le3$ from the initial simplices is essential
+to the estimate.
+\end{proof}
+
+\section{The certificate}
+
+Use $e=75$ and $U=\{0,212,223,264\}$. The compression follows
+from multiplying the four positions by $75$ modulo $1439$,
+giving $0,212,264,223$ in that order. Call the variable
+at $i+264\bmod 75$ the central variable of row $i$.
+The other three slots of that row, in order $223,212,0$,
+send exponents to the central variables of the rows
+\[
+                      i-41,\qquad i-52,\qquad i-39
+                       \pmod {75}.
+\]
+Use a directed edge for each of these transmissions.
+Every edge carries one of the three states $0,1,2$.
+
+For nonnegative $k,g,u,v$ define $A_i(k,g,u,v)$ to be zero
+unless $1\le r=k+g+u+v\le3$, and otherwise set
+\[
+ A_i(k,g,u,v)=\frac{r!}{k!g!u!v!}
+                    w_{i,264}^k w_{i,223}^g w_{i,212}^u w_{i,0}^v .
+\]
+For incoming states $(h,x,y)$ and outgoing states $(g,u,v)$
+use the local entry
+\[
+         T_i(h,x,y;g,u,v)=
+         \sum_{k=0}^{2-h-x-y}(3-h-x-y-k) A_i(k,g,u,v).
+\]
+An empty sum is zero. The multiplier is the coefficient
+of degree $2-h-x-y-k$ in $1+2z+3z^2$ for the central
+variable. Consequently $C(W)$ is the sum over edge states
+of the products of the entries $T_i$.
+
+Partition the order $i=-41j\bmod75$ for $0\le j<75$ into
+groups with boundaries $0,18,37,56,75$ in $j$. The edges
+of step $-52$ and $-39$ are all between groups, since
+$11$ is inverse to $41$ and their circular distances in
+this order are $28,21$. For each edge between groups,
+choose a matrix $G$ by the following rule.
+For the slot $t\in\{223,212,0\}$ at row $i$ put
+\[
+ c=i+t\bmod75,\qquad R=\lfloor 2^{12+c/75}\rfloor,\qquad
+ G=B_t\operatorname{diag}(2^{32},2^{16}R,R^2).
+\]
+The three base matrices are given in \path{bases.csv},
+in row order. For example,
+\[
+             B_{223}=\begin{pmatrix}
+             31073&-1308&-69\\
+             -4308&16513&-265\\
+             -1015&-1390&10699
+             \end{pmatrix}.
+\]
+Apply $G$ to the outgoing state index and
+$\operatorname{adj}(G)^t$ to the incoming one, treating the
+entries along a varying index as a column vector. Write
+$N_H$ for the sum of squares of the entries of the resulting
+group $H$ after contracting the edges internal to $H$.
+By~\cite[Lemma 5]{paths},
+\[
+                 C(W)^2\prod_{\rm external}(\det G)^2
+                         \le \prod_H N_H .
+\]
+Indeed summing the product over the remaining edges gives
+$C(W)$ times the product of determinants, and each edge
+index belongs to just two distinct groups, so iterated
+Cauchy--Schwarz applies.
+
+The script \path{verify.py} generates all words of lengths
+one through three for the coefficients $A_i$, checks
+$R^{75}\le 2^{900+c}<(R+1)^{75}$ and verifies every adjugate
+identity with nonzero determinant. It computes $N_H$ starting
+from the outgoing end of a group. For each choice of the
+four transformed states on slots $212,0$ at a row, the
+remaining array is a $3\times3$ matrix $M$ with incoming
+index first. Initialize $P=G^tG$ from the terminal edge
+and replace it at each row by $\sum_M M P M^t$, counting
+all $81$ choices. At the first edge use $F=\operatorname{adj}(G)^t$
+and take $\operatorname{tr}(F P F^t)$. Expansion gives
+the squared norm, since the four free indices at each
+row are external. The integer check gives
+\[
+      \left\lfloor
+              \frac{10^6\,2^{1439}\prod_{\rm external}(\det G)^2}
+                   {\prod_H N_H}
+      \right\rfloor=1\,330\,154 .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The strict inequality implied by this integer comparison
+gives $C(W)^2<2^{1439}$. Proposition~\ref{test} excludes the
+remaining translate class in this degree. Apply the prime
+classification of~\cite[Theorem 1]{paths} for the other primes
+in the stated range, and propagate each classified prime
+degree by~\cite[Theorem 1]{lift}.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{torus}
+\emph{Projective torus bounds for four positions},
+\path{quartic-toric/toric.tex}.
+\bibitem{paths}
+\emph{Path bounds for four positions},
+\path{quartic-prime-sharpening/sharpen.tex}.
+\bibitem{prime}
+\emph{Weighted degrees and the prime threshold},
+\path{quartic-prime-bound/prime.tex}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+\path{quartic-zonotope/boxes.tex}.
+\bibitem{lift}
+\emph{Quadratic lifts of weight-four APN powers},
+\path{weight-four-reduction/reduction.tex}.
+\end{thebibliography}
+\end{document}

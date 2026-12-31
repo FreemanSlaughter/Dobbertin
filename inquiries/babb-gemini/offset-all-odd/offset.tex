@@ -1,0 +1,825 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={An odd offset and a fractional Frobenius}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}An odd offset and a fractional Frobenius}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\huge\bfseries\color{ink} An odd offset and a fractional Frobenius\par}
+\vspace{5pt}
+{\large\color{teal} Geometric monodromy, derivative fibers and binary rank\par}
+\vspace{8pt}
+
+Fix an odd integer $m\ge3$ and an integer $\ell\ge2$. For $n\ge2$ with
+$\gcd(n,\ell)=1$ write
+\[
+ q=2^n,\qquad 1\le e_n<n,\qquad \ell e_n\equiv1\pmod n,\qquad
+ d=m+2^{e_n}.
+\]
+On $\F_q$ let $r_v$ count the unordered pairs $\{x,x+1\}$ with
+$x^d+(x+1)^d=v$. Scaling the input shows that $X^d$ is almost perfect
+nonlinear (APN) exactly when every $r_v\le1$. Write
+$W(d)=\sum_v(r_v\bmod 2)$, using residues zero and one. This equals the
+binary rank of the $q/2$ by $q/2$ Hankel matrix with entries
+$\sum_v r_v v^{i+j}$, starting at zero with $0^0=1$. Indeed the entries
+are fixed by squaring, and the matrix factors as $V^{\mathsf T}V$
+where the Vandermonde rows of $V$ for the surviving values are independent.
+There are at most $q/2$ such rows.
+
+\begin{theorem}\label{thm:offset}
+For every $m,\ell$ as above the space $U_3$ of
+\cite[Section~2]{templates} for $P=m+T$, $Q=1$ is geometrically
+irreducible and nonempty. In particular the one-step shift preserves a
+geometric component. For $n\ge\ell$ coprime to $\ell$, the power $X^d$
+fails APN whenever
+\[
+ 2^n>(B_2-1)^2,
+\]
+where the explicit integers $B_j$ are given in \eqref{eq:betti}.
+\end{theorem}
+
+\begin{theorem}\label{thm:rank}
+For $n\ge\ell$ coprime to $\ell$ one has
+\[
+ W(d)\le \frac q3+C\sqrt q,\qquad
+ C=\frac{B_2-1}{4}+\frac{B_3-1}{12}.
+\]
+If $n$ is also prime, $n\ge17$ and $\sqrt q>300C/17$, then
+$W(d)<0.39q<W(15)<q/2$.
+In fact $r_v\le N=(m^\ell+1)/2$ in every admissible dimension, and
+Theorem~\ref{thm:law} gives the main term of the number of fibers of
+each size, with an explicit square-root error.
+\end{theorem}
+
+Slaughter proved the stable-component assertion for $m\equiv1\bmod4$
+in \cite[Theorem~9]{templates}. We use his rational cover and his
+separation of translated critical pairs. For $m\equiv3\bmod4$ the
+critical functions are squares of separable functions, and the quotient
+cover is wild at infinity. A calculation of a Jacobian minor and a
+bound on the degree of an intermediate polynomial handle these two
+issues. Keeping track of all lifts of the quotient roots then gives
+the derivative distribution.
+
+\section{The rational cover}
+
+Work over $k=\overline{\F}_2$. Put $L=\ell-1$ and write $x$ for a list
+$x_0,\ldots,x_L$ with $x_{\ell}=x_0^2$. Write $Dx$ for the list with
+entries $x_{i+1}$, so $D^\ell=\Fr_1$, coordinatewise squaring. Put
+\[
+ g(X)=(X+1)^m,\quad h(X)=X^m+(X+1)^m,\quad
+ F_c(X)=g(X)+c h(X),\qquad H_i(x)=F_{x_{i+1}}(x_i).
+\]
+The map $\HH=(H_i)_{i=0}^L$ commutes with $D$ and is unchanged by
+$x\mapsto x+\one$, since $F_{c+1}(X+1)=F_c(X)$.
+
+\begin{lemma}\label{lem:cover}
+The map $\HH\colon\mathbb A^\ell\to\mathbb A^\ell$ is quasi-finite
+and generically separable of degree $2N$. Over an algebraic closure
+$K$ of $k(a_0,\ldots,a_{L-1})$ for independent parameters $a_i$,
+the generic fiber is the root set of the rational equation
+\[
+ X=x_0,\qquad x_{i+1}=R_{a_i}(x_i)=\frac{a_i+g(x_i)}{h(x_i)}
+ \quad(0\le i<L),\qquad
+ \Phi(X)=F_{X^2}(x_L)=a_L.
+\]
+Here $a_L$ is independent over $K$. One has $\Phi(X)=\phi(X^2+X)$.
+The degree-$N$ function $\phi$ has $(m^L-1)/2$ finite poles of order
+$m$ and a pole of order $(m+1)/2$ at infinity.
+\end{lemma}
+\begin{proof}
+For arbitrary prescribed values of the $H_i$, a solution with some
+$h(x_i)=0$ has only finitely many choices for that entry. Solve
+backwards from it, using $x_\ell=x_0^2$ when crossing the end. Each
+preceding entry satisfies a monic equation of degree $m$. Otherwise
+the displayed recurrence applies. Even after specialization and
+cancellation, each $R_a$ has expansion $X+O(1)$ at infinity. Thus
+$\Phi$ has a pole of order $m+1$ there, and there are only finitely
+many solutions. This proves quasi-finiteness.
+
+For the generic target an entry with $h(x_i)=0$ is impossible by
+transcendence degree. The roots of $h$ are simple, as seen by
+$X\mapsto X/(X+1)$, which identifies them with the nonidentity $m$th
+roots of unity. Each generic $R_{a_i}$ has degree $m$ and simple poles
+at those roots and at infinity. Every composition up to $x_L$ has
+only simple poles. Indeed old poles persist with local degree one.
+For a new pole one must take the preimage of a root $c$ of $h$ under
+the preceding composition. At the last step of that composition the
+equation is $F_c(Z)=a_r$ for a fresh parameter $a_r$. The polynomial
+$F_c$ has degree $m$ and nonzero derivative. Its roots over this
+parameter are simple and transcendental over the earlier parameters,
+so they avoid all branch values of the still earlier composition.
+The identity map starts this induction.
+
+Thus $x_L$ has $m^L-1$ finite poles and one at infinity. At a finite
+pole the degree-$m$ term in $g(x_L)$ dominates, giving order $m$.
+Together with infinity this gives degree $m^\ell+1$ and proves
+separability by the odd finite pole orders. No poles occur in a
+generic fiber, so the recurrence accounts for the entire fiber.
+Since $R_a(X+1)=R_a(X)+1$, simultaneous translation gives the
+descent to $T=X^2+X$. The map $X\mapsto T$ is unramified at all
+finite points and has local degree two at infinity. This gives
+the stated pole orders.
+\end{proof}
+
+\section{Finite ramification}
+
+Write $h_i=h(x_i)$ and $p_i=F'_{x_{i+1}}(x_i)$, with the subscript
+held fixed when differentiating. The Jacobian of $\HH$ is upper
+triangular with diagonal $p_i$. Since $g'$ and $h'$ have no common
+zero, its reduced critical divisors are
+\[
+ C_j:\quad x_{j+1}=B(x_j),\qquad
+ B(X)=\frac{g'(X)}{h'(X)},\qquad
+ H_j|_{C_j}=A(x_j),\qquad A(X)=\frac{(X(X+1))^{m-1}}{h'(X)}.
+\]
+Put $u=(m-1)/2$ and $e=2^{v_2(m-1)}$. Write
+$A(X)=a(X^2)$ and $B(X)=b(X^2)$ over $\F_2$, so
+\[
+ a(Y)=\frac{(Y(Y+1))^u}{Y^u+(Y+1)^u},\qquad
+ b(Y)=\frac{(Y+1)^u}{Y^u+(Y+1)^u}.
+\]
+Each divisor is an irreducible graph on an open set in the remaining
+coordinates, with $x_0=b(x_L)$ for the reduced equation of $C_L$.
+The divisors are distinct. For $\ell>2$ a different edge leaves an
+endpoint free, and for $\ell=2$ the two equations cannot hold
+identically together, as that would give $x_1=b(b(x_1)^2)$.
+Every entry on each graph is nonconstant. In particular every $h_i$
+is generically nonzero there.
+
+\begin{lemma}\label{lem:branches}
+The reduced image closures $\cB_j=\overline{\HH(C_j)}$ are distinct
+hypersurfaces. At the generic point of $\cB_j$ the first nonzero
+coordinate of its conormal, in target order $0,\ldots,L$, is $j$.
+\end{lemma}
+\begin{proof}
+For $j<L$ the coordinates $H_0,\ldots,H_{j-1},X=x_0,x_{j+2},\ldots,x_L$
+are rational coordinates on $C_j$ by the recurrence. All output
+coordinates belong to the smaller rational field in which $X$ is
+replaced by $s=X^2$. Compute differentials in this smaller field.
+For $\tau=x_j^2$ we obtain
+\[
+ d\tau=P_j^2\,ds,\qquad P_j=\prod_{i<j}p_i/h_i .
+\]
+Indeed the squared recurrence only involves the earlier $H_i$
+through their squares. We have $H_j=a(\tau)$, $x_{j+1}=b(\tau)$.
+All of $dH_j,\ldots,dH_L$ therefore use only $ds$ and the
+$dx_i$ for $i\ge j+2$.
+
+Holding $H_{j+1},\ldots,H_{L-1}$ fixed solves successively for the
+latter differentials, with pivots $h_{j+1},\ldots,h_{L-1}$. The
+coefficient of $ds$ remaining in $dH_L$ is
+\begin{equation}\label{eq:minor}
+ h_L+p_L\left(\prod_{j<i<L}p_i/h_i\right)b'(\tau)P_j^2.
+\end{equation}
+It is nonzero as a rational function. In the original graph take
+$x_j=0$, $x_{j+1}=1$, and all other entries zero. Then all $h_i=1$,
+$b$ is regular at zero, and $p_{j+1}=0$, including when $j+1=L$.
+The expression specializes to one. In particular this argument
+allows $b'(\tau)\ne0$ when $e=2$.
+
+Consequently $dH_{j+1},\ldots,dH_L$ span the space generated by $ds$
+and the later coordinate differentials. The $dH_i$ with $i<j$ add
+independent coordinates. The $L$ differentials omitting $dH_j$ are
+independent, and the relation expressing $dH_j$ uses only later
+indices. For $j=L$ use $x_1,\ldots,x_L$ and $x_0=b(x_L)$.
+Then $dH_L=0$. At $x_L=0$, $x_0=1$ and all other entries zero,
+$p_0=0$ and all $h_i=1$. The rows $dH_0,\ldots,dH_{L-1}$ have
+triangular coefficient matrix with diagonal one there.
+
+In each case independence implies image dimension $L$. The reduced
+hypersurface has a nonzero generic gradient over the perfect field
+$k$. It must give the unique differential relation just calculated,
+which proves the assertion about the conormal and distinguishes the
+images.
+\end{proof}
+
+\begin{lemma}\label{lem:pair}
+The generic geometric fiber of $C_j\to\cB_j$ consists of a translated
+pair. The inseparable degree is two for $j<L$ and one for $j=L$.
+\end{lemma}
+\begin{proof}
+The inseparable degrees follow from the differential calculation.
+For $j<L$ the rational field obtained with $s$ is separable over the
+image field by full differential rank, and the remaining extension
+adjoining $X$ is purely inseparable of degree two. The calculation
+for $j=L$ used the whole graph field. To count geometric points
+it suffices to handle $j=0$, since $D$ is bijective on geometric
+points, commutes with $\HH$ and permutes the graphs cyclically.
+
+For $L\ge2$, take generic $x\in C_0$ and $y\in C_0$ above the same
+image. Both points are generic over $k$ by dimension. Then
+$A(y_0)=A(x_0)$ makes $y_0$ algebraic over $k(x_0)$, and
+$y_1=B(y_0)$. The entries $x_0,x_2,\ldots,x_L$ are independent.
+Each row $1\le i<L$ determines $y_{i+1}$ as an affine function
+of $x_{i+1}$ over the earlier variables and $y_0$, with nonzero
+slope $h(x_i)/h(y_i)$. Thus the last row is a polynomial identity
+\[
+ F_d(\lambda Z+\eta)=F_c(Z),\qquad
+ Z=x_L,\quad c=x_0^2,\quad d=y_0^2.
+\]
+In this identity $Z$ is transcendental over the coefficient field
+and the parameters $c,d$ are constant in $Z$.
+The leading terms give $\lambda^m=1$. The unique centers eliminating
+the degree-$m-1$ coefficients must correspond under the affine map.
+The centered polynomial
+\[
+ F_c(U+1+c)=(1+c)(U+c)^m+c(U+1+c)^m
+\]
+has coefficients $c+c^e$ and $c+c^2$ in degrees $m-e$ and $m-e-1$.
+Indeed both relevant binomial coefficients are odd by the binary
+expansion of $m$. The same statement applies to $d$, giving
+\[
+ d+d^e=\lambda^e(c+c^e),\qquad
+ d+d^2=\lambda^{e+1}(c+c^2).
+\]
+For $e=2^r$ the first left side is the sum of the $2^i$-th powers of
+the second for $0\le i<r$. Comparing linear coefficients in the
+transcendental element $c+c^2$ gives $\lambda^e=\lambda^{e+1}$,
+also for $r=1$. Thus $\lambda=1$ and $d=c$ or $d=c+1$.
+The recurrence gives precisely the two translated lists.
+
+For $L=1$ the parametrization is
+$X\mapsto(A(X),F_{X^2}(B(X)))$. Both coordinates are squares invariant
+under translation, so belong to $k(V)$ for $V=(X^2+X)^2$. The first
+vanishes only at $V=0$ on the projective $V$-line. Indeed the only
+zeros in $X$ are $0,1$ and infinity is a pole. The second coordinate
+has a simple zero at $V=0$, since $B(X)=1+O(X^e)$ at zero and
+$F_{X^2}(B(X))$ has order two in $X$. On the smooth projective model
+of the image the point below $V=0$ thus has exactly one preimage on
+the $V$-line, of index one. The degree formula for finite maps of
+smooth complete curves gives degree one, including the inseparable
+part. The map $X\mapsto V$ contributes the two geometric points.
+\end{proof}
+
+\begin{lemma}\label{lem:ram}
+Every finite branch value of $\phi$ has exactly one ramified point,
+of index two.
+\end{lemma}
+\begin{proof}
+At a finite non-pole of $\Phi$ all entries of the recurrence are
+finite and $h_i\ne0$ for $i<L$, by persistence of poles and
+genericity of the parameters. Hence
+\[
+ \Phi'(X)=p_L\prod_{i<L}p_i/h_i.
+\]
+A critical point thus gives a list on some $C_j$. Its entries generate
+a field containing $a_0,\ldots,a_{L-1}$, so it is generic on that
+graph over $k$. Its image is generic on $\cB_j$. Lemmas
+\ref{lem:branches} and \ref{lem:pair} show that exactly two critical
+points lie over this value, exchanged by translation.
+
+For the local index let $q_j$ be the coefficient of $z^2$ in
+$F_{x_{j+1}}(x_j+z)$, holding the subscript fixed. Perturb $X$ by
+$w$. The first change in $x_j$ is $P_j w+O(w^2)$ in the notation
+of \eqref{eq:minor}. For $j<L$ the equation $H_j=a_j$ then gives
+the change in $x_{j+1}$ as $(q_j/h_j)P_j^2 w^2+O(w^3)$, since the
+linear term vanishes. Propagating through the subsequent rows and
+adding the effect of $X^2\mapsto X^2+w^2$ gives the coefficient
+of $w^2$ in $\Phi(X+w)$ as
+\[
+ \begin{cases}
+ h_L+p_L\left(\prod_{j<i<L}p_i/h_i\right)(q_j/h_j)P_j^2,& j<L,\\
+ h_L+q_LP_L^2,&j=L .
+ \end{cases}
+\]
+The second formula follows by expanding the last row directly.
+Both are generically nonzero. The specializations used in
+Lemma~\ref{lem:branches} make the first expression one by
+$p_{j+1}=0$ and the second one by $p_0=0$. This calculation retains the quadratic term for $e=2$. Indeed
+$\binom m2$ and $\binom m3$ are both odd in this case. Also $a$ and
+$b$ are separable since $a$ and $b+1$ have zeros of odd order $u$
+at zero, so neither $A$ nor $B$ is a fourth power. The map $X\mapsto T$ is unramified here, so
+the quotient has the stated local index.
+\end{proof}
+
+\section{Geometric monodromy, including the pole at infinity}
+
+Consider the geometric permutation groups of $\phi$ and $\Phi$
+over $K(a_L)$. They are transitive by separability and the degrees
+of the rational maps. The latter acts on $N$ translation pairs of
+sheets and induces the former on those pairs. For a chosen place
+in a Galois closure, the inertia orbits on the sheets have lengths
+equal to the ramification indices over the corresponding value.
+Indeed over the algebraically closed constants the decomposition
+and inertia groups coincide, and the stabilizer indices on cosets
+give the local degrees. This statement applies also at wild places.
+
+\begin{proposition}\label{prop:group}
+The quotient group is $S_N$, generated by the finite inertia groups
+and their conjugates. On the $2N$ sheets the group contains all
+even-weight flips within pairs and a copy of $S_N$ permuting the
+pairs without flips for a suitable choice of labels.
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{lem:ram} every nontrivial finite inertia group on the
+quotient letters is generated by a transposition. Form the graph
+with these transpositions and all their conjugates as edges.
+Its components are permuted transitively. If there is more than
+one component, taking the stabilizer of the component containing a
+given letter gives an intermediate cover between the quotient
+source and the value line. By L\"uroth's theorem we may write it
+\[
+ \mathbb P^1_T\xrightarrow{v}\mathbb P^1_Z
+ \xrightarrow{w}\mathbb P^1,\qquad \phi=w\circ v,\qquad \deg w>1.
+\]
+Both maps are separable. Finite inertia acts trivially on the set of
+components, so $w$ is unramified away from its poles. If all its
+poles were tame, Riemann--Hurwitz would require total ramification
+$2\deg w-2$, whereas the poles contribute at most $\deg w-1$.
+Consequently $w$ has a wild pole.
+
+Every preimage of that pole under $v$ has even local degree for the
+composite. The pole list in Lemma~\ref{lem:cover} forces
+$m\equiv3\bmod4$, and its only preimage is $T=\infty$. Sending that
+pole of $w$ to infinity on the intermediate line makes $v$ a
+polynomial with
+\[
+ \deg v\le(m+1)/4.
+\]
+All finite points of $\phi$ ramifying above finite values must be zeros
+of the nonzero polynomial $v'$. Already the row $j=0$ gives
+$(m-1)/2$ distinct such points. Indeed $A(X)=a_0$ has $m-1$ distinct
+roots because $A(X)=a(X^2)$ and $a$ is separable of degree $m-1$
+when $u$ is odd. Its numerator and denominator are coprime, and
+it has a zero of odd order $u$ at zero. These roots of $A(X)=a_0$
+are transcendental over $k$, with $x_1=B(X)$ also transcendental.
+Each subsequent fresh parameter avoids the poles in the recurrence.
+Thus all yield finite critical points, paired by translation.
+But $(m-1)/2>(m+1)/4-1\ge\deg v'$, a contradiction.
+
+The graph is therefore connected, and its edge transpositions
+generate $S_N$. Over each finite branch value the original cover
+has two ramified points, each giving an orbit of size two. All
+other orbits are singletons. An inertia element inducing the edge
+transposition thus exchanges the corresponding translation pairs
+by two matched transpositions and fixes every other sheet.
+Choose one such lift for each edge of a spanning tree. Label the
+two sheets of each pair recursively along the tree so that these
+lifts preserve the labels. This gives a copy of $S_N$.
+
+The kernel of the action on pairs is a binary subspace of
+$\F_2^N$ invariant under this $S_N$. If it contained only constant
+vectors, every element of the group would either preserve both
+labels globally or exchange them globally. Inertia at infinity
+has orbits of odd size $m$ above the finite poles of $\Phi$. On
+any such orbit a global exchange would force equally many of the
+two labels, which is impossible. Thus this inertia would preserve
+the labels. Yet its orbit corresponding to $X=\infty$ contains
+both sheets of a translation pair. Indeed translation fixes this
+pole and commutes with inertia, so preserves the corresponding
+orbit. This is a contradiction. Adding a nonconstant kernel vector
+to its conjugate interchanging a zero and a one gives a weight-two
+vector. All its conjugates generate the even-weight subspace.
+\end{proof}
+
+All these subgroup inclusions hold also over
+$k(a_0,\ldots,a_L)$, since passing to $K(a_L)$ only restricts
+the permutation group on generic roots. In particular the geometric
+group over the full target acts transitively on ordered lists of
+$j<N$ roots from different translation pairs. A remaining pair
+allows any prescribed flips on the chosen pairs to extend to even
+weight.
+
+
+\section{The last moment and the shift}
+
+On a generic fiber of $\HH$, distinct translation pairs stay
+distinct modulo translation in every row. Equality up to translation
+in any one row propagates by the recurrence, including the closing
+squaring. In particular we may choose one representative from each
+pair and form the sum $S_0$ of their first entries and the sum $S_1$
+of their second entries.
+
+\begin{lemma}\label{lem:sign}
+For every such choice,
+\[
+ S_1+S_0=\delta,\qquad S_0^2+S_0=\ell\delta,\qquad
+ \delta=N(1+u)+\ell u+\binom u2\pmod 2 .
+\]
+Thus the kernel on pairs over $k(a_0,\ldots,a_L)$ consists exactly
+of the even-weight flips.
+\end{lemma}
+\begin{proof}
+Write $T=X^2+X$. The invariant rational function
+$r(T)=R_{a_0}(X)+X$ has constant term at infinity $1+u$, by the
+top two coefficients of $g$ and $h$. Its simple poles correspond
+to the translation pairs of roots $\alpha$ of $h$.
+For the clearing of denominators define
+\[
+ U_0=X,\quad V_0=1,\qquad
+ U_{i+1}=(U_i+V_i)^m+a_iV_i^m,\qquad
+ V_{i+1}=U_i^m+(U_i+V_i)^m
+ \quad(0\le i\le L).
+\]
+For $i\le L$ we have $x_i=U_i/V_i$. The polynomial
+$\Psi(X)=U_{L+1}+X^2 V_{L+1}$ vanishes on the $2N$ generic
+roots of $\Phi(X)=a_L$. It is monic of degree $2N$, since $U_i$
+and $V_i$ are monic of degrees $m^i$ and $m^i-1$ by induction.
+Thus $\Psi(X)=\prod_{\nu=1}^N (T+T_\nu)$ with $T_\nu$ the
+quotient roots.
+
+The principal part of $r$ at $T_\alpha=\alpha^2+\alpha$ is
+$U_1(\alpha)/(h'(\alpha)(T+T_\alpha))$ since $dT/dX=1$.
+Partial fractions give
+\[
+ S_1+S_0=\sum_{\nu=1}^N r(T_\nu)
+ =N(1+u)+\sum_{\{\alpha,\alpha+1\}}
+  \frac{U_1(\alpha)}{h'(\alpha)}
+  \frac{\Psi'(\alpha)}{\Psi(\alpha)} .
+\]
+At each such $\alpha$ we have $V_i=0$, $U_i\ne0$ for $i\ge1$.
+Evaluating the differentiated recurrences there gives
+\[
+ \frac{U_{i+1}'}{U_{i+1}}=\frac{U_i'+V_i'}{U_i},
+ \qquad \frac{V_{i+1}'}{U_{i+1}}=\frac{V_i'}{U_i}
+ \qquad(i\ge1).
+\]
+Hence $\Psi'/\Psi=(U_1'+(L+\alpha^2)V_1')/U_1$ there.
+Since $U_1'=g'$, $V_1'=h'$ and
+$g'(\alpha)/h'(\alpha)=\alpha$ by $\alpha^m=(\alpha+1)^m$,
+the summand is $T_\alpha+L$.
+
+As a polynomial in $T$, $h$ is monic of degree $u$.
+Comparing coefficients of $X^{2u-2}$ shows
+$\sum T_\alpha=\binom m3+\binom u2=u+\binom u2$ in $\F_2$,
+where the sum takes one representative per pair. This proves the
+first identity. The shift takes a generic fiber bijectively onto
+the fiber over the shifted target on geometric points. Applying
+the identity $\ell$ times proves the second. Thus $S_0$ belongs
+to $k$, so geometric automorphisms must preserve it. An odd number
+of flips changes $S_0$ by one, and is excluded. Proposition
+\ref{prop:group} supplies every even flip.
+\end{proof}
+
+\section{Incidence spaces and all fibers}
+
+For $j\ge2$ let $Z_j$ consist of ordered lists
+$x^{(1)},\ldots,x^{(j)}$ in $\mathbb A^\ell$ with the same $\HH$
+value, imposing in every row $i$ the inequality
+\[
+ \Delta_i=\prod_{a<b}
+ (x_i^{(a)}+x_i^{(b)})(x_i^{(a)}+x_i^{(b)}+1)\ne0 .
+\]
+These spaces are defined over $\F_2$, and $D$ acts on all lists
+simultaneously. We use the reduced varieties when counting points
+or components.
+
+\begin{proposition}\label{prop:incidence}
+For $2\le j<N$, $Z_j$ is geometrically irreducible of dimension
+$\ell$. For $j=N$ it has two disjoint geometric components of
+dimension $\ell$, preserved separately by $D$ if $\delta=0$ and
+exchanged if $\delta=1$. For $j>N$ it is empty.
+\end{proposition}
+\begin{proof}
+The $(j-1)\ell$ equations in $j\ell$ variables give every nonempty
+component dimension at least $\ell$. The map to the common target
+is quasi-finite by Lemma~\ref{lem:cover}, so every component has
+dimension $\ell$ and dominates. This rules out extra components over
+exceptional values, including those where a denominator vanishes.
+The generic fiber is separable and its points are ordered choices of
+roots from distinct translation pairs. Its Galois orbits correspond
+to components. For $j<N$ transitivity was proved above. For $j=N$
+there are precisely two orbits by Lemma~\ref{lem:sign} and
+Proposition~\ref{prop:group}. Their closures remain disjoint, as
+the regular sum of the first entries takes two different constant
+values. The shift adds $\delta$ to this sum. For $j>N$ there are no
+generic choices.
+\end{proof}
+
+\subsection{The normalized space}
+We spell out the identification with $U_3$ in Theorem~\ref{thm:offset}.
+Write $M_i(z)=z_i^m z_{i+1}$. In each row of $U_3$ three lists
+$z^{(a)}$ have distinct nonzero entries different from one. The
+equations and remaining open conditions are
+\[
+ \sum_{a=1}^3 z_i^{(a)}=\sum_{a=1}^3 M_i(z^{(a)})=1,\qquad
+ M_i(z^{(1)})z_i^{(2)}+M_i(z^{(2)})z_i^{(1)}\ne0 .
+\]
+For $(x,y)\in Z_2$ with $x_i,y_i\notin\{0,1\}$ and $p_i(x)\ne0$
+in every row, divide the four lists
+$x,x+\one,y,y+\one$ entrywise by $y+\one$. The first three
+give $z^{(1)},z^{(2)},z^{(3)}$. Both sums follow by scaling and
+the equality of $\HH$ values. The difference of the first two
+ratios $M_i/z_i$ before scaling is $p_i(x)$, and scaling multiplies
+both ratios by a common nonzero factor. Conversely
+$z_i^{(1)}+z_i^{(2)}=1/(y_i+1)$ recovers the denominator in every
+row and gives the inverse construction. This is an isomorphism
+commuting with $D$. The indicated open of $Z_2$ is nonempty since
+each list is generic over $k$ at the generic point. Hence
+Proposition~\ref{prop:incidence} proves the geometric assertion.
+
+\subsection{Effective fixed point estimates}
+Write $A_j=\#\Fix(D^n\mid Z_j)$ for $j\ge2$. A fixed list has
+$x_i=x_0^{2^{i e_n}}$ with $x_0\in\F_q$, and conversely. Indeed
+$D^\ell=\Fr_1$, and on $D^n$-fixed points $D=(D^\ell)^{e_n}$.
+It follows that $H_0(x)=x_0^d+(x_0+1)^d$. All other equations
+and inequalities are conjugate to those of row zero. Thus
+\begin{equation}\label{eq:moment}
+ A_j=2^j j!\sum_{v\in\F_q}\binom{r_v}j .
+\end{equation}
+This proves $r_v\le N$ even for $n<\ell$. Put $A_0=A_1=q$ so the
+same formula holds at $j=0,1$.
+
+For $2\le j\le N$ form the list $\mathbf b_j$ of degrees consisting
+of $m$ repeated $(\ell-1)(j-1)$ times, $m+1$ repeated $j-1$ times,
+and $1+j(j-1)$ repeated $\ell$ times. Define
+\begin{equation}\label{eq:betti}
+ H_k(\mathbf b_j-\one)=[z^k]\prod_{b\in\mathbf b_j}
+ \frac1{1-(b-1)z},\qquad
+ B_j=[\ell\text{ odd}]+
+ \left(\prod_{b\in\mathbf b_j} b\right)
+ \sum_{\substack{0\le k\le\ell\\k\equiv\ell\bmod2}}
+ H_k(\mathbf b_j-\one).
+\end{equation}
+Here brackets around a condition denote its indicator.
+The subscripted $H_k(\mathbf b_j-\one)$ denotes a complete
+homogeneous symmetric function, distinct from the row maps.
+
+\begin{lemma}\label{lem:estimate}
+Put $s_j=1$ for $0\le j<N$, $s_N=2$, and let
+$c_j=1$ for $j<N$, $c_N=1+(-1)^{n\delta}$.
+For $n\ge\ell$ coprime to $\ell$ and $2\le j\le N$,
+\[
+ |A_j-c_jq|\le (B_j-s_j)\sqrt q .
+\]
+\end{lemma}
+\begin{proof}
+Adjoin one inverse variable per row by $z_i\Delta_i=1$.
+The common-value equations have degrees at most $m$ except in the
+last row, where the degree is at most $m+1$. The inverse equations
+have degree $1+j(j-1)$. This gives the stated degree list of length
+$r=j\ell$ in $r+\ell$ variables, with dimension $\ell$ by
+Proposition~\ref{prop:incidence}.
+
+For coefficients in $\mathbb Q_p$ with $p$ any odd prime, the total
+compactly supported geometric Betti number is at most $B_j$.
+Indeed Wan and Zhang~\cite[Theorem~4.2.1(ii)]{wan} bound the sum by
+$\sum_{i=0}^{\ell} M(r+i;\mathbf b_j)$, where
+\[
+ M(r+i;\mathbf b_j)=
+ \left(\prod b\right)[t^i]\frac{(1-t)^{r+i}}{\prod(1-bt)}
+ -[i>0](-1)^i .
+\]
+Factoring $1-t$ from each denominator and expanding in $t/(1-t)$
+gives the coefficient $\sum_{k=0}^i(-1)^{i-k}H_k(\mathbf b_j-\one)$.
+Summation gives \eqref{eq:betti}. The bound permits singular fibers.
+
+We include the fixed point argument to specify the treatment of
+the boundary. It follows the weight cancellation of Cheng and Hu~\cite{cheng}
+and the compactification in \cite[Section~3]{moore}.
+Choose a projective compactification $Y$ over $\F_2$ and take the
+closure of the graph of $(1,D,\ldots,D^{\ell-1})$ in $Y^\ell$,
+where $1$ denotes the identity. The graph is open there because it
+is closed in $Z_j\times Y^{\ell-1}$. The shift appending the square
+of the first point extends $D$, with $\ell$th power $\Fr_1$.
+It is finite by properness and finite fibers, and the boundary is
+preserved in both directions since $\Fr_1$ preserves the open in
+both directions.
+
+For every $b\ge1$, $D^{nb}$ has finitely many geometric fixed
+points since its $\ell$th power is $\Fr_{nb}$. It factors through
+$\Fr_1$ since $n\ge\ell$, so at a fixed point the maximal ideal
+pulls back into its square. The contracting local term theorem of
+Varshavsky~\cite[Theorem~2.1.3]{varsh} applied at each fixed point
+to the constant sheaf extended by zero gives local trace one on
+the open and zero on the boundary. Thus Lefschetz--Verdier gives
+\[
+ \#\Fix(D^{nb}\mid Z_j)=
+ \sum_i(-1)^i\Tr\big(((D^n)^*)^b\mid H^i_c(Z_{j,k},\mathbb Q_p)\big).
+\]
+This use of contraction requires no smoothness of the compactification
+or the open. The top cohomology in degree $2\ell$ is the direct sum
+of the $s_j$ component lines, as can also be seen by removing the
+lower-dimensional complement of the smooth dense locus on which
+all $p_i$ are nonzero. This locus is preserved in both directions.
+Pullback permutes the lines with the generic degrees as factors.
+On every component fixed by $D^n$ its degree is $q$, by taking
+the $\ell$th iterate, which has degree $q^\ell$. Hence the top
+trace is $c_jq$.
+
+The signed multiplicities of the nonzero eigenvalues are Galois
+invariant, since their power sums are integers for all $b\ge1$
+and distinct nonzero bases give an invertible Vandermonde system.
+The top contribution separately has this property by the same
+component calculation for all $b$. In lower degree $i$, an
+eigenvalue $\lambda$ has $\lambda^\ell$ a Frobenius eigenvalue.
+By Deligne's weights~\cite{deligne} all its conjugates have
+modulus $\rho=2^{nw/(2\ell)}$ for an integer $0\le w\le i<2\ell$.
+For the monic minimal polynomial $f(X)=\sum_{a=0}^d f_a X^a$,
+complex conjugation gives $X^d f(\rho^2/X)=f_0 f(X)$.
+Thus $f_a\ne0$ implies $\rho^{2a}\in\mathbb Q$, or $\ell\mid wa$
+by coprimality. Taking $a=d,d-1$ shows that the conjugate sum is
+zero unless $\ell\mid w$. The surviving weights are at most $\ell$,
+giving the bound from the remaining $B_j-s_j$ dimensions.
+\end{proof}
+
+For $j=2$ this implies $A_2>0$ when $q>(B_2-1)^2$. Equation
+\eqref{eq:moment} completes the proof of Theorem~\ref{thm:offset}.
+
+
+\section{The derivative distribution and rank}
+
+\begin{theorem}\label{thm:law}
+With the hypotheses and notation of Lemma~\ref{lem:estimate}, set
+$E_0=E_1=0$ and $E_j=B_j-s_j$ for $2\le j\le N$. For each
+$0\le t\le N$,
+\[
+ \left|\#\{v:r_v=t\}
+ -q\sum_{j=t}^N\frac{(-1)^{j-t}\binom jt c_j}{2^j j!}\right|
+ \le \sqrt q\sum_{j=t}^N\frac{\binom jt E_j}{2^j j!}.
+\]
+In particular
+\[
+ \left|W(d)-\frac q2\sum_{j=1}^N\frac{(-1)^{j+1}c_j}{j!}\right|
+ \le \frac{\sqrt q}{2}\sum_{j=2}^N\frac{E_j}{j!}.
+\]
+\end{theorem}
+\begin{proof}
+Use binomial inversion in \eqref{eq:moment}, since no fiber has
+more than $N$ pairs. For the second formula use
+$r\bmod2=(1-(-1)^r)/2$ and expand $(-1)^r=(1-2)^r$.
+The estimates follow by the triangle inequality.
+\end{proof}
+
+For example the coefficient of $q$ for $t=2$ is
+$\frac18\sum_{a=0}^{N-2}(-1)^a c_{a+2}/(2^a a!)$. The coefficient
+of $q$ in the rank differs from $(1-\exp(-1))/2$ by at most
+$\frac1{2N!}+\frac1{2(N+1)!}$ by the alternating series bound
+and $|c_N-1|=1$. The finite correction can matter. For $m=3$ and
+$\ell=2$, $N=5$ and $\delta=0$, so the rank coefficient is $77/240$.
+
+This example refutes an asymptotic upper bound of
+$(1-\exp(-1))/2+o(1)$ for $W/q$ even for non-APN nonruns in
+prime dimension. Indeed $\exp(-1)>11/30$ by truncating the
+alternating series after $-1/5!$, so the proposed constant is
+below $19/60<77/240$. For primes $n\ge11$, put $e'=(n+1)/2$
+and $d=3+2^{e'}$. The gcd with $2^n-1$ divides seven since
+$2^{2e'}\equiv2$, and is one since two has order three modulo
+seven. Thus the power passes the gcd test and there is no proper
+subfield of degree at least two. Its support is not consecutive.
+If it were the inverse of a rotated run, then
+$2^t d\equiv d+2^i\bmod(2^n-1)$ with $1\le t<n$.
+Preserving weight three requires exactly one carry, so $i=1$ or
+$e'$. In the first case the new support $\{0,2,e'\}$ has no
+adjacent pair. In the second $\{0,1,e'+1\}$ has its unique
+adjacent pair in the original position, forcing $t=0\bmod n$.
+Both contradict rotation. Theorem~\ref{thm:offset} ensures failure
+of APN for all sufficiently large primes in this example.
+
+\subsection{A shorter upper bound}
+
+The first three moments suffice for a smaller effective threshold.
+For integers $r\ge0$,
+\[
+ r\bmod2\ \le\ r-2\binom r2+4\binom r3 .
+\]
+There is equality through $r=3$. The polynomial on the right has
+forward difference $1-2r+4\binom r2$ positive for $r\ge3$.
+Using \eqref{eq:moment} as in \cite{derivative}
+gives
+\[
+ W(d)\le q/2-A_2/4+A_3/12\le q/3+C\sqrt q,
+\]
+since $N\ge5$. This proves the first inequality of
+Theorem~\ref{thm:rank} and implies $W(d)<0.39q$ under its size
+condition. For $\ell=2$ the thresholds obtained by the strict tests
+$2^n>(B_2-1)^2$ and $2^n>(300C/17)^2$ are as follows.
+\[
+ \begin{array}{rrrrr}
+ \toprule
+ m&B_2&B_3&\text{APN exclusion from }n&\text{rank bound from }n\\
+ \midrule
+ 7&96{,}768&129{,}692{,}416&34&56\\
+ 11&508{,}464&1{,}465{,}079{,}616&38&63\\
+ \bottomrule
+ \end{array}
+\]
+Only dimensions coprime to $\ell$ are under consideration.
+
+\subsection{The run of length four}
+
+For completeness we give a direct plane-curve comparison for
+$W(15)$. For $Y=X^2+X$ the difference $X^{15}+(X+1)^{15}$ is
+$G(Y)=1+Y+Y^3+Y^7$, by expansion. The equation $G(Y)=v$ away
+from $Y=0$ is equivalent to
+\[
+ Y^8+Y^4+Y^2+(1+v)Y=0.
+\]
+For $v\ne1$ the trace-zero solutions of this linearized equation
+form a subspace and each nonzero member corresponds to one
+unordered input pair. At $v=1$ the only solution in $\F_q$ is zero
+when $3\nmid n$, since the other solutions would be nonidentity
+seventh roots of unity by $Y^4+Y^2+Y=0$. Consequently for prime
+$n\ge17$ all multiplicities are in $\{0,1,3,7\}$.
+
+We verify geometric irreducibility of the degree-twelve plane
+curve obtained by substituting $Y=X^2+X$, $Z=X'^2+X'$ into
+\[
+ S(Y,Z)=\frac{G(Y)+G(Z)}{Y+Z}=0.
+\]
+First work over $k$ before substitution. On $Y\ne0$ put
+$Z=tY$, $z=Y^2$. Then
+\[
+ 1+(1+t+t^2)z+(1+t+\cdots+t^6)z^3=0 .
+\]
+This cubic over $k(t)$ has no rational root. At a finite pole of
+order $a\ge1$ the last term would have valuation at most $1-3a$
+because its leading coefficient has simple zeros, and the other
+terms have valuation at least $-a$. A nonzero polynomial root is
+impossible by degrees. The cubic is therefore irreducible and
+separable. In its root field $z$ is not a square. Otherwise the
+extension of $d/dt$ would kill $z$, forcing
+$z+(1+t+\cdots+t^6)'z^3=0$, contrary to the cubic degree. Hence
+adjoining $Y$ gives degree six over $k(t)$. The polynomial in $Y$
+has constant term one, so has no vertical factor over the $t$-line.
+Also $S(0,Z)$ is nonzero as a polynomial. This proves irreducibility
+before substitution.
+
+The six points at infinity of the degree-six curve have slopes
+the distinct nonidentity seventh roots. The leading form has
+simple zeros there, so these points are smooth with transverse
+intersection with the line at infinity. Each of $Y,Z,Y+Z$ has a
+simple pole there. None can be an Artin--Schreier difference, as a
+pole of $f^2+f$ has even order. Thus the two Artin--Schreier
+classes are independent, giving a degree-four extension after both
+substitutions. The substitution map is finite \'{e}tale, so every
+component dominates and the pulled back curve is geometrically
+irreducible.
+
+Write $J=\sum_v\binom{r_v}{2}$ for this exponent. Off $Y=Z$ the
+affine rational points count $8J$. They are smooth since a singular
+point there would require $G'(Y)=G'(Z)=0$, whereas
+$G'(Y)=(1+Y+Y^3)^2$ has no root in $\F_q$ for $3\nmid n$.
+The smooth projective model has genus at most $55$ by the plane
+degree bound. The omitted geometric branches lie over three lines,
+the line at infinity and $X+X'=0,1$. Each line accounts for at
+most twelve branches by B\'ezout. Thus Hasse--Weil gives
+\[
+ q+1-110\sqrt q-36\le8J\le q+1+110\sqrt q.
+\]
+The lower bound is positive for $n\ge17$, so $W(15)<q/2$.
+For the four allowed multiplicities,
+$r\bmod2\ge r-\frac23\binom r2$. Therefore
+\[
+ W(15)\ge\frac{5q}{12}-\frac{110\sqrt q+1}{12}>0.39q
+\]
+since $\sqrt q>345$ in this range. This proves Theorem~\ref{thm:rank}.
+
+\input{finite}
+
+\begin{thebibliography}{9}
+\bibitem{templates}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}
+{Fractional Frobenius exponents}. Theorem~9 and Section~3.
+\bibitem{moore}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/moore-triples}
+{Moore triples in prime dimension}. Section~3.
+\bibitem{derivative}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/derivative-note}
+{Polynomial decomposition of binary power derivatives}.
+\bibitem{cheng}
+K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}
+{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$},
+arXiv:2612.01066v1 (2026).
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{varsh}
+Y. Varshavsky,
+\href{https://arxiv.org/abs/math/0505564}
+{Lefschetz--Verdier trace formula and a generalization of a theorem of
+Fujiwara}, \emph{Geometric and Functional Analysis} 17 (2007).
+\bibitem{deligne}
+P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\end{thebibliography}
+\end{document}

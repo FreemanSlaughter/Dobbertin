@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Vertical cuts for four-term progressions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Vertical cuts for four-term progressions}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+{\huge\bfseries\color{ink} Vertical cuts for four-term progressions\par}
+\vspace{5pt}
+{\large\color{teal} Perverse cohomology of the projection onto one list\par}
+\vspace{7pt}
+
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Mon}{\mathcal M}
+\newcommand{\Ql}{\mathbb Q_\lambda}
+\newcommand{\Fl}{\mathbb F_\lambda}
+\newcommand{\Zl}{\mathbb Z_\lambda}
+\newcommand{\perv}{{}^{\mathrm p}\!H}
+\newcommand{\vB}{B_{\mathrm v}}
+\newcommand{\vvM}{M_{\mathrm v}}
+\newcommand{\X}{\mathcal X}
+
+A derivative collision has two inputs. Cutting only the first input
+gives a smaller trace bound in seven cases left by~\cite{boxes}. The projection onto this input can have large fibers.
+We show that its higher perverse cohomology contributes zero to
+the trace of interest. The proof uses that a simultaneous critical
+point in all rows, with no binary entries, belongs to a finite
+set on which the shift has no fixed point.
+
+\section{The bound}
+
+Let $q=2^n$ and choose positive integers $\ell,s$ with
+\begin{equation}\label{hyp}
+  1<\ell<n,\qquad \gcd(\ell,s)=1,\qquad \gcd(n,3s\ell)=1.
+\end{equation}
+For a length $\ell$ list $X$ extend the indices by
+$X_{i+\ell}=X_i^2$ and let $D$ shift left by one place,
+using this convention at the last slot. Let $R=D^n$.
+Work over $k=\overline{\F}_2$. Define a map
+$f\colon\A^\ell\to\A^\ell$ by
+\[
+ f_i(X)=\prod_{h=0}^3 X_{i+hs}
+          +\prod_{h=0}^3(1+X_{i+hs}),\qquad 0\le i<\ell .
+\]
+Write $V$ for $f(X)=f(Y)$ with the simultaneous action on the two
+lists. It has pure dimension $\ell$, and at least three geometric
+components fixed by $D$, by~\cite[Proposition 2 and Lemma 3]{prog}.
+Indeed the two translation graphs are components, and a component
+on the smooth open off both graphs gives a third by closure.
+Write $c$ for the number of components fixed by $R$.
+
+Order the variables and rows by their indices $is\bmod\ell$, and put
+\[
+ w_{ij}=\sum_{\substack{0\le h\le3\\ i+h\equiv j\bmod\ell}}
+      2^{\lfloor(i+h)s/\ell\rfloor-\lfloor is/\ell\rfloor},
+ \qquad  W=(w_{ij})_{0\le i,j<\ell}.
+\]
+These are degree bounds on each of the two separate summands in
+the row equations of $V$, including repeated occurrences of a
+variable. Set $B_i=\prod_j[0,w_{ij}]$ and
+$\Delta_i=\operatorname{conv}((B_i,0)\cup(0,B_i))$ in
+$\RR^\ell\times\RR^\ell$. For a subset $J$ of the indices, let
+$L_J$ keep all the first coordinates and just the second
+coordinates in $J$. For a monomial $\prod_i t_i^{m_i}$ set
+\[
+ \Mon\Big(\prod_i t_i^{m_i}\Big)=
+ \begin{cases}
+   \prod_i m_i!&\text{if all }m_i>0,\\
+   0&\text{otherwise},
+ \end{cases}
+\]
+and extend linearly. Our constant is
+\begin{equation}\label{volume}
+ \vB(W)=\Mon\left(\sum_J(-1)^{\ell-|J|}
+   \vol_{\ell+|J|}\Big(\sum_i t_iL_J(\Delta_i)\Big)\right)
+\end{equation}
+using Euclidean volume in the indicated lattice coordinates.
+
+\begin{theorem}\label{main}
+Under~\eqref{hyp} one has
+\[
+       |\#\Fix(R\mid V)-cq|\le\vB(W)\sqrt q .
+\]
+In particular, if $\ell t\equiv\pm s\bmod n$ and $\vB(W)^2<q$,
+the power with exponent $\sum_{h=0}^3 2^{ht\bmod n}$ on
+$\F_q$ fails to be almost perfect nonlinear.
+\end{theorem}
+
+To see the last assertion, changing the sign of $t$ translates
+the support, applying a Frobenius power to the output. Take the
+positive sign. Fixed lists are exactly those obtained from an
+initial entry in $\F_q$ by successive $2^{\ell^{-1}\bmod n}$th
+powers, since $D^\ell$ is squaring. The first row then equates
+the two derivatives in direction one. For an almost perfect
+nonlinear power the two inputs agree up to translation by one,
+giving at most $2q$ fixed pairs, whereas the estimate gives more.
+
+\section{The projection and the critical locus}
+
+Use constructible complexes with coefficients
+$\Lambda=\Ql$ or $\Fl$ at an odd prime $\lambda$ and the middle
+perverse convention over a geometric field. We use Artin
+vanishing, affine direct image and duality as in~\cite{bbd}.
+In particular the shifted constant sheaf on a pure local complete
+intersection of dimension $\ell$ is perverse, also with torsion
+coefficients of order invertible on the base, as in
+\cite[Section 2]{boxes}.
+
+\begin{lemma}\label{semi}
+Let $g\colon Z\to B$ be affine, with $Z$ a pure local complete
+intersection of dimension $\ell$. If
+$\dim(Z\times_B Z)\le\ell$, then $Rg_!\Lambda[\ell]$ is perverse.
+\end{lemma}
+\begin{proof}
+The affine theorem gives the perverse cosupport condition.
+On a locally closed piece of dimension $b$ where the nonempty
+fibers have dimension $d$, one has $b+2d\le\ell$ by the fiber
+product assumption. The cohomology of a geometric stalk vanishes
+in degrees greater than $2d-\ell\le-b$ by the compact support
+dimension bound. Taking a finite stratification with constant
+fiber dimension on each piece proves the support condition.
+\end{proof}
+
+Take $\X=\A^\ell_X$ and let $\pi\colon V\to\X$ be the first
+projection. Put
+\[
+  K=R\pi_!\Lambda[\ell],\qquad P_j=\perv^j K .
+\]
+Here and below the coefficients on the source of a direct image
+are constant unless specified. Since $\pi$ is affine and $V$ is
+cut out by $\ell$ equations in codimension $\ell$, we have
+$P_j=0$ for $j<0$. By compact support base change,
+\[
+             K=f^*Rf_!\Lambda[\ell] .
+\]
+The inner shifted direct image is perverse by
+Lemma~\ref{semi} applied to $f$, since its fiber square is $V$.
+Over the \'etale locus of $f$ the inverse image stays perverse.
+Thus $P_j$ for $j>0$ is supported on the union of the loci
+\begin{equation}\label{critical}
+ H_i(X)=0,\qquad
+ H_i(X)=\prod_{h=1}^3 X_{i+hs}+\prod_{h=1}^3(1+X_{i+hs}).
+\end{equation}
+Indeed the Jacobian of $f$ is upper triangular with these diagonal
+entries since all wrapped occurrences have zero differential.
+
+For the trace calculation take $\Lambda=\Ql$. The simultaneous
+shift commutes with both $f$ and $\pi$ and is a finite universal
+homeomorphism on the spaces in question. There is a natural
+equivariance $R^*K\simeq K$. In fact after base change on $\X$
+the induced map from $V$ to the pullback of $V$ is a universal
+homeomorphism, so the constant sheaf is unchanged and compact
+support base change applies. Equivalently the action on stalks
+comes from pullback on the corresponding fibers. The map to the
+pullback is finite by finiteness on $V$ and separatedness, and
+universally bijective since both vertical maps of the original
+equivariance square are. Pullback preserves perversity by the
+equivalence of \'etale sites preserving dimensions and supports.
+Consequently the $P_j$ inherit equivariance.
+
+For any endomorphism on a finite dimensional $\Ql$-space write
+$T$ for the sum, with multiplicity, of eigenvalues algebraic
+over $\QQ$ all of whose complex conjugates have modulus at most
+$\sqrt q$. On complexes take the alternating sum. This trace is
+additive and its selection rule is invariant under multiplication
+by roots of unity. By~\cite[Lemma 2]{cycle},
+\begin{equation}\label{trace}
+ T\big(R\mid R\Gamma_c(\X,K)\big)
+      =(-1)^\ell\big(\#\Fix(R\mid V)-cq\big).
+\end{equation}
+Indeed the action on $R\Gamma_c(\X,K)=R\Gamma_c(V,\Ql)[\ell]$
+is pullback by $R$, and $V$ is closed, pure and shift stable
+over $\F_2$. The cited lemma uses contraction at the boundary
+and cancellation of the intermediate weights.
+
+\begin{lemma}\label{high}
+For every $j>0$ one has $T(R\mid R\Gamma_c(\X,P_j))=0$.
+\end{lemma}
+\begin{proof}
+Stratify by the exact set of zero entries among the $H_i$.
+The compact support trace is additive over invariant unions
+of strata, by filtering by the number of zero entries.
+Under $R$ the indices are rotated by $n$, a single cycle.
+Each proper nonempty subset therefore belongs to an orbit of
+length $b>1$. On cohomology of this orbit the action cyclically
+permutes the summands. By rescaling successive summands it is
+conjugate to its multiple by a primitive $b$th root of unity.
+This gives zero filtered trace. The empty subset is outside
+the support by~\eqref{critical}.
+
+It remains to consider simultaneous vanishing of all $H_i$.
+Stratify further by the set of indices with $X_i\in\F_2$.
+Again proper nonempty subsets give zero. On the all-binary
+stratum only constant words could be fixed, and those have
+$H_i=1$. On the remaining stratum put $u_i=X_i/(1+X_i)$,
+so $u_i\ne0,1$. All rows now give
+\[
+          u_{i+s}u_{i+2s}u_{i+3s}=1.
+\]
+These equalities hold for all nonnegative indices by squaring
+after each wrap. Comparing rows $i$ and $i+s$ gives
+$u_{j+3s}=u_j$, first for $j\ge s$ and then for all $j$
+by adding multiples of $\ell$ and using injectivity of squaring.
+Thus $u_j^{2^{3s}}=u_j$ and the stratum is finite.
+An $R$-fixed word would have periods $n$ and $3s$ and would
+be constant by~\eqref{hyp}. Squaring then forces $u_j=1$,
+a contradiction. On both finite strata every point orbit has
+length greater than one. Applying the same trace argument to
+the stalks proves the assertion.
+\end{proof}
+
+It follows by perverse truncation and additivity that in
+\eqref{trace} we can replace $K$ by $P_0$.
+
+\section{Vertical cuts}
+
+Over a geometric extension take independent parameters $t_i$.
+Write $j$ for the open immersion into $\X$ removing all
+$X_i=t_i$. Use $j_V$ for the corresponding immersion into $V$.
+For a complex $A$ on $\X$ defined before adjoining the parameters
+write
+\[
+ N(A)=R\Gamma_c(\X,Rj_*j^*A),\qquad
+ \vvM(V,\Lambda)=R\Gamma_c(V,Rj_{V*}\Lambda).
+\]
+Scalar extensions to the geometric parameter field are understood.
+
+\begin{lemma}\label{cut}
+For perverse $A$, $N(A)$ is concentrated in degree zero. Moreover
+\[
+ N(K)=\vvM(V,\Lambda)[\ell],\qquad
+ H^0 N(K)=H^0 N(P_0).
+\]
+The first identity holds in the same way for any affine scheme
+in two lists with the first projection and the same definition
+of its shifted direct image.
+\end{lemma}
+\begin{proof}
+Compactify $\X$ by $(\PP^1)^\ell$ and use the square
+\[
+\begin{array}{ccc}
+ \X\setminus\bigcup_i\{X_i=t_i\} &\xrightarrow{\ j\ }&\X\\
+ {\scriptstyle a}\downarrow &&\downarrow{\scriptstyle b}\\
+ (\PP^1)^\ell\setminus\bigcup_i\{X_i=t_i\}
+       &\xrightarrow{\ h\ }&(\PP^1)^\ell .
+\end{array}
+\]
+All the immersions are affine. There are natural isomorphisms
+\begin{equation}\label{exchange}
+ b_!Rj_*j^*A\simeq Rh_*a_!j^*A,\qquad
+ A\otimes Rj_*\Lambda\simeq Rj_*j^*A,\qquad
+ \pi^*Rj_*\Lambda\simeq Rj_{V*}\Lambda .
+\end{equation}
+Here and below tensor products are derived. We detail the
+genericity argument. First let the $t_i$ vary over the whole
+affine parameter space. On $\X$ the change of variables
+$t_i\mapsto t_i-X_i$ makes the removed divisors independent
+coordinate hyperplanes over the original base, and likewise
+over $V$. For coordinates which are infinite at a projective
+point restrict the product with the parameter space to the open
+where $X_i\ne t_i$ for those coordinates. Use finite charts in
+the remaining coordinates and make the same parameter translation
+there. The chart condition on $\X$ comes entirely from the
+original base. Before the open restriction the identities for
+the remaining divisors follow by K\"unneth, with $A$ pulled back
+from the base and ordinary direct images from punctured lines
+in the independent parameters. The same identities hold on the
+restriction. This proves~\eqref{exchange} universally.
+Restriction to a geometric generic parameter commutes with the
+ordinary direct images by generic base change as in
+\cite[Lemma 3]{cycle}.
+
+For perverse $A$, $Rj_*j^*A$ and $a_!j^*A$ are perverse by
+affineness. Compact support Artin vanishing on $\X$ gives no
+negative degrees for $N(A)$. By properness of the compactification
+and~\eqref{exchange}, $N(A)$ also equals the ordinary cohomology
+of $a_!j^*A$ on the lower left, which is affine. Thus there are
+no positive degrees. The projection formula for $R\pi_!$ and
+\eqref{exchange} give the identity for $N(K)$.
+Perverse truncation and the concentration just proved give
+the assertion about $H^0$.
+\end{proof}
+
+\begin{lemma}\label{error}
+We have
+\[
+    |\#\Fix(R\mid V)-cq|
+          \le\dim H^\ell\vvM(V,\Ql)\sqrt q.
+\]
+\end{lemma}
+\begin{proof}
+Let $\sigma(i)=i+n\bmod\ell$ and $\gamma_i=\lfloor(i+n)/\ell\rfloor$.
+As in~\cite[Lemma 4]{cycle}, act on the parameter field by an
+automorphism fixing $k$ and sending $t_i$ to
+$t_{\sigma(i)}^{2^{\gamma_i}}$. Such an automorphism exists
+by passing to the perfect closure and then to an algebraic
+closure. Combining it with $R$ gives semilinear pullback on the
+spaces and a $\Ql$-linear action on the cohomology. In particular
+each $X_i-t_i$ pulls back to
+$(X_{\sigma(i)}-t_{\sigma(i)})^{2^{\gamma_i}}$.
+
+Consider $N(P_0)$ using~\eqref{exchange}. In ordinary degree $u$
+the direct image $R^u j_*\Ql$ is the sum over index subsets of size
+$u$ of constant sheaves twisted by $(-u)$ on their intersections
+of cuts, extended by zero. This follows from the same universal
+product of punctured lines, using the ordered Kummer classes of
+$X_i-t_i$. Filter $Rj_*\Ql$ by its ordinary truncations, tensor
+with $P_0$ and take compact support cohomology. As in
+Lemma~\ref{high}, all proper nonempty subsets give zero filtered
+trace. For the full subset the intersection consists of the
+geometric generic point with coordinates $t_i$. There $P_0=K$
+since $f$ is generically \'etale, and the stalk is the shifted
+cohomology of a finite set. Indeed the geometric generic fiber
+of $\pi$ is zero-dimensional, by $\dim V=\dim\X$ and the
+translation graphs. Pullback on that finite set is a permutation.
+The Kummer factors multiply this action by
+$\pm2^{\sum_i\gamma_i}=\pm q$, so no eigenvalue there is selected.
+Only the empty subset remains, with its original trace by
+algebraically closed base extension. Therefore~\eqref{trace}
+and Lemma~\ref{high} give
+\[
+       T(R\mid N(P_0))=(-1)^\ell(\#\Fix(R\mid V)-cq).
+\]
+By Lemma~\ref{cut} this trace is on a single vector space of
+dimension $\dim H^\ell\vvM(V,\Ql)$. Each selected eigenvalue
+has absolute value at most $\sqrt q$.
+\end{proof}
+
+\section{The lift and the generic calculation}
+
+Replace each equation in the reordered model by a generic sum
+$A_i(X)+B'_i(Y)$ over characteristic zero, allowing all monomials
+of the two separate boxes and one constant per row. Coefficients
+are independent, including between rows. Denote this variety by
+$V'$ and its first projection by $\pi'$.
+
+\begin{lemma}\label{generic}
+For $\Lambda=\Fl$, the complex $\vvM(V',\Lambda)$ is concentrated
+in degree $\ell$ and
+\[
+   \dim H^\ell\vvM(V,\Ql)\le\dim H^\ell\vvM(V',\Lambda).
+\]
+\end{lemma}
+\begin{proof}
+First consider the specialization. The lift of
+\cite[Section 2]{boxes} applies to the vertical cuts. We give
+the details relevant to the change in the cutting family and
+the degrees where concentration is used.
+Introduce indeterminates $b$ for the coefficients of the rows
+and lift each binary coefficient to its value in $\{0,1\}$
+plus twice its indeterminate. Let the $t_i$ be independent
+of $b$. Over the strict henselization of
+$\ZZ[b,t]_{(2)}$ this gives a flat local complete intersection
+of relative dimension $\ell$. At special points the equations
+are a regular sequence modulo two by purity of $V$. Permuting
+that sequence with the uniformizer in the regular local
+ambient ring gives flatness and regularity of the sequence.
+Over the generic point the assertion follows from generic
+smoothness of the incidence in characteristic zero, using
+the free constant terms. This incidence is an affine bundle
+over the ambient affine space, and nonemptiness of the generic
+fiber follows from flatness at special points.
+
+Write $p$ for this affine family over the trait and $J$ for
+the open immersion removing the vertical cuts in it. Restriction
+of $RJ_*\Fl$ to the two geometric fibers gives the corresponding
+ordinary direct images. Indeed on the whole affine space of cut
+parameters over the lift before localizing in $t$, replacing
+$t_i$ by $t_i-X_i$ displays independent coordinate divisors
+relative to that lift. Relative purity for all intersections,
+Mayer--Vietoris for supports and localization give the assertion
+for the special fiber independently of smoothness of the lift.
+Localization and strict henselization preserve it by the strict
+local stalk description. This is the argument of
+\cite[Lemma 2]{boxes}, with one translating parameter per block.
+
+By the trait form of affine vanishing as in
+\cite[Variant 3.5]{wan} and~\cite[Lemma 2]{boxes},
+$Rp_! RJ_*\Fl[\ell+1]$ satisfies perverse cosupport.
+In fact the shifted constant sheaf on the open is perverse
+by flatness and the local complete intersection condition,
+$RJ_*$ preserves cosupport by adjunction and $p$ is affine.
+Thus its closed costalk has no negative cohomology, and the
+generic stalk has none below $-1$. Localization injects the
+degree $-1$ cohomology of the closed stalk into the inertia
+invariants of degree $-1$ of the geometric generic stalk.
+By compact support base change this bounds the special middle
+dimension by the generic one, both with $\Fl$ coefficients.
+On the geometric special fiber the $\Ql$ dimension in that
+degree is at most the $\Fl$ dimension by the universal coefficient
+sequence over $\Zl$. Indeed the ordinary direct image and compact
+support cohomology commute with the triangle of multiplication
+by $\lambda$, and the integral cohomology is finitely generated
+by constructibility. No concentration on the special fiber is
+required here.
+
+For the generic fiber consider triples $(X,Y,Z)$ with
+$(X,Y),(X,Z)\in V'$. On a stratum where $Y$ and $Z$ differ
+exactly at a set $U$ of coordinates, the ambient triples have
+dimension $2\ell+|U|$. They impose at least $\ell+|U|$ independent
+linear conditions on the universal coefficients. Each row uses
+its own constant, and for $i\in U$ the difference of evaluations
+in row $i$ has nonzero coefficient at the monomial $Y_i$, since
+$w_{ii}\ge1$. This dimension bound on the universal incidence
+gives $\dim(V'\times_{\X}V')\le\ell$ for generic coefficients.
+Lemma~\ref{semi} therefore makes $R\pi'_!\Lambda[\ell]$ perverse.
+Lemma~\ref{cut} proves the required concentration.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+By the two preceding lemmas we need only compute the generic
+middle dimension. It equals $(-1)^\ell$ times the compact
+support Euler characteristic after removing the cuts,
+by concentration and the Kummer calculation of
+Lemma~\ref{error}. Equivalently sum over intersections of cuts
+with sign given by inclusion-exclusion. For each such intersection
+set the specified $X_i$ to the generic $t_i$ and stratify by
+which remaining coordinates are nonzero. On a torus stratum
+the polynomials remain generic for the projected supports,
+since evaluation at constants maps each full polynomial box
+onto the box in the remaining variables and the two summands
+have independent coefficients up to the shared constant.
+By comparison over $\mathbb C$ and the toric Euler calculation
+of~\cite[Section 3]{boxes}, a stratum in a torus of dimension
+$d$ contributes $\Mon$ of the projected volume polynomial
+with sign $(-1)^{d-\ell}$ before the outer signs. This works
+for lower-dimensional supports and with $\Fl$ coefficients.
+
+Including the outer signs, an uncut block with $(X_i,Y_i)$ both
+nonzero has sign $+$, with one nonzero sign $-$, with neither
+nonzero sign $+$. A cut block with $Y_i$ nonzero has sign $+$,
+with $Y_i=0$ sign $-$. Thus the
+projections keeping just $Y_i$ or neither coordinate cancel.
+Only both with sign $+$ or just $X_i$ with sign $-$ remain,
+giving~\eqref{volume}.
+\end{proof}
+
+\section{Integer evaluation}
+
+We record the change to the minor calculation in
+\cite[Section 4]{boxes}. Use the cost vector
+$u=(1,\delta,\ldots,\delta^{\ell-1})$ for sufficiently small
+positive $\delta$, or the reverse of this vector. For equal-sized
+index subsets $I,J$ with $\det W_{I,J}\ne0$, put
+\[
+ W_{I,J}\nu=u_I,\qquad J_\pm=\{j\in J:\ \pm\nu_j>0\},\qquad
+ R_\pm=\{i\notin I:\ \pm(u_i-W_{i,J}\nu)>0\}.
+\]
+Include the empty minor. Each sign is determined by a nonzero
+leading term by invertibility and the distinct powers in $u$.
+For an index set $R_0$ disjoint from $I$ let $A_{R_0}$ send
+a monomial $\prod_{i\in I\cup R_0}z_i^{m_i}$ to $\prod_i m_i!$
+when all $m_i$ for $i\in R_0$ are positive, and to zero otherwise.
+Set $p_j^\pm(z)=\sum_{i\in I\cup R_\pm}w_{ij}z_i$. Then
+\begin{equation}\label{minor}
+ \vB(W)=\sum_{I,J}|\det W_{I,J}|\,
+   A_{R_+}\left(\prod_{j\notin J_-}p_j^+\right)
+   A_{R_-}\left(\prod_{j\notin J_+}(p_j^--1)\right).
+\end{equation}
+
+Indeed the Minkowski sum at positive $t_i$ is a union of boxes
+parameterized by $0\le v_i\le t_i$, with coordinate lengths
+$p_j=\sum_i w_{ij}v_i$ and $q_j=\sum_i w_{ij}(t_i-v_i)$.
+For each point take the feasible $v$ maximizing $u\cdot v$.
+As in~\cite[Section 4]{boxes}, almost everywhere there is a
+unique maximizing vertex. After fixing the endpoint indices any
+dependent collection of tight coordinate bounds would impose a
+nontrivial equality on their independent right sides. The generic
+cost rules out ties between vertices of an edge. The indices in
+the interior of their intervals form $I$ and the tight coordinates
+give $J$, with invertible minor. Expanding $u$ as a positive
+combination of the active normals identifies $J_+$ as the tight
+$Y$ coordinates, $J_-$ as the tight $X$ coordinates and $R_+,R_-$
+as the upper and lower endpoints. These signs conversely certify
+maximality. Changing the tight coordinates to $v_I$ gives absolute
+Jacobian $|\det W_{I,J}|$.
+
+A nontight block contributes $p_jq_j-p_j=p_j(q_j-1)$ from the
+two signed choices in~\eqref{volume}. A tight $Y$ requires both
+coordinates present and contributes $p_j$. A tight $X$ contributes
+$q_j-1$. For an interior parameter, integration and $\Mon$ send
+$v_i^a(t_i-v_i)^b$ to $a!b!$ since the integral over $[0,t_i]$
+is $a!b!\,t_i^{a+b+1}/(a+b+1)!$. An endpoint uses only the
+corresponding side and requires positive degree by $\Mon$.
+This proves~\eqref{minor}.
+
+\begin{corollary}
+For each pair $(n,t)$ below, the progression of step $t$ in
+dimension $n$ fails to be almost perfect nonlinear.
+\end{corollary}
+\begin{proof}
+The table gives the integers from~\eqref{minor} and the number
+of nonzero minors including the empty one. In each case the
+congruence, coprimality conditions and $\vB(W)^2<2^n$ hold.
+\[
+\begin{array}{rrrrrr}
+\toprule
+ n&t&\ell&s&\vB(W)&\text{nonzero minors}\\
+\midrule
+67&25&8&1&10906299772&5790\\
+67&29&7&2&12079199734&1990\\
+83&25&10&1&2279971036702&58271\\
+83&35&7&4&3014683529272&1990\\
+97&9&11&2&378215072440899&178818\\
+97&10&10&3&366799883996858&58271\\
+127&11&12&5&12740687434150306491&540856\\
+\bottomrule
+\end{array}
+\]
+For reproducibility, \path{verify.py} computes determinants by
+appending rows and uses the reverse cost. Cramer's rule determines
+the signs by the last nonzero cofactor in a cost column. A reduced
+cost at $i\notin I$ is the determinant with row $i$ and the cost
+column appended divided by $\det W_{I,J}$, correcting for sorting
+the rows. Each polynomial factor in~\eqref{minor} is evaluated
+by a cyclic trace as in~\cite[Section 5]{boxes}. Row $i$ chooses
+a subset of $i,i+1,i+2,i+3$ with weight its size factorial times
+the product of the corresponding $w_{ij}$. The subset must be
+empty off $I\cup R_\pm$ and nonempty on $R_\pm$.
+A three-bit state records occupancy of the first three columns
+before choosing a disjoint subset and shifting by one.
+Enforce the column condition on the departing column. On the
+first side each column outside $J_-$ is required. On the second
+side each column outside $J_+$ is optional with weight $-1$ when
+unused. All remaining columns are forbidden. Taking the trace
+closes the cycle, since preceding choices uniquely specify each
+incoming state. These inputs have $\ell\ge7$, so the four slots
+of a row are distinct.
+
+The verifier uses arbitrary precision and also checks both
+factors by direct polynomial multiplication at every minor for
+$\ell=7$ and at regular samples for larger lengths.
+The C++ generator uses forward cost and recursive first-row
+expansion. As in~\cite[Section 5]{boxes}, the verifier bounds
+the sum of absolute determinants by
+$L=\prod_i(1+\sum_j w_{ij})<2^{40}$ from the determinant
+expansions. Unrestricted row matrices with all weights positive
+dominate each absolute transfer. Their two half-products and all
+prefixes of each half have entries below $2^{32}$. Writing $U$
+for the trace of the unrestricted product, $LU^2<2^{120}$ bounds
+the sum of absolute terms in~\eqref{minor}. Thus signed 64-bit
+intermediate determinants and half-products suffice, and the
+final nonnegative answer is recovered exactly by computation
+modulo $2^{128}$. Each answer is below $2^{64}$ before squaring.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{prog}
+\emph{Four-term progressions in binary APN powers},
+companion draft in \path{quartic-progressions/}.
+\bibitem{cycle}
+\emph{A cyclic trace bound for weight four},
+companion draft in \path{quartic-cycle-bound/}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+companion draft in \path{quartic-zonotope/}.
+\bibitem{bbd}
+A. Beilinson, J. Bernstein and P. Deligne,
+Faisceaux pervers, \emph{Ast\'erisque} 100 (1982).
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\end{thebibliography}
+\end{document}

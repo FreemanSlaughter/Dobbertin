@@ -1,0 +1,115 @@
+\section{A second derivative estimate on the path}
+
+Over $K$ take the smooth projective model of the first
+$L$ rows, with the map $\Phi=F(x_L,x_0^q)=c_L$.
+It is separable, the path is integral and each
+$x_i$ is a separable function by~\cite[Lemma~2]{mixed}.
+Use a local uniformizer $z$ at any place. For a
+separable function $x$ put
+\[
+                    H(x)=D_2 x/x'
+\]
+using this parameter. If the leading nonconstant order
+of $x$ is odd, positive or negative, then
+$\nu(H(x))\ge-1$ by taking derivatives of the Laurent
+series. The bound is preserved under adding a constant
+and under reciprocation since
+$H(1/x)=H(x)+x'/x$.
+
+\begin{lemma}\label{control}
+At every place of the path a local target parameter
+$\psi$ satisfies~\eqref{hassecond} in a suitable path
+parameter.
+\end{lemma}
+
+\begin{proof}
+On the open with all coordinates finite and outside
+$\{0,1\}$, the unramified assertion is immediate.
+At an open ramification point use the local expansions
+in~\cite[proof of Lemma~3]{mixed}.
+The leading index is $J$ and through the different
+exponent $\delta$ the nonconstant powers are powers
+of two, in a suitable parameter. This includes the
+constant critical image at one, where $\delta=J$.
+Since $J\ge4$, all these terms have zero second Hasse
+derivative. Thus $\nu(D_2\psi)\ge\delta-1$ as required.
+
+For the boundary first observe that
+\[
+       \Phi=x_L P^4+Q^4
+\]
+with rational $P,Q$, since $a\equiv1\bmod4$ and
+$4\mid q$. Indeed $x_L^{a-1}$ and $x_0^{qb}$,
+and the corresponding translated factors, are
+fourth powers. Hence $H(\Phi)=H(x_L)$.
+
+Recall the boundary descriptions in~\cite[Section~3]{mixed}.
+A boundary segment is at one binary value or at infinity.
+It is an initial segment in forward order and a terminal
+segment in reverse order. At a binary point the orders
+of all displaced binary coordinates are odd. If the
+segment stops before $x_L$, its last displaced order
+is also the order of the variation of $x_L$, since the
+transition and later open edges have both partials
+nonzero. Thus $H(x_L)$ has the bound in the binary case.
+
+At an infinity point write $s_i=\nu(1/x_i)$ where
+applicable. In forward order with $A\le B$ the last
+infinite slot has odd pole order. This gives the bound
+also for a partial segment. Indeed the next finite
+coordinate has variation of precisely that order by
+the transition equation in~\cite{mixed}, and both
+partials on every following edge are units. In reverse
+order with $A>B$, $x_L$ itself has odd pole order.
+
+In the other two cases the infinite coordinates have
+nondecreasing pole orders in the natural indexing of
+$x$. The first infinite slot has odd pole order.
+Propagate the bound along the segment. For an edge
+$F(x,y)=c_i$ with $x=x_i$, $y=x_{i+1}$, let
+$F_{y,[2]}$ denote the second Hasse derivative in $y$.
+Ordinary differentiation and the degree-two chain
+rule give
+\begin{equation}\label{chain}
+ H(y)=H(x)+\frac{F_{xy}}{F_y}\,x'
+                   +\frac{F_{y,[2]}}{F_y}\,y'.
+\end{equation}
+In fact $F_{x,[2]}=0$ since $a\equiv1\bmod4$.
+This calculation uses rational functions and holds
+with negative exponents as well.
+
+For successive infinite coordinates of pole orders
+$s\le t$, factor $x^a y^{b-1}$ from $F_y$.
+The remaining bracket has order $s$, since
+\[
+       1+(1+1/x)^a(1+1/y)^{b-1}
+\]
+has unique leading term $1/x$.
+The analogous bracket in $F_{xy}$ has order at least
+$2s$, and that for $F_{y,[2]}$ has order at least
+$s$ when the binomial coefficient does not vanish.
+Consequently
+\[
+    \nu(F_{xy}/F_y)\ge2s,\qquad
+    \nu(F_{y,[2]}/F_y)\ge t .
+\]
+Together with $\nu(x')\ge-s-1$, $\nu(y')\ge-t-1$
+these suffice for~\eqref{chain}.
+
+A remaining transition to a finite coordinate can occur
+only forward. The limit $w$ of $y$ has
+$(w/(1+w))^B=1$ with $w\ne0,1$, so the leading part of
+$F_y/x^A$ is $w^{-B-1}+(1+w)^{-B-1}\ne0$.
+The two ratios in~\eqref{chain} now have orders at
+least $s,0$ respectively. Every later edge has unit
+partials on the open and both input derivatives are
+regular. This completes the propagation to $x_L$ and
+the proof.
+\end{proof}
+
+At a place not fixed by $\tau$, the local quotient
+by translation is isomorphic to one of the two distinct
+completed branches. Lemmas~\ref{nearest} and~\ref{control}
+therefore give trivial local letter sign on that part of
+the fiber. A fixed place must have every $x_i$ infinite.
+Only those places need further consideration.

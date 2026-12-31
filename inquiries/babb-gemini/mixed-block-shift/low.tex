@@ -1,0 +1,171 @@
+\section{All steps low at the smallest shift}
+
+Here $q=4$ and $\ell$ is odd. Choose the anchor
+$x=1/X_0$ in~\eqref{master}.
+All the increments $d_i$ have the same residue
+$\omega\in\F_4\setminus\F_2$.
+For $X_i^rY_i^h$ call $r+h$ its row degree.
+Use $V_i=Y_i/X_i$, so $X_i^rY_i^h=X_i^{r+h}V_i^h$.
+In the normalized difference equations, the only
+terms of degree zero are the residue equations.
+Every correction thus has positive total degree
+and nonnegative degrees on the individual rows.
+This statement uses the convention of including
+a tie correction of $e_i(X_i,d_i)$ in row $i$.
+It follows by iteration of the residue system, whose
+linear part is invertible and whose nonlinear part
+is fourth power at the wrap.
+
+The normalized difference in~\eqref{diff} divided
+by $XY$ has negative $V$ exponents only at
+$V^{-1}$, from the pure $X$ terms with degrees
+at least $\kappa-1$ after division. Because $D$
+has degree at least $\kappa-1$ at $V^0$ and has
+no negative $V$ exponents, the following holds for
+a term of the product $v^{-3}\prod D$.
+If the total exponent $k_i$ of $V_i$ is nonpositive,
+the degree $n_i$ there satisfies
+\[
+                n_i\ge(\kappa-1)(1-k_i).
+\]
+Indeed each negative unit of exponent from increment
+corrections costs at least $\kappa-1$, and either $D$
+costs that much or its exponent is already positive.
+The additional unit factors from the incoming $h_i(X_i)$
+substitutions do not decrease these bounds.
+
+Include those units in $n_i$ from now on.
+For a constant coefficient put $k=k_{j-1}$.
+Balancing exponents in~\eqref{master} requires
+\begin{equation}\label{cost}
+ n_0=7+k_0-4k,\qquad
+ n_i=k_i-k_{i-1}\quad(1\le i<j),\qquad
+                      \sum_i n_i=7-3k .
+\end{equation}
+In particular $k\le2$.
+Suppose $j\ge2$. Then $k\le0$ is impossible.
+Indeed $k_i$ are nondecreasing, and $n_0\ge3(1-k_0)$
+would give $k_0\ge k-1$, whereas
+$n_{j-1}\ge3(1-k)$ gives $k_{j-2}\le4k-3$.
+For $k>0$ the same comparison at $0$ gives
+$k_0\ge k-1$ whenever $k_0\le0$.
+Thus $k_i>0$ at all indices except possibly $i=0$
+with $k_0=0,k=1$.
+When $j=1$ a low step requires $\kappa\ge8$.
+Then $7-3k\ge7(1-k)$ for $k\le0$, so the only
+additional case is $k=0$.
+
+\paragraph{Terms of degree one.}
+To degree one in all the rows together,
+\begin{equation}\label{onev}
+ v^{-3}=1+\eta\sum_{i=0}^{j-1}X_i(V_i+V_i^2)
+                  +\text{terms of degree at least two}.
+\end{equation}
+Indeed the next terms of~\eqref{diff} divided by $XY$
+come from $(r,s)=(1,2),(0,3)$ with coefficient
+$\eta$ at equal residues $\omega$. Each correction
+propagates back to $d_0$ across low steps. None
+returns through the fourth power in degree one.
+Since $v=d_0^2+d_0$ the same corrections appear
+in~\eqref{onev}.
+
+For $k=2$ the available degree in~\eqref{cost} is
+one. Thus either all $k_i=2$, with the degree in row
+zero, or there is a single change from one to two
+at an index $i>0$, with the degree there.
+At that row the coefficient from $D$ is $1+\eta$,
+and~\eqref{onev} adds $\eta$ using exponent one
+from $D$. The incoming tie unit has no linear term
+in row zero, and otherwise contributes $\delta_i$
+at the change. All other coefficients are one.
+The total contribution at $k=2$ is therefore
+\begin{equation}\label{two}
+                    j+\sum_{i=1}^{j-1}\delta_i .
+\end{equation}
+
+\paragraph{The possible zero exponents.}
+When $j\ge2,k_0=0,k=1$ we have $k_i=1$ for $i>0$,
+$n_0=3,n_1=1$ and all other degrees zero. This gives
+no term. In fact row one would need a degree-one
+correction at exponent one. Its incoming power is
+zero. The coefficient of $X$ in $D_1$ is zero.
+A degree-one increment correction there already has
+positive exponent by~\eqref{onev}, so with a
+degree-zero term of $D$ gives exponent at least two.
+This applies also if an increment correction in
+row zero uses that of row one, since the latter
+degree-one terms still have positive exponent.
+
+In the case $j=1,k=0$, equality requires
+$\kappa=8$ and $n_0=7$. There are two possibilities.
+The first is the leading term $X^7$ of $D_0$.
+The second uses the leading $V$ of $D$ together
+with the negative exponent term
+$X^7 V^{-1}(\omega^8+\omega)$
+from $(r,s)=(9,0)$ in the increment equation.
+It has the same coefficient one in $v^{-3}$
+since $\omega^8+\omega=1$.
+These two terms cancel.
+
+\paragraph{The remaining degree-four term.}
+For $k=1$ with all $k_i=1$ the degree four
+is entirely in row zero. In that row abbreviate
+$X=X_0$, $V=V_0$ and $d_0=\omega+z$.
+With degree zero in all other rows, their increment
+equations simply identify consecutive residues,
+so the outgoing increment for this row is
+$\omega+z^4+O(X^{16})$. Here the correction inside
+the wrap from $e_0(X,d_0)$ starts in degree four
+before taking the fourth power.
+We claim that through degree four $v^{-3}$
+has no negative power of $V$, and that
+\begin{equation}\label{smallv}
+ [V^0]v^{-3}=1+\gamma(1+\eta)X^4+O(X^5),
+      \qquad [XV]v^{-3}=\eta .
+\end{equation}
+To see this, solve~\eqref{diff} after division by
+$XY$. The first term of $z$ is $\eta X(V+V^2)$.
+Through degree four the only possible negative
+exponent input is
+\[
+            \gamma X^3 V^{-1}(d_0^4+d_0).
+\]
+It first contributes in degree four since
+$\omega^4=\omega$. At exponent zero this gives
+$\gamma\eta X^4$. The other terms with exponent
+zero after normalization have $s=1$ in~\eqref{diff}.
+Besides the linear terms they come from $r=4,5$.
+At $r=4$ the factor $d_0^4+d'$ with $d'$ the
+outgoing increment is zero at least through degree
+three. At $r=5$ the factor at equal residues is one,
+giving $\gamma X^4$. The fourth power $z^4$ has
+positive exponents in degree four. This proves
+the claim for $1+z$ and hence for
+$v^{-3}=(1+z+z^2)^{-3}$.
+
+By~\eqref{expand} and~\eqref{smallv} the coefficient
+of $X^4 V$ in $D v^{-3}$ is
+\[
+        \gamma+\gamma(1+\eta)+\gamma\eta=0.
+\]
+The incoming unit $(h_0(X)/X)^4$ adds exactly
+$\delta_0$ from its degree-four term. Including
+\eqref{two}, the result for any such chart is
+\[
+       B_\mathcal C=j+\sum_{i=0}^{j-1}\delta_i
+             =j+(\ell-j)\lambda(B)\quad\text{in }\F_2 .
+\]
+
+\begin{proof}[Conclusion of Theorem~\ref{main}]
+At $q=4$ in reverse order this last expression is
+one since $j=\ell$ is odd. The chart occurs exactly
+when $I^-=1$. Forward there are $\binom\ell j I_j$
+charts for each $j$. The only ones omitted from
+this last calculation have $j=1$, $\kappa=4$.
+Their actual contribution is zero by the equality
+case. Since $\ell$ is odd, correcting the sum over
+all charts adds $\chi(A)I_1$.
+This agrees with the additional term for $q\ge8$
+in the preceding section. Adding the contributions
+from Lemma~\ref{binary} now gives the two formulas.
+\end{proof}

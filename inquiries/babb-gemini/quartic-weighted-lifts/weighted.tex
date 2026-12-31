@@ -1,0 +1,698 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Weighted bounds for conjugate arrays}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Weighted bounds for conjugate arrays}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+\newcommand{\V}{\mathcal V}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\Sfam}{\mathcal S}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\den}{\operatorname{den}}
+
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Weighted bounds for conjugate arrays\par}
+\vspace{5pt}
+{\large\color{teal} Singular fibers of a cyclic system with two central positions\par}
+\vspace{7pt}
+
+\newcommand{\pH}{{}^{\mathrm p}\!H}
+\newcommand{\om}{\Omega}
+\newcommand{\qq}{{\mathbb Q_\lambda}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\rank}{\operatorname{rank}}
+We give a smaller cost for lifting paired positions and
+adjacent carries over a subfield. The proof controls the
+dimension of the derivative incidence near every fixed point
+of the twisted shift. This allows a count on the original
+equations, without auxiliary inverses for the Jacobian
+determinants.
+
+\section{Statements}
+
+Let $p\ge3$ be odd, $m\ge1$ and $n=pm$. We allow composite
+$p$. Use supports of size four in $\Z/n$ and put
+$d_S=\sum_{j\in S}2^j$ using nonnegative representatives
+less than $n$. Call $S$ APN when $x^{d_S}$ is almost
+perfect nonlinear on $\F_{2^n}$. By scaling to input
+difference one, this means $x^{d_S}+(1+x)^{d_S}$ is
+injective on the unordered pairs $\{x,x+1\}$. Translation
+of $S$ applies a Frobenius to the output.
+
+Take $d\mid m$, $M=m/d$, and $\ell\ge1$ with
+$\gcd(\ell,M)=1$. All offsets $u,v$ below are positive
+integers. Put $N=p d\ell$, $\theta=2^{1/\ell}$ and let
+$\mathbf w$ be the $N$ weights $\theta^i$, $0\le i<\ell$,
+each repeated $pd$ times. With $h_j$ the complete
+homogeneous symmetric polynomial of degree $j$ set
+\[
+                   C=\frac{h_N(\mathbf w)}{\prod_j w_j}.
+\]
+Throughout $\gcd(A,p)=1$.
+
+\begin{theorem}\label{main}
+Each row of the following list excludes APN if
+\begin{equation}\label{eq:size}
+                    2^M>C^2 D^{4N}.
+\end{equation}
+The congruences with $\ell$ in the list are modulo $M$.
+\begin{enumerate}
+\item $S=\{0,Am,t,w\}$, $\ell t\equiv u$, $\ell w\equiv v$.
+Take $D=1+\theta^u+\theta^v$.
+Require one of these conditions.
+\begin{enumerate}
+\item $u\ne v$ and $u,v>\ell$.
+\item $u=v$ and $t\equiv w\bmod m$.
+\item $\ell=2$, $d=1$, $(u,v)=(1,4)$ and $m$ is odd.
+\end{enumerate}
+\item $S=\{0,Am,1+Bm,t\}$, $\ell t\equiv u$.
+Take $D=3+\theta^u$.
+\item $S=\{0,Am,k+Bm,t\}$, $k\ge1$, $\ell t\equiv-u$.
+Take $D=(2+2^k)\theta^u$.
+\end{enumerate}
+In all cases a sufficient alternative to~\eqref{eq:size} is
+\begin{equation}\label{eq:linear}
+          m>p d^2\ell(4.115+4\log_2 D).
+\end{equation}
+When $\ell=1$ a further sufficient alternative is
+$2^M>\tfrac32 D^{4p d}$.
+\end{theorem}
+
+\begin{corollary}\label{cost}
+Suppose $l t\equiv r\bmod m$ and $l,r\in\Z$ with $lr\ne0$.
+Set $d=\gcd(l,m)$. For either support
+\[
+      \{0,Am,t,t+Bm\}\quad(\gcd(B,p)=1),\qquad
+      \{0,Am,1+Bm,t\}
+\]
+the following inequality excludes APN.
+\[
+                   m>p d(12.115 |l|+4|r|).
+\]
+For the first support one can replace $12.115$ by $10.455$.
+\end{corollary}
+\begin{proof}
+After simultaneous negation take $l>0$, and put
+$\ell=l/d$, $u=|r|/d$. We have $d\mid r$ and
+$\gcd(\ell,M)=1$. For the first support and $r<0$,
+translate by $-t$ and exchange the pairs. In both signs
+Theorem~\ref{main}(1b) has $D=1+2\theta^u\le3\theta^u$.
+Use $4\log_2 3<6.34$ in~\eqref{eq:linear}. For the second
+support Theorem~\ref{main}(2) or (3) gives $D\le4\theta^u$,
+which gives the stated result.
+\end{proof}
+
+\section{The incidence}
+
+We recall the conjugate arrays used in~\cite{pairs,single}.
+Take $J=\Z/(p d)$, $a=A d$, $\beta=B d$. Over
+$K=\overline{\F}_2$, use arrays with $N$ coordinates
+$X_{ij}$ for $0\le i<\ell$, $j\in J$. Choose
+$\delta>0$, $\eta\ge0$ with $\ell\delta=1+\eta M$.
+Extend each array by the convention
+\[
+             X_{i+\ell,j}=X_{i,j+\eta}^2 .
+\]
+Write $\D,\T$ for shifts increasing $i,j$, respectively.
+They commute and $\D^\ell=\Fr_1\T^\eta$, with $\Fr_h$
+the $2^h$-power map. For a list of four offsets form
+$f_{ij}(X)$ by taking the product of those four positions
+measured from $(i,j)$ and adding the product after translating
+all four entries by one.
+
+For cases (1) and (2) use a double central position, with
+offsets
+\begin{equation}\label{eq:double}
+                 (0,0),\ (0,a),\ (u,b),\ (v,c).
+\end{equation}
+In case (1), $t=u\delta+bM$ and $w=v\delta+cM$
+modulo $n$. In case (2), $t=u\delta+bM$, $v=\ell$
+and $c=\beta-\eta$.
+Reorder the future offsets so that $u\le v$.
+When $u=v$ in case (1b), $c-b$ is a nonzero multiple
+of $d$ in $J$. We postpone the equal-offset instance
+of case (2).
+For case (3) use a single central position, with offsets
+\begin{equation}\label{eq:single}
+    (0,0),\ (u,b),\ (u,b+a),\ (u+k\ell,b+\beta-k\eta),
+              \qquad -t=u\delta+bM\pmod n .
+\end{equation}
+This translates the support by $-t$.
+
+Write $V=\{f(X)=f(Y)\}$ in the affine space of two arrays.
+For~\eqref{eq:double} partition the input and output of $f$
+into blocks $B=(i,C_0)$ with $C_0$ a residue class modulo $d$
+in $J$. The Jacobian is upper triangular in blocks, since
+positive first offsets either lead to a later layer or
+wrap through a square. Each diagonal block has just two
+possible entries per row in columns $j,j+a$.
+The determinant of every such block is a nonzero polynomial
+by~\cite[Lemma 4]{pairs}, valid for arbitrary positive
+future offsets. For~\eqref{eq:single} the Jacobian is upper
+triangular with diagonal entries of constant term one.
+In either case $f$ is dominant and generically \'etale.
+
+We use the geometric component constructions of
+\cite[Sections 2--3]{pairs} and~\cite[Sections 2--4]{single}.
+Specifically the construction with two future positions
+in~\cite{pairs} applies to (1a) and (1b), and its additional
+Lemma 5 applies to (1c). The positive and negative charts
+of~\cite{single} apply to (2) and (3), respectively.
+They produce a geometric component of dimension $N$,
+preserved by $\D$ and $\T$, off the two graphs
+$Y=X,X+\one$ and meeting the open of invertible Jacobian
+in $X$. Their only size requirement before the counting
+step is $M>1$ in the special instance $u=2\ell$ of (2).
+There the degree-$M$ subfield already has support with
+exponent $1+1+2+4=8$ after restriction, giving a constant
+derivative. In that instance no component is needed.
+Every size hypothesis of Theorem~\ref{main} gives $M>\ell$
+since $D\ge3$ and $C\ge1$, the latter by the single
+monomial using every weight once.
+
+\section{Dimension for a double central position}
+
+We use three open subsets of one list of coordinates.
+\begin{enumerate}
+\item On $\om_*$ every coordinate is outside $\F_2$.
+\item On $\om_0$ no coordinate is one, and both central
+derivative entries in every row are nonzero.
+\item On $\om_1$ no coordinate is zero, and the same
+derivative nonvanishings hold.
+\end{enumerate}
+Put $\om=\om_*\cup\om_0\cup\om_1$.
+Write $\delta_B$ for the nullity of diagonal block $B$
+of the Jacobian at $X$.
+
+\begin{lemma}\label{rank}
+For the offsets~\eqref{eq:double} suppose $0<u<v$, or
+$u=v>0$ with $c-b$ a nonzero multiple of $d$ in $J$.
+There is a finite stratification of $\om$ on which the
+$\delta_B$ are constant and each stratum has dimension
+at most
+\[
+                              N-\sum_B\delta_B .
+\]
+\end{lemma}
+
+\begin{proof}
+Complementation reduces $\om_1$ to $\om_0$ since
+$f(X+\one)=f(X)$. On the other two opens write
+$T_{ij}=X_{ij}/(1+X_{ij})$, a coordinate change with
+invertible differential. It respects squaring. Within
+a block $B=(i,C_0)$ abbreviate
+\[
+        t_j=T_{ij},\qquad
+        \lambda_j=T_{i+u,j+b}T_{i+v,j+c}\quad (j\in C_0).
+\]
+Each diagonal block has entry in column $j$ zero
+exactly when $t_{j+a}\lambda_j=1$. The entry in
+column $j+a$ is zero exactly when $t_j\lambda_j=1$.
+After multiplying by a unit the determinant is
+\begin{equation}\label{eq:block}
+      \prod_{j\in C_0}(1+t_{j+a}\lambda_j)
+          +\prod_{j\in C_0}(1+t_j\lambda_j).
+\end{equation}
+In fact the permutation by $a$ is a single cycle,
+so only the two displayed products occur, and the
+denominators on the two products agree after reindexing.
+Equivalently, scale row $j$ by the product of the four
+slot denominators $1+T$ and divide each column $j$ by
+$1+t_j$. The two entries then become
+$1+t_{j+a}\lambda_j$ and $1+t_j\lambda_j$, preserving rank.
+Refine into strata by the entry zero patterns, ranks,
+zeros of the $t_j$, and equalities and zeros of
+the $\lambda_j$ in each block. These are finite
+locally closed conditions. We bound dimension by
+exhibiting enough equations of independent differentials
+at every point of each stratum. Equations need only
+hold on the reduced stratum.
+
+If both central entries in each row are nonzero and
+the block is singular, then $\delta_B=1$. Indeed any
+proper principal submatrix has determinant the product
+of its diagonal, by the cycle property. If the $\lambda_j$
+are not all equal, the equation~\eqref{eq:block} has
+a nonzero differential in the current block. In the
+$t_j$ column its derivative divided by the common nonzero
+product is
+\[
+  \frac{\lambda_{j-a}}{1+t_j\lambda_{j-a}}
+       +\frac{\lambda_j}{1+t_j\lambda_j}.
+\]
+It is nonzero exactly at a change of values, so in this
+case at least two such columns are nonzero. All other
+possible derivatives are in later layers.
+
+We next record what a constant nonzero value of
+$\lambda_j$ throughout a block can provide in a later
+step. Write $i+u=I+k_0\ell$ with $0\le I<\ell$.
+The first future slot defines the successor
+\[
+                  U(B)=(I,C_0+b+k_0\eta).
+\]
+This permutes the blocks, since one recovers $i$ and
+then $C_0$ from the successor. The second future slot
+likewise defines a permutation $V_1$.
+Taking the common $2^{k_0}$th root, the equalities
+of the $\lambda_j$ are equivalent to equality of
+\begin{equation}\label{eq:tie}
+             T_{I,j+b+k_0\eta}
+             T_{I+v-u,j+c+k_0\eta}
+                         \qquad(j\in C_0).
+\end{equation}
+This is an equation on the reduced stratum by injectivity
+of the power, with no extraction of a root of a variable.
+
+At a nonzero common value use logarithmic differentials
+in the successor block. If $u<v$, the second factors
+only give later-layer differentials or zero. The restrictions
+of the equality differentials to $U(B)$ span all pair
+differences of the coordinate rows. If $u=v$, both
+factors are in this block. After labelling the coordinate
+rows by $j$ in order of the first factors, the restrictions
+span the differences of
+\[
+                      e_j+e_{j+c-b},\qquad j\in C_0 .
+\]
+The differences span these rows themselves because their
+sum is zero and $p$ is odd. Their rank is $p-p/o$ for
+$o$ the order of $c-b$, by taking the kernel of this
+permutation difference. Here $o\ge3$ is odd.
+In either case the restricted span has dimension at
+least two and involves every column of $U(B)$.
+In particular one can select an equality equation
+independent there of one given row, or independent of
+any set of strictly fewer than $p$ coordinate pivots.
+No other columns in layer $I$ or earlier layers occur.
+In this argument only coordinates with nonzero values
+were used as logarithmic coordinates.
+
+\medskip
+\textbf{The open $\om_*$.}
+For a singular block with some zero derivative entry,
+both products in~\eqref{eq:block} vanish. The number
+of nonzero diagonal entries is at most $p-\delta_B$
+by the proper principal submatrix argument. Thus take
+$\delta_B$ diagonal zero equations $t_{j+a}\lambda_j=1$.
+Their current derivatives give independent coordinate
+pivots. If $\delta_B=p$, all diagonal and shifted entries
+are zero, forcing $t_j=t_{j+a}$ throughout and hence a
+constant nonzero $\lambda_j$.
+
+For the other singular blocks take the determinant
+equation when its current derivative is nonzero.
+The remaining singular blocks all have $\delta_B=1$
+and constant nonzero $\lambda_j$. For each of these,
+follow $U$ until the next block with nullity less than
+$p$, possibly returning to the starting block. These
+targets are distinct, since deleting the blocks of
+nullity $p$ from the permutation cycles leaves a permutation
+of the others. The immediate predecessor of each target
+has constant nonzero $\lambda_j$, either by the starting
+condition or by nullity $p$. Use one equation
+\eqref{eq:tie} from this predecessor, independent of the
+rows already taken at the target. The choices just proved
+permit this since the target has fewer than $p$ coordinate
+pivots, a single determinant row or no earlier row.
+There are now $\sum_B\delta_B$ equations. Grouped by
+their assigned blocks, their differentials are independent
+by upper triangularity in the layer order.
+
+\medskip
+\textbf{The open $\om_0$.}
+Here $\delta_B\le1$ for every $B$.
+Put $z_B=\#\{j\in C_0:t_j=0\}$. Let $\mathcal B$
+consist of blocks with $\lambda_j=0$ for every $j$.
+They have $\delta_B=1$ by~\eqref{eq:block}. Take all
+$z_B$ zero coordinate equations at every block.
+
+For $B\notin\mathcal B$ singular with $z_B\le1$, take
+one more equation. If the $\lambda_j$ vary use the
+determinant, independent of the zero equations since
+at least two current columns occur. Otherwise
+$\lambda_j$ is constant nonzero. Use one equality from
+\eqref{eq:tie} assigned to $U(B)$. That target has no
+zero coordinates, so the only possible local row there
+is one determinant equation. The targets are distinct
+and the same triangularity argument gives independence.
+
+We check the number of rows. Outside $\mathcal B$ we have
+taken at least $\delta_B+s(z_B)$ rows per block of origin,
+where
+\[
+              s(0)=0,\qquad s(z)=\max(1,z-1)
+                             \quad(1\le z\le p).
+\]
+This follows from the extra equation at $z_B\le1$
+if singular, and the zero equations alone at $z_B\ge2$.
+For $B\in\mathcal B$ we have taken $z_B$ rows, and
+\[
+                       z_{U(B)}+z_{V_1(B)}\ge p
+\]
+since a factor of each product defining $\lambda_j$
+must be zero. Each slot separately visits every coordinate
+of its target block once. Give a block in $\mathcal B$
+capacity $z_B$ and every other block capacity $s(z_B)$.
+For each $B\in\mathcal B$ assign one unit to a target
+of $U(B),V_1(B)$ with $p$ zeros if available. If neither
+has $p$ zeros, both have a zero, so assign half a unit
+to each, counting both occurrences even when they agree.
+Each target occurs at most twice by the two permutations.
+A target with $p$ zeros has capacity at least two,
+and all other targets receiving an assignment have
+capacity at least one and receive only halves.
+Hence the total capacity is at least $|\mathcal B|$.
+This proves the required rank bound on $\om_0$ too.
+\end{proof}
+
+\section{The single central position and purity}
+
+For~\eqref{eq:single} take $\om$ to be the union of
+$\om_*$ with the open of nonvanishing of all diagonal
+derivatives. Use one coordinate per block, with
+$\delta_B=1$ for a zero derivative and zero otherwise.
+Lemma~\ref{rank} holds with this convention.
+Indeed it suffices to check $\om_*$. Each zero diagonal
+derivative imposes a monomial equation in the torus
+coordinates $T=X/(1+X)$,
+\[
+      T_{i+u,j+b}\,T_{i+u,j+b+a}\,T_{i+u,j+b+\beta}^{2^k}=1 .
+\]
+After relabelling by the first factor and removing common
+powers of two on rows, the exponent matrix on each layer
+is $I+P^a+2^k P^\beta$ for $P$ cyclic shift in $J$.
+It is invertible over $\Q$. On a complex eigenvalue
+$\omega$ of $P$, cancellation would require $k=1$,
+$\omega^a=1$ and $\omega^\beta=-1$ by equality in
+the triangle inequality. But $\beta$ belongs to the
+subgroup generated by $a$. Thus any subset of the
+equations has the required codimension by Smith normal
+form, even for inseparable monomial maps. This gives
+the asserted dimension bound.
+
+For either type of central position set
+\[
+                    O=V\cap(\om\times\om),
+              \qquad R=\D^M\T^{-\delta}.
+\]
+These opens are stable in both directions under the
+shifts, using the central-slot descriptions of the
+derivatives. Also
+\begin{equation}\label{eq:R}
+             R^\ell=\Fr_M\T^{-1},\qquad
+             R^N=\Fr_n .
+\end{equation}
+The induced coordinate permutation on each array is
+transitive. It visits every layer by $\gcd(\ell,M)=1$,
+and its $\ell$th power visits every site within each layer.
+The pullback exponents therefore satisfy the cycle
+hypotheses of~\cite[Proposition 3]{weighted}.
+
+\begin{lemma}\label{pure}
+The open $O$ is pure of dimension $N$ and a local complete
+intersection. Every $R$-fixed point of $V$ belongs to $O$,
+and every $R$-fixed geometric component meets $O$.
+\end{lemma}
+\begin{proof}
+For a list $X$ use $\delta(X)=\sum_B\delta_B(X)$.
+Stratify both lists as above and assume $\delta(X)\ge\delta(Y)$
+after interchange. The space of $X$ has dimension at
+most $N-\delta(X)$. For each such $X$ the fiber in $Y$
+at the indicated points has tangent dimension at most
+$\delta(Y)$ before imposing the stratum conditions.
+Indeed the full Jacobian has rank at least the sum
+of its diagonal block ranks by upper triangularity.
+This proves the dimension upper bound. The $N$ equations
+in dimension $2N$ give the matching lower bound on each
+component and form a regular sequence locally.
+
+Record the indices of entries equal to zero or one, and
+of vanishings for each type of central derivative, on
+each list. Each set rotates under $R$ by a single cycle.
+An invariant pattern has, on each list, no binary entries
+or a constant list of zeros or ones. At either constant
+list the central derivative entries in question are one.
+Such a pattern lies in $O$. This applies both to a fixed
+point and to the pattern at the generic point of a fixed
+component.
+\end{proof}
+
+\section{Counting}
+
+Put $\mathcal P=\pH^0(\qq_V[N])$ as in
+\cite[Proposition 3]{weighted}, with coefficient prime
+$\lambda$ odd. Set $L=2^{n-M/2}$ and write $T_L$
+for the alternating trace selecting the algebraic eigenvalues
+all of whose complex conjugates have modulus at most $L$.
+For $M>\ell$ we claim
+\begin{equation}\label{eq:trace}
+   T_L(R^*\mid R\Gamma_c(V,\mathcal P))=
+             (-1)^N(\#\Fix(R\mid V)-c\,2^n),
+\end{equation}
+where $c$ is the number of fixed geometric components.
+
+First, the patterns outside $O$ in Lemma~\ref{pure}
+form nontrivial orbits. Filter by the total number of
+recorded equalities, using the closed conditions that
+at least a specified number hold. Within each successive
+difference the patterns are open and closed. On the
+cohomology of the union over an orbit of length $b>1$,
+the action is conjugate to its multiple by a primitive
+$b$th root of unity by rescaling the summands. This gives
+zero selected trace since selection is invariant under
+such multiplication. By additivity it remains to count
+on $O$, where $\mathcal P$ is the shifted constant sheaf
+by purity and the local complete intersection property.
+
+We detail the weight argument as the error now uses
+$M$. Every positive power $R^h$ counts its fixed points
+on $O$ by the alternating compact support trace for constant
+coefficients. Indeed the shift extends to the product
+of projective lines and to the closure of $O$ there,
+preserving the open and boundary in both directions.
+Its fixed points are finite by~\eqref{eq:R}. Every
+coordinate wraps at least once since $M>\ell$.
+At each fixed point the pullback of the maximal ideal
+is contained in its square, also in reciprocal coordinates.
+Thus the contracting local term theorem
+\cite[Theorem 2.1.3]{varsh} gives one for points of $O$
+and zero on the boundary for extension by zero.
+
+Top cohomology has a line per component, permuted with
+the generic degrees. One may compute this on disjoint
+smooth dense opens of the reduced components by removing
+the intersections and singularities and their inverse
+images under the first $N$ iterates. The union removed
+is stable by~\eqref{eq:R} and definition over $\F_2$.
+A component fixed by $R^h$ has generic degree $2^{nh}$
+for this map by taking its $N$th power and using dimension
+$N$. Hence the top trace is $c\,2^n$ for $h=1$, all
+top eigenvalues have modulus $2^n$, and the signed power
+sums below top are integers.
+
+An eigenvalue below top and all its complex conjugates
+have modulus $\rho=2^{M j/(2\ell)}$ for an integer
+$j<2N$ by~\eqref{eq:R} and Deligne's theorem~\cite{deligne}.
+All eigenvalues are nonzero. Vandermonde inversion on
+the distinct eigenvalues and their conjugates therefore
+shows that their signed multiplicities are Galois invariant.
+For the monic minimal polynomial $P(T)=\sum_{i=0}^b P_i T^i$
+one has
+\[
+                   T^b P(\rho^2/T)=P_0 P(T)
+\]
+since conjugation permutes the roots by $z\mapsto\rho^2/z$.
+If their sum is nonzero, the coefficients at $b,b-1$
+are both nonzero. Thus $\rho^{2b}$ and $\rho^{2(b-1)}$
+are rational, giving $\ell\mid M j$ and hence $\ell\mid j$.
+It follows that $j\le2N-\ell$, so $\rho\le L$.
+The discarded terms below top cancel. Together with
+Lemma~\ref{pure} this proves~\eqref{eq:trace}.
+
+Give both arrays the weights $\mathbf w$. Each slot at
+first offset $u$ has weighted degree $\theta^i\theta^u$
+in row $(i,j)$, also through any wrap. The leading
+fourfold products cancel, so each row has weighted degree
+at most $D\theta^i$ by omitting a slot of smallest weight.
+This exceeds every coordinate weight. By~\eqref{eq:trace}
+and~\cite[Proposition 3]{weighted} with $\kappa=0$ we obtain
+\[
+     |\#\Fix(R\mid V)-c\,2^n|\le L\, C D^{2N}.
+\]
+Here the product of row degrees divided by the product
+of weights on both arrays is $D^N/\prod_j w_j$,
+and the remaining coefficient is $D^N h_N(\mathbf w)$.
+
+The two graphs are fixed components since they meet the
+smooth open of invertible Jacobian. The additional component
+in Section~2 gives $c\ge3$. Thus~\eqref{eq:size} forces
+more than $2^{n+1}$ fixed ordered pairs. At a fixed point
+both arrays have entries in $\F_{2^n}$ by~\eqref{eq:R}.
+The shift $\T$ acts there by $\Fr_M$.
+Moreover $\D^M$ and $\D^\ell$ act by $\Fr_{M\delta}$
+and $\Fr_{\ell\delta}$ by the definition of $R$ and the
+wrap rule. Since these are commuting permutations on
+the arrays over $\F_{2^n}$ and $\gcd(M,\ell)=1$, $\D$
+acts at the fixed point by $\Fr_\delta$. Thus both arrays
+are determined by their entries at $(0,0)$ and row $(0,0)$
+tests the derivative collision on those entries, with the
+stated translation for~\eqref{eq:single}. This rules out APN.
+
+\section{The constants and the remaining equal offsets}
+
+We show that
+\begin{equation}\label{eq:coeff}
+                         C^2<2^{4.115 N}.
+\end{equation}
+Scale all weights by $2^{-(\ell-1)/(2\ell)}$, preserving
+$C$ and giving product one. Each scaled weight is
+$2^x$ for a midpoint $x$ of the regular $\ell$-fold
+partition of $[-1/2,1/2]$. Evaluate the positive series
+for the complete homogeneous polynomials at
+$t=\sqrt2/3$. The bound on its $N$th coefficient gives
+\[
+       \frac{\log C}{N}
+       \le -\log t+\int_{-1/2}^{1/2}
+                         -\log(1-t\,2^x)\,dx .
+\]
+Indeed the integrand is convex, so the equally weighted
+average at the midpoints is bounded above by the integral.
+Each midpoint occurs $pd$ times. Here $\log$ is natural.
+Expanding the logarithm, with $t\,2^x\le2/3$, proves
+\[
+ \frac{2\log_2 C}{N}
+ \le 2\log_2 3-1+
+     \frac{2}{(\log 2)^2}
+       \sum_{j=1}^\infty\frac{(2/3)^j-(1/3)^j}{j^2}
+   < 4.115 .
+\]
+For the last inequality use $3^{200}<2^{317}$,
+$\log 2>\sum_{i=1}^{20}2^{-i}/i>0.69314$
+and bound the tail starting at $29$ by
+$3(2/3)^{29}/29^2$.
+This proves~\eqref{eq:coeff}, and hence~\eqref{eq:linear}
+implies~\eqref{eq:size}.
+
+For $\ell=1$ choose $\delta=1$, $\eta=0$.
+The component construction in Section~2 is available
+also for equal offsets in (2). Use the point estimate
+of~\cite[Lemma 3]{kasami} directly. We detail its
+applicability. There are $pd$ coordinates per list,
+and $pd$ equations of ordinary degree at most $D$,
+so the component has degree at most $D^{pd}$ by
+affine B\'ezout. The shift $\T$ permutes each list
+cyclically and $R=\Fr_M\T^{-1}$. Expanding the coordinates
+in the conjugates of a basis of $\F_{2^n}/\F_{2^M}$
+conjugates $R$ to ordinary $2^M$-power Frobenius.
+This descends the irreducible component, and the two
+excluded graphs remain affine $pd$-planes over
+$\F_{2^M}$. The projection and plane curve argument
+of the cited lemma uses only these properties and
+$2^M>\tfrac32(D^{pd})^4$, since $(D^{pd})^2\ge2(pd+1)$.
+It gives a fixed point avoiding both graphs.
+
+Finally, suppose $u=\ell$ in (2), so $D=5$. Then
+$t\equiv1\bmod M$. Use the $\ell=1$ construction with
+offset $u=1$ and the same $M$ and $d$. Its direct size
+bound follows from~\eqref{eq:size} for the original
+$\ell$, since $N\ge pd$ and $C^2>3/2$. For the latter,
+the product of the weights and the monomial replacing
+one weight by a different indexed weight give
+$C\ge1+1/2$. We have now proved all the assertions of
+Theorem~\ref{main}.\hfill$\square$
+
+\section{Three restrictions of weight three}
+
+\begin{corollary}\label{small}
+For $S=\{0,Am,t,w\}$ the table gives sufficient lower
+bounds on $m$ for failure of APN. Entries in the last
+two columns are inclusive. Assume $m$ odd in the last
+two rows.
+\[
+\begin{array}{cccc}
+\toprule
+ (t,w)\bmod m&(\ell,u,v)&\text{all }p& p=3\\
+\midrule
+ (3,4)&(1,3,4)&19p&57\\
+ ((m+1)/2,2)&(2,1,4)&30p&83\\
+ ((m+3)/2,(m+5)/2)&(2,3,5)&35p&97\\
+\bottomrule
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Use $d=1$. In the first row $D=25$, and
+$2^{19p}>\tfrac32\,25^{4p}$ follows from the comparison
+at $p=3$. For the last two rows $D=5+\sqrt2$ or
+$1+6\sqrt2$. The bounds for arbitrary $p$ follow from
+\eqref{eq:linear}, using $\sqrt2<1.415$ and raising to
+the power $100$ after exponentiating in base two.
+At $p=3$ use~\eqref{eq:size} directly with
+\[
+ C^2=\frac18
+   \left(\sum_{j=0}^6\binom{j+2}{2}\binom{8-j}{2}
+                                 (\sqrt2)^j\right)^2 .
+\]
+This is the generating series coefficient for three
+copies each of $1,\sqrt2$, with the squared weight
+product removed. The accompanying verifier checks the
+two comparisons in $\Z[\sqrt2]$.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{pairs}
+\emph{Paired positions over a subfield},
+\path{quartic-lift-pairs/liftpairs.tex}.
+\bibitem{single}
+\emph{An adjacent carry over a subfield},
+\path{quartic-lift-single/single.tex}.
+\bibitem{weighted}
+\emph{Weighted degrees and the prime threshold},
+\path{quartic-prime-bound/prime.tex}.
+\bibitem{kasami}
+\emph{Lifts of the Kasami support 57},
+\path{quartic-kasami-lifts/lifts.tex}.
+\bibitem{deligne} P. Deligne,
+La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES}
+52 (1980), 137--252.
+\bibitem{varsh} Y. Varshavsky,
+Lefschetz--Verdier trace formula and a generalization
+of a theorem of Fujiwara,
+\emph{Geometric and Functional Analysis} 17 (2007), 271--319.
+\end{thebibliography}
+\end{document}

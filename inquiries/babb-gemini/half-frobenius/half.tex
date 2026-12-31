@@ -1,0 +1,525 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Half-Frobenius powers in odd dimension}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Half-Frobenius powers in odd dimension}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\N}{\mathbb N}
+\begin{document}
+{\huge\bfseries\color{ink} Half-Frobenius powers in odd dimension\par}
+\vspace{5pt}
+{\large\color{teal} Wild inertia and the two components of the Welch collision surface\par}
+\vspace{4pt}
+
+\section{A dichotomy for one moving coefficient}
+
+For odd $n\ge3$ let $q=2^n$ and $\sigma=2^{(n+1)/2}$.
+Write $d=1+m\sigma$, where $m$ is a positive odd integer. A power
+$f(x)=x^d$ on $\F_q$ is almost perfect nonlinear (APN) if each fiber of
+$x\mapsto f(x+a)+f(x)$ has at most two elements for every $a\ne0$.
+For powers, scaling reduces this to $a=1$.
+Define
+\[
+ H_2(u,v,w)=u^2+v^2+w^2+uv+uw+vw,
+ \qquad B(m)=2m^2(2m+1)\big(1+H_2(m-1,2m-1,2m)\big).
+\]
+
+\begin{theorem}\label{thm:positive}
+For $m=1,3$ the power is APN for every odd $n\ge3$. For every odd $m\ge5$
+it fails to be APN for all odd
+\[
+ n\ge N_0(m)=1+\left\lfloor\log_2\big((B(m)-1)^2\big)\right\rfloor .
+\]
+More precisely, the geometric collision space $U_3$ for
+$P=1+mT$, $Q=1$, $\ell=2$ of~\cite{templates} is empty for $m=1$,
+has two components exchanged by the shift for $m=3$, and is irreducible
+for $m\ge5$.
+\end{theorem}
+
+The two small cases are Gold and Welch. Squaring the output
+$(n-1)/2$ times changes $1+m\sigma$ to $2^{(n-1)/2}+m$ modulo $q-1$.
+We give a geometric explanation for the exceptional behavior at $m=3$.
+For $m\ge5$ the finite branch values of a rational cover each support
+many ramified points. We separate one character of wild inertia and
+use it on both parts of a permutation representation. This gives
+the necessary transitivity without assuming independence of all the
+local quadratic extensions.
+
+\section{The derivative surface}
+
+Work over $k=\overline{\F}_2$. Put
+\[
+ g(Z)=(Z+1)^m,\quad h(Z)=Z^m+(Z+1)^m,\quad F_c(Z)=g(Z)+c h(Z).
+\]
+For the two lists $(x,z)$ and $(y,w)$ use the morphism and shift
+\[
+ \HH(x,z)=(g(z)+x h(z),\,g(x)^2+z h(x)^2),\qquad
+ D(x,z)=(z,x^2).
+\]
+Then $\HH D=D\HH$ and $\HH(x+1,z+1)=\HH(x,z)$.
+Use $D$ on both lists. Write $V$ for the affine open
+\begin{equation}\label{eq:open}
+ \HH(x,z)=\HH(y,w),\qquad (x+y)(x+y+1)h(x)h(z)\ne0.
+\end{equation}
+It is smooth of pure dimension two when nonempty. Indeed the Jacobian
+in $x,z$ is triangular with determinant $h(z)h(x)^2$. Also $w=z$
+forces $y=x$ by the first equation and $w=z+1$ forces $y=x+1$.
+This proves that $D$ preserves the open, and $D^2=\Fr_1$, the
+coordinatewise squaring. A fixed point of $D^n$ has $x,y\in\F_q$ and
+$z=x^\sigma,w=y^\sigma$, since $D^{2n}=\Fr_n$ and $D^{n+1}=\Fr_{(n+1)/2}$.
+The converse holds too. The first equation in~\eqref{eq:open} supplies
+a collision outside the translation pair $\{x,x+1\}$ and hence rules out APN.
+
+Here $U_3$ can be identified with the open of $V$ on which
+$x,z,y,w$ all avoid $0,1$. To see this, take the four columns
+\[
+ (x,z),\quad (x+1,z+1),\quad (y,w),\quad (y+1,w+1).
+\]
+Divide every row by its fourth entry. In the definition of $U_3$ the
+fourth column is $(1,1)$, each row has four distinct nonzero entries,
+and both the column sum and the sum after the monomial map
+$(s,t)\mapsto(st^m,ts^{2m})$ vanish. Both sums are preserved under
+the normalization. The two determinants requiring different slopes
+in the first two columns are nonzero precisely when
+$h(z)h(x)\ne0$. Conversely, dividing each normalized row by the sum
+of its first two entries recovers the original columns. This is an
+isomorphism of opens and commutes with $D$.
+
+When $m=1$ the map is $(1+x+z,1+x^2+z)$, so $V$ is empty.
+In the finite field any equal derivative values force $x+y\in\F_2$,
+as is also clear from these two equations.
+
+\begin{lemma}\label{lem:finite}
+For odd $m>1$ the map $\HH$ has finite fibers. Every geometric
+component of $V$ dominates the target of $\HH$ and meets the open $U_3$.
+\end{lemma}
+\begin{proof}
+At $\HH(x,z)=(a,b)$ and $h(z)\ne0$, put
+\[
+ R_a(Z)=\frac{a+g(Z)}{h(Z)},\qquad
+ \Phi(Z)=g(R_a(Z))^2+Z h(R_a(Z))^2.
+\]
+We must have $x=R_a(z)$ and $\Phi(z)=b$. Even for special $a$, the
+function $R_a$ has a simple pole at infinity. The first summand of
+$\Phi$ has pole order $2m$ there, larger than the second order $2m-1$.
+Thus there are finitely many choices. At $h(z)=0$ there are only finitely
+many $z$, and the equation in $x$ has degree $2m$. This proves the
+first statement. Since the fibers of the map from $V$ are finite as
+well, its two-dimensional components dominate the target. Each list
+separately is therefore generic on $\A^2$, proving the last assertion.
+\end{proof}
+
+\section{Quadratic characters at a finite branch value}
+
+Assume $m>1$. Take $a$ transcendental over $k$, and work with the
+rational function $\Phi$ over $K=\overline{k(a)}$. The polynomial $h$
+has degree $m-1$ and simple roots. Indeed $c\mapsto c/(c+1)$ identifies
+these roots with the nonidentity $m$th roots of unity. For such $c$,
+\begin{equation}\label{eq:critical}
+ h'(c)=\frac{g(c)}{c(c+1)}\ne0,\qquad g'(c)=c h'(c).
+\end{equation}
+The numerator of $R_a$ is nonzero at every root of $h$. Thus its poles
+are the $m-1$ roots of $h$ and infinity, all simple.
+Each gives a pole of order $2m$ for $\Phi$, of degree $2m^2$ in total.
+The identity $R_a(Z+1)=R_a(Z)+1$ gives
+$\Phi(Z)=\phi(Z^2+Z)$ for a rational map $\phi$ of degree $m^2$.
+Both covers are separable since
+\[
+ \Phi'(Z)=h(R_a(Z))^2\ne0.
+\]
+The pole at infinity of $\phi$ has odd order $m$. Its other $(m-1)/2$
+poles have order $2m$ and different exponent $2m+2$. Indeed $Z\mapsto
+Z^2+Z$ is unramified at finite points, and at such a pole the derivative
+of $1/\Phi$ has order $4m-2(m-1)=2m+2$. We use the local different
+formula $\dd=\ord_u(dt/du)$ for uniformizers $u,t$ in a separable
+cover of smooth curves over algebraically closed constants. In particular
+$\dd=e-1$ at a point of odd ramification index $e$, and
+$\dd_{f\circ j}=\dd_j+e_j\dd_f$ by the chain rule.
+
+At finite nonpoles the critical points of $\Phi$ are exactly
+\[
+ Z=r,\qquad F_c(r)=a,\qquad h(c)=0.
+\]
+For each $c$ the polynomial $F_c$ is monic of odd degree $m$, so there
+are $m$ distinct roots $r$, all transcendental over $k$.
+The corresponding branch value is $b_c=g(c)^2$, independent of $r$.
+Translation identifies $(c,r)$ and $(c+1,r+1)$ on the quotient $\phi$.
+
+\begin{lemma}\label{lem:as}
+The ramification index and different exponent at every such point
+are both two. In the local field $K((t))$ with $t=b+b_c$,
+the quadratic extension for this branch is given by
+\[
+ L^2+L=\frac{E_c(r)}{t},\qquad
+ E_c(Z)=h'(c)^2 (Z+c^2)^3\left(\frac{F'_c(Z)}{h(Z)}\right)^2 .
+\]
+For a common value $b_c$, two of these extensions coincide exactly
+when their coefficients $E_c(r)$ agree.
+\end{lemma}
+\begin{proof}
+Put $u=Z-r$ and $\gamma=F'_c(r)/h(r)\ne0$. Then
+$R_a(Z)=c+\gamma u+O(u^2)$, and~\eqref{eq:critical} gives
+\[
+ t=A u^2+C u^3+O(u^4),\qquad
+ C=h'(c)^2\gamma^2,\qquad A=(r+c^2)C .
+\]
+Both coefficients are nonzero. This gives the index and different
+and the same local description on the quotient. With $E=A^3/C^2$,
+the expression $E/t$ differs from
+$(A/(Cu))^2+A/(Cu)$ by a power series in $u$. Each power series
+is of the form $v^2+v$ in $K[[u]]$ by Hensel's lemma. Thus
+$L^2+L=E/t$ is soluble in $K((u))$.
+A simple pole cannot be of the form $v^2+v$ in $K((t))$, so this
+gives the quadratic extension. If two such quadratic extensions
+coincide, their nontrivial automorphism adds one to both roots.
+The sum of the roots then belongs to $K((t))$, forcing equality of
+the two coefficients by the same simple-pole argument.
+\end{proof}
+
+\begin{lemma}\label{lem:unique}
+For every root $c$ of $h$ outside $\F_4$, the value $E_c(r)$
+occurs just once among the ramified points of $\phi$ over $b_c$.
+\end{lemma}
+\begin{proof}
+First $k(F_c(Z),E_c(Z))=k(Z)$. In fact $F_c$ has its only pole at
+infinity, so the place below infinity in the indicated subfield has
+only one place above it. We have
+\[
+ F_c(Z)=Z^m+(1+c)Z^{m-1}+O(Z^{m-2}),\qquad
+ \frac{E_c(Z)}{h'(c)^2}=Z^3+c^2 Z^2+O(Z)
+\]
+at infinity, since $F'_c/h$ has limit one and is squared.
+Consequently $E_c^m/(h'(c)^{2m} F_c^3)$ has constant term one
+and coefficient $1+c+c^2\ne0$ in degree $-1$. This supplies a
+uniformizer in the subfield after subtracting one. The place
+therefore has index one, and degree one follows from the
+unique place and algebraically closed constants.
+
+Suppose $E_c(r)=E_d(s)$ and $F_d(s)=F_c(r)=a$ for another root $d$
+of $h$. Then $k(r)=k(a,E_c(r))\subseteq k(s)$.
+Both outer fields have degree $m$ over $k(a)$, so $s$ is a
+fractional linear function of $r$. It is affine by the unique
+pole of $F_c$ and $F_d$. Write $s=L(r)=\lambda r+\delta$.
+We have rational identities $F_c=F_d\circ L$ and $E_c=E_d\circ L$.
+
+Put $e=2^{v_2(m-1)}$. Every zero of $F'_c$ has multiplicity $e$,
+since $F'_c=(1+c)(Z+1)^{m-1}+cZ^{m-1}$ and $(m-1)/e$ is odd.
+Among the roots of $h$, only $c$ is a zero of $F'_c$ by
+\eqref{eq:critical}. In particular $c^2$ is a different root of
+$h$ with $F'_c(c^2)\ne0$. Thus $E_c$ has a unique zero $c$ of
+order $2(e-1)$, a unique simple zero $c^2$, and all remaining
+zeros have order $2e$. This argument applies to $d$ as well,
+including $d\in\F_4$. We get $L(c)=d$ and $L(c^2)=d^2$.
+The coefficient of degree $m-1$ in $F_c(Z+\beta)$ vanishes
+precisely at $\beta=1+c$. Hence $L(1+c)=1+d$.
+This forces $\lambda=1$ and $d^2+d=c^2+c$. The two possibilities
+are exactly the point and its translate, which make a single
+ramified point of $\phi$.
+\end{proof}
+
+\section{From inertia to a single component}
+
+\begin{lemma}\label{lem:primitive}
+For odd $m\ge5$, the monodromy of $\phi$ over $K(b)$ is primitive.
+\end{lemma}
+\begin{proof}
+Otherwise a block system gives a proper intermediate field for
+$K(Z^2+Z)/K(b)$. By L\"uroth's theorem write $\phi=f\circ j$
+with outer degree $A>1$ and inner degree $C>1$. Both are odd and
+separable, with $AC=m^2$.
+
+Above a finite branch value any ramified point of $f$ has index two,
+and all $C$ points above it for $j$ are unramified. They have the
+same quadratic local extension over the target, and each has different
+exponent two. By Lemma~\ref{lem:unique} they all come from $c\in\F_4$.
+There are at most $m$ such ramified points of $\phi$ in total, because
+there are at most two such $c$ and translation pairs them. The other
+points, numbering at least $m(m-3)/2$, all contribute different
+exponent two to $j$. Riemann--Hurwitz with the different gives
+\begin{equation}\label{eq:size}
+ C\ge 1+m(m-3)/2.
+\end{equation}
+
+The unique pole of $\phi$ of odd order gives a pole of odd order of $f$.
+If $f$ has a pole of even order, some point over it for $j$ has
+odd index $d$, since $C$ is odd. This gives a pole of $\phi$ of order
+$2m$, with different exponent $2m+2$. By transitivity of the different,
+\[
+ d\mid 2m,\qquad 2m+2=d-1+d\dd_f .
+\]
+Hence $d\mid 3$ and the even pole order of $f$ is at least $2m/3$.
+We would have $A\ge1+2m/3$ and $C<3m/2$, contradicting
+\eqref{eq:size} for $m\ge7$. When $m=5$, $d=1$ so $A\ge11$,
+impossible for a proper divisor of $25$.
+
+Every odd pole of $f$ has at least one point of odd index above it
+for $j$. Thus $f$ has precisely one pole, totally ramified with
+odd index $A$. Riemann--Hurwitz for $f$ leaves different sum $A-1$
+over finite values, or $(A-1)/2$ ramified points by the first
+paragraph. Then $C(A-1)/2\le m$. But $A\ge3$ implies
+$C(A-1)/2\ge m^2/3>m$, the final contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:transitive}
+For odd $m\ge5$ the monodromy of $\Phi$ over $K(b)$ is transitive
+on ordered pairs of sheets that belong to different translation pairs.
+\end{lemma}
+\begin{proof}
+Write $G$ for this transitive monodromy group and $N=m^2$.
+It acts primitively on the $N$ translation pairs by Lemma~\ref{lem:primitive}.
+On the $2N$ sheets translation by one commutes with $G$. Decompose
+the complex permutation representation into its symmetric and
+antisymmetric parts $M^+,M^-$ under translation. A basis of each
+is given by sums, respectively differences, of the two coordinate
+vectors within each pair. Denote the symmetric augmentation
+subspace by $M^+_0$, of dimension $N-1$.
+
+Choose a root $c$ of $h$ outside $\F_4$, possible because $m-1>2$,
+and a ramified point of $\phi$ over $b_c$ associated with it.
+The inertia group $I$ at $b_c$ in the splitting field of $\Phi$
+is the Galois group of the compositum of the local quadratic
+extensions in Lemma~\ref{lem:as}. Indeed the residue field is
+algebraically closed, unramified local points give trivial extensions,
+and every ramified point gives a separable quadratic extension.
+For each ramified point of $\phi$, inertia acts through the associated
+quadratic character on the two sheets of $\Phi$ near $r$ and on their
+translates near $r+1$.
+More explicitly, labelling the four sheets $i,j,i',j'$ in that order,
+an element of $I$ either fixes all four or acts on them by
+$(i\,j)(i'\,j')$, according to its restriction to the quadratic
+extension. By Lemma~\ref{lem:unique} the selected nontrivial character
+occurs with multiplicity one in each of $M^+_0,M^-$. Its two lines are
+\[
+ \mathbb C\big((e_i+e_{i'})-(e_j+e_{j'})\big),\qquad
+ \mathbb C\big((e_i-e_{i'})-(e_j-e_{j'})\big).
+\]
+
+Draw an edge between the two corresponding translation pairs and take
+all $G$-translates. The graph on the $N$ pairs is connected because
+its components form a block system and it has an edge.
+The translates of the first line therefore span $M^+_0$.
+An invariant subspace orthogonal to all translates of the second
+line in $M^-$ consists of vectors whose coefficients in the
+difference basis satisfy $v_s=\pm v_t$ along each edge, with the
+sign prescribed by the translate. Its dimension is at most one.
+If nonzero, this line is $G$-stable, with a spanning vector having
+entries $1,-1$ on the two sheets of each pair after rescaling.
+Its two level sets give blocks of size $N$ interchanged by some
+element since $G$ is transitive.
+
+Such a partition would give a factorization of $\Phi$ with outer
+degree two and inner degree $N$ by L\"uroth's theorem. All poles of
+$\Phi$ have order $2m$. The outer map cannot have two simple poles,
+since the inner degree is odd. A single double pole forces inner
+index $m$ at each pole of $\Phi$. At a finite pole the different
+again gives $2m+2=m-1+m\dd_{\rm outer}$, impossible since $m\ge5$.
+This proves that the translates of the second line span $M^-$.
+
+Each of $M_0^+,M^-$ is irreducible. In a decomposition into
+irreducibles, the selected $I$-character occurs in just one summand,
+which must contain its entire $G$-span. Their dimensions $N-1,N$
+are distinct and larger than one. Along with the constants this
+gives three inequivalent constituents. The dimension of the
+commuting algebra is therefore three by Schur's lemma, and also
+counts the orbits on ordered pairs, since a commuting matrix is
+constant on each such orbit. The diagonal and translated diagonal
+supply two orbits. All remaining pairs form the third.
+\end{proof}
+
+The calculation over $K(b)$ also implies transitivity on the
+corresponding pairs over $k(a,b)$, since extending constants only
+restricts the permutation group. The generic fiber of $\HH$ is
+exactly the separable fiber of $\Phi$, by the recurrence for $R_a$.
+Each list in this generic fiber has both entries transcendental
+over $k$ by dominance. Equality of either entry up to translation
+propagates to the other using the equation linear in that other
+entry. Thus the generic fiber of $V$ consists exactly of the pairs
+in Lemma~\ref{lem:transitive}. Its single orbit gives a single
+component dominating the target. There are no others by
+Lemma~\ref{lem:finite}. In particular $V$ and $U_3$ are geometrically
+irreducible, and $D$ preserves this component.
+
+\section{The exceptional coefficient three}
+
+Let $m=3$. Then $h(Z)=1+Z+Z^2$ and $g(Z)=1+Zh(Z)$.
+At the two roots $c\in\F_4\setminus\F_2$, one has
+$F_c(Z)=1+(Z+c)h(Z)$, $F'_c(Z)=(Z+c)^2$ and
+$E_c(Z)=F_c(Z)+1$. Thus all finite critical points give the
+same local character. The following explicit factorization determines
+the whole collision space.
+
+Put $u=x+z$, $v=x^2+z$, and $U=y+w$, $V'=y^2+w$.
+On these coordinates the shift sends $(u,v)$ to $(v,u^2)$.
+The first map becomes
+\[
+ \HH(x,z)+(1,1)=\big(u(1+u^2+v),\,v(1+u+v)^2\big).
+\]
+Conversely $x^2+x=u+v$ and $z=x+u$. At the generic point of
+each geometric component of the collision open, $u,v$ are
+algebraically independent, as are $U,V'$, by Lemma~\ref{lem:finite}.
+Write $X=U/u$, $Y=V'/v$. The equations are
+\begin{align}
+ (1+X^3)u^2+(1+XY)v+(1+X)&=0,\label{eq:welch1}\\
+ (1+X^2Y)u^2+(1+Y^3)v^2+(1+Y)&=0.\label{eq:welch2}
+\end{align}
+Neither $X^3$ nor $Y^3$ is one. Indeed, if $X^3=1$, the first
+equation puts $Y$ in $k(v)$, so the second forces $1+X^2Y=0$
+by independence of $u,v$. Now $X,Y$ are constant, hence both one,
+which gives $x+y\in\F_2$. If $Y^3=1$, the second equation gives
+$X^2\in k(u)$, forcing $1+XY=0$ in the first, with the same
+contradiction.
+
+Eliminating $u^2$ gives the polynomial in $v$
+\[
+ (1+X^3)(1+Y^3)v^2+(1+X^2Y)(1+XY)v+(X+Y)(1+X^2)=0 .
+\]
+Thus $u,v$ are algebraic over $k(X,Y)$, proving $X,Y$ independent.
+Writing $p(T)=1+T+T^2$, factorization and back-substitution give
+\[
+ \begin{array}{c@{\quad}cc}
+  \toprule
+  &v&u^2\\[2pt]\midrule
+  {\rm I}&\dfrac{X+Y}{(1+X)p(Y)}
+         &\dfrac{1+Y^2}{p(Y)(1+X^2)}\\[9pt]
+  {\rm II}&\dfrac{1+X^2}{p(X)(1+Y)}
+          &\dfrac{Y+X^2}{(1+Y)p(X^2)}\\[7pt]
+  \bottomrule
+ \end{array}
+\]
+Indeed the two listed $v$ have sum and product given by the
+linear and constant coefficients divided by the leading coefficient.
+They are distinct. The shift
+$(X,Y,v,u^2)\mapsto(Y,X^2,u^2,v^2)$ exchanges the rows.
+
+To check the lifts on row I, the square root of $u^2$ is uniquely
+determined and gives at most a purely inseparable extension.
+The two Artin--Schreier equations for $x$ and $y$ have right sides
+$u+v$ and $Xu+Yv$. Modulo elements $s^2+s$ they have representatives
+\[
+ u^2+v=\frac{1+X+X^2+Y+XY+Y^2}{(1+X^2)p(Y)},\qquad
+ X^2u^2+Yv=\frac{X^2p(Y)+X(Y+Y^2)+Y^2}{(1+X^2)p(Y)}.
+\]
+At $Y=\omega$ with $p(\omega)=0$ the two numerators become
+$X(X+\omega^2)$ and $X+\omega^2$. Both classes and their sum
+therefore have simple poles over $k(X,Y)$ and are nonzero there.
+They remain nonzero under purely inseparable extension, since a
+root of an Artin--Schreier equation is separable. The two quadratic
+extensions are thus different, giving a single degree-four field
+on the lift. The resulting family meets the specified open. In fact
+$u^2,v$ are independent since $X=U/u$ and $Y=V'/v$ are algebraic
+over $k(u,v)$ by the finite fibers of $\HH$ and the equations
+for $x,y$. Hence both lists are generic, and $x+y\in\F_2$ would
+force the same translation on the second entries, giving $X=Y=1$.
+This proves that row I contributes one geometric component.
+The shift is a homeomorphism on geometric points and closed sets,
+since its square is Frobenius. Hence row II contributes one component
+as well. This proves that $D$ fixes neither component and $D^2$
+fixes both, on $V$ and on $U_3$.
+
+For odd $n$ no $D^n$-fixed point lies on $V$, because the two
+components of this smooth surface are disjoint. Also $h$ has no
+root in $\F_{2^n}$ for such $n$. Every nontrivial derivative
+collision would give a point of $V$ fixed by $D^n$. This proves
+the APN assertion for $m=3$ without invoking the Welch theorem.
+
+\section{An effective bound}
+
+For $m\ge5$ odd the smooth affine surface $V$ is geometrically
+irreducible. Inverting the product in~\eqref{eq:open} with one
+variable exhibits $V$ as a complete intersection in $\A^5$ of degrees
+\[
+ (d_1,d_2,d_3)=(m,2m,2m+1).
+\]
+Use $\mathbb Q_p$ coefficients for any odd prime $p$ and denote by
+$B_c$ the total compactly supported geometric Betti number.
+For clarity, set $P=d_1d_2d_3$ and
+$\sum_{i\ge0} H_i t^i=\prod_{r=1}^3(1-(d_r-1)t)^{-1}$.
+The Wan--Zhang complete intersection bound~\cite[Theorem 4.2.1(ii)]{wan}
+gives in degrees $4,3,2$, respectively,
+\[
+ P,\qquad P(H_1-1)+1,\qquad P(H_2-H_1+1)-1.
+\]
+These are upper bounds. They result from expanding the degree factors
+in $t/(1-t)$ as in~\cite[Section 4]{moore}. No other degree
+contributes by affine vanishing and the dimension. This gives
+$B_c(V)\le P(1+H_2)=B(m)$.
+
+We apply the fixed point lemma of~\cite[Section 3]{moore} with
+shift length two, dimension two and
+$\Psi=D^n=D\Fr_{(n-1)/2}$. Here $n$ is odd and at least three.
+In this case the estimate is
+\[
+ \left|\#\Fix(D^n\mid V)-2^n\right|\le (B_c(V)-1)\,2^{n/2}.
+\]
+We recall why the square root error holds. In a projective
+compactification over $\F_2$ use the graph closure of $(1,D)$ in
+the square of the compactification. The shift $(s,t)\mapsto(t,\Fr_1s)$
+extends $D$ there, with square Frobenius, and preserves the boundary
+in both directions. Every positive power of $\Psi$ has finitely many
+fixed points by squaring that power, and contracts at them because
+of the positive Frobenius factor. The contracting local term theorem
+of Varshavsky~\cite[Theorem~2.1.3]{varsh}, applied to the constant sheaf extended by
+zero, gives the corresponding counts as alternating traces on
+compactly supported cohomology. The top eigenvalue is $q$ by degree
+and geometric irreducibility, since $\Psi^2=\Fr_n$ has degree $q^2$
+on the surface.
+
+Below degree four every eigenvalue $\lambda$ of $\Psi^*$ has
+$\lambda^2$ a Frobenius eigenvalue. Thus all conjugates of $\lambda$
+have modulus $r=2^{nw/4}$ for an integer weight $w\le3$
+by~\cite{deligne}. Signed multiplicities are Galois invariant by
+the Vandermonde identity applied to the integer power sums for
+all positive powers. If $w=3$, then $r^2$ is irrational. For the
+monic minimal polynomial $f(X)=\sum_{i=0}^d a_i X^i$ of a nonzero
+$\lambda$ we have $X^df(r^2/X)=a_0f(X)$ because complex conjugation
+permutes the roots. Thus $a_i\ne0$ forces $r^{2i}$ rational, and
+only even indices occur. The sum of the conjugates vanishes. All
+remaining contributions have modulus at most $2^{n/2}$ per eigenvalue.
+This proves the estimate. It gives a fixed point whenever
+$2^n>(B(m)-1)^2$, finishing Theorem~\ref{thm:positive}.
+\hfill$\square$
+
+\input{finite}
+
+\begin{thebibliography}{9}
+\bibitem{templates} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}{Fractional Frobenius exponents},
+Sections 2--4, research draft.
+\bibitem{moore} F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/moore-triples}{Moore triples in prime dimension},
+Sections 3--4, research draft.
+\bibitem{varsh} Y. Varshavsky, Lefschetz--Verdier trace formula and
+a generalization of a theorem of Fujiwara, \emph{Geometric and Functional
+Analysis} 17 (2007), 271--319.
+\bibitem{deligne} P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980), 137--252.
+\bibitem{wan} D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025), Theorem 4.2.1(ii).
+\end{thebibliography}
+\end{document}

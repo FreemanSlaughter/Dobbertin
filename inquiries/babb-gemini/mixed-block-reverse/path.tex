@@ -1,0 +1,182 @@
+\section{The reversed path}
+
+We use the local calculations of~\cite[Lemmas~2--3 and
+Section~3]{mixed}. Reverse the variables and write the
+first $L$ equations, also reversed, as
+\[
+ f(z_i,z_{i+1})=c_i,\quad 0\le i<L,\qquad
+ f(z,w)=z^Aw^{-B}+(z+1)^A(w+1)^{-B}.
+\]
+The $c_i$ are independent over $\overline{\F}_2$.
+On the smooth projective model $C$ over their algebraically
+closed coefficient field, set
+\[
+                      \Phi=f(z_L^q,z_0).
+\]
+By~\cite{mixed} this is a separable cover from an integral
+curve with the full generic sheet set after extension
+of constants. Its ordered degree is $M=2N$. The selected
+inertia groups of~\cite[Lemma~3]{mixed} move
+$J=\min(q,d)$ letters where $d=2^{v_2(B+1)}$.
+Each acts doubly transitively there with two orbits on
+their sheets, interchanged by $\tau$. They fix every
+other sheet. The unselected open ramification, when present,
+lies at $\Phi=1$, with $V=dA$ and $z_L^q=z_0^d$.
+No boundary point lies in a selected fiber.
+
+\subsection{Values and orders}
+
+Use
+\[
+ \begin{gathered}
+ P=U^L,\quad D=A^L,\quad G_0=B^L,\quad
+ Z=qD,\\
+ X=V^L,\quad Y=V^{L-1},\quad
+ g=\gcd(A,B),\quad
+ S=\sum_{l=0}^{L-1}A^lU^{L-1-l}.
+\end{gathered}
+\]
+The boundary is an initial segment $z_0,\ldots,z_l$
+at a common value $0,1$ or $\infty$. We use $s_i$ for
+the order in the local coordinate of a boundary slot.
+For each fixed continuation, the binary segments have
+sums of $s_0,s_l$ equal to $B^l,A^l$ with
+$s_l/s_0=(A/B)^l$. For a partial binary segment there
+are $U^{L-l}$ continuations including both binary values.
+These points are poles of order $B s_0$, together giving
+$U(P-G_0)$. On the full binary segments the order of
+$\Phi$ when it is a pole is $Aq s_L-Bs_0$ with sign.
+This quantity cannot be zero by oddness. When positive,
+the value is one and the index is
+$\min(Aq s_L-Bs_0,s_0)$. At a tie the leading coefficients
+cannot cancel by independence of the binary leading
+relations, as in~\cite[Section~3]{mixed}.
+All binary points are tame, as $s_0$ is odd.
+These full segments contribute pole degree
+$2(BG_0-AZ)_+$.
+
+For an infinity segment set
+$x=s_0$, $y=s_l$. For each continuation their sums are
+$V^l,A^l$. Partial segments have $(B-1)U^{L-1-l}$
+continuations, each giving $\Phi=0$. Their indices are
+$Bx$ except at $l=L-1$ for $g-1$ limits of $z_L$
+where $p(z_L)=z_L/(1+z_L)$ tends to a nonidentity
+common $A$th and $B$th root of unity. At those limits
+the index is $Bx+\min(qy,x)$. Indeed the value bracket
+has simple linear terms in the changes of $p(z_L)^q$
+and $p(z_0)$ relative to their limits.
+At a tie there is at least one unequal step since $q>1$,
+so cancellation is excluded by the leading coefficient
+relation of~\cite[Section~3]{mixed}.
+
+On a full infinity segment the order is
+\[
+                 Bx-Aq y+\min(qy,x).
+\]
+The same leading comparison applies at any tie.
+When $A>B$ we have $y\ge x$ and the order is
+$Vx-Aq y<0$. For $A\le B$ we have $y/x=D/X$ and
+the order is positive for $qy\le x$. For $qy>x$ its
+sign is that of $V^\ell-qA^\ell$, nonzero since
+$\gcd(\ell,u)=1$. These segments therefore contribute
+$(AZ-VX)_+$ to the pole degree. This proves the formula
+for $M$ and leaves only $0,1,\infty$ for unselected
+ramification.
+
+\subsection{Separating the wild excess}
+
+For a place $v$ on $C$, write $e_v,\delta_v$ for its
+ramification index and different exponent in $\Phi$.
+Use the three quantities
+\[
+ \wild=\sum_{\Phi(v)\in\{0,\infty\}}(\delta_v+1-e_v),
+ \qquad \one=\sum_{\Phi(v)=1}\delta_v,\qquad
+ W_0=2M-\sum_{\Phi(v)\in\{0,1,\infty\}}\delta_v .
+\]
+No selected fiber occurs at $0,1,\infty$ by
+\cite[Lemma~3 and its proof]{mixed}, since the critical
+image has every coordinate nonconstant. Thus $W_0$
+is the quantity $W$ in the different calculation there.
+
+Set $h=\min(AZ-BG_0,G_0)$ and let $E_1$ be the different
+contribution at the open points over one. The full binary
+segments contribute at most $2h_+$ to $\one$, and at least
+$-2h$ to the sum of $-\ord(d\Phi)$ over the boundary.
+We have
+\begin{equation}\label{one}
+ \one\le 2h_++E_1,\qquad
+ E_1\le
+ \begin{cases}
+ dP+Z-\min(Z,dX)-2\min(Z,dG_0)&V=dA,\\
+ 0&V\ne dA .
+ \end{cases}
+\end{equation}
+Indeed in the exceptional case count zeros of
+$z_L^q+z_0^d$, of order at least $J$ at each exceptional
+point with different $J$. The two pole divisors have degrees
+$Z,dP$, with overlap of degree $\min(Z,dX)$ at full
+infinities since $A\le B$. On the two full binary segments
+there are zeros of total order at least $2\min(Z,dG_0)$.
+
+For the infinity segments let
+\[
+  K_0=\sum\big(1+\ord(d(1/z_0))-s_0\big)
+\]
+where the sum is over all such places.
+By the endpoint differential comparison in~\cite{mixed},
+\begin{equation}\label{k0}
+ 0\le K_0\le
+ \begin{cases}
+ P-D-(B-1)S&A\le B,\\
+ 0&A>B.
+ \end{cases}
+\end{equation}
+For $A\le B$ the local bound is $x-y$, which gives this
+sum by the continuation counts.
+
+Let $K_1$ sum the orders of the derivative brackets
+$1+p(z_L)^{Aq}(1+1/z_0)^{B+1}$ over the full infinities
+and over the $g-1$ partial limits with $l=L-1$ just
+identified. Write $T_1$ for the sum of $\min(qy,x)$
+over these same places.
+The orders in $K_1$ are at most $\min(qy,dx)$ except
+for the possible increase of at most $q(A-B)$ in the
+all-equal case $A>B$, $q=d$, by the correction in
+\cite[Section~3]{mixed}. Consequently
+\begin{equation}\label{k1}
+\begin{array}{c|ll}
+ &K_1\text{ at most}& T_1\\\hline
+ A\le B &\min(Z,dX)+(g-1)\min(Z/A,dY)
+   &\min(Z,X)+(g-1)\min(Z/A,Y)\\
+ A>B & d(B+g)Y+gq(A-B)&(B+g)Y .
+\end{array}
+\end{equation}
+In all cases also
+\[
+                   K_1\le Z+(g-1)Z/A+gq(A-B)_+ .
+\]
+
+\begin{lemma}\label{sums}
+With the preceding notation,
+\begin{align}
+ \wild&=K_0+K_1-T_1, \label{wild}\\
+ W_0&\ge B(P-2G_0)+P+(B-1)U^{L-1}
+       +AZ-K_0-K_1-2h-E_1. \label{W}
+\end{align}
+\end{lemma}
+\begin{proof}
+At a zero or pole of $\Phi$ with signed order $t$ the
+wild excess is $1+\ord(d\Phi)-t$. Subtract the value
+orders above from the differential formulas for partial
+and full infinity segments in~\cite[Section~3]{mixed}.
+This gives~\eqref{wild}, since binary points are tame
+and there is no open ramification over zero or infinity.
+For~\eqref{W} use
+$W_0=-\sum_{\partial C}\ord(d\Phi)-E_1$.
+As in~\cite[Section~4]{mixed} the terms in $Bs_0$ give
+$B(P-2G_0)$ and the full infinity terms in $Aq s_L$
+give $AZ$. In passing from $1+\ord(d\Phi)$ to
+$\ord(d\Phi)$ retain one for each of the $P$ length-one
+binary segments and $(B-1)U^{L-1}$ length-one infinity
+segments. The remaining terms give the stated estimate.
+\end{proof}

@@ -1,0 +1,217 @@
+\section{Like signs when \texorpdfstring{$e\ge h$}{e is at least h}}
+
+Choose a primitive $c$ of order $m$ when $g>1$, and $c=1$
+for $g=1$. Put
+\[
+ L=(1+T^R)^p(1+C/T^p)^R,\qquad A_0=L^{-\epsilon Eg}.
+\]
+The poles of $L$ on the $T$-line are $0,\infty$ of odd
+order $pR$. Its zeros are the groups $T^R=1$ and
+$T^p=C$ with orders $p,R$ respectively. They are disjoint
+for the nonidentity choice and meet at one for the identity
+choice, with multiplicities added.
+When the character formulas of Section~\ref{sec:large}
+apply, put $M_c=F_c(L)$. As $F_c$ is separating,
+$L^g\in F_c$, so $M_c/F_c$ is cyclic of odd degree dividing
+$g$. Also $L^{1/J}\in M_c$.
+
+\subsection{The ordinary field calculation}
+
+If $B_0\notin K_0(L)$, then
+\[
+ K_0(L,B_0)=K_0(T)\quad(g>1),\qquad
+ K_0(L,B_0)=K_0(T+1/T)\quad(g=1).
+\]
+We recall the short argument. Write the field as $K_0(f)$
+by L\"uroth's theorem. If the two poles lie over distinct
+places then each is totally ramified with index $d_0$
+dividing $pR$. Sending the two places to zero and infinity
+gives the field $K_0(T^{d_0})$. Scalings by $\mu_{d_0}$
+preserve the two zero groups, distinguished by multiplicity
+unless $p=R=1$ when $d_0=1$ already. Thus $d_0=1$ by
+coprimality. For $g=1$ inversion excludes this case.
+
+Otherwise the poles lie over one place, with equal indices
+$d_0\mid pR$. Take their common image to be infinity for
+$f$, so $L$ is polynomial in $f$ and $\deg f=2d_0$.
+For disjoint zero groups, a fiber over a polynomial zero
+has to meet both groups. Otherwise the first group would
+have even size since all its indices would be odd in fibers
+of even total degree. For $c=1$ and $d_0>1$ the fiber through
+one contains another point since $2d_0\nmid p+R$.
+In both situations the polynomial zero is simple since its
+order divides two coprime orders. Thus
+$2d_0=i p+j R$ for positive $i,j$, counting the shared
+point in both groups if present. Factoring $d_0=d_p d_R$
+with $d_p\mid p,d_R\mid R$ gives $d_R\mid i,d_p\mid j$.
+Both summands divided by $d_0$ must equal one, forcing
+$d_0=pR$ and $B_0\in K_0(L)$, a contradiction.
+This leaves $c=1,d_0=1$ and gives the inversion field.
+By inseparable root extraction the resulting fields $M_c$
+are $K_0(w)$ and $K_0(w+1/w)$ respectively.
+
+Suppose now $B_0\in K_0(L)$ and $\delta\ne0$.
+For positive signs $B_0$ is polynomial in $1/L$ with
+a zero of order $\min(mR,rP)$ at zero and infinity on the
+$T$-line. For negative signs it is polynomial in $L$ with
+pole order $\max(mR,rP)$ there. Thus in the two cases
+respectively this order divided by $pR$ is an integer $j$,
+the least exponent or the degree of the polynomial. Directly,
+\begin{equation}\label{eq:ratio}
+ B_0 L^{\epsilon j}=
+ \begin{cases}
+ (1+c^a T^\delta)/(1+T^R)^{\delta/R}&\delta>0,\\
+ (1+c^a T^\delta)/(1+C/T^p)^{-\delta/p}&\delta<0 .
+ \end{cases}
+\end{equation}
+The left side is polynomial in $1/L$ and therefore constant.
+Indeed any poles must occur in proportion to the zero orders
+of $L$. For disjoint groups one group is omitted. For $c=1$
+and $pR>1$ either a zero is omitted or the poles in the
+display have equal orders, whereas $L$ has a larger order
+at one. For $c=1,pR=1$ we already have
+$K_0(L)=K_0(T+1/T)$ and need no further calculation.
+
+A positive integral power of a binomial has just two terms
+in characteristic two precisely for powers of two. Thus
+apart from that last trivial field case we only need
+$\delta=s_0 R$ or $\delta=-s_0 p$ with $s_0$ a power of two.
+The first requires $c^a=1$ and hence $g=1$ for our choice.
+The second requires $c^a=C^{s_0}$ and $p\mid g$ since
+$\delta=bR-aP$. As $aE-s_0=bR/p$, the choice of $c$
+forces $p=1$.
+
+\subsection{Exceptional characters}
+
+Let $d_1$ be the index of $w=0$ over $M_c$.
+Since $L^{1/J}$ has poles of order $pR$ at zero and infinity,
+$d_1\mid pR$ and the degree of $K_0(w)/M_c$ is $d_1$ or
+$2d_1$, with equal indices in the second case.
+For $c=1$ it is $2d_1$ by inversion.
+
+First suppose $\delta=s_0R>0$. Then $g=1$. If $E>1$
+we have $s_0=1$ and use~\eqref{eq:degK}. If $E=1$ use
+the first row of~\eqref{eq:bigK}. In both cases
+$\ord_0\mathcal K=R$ and
+\[
+ \mathcal K=w^R\big(U(w^R)+O(w^{p+1})\big),\qquad U(0)=1.
+\]
+Indeed for $E=1$ only terms involving $v^{-1}$ can deviate
+from powers of $w^R$, and they start after degree $p$.
+This is immediate as well in~\eqref{eq:degK}.
+If $R=1$ the first order suffices. Otherwise
+\[
+ \mathcal K^p L^{1/J}
+   =U(w^R)^p(1+w^R)^p(1+w^p)^R+O(w^{p+1}).
+\]
+Subtract a polynomial in $\mathcal K$ removing the constant
+and all multiples of $R$ below degree $p$, successively by
+the leading term $w^R$. The term of degree $p$ survives
+since $R\nmid p$. Thus $d_1$ divides $p,R$ and is one.
+
+If $\delta=-s_0<0$, $p=1$, we have
+$\ord_0\mathcal K=-J(R+1)$.
+For $E=1$ the order from~\eqref{eq:bigK} is
+$R+(J+1)(-Js_0-R)-J(1-s_0)+J^2s_0$ since $s_0\ge2$.
+For $E>1$ we have $s_0=1$ and only the factor $1+Y_0/u^J$
+contributes. Thus $d_1\mid\gcd(R,J(R+1))=1$.
+
+If $\delta=0$ then $E=1$, $rp=mR$ and divisibility both
+ways gives $g=p$ and $R^2=Jp^2+\epsilon$.
+The negative sign is impossible modulo eight.
+For $g>1$ use the primitive label and put $y_0=c^a\ne1$.
+Now $p<R$ and $R+p<Jp$, and
+\[
+ \mathcal K=
+ \frac{y_0^{J+1}}{(1+y_0)^J}w^{-JR}
+ \frac{(1+c^{-1}w^{J(p+R)})(1+y_0^{-1}w^R)^{J+1}}
+      {(1+w^R)(1+(y_0/c)w^{Jp})}.
+\]
+In particular $d_1\mid R$.
+Normalize $\mathcal K^p/L$ to constant one at zero.
+Its first correction is $(1+y_0^{-1})w^R$ and the next
+order is at least $\min(2R,Jp)>R+p$.
+Choose integers $i,j$ with $-ip-jJ=1$, necessarily $i$ odd.
+Normalize $(L^{1/J})^i\mathcal K^j$ to leading coefficient
+one. This has order $R$ and next term
+$c^{-1/J}w^{R+p}$, since $p<R$.
+Subtracting the appropriate multiple and the constant in
+the preceding expansion produces order $R+p$ and proves
+$d_1=1$.
+
+For a nonidentity label the alternative degree two after
+$d_1=1$ would give an involution $w\mapsto\lambda/w$
+interchanging the poles. If $p\ne R$, preservation of the
+two zero groups requires $\lambda^R=1$ and
+$\lambda^p=C^{2/J}$, impossible for $C\notin\mu_R$.
+For $p=R=1$ the only exceptional nonidentity possibility here
+is $\delta=-s_0$, which forces positive signs and $E=1$
+since for negative signs $\delta=rE-m>0$, while for
+positive signs $E>1$ gives $-\delta>1$ odd.
+At zero~\eqref{eq:bigK} then gives
+$\mathcal K=c w^{-2J}(1+w+O(w^2))$.
+At infinity the same expansion in $1/w$ has $c$ inverted.
+Preservation by $\lambda/w$ forces $\lambda=1$ by comparing
+the first correction, which cannot preserve the zero set
+$\{1,c^{1/J}\}$ of $L^{1/J}$.
+Thus the fields $M_c$ are as in the ordinary case.
+
+\subsection{Passing to the common image}
+
+When $g=1$ the extension $M_c/F_c$ is trivial.
+Otherwise its odd order automorphisms fix the poles $0,\infty$
+of $L$ individually, since they scale $L$. The two groups
+of zeros force the scaling on $w$ to be trivial by coprimality.
+When $p=R=1$ the two zeros are individually fixed by odd order,
+with the same conclusion.
+Thus $F_c=K_0(w)$ for the nonidentity choice.
+For any other class sharing the triple image the degree of
+$A_0$ on the parameter line is the same, so the same function
+field equality holds there and the identification is M\"obius.
+It preserves the two poles of $L$ by $A_0$. Composing with
+translation reduces to a scaling. If $p\ne R$ matching the
+two zero groups gives the same label modulo $\mu_R$.
+If $p=R=1$ the two zeros determine the label up to inversion.
+The exceptional derivative case was already separated in
+Section~\ref{sec:large}. This proves the required character
+separation in every case considered.
+
+\subsection{A constant image coordinate at \texorpdfstring{$(a,b,h)=(9,3,8)$}{9, 3, 8}}
+
+If $\delta=0$ and $g=1$ then $p=1$ and $R^2=J+1$.
+Since $J$ is a power of two at least eight, factoring
+$(R-1)(R+1)$ gives $R=3,J=8$, hence $a=9,b=3$.
+Here $B_0=0$ and $\cc_1$ misses the generic level.
+Use $\cc_0$ instead, with $u=w^3$, $v=w^{-8}$.
+Take $f=\Delta x/(x+1)$ as local coordinate and write
+$l=\Delta z/(z+1)$. On the level of $A$ the first two
+coefficients of $l$ at $f^J,f^{J+1}$ are
+\[
+ l_J=\frac{1+u^{1-J}}{1+u/v},\qquad
+ l_{J+1}=\frac{(1+u)(1+u^J/v)}{u^J(1+u/v)^2}.
+\]
+Indeed the second is
+$(1+u^{-J}+(1+1/v)l_J)/(1+u/v)$ by expansion.
+Dividing $B$ by $(x+1)^{Jb}(z+1)^a$ and using $Y_0=1$
+gives the two coefficients
+\[
+ b_J=1+u^{-J}+(1+1/v)l_J
+     =\frac{(1+u)(1+u^J/v)}{u^J(1+u/v)},\qquad
+ b_{J+1}=b_J\,\frac{1+1/v}{1+u/v}.
+\]
+Thus~\eqref{eq:local} holds, with
+\[
+ \mathcal E=(1+u)^{-24}(1+v)^{-9}b_J
+             \left(\frac{1+u/v}{1+1/v}\right)^8.
+\]
+On $S=w+1/w$ the function $L^{1/J}=(1+w^3)(1+1/w)^3$
+has degree three. The invariant $\mathcal E$ is also in
+$K_0(S)$ by translation and it does not lie in $K_0(L^{1/J})$.
+Indeed at $w=1$ and at a nontrivial cube root the orders
+of $L^{1/J}$ are $4,1$, whereas those of $\mathcal E$ are
+$-120,-23$ respectively. At one the factor $1+u^J/v$
+has order $32$, giving these orders directly.
+The prime degree therefore gives the full inversion field.
+These two functions separate the generic points up to translation
+and equality of $A_0$ determines $L^{1/J}$ on geometric points.
+This gives the character required in Lemma~\ref{lem:criterion}.

@@ -1,0 +1,109 @@
+\section{At infinity}
+
+We recall the remaining charts of~\cite[Section~5]{flips}.
+Write $Z_i=1/x_i$ and $s_i=\nu(Z_i)$,
+$s_\ell=q s_0$.
+In reverse order there is one infinity chart if
+$qA^\ell>(B+1)^\ell$ and none otherwise.
+It has $s_{i+1}=\theta s_i>0$.
+In forward order put $C=A-1$ and $\alpha=C/B$.
+There is one chart per choice of $j\ge1$ increases
+among the $\ell$ cyclic steps with $I_j=1$, of degree
+$C^j-qB^j$. Each has positive orders given by
+\[
+ s_{i+1}=\alpha s_i-w_i/B>s_i
+        \quad\text{at increases},\qquad
+ s_{i+1}=s_i\quad\text{at ties}.
+\]
+For instance, if $i_0,i_1,\ldots$ are the increases at
+or after $i$ repeated periodically, extending
+$w_{i+\ell}=q w_i$, then
+$s_i=B^{-1}\sum_{r\ge0}\alpha^{-r-1}w_{i_r}$.
+The charts together with the binary ones exhaust the
+degree.
+
+Put $\kappa=2^{v_2(a-1)}\ge4$.
+Call a step low when $s_{i+1}<\kappa s_i$ and high
+when $s_{i+1}>\kappa s_i$.
+Equality cannot occur in reverse since $\theta$ is irrational.
+Forward it can occur only in a chart with a single
+increase and $q=\kappa$. Indeed for two or more increases
+the expression for $s_i$ is a positive rational
+combination of the distinct weights at the increases,
+after summing the geometric series. Equality at an
+increase would give $(C-\kappa B)s_i=w_i$.
+For a single increase its ratio is $q$.
+
+\begin{lemma}\label{bounded}
+Exclude the equality case. Group solutions in an infinity
+chart together when every coordinate difference has
+nonnegative valuation. Each such class has
+\[
+ \begin{cases}
+ q &\text{if all steps are low},\\
+ \kappa^h &\text{if there are $h>0$ high steps}
+ \end{cases}
+\]
+ordered solutions, and half as many letters.
+If the class has more than four solutions it contributes
+even internal sign both to the chosen permutation and
+to any automorphism over $E$.
+\end{lemma}
+
+\begin{proof}
+Use bounded increments $b_i'$ of $x_i$,
+with $b_\ell'=(b_0')^q$.
+For the calculation on one edge abbreviate
+$X=Z_i,Y=Z_{i+1}$ and $d=b_i',d'=b_{i+1}'$.
+After division by $x_i^a x_{i+1}^b$ the difference is
+\begin{equation}\label{diff}
+ \sum_{\substack{r,s\ge0\\r+s>0}}\binom ar\binom bs X^rY^s
+  \left(d^r(d')^s+(d+1)^r(d'+1)^s+1\right).
+\end{equation}
+The constant and linear terms in $X,Y$ vanish.
+Pure powers with index a positive power of two
+vanish as well. The first possible pure $X$ term
+has index $\kappa+1$ and its coefficient is
+$d^\kappa+d$, since $a\equiv1+\kappa\bmod2\kappa$.
+This works also for negative exponents by the
+formal binomial series. The first mixed term is
+$XY(d+d')$. Pure $Y$ terms start at degree at least
+three.
+
+Divide by $XY$ at a low step and by $X^{\kappa+1}$
+at a high step. Thus the residue equations are
+$\bar d'=\bar d$ at low steps and
+$\bar d^\kappa=\bar d$ at high steps. They are
+simple since the Jacobian is upper triangular
+with diagonal one, using the wrap at the last step.
+The convergent series in the increments are restricted
+power series, so all roots lift uniquely by Hensel's
+lemma. This applies over a finite complete extension
+containing the initial solution and the scalars needed
+for division. It also gives uniqueness after further
+finite extension.
+
+With all steps low the residues are constant in
+$\F_q$. With high steps they are arbitrary in
+$\F_\kappa$ at the high inputs and determined backwards
+across the low steps, using the $q$th power at the wrap.
+These are affine labels since changing origins adds
+the difference of the origins. Translation adds the
+all-one vector, giving the quotient labels on letters.
+Both $\varphi$ and $\rho$ act by affine bijections
+over $\F_2$, by squaring or rotating with wrap
+on the residue vectors. Automorphisms over $E$ do
+so as well. For the asserted signs only a class of
+eight solutions requires comment. It has labels
+$\F_8$ before the quotient, since $\kappa\ge4$.
+The linear part is a field automorphism, hence of
+odd order also modulo $\F_2$, and translations are
+even there.
+\end{proof}
+
+Thus outside the equality case only two types of
+infinity chart can affect the sign. At $q=4$ all
+steps must be low, since the product of their ratios
+is four. At $q\ge8$ the only remaining type has
+$\kappa=4$ and one high step, necessarily in forward
+order.

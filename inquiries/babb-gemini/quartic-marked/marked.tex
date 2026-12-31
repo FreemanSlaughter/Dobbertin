@@ -1,0 +1,585 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A cut adapted to three powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A cut adapted to three powers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+
+\newcommand{\MV}{\operatorname{MV}}
+\begin{document}
+{\huge\bfseries\color{ink} A cut adapted to three powers\par}
+\vspace{5pt}
+{\large\color{teal} Base change, the boundary at infinity and two prime degrees\par}
+\vspace{8pt}
+
+A generic line in a characteristic-two plane can serve as
+one coefficient of a sum of three powers. We keep that same
+line as coefficient in characteristic zero. It is then an
+exceptional choice of cut. To bound cohomology with it we
+resolve the specialization along the cut and check its
+interaction with the line at infinity.
+
+\section{An individual criterion}
+
+For $S\subset\Z/n$ of size four write $d_S=\sum_{u\in S}2^u$
+using representatives between $0$ and $n-1$. Call $S$ APN
+if $x^{d_S}$ is almost perfect nonlinear on $\F_{2^n}$.
+Equivalently $x^{d_S}+(1+x)^{d_S}$ must be injective on the
+unordered pairs $\{x,x+1\}$, by scaling the input difference.
+
+Suppose $S$ is a translate of $U/e$ modulo $n$, where
+\[
+ 2\le e<n,\quad U=\{0,a,b,s\},\quad 0<a<b<s,\quad
+ \gcd(e,n)=\gcd(e,a,b,s)=1.
+\]
+Assume that the residues of $U$ modulo $e$ are distinct.
+In $\Z[z_0,\ldots,z_{e-1}]/(z_0^3,\ldots,z_{e-1}^3)$
+take subscripts modulo $e$. For $0\le i<e$ write
+$w_{iu}=2^{\lfloor(i+u)/e\rfloor}$ and take $h_i$ any
+positive divisor of $w_{ia}$. Put
+\begin{equation}\label{model}
+\begin{aligned}
+ V_i &= \sum_{u\in U\setminus\{0\}}(w_{iu}/h_i)z_{i+u},
+ & W_i &= z_i+h_iV_i,\\
+ T_i &= (1-z_i)(1-V_i)-1,
+ & A_i &= \frac{W_i(1+T_i-2V_i)+W_i^2-T_iV_i^2}
+                    {(1+T_i)(1-V_i)^2}.
+\end{aligned}
+\end{equation}
+
+\begin{theorem}\label{main}
+If
+\[
+                B^2<2^n,\qquad
+ B=[z_0^2\cdots z_{e-1}^2]\prod_{i=0}^{e-1}(1-z_i)A_i ,
+\]
+then $S$ is not APN.
+\end{theorem}
+
+\begin{corollary}\label{exception}
+The support $-\{0,15,408,526\}$ modulo $1367$ and the support
+$\{0,13,264,420\}$ modulo $1291$ both fail to be APN.
+\end{corollary}
+
+\section{Choosing the line before lifting}
+
+Work on the standard affine chart of $\mathcal X=(\PP^2)^e$,
+with coordinates $x_i,y_i$, and set
+$P_i=(x_i,y_i,1+x_i+y_i,1)$ in characteristic two. Extend by
+$P_{i+e}=P_i^2$ componentwise and let $D$ shift the list left
+by one, appending the square of its initial block.
+Take the scheme $Y$ with rows
+\[
+                    \sum_{c=1}^4\prod_{u\in U}P_{i+u,c}=0 .
+\]
+We recall the conclusions of~\cite[Section 2]{arr}.
+This is an affine complete intersection of pure dimension $e$
+with at least four geometric components fixed by $D^n$.
+If $S$ is APN, the $D^n$-fixed points in $Y$ are exactly
+the three pairings, numbering $3\cdot2^n-2$.
+For a cut by one independent generic line in each plane,
+write $j$ for the open immersion removing the lines and set
+\[
+                M_\Lambda(Y)=R\Gamma_c(Y,Rj_*\Lambda)
+\]
+over the geometric generic field of the lines. With $c_n$
+the number of fixed components, the cyclic trace comparison
+of~\cite[Lemmas 2--4]{cycle} gives
+\begin{equation}\label{trace}
+ |\#\Fix(D^n\mid Y)-c_n2^n|
+                 \le 2^{n/2}\dim H^e M_\Lambda(Y),
+ \qquad \Lambda=\F_\lambda
+\end{equation}
+for an odd prime $\lambda$. Here the comparison uses rational
+coefficients first, and the dimension agrees with that for
+torsion coefficients by the Kummer and concentration argument
+of~\cite[Section 2]{boxes}.
+
+We first deform the rows in characteristic two. Let
+$A_i',B_i',C_i'$ be independent generic forms in the full
+multihomogeneous spaces of class $V_i$ on $\mathcal X$,
+using $z_j$ also for the hyperplane classes. On the affine
+chart the new rows are
+\begin{equation}\label{forms}
+                 x_i(A_i')^{h_i}+y_i(B_i')^{h_i}
+                               +(C_i')^{h_i}=0 .
+\end{equation}
+The original rows have this form with special coefficients.
+Indeed, writing
+$Q_c=\prod_{u\ne0} P_{(i+u)\bmod e,c}^{w_{iu}/h_i}$
+for the three later slots in one row, take
+$Q_1+Q_3,Q_2+Q_3,1+Q_3$ as its three forms.
+
+With independent generic cuts, the degree $e$ dimension
+in~\eqref{trace} is bounded above by that on~\eqref{forms}.
+Use affine linear interpolation of every form coefficient
+from the special value to an independent parameter. Apply the
+one-parameter comparison of~\cite[proof of Lemma 5]{cycle}
+to the ordinary direct image across generic cuts. The total
+space uses $e$ equations in dimension $2e+1$, so the shifted
+constant sheaf satisfies perverse cosupport, preserved by the
+affine open direct image. Restriction across the cuts commutes
+with passage to both fibers by the universal change of
+cut coefficients in that proof. At a generic parameter the
+interpolated coefficients remain independent.
+
+In this new characteristic-two system perform a generic
+affine change of coordinates in each plane taking the chosen
+line to $x_i=0$. The other coordinates may be completed over
+the field of the line parameters. The substitutions act
+invertibly on the full multihomogeneous spaces, and any
+invertible change of basis of $x_i,y_i,1$ can be absorbed
+into the three forms using $h_i$th roots of the matrix entries.
+This uses additivity of the $h_i$th power. The resulting
+coefficients are still independent over the extended field.
+We have reduced the desired estimate to~\eqref{forms}
+with the cut fixed at $x_i=0$ in each block.
+
+From now on use precisely this cut in both characteristics,
+writing $M_\Lambda$ also for the resulting complex.
+The next two sections justify the comparison with the
+characteristic-zero family having independent form coefficients.
+
+
+\section{Specialization along the chosen line}
+
+\begin{lemma}\label{cross}
+Over the integers localized at two, take an affine scheme
+\[
+       \mathcal T_h=\{x A^h+y B^h+C^h=0\}
+                    \subset \A^2_{x,y}\times\A^3_{A,B,C},
+       \qquad h\ge1 .
+\]
+For the ordinary derived direct image of $\Lambda$ from $x\ne0$,
+base change to the special fiber is an isomorphism. The same
+holds on finite products of these models with the intersection
+of the corresponding opens.
+\end{lemma}
+\begin{proof}
+We use two reductions. First, a smooth scheme with open
+obtained by removing a relative simple normal crossings
+divisor has this property. Relative purity for the smooth
+pairs at each intersection and Mayer--Vietoris for supports
+give it by localization, as in~\cite[Lemma 2]{boxes}.
+
+Second, suppose $f:\widetilde X\to X$ is proper and an
+isomorphism outside a closed $Z\subset X$. If the property
+holds on $\widetilde X,Z,f^{-1}Z$ for the pulled-back
+opens, it holds on $X$. Indeed on the given open there is
+an exact triangle
+\[
+ \Lambda \longrightarrow R f_*\Lambda_{\widetilde X}
+           \oplus\Lambda_Z\longrightarrow
+           R f_*\Lambda_{f^{-1}Z}\longrightarrow ,
+\]
+with restriction to the open implicit throughout and closed
+direct images understood. It follows by proper base change
+on stalks, taking the difference in the second arrow.
+After applying ordinary direct image to $X$, use proper
+base change again for restriction to the special fiber,
+comparing with the same triangle there. This also covers
+a modification which is an isomorphism on the open with
+$Z$ disjoint from it.
+
+Use the center $A=B=C=0$, an affine plane with a coordinate
+line cut. For the proper modification take the total space
+of the tautological line bundle over
+\[
+ \mathcal W_h=\{x A^h+y B^h+C^h=0\}
+            \subset\A^2_{x,y}\times\PP^2_{[A:B:C]}.
+\]
+The map records the vector on that line and is the projection
+of the closed incidence with its direction. The preimage
+of the center is $\mathcal W_h$ itself. The charts $A=1,B=1$
+cover $\mathcal W_h$. At $B=1$ eliminate $y$, giving a
+coordinate cut. At $A=1$ eliminate $x$. The deleted divisor
+is
+\[
+                            yB^h+C^h=0.
+\]
+Blow up $B=C=0$ within this chart. On the two charts the
+pullback has equations
+\[
+              B^h(y+v^h)=0,\qquad C^h(y w^h+1)=0
+              \quad(v=C/B,\ w=B/C).
+\]
+In each case the reduced boundary is relative normal
+crossings. In the second chart $w$ is invertible on the
+strict transform. This proves the claim on $\mathcal W_h$
+and on its line bundle by the two reductions.
+
+For a product, apply these reductions one factor at a time,
+taking the product with all remaining factors in the proper
+maps and the centers. After local trivializations of the
+line bundles and the indicated blowups, each resulting
+product is smooth with relative normal crossings in
+independent coordinates. This proves the product assertion.
+\end{proof}
+
+\begin{lemma}\label{lift}
+For the fixed cuts $x_i=0$, the degree $e$ dimension for
+the generic equations~\eqref{forms} in characteristic two
+is bounded above by the degree $e$ dimension for the generic
+equations of the same form in characteristic zero.
+\end{lemma}
+\begin{proof}
+Use independent coefficient indeterminates $\mathbf t$ over
+the integers and the strict henselization of
+$\Z[\mathbf t]_{(2)}$ at a geometric generic point of the
+special fiber. It gives the two desired geometric fibers.
+In each characteristic the affine intersection is empty or
+pure of dimension $e$. Indeed, over any point of the affine
+chart the rows impose nonconstant polynomial equations in
+disjoint blocks of coefficients, so the incidence dimension
+bound and the height theorem apply. Regularity of the sequence
+modulo two, adjoining the uniformizer and then permuting
+the sequence give flatness and the complete intersection
+property on the trait, as in~\cite[Lemma 2]{boxes}.
+
+To check restriction of the ordinary direct image across the
+cuts, first keep all coefficients free over $\Z_{(2)}$. Replace
+the affine constant coefficient of each of $A_i',B_i',C_i'$
+by the corresponding value of the form. This is an invertible
+coordinate change over the chart. The resulting scheme is
+a product of the models in Lemma~\ref{cross} with an affine
+space. Thus we have the required base change over two.
+Localization and strict henselization in the coefficient
+space preserve this comparison by the strict local
+description of ordinary direct image, exactly as
+in~\cite[Lemma 2]{boxes}. Geometric generic restriction uses
+localization, separable base change and invariance under
+purely inseparable extensions.
+
+Consequently the trait specialization argument there applies
+to these cuts. For the affine projection $\pi$ to the trait
+and the open immersion $J$ from the cut complement, the complex
+$R\pi_!RJ_*\Lambda[e+1]$ satisfies perverse cosupport.
+Its special degree $-1$ injects into the inertia invariants
+in generic degree $-1$, giving the assertion.
+\end{proof}
+
+
+\section{The intersection with infinity}
+
+In characteristic zero let $\bar Y$ be the projective scheme
+defined by homogenizing~\eqref{forms} with degree $W_i$ in
+each row. Write $Y'$ for its affine part and $Y'_\circ$ for
+the complement there of the chosen cuts. Use homogeneous
+coordinates $[X_i:Y_i:Z_i]$ and the diagram
+\[
+\begin{array}{ccc}
+Y'_\circ &\xrightarrow{j}& Y'\\
+\downarrow a &&\downarrow b\\
+\bar Y\cap\{\prod X_i\ne0\}&\xrightarrow{v}&\bar Y .
+\end{array}
+\]
+\begin{lemma}\label{exchange}
+For the independent generic form coefficients one has
+\[
+                   b_!Rj_*\Lambda\simeq Rv_*a_!\Lambda .
+\]
+\end{lemma}
+\begin{proof}
+Work universally with all form coefficients over $\mathbb C$.
+On any product of projective charts trivialize the line bundles
+by the nonvanishing coordinates. Replace one coefficient of
+each form by its value in this trivialization, using the
+monomial identically one there. Thus, up to free parameters,
+the universal scheme and opens are products of the models
+\[
+        X A^h+Y B^h+Z C^h=0,\qquad [X:Y:Z]\in\PP^2 ,
+\]
+with cuts $X=0$ and infinity $Z=0$.
+It suffices to prove exchange in one model by the product
+formula for the direct images over a field. The result then
+passes to the geometric generic coefficients by generic base
+change. For the complex calculation below use the comparison of
+constructible cohomology with its analytic counterpart.
+
+Exchange is automatic off $X=Z=0$. There $Y=1$ is a chart,
+and writing $x=X/Y,\ z=Z/Y$ the scheme becomes
+\[
+               x A^h+B^h+z C^h=0.
+\]
+At a point $x=z=B=0$ we need the stalk of $Rv_*a_!\Lambda$
+to vanish. By the triangle for the closed subset $z=0$
+in $x\ne0$, this says that restriction of the local ordinary
+cohomology of $x\ne0$ to its section $z=0$ is an isomorphism.
+
+If $C\ne0$, solve for $z$. For $A\ne0$ one may take $B/A$
+as a coordinate. On the section $z=0$ we have $x=-(B/A)^h$,
+so the comparison is the power map on punctured discs,
+up to contractible factors and a sign. It is an isomorphism
+on cohomology since $h$ is a power of two and $\lambda$ is odd.
+At $A=0$, simultaneous radial contraction of $A,B$ fixes $x,C$
+and respects both the ambient neighborhood and its section.
+The two retract to the same space.
+
+At $A=C=0$ contract $A,B,C$ together, leaving $x,z$ fixed.
+Again the comparison is an isomorphism, now by restriction
+from a disc in $z$ to its center.
+
+Finally take $C=0$ and $A\ne0$ at the point. Solve for $x$.
+Apart from the free parameter $A$ the local comparison is
+that for
+\[
+              B^h+z C^h\ne0\qquad\text{and}\qquad z=0
+\]
+at the origin. The weights $2,1,h$ on $B,C,z$, respectively,
+make the inequality homogeneous. Positive radial dilation
+therefore identifies this local comparison with the global
+one. More explicitly, a weighted polydisc is given by
+$\max(|B|^{1/2},|C|,|z|^{1/h})<r$. On the punctured cone
+this maximum splits off a positive real radius, before
+and after restriction to $z=0$.
+
+Project to $[B:C]$ and $z$. The space is the tautological
+line with zero section removed over
+\[
+        (\PP^1\times\A^1)\setminus
+                    \{z=-(B/C)^h,\ C\ne0\}.
+\]
+The removed divisor is a smooth closed affine line. Its
+Gysin map in degree two has multiplier $h$ by its degree
+on a projective fiber. The cohomology of the displayed base
+is therefore just $\Lambda$ in degree zero by localization.
+The base at $z=0$ is an affine line, so restriction is an
+isomorphism. The same holds on the two punctured line
+bundles by their Gysin sequences. This completes the local
+comparison in every case.
+\end{proof}
+
+\begin{corollary}\label{Euler}
+In characteristic zero with generic form coefficients,
+\[
+               \dim H^e M_\Lambda(Y')
+                        =(-1)^e\chi_c(Y'_\circ,\Lambda).
+\]
+\end{corollary}
+\begin{proof}
+The affine complete intersection gives a perverse shifted
+constant sheaf, also after restriction to the open.
+All four open immersions in the diagram are affine.
+By Artin vanishing and perverse exactness for affine open
+immersions, compact support on $Y'$ gives vanishing below
+degree $e$. Lemma~\ref{exchange} and properness give ordinary
+cohomology of $a_!\Lambda$ on the lower left chart, which
+is affine, giving vanishing above $e$.
+By comparison over $\mathbb C$, compact and ordinary
+Euler characteristics agree for algebraically constructible
+complexes~\cite[(3)]{maxim}. Thus
+\[
+ \chi_c(Y',Rj_*\Lambda)=\chi(Y',Rj_*\Lambda)
+                  =\chi(Y'_\circ,\Lambda)=\chi_c(Y'_\circ,\Lambda).
+\]
+The Euler characteristic is independent of this coefficient
+field by triangulation.
+\end{proof}
+
+
+\section{The new coefficient}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Use the signed Euler characteristic calculation
+of~\cite[Section 3]{arr}. Here we have three coordinate
+lines in each plane. Two of these lines, $X_i=0$ and $Z_i=0$,
+are removed. The third, $Y_i=0$, may be present in a stratum.
+The lines are in normal crossings position and the other
+divisors, the zero sets of $A_i',B_i',C_i'$, come from
+independent base point free systems. Independent generic
+scalars in front of the three row terms may be used as
+in~\cite{arr}, since they absorb into the generic forms
+over an algebraically closed field. More explicitly, start
+with the independent forms and scalars. Multiplying each
+form by a root of the corresponding scalar preserves genericity.
+
+Stratify by precisely which of the third lines and form
+divisors vanish. Only terms whose two factors survive are
+active. If $k$ terms survive in a row with $k\ge2$, the
+contribution from the new equation in the signed Euler
+calculation is $\sum_{m=1}^{k-1} W_i^m$. This follows from
+the stratum lemma in~\cite{arr}. The simultaneous resolution
+there applies because the active terms are monomials in the
+boundary divisors, each term using its own factors, and a
+common base locus for a collection of rows still has
+codimension at least the total number of their active terms.
+A single surviving term makes the section empty. An omitted
+row gives factor $-1$.
+
+After substituting $z_i\mapsto -z_i$ as there, the tangent
+bundle and two removed lines contribute a net $1-z_i$.
+The remaining divisors contribute the denominator
+$(1-z_i)(1-V_i)^3$ per row, whether set to zero or removed.
+For the three terms in~\eqref{forms} the sums of the choices
+making them inactive are respectively
+\[
+                        -V_i,\quad T_i,\quad -V_i .
+\]
+The first and third coefficients cannot vanish on the open.
+With three, two, one and zero surviving terms this gives
+numerators $W_i+W_i^2$, $W_i(T_i-2V_i)$, $0$ and
+$-V_i^2 T_i$, respectively. This proves
+$(-1)^e\chi_c(Y'_\circ)=B$.
+Corollary~\ref{Euler}, Lemma~\ref{lift} and~\eqref{trace}
+now exclude the APN count if $B^2<2^n$.
+\end{proof}
+
+
+\section{Two certificates on cycles}
+
+The chosen compressions and the three edge lengths for each
+are given below. Use $h_i=w_{ia}$ throughout.
+\[
+\begin{array}{rrrrrr}
+\toprule
+ n&e&(s,b,a,0)&d&f&g\\
+\midrule
+1367&104&(193,169,138,0)&24&55&89\\
+1291&108&(175,113,110,0)&62&65&67\\
+\bottomrule
+\end{array}
+\]
+Multiplying the indicated supports by $e$ gives the displayed
+slots after adding $193$ in the first case and zero in the
+second. The lengths $d,f,g$ are respectively $s-b,s-a,s$
+reduced modulo $e$.
+
+We use a finite sum over a graph with one vertex for each
+row $i$. The central variable of that row is $z_{i+s}$.
+The other slots send exponents to the central variables
+of rows $i-d,i-f,i-g$, respectively. Every directed edge
+has a state $0,1,2$. For incoming indices $(l,x,y)$ and
+outgoing indices $(m,u,v)$ in that order of lengths put
+\[
+ T_i(l,x,y;m,u,v)
+         =a_i(k,m,u,v)-a_i(k-1,m,u,v),\qquad k=2-l-x-y.
+\]
+Here $a_i$ is the coefficient of $A_i$ in slot order
+$(s,b,a,0)$, taken as zero for any index outside $\{0,1,2\}$.
+Then $B$ is exactly the sum of products of the entries $T_i$
+over all states, since the subtraction inserts the factor
+$1-z_{i+s}$.
+
+Group the vertices into the directed cycles of step $-d$,
+the residue classes modulo $\gcd(e,d)$. The $-f,-g$ edges
+go between different groups. On each such edge use the
+$3\times3$ integer matrix $G$ in \path{edges.csv} for its
+starting vertex $i$ and slot $a,0$, respectively. Multiply the
+column of entries at the outgoing index by $G$ and that
+at the incoming index by $\operatorname{adj}(G)^{\mathsf t}$.
+These operations are separate in each index.
+
+In the case $n=1291$ take one additional step. For
+$i=0,2,\ldots,14$ combine the two external edges of length $f$
+from $i$ and $i-d$ into one index with nine states in
+lexicographic order. Their receiving ends are also consecutive
+on the other cycle. In both cycles the eight pairs are
+vertex-disjoint. Use the single $9\times9$ matrix in
+\path{pair.csv} on each combined outgoing index, and its
+transposed adjugate on the combined incoming index.
+
+For a group $H$ contract its internal cycle, meaning that
+one sums the product of its transformed entries over the
+states of the $-d$ edges. Let $N_H$ be the sum of squares
+of this array over the remaining indices. Then
+\begin{equation}\label{norm}
+                  B^2\prod_G(\det G)^2\ \le\ \prod_H N_H ,
+\end{equation}
+using every matrix once for each application including
+the additional step. Indeed each pair of changes on the
+ends of an edge multiplies the total sum by its determinant.
+This remains true on the combined index. Every free index is
+shared by exactly two different groups, so repeated
+Cauchy--Schwarz gives~\eqref{norm}.
+
+For clarity we specify the norm computation. Once the
+three-state matrices have been applied, fix the four external
+indices at a vertex and call the remaining $3\times3$ matrix
+$M_i$, with incoming index first. At a vertex outside the
+additional pairs, form the $9\times9$ matrix
+$\sum M_i\otimes M_i$, summing over those four indices.
+At the first site $i$ of a pair, define
+\[
+          D_i(r,s)=\sum M_i(r)\otimes M_i(s)
+\]
+by summing over the other three external indices, with the
+paired index set respectively to $r,s$. Do likewise at
+$i-d$. If the matrix acting at this end of the pair is $K$,
+use the product for the two vertices
+\[
+ \sum_{r,s,t,u=0}^2
+       (K^{\mathsf t}K)_{(r,t),(s,u)}
+                       D_i(r,s)D_{i-d}(t,u).
+\]
+Multiply these single and double transfers in cycle order and
+take the trace. Expanding the two copies of the internal cycle
+shows that the result is $N_H$.
+
+The standard-library script \path{verify.py} expands the
+numerator in~\eqref{model} as a bivariate polynomial in
+$V_i,z_i$, multiplies by $(1-z_i)^{-1}(1-V_i)^{-3}$ and
+then uses the multinomial theorem. It checks every matrix by
+exact multiplication. The two integer results are
+\[
+  \left\lfloor
+    \frac{10^6\,2^n\prod_G(\det G)^2}{\prod_H N_H}
+  \right\rfloor
+       =\begin{cases}
+          25\,378\,025&n=1367,\\
+           1\,009\,951&n=1291.
+         \end{cases}
+\]
+
+\begin{proof}[Proof of Corollary~\ref{exception}]
+Each comparison implies $B^2<2^n$ by~\eqref{norm}.
+Theorem~\ref{main} gives both exclusions.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{arr}
+\emph{Three linear forms in each row},
+\path{quartic-arrangement/arrangement.tex}.
+\bibitem{cycle}
+\emph{A cyclic trace bound for weight four},
+\path{quartic-cycle-bound/cycle.tex}.
+\bibitem{boxes}
+\emph{Separate monomials in a cyclic trace bound},
+\path{quartic-zonotope/boxes.tex}.
+\bibitem{maxim}
+L.~G. Maxim and J.~Sch\"urmann,
+\href{https://people.math.wisc.edu/~lmaxim/handbook.pdf}
+{\emph{Constructible sheaf complexes in complex geometry and applications}},
+equation (3) and Example 4.37.
+\end{thebibliography}
+\end{document}

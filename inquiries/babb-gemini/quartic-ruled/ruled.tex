@@ -1,0 +1,825 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={A single cut and a ruled surface}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}A single cut and a ruled surface}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathcal D}
+\newcommand{\J}{\mathcal J}
+\newcommand{\E}{\mathcal E}
+
+\newcommand{\MV}{\operatorname{MV}}
+\begin{document}
+{\huge\bfseries\color{ink} A single cut and a ruled surface\par}
+\vspace{5pt}
+{\large\color{teal} A sharper estimate for equations with inseparable coefficients\par}
+\vspace{8pt}
+
+A generic line in each affine plane gives a concentrated
+cohomology group for cyclic trace estimates. We bound its
+dimension by pulling back through odd powers in just one
+coordinate of each plane. Projection along the other
+coordinates is semismall after a first deformation.
+To compactify the pullback, we replace each plane by a
+ruled surface. The section at infinity contributes an
+extra conormal component with multiplicity one.
+
+\newcommand{\CC}{\operatorname{CC}}
+\newcommand{\SSup}{\operatorname{SS}}
+\newcommand{\Seg}{\operatorname{Seg}}
+\newcommand{\pp}{\overline{\mathbb Q}_\lambda}
+\newcommand{\Torus}{\mathbb G_m}
+\newcommand{\OO}{\mathcal O}
+
+\section{The bound}
+
+Work geometrically in characteristic two. Use an odd
+coefficient prime $\lambda$. As in~\cite{depth}, let
+$Y\subset(\A^2)^e$ be pure of dimension $e$, defined by
+\begin{equation}\label{rows}
+               x_i A_i^{h_i}+B_i^{h_i}+y_i C_i^{h_i}=0
+                                    \qquad(0\le i<e)
+\end{equation}
+with powers $h_i$ of two, possibly one. All three
+polynomials in row $i$ have degree at most $v_{ij}$
+in $(x_j,y_j)$, for each $j$, including $j=i$.
+Over the geometric generic field of one independently
+chosen affine line per plane, write $j$ for the open
+immersion into $Y$ from their complement, and put
+\[
+ M(Y)=R\Gamma_c(Y,Rj_*\pp),\qquad
+ V_i=\sum_j v_{ij}z_j,\qquad W_i=z_i+h_i V_i .
+\]
+Coefficient calculations use rational scalars
+with $z_i^3=0$ for each $i$.
+
+\begin{theorem}\label{main}
+The following bound holds.
+\[
+ \dim H^e M(Y)\ \le\
+ [z_0^2\cdots z_{e-1}^2]
+        \prod_{i=0}^{e-1}\left(W_i+\frac{W_i(W_i-z_i)}{1-W_i/h_i}\right).
+\]
+\end{theorem}
+
+\begin{corollary}\label{APN}
+Take $2\le e<n$, $U=\{0,a,b,s\}$ with $0<a<b<s$,
+$\gcd(e,n)=\gcd(e,a,b,s)=1$. Let $S\subset\Z/n$
+of size four be a translate of $U/e$. Put
+\[
+       w_{iu}=2^{\lfloor(i+u)/e\rfloor},\qquad
+       h_i=w_{ia},\qquad W_i=\sum_{u\in U}w_{iu}z_{i+u},
+\]
+reading variable indices modulo $e$. If the coefficient in
+Theorem~\ref{main} is less than $2^{n/2}$, the power
+$x^{d_S}$ with $d_S=\sum_{t\in S}2^t$ is not almost perfect
+nonlinear (APN) on $\F_{2^n}$.
+\end{corollary}
+\begin{proof}
+Use the proof of~\cite[Corollary 2]{depth}.
+The APN condition is injectivity of the derivative at one
+on pairs $\{x,x+1\}$. For $P_i=(x_i,y_i,1+x_i+y_i,1)$
+with $P_{i+e}=P_i^2$ entrywise, take the scheme with rows
+$\sum_{c=1}^4\prod_{u\in U}P_{i+u,c}=0$. It is pure of
+dimension $e$, and the trace argument there requires
+$\dim H^e M(Y)>2^{n/2}$ under APN. These are equations
+of the form~\eqref{rows}, since for
+\[
+ Q_c=\prod_{u\in U\setminus\{0\}}
+                       P_{(i+u)\bmod e,c}^{w_{iu}/h_i}
+\]
+one can take $A_i=Q_1+Q_3$, $B_i=1+Q_3$ and $C_i=Q_2+Q_3$,
+with multidegrees bounded by $V_i=(W_i-z_i)/h_i$.
+\end{proof}
+
+\section{Projecting along the uncut coordinates}
+
+First deform $A_i,B_i,C_i$ to independent generic polynomials
+of the given multidegrees. This can only increase the dimension
+under study. In fact the generic scheme is empty or pure of
+dimension $e$. At a fixed point every equation imposes one
+condition on its own block of coefficients, and the reverse
+dimension bound is the height theorem. Apply the
+one-parameter argument of~\cite[proof of Lemma 5]{cycle},
+interpolating the three polynomials separately in each row.
+The $e$ equations in dimension $2e+1$ give perverse cosupport
+for the constant sheaf shifted by $e+1$, and the ordinary
+direct image across generic cuts preserves this property.
+The universal cut calculation there commutes with restriction
+to either fiber, giving the comparison by affine specialization
+\cite[Lemma 3.1]{WZ}.
+
+Over the field of the cuts change affine coordinates in each
+plane so its chosen line is $x_i=0$. This preserves the generic
+system over the extended coefficient field. Composition
+preserves the multidegree spaces, and the linear combinations
+of the three powered coefficients can be absorbed by an
+invertible matrix of $h_i$th roots, since the power is additive.
+Call the complement of these cuts in the new generic system
+$Y^\circ$. Write $\chi_c$ for Euler characteristic with
+compact supports. The concentration and Kummer calculation
+of~\cite[Lemma 3]{cycle} now give
+\begin{equation}\label{first}
+           \dim H^e M(Y)\le(-1)^e\chi_c(Y^\circ).
+\end{equation}
+
+Put $T=(\Torus)^e$. For any odd integer $N\ge3$, take the
+inverse image $Z$ of $Y^\circ$ in $T\times\A^e$ by
+$(x,y)\mapsto(x^N,y)$. In particular
+\begin{equation}\label{power}
+                       \chi_c(Z)=N^e\chi_c(Y^\circ).
+\end{equation}
+Indeed the direct image of the constant sheaf under this
+cover splits into characters pulled back from $T$.
+Apply the projection formula to projection onto $T$
+and invariance of Euler characteristic under Kummer twists
+\cite[Theorem 2.1 and Proposition 2.2]{GL}.
+
+We now deform $Z$ to a second generic system on $T\times\A^e$,
+denoted $Z'$, with equations
+\begin{equation}\label{second}
+   x_i^N G_{i0}^{h_i}+G_{i1}^{h_i}+y_i G_{i2}^{h_i}=0 .
+\end{equation}
+Use independent generic polynomials $G_{ic}$ spanned by monomials
+$\prod_j x_j^{r_j} y_j^{s_j}$ with
+\[
+             r_j,s_j\ge0,\qquad r_j+Ns_j\le Nv_{ij}+1 .
+\]
+These spaces contain the coefficients of the first system
+after the power substitution. The additional degree one in
+$x_j$ will provide independent first derivatives in the
+directions along the bases of the ruled surfaces.
+
+\begin{lemma}\label{semi}
+Both $Z$ and $Z'$ are empty or pure of dimension $e$.
+For $V=Z,Z'$ projection $\pi:V\to T$ satisfies
+$\dim(V\times_T V)\le e$, and $R\pi_!\pp[e]$ is perverse.
+\end{lemma}
+\begin{proof}
+Purity follows as above, or for $Z$ from the \'etale cover.
+For the dimension estimate consider $(x,y,y')$ differing in
+exactly $k$ coordinates of $y,y'$. This stratum has dimension
+$2e+k$. In a fixed row, evaluation of each coefficient at
+the two points either agrees or has rank two, since the
+spaces contain constants. The three coefficients in the row
+vary independently in the same space. In the rank-two case
+the row gives two independent conditions at the two points.
+In the rank-one case this remains true whenever $y_i\ne y_i'$,
+since the coefficient vectors $(x_i^N,1,y_i)$ and
+$(x_i^N,1,y_i')$ are independent. Powers of two do not change
+the dimensions of these conditions, by the Frobenius map.
+There are thus at least $e+k$ conditions on independent
+coefficient blocks in each family, giving the estimate by
+generic incidence.
+
+Consequently the set of $x$ with $\dim V_x\ge b$ has dimension
+at most $e-2b$ for $b\ge0$. At a point of the support of
+$\mathcal H^r(R\pi_!\pp[e])$ the fiber has
+$2\dim V_x\ge r+e$ by the cohomological dimension bound.
+Thus this support has dimension at most $-r$. This proves
+perverse support. Perverse cosupport follows by affine Artin
+vanishing for $\pi$, since the shifted constant sheaf on
+a pure complete intersection is perverse.
+\end{proof}
+
+\begin{lemma}\label{pass}
+One has $(-1)^e\chi_c(Z)\le(-1)^e\chi_c(Z')$.
+\end{lemma}
+\begin{proof}
+Interpolate the coefficients in~\eqref{second} on a parameter
+line with special fiber $Z$ and geometric generic fiber of
+the indicated generic type. By Lemma~\ref{semi}, apply generic
+vanishing on $T$ to the two perverse direct images.
+As in~\cite[Lemma 3]{depth}, one can choose the same
+finite order tame character on $T$ for both, by the successive
+finite exceptional sets in~\cite[Corollary 2.3.2]{GL}.
+For its pullback, compact cohomology on either fiber
+is then concentrated in degree $e$ by the projection formula.
+The dimension equals the signed untwisted Euler characteristic
+by~\cite[Proposition 2.2]{GL}.
+The twisted sheaf on the total family shifted by $e+1$
+satisfies perverse cosupport by the equation count
+\cite[Lemma 2.1.1]{WZ}. Apply~\cite[Lemma 3.1]{WZ} to its
+affine projection to the parameter line in degree $-1$.
+\end{proof}
+
+\section{The compactification}
+
+Take the ruled surface
+\[
+       X=\PP_{\PP^1}\big(\OO\oplus\OO(-N)\big)
+\]
+of lines. Write $[u:v]$ on the base,
+$f$ for the class of a fiber, $H=c_1(\OO_X(1))$.
+The projections of the tautological line to the two summands
+give coordinates $\sigma,\rho$ of classes $H,H-Nf$.
+In this notation
+\[
+        E=\{\rho=0\},\qquad [E]=H-Nf,\qquad
+        f^2=0,\quad H^2=NHf,\quad\int_X Hf=1.
+\]
+The relative cotangent sequence gives
+$c_1(T^*X)=-2H+(N-2)f$ and $c_2(T^*X)=4Hf$.
+The complement of $E$ and the two fibers above $uv=0$
+is $\Torus\times\A^1$ in coordinates
+$x=u/v,\ y=\sigma/(\rho v^N)$.
+
+On a product of $e$ copies of $X$ write
+\[
+ D_i=\sum_j(v_{ij}H_j+f_j),\qquad U_i=H_i+h_iD_i .
+\]
+Each $G_{ic}$ from~\eqref{second} comes from a generic
+section in class $D_i$, since a monomial $x_j^r y_j^s$
+homogenizes in block $j$ to
+\[
+       u_j^r v_j^{N(v_{ij}-s)+1-r}
+                        \rho_j^{v_{ij}-s}\sigma_j^s .
+\]
+The projective equations are
+\begin{equation}\label{hom}
+  \rho_i u_i^N G_{i0}^{h_i}+\rho_i v_i^N G_{i1}^{h_i}
+                      +\sigma_i G_{i2}^{h_i}=0.
+\end{equation}
+We compute $\chi_c(Z')$ by inclusion-exclusion, restricting
+the $i$th block to any of the following
+\[
+      X,\qquad E,\qquad
+      F\ \text{one of the two fibers above }uv=0,\qquad
+      E\cap F .
+\]
+Write $\mathcal X$ for a product of these choices and
+$d$ for its dimension. In what follows restrict all classes
+to this product when appropriate. Discard coefficient slots
+of~\eqref{hom} with identically vanishing multipliers after
+restriction. Write $\mathcal E$ for the direct sum of
+$\OO(D_i)$ over the remaining slots, and set $r=\operatorname{rank}
+\mathcal E$, $\mathcal V=\operatorname{Tot}\mathcal E$.
+
+On $\mathcal V$ take~\eqref{hom} in the tautological
+coefficients, obtaining the universal intersection $\mathcal H$.
+Locally, in standard trivializations, the equations use disjoint
+sets of base and fiber coordinates for different rows.
+They give $\dim\mathcal H=d+r-e$. With
+$\Lambda=\F_\lambda$ use the constructible complex
+$K=\Lambda_{\mathcal H}[d+r-e]$ extended to $\mathcal V$
+by closed direct image. In Euler characteristic, using
+$\Lambda$ or $\pp$ agrees by the universal coefficient
+sequence and finiteness. We use the characteristic cycle
+of~\cite{SS} with the convention that a closed smooth
+subvariety, carrying the constant sheaf shifted by its
+dimension, gives its conormal with multiplicity one.
+By the exterior product theorem~\cite[Theorem 2.2]{ext}
+we can compute the cycle in the local models of one row.
+
+\section{The characteristic cycle on the ruled surface}
+
+Suppress the row index and write $A,B,C$ for the
+tautological coefficients, with $D$ their common class.
+A covector will be recorded by its components in the
+coordinates on $X$, called horizontal, and those in
+$A,B,C$ called coefficient components. We first describe
+the universal equation on a full $X$ block. When $h=1$
+it is smooth by the coefficient derivatives. Suppose
+$h\ge2$. Put
+\[
+      (P_0,P_1,P_2)=(\rho u^N,\rho v^N,\sigma),\qquad
+      L=u^N A^h+v^N B^h .
+\]
+The row has equation $\rho L+\sigma C^h=0$.
+It is integral. On $\rho v\ne0$ the equation is
+$x^N A^h+B^h+y C^h=0$, irreducible by the nonzero
+derivative in $y$ of the right hand side when solving
+for $B^h$. The analogous chart at $u\ne0$ agrees on
+the overlap. No component lies over $E$, where $C=0$
+is required.
+
+\begin{lemma}\label{cones}
+For $h\ge2$ the row contributes the closure of the
+ordinary conormal over its smooth locus with multiplicity
+one, and the four cones in the following table.
+Each has arbitrary horizontal components and coefficient
+component proportional to $(P_0^{1/h},P_1^{1/h},P_2^{1/h})$,
+including the zero multiple.
+\[
+\begin{array}{llr}
+ \toprule
+ &\text{Support}&\text{Multiplicity}\\
+ \midrule
+ Z_* & A=B=C=0&1\\
+ Z_u & u=B=C=0&N-1\\
+ Z_v & v=A=C=0&N-1\\
+ Z_E & \rho=C=L=0&1\\
+ \bottomrule
+\end{array}
+\]
+These cones and the ordinary one contain the singular
+support.
+\end{lemma}
+\begin{proof}
+The listed supports are exactly the irreducible pieces
+of the singular locus by differentiation in the base
+coordinates. In particular $Z_E$ is irreducible because
+$u^N A^h+v^N B^h$ on the section has no component in
+a single base fiber and is irreducible over the general
+point. Here $N$ is odd and $h$ is a power of two.
+
+On $\rho v\ne0$ use the finite radicial map from
+smooth affine space with coordinates $t,w,A,C$,
+\[
+              x=t^h,\quad y=w^h,\quad B=t^N A+w C .
+\]
+Near $E$ on $\sigma v\ne0$ take $x=u/v,\ R=\rho v^N/\sigma$
+and use the finite radicial map on $t,w,A,B$ given by
+\[
+              x=t^h,\quad R=w^h,\quad C=w(t^N A+B).
+\]
+Both maps have image the row hypersurface and direct
+image of the constant sheaf the constant sheaf there.
+By~\cite[Corollary 2.13]{SS}, covectors in the singular
+support must pull back to zero. The coefficient
+components therefore satisfy the stated proportionality,
+by using the free coefficient variables in these maps.
+The charts interchanging $u,v$ give the remaining points.
+At smooth points use the ordinary conormal, which has
+only horizontal components.
+
+Each listed cone has dimension five in this model with
+two base and three coefficient variables. To see its
+irreducibility replace $x,y$ on $Z_*$ by their $h$th
+roots, extending over $X$ by componentwise $h$th powers
+in base and fiber coordinates. This is the power map
+on the ruled surface, well defined since the transition
+monomials commute with powers. On $Z_u,Z_v$ use the
+power map on the ruling fiber, and on $Z_E$ use the
+identity, since only the last coefficient direction
+remains. Pull back all other variables under these
+covers. The specified covectors form a vector bundle
+of rank three on each covered support. Its image is
+the reduced cone, finite and birational from this
+bundle. Indeed at a generic nonzero coefficient
+component on $Z_*$, one recovers $w$ and $t^N$
+from ratios, hence $t$ from $t^N$ and $t^h$
+by coprimality. On either fiber one recovers its
+root coordinate directly. This proves the assertion
+and leaves only the multiplicities to check.
+
+Use the Milnor formula~\cite[Theorem 4.9]{SS} and proper
+direct image for vanishing cycles. We compare local
+intersection with a test differential downstairs and
+with the zero section on a smooth finite radicial cover,
+as in~\cite[Lemma 4]{depth}. This compares total dimensions
+including the Swan conductors.
+On $Z_*$ at $x=y=1$, take the test function $A+B+C$.
+The differential has intersection length one with the
+listed cone. In the root coordinates the conditions on
+its direction are $t^N=w=1$, both simple at this point.
+These coordinates give a local isomorphism onto the cone
+near this covector by the same inversion as above.
+Its pullback $(1+t^N)A+(1+w)C$ also gives length one.
+No other cone meets this differential locally.
+
+On $Z_u$ take $x=0$, $y=A=1$ and the function
+$B+C+(A+1)^3$. Here $w=1$, $(A+1)^2=0$ give length two
+downstairs. The pullback $t^N A+(1+w)C+(A+1)^3$
+has critical ideal generated locally by
+$t^{N-1},(A+1)^2,w+1,C$, of length $2(N-1)$.
+Again only the desired cone meets the differential.
+Interchanging the two coordinates treats $Z_v$.
+
+At the generic point of $Z_E$ take $x,A$ nonzero.
+Then $x^N A^h+B^h$ can serve as an \'etale coordinate
+$T$ in place of $x$. Up to smooth factors the equation
+is $C^h+RT=0$. Its isolated singular point in these
+three coordinates has the whole cotangent fiber as
+candidate cone. Use $C$ as test function, missing the
+ordinary conormal. The finite radicial parametrization
+$R=t^h,T=w^h,C=tw$ gives length one on the smooth
+cover, as does $dC$ against the fiber downstairs.
+The exterior product theorem restores the smooth
+factors. This proves the last multiplicity.
+\end{proof}
+
+The description on the restricted blocks is simpler.
+On $E$ or $E\cap F$ the reduced equation is $C=0$,
+with ordinary conormal. On $F$ the equation in the
+two remaining coefficient variables $A',C$ is
+$\rho' (A')^h+\sigma C^h=0$, writing $[\rho':\sigma]$
+for the two fiber coordinates. If $h>1$, besides the
+closure of the ordinary conormal it has the cone over
+$A'=C=0$ with arbitrary horizontal component and
+coefficient direction $((\rho')^{1/h},\sigma^{1/h})$.
+Both multiplicities are one. Indeed on the first
+chart $y=\sigma/\rho'$ use the finite radicial map
+$y=w^h,\ A'=w C$. The singular support inclusion
+is as above, and the test $A'+C$ at $y=1$ again has
+length one on both sides. For $h=1$ the hypersurface
+on $F$ is smooth.
+
+These descriptions define the cones globally.
+Ordinary conormals are intrinsic. The additional cones
+use coefficient covectors only for variables vanishing
+on their support, so that changing trivialization
+introduces no horizontal terms. The horizontal directions
+in each case belong to the cotangent bundle of the
+indicated block.
+
+\section{Transversality with derivatives in the base directions}
+
+\begin{lemma}\label{trans}
+For every product $\mathcal X$ of the chosen blocks,
+the generic sections $G_{ic}$ restricted to it give
+a section $\gamma:\mathcal X\to\mathcal V$ properly
+transversal to the singular support of $K$ in the sense
+of~\cite[Definition 6.1]{SS}.
+\end{lemma}
+\begin{proof}
+At a fixed point each coefficient value and its
+derivatives in all available ruling base directions
+vary independently. So do its derivatives along
+every available ruling fiber $j$ with $v_{ij}>0$
+for that coefficient's row $i$. Indeed the homogeneous
+monomials above give constants and affine first powers
+in standard charts. For example at $\sigma\ne0,v\ne0$
+the monomial $\sigma^{v_{ij}-1}\rho v^{N+1}$ for
+$v_{ij}>0$ gives the fiber coordinate $R$ in the
+trivialization $\sigma^{v_{ij}}v$. With $\rho\ne0$
+the term linear in $\sigma$ does the same for $y$.
+The extra base degree one allows variation of $u/v$
+also on $E$. Products of such sections give the
+assertions on all the blocks simultaneously.
+In fiber directions where $v_{ij}=0$ that coefficient
+is independent of the fiber coordinate in these
+trivializations.
+
+Let the parameter space have dimension $b$. Each product
+cone has dimension $d+r$. Imposing equality of the
+section values with the coefficient variables over
+the base point of a covector costs $r$ independent
+conditions. Thus the generic base change of a cone
+has dimension at most $d$, and every nonempty component
+has dimension at least $d$ by the height theorem.
+
+To check transversality, only covectors with nonzero
+coefficient component require attention. Work on the
+finitely many strata specifying exactly which of its
+entries are nonzero. Fix such a choice and consider the
+vanishing of the pulled-back covector. With the values
+fixed, free first derivatives impose one independent
+condition per base direction. They also impose one per
+fiber direction for which some nonzero coefficient
+component uses a row $i$ with $v_{ij}>0$. At every
+remaining fiber $j$, vanishing requires that the
+horizontal covector along that fiber be zero already
+on the cone.
+
+This last requirement costs at least one dimension per
+such fiber \emph{before} restricting the coefficient
+components to the chosen stratum. Indeed on every
+irreducible row cone for $X$ or $F$ the horizontal
+component on the fiber is generically nonzero. On
+the additional cones it is free. On the ordinary
+conormal, the derivative in $y$ is $C^h$, generically
+nonzero, including when $h=1$. The restricted blocks
+$E,E\cap F$ have no such fiber direction. In local
+trivializations each requirement concerns only the
+cone at that block, independently of the others.
+It therefore lowers the dimension bound by one
+even if a further condition on coefficient components
+would itself force this vanishing.
+
+In total, in addition to the $r$ value conditions,
+we have saved at least $d$ dimensions. Projectivizing
+the nonzero covectors gives a bad incidence of dimension
+at most $b-1$. This proves the claim.
+\end{proof}
+
+\section{The row classes and the limit}
+
+We spell out how to compute the Euler characteristic of
+the generic intersection on $\mathcal X$.
+As in~\cite[Section 4]{depth}, for a conical cycle on the
+cotangent bundle use the Segre class
+$\Seg(C)=p_*((1-\xi)^{-1}\cap[\overline C])$.
+Here $p$ projects from the projectivization of the
+cotangent bundle plus a trivial line, $\overline C$
+is closure there and $\xi$ is the dual tautological class.
+Identify Chow groups on $\mathcal V$ with those on
+$\mathcal X$ by the vector bundle pullback, with inverse
+$\gamma^!$. Lemma~\ref{trans}, the characteristic class
+pullback formula~\cite[Proposition 6.8]{SS} and the
+index formula~\cite[Theorem 6.13]{SS} give
+\[
+ (-1)^{d-e}\chi_c(\gamma^{-1}\mathcal H)
+    =\int_{\mathcal X} c(T^*\mathcal X)
+                     \cap\gamma^!\Seg(\CC(K)).
+\]
+The conormal bundle of the section cancels the relative
+cotangent factor, and its codimension sign cancels the
+shift by $-r$ on the pulled-back sheaf.
+
+This integrand is the product of the row factors. For a
+bundle $J$ over a base proper over $\mathcal V$, embedded
+into the pulled-back cotangent bundle and mapping
+birationally onto a cone, the Segre contribution is the
+pushforward of $c(J)^{-1}$ on the base. This follows from
+the projective bundle formula. For a product cone take
+the fiber product of the corresponding bases and the
+direct sum of the bundles. The diagonal intersection
+is Tor-independent as in~\cite[Section 4]{depth}. Locally
+each base modifies only one set of coordinates and all
+other coordinates are free, so identifying the redundant
+coordinates is a regular sequence. Refined pullback and
+proper pushforward then give the product of the classes.
+
+For each block suppress its index once more. Write $R_X$
+for its row factor on $X$, including $c(T^*X)$, and
+$R_F,R_E,R_{E\cap F}$ similarly for restrictions. Then
+\begin{align}
+ R_X={}&U+U^2+\big((N-2)f-2H\big)U \notag\\
+       &+\frac{h^2D^3+2(N-1)hfD^2}{1-U/h}
+                 +\frac{E D(Nf+hD)}{1-D},\label{rx}\\
+ R_F={}&U+\frac{hD^2}{1-U/h},\qquad
+ R_E=\frac{(1-2f)D}{1-D},\qquad
+ R_{E\cap F}=\frac{D}{1-D}.\label{boundary}
+\end{align}
+In~\eqref{rx} use $E=H-Nf$ also for the class of the
+section. In~\eqref{boundary} restrict the classes
+to the indicated subvarieties.
+
+To verify these formulas take first $h>1$.
+The closure of the ordinary conormal on $X$ is horizontal,
+so its projectivization is in the projectivized rank-two
+cotangent bundle of $X$. As in~\cite[Section 4]{depth},
+the pushforwards of $1,\xi$ on the space of directions
+are $U,U^2$, since they agree off the singular locus
+of codimension three in the ambient space.
+The relation $\xi^2+c_1(T^*X)\xi+c_2(T^*X)=0$ shows that
+all higher terms cancel after multiplication by $c(T^*X)$.
+This gives the first line of~\eqref{rx}.
+
+For the first three remaining cones in Lemma~\ref{cones}
+the full horizontal cotangent term cancels. The line
+of coefficient covectors has class $-D-H/h$ on the
+covered support, writing pullbacks implicitly. Indeed
+the three $P_i$ have class $H$, and taking roots on the
+cover gives sections of the root line without simultaneous
+zeros. The covectors in the coefficient directions are
+twisted by $-D$. The degrees of the covers are $h^2,h,h$
+respectively, and the support classes are $D^3,fD^2,fD^2$.
+This proves the first fraction, including the multiplicities
+$N-1$ for the two fiber cases. For the last cone the
+coefficient line has class $-D$, and its support has
+class $E D(Nf+hD)$, giving the second fraction.
+
+On $F$ the same calculation in rank one uses the class
+$U$ for the ordinary term. The additional cone lies on
+a support of class $D^2$ with cover degree $h$ and
+coefficient line class $-D-H/h$. On $E$ or $E\cap F$
+use the reduced smooth equation $C=0$.
+Finally if $h=1$ the smooth row on $X$ or $F$ gives
+$c(T^*X)U/(1-U)$ or $c(T^*F)U/(1-U)$, respectively.
+These agree with the formulas above by the relations
+$H^2=NHf$, $f^2=0$, $EH=0$ on $X$ and $H^2=f=0$ on $F$.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{main}]
+Inclusion-exclusion for the three boundary divisors
+in each block has signs $(-1)^{2e-d}$. On multiplying
+by $(-1)^e$ these give exactly the signs of the
+index formulas. The projection formula lets us perform
+all integrations on the product of full surfaces.
+Hence $(-1)^e\chi_c(Z')$ is the integral of the product
+of row factors
+\begin{align*}
+ R_X+2fR_F+ER_E+2EfR_{E\cap F}
+    ={}& U+U^2+(Nf-2H)U\\
+       &+\frac{h^2D^3+2NhfD^2}{1-U/h}
+          +\frac{E D(1+Nf+hD)}{1-D}.
+\end{align*}
+Here use the indicated expressions for restricted classes
+as lifts before multiplication by the boundary classes.
+
+For the limit introduce $\phi=Nf$ for each block.
+The relations become $H^2=\phi H$ and $\phi^2=0$.
+The integral divided by $N^e$ just extracts the coefficient
+of $\prod_i H_i\phi_i$ in the basis with each exponent at
+most one. In this fixed ring
+\[
+          D_i=\sum_j(v_{ij}H_j+\phi_j/N)
+                            \longrightarrow \sum_j v_{ij}H_j.
+\]
+Every denominator has invertible constant term, so the limit
+holds coefficientwise. In the limit $\phi_i$ occurs only
+in its own row. To extract the normalized integral, one may
+therefore replace in that row
+\[
+               1,H,\phi,H\phi
+              \quad\longmapsto\quad 1,z,z,z^2
+\]
+after first reducing by the relations. Indeed this linear
+map commutes with multiplication by $H$ on turning $H$
+into $z$ with $z^3=0$, which is the only variable of
+that block appearing in the other factors.
+In particular $E=H-\phi$ maps to zero and $E\phi$ to $z^2$.
+
+Write $V,W$ for the resulting $D,U$. The row becomes
+\[
+ W+W^2-zW+\frac{h^2V^3+2hzV^2}{1-W/h}
+       +\frac{z^2V}{1-V}
+   = W+\frac{W(W-z)}{1-W/h},
+\]
+using $W=z+hV$ and $z^3=0$. Equations~\eqref{first}
+and~\eqref{power} and Lemma~\ref{pass} bound the original
+dimension by these normalized integrals for every odd $N$.
+Their limit proves the theorem.
+\end{proof}
+\section{A certificate in degree 1229}
+
+\begin{corollary}\label{one}
+The support $S=-\{0,12,431,668\}\bmod1229$ is not APN.
+\end{corollary}
+
+Use $e=88$, $U=(0,171,173,208)$ in Corollary~\ref{APN}.
+The residues in $U$ are distinct modulo 88. Denote by $B$
+the coefficient there. We specify the integer proof of
+$B^2<2^{1229}$, using two successive applications of
+Cauchy--Schwarz.
+
+Make a bipartite graph with rows $i$ and columns $j$ indexed
+by $\Z/88$. For each $u\in U$ there is an edge of type $u$
+from $i$ to $i+u$. Put an index in $\{0,1,2\}$ on each edge.
+Use the order of $U$ at both endpoints. At a column the
+entry is one if its four indices sum to two and zero otherwise.
+At row $i$ use the polynomial coefficient of the factor
+in Theorem~\ref{main}. For indices $k=(k_u)_{u\in U}$ and
+$m=\sum k_u$, this entry is zero if $m=0$, equal to
+$\prod w_{iu}^{k_u}$ if $m=1$, and for $m\ge2$ is
+\[
+         \frac{(m-1)!(m-k_0)\prod_{u\in U} w_{iu}^{k_u}}
+              {h_i^{m-2}\prod_{u\in U} k_u!}.
+\]
+Indeed the last factor of $W_i^{m-1}(W_i-z_i)$
+must use a positive slot. This expression is integral by
+the multinomial theorem and $k_0\le2$.
+Multiply the entries of all vertices and sum over all edge
+indices. The result is $B$.
+
+Use the integer matrix $G_{iu}$ of \path{edges.csv}
+on the index at the row end of each edge and its cofactor
+matrix $\operatorname{adj}(G_{iu})^{\mathsf t}$ at the
+column end. The indices being transformed form column
+vectors of entries. The total sum is multiplied by
+$\Delta=\prod_{i,u}\det G_{iu}$ since each index is
+contracted between the two endpoints. This product
+is nonzero.
+
+For each vertex $v$ let $T_v$ be the transformed tensor,
+$m_v=T_v(0,0,0,0)^2>0$ and put $M=\prod_v m_v$.
+Give an index $k$ the bit $[k\ne0]$, using brackets
+for indicators. For a bit pattern $a\in\{0,1\}^4$
+let $N_v(a)$ be the sum of squares of entries of
+$T_v$ having that pattern. Set
+\[
+     D=2^{32},\qquad
+     A_v(a)=\left\lceil D\sqrt{N_v(a)/m_v}\right\rceil .
+\]
+For fixed edge bits, Cauchy--Schwarz bounds the absolute
+sum over the original indices by $\prod_v\sqrt{N_v(a_v)}$.
+Indeed each index occurs at two distinct vertices.
+Sum absolute values and eliminate that index, replacing
+each of its two factors by the Euclidean norm over that
+index. Iterating gives the bound. It follows that
+\[
+              |B\Delta|\le \sqrt M
+                    \sum_{\text{edge bits}}\prod_v A_v(a_v)/D^{176},
+\]
+where the division is applied once to the full product.
+
+\subsection{Three groups}
+
+Relabel row $i$ by $43i$ and column $j$ by $43(j-171)$,
+all modulo 88. At a site $i$ the row now has edges to
+columns at offsets $39,0,-2,7$ in the same type order.
+Group the sites into $[0,29]$, $[30,58]$, $[59,87]$.
+Offset 39 always crosses between groups. For each group
+$J$ take the product of the normalized tensors $A_v/D$ at
+its rows and columns, and sum over internal edge bits.
+Let $Q_J$ be the sum of squares of this array over the
+bits at the remaining ends. Another Cauchy--Schwarz
+elimination gives
+\[
+                     B^2\Delta^2\le M\prod_J Q_J.
+\]
+
+To compute $Q_J$ use two copies of the product. A pair of
+bits is encoded as $2s_1+s_2$ and must be diagonal
+($0$ or $3$) on every external edge. At site $i$ denote
+by $a,b$ the pairs on the row edges of offsets $-2,7$,
+and by $r,d$ the pairs on the column ends of those types.
+Write $k$ for the pair at offset zero.
+Using $A$ for the array of a row or a column define
+\[
+      L_A(c,d,k)=\sum_{w=0}^1
+           A(w,k_1,c_1,d_1)A(w,k_2,c_2,d_2).
+\]
+This eliminates the offset 39 bit on that vertex.
+The exact transfer from $(a,d)$ to $(r,b)$ at the site
+is $D^{-4}\sum_k L_{\rm row}(a,b,k)L_{\rm col}(r,d,k)$.
+Store $D$ times this transfer, rounded upwards to integers.
+
+The transfer carries queues of lengths two and seven,
+one pair per position. Initially give integer weight $D$
+to each state with all pairs diagonal, and zero to the
+others. On moving right through the group, read $(a,d)$
+from the two queue heads. Indeed the offset $-2$ edge
+at this row meets the column visited two sites earlier,
+and the offset 7 edge at this column comes from the row
+visited seven sites earlier. Remove the heads and append
+$(r,b)$ at the tails. Multiply and sum using the integer
+transfer, then divide every state entry by $D$ and
+round upwards. On leaving the group sum over the states
+with all pairs diagonal. Call the result $q_J$.
+This gives $D Q_J\le q_J$, since all operations have
+nonnegative entries.
+
+The checker packs states with the same heads in lanes
+of 96 bits. Before any multiplication it checks bounds
+of $2^{48}$ for a state entry and $2^{40}$ for a matrix
+entry, both strict. The 16 products and an addition of
+$D-1$ fit in a lane. After shifting by 32 bits it keeps
+the low 64 bits per lane and checks the state bound again.
+The byte permutation implements the two queue shifts.
+Thus the packing does not affect the rounding.
+
+\begin{proof}[Proof of Corollary~\ref{one}]
+The verifier checks the compression and all three groups,
+obtaining the integers
+\[
+          q_J=5\,745\,680\,618,\quad
+              5\,754\,136\,627,\quad
+              5\,737\,758\,595
+\]
+in the indicated order. The exact comparison is
+\[
+     \left\lfloor
+       \frac{10^6\cdot 2^{1229}\Delta^2 D^3}
+            {M\prod_J q_J}
+     \right\rfloor=1\,216\,449 .
+\]
+This is greater than $10^6$, as required.
+\end{proof}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{GL}
+O.~Gabber and F.~Loeser,
+\href{https://webusers.imj-prg.fr/~francois.loeser/gabber_loeser.pdf}
+{\emph{Faisceaux pervers $\ell$-adiques sur un tore}},
+Duke Math.\ J.\ \textbf{83} (1996), 501--606.
+\bibitem{SS}
+T.~Saito,
+\emph{The characteristic cycle and the singular support of a constructible sheaf},
+\href{https://arxiv.org/abs/1510.03018v4}{arXiv:1510.03018v4}.
+See also the \href{https://doi.org/10.1007/s00222-019-00876-3}{published correction}.
+\bibitem{ext}
+T.~Saito,
+\emph{Characteristic cycle of the exterior product of constructible sheaves},
+\href{https://arxiv.org/abs/1607.03157}{arXiv:1607.03157}.
+\bibitem{WZ}
+D.~Wan and D.~Zhang,
+\emph{Betti number bounds for varieties and exponential sums},
+\href{https://arxiv.org/abs/2501.12623v1}{arXiv:2501.12623v1}.
+\bibitem{depth}
+\emph{A characteristic-cycle estimate for four positions},
+\path{quartic-depth/depth.tex}.
+\bibitem{cycle}
+\emph{A cyclic trace bound for weight four},
+\path{quartic-cycle-bound/cycle.tex}.
+\end{thebibliography}
+\end{document}

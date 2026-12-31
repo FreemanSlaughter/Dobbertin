@@ -1,0 +1,101 @@
+\section{A local criterion with a power-of-two index}
+
+Let $\beta$ be a parameter on the target line and suppose
+a branch of $X$ has expansion
+\begin{equation}\label{eq:local}
+ \beta=c t^J+d t^{J+1}+O(t^{J+2}),\qquad
+ cd\ne0,\qquad J\ge2\text{ a power of two}.
+\end{equation}
+Thus its index and different exponent are both $J$. Use the
+invariant
+\[
+ \mathcal E=c^{J+1}/d^J .
+\]
+
+\begin{lemma}\label{lem:inertia}
+After the tame change $\theta^{J-1}=\beta$ the branch is Galois
+with group the additive group of $\F_J$. Its nontrivial quadratic
+characters are represented by the Artin--Schreier right sides
+$\lambda C/\theta$ for $\lambda\in\F_J^*$, $C^{J-1}=\mathcal E$.
+Inertia before this tame change acts doubly transitively on the
+$J$ sheets of the branch.
+\end{lemma}
+\begin{proof}
+Work over $K((\beta))$. The branch remains of degree $J$ after
+the tame change by coprimality. Set
+$U=\kappa t/\theta$ with $\kappa^{J-1}=c^2/d$.
+Substituting into~\eqref{eq:local} gives
+\[
+ U^J+U=\frac{\kappa^J}{c\theta}+\text{an integral term}.
+\]
+Indeed after solving for $t^J$ the error is $O(t^2/\theta)$,
+integral since $2/J\ge1/(J-1)$. Remove the integral term by
+Hensel's lemma in the branch since the residue field is
+algebraically closed. The corrected variable satisfies
+$Z^J+Z=C/\theta$, $C=\kappa^J/c$, and has valuation $-1/J$
+in units of $\theta$. This generates the full extension by
+the valuation denominator. Translation by $\F_J$ gives the
+group. Summing $(\lambda Z)^{2^i}$ for $0\le i<\log_2 J$
+gives the quadratic characters. Their right sides are
+inequivalent since a pole of a square plus its base has even
+order. The tame automorphisms multiply $\theta$ by elements
+of $\F_J^*$, transitively permuting the nonzero characters.
+Equivalently they lift by inverse scaling of $Z$, giving the
+full affine action on the $J$ sheets. This proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:criterion}
+Assume a branch as in~\eqref{eq:local} and its distinct translate
+are the only two branches supporting any of the displayed
+characters after the tame change. If $J=2$ assume also that
+there is no matching. Then there is an orbit on ordered sheets
+in distinct vertices fixed by every permutation normalizing
+$G$ and commuting with $\tau$.
+\end{lemma}
+\begin{proof}
+Use the permutation representation over $\mathbb C$.
+The subgroup of inertia after the tame change has each of
+the displayed characters with multiplicity one on the chosen
+set $S$ of $J$ sheets, and once again on $\tau S$. Thus the
+direct sum of these character spaces is precisely the sum of
+the two augmentation spaces on $S$ and $\tau S$.
+Here $S,\tau S$ are disjoint since the two branches are distinct.
+Every matrix $M$ commuting with $G$ preserves that sum and
+commutes with the full inertia. On each of the two sets,
+and between them via the identification $\tau$, its blocks
+are constant on and off the diagonal by double transitivity.
+Consequently, for distinct $i,j\in S$,
+\[
+ M(e_i-e_j)\in
+ \mathbb C(e_i-e_j)+\mathbb C(e_{i'}-e_{j'}).
+\]
+The same holds for the adjoint and on the image of these sets
+by any normalizer commuting with $\tau$. Some element of $G$
+interchanges $i,j$.
+
+Draw all $G$-translates of the edge between $\bar i$ and
+$\bar j$. The graph has valency at least two, since it contains
+a clique of size $J$ or, when $J=2$, has no matching.
+The stabilizer of the sheet $i$ can move the vertex $\bar j$.
+Otherwise $hi\mapsto h\bar j$ would be an equivariant choice
+of neighbor on sheets, with both choices at each vertex
+exhausting all its neighbors. This forces valency two and
+$J=2$. In its cycle of length $l$ the chosen inertia acts
+by identity and edge reflection according to the quadratic
+character. A reflection swaps $\lfloor l/2\rfloor$ pairs
+of vertices, whereas that character occurs just once in
+the symmetric space under $\tau$. Thus $l=3$. Reflection
+swaps the two choices at the third vertex, so swaps its sheets,
+giving a forbidden extra copy of the character.
+
+For a normalizer $\pi$ as stated choose $h_0\in G$ so that
+$h_0\pi i=i$ and $h_0\pi j=l$ with $\bar l\ne\bar j$,
+possible by the same mobility for the image edge. Take $M$
+to be the indicator matrix of the orbit of $(i,j)$, which
+commutes with $G$. Pair $M(e_i-e_j)$ against $e_i-e_l$
+and use the adjoint on the latter. The translates of both
+differences are orthogonal to the opposite difference.
+Reading entry $i$ gives $-M_{ij}=-M_{li}=-M_{il}$, the last
+equality by reversal of the image edge. Hence the chosen orbit
+is preserved.
+\end{proof}

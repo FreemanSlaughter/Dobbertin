@@ -1,0 +1,69 @@
+\newpage
+\section{Small odd coefficients in every odd dimension}
+\begin{corollary}
+For each row of the table, the last column is the complete list of
+odd $n\ge3$ in which $X^{m+2^{(n+1)/2}}$ is APN.
+In particular the lists for $m=7$ and $11$ are both $5,7$.
+\end{corollary}
+\begin{center}
+\begin{tabular}{rrrrl}
+\toprule
+$m$ & $B_2$ & $N_0$ & Witnesses & APN dimensions \\
+\midrule
+3 & 5{,}616 & 25 & 10 & 5 \\
+5 & 29{,}700 & 30 & 13 & 5 \\
+7 & 96{,}768 & 34 & 54 & 5,7 \\
+9 & 241{,}380 & 36 & 15 & 3,5 \\
+11 & 508{,}464 & 38 & 58 & 5,7 \\
+13 & 953{,}316 & 40 & 16 & 3,5,7 \\
+15 & 1{,}641{,}600 & 42 & 17 & 3,5,9 \\
+17 & 2{,}649{,}348 & 43 & 18 & 5,7 \\
+19 & 4{,}062{,}960 & 44 & 19 & 5,7 \\
+21 & 5{,}979{,}204 & 46 & 21 & 5 \\
+23 & 8{,}505{,}216 & 47 & 20 & 3,7 \\
+25 & 11{,}758{,}500 & 47 & 22 & \text{none} \\
+27 & 15{,}866{,}928 & 48 & 20 & 3,7,9 \\
+29 & 20{,}968{,}740 & 49 & 20 & 3,5,7 \\
+31 & 27{,}212{,}544 & 50 & 23 & 11 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+
+\begin{proof}
+Here $\ell=2$, the degree list for $j=2$ is $(m,m+1,3,3)$,
+and $N_0=1+\lfloor\log_2((B_2-1)^2)\rfloor$ suffices by
+Theorem~\ref{thm:offset}. The script \texttt{verify.py} checks these
+integers from both forms of the coefficient sum. For $m=7,11$ we
+include extra witnesses up to the original threshold of
+\cite[Section~4]{templates}. Taking $H=m+1$ gives
+$B=3+3^{12}(2H)^4(4H+14)^4$ and $1+\lfloor\log_2(B^2)\rfloor$
+equal to $115,123$, respectively.
+
+For each listed APN case the verifier enumerates the $2^{n-1}$
+pairs by taking the inputs with constant coefficient zero and
+checks injectivity on them. Each remaining odd degree below the
+stated cutoff has one row $(m,n,t,x,y)$ in \texttt{witnesses.csv}.
+The field model is $\F_2[Z]/(Z^n+t)$ with polynomial coefficients
+encoded in binary, least significant bit first. The script checks
+$Z^{2^n}=Z$ in the quotient and coprimality of the modulus with
+$Z^{2^i}+Z$ for every proper divisor $i$ of $n$, including one.
+This excludes all proper irreducible factors. It then checks
+$x+y\notin\{0,1\}$ and the two equal derivative values by direct
+exponentiation. The table covers the indicated range without a
+primality assumption on $n$.
+\end{proof}
+
+\newpage
+\paragraph{Finding the witnesses.}
+For $\sigma=2^{(n+1)/2}$ take $a=x^{m+\sigma}+(x+1)^{m+\sigma}$,
+$L=a+Y^m$, $J=L+h(Y)$. When $h(Y)\ne0$ we need $Y^\sigma=J/h$.
+Applying $\sigma$ once more gives the auxiliary equation
+\[
+ L^m+Y^2(L^m+J^m)+a^\sigma h^m=0
+\]
+of degree $m^2+1$. Compute the gcd with $Y^\sigma h+J$ by modular
+squaring. When removing the known pair leaves $Y^2+Y+c$, try the
+half-trace $\sum_{i=0}^{(n-1)/2}c^{4^i}$ and check it directly.
+Unsuccessful trials, including any roots lost by clearing denominators,
+play no role in verification.

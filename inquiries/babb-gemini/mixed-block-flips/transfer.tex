@@ -1,0 +1,224 @@
+\section{A short classification at the smallest shift}\label{finite}
+
+For the small shift the principal-part test admits
+an integer comparison independent of the number of
+equal steps. This gives a closed formula in a range
+unbounded in $\ell$ and in one of the two coefficients.
+
+\begin{theorem}\label{box}
+Let $q=2$.
+In reverse order $f(G)=0$ for every $A\le511$.
+In forward order with $B\le511$, put $C=A-1$, $D=B$.
+Then $f(G)\ne0$ exactly in the union of these cases.
+\begin{enumerate}
+\item $|C-2D|=2$.
+\item $C=2D$, $D\equiv1\bmod4$ and $L$ odd.
+\item $|C^2-2D^2|=2$.
+\item $C=D+1$ and $\binom{L}{j_*}$ is odd, where
+$j_*$ is the largest integer with $C^{j_*}<2D^{j_*}$.
+\end{enumerate}
+Use $\binom Lj=0$ for $j>L$.
+The third case is sufficient for every odd $D\ge3$,
+without the bound $511$.
+\end{theorem}
+
+\subsection{An integer comparison}
+
+Work in the second case of Lemma~\ref{short} with
+$C,D$ as there in either order. Write
+\[
+ m=D^j,\qquad S_i=C^i D^{j-i}\ (0\le i\le j),\qquad
+ S_{j+1}=2m,\qquad
+ E=2D^{j+1}-C^{j+1}.
+\]
+Then $0<S_{i+1}-S_i<S_i$ for $0\le i\le j$, and
+$0<|E|\le2m$. Take $1\le k\le2m/|E|$, and set
+$n_j=k\,\sgn E$.
+
+\begin{lemma}\label{integer}
+For a specified pattern write $p_i$, $0\le i<j$,
+for the prescribed values at its increases in order,
+using their reciprocals in reverse order.
+For a nonzero coefficient of
+$\prod_{i<j}p_i^{-n_i}$ in the contribution of the pattern
+to $P_k^{\sgn E}$ of Proposition~\ref{test}, the integers
+$n_i$ must admit nonnegative integers $h_i,t_i$
+for $0\le i\le j$ satisfying
+\begin{align}
+ C n_i+h_i-t_i&=D n_{i-1}+h_{i-1}\quad (1\le i\le j),
+                                                    \label{cong}\\
+ C n_0+h_0-t_0&=2(D n_j+h_j)-3,                       \notag\\
+ \sum_{i=0}^j\big((S_{i+1}-S_i)h_i+S_i t_i\big)
+                           &=3m-k|E|.                 \label{budget}
+\end{align}
+Use $\eta=1$ forward and $\eta=-1$ in reverse.
+For $t_i=0$ require $h_i\ge1$ and
+$\binom{\eta n_i-1}{h_i-1}$ odd, using the generalized
+binomial coefficients. For $t_i=1$ and $h_i=0$
+require $C\equiv2\bmod4$. If for a specified vector of
+$n_i$ there is just one solution of these comparisons
+and every $t_i$ is zero, the coefficient is one.
+\end{lemma}
+
+\begin{proof}
+Group the path slots into $j+1$ blocks of tied steps
+ending at increases or at the closing edge.
+Write $X_i$ for the first reciprocal slot of a block,
+$H_i(X_i)$ for its last, with $H_i(X_i)=X_i+O(X_i^2)$
+by successive solution of the tie equations.
+Here their prescribed values are left as independent
+coefficients. There are no ties in reverse order.
+
+On a block put $Y=X_{i+1}$, taking $X_{j+1}=X_0^2$,
+and $V=Y/X_i$. The outgoing row, or its reciprocal
+in reverse order, is
+\[
+ P_i(X_i,Y)=X_i^{-C}Y^D U_i(X_i,V),\qquad
+             U_i(0,V)=(1+V)^\eta .
+\]
+This is immediate from~\eqref{edgep}--\eqref{edgem}
+with $H_i(X_i)$ as input. In particular $U_i$ is a
+power series in its two arguments. We have $P_i=p_i$
+for $i<j$ and $P_j=\Psi$.
+Let $D_i,B_i$ be the logarithmic derivatives of $P_i$
+with respect to $X_i,Y$ respectively, holding the
+other variable fixed. As series in $X_i,V$, the
+$B_i$ are units and
+\[
+ D_i(0,V)=\frac{V}{1+V},\qquad
+ D_i(X_i,0)=\binom C2 X_i+O(X_i^2).
+\]
+For the second equality use the bracket ratio in
+Section~\ref{packets} with $H_i=X_i+O(X_i^2)$,
+or differentiate the edge equation directly.
+
+To extract the stated coefficient we claim that the
+residue in~\eqref{list} gives
+\begin{equation}\label{coeff}
+       \ct_X\, X_0^{-3}\prod_{i=0}^j P_i^{n_i}D_i ,
+\end{equation}
+where in the product each row is taken with its own
+derivative. Here we expand in $X_i,V$ at every row.
+After $V=X_{i+1}/X_i$ all nonconstant terms of the
+unit expansions have positive weight for weights $S_i$,
+so the constant coefficient is a finite calculation.
+
+Indeed put $X_0=T^m$ and $X_i=T^{S_i}z_i$ for
+$1\le i\le j$, with $z_0=1$. Then $P_i$ for $i<j$
+has leading Laurent monomial $z_i^{-C}z_{i+1}^D$.
+Use Laurent series in $T$ with Laurent polynomial
+coefficients in the $z_i$, over the field of tie
+parameters. The substitution from $(T,p)$ to $(T,z)$
+gives a free extension of rank $D^j$ with the same
+constant coefficient trace rule as Lemma~\ref{trace}.
+To see this, expand term by term in the $T$ degree,
+using Laurent monomial representatives of the indicated
+lattice in the $z_i$ at each degree. The unit corrections
+have strictly positive $T$ order. Thus the basis proof,
+lifting and binomial change of variables in that lemma
+apply verbatim, with finite Laurent polynomials at
+each $T$ degree. Its logarithmic determinant is
+$\prod_{i<j} B_i$, by triangularity. The trace is the
+sum over the lifts of Proposition~\ref{test} since the
+$D^j$ distinct choices of leading roots all lift simply.
+
+Holding $p$ fixed gives
+\[
+       \frac{d\log P_j}{d\log T}
+            =D_j\prod_{i<j}\frac{D_i}{B_i}
+\]
+in characteristic two, using odd $m$ and the squared wrap.
+Equation~\eqref{list} therefore computes the constant
+term in $T$ of the trace of
+$T^{-3m} P_j^{n_j}D_j\prod_{i<j}(D_i/B_i)$, with
+the same logarithmic derivative for inverse values.
+
+Multiplying by $\prod_{i<j}p_i^{n_i}$ and applying
+the trace rule cancels the $B_i$. The remaining constant
+coefficient in $(T,z)$ is precisely the one in $X$,
+since the monomial change on $X$ is injective on exponents.
+This proves~\eqref{coeff}.
+
+Now choose $X_i^{t_i}V^{h_i}$ in each $U_i^{n_i}D_i$.
+Ordinary exponent balance gives~\eqref{cong} and its
+closing equation. Weight balance gives~\eqref{budget}.
+At $t_i=0$ the coefficient comes from
+$V(1+V)^{\eta n_i-1}$, and at $h_i=0$, $t_i=1$
+it is $\binom C2$. This proves all assertions.
+\end{proof}
+
+\subsection{Evaluation of the comparison}
+
+\begin{proof}[Proof of Theorem~\ref{box}]
+First suppose $|2D^2-C^2|=2$ in forward order.
+Take $j=1$, $k=D$. Then~\eqref{budget} has right
+side $m$. Each row costs at least $S_{i+1}-S_i$,
+strictly more if $t_i>0$. These minima sum to $m$.
+Consequently both $h_i=1$ and both $t_i=0$.
+The two equations give $n_0=C\,\sgn E$ and
+$n_1=D\,\sgn E$, which indeed work. Thus the top
+principal part from a single increase at location $i$
+has coefficient $c_i^{-C\,\sgn E}$. These contributions
+cannot cancel across the locations.
+
+There is no higher $j$ giving a pole of this order at
+the same target. Indeed $D\ge5$ gives
+$\alpha^2\ge48/25$ and $\alpha^3>2+2/D$.
+For $D=3$ one has $C=4$, with $j=2$ contributing at
+most at the opposite target and $\alpha^3>2$.
+The all-equal place contributes at most a simple pole.
+Since $D$ is odd, the pole of order $D$ survives
+Artin--Schreier reduction. This proves the unbounded
+claim.
+
+For the other comparison rows use all odd
+$3\le D\le511$, even $D<C<2D$ and $j\ge1$ such
+that
+\[
+                  C^j<2D^j,\qquad |E|\le2D^j .
+\]
+The reverse calculation requires $j\ge2$.
+Omit the six rows with $j=1$ and $|E|=2$ just settled.
+The certificate \path{coefficients.csv} gives the
+sign of $E$, the limit $\lfloor2m/|E|\rfloor$ on $k$
+and the solution counts of Lemma~\ref{integer}.
+There are $1\,590$ forward rows and $1\,414$ reverse
+rows. The largest $j$ is $354$ and the largest limit
+on $k$ is $47\,047$. In reverse every comparison has
+zero solutions. In forward order there is just one
+solution in each of the $255$ rows with $C=D+1$
+and $E<0$, and none elsewhere. The unique solutions
+are
+\[
+ (n_i,h_i,t_i)=(0,1,0)\ (i<j),\qquad
+                (n_j,h_j,t_j)=(-1,D+2,0).
+\]
+In particular the closing binomial coefficient is
+$\binom{-2}{D+1}$, odd since $D$ is odd.
+
+Here is a reproducible exhaustive check.
+For the range of $j$, $(1+1/D)^D>2$ gives $j<D$.
+At each $k$, enumerate $h_j$ up to the limit from
+\eqref{budget} after allowing the minima
+$S_{i+1}-S_i$ at other sites. Starting with the
+closing equation, a row of given incoming right side
+$w$ requires $h_i=w+t_i-C n_i\ge0$. Enumerate $t_i$
+and then $h_i$ in this residue class modulo $C$ using
+the remaining budget. Deduct the cost and continue with
+$w=D n_i+h_i$. At the last site $t_j$ is determined.
+This is the traversal in \path{verify.py}. The
+generator traverses backwards using congruences
+modulo $D$. Thus the certificate covers every comparison
+without a bound on the number of intervening ties.
+
+For $C=D+1$ the negative sign occurs just at
+$j=j_*$, with $|E|<2m$ since $\alpha=1+1/D$ and
+$\alpha^{j_*}<2$. Thus every pattern with $j_*$
+increases contributes one at the simple pole at infinity.
+Summing over all patterns gives $\binom L{j_*}$
+in $\F_2$. The all-equal cases in Proposition~\ref{test}
+give the first two alternatives in forward order.
+An overlap of $C=D+1$ with $|C-2D|=2$ forces
+$(C,D)=(4,3)$, already settled by the pole of order
+$D$. This proves the stated union and the reverse result.
+\end{proof}

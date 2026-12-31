@@ -1,0 +1,161 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Splitting a Kasami bit}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Splitting a Kasami bit}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\den}{\operatorname{den}}
+\begin{document}
+{\huge\bfseries\color{ink} Splitting a Kasami bit\par}
+\vspace{5pt}
+{\large\color{teal} A cyclic product identity at infinity\par}
+
+\section{The middle repeated position}
+Let $p\ge3$ and $m>3$ be integers, $J=\Z/p$ and $n=pm$.
+The power with a support $S\subset\Z/n$ has exponent
+$d_S=\sum_{s\in S}2^s$, using representatives from $0$ to
+$n-1$. It is almost perfect nonlinear (APN) on $\F_{2^n}$
+when its derivative $x^{d_S}+(x+1)^{d_S}$ is injective
+on the unordered pairs $\{x,x+1\}$. For powers this derivative
+in direction one suffices by scaling.
+
+\begin{theorem}\label{thm:middle}
+For $A,B,C\in J$ with $\gcd(p,A-B)=1$, consider
+\[
+             S=\{0,1+Am,1+Bm,3+Cm\}.
+\]
+Then $d_S$ fails APN whenever $2^{m+1}>3\cdot12^{4p}$.
+In particular $m\ge15p$ suffices.
+No coprimality of $p$ and $m$ is needed.
+\end{theorem}
+
+On $\F_{2^m}$ this is $x^{13}$, since the two positions
+congruent to $1$ carry to position $2$. Conversely, splitting
+position $2$ of the Kasami support $\{0,2,3\}$ in this way
+gives these lifts up to a translation. For prime index the
+coprimality hypothesis follows from distinctness. Translating
+all positions preserves APN because it applies a Frobenius
+power to the output.
+
+\section{The collision chart}
+
+Write $K=\kk$ and $T$ for the cyclic left shift on $p$-lists.
+Use four formal slots
+\[
+ Z_i(x)=(x_i,x_{i+A}^2,x_{i+B}^2,x_{i+C}^8),\qquad
+ F_i(x)=\prod_{j=0}^3 Z_i(x)_j + \prod_{j=0}^3 (1+Z_i(x)_j).
+\]
+We seek an irreducible component over $K$ of the incidence
+$F_i(x)=F_i(y)$, $i\in J$, in $\A^{2p}$, of dimension $p$
+and preserved by both $T$ and squaring all coordinates.
+It must lie in neither section $y=x$ nor $y=x+\one$.
+This suffices by~\cite[Lemma~3]{lifts} with $D=12$,
+since the top product cancels. That proof uses the slot
+positions only to identify the equations on conjugate
+lists and to bound their degrees. Both statements hold here.
+Indeed if $x_i=x_0^{2^{im}}$ with $x_0\in\F_{2^n}$ then
+$F_0(x)$ is the required derivative, and the largest
+sum of three slot degrees is $2+2+8=12$.
+Also $3\cdot12^{4p}/2<2^{15p}$ since
+$3\cdot12^4<2^{16}$.
+
+Set $y_i=x_i+U_i$ and take
+\[
+           1/x_i=z R_i,\qquad R_i\in K^*,\quad R_0=1.
+\]
+For $z\ne0$ these are coordinates on the open where all $x_i$
+are nonzero. The shift extends across $z=0$ by
+\[
+        U'_i=U_{i+1},\qquad z'=zR_1,\qquad R'_i=R_{i+1}/R_1 .
+\]
+Multiply the $i$th row by
+$z^{10}R_{i+A}^2 R_{i+B}^2 R_{i+C}^8$.
+This is polynomial in $z$ on the chart, and the row at zero is
+\begin{equation}\label{eq:initial}
+       R_{i+A}^2(U_i+U_{i+A}^2)+
+       R_{i+B}^2(U_i+U_{i+B}^2)=0 .
+\end{equation}
+Indeed the terms involving two formal $x$ slots
+have coefficient the sum of the complementary $U$ slots.
+The greatest sum of two slot degrees is $10$ and occurs
+twice. Terms with fewer $x$ slots have weight at most $8$.
+This expansion remains valid even for coinciding coordinate
+indices since it precedes substitution.
+
+Write $L_{i,E}=U_i+U_{i+E}^2$ and
+\begin{equation}\label{eq:product}
+                 H(U)=\prod_{i\in J}L_{i,A}+
+                          \prod_{i\in J}L_{i,B}.
+\end{equation}
+On the open of $U$ where all $L_{i,A},L_{i,B}$ are nonzero,
+equations~\eqref{eq:initial} imply $H=0$. Conversely they
+determine all $R_i^2$ uniquely and regularly over this part
+of $H=0$. Starting from $R_0^2=1$, propagate their ratios
+around the single cycle of step $B-A$. The product equality
+is exactly the closing condition. Adjoining the square roots
+is a finite radicial surjection, hence a homeomorphism of
+underlying spaces. We also require $U_{i+A}\ne U_{i+B}$
+for every $i$. This makes $R_{i+A}\ne R_{i+B}$ by the equations.
+
+\begin{lemma}\label{lem:component}
+Suppose $H=0$ has a geometric irreducible component preserved
+by $T$ and squaring, meeting the open just described.
+Then the original incidence has the required component.
+\end{lemma}
+\begin{proof}
+The open of this component gives an irreducible subset of
+the fiber $z=0$ preserved by the two maps. At every such point
+the Jacobian of the scaled rows with respect to $U$ is
+diagonal with entries $(R_{i+A}+R_{i+B})^2\ne0$.
+The chart incidence is therefore smooth of dimension $p$
+at these points, with projection to $z,R$ \'etale there.
+This subset lies on a unique component, which is dominant
+over the parameter space, preserved by both maps and
+contained in neither $U=0$ nor $U=\one$. It meets $z\ne0$.
+Closing that open part in the original incidence gives the
+desired component. In particular no component supported
+entirely at infinity is used.
+\end{proof}
+\input{product}
+\input{triple}
+\input{symmetry}
+\begin{thebibliography}{9}\raggedright
+\bibitem{lifts}
+\emph{Lifts of the Kasami support 57}, companion draft in
+\path{inquiries/babb-gemini/quartic-kasami-lifts/}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,100 @@
+\section{An odd arrow between two cycles}
+
+\begin{theorem}\label{thm:bridge}
+If $a=2$ divides $e$ and $r$ is even, then $d_S$ fails APN.
+\end{theorem}
+\begin{proof}
+Here $s$ is odd by normalization. Both $r,s$ are exposed
+in $r,s,b,c$, since $r$ is the least gap and every smaller
+gap than $s$ is even. Use the additive chart as before.
+Consider the axis with ratio $P=X_b/X_a$. We will use it
+as the intersection of two planes.
+
+On this axis the only altered row is zero. With $U_0=z$,
+the even entries $U_2,\ldots,U_e$ equal $z^2$ and the
+odd entries all equal $\epsilon$ for a bit $\epsilon$.
+Write $Z=U_b=z^{2^\nu}$ with $\nu=\lceil b/e\rceil\ge1$.
+The altered row becomes
+\[
+                  z+z^2+P(z+Z)=0.
+\]
+Choose $z$ over $\kk$ with $z+Z\ne0$, so $z\ne0,1$,
+and take $P=(z+z^2)/(z+Z)\ne0$. At these choices let
+$A_\epsilon$ denote the point for each $\epsilon$.
+
+\subsection*{Uniqueness over the punctured axis}
+
+Both $A_\epsilon$ lie on unique geometric components.
+Indeed the exponent vector of $P$ has coefficient $-1$
+at $X_a$ since $a<e$ and $b\not\equiv a\bmod e$.
+After inverting $P$ the base algebra is a Laurent polynomial
+ring in $P$ over a monomial algebra $B'$.
+For each other generator multiply by the power of $P$
+making its exponent at $X_a$ zero, and let $B'$ be generated
+by all the resulting monomials. This gives the assertion
+since powers of $P$ have distinct exponents there.
+The axis weights of~\cite[Lemma~5]{infinity} give every
+generator of $B'$ positive weight, so its completion at the
+origin is a domain by the least-weight argument there.
+The two points have this origin as their $B'$ coordinate.
+
+The Jacobian in $P,U_1,\ldots,U_{e-1}$ is invertible at
+these points. At the origin of $B'$ the rows other than zero
+remain $U_i+U_{i+2}$, independent of $P$ and triangular
+with diagonal one in the displayed $U$ variables.
+The remaining derivative in $P$ is $z+Z\ne0$.
+Formal implicit solution leaves a power series ring in
+$U_0-z$ over the completed ring of $B'$, proving uniqueness.
+
+\subsection*{The two planes}
+
+First use $P$ and $Q=X_c/X_a$. These arrows have a common
+tail, giving a plane by the distance argument of
+Proposition~\ref{prop:fan}, which for this assertion requires
+only exposure and distinct endpoints modulo $e$.
+On the plane row zero reads
+\[
+             z+z^2+P(z+Z)+Q(z+\epsilon)=0.
+\]
+With $\epsilon$ fixed, solve for $Q$ where $z+\epsilon\ne0$.
+This irreducible family contains $A_\epsilon$ and the
+alternating binary label $(U_0,U_1)=(1+\epsilon,\epsilon)$
+at $P=Q=0$.
+
+Next choose $h\in\{1,\ldots,e-1\}$ congruent to $b-c$
+modulo $e$, so $h$ is odd. Keep $P$ and the cost-$s$ arrow
+with tail $h+a$ and head $h+c$ modulo $e$. The arrows
+now have the same head and different tails. Use distances
+to this common head after reducing unchosen costs as before.
+Both arrows are shortest by exposure, so exactly these two
+ratios survive. They are independent by their tails.
+
+Use the lifted ratio $Q'=X_{h+c}/X_{h+a}$, allowing a
+Frobenius power as before. On the plane the even cycle still
+has just the altered row zero. Keep it at the chosen $z,P$.
+Take $U_h=t$ with the other odd entries determined by the
+unaltered links. Row $h$ now reads
+\[
+                       t+t^2+Q'(t+U_{h+c})=0 .
+\]
+Here $U_{h+c}$ is a Frobenius power of the fixed $z$,
+so it is neither zero nor one. Solving for $Q'$ gives
+an irreducible curve containing both $A_0,A_1$ at
+$t=0,1$. In these computations only ratios with subtracted
+offset $a$ survive, so the remaining terms vanish by the
+same row expansion as before.
+
+By uniqueness at the two junctions the alternating labels
+are on the same component. They are shifts of each other,
+proving the exclusion.
+\end{proof}
+
+\begin{corollary}\label{cor:coprime}
+If $d_S$ is APN, then $\gcd(a,e)=1$ and for some
+$t\in\{0,1,2\}$ the numbers $r,s-te$ are positive multiples
+of $a$ with $s-te>r$.
+\end{corollary}
+\begin{proof}
+Combine Theorems~\ref{thm:gap}, \ref{thm:divisor}
+and~\ref{thm:bridge}. For $a=1$ take $t=0$.
+\end{proof}

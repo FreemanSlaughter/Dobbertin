@@ -1,0 +1,785 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Short relations for weight-four APN powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Short relations for weight-four APN powers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+{\huge\bfseries\color{ink} Short relations for weight-four APN powers\par}
+\vspace{5pt}
+{\large\color{teal} A bound of order $n$ on the number of candidates in prime degree\par}
+\vspace{8pt}
+
+Let $n$ be prime and $S=\{s_0,s_1,s_2,s_3\}$ a four-element
+subset of $\Z/n$. We use representatives in $[0,n-1]$.
+The support is called APN if the power $X^d$ with
+$d=\sum_{s\in S}2^s$ on $\F_{2^n}$ is almost perfect nonlinear.
+By scaling the input difference to one, this means
+\[
+ x^d+(x+1)^d=y^d+(y+1)^d\quad\Longrightarrow\quad
+ y\in\{x,x+1\}.
+\]
+Translation of $S$ composes the output with a Frobenius and
+preserves this condition. Arrange $s_0=0$ by translation.
+For a relation
+\begin{equation}\label{eq:relation}
+ c+w_1s_1+w_2s_2+w_3s_3\equiv0\bmod n
+\end{equation}
+write $w_0=-w_1-w_2-w_3$. The balanced list
+$w=(w_0,w_1,w_2,w_3)$ makes the relation translation invariant.
+
+\begin{theorem}\label{thm:main}
+For any APN support there are two relations \eqref{eq:relation}
+whose vectors $(c,w_1,w_2,w_3)$ are independent over $\Q$, each
+with coordinates of absolute value at most $M=16384$.
+\end{theorem}
+
+\begin{corollary}\label{cor:count}
+Among ordered triples of distinct nonzero positions there are
+$O(n)$ APN triples, hence a proportion $O(n^{-2})$. More precisely
+for $n>2M^2$ the theorem gives, after relabeling,
+\[
+ D s_1\equiv A_1+B_1s_3,\qquad
+ D s_2\equiv A_2+B_2s_3\pmod n ,
+\]
+where $0<|D|\le2M^2$ and $|A_i|,|B_i|\le2M^2$.
+\end{corollary}
+\begin{proof}
+There are finitely many choices of coefficient vectors.
+For $n>2M^2$ some $2$-by-$2$ minor on the last three columns
+must be nonzero modulo $n$. Otherwise \eqref{eq:relation} makes the
+first column dependent on those columns modulo $n$, so all minors
+would vanish modulo $n$. Their absolute values are below $n$,
+contradicting independence over $\Q$. Cramer's rule gives the
+display and at most $n$ triples for each pair of vectors.
+\end{proof}
+
+The result reduces the prime-degree problem to a finite collection
+of families with at most one free position. The implied counting
+constant is large. The proof first constructs the third component
+required in the size test of~\cite{reduction}, using the three
+roots of a cubic in $\F_8$. An approximation argument on a torus
+reduces the exceptions to three types of short relation. We treat
+these by binary colorings, including a change of Frobenius powers
+to exhibit smooth points for a difference of two pair sums.
+
+\section{A criterion using circular gaps}
+
+Call points on a circle of circumference $L$ well spaced if every
+successive gap, including the gap back to the first point, is
+strictly less than $L/3$. This definition is used only for four
+points. Such points are necessarily distinct.
+
+\begin{proposition}\label{prop:gaps}
+Take $1\le\ell<n$ and integral lifts of $\ell S\bmod n$ of
+span $s$ (largest minus smallest). Suppose
+\[
+ 14\ell+6s<n .
+\]
+If some integer $d'\equiv1\bmod3$ makes the four lifts multiplied
+by $d'$ well spaced modulo $3\ell$, the support is not APN.
+\end{proposition}
+\begin{proof}
+Subtract the minimum from all the lifts, giving a set
+$U=\{0,u_1,u_2,u_3\}$ of nonnegative indices.
+This subtraction translates the circular configuration and
+corresponds to a translation of the original support, since $\ell$
+is a unit modulo $n$. Over $\overline{\F}_2$ use lists of length
+$\ell$ with convention $z_{i+\ell}=z_i^2$ for $i\ge0$. Put
+\[
+ \begin{aligned}
+ L_i(z)&=\prod_{u\in U}z_{i+u}+\prod_{u\in U}(1+z_{i+u}),\\
+ H_i(z)&=\prod_{u\in U\setminus\{0\}}z_{i+u}
+              +\prod_{u\in U\setminus\{0\}}(1+z_{i+u}).
+ \end{aligned}
+\]
+Consider the affine scheme $Y$ given by
+$L_i(x)=L_i(y)$ and $H_i(x)\ne0$ for $0\le i<\ell$.
+The Jacobian with respect to $x$ is upper triangular with
+diagonal $H_i(x)$, as every wrapped entry has zero differential.
+Thus $Y$ is smooth of pure dimension $\ell$ and projection to $y$
+is \'etale. The two disjoint sections $x=y$ and $x=y+\one$ are
+open and closed in $Y$. Indeed they are closed, and they are
+sections of an \'etale morphism over the open set where
+$\prod_i H_i(y)\ne0$. Each is geometrically irreducible.
+The simultaneous left shift $D$, appending the first coordinate
+squared, preserves $Y$ and both sections, and $D^\ell=\Fr_1$.
+It acts by a universal homeomorphism.
+
+\subsection*{The third component}
+
+Choose a root $\omega$ of $X^3+X+1$ and write $a_j=\omega^{2^j}$
+for $j\bmod3$. This irreducible cubic has three distinct roots and
+\[
+ a_0a_1a_2=(1+a_0)(1+a_1)(1+a_2)=1.
+\]
+Consequently a row containing these three entries has $L_i=1$
+for every value of the fourth entry, including zero or one.
+For a real parameter $\theta$ form the point
+\[
+ x_i=0,\qquad y_i=a_{\lfloor d'i/\ell+\theta\rfloor\bmod3}.
+\]
+The wrap convention holds since $d'\equiv1\bmod3$. In each row
+all three colors occur. On a circle of circumference three the
+four arguments of the floor function differ by the prescribed
+spacings $d'U/\ell$, so each of the three consecutive unit
+intervals contains an argument. Thus $L_i(y)=1=L_i(x)$ and
+$H_i(x)=1$. This gives points of $Y$ off the two sections.
+
+All these points lie in a single geometric component. To prove
+this, first note that no two of the four positions $d'U$ are
+equal modulo $\ell$. Otherwise on the circle of circumference
+$3\ell$ they would coincide or cut it into arcs of lengths
+$\ell,2\ell$. Strict gaps below $\ell$ require at least one more
+point inside the shorter arc and at least two inside the longer,
+which is impossible. At a jump of the floor function, each row
+therefore contains at most one changing entry even when several
+indices change at once. In a row with a change the three unchanged
+entries must already contain all three colors, since the old and
+new colors of the fourth entry differ and both configurations
+contain all three colors. Let all changing entries range freely
+in the affine line, using the wrap convention for their iterated
+squares. This gives an irreducible affine space in $Y$ containing
+both configurations. Distinct irreducible components of the
+smooth scheme $Y$ cannot meet, since its local rings are regular
+and hence domains. There are finitely many jumps in every bounded
+interval of parameters, proving the assertion.
+
+The shift $D$ takes $\theta$ to $\theta+d'/\ell$, so the component
+is $D$-stable. It lies in the complement $Y'$ of the two sections.
+In particular it is stable under $\Fr_1$.
+
+\subsection*{Counting}
+
+Here are the numerical and cohomological details of the criterion.
+For an odd coefficient prime let $B_c$ denote total compactly
+supported geometric Betti number. Introduce $s$ further coordinates
+per list by $2s$ squaring equations. The $\ell$ row equations have
+degree at most three since their leading terms cancel. Each
+$H_i$ has degree at most two, so imposing $H_i(x)z_i'=1$ costs
+one more cubic per row. The dimension just proved gives an
+affine complete intersection with degree bounds $2$ repeated $2s$
+times and $3$ repeated $2\ell$ times. Wan and
+Zhang~\cite[Theorem~4.2.1(ii)]{wan} give
+\[
+ B_c(Y)\le [\ell\text{ odd}]+
+ 4^s9^\ell\!\!\!\!\!\!
+ \sum_{\substack{0\le j\le\ell\\j\equiv\ell\bmod2}}
+ [z^j](1-z)^{-2s}(1-2z)^{-2\ell}.
+\]
+Indeed for degree bounds $d_i$ and codimension $b$ their
+coefficient in degree $2\ell-j$, before the correction
+$-[j>0](-1)^j$, is
+$(\prod_i d_i)[z^j](1-z)^{b+j}\prod_i(1-d_i z)^{-1}$.
+Factor $1-z$ in each denominator, expand in $z/(1-z)$,
+and sum the resulting alternating sums over $0\le j\le\ell$.
+Only the indicated parity remains. Evaluating the positive series
+at $z=1/6$ gives
+\[
+ B_c(Y)-1\le (243/2)^\ell(144/25)^s
+ < 2^{(14\ell+6s)/2}.
+\]
+The same bound holds for $B_c(Y')$ since the removed sections
+are nonempty unions of components.
+
+For completeness, on $Y'$ the number of geometric fixed points
+of $D^n$ is at least
+\[
+ 2^n-B_c(Y')2^{n/2}.
+\]
+This is the smooth twisted count of~\cite{templates,cheng}.
+We recall the argument. For every positive multiple $a n$
+the map $D^{an}$ contains a full factor $\Fr_1$, since $n\ge\ell$.
+The compactly supported trace formula counts its geometric fixed
+points~\cite[Lemmas~2.8--2.9]{cheng}. One can also take the
+closure of the graph of $(1,D,\ldots,D^{\ell-1})$ in a product
+of projective compactifications of $Y'$. The cyclic shift appending
+$\Fr_1$ of the first coordinate extends $D$ and its $\ell$th power
+is $\Fr_1$. The open graph and its complement are preserved in both
+directions. Fixed points are finite since $(D^{an})^\ell=\Fr_{an}$.
+At each fixed point the full Frobenius factor sends the maximal
+ideal into its square. The contracting trace theorem
+of~\cite[Theorem~2.1.3]{varsh} applied to extension by zero gives
+local terms one in the open and zero on the boundary.
+
+The trace in top degree $2\ell$ is $2^{an}$ times the number of
+components fixed by $D^{an}$. The component lines are permuted
+with generic degrees, which on a fixed component equal $2^{an}$ by
+the $\ell$th power relation. For $a=1$ there is at least one fixed
+component. Below top degree the signed power sums of the eigenvalues
+of $D^n$ are therefore integers. Their signed multiplicities are
+Galois invariant by the Vandermonde matrix on distinct nonzero
+eigenvalues. If an eigenvalue occurs in degree $i<2\ell$ its
+$\ell$th power is a Frobenius eigenvalue, so all its conjugates
+have modulus $\rho=2^{nh/(2\ell)}$ with an integer weight
+$0\le h\le i$ by~\cite{deligne}. For its monic minimal polynomial
+$P(X)=\sum_{j=0}^b P_jX^j$, complex conjugation gives
+$X^bP(\rho^2/X)=P_0P(X)$. Hence $P_j\ne0$ implies
+$\rho^{2j}\in\Q$, or $\ell\mid nhj$. Taking $j=b,b-1$ shows
+that a nonzero sum of conjugates requires $\ell\mid h$ since
+$\gcd(n,\ell)=1$. Thus all surviving lower weights are at most
+$\ell$. This proves the count.
+
+The numerical inequality makes the count positive. At a fixed
+point of $D^n$ the two lists have entries in $\F_{2^n}$.
+The action of $D$ there is $\Fr_j$ for $j\ell\equiv1\bmod n$
+by $D^\ell=\Fr_1$. Thus row zero gives a derivative collision
+for the translated support. The two inputs are distinct up to
+translation by one since the point is on neither section.
+\end{proof}
+
+\section{Approximating two targets}
+
+Write $\T=\mathbb R/\Z$ with distance to zero denoted by
+$\|\cdot\|$. Consider the subgroup of $\T^4$
+\[
+ G=\{(j/n,js_1/n,js_2/n,js_3/n):j\in\Z\}.
+\]
+Its annihilator in $\Z^4$ consists of the vectors
+$v=(c,w_1,w_2,w_3)$ satisfying \eqref{eq:relation}.
+Call such a vector short if its coordinates have absolute values
+at most $M=16384$.
+
+\begin{lemma}\label{lem:approx}
+Let $h\in\T^4$ satisfy $v\cdot h=0$ in $\T$ for every short
+annihilator $v$. Some $g\in G$ then satisfies
+$\|g_i-h_i\|<\eta=1/M$ for all four coordinates.
+\end{lemma}
+\begin{proof}
+Set $\beta=\pi/(M+1)$. Use the real sequence
+$a_j=\sin(j\beta)$ for $1\le j\le M$, zero elsewhere, and put
+\[
+ K(z)=\left|\sum_j a_j\exp(2\pi\mathrm i j z)\right|^2,\qquad
+ f_r=\sum_j a_j a_{j+r}.
+\]
+Its Fourier coefficients $f_r$ are nonnegative and supported
+on $|r|\le M-1$. The sine recurrence and nonnegativity at the
+two boundary indices outside the support give
+\[
+ f_{r-1}+f_{r+1}\ge2\cos(\beta) f_r
+\]
+for every integer $r$. Let $P(z)=\prod_{i=0}^3 K(z_i)$. The
+average over $G$ of $P(g-h)$ is strictly positive, since only
+annihilator frequencies survive, all phases there are one and the
+constant coefficient is positive. For each $i$ the Fourier
+coefficients of $P(z)\cos(2\pi z_i)$ dominate those of
+$\cos(\beta)P(z)$ term by term. Their support is still inside
+the box of radius $M$, so the same inequality holds for averages
+at $g-h$. Consequently the weighted average with weights $P(g-h)$
+of $\sum_i\sin^2(\pi(g_i-h_i))$ is at most
+$4\sin^2(\beta/2)$. This is strictly below $\sin^2(\pi/M)$,
+since
+\[
+ 2\sin(\beta/2)<\frac{\pi}{M+1}
+ <\frac{\pi}{M}\left(1-\frac{\pi^2}{6M^2}\right)
+ \le \sin(\pi/M).
+\]
+The middle inequality follows from $\pi^2<10$ and
+$10(M+1)<6M^2$. Some element of $G$ meets the required bounds.
+\end{proof}
+
+In this and the next section it suffices to use the weaker precision
+$\delta=1/1024$ in the lemma.
+Use real representatives for two targets
+\[
+ h=(a,b_1,b_2,b_3),\qquad
+ h'=\left(\frac{1-\tau a}{3},\,z_1-\frac{\tau b_1}3,\,
+ z_2-\frac{\tau b_2}3,\,z_3-\frac{\tau b_3}3\right).
+\]
+Set $b_0=z_0=0$ and let $B=\max_i b_i-\min_i b_i$, including
+$i=0$. The $z_i$ are taken on a circle of circumference one.
+
+\begin{lemma}\label{lem:targets}
+Suppose both targets meet the hypothesis of
+Lemma~\ref{lem:approx}, and the four $z_i$ have every circular
+gap at most $31/96$. Either set of conditions below suffices to
+exclude APN.
+\[
+\begin{array}{c|ccc}
+ &a&B&\tau\\\hline
+ \mathrm{I}&1/64&\le 7/64&0\\
+ \mathrm{II}&[1/64,1/15]&0&|\tau|\le1/2
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:approx} to the two targets independently.
+The first gives $a'=\ell/n$, $1\le\ell<n$, and lifted residues
+$U_i\equiv\ell s_i\bmod n$ with $b'_i=U_i/n$ satisfying
+\[
+ |a'-a|<\delta,\qquad |b'_i-b_i|<\delta,\qquad U_0=0 .
+\]
+Their span $s$ satisfies $s/n\le B+2\delta$. In each case
+\[
+ (14\ell+6s)/n<14(a+\delta)+6(B+2\delta)<1 .
+\]
+The second approximation gives $\nu\in\Z$ with
+$|\nu/n-(1-\tau a)/3|<\delta$ and all
+$\nu s_i/n$ within $\delta$ modulo one of $z_i-\tau b_i/3$.
+Put
+\[
+ r=n-3\nu,\qquad \tau'=r/\ell .
+\]
+Because $n$ is a prime at least five and $\ell<n$, choose an
+integer $d'$ with $d'n\equiv r\bmod 3\ell$. Then
+$d'\equiv1\bmod3$ and
+\begin{equation}\label{eq:transfer}
+ \frac{d'U_i}{3\ell}\equiv
+ \frac{\nu s_i}{n}+\frac{\tau' b'_i}{3}\pmod1.
+\end{equation}
+Indeed write $U_i=\ell s_i-k_i n$ and expand the right side
+as $s_i/3-rk_i/(3\ell)$.
+
+The error in any difference of two circular positions relative
+to $z_i-z_j$ is strictly below
+\[
+ 2\delta+\frac{|\tau'-\tau|B+2\delta|\tau'|}{3}.
+\]
+In case I this is at most
+$2\delta+\delta(1/8+2\delta)/(1/64-\delta)=1/96$
+using $|\tau'|<3\delta/(a-\delta)$.
+In case II, $|\tau'|\le(a/2+3\delta)/(a-\delta)<1$,
+so the same conclusion holds. Each original gap is at least
+$1-3(31/96)=1/32$. Hence the cyclic order is unchanged and all
+new gaps are strictly less than $1/3$. Explicitly, choose lifts
+of the four errors in \eqref{eq:transfer} using the individual
+errors of size below $\delta$ for the second approximation.
+The displayed estimate bounds their actual pairwise differences,
+so the same ordering works across the gap through zero.
+Proposition~\ref{prop:gaps} proves the lemma.
+\end{proof}
+
+\section{A simplex for the four circular positions}
+
+Suppose Theorem~\ref{thm:main} fails.
+When there is no nonzero short annihilator, take case I with
+all $b_i=0$ and the four $z_i$ equally spaced. We may therefore
+assume that the short annihilators span one rational line.
+If $n\le M$, the vectors $(n,0,0,0)$ and $(-s_1,1,0,0)$ are
+short and independent. Thus $n>M$. The primitive integer vector
+$v$ on the line is an annihilator, since the common divisor
+removed from a short vector is smaller than the prime $n$.
+Every short annihilator is an integer multiple of $v$.
+Choose its sign so that $c\ge0$. The balanced list $w$ is
+nonzero since otherwise $0<c\le M<n$.
+
+Put $T=\sum_{w_i>0}w_i$. We seek targets with
+\begin{equation}\label{eq:twotargets}
+ c a+\sum_{i=0}^3 w_i b_i=L\in\Z,\qquad
+ 3\sum_{i=0}^3 w_i z_i\equiv -c+\tau L\bmod3 .
+\end{equation}
+Together these equations imply $v\cdot h=v\cdot h'=0$ in
+$\T$. For a cyclic order $\pi_0,\pi_1,\pi_2,\pi_3$ of the
+four positions, let
+\[
+ C_j=\sum_{i=j}^3 w_{\pi_i}\quad(1\le j\le3),\qquad C_4=0.
+\]
+Take the successive gaps to be $(1-r_j)/3$ for numbers $r_j$
+of sum one all at least $1/32$. These produce four distinct
+positions with gaps at most $31/96$. Translation to set $z_0=0$
+does not change the second congruence since the weights sum
+to zero. That congruence is precisely
+\begin{equation}\label{eq:simplex}
+ \sum_{j=1}^4 C_j r_j\equiv c-\tau L+\sum_{j=1}^4 C_j\bmod3 .
+\end{equation}
+This follows by summing the preceding gaps for each position,
+starting at $\pi_0$.
+
+Write $C_-=\min C_j$, $C_+=\max C_j$, $P=C_+-C_-$.
+The values of $\sum_j C_j r_j$ fill the interval
+\[
+ \left[\frac{\sum_j C_j}{32}+\frac78 C_-,
+       \frac{\sum_j C_j}{32}+\frac78 C_+\right].
+\]
+In particular this includes
+$[C_-+P/8,C_+-P/8]$. We can always choose an order with
+$P=T$ by grouping the positive and negative weights in consecutive
+blocks. Any order has $P\le T$ by taking differences of partial sums.
+
+\subsection*{Small values of the constant term}
+
+Suppose $0\le c\le14$. If $T=1$ the balanced list is
+$(-1,0,0,1)$ up to permutation, a case treated below.
+If $T\ge2$ take case I, $L=0$ and
+\[
+ b_i=-\frac{ca}{T}\big([w_i>0]-[w_0>0]\big).
+\]
+This gives the first equation of \eqref{eq:twotargets} and
+$B\le7/64$. For $T\ge4$ take $P=T$. The central interval
+$[C_-+P/8,C_+-P/8]$ has length at least three, so it contains
+a representative of the required residue class in
+\eqref{eq:simplex}.
+
+For $T=2,3$ it suffices to find an integer $j$ strictly between
+$C_-,C_+$ with $j-\sum_i C_i\equiv c\bmod3$. Every such integer
+is in the central interval. The possible residues as the order
+varies are given here.
+\[
+\begin{array}{cc|c}
+\toprule
+T&w\text{ up to sign and permutation}&
+ j-\sum_i C_i\bmod3\\
+\midrule
+2&(-2,0,0,2)&0,1,2\\
+ &(-2,0,1,1)&0,1,2\\
+ &(-1,-1,1,1)&0\\
+\midrule
+3&(-3,0,0,3)&1,2\\
+ &(-3,0,1,2)&0,1,2\\
+ &(-3,1,1,1)&1,2\\
+ &(-2,-1,1,2)&0,1,2\\
+\bottomrule
+\end{array}
+\]
+The table is a finite enumeration of the partitions of $T$ on
+each side of zero into at most four parts in total. For each row
+one takes the at most $24$ permutations, computes the suffix sums
+and lists the indicated integers. The accompanying verifier
+performs these exact steps. Negating a weight list negates the
+residue set and preserves each set displayed.
+If $w=(-3,0,0,3)$ and $3\mid c$ the vector would be imprimitive.
+The remaining possibilities are a fixed difference, a difference
+of two pair sums with $3\nmid c$, and the list $(-3,1,1,1)$
+up to sign and permutation with $3\mid c$. We will handle these
+three types separately.
+
+\subsection*{Larger constant terms}
+
+For $c\ge15$ choose $L=\lceil c/64\rceil$, $a=L/c$ and all
+$b_i=0$. This gives case II since $a\le1/15$ for $15\le c\le64$
+and $a\le1/64+1/c<1/32$ otherwise. Take
+$\tau=\pm1/(2L)$. For $T\ge4$ we can again take $P=T$ and use
+the length-three interval. For $T\le3$ we need an order and sign
+for which \eqref{eq:simplex} admits a half-integer strictly
+between $C_-$ and $C_+$. Every such half-integer lies in the
+central interval, since $P/8\le3/8$.
+When $T=3$, taking $P=T$ provides three consecutive
+half-integers, enough with either sign. When $T=2$ and $P=T$,
+the two half-integers together with the choice of sign give
+three consecutive integers after adding $\tau L$, again enough.
+For $T=1$, the list has a $1$, a $-1$ and two zeros. Take
+$-1$ first and place $1$ in any of the remaining positions.
+The $C_j$ are then zeros and ones with sum one, two or three.
+Thus the half-integer $1/2$ meets the required congruence for
+some order. In every case Lemma~\ref{lem:targets} excludes APN.
+
+\section{The remaining three types of relation}
+
+We continue under the assumption that the short annihilators span
+a line, using its primitive generator. We may permute the four
+positions for the construction without changing the relation bound.
+Here is the convention which permits this. To approximate the four
+lifted positions $U_i$ with targets $b_i$ (now not necessarily
+$b_0=0$), use
+\[
+       (a,b_1-b_0,b_2-b_0,b_3-b_0)
+\]
+in Lemma~\ref{lem:approx}. It suffices that $ca+\sum_i w_i b_i=0$.
+We use the full precision $\eta=1/M$. Subtracting the lift of the
+position with target zero gives errors below $2\eta$ in all
+normalized positions, and in fact in every difference.
+Since $\ell$ is invertible modulo $n$ this amounts to translating
+the support before applying the component argument. Also
+$|\ell/n-a|<\eta$.
+
+\subsection{A binary component}
+
+Suppose the translated lifts have minimum zero, span $s$ and
+$14\ell+6s<n$. Suppose the fractional parts of the other three
+lifts divided by $\ell$ lie in $[l,r]$, with both endpoints attained,
+\[
+         1/4<l<1/2<r<3/4,\qquad r-l<1/4,
+\]
+and none of the three equal to $1/2$. We show that the support is
+not APN.
+
+Use the row scheme of Proposition~\ref{prop:gaps} with just the
+equations $L_i(x)=L_i(y)$, without any open restriction. Put
+\[
+ X(t)=\lfloor 2t\rfloor\bmod2,\qquad t_i=i/\ell+\theta,\qquad
+ x_i=X(t_i),\quad y_i=X(t_i+1/4).
+\]
+Modulo one the four phases in a row have gaps less than $1/2$.
+Hence each row in each list contains both bits and the two
+products vanish. In the first list the entry at the minimum lift
+is the unique minority for
+$t_i\bmod(1/2)\in[1/2-l,1-r)$. This interval has length greater
+than $1/4$, so for each row at least one list has the minority there.
+The corresponding $H_i$ equals one. Selecting that list's column
+of index $i$ in each row gives an upper triangular minor with
+diagonal one, since wrapped entries have zero derivative.
+The binary points are therefore smooth of dimension $\ell$.
+
+During a jump in either list all entries changing in any one row
+have the same old bit. Indeed the only repeated phases modulo $1/2$
+come from coincident fractional parts. The unchanged entries include
+both bits, since neither endpoint is monochromatic. Varying all
+the changing coordinates freely thus joins the endpoints by an
+irreducible affine space. By uniqueness at smooth points all our
+configurations lie on a single component, stable under $D$, which
+advances $\theta$ by $1/\ell$. Every $H_i(x)$ is nonzero somewhere
+on this component, and the first bits of the two lists agree for
+some parameters and disagree for others. Consequently the component
+has a nonempty open part in $Y'$ of Proposition~\ref{prop:gaps}.
+This is a $D$-stable component of $Y'$ and the count there proves
+the assertion.
+
+\subsection{A fixed difference}
+
+For the list $(-1,0,0,1)$ in this order take $a=1/104$ and
+the four targets divided by $a$ to be
+\[
+                       c+21/50,\quad 0,\quad 29/50,\quad 21/50 .
+\]
+Here $1\le c\le14$ since the positions are distinct. The two lifts
+of the given pair differ by exactly $c\ell$, since the difference
+minus $c\ell$ is zero modulo $n$ and its absolute value is below
+$(2+c)\eta n<n$. The two low positive targets give ratios to
+$\ell$ within $(2+29/50)\eta/(a-\eta)<1/50$ of their indicated
+values. Thus the fractional parts meet the binary conditions above,
+and zero is the minimum. The size bound holds since
+\[
+            14(a+\eta)+6((14+21/50)a+2\eta)<1 .
+\]
+
+\subsection{A centre and three other positions}
+
+For the balanced list $(-3,1,1,1)$, choose its sign as written,
+so the corresponding $c$ may have either sign. Here $3\mid c$
+and $|c|\le12$. Set $a=1/64$ and take targets divided by $a$
+\[
+               2/5+j,\qquad 0,\qquad 3/5+k,\qquad 3/5+m .
+\]
+Use $j=\max(c,0)/3$ and split $\max(-c,0)=k+m$ into two
+nonnegative integers as equally as possible. Then $j\le4$,
+$k,m\le6$ and the target equation holds. A ratio with target $t$
+differs from $t$ by less than $(2+t)/255$. This keeps the first
+phase below $1/2$ and the last two above it, with minimum lift
+zero. Their total phase span is less than
+$1/5+11/255<1/4$ because $j+\max(k,m)\le6$. All phases other
+than zero lie in $(1/4,3/4)$. Finally
+$14(a+\eta)+6((6+3/5)a+2\eta)<1$.
+The binary component excludes both signs.
+
+\subsection{Two pairs with a constant difference}
+
+Order the positions so the relation becomes
+\[
+              c+s'_0-s'_1-s'_2+s'_3\equiv0\bmod n ,
+              \qquad 1\le c\le14.
+\]
+Here the primed positions are a permutation of the original ones.
+Set
+\[
+       a_0=1/104,\quad A_0=1/390,\quad B_0=11/3900 .
+\]
+Use the approximation convention at the start of this section,
+with first target $a_0$ and position targets
+\[
+                      0,\quad A_0,\quad ca_0+B_0,\quad A_0+B_0 .
+\]
+These targets satisfy the given relation exactly. Let the resulting
+lifts be $0,A,T,C$. We have $c\ell-A-T+C\equiv0\bmod n$,
+and the absolute value is below $(c+6)\eta n<n$. Thus for
+$B=C-A$ we have $T=c\ell+B$. We know
+\[
+        |\ell/n-a_0|,\quad |A/n-A_0|,\quad |B/n-B_0| < \delta_0=1/8192
+\]
+by the pairwise error estimates. Write
+\[
+ \alpha=A/\ell=1/4+r,\qquad \beta=B/\ell=1/4+s,
+ \qquad \gamma=\alpha+\beta=1/2+\delta,\qquad \delta=r+s.
+\]
+Then
+\begin{equation}\label{eq:parrange}
+       0<r<s<1/16,\qquad 2r+3s<1/4 .
+\end{equation}
+Indeed $B/n-A/n>49/3993600$, and the lower and upper
+bounds for $r$ are $49/62220$ and $1999/60660$. The upper bound
+for $s$ is $18187/303300$, giving $2r+3s<74551/303300$.
+Take the lifts
+\[
+                  U=\{0,A,c\ell+B,A+B\}.
+\]
+Their span is $c\ell+B$ and
+$(14\ell+6(c\ell+B))/n < (14+6(14+5/16))(1/104+\delta_0)
+=828563/851968<1$.
+
+Use the row equations $L_i(x)=L_i(y)$ of
+Proposition~\ref{prop:gaps}, initially without any open condition.
+For $t_i=i/\ell+\theta$, $\theta\in\mathbb R$, put
+\[
+    x_i=X(t_i),\qquad y_i=X(t_i+\beta),\qquad
+    X(t)=\lfloor 2t\rfloor\bmod 2 .
+\]
+The wrap convention holds on binary entries. In each list, the
+four arguments of a row differ by $0,\alpha,\beta,\gamma$ modulo
+one. Their successive circular gaps are all less than $1/2$,
+so both colors occur and each product in the row vanishes.
+The four offsets are also distinct modulo $1/2$. Thus at each
+jump at most one entry changes in each row of either list.
+The other three must contain both colors since both configurations
+are mixed. Hence one can vary all the changing coordinates freely
+in an affine space in the row scheme, joining the two endpoints.
+
+\paragraph{A change of Frobenius powers.}
+We prove that each binary point above lies on a unique geometric
+component, although the original row Jacobian need not have full
+rank there. Write
+\[
+ a=1/4-r-2s,\quad b=1/4-s,\quad h=1/4-r,\quad
+ d=1/4+r,\quad e=1/2-2s,\quad f=1/2-\delta .
+\]
+These are in increasing order in $(0,1/2)$.
+Set $J_0=[a,b)$, $J_1=[b,d)$, so $J_1=J_0+\delta$.
+Define $P(t+1)=P(t)+1$, taking on $[0,1)$ the indicator of
+\[
+   J_0\ \cup\ ((J_0\cup J_1)+1/2)\ \cup\ E_0\ \cup\ E_1,
+   \qquad E_0=[e,1/2+r-s),\quad E_1=[1-2s,1).
+\]
+The required inequalities are
+\begin{equation}\label{eq:parpot}
+ P(t)\le P(t+\alpha),\quad P(t)\le c+P(t+\beta),\quad
+ P(t)\le P(t+\gamma).
+\end{equation}
+There is equality in the last inequality for $t\bmod(1/2)\in[a,d)$.
+To verify the first inequality, translation by $\alpha$ sends
+$J_0$ to $E_0$, the shifted $J$ intervals to $[1-2s,1+2r)$,
+$E_0$ inside the shifted $J$ intervals and $E_1$ above one.
+The second follows from $c\ge1$. For the third, translation by
+$\gamma$ sends $J_0$ to $J_1+1/2$, the shifted $J$ intervals above
+one, $E_0$ into $[1-2s,1+2r]$ and $E_1$ above one.
+For equality on both copies of $J_0,J_1$ use
+$J_1+\delta=[d,d+\delta)\subset[d,e)$ by~\eqref{eq:parrange}.
+
+Choose $K$ with $p_i=K+P(t_i)\ge0$ for all $0\le i<\ell$.
+Substitute $x_i=\tilde x_i^{2^{p_i}}$ and
+$y_i=\tilde y_i^{2^{p_i}}$. By~\eqref{eq:parpot} both sides of
+row $i$ are now $2^{p_i}$-th powers, since wrapping adds one
+to the Frobenius exponent per turn. Take the common Frobenius
+root in this equation. The resulting scheme has the same underlying
+geometric space up to homeomorphism. Indeed the coordinate powers
+give a universal homeomorphism, and taking the row roots preserves
+the underlying closed sets after any field extension. Binary
+points are unchanged.
+
+\paragraph{Rank at the binary points.}
+In a mixed binary row a derivative entry can be nonzero only
+at a unique minority bit, where it equals one if the corresponding
+Frobenius exponent after extraction is zero. Call positions $0$
+and $A+B$ the first and last positions of the row.
+In the following table take $t=t_i\bmod(1/2)$.
+The entries specify the list having a minority bit at the indicated
+position, before taking account of the exponents.
+\[
+\begin{array}{c|cc}
+ \toprule
+ t &\text{first}&\text{last}\\
+ \midrule
+ {}[0,a) &y&x\\
+ {}[a,b) &-&x\\
+ {}[b,h) &-&y\\
+ {}[h,e) &x&y\\
+ {}[e,f) &x&-\\
+ {}[f,1/2)&y&-\\
+ \bottomrule
+\end{array}
+\]
+Indeed for $x$ the four bits at $0,\alpha,\beta,\gamma$,
+up to common complementation, are
+$0,[t\ge h],[t\ge b],[t<f]$. For $y$ replace $t$ with
+$t+\beta$ modulo $1/2$. No other position can be a minority.
+Every first entry indicated is retained by the row root, and
+every last entry on $[a,d)$ is retained by the equality
+in~\eqref{eq:parpot}. We need no other last entry.
+
+To see full row rank, use columns occurring in only one remaining
+row. A first column can be shared only with a last column in the
+same list in the row at phase $t-\delta$ modulo $1/2$.
+A last column can be shared only with a first column at
+$t+\delta$. The following three classes thus have a column of
+their own in the entire matrix.
+\begin{itemize}
+\item For $[0,a)$ use the first $y$ column. The preceding phase
+is below $a$ or at least $f$, with no last $y$ entry.
+\item For $[b,d)$ use the last $y$ column. The next phase is in
+$[d,d+\delta)\subset[d,e)$, with no first $y$ entry.
+\item For $[d,f)$ use the first $x$ column. The preceding phase
+is at least $b$, with no last $x$ entry.
+\end{itemize}
+After these rows are removed, $[a,b)$ has the last $x$ column
+to itself, since its next phase is in $[b,d)$. Finally $[f,1/2)$
+has the first $y$ column to itself, since its preceding phase
+is in $[1/2-2\delta,f)\subset[d,f)$ by~\eqref{eq:parrange}.
+This proves full rank, even if additional last columns were retained.
+
+The transformed binary points are therefore smooth of dimension
+$\ell$, each on just one component. The same uniqueness holds
+in the original scheme by the homeomorphism. The affine spaces at
+successive jumps show that all these points lie on one component,
+stable under $D$ since it advances $\theta$ by $1/\ell$. For
+each $i$ there is a choice with $t_i=1/4$ giving $H_i(x)=1$.
+Thus $\prod_i H_i(x)$ is not identically zero on the component.
+At $t_0=0$ the first entries of the lists agree and at $t_0=1/4$
+they differ. Hence that component is contained in neither of
+the two trivial sections. Its nonempty open part gives the required
+$D$-stable geometric component in $Y'$. The size test in
+Proposition~\ref{prop:gaps} now excludes APN.
+
+This completes the proof of Theorem~\ref{thm:main}.
+
+\small
+\begin{thebibliography}{9}
+\bibitem{reduction}
+\emph{Quadratic lifts of weight-four APN powers}, companion draft.
+See the final section on the size test for prime degrees in
+\texttt{weight-four-reduction/reduction.tex}.
+\bibitem{templates}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}
+{Fractional Frobenius exponents}, smooth twisted fixed point count.
+\bibitem{cheng}
+K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}
+{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$},
+arXiv:2612.01066v1 (2026).
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{varsh}
+Y. Varshavsky,
+\href{https://arxiv.org/abs/math/0505564}
+{Lefschetz--Verdier trace formula and a generalization of a theorem of
+Fujiwara}, \emph{Geometric and Functional Analysis} 17 (2007).
+\bibitem{deligne}
+P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\end{thebibliography}
+\end{document}

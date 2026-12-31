@@ -1,0 +1,109 @@
+\section{Two moves on the zero fiber}
+
+Use the same collision equations, now on the original lists.
+Set
+\[
+          I_0=\{0,a,b,c\},\qquad R=I+T^a+T^b+T^c.
+\]
+Take an integral column $w$ and odd $m>1$ with
+\begin{equation}\label{eq:column}
+                         Rw=m\mathbf e_0 .
+\end{equation}
+We use $m$ as a modulus, with no primality assumption.
+A vector in $(\Z/m)^e$ is called legal if all entries are
+nonzero modulo $m$. A binary word $y$ is proper if every row
+$i+I_0\bmod e$ contains both values.
+
+\begin{proposition}\label{prop:torus}
+Suppose that for some $0\le q<e$ and integer $j$ the vectors
+\[
+  v=(T-I)^{-1}(w+jT^qw),\qquad v+w
+\]
+are legal modulo $m$. Suppose also there is a proper $y$ with
+the following two properties.
+\begin{enumerate}
+\item One bit change makes row zero monochrome while all other
+rows stay mixed.
+\item Single-bit changes through proper words take $y$ to $Dy$.
+\end{enumerate}
+Then $d_S$ fails APN.
+\end{proposition}
+\begin{proof}
+The inverse is $I+T+\cdots+T^{e-1}$. Hence
+\[
+            Rv=0\bmod m,\qquad
+            v\ \longrightarrow\ v+w\
+                     \longrightarrow\ v+w+jT^qw=Tv
+\]
+is a sequence of legal vectors in the kernel of $R$ modulo $m$.
+For $\zeta$ of order $m$ over $\kk$ use the first list
+$x(v)$ defined by
+\[
+                 \frac{x_i(v)}{1+x_i(v)}=\zeta^{v_i}.
+\]
+It has $L_i(x(v))=0$ for all $i$, as does every proper
+second list $y$. All partials of $L_i$ with respect to $x_i$
+on this first list are nonzero, since the product of the
+three ratios omitting offset zero is $\zeta^{-v_i}\ne1$.
+Consequently each such pair of lists is smooth on the
+incidence by the triangular Jacobian. This includes all
+junctions below. The first list is nonbinary at every site,
+so the two translation sections are excluded.
+
+By~\cite[Lemma~11]{infinity} the first move identifies the
+geometric components of $(x(v),y)$ and $(x(v+w),y)$.
+In brief, vary the first ratios as $\zeta^{v_i}t^{w_i}$,
+with exponents extended by doubling after $e$ steps.
+Only row zero can change, by~\eqref{eq:column}.
+On the open where the ratios avoid one, its value is
+\[
+         f(t)=\frac{1+t^m}
+           {\prod_{u\in I_0}(1+\zeta^{v_u}t^{w_u})}.
+\]
+On the second list vary the changing bit at site $h$ by $z$.
+All other rows stay at zero since their fixed sites already
+contain both bits whenever the changing site occurs there.
+The row at zero reads $z^{2^d}=f(t)$ where $u=h+de$
+is the unique occurrence in this row. This curve is irreducible
+by Eisenstein at the simple zero $t=1$, including the purely
+inseparable cases. Its points $t=1,\zeta$ give the desired move.
+
+At fixed first list, changing a bit between two proper words
+is an entire line on the incidence for the same reason about
+the fixed sites. Thus we may replace $y$ by $D^qy$ using the
+second property and its shifts. Now use the image under $D^q$
+of the first move argument with initial vector $T^{-q}(v+w)$
+and increment $jw$ instead of $w$. The endpoints are legal
+since $T$ cyclically permutes entries with a unit factor.
+This gives the second move at $D^qy$, using $t=1,\zeta^j$
+before shifting. A zero increment requires no move.
+We can then reach $Dy$ through proper words. This joins the
+starting point to its shift on one geometric component, so
+the count on the derivative open in~\cite[Section~8]{infinity}
+excludes APN.
+\end{proof}
+
+\begin{lemma}\label{lem:arc}
+For a unit $k$ modulo $e$, put the points $kI_0$ on the
+circle $\Z/e$. If the largest consecutive gap $G_0$ is
+unique and $2G_0<e$, the required binary word in
+Proposition~\ref{prop:torus} exists.
+\end{lemma}
+\begin{proof}
+Use coordinates multiplied by $k$. The shortest interval of
+consecutive sites containing all four points has $e-G_0+1$
+sites, and is unique by the hypothesis on the largest gap.
+Set the word to zero on this interval except at its last
+site, and to one elsewhere. The two color intervals have
+sizes $e-G_0,G_0$. Both are too short to contain any row
+because rows are translates of the four points. Changing the
+last site to zero makes row zero monochrome. Every other row
+remains mixed since its unique shortest interval is a different
+translate.
+
+Shorten the zero interval by one site at the end, then
+lengthen it by one at the beginning. Both intermediate
+interval sizes are at most $e-G_0$ because $G_0+1\le e-G_0$.
+Thus we may shift the word by one in the new coordinates.
+Iterating $k$ times gives $Dy$ in the original coordinates.
+\end{proof}

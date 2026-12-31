@@ -1,0 +1,325 @@
+\section{Negative first and positive second coefficient}
+
+Here $a=-r,\ b=m$ and $\delta=mR-rP$.
+We use $T=w^2$ and the notation of~\eqref{eq:param}--\eqref{eq:images}
+with $\eta=1$. In particular
+\[
+ L_c=\frac{(1+C T^p)^R}{(1+T^R)^p},\qquad
+ A_0=L_c^{-Qg},\qquad
+ B_0=\frac{(1+c^{-r}T^\delta)(1+C T^p)^{rQ}}
+ {(1+T^R)^m}.
+\]
+If $\delta=R$ and $Q>1$, any class with $c^r=1$ has
+$B_0^R=L_c^{rQ}$. Its image satisfies $B_0^{gR}A_0^r=1$,
+which fails on any class with $c^r\ne1$ since
+\begin{equation}\label{eq:br}
+ B_0^R L_c^{-rQ}=
+ \frac{(1+c^{-r}T^\delta)^R}{(1+T^R)^\delta}.
+\end{equation}
+We will choose $c$ primitive of order $m$ whenever $\delta\ge0$
+and $g>1$, and $c=1$ for $g=1$. If $\delta=R$ and $g=1$,
+write $r=RV$. Then $R=VP+1$, so
+$(2-V^2)P=V+1$. This gives $V=1,P=2,R=3$.
+This one case $(a,b)=(-3,3)$ is deferred to the next section.
+All other choices with nonconstant coordinates have $B_0'\ne0$
+by Section~\ref{sec:characters}.
+
+\subsection{A negative or zero value of \texorpdfstring{$\delta$}{delta}}
+
+If $\delta<0$ and $p\ne R$, choose $c=1$ even when $g>1$.
+At $T=1$ the orders of $L_1,B_0$ are
+\[
+ R-p,\qquad rQ-m+s,\qquad s=2^{v_2(|\delta|)}.
+\]
+The ratio of the second to the first cannot occur at any other
+zero or pole of $L_c$ for any label. Indeed at a zero the
+ratio there would be $(rQ+\epsilon s)/R$, and at a pole
+$(-m+\epsilon s)/(-p)$ with $\epsilon=0$ or $1$.
+Equality in either case would give $\delta=Rs$ or $ps$,
+both positive. The same distinction applies with $A_0$ in
+place of $L_c$ by its fixed exponent. Thus no different class
+can have the same image.
+
+On the $T$-line the place $1$ is totally ramified over
+$k(L_1,B_0)$. The poles of $B_0$ above $L_1=1$ are precisely
+$0,\infty$, interchanged by inversion. Write the degree as $2e$.
+It divides $|R-p|$, while $e$ divides
+$\ord_0(L_1-1)=\min(p,R)$. Hence $e=1$, giving the field
+$k(T+1/T)$, and $E_1=k(w+1/w)$ by inseparable root extraction.
+The cyclic automorphisms over $F_1$ must fix the images of
+$T=1$ and of $\{0,\infty\}$. The former is distinguished by
+the ratio, the latter by $A_0=1$ and the pole of $B_0$.
+Thus on $S=w+1/w$ the group acts by scaling.
+Choose either of $p,R$ greater than one. Its nonidentity
+roots of unity in $w$, taken in inverse pairs, give a preserved
+set of nonzero $S$-values by the zeros or poles of $A_0$.
+Their sum is one by summing all nonidentity roots of that
+order. Hence the scaling is trivial.
+
+If $\delta<0$ and $p=R=1$ we have $g=m>1$ and choose a
+primitive $c$. Now $\sqrt{L_c}$ is M\"obius in $w$, so
+$E_c=k(w)$. The poles of $B_0$ with $A_0=1$ are $0,\infty$,
+and the odd cyclic group fixes them individually. It fixes
+the unique zero and pole of $A_0$ as well, so is trivial.
+Any other parameter line with the same image has the same
+degree for $A_0$ and is identified by a M\"obius transformation
+preserving $\{0,\infty\}$. The identity label has constant
+$A_0$ here. Reducing by inversion to scaling, its zero and pole
+give the same class.
+
+If $\delta=0$ then as before $g=P=p>1$, $Q=1$ and
+$R^2=2P^2-1$, so $P<R$. The primitive label has
+$c^{-r}\ne1$. At zero on the $w$-line,
+\[
+ \ord_0(L_c-1)=2P,\qquad
+ \ord_0\mathcal K=-2(R-P).
+\]
+These statements follow from~\eqref{eq:character} since
+$Y_0$ is constant. The pole order of $\mathcal K$ at any
+finite nonzero point with $A_0,B_0$ finite and nonzero is
+at most two. Indeed $u,v$ are different from one by the
+disjoint zero groups, and the only denominator factor that
+can vanish is $1+Y_0/v$, with order two there.
+So the orders at zero cannot be matched at such a point
+in the following precise sense. The ramification index over
+$E_c$ at zero divides $\gcd(2P,2(R-P))=2$.
+At another preimage of that place the ratio of indices to
+the index at zero would be an integer, since $L_c$ is a square
+in $w$ and $P$ is odd. This is impossible since $2(R-P)>2$.
+The same comparison applies at infinity by inversion. We finish
+this case together with the positive $\delta$ cases below.
+
+\subsection{Positive \texorpdfstring{$\delta$}{delta} and the comparison at zero}
+
+In this range $R>P$, since
+\[
+ \delta=P+g(R^2-2P^2)
+\]
+and $r,m\ge3$. In particular $R\ge3$ and $p<R$.
+At $w=0$ one has $A_0=B_0=L_c=1$. At a finite nonzero
+point with $A_0,B_0$ finite and nonzero the factors
+$1+T^R$, $1+C T^p$, $1+Y_0$ cannot vanish.
+Indeed the only possible shared root of the first two
+for the identity class is $T=1$, where $L_1$ is nonunit.
+For a rational function $f$ with finite nonzero value at a
+point we call $\ord(f-f(\text{point}))$ its local multiplicity.
+
+We will use the following elementary computation. On the
+$T$-line for nonzero $c_1,c_2$ and distinct positive odd
+integers $i,j$, consider
+\[
+ f(T)=\frac{(1+c_1T^i)^j}{(1+c_2T^j)^i}.
+\]
+At a nonzero point away from the two factors, multiplicity
+is one unless $c_1T^i=c_2T^j$. If these agree at $h$,
+write $\lambda=h/(1+h)$ and $k_0=2^{v_2(i-j)}$.
+The multiplicity is $k_0$ or $k_0+1$, the latter requiring
+$h^{k_0-1}=1$. Indeed substituting $T(1+l)$ at the point
+and dividing by the value gives coefficient
+$\lambda^{k_0}+\lambda$ at $l^{k_0}$ and no earlier nonconstant
+term. This follows by comparing $(1+l)^i$ and $(1+l)^j$
+through degree $k_0$. The logarithmic derivative has order
+$k_0$ by direct differentiation, forcing the stated next order
+if the coefficient vanishes. On the $w$-line the multiplicities
+are doubled.
+
+The orders used below are as follows, with $o=\ord_0\mathcal K$:
+\[
+ \ord_0(L_c-1)=2p,\quad
+ o=\begin{cases}
+ R+3\min(0,2\delta-R)-2\min(0,\delta-P)& Q=1,\\
+ 4P+3\min(0,R-2P)+2\min(0,\delta-R)-2\min(0,\delta-P)& Q>1.
+ \end{cases}
+\]
+They follow from~\eqref{eq:character}. When $\delta<P$,
+$B_0-1$ has order $2\delta$ at zero since $P,R>\delta$.
+For $Q>1$ and $\delta\ge R$, the ratio in~\eqref{eq:br}
+minus one has order $2R$, including $\delta=R$ since
+$c^{-r}\ne1$ there. Consequently the index of $w=0$
+over $E_c$ divides two. For $Q=1,\delta\ge P$ this uses
+$2\delta>R$, so $o=R$. Indeed $R<2P$ suffices and
+$R\ge2P$ gives $R^2-2P^2\ge R$.
+For $Q=1,\delta<P$, any odd common divisor of $p,\delta,o$
+would divide $R$ by the formula. For $Q>1,\delta<R$ we have
+$R<2P$ for the same reason. The ratio~\eqref{eq:br}
+minus one now has order $2\delta$, and $o=R$ for $\delta<P$
+or $R+2\delta-2P$ for $\delta>P$, again giving the claim.
+
+Suppose a finite nonzero point is over the same place of
+$E_c$ as zero. If $f$ is the ratio of its index to the
+index at zero, the local multiplicity of $L_c$ there on
+the $T$-line must be $fp$, so $f$ is a positive integer.
+The order of $\mathcal K$ there must be $fo$.
+The contradiction below uses just these multiplicity and
+order comparisons, and those from~\eqref{eq:br}, without
+requiring coincidence of the actual values of the units.
+
+\subsubsection*{The case $Q=1$}
+
+Write $k_0=2^{v_2(R-P)}$. For $P>1$ the multiple $fP$
+can only equal $k_0+1$ by the calculation for $L_c$, since
+$P$ is odd. If $\delta<P$ we have $R<\sqrt2 P$ and
+$k_0+1\le R-P+1<P$ for odd $P\ge3$, impossible.
+Otherwise $o=R$ and $f$ is odd. At the finite point the
+factor $1+u^2/v$ has order $2k_0$, and
+$1+Y_0/u$, $1+Y_0/v$ have orders zero or respectively
+one and two. These last two cannot both vanish there,
+since that would give $u=v=u^2$. Thus the only odd
+possibility is
+\[
+ fR=2k_0+3=2fP+1.
+\]
+It forces $f=1$, $R=2P+1$ and $k_0=P-1$.
+But then $P-1$ divides $P+1$, so $P=3$ and
+$2^{v_2(P+1)}=4\ne P-1$.
+
+For $P=1$ one has $g>1$ and $o=R$.
+If $1+u^2/v$ vanishes, then $f$ is $k_0$ or $k_0+1$.
+In the first case $f R\le2k_0$ by parity, impossible.
+In the second case the same odd comparison gives $R=2+1/f$
+with $f>1$. Otherwise $fR\le3$.
+Only $P=1,R=3$ remains, treated separately below.
+
+\subsubsection*{The case $Q>1$}
+
+Here $\delta$ is odd. Put $J_c=B_0^R L_c^{-rQ}$.
+If $\delta=R$ the multiplicity of $J_c$ on the $T$-line
+would have to be $fR$. This is impossible since the quotient
+in~\eqref{eq:br} is separable with nonzero derivative at
+every point in question. Suppose $\delta\ne R$ and put
+$k_1=2^{v_2(\delta-R)}$. The required multiplicity of $J_c$
+is $f\min(\delta,R)$. At the finite point this multiplicity
+is one unless $Y_0=u^2$, when it is $k_1$ or $k_1+1$.
+In this latter case the order of $\mathcal K$ is
+\[
+ 2k_1+\epsilon,\qquad \epsilon\in\{0,3,-2\}.
+\]
+Indeed $1+u/v$ has a simple zero if it vanishes, while
+$1+Y_0/v$ has order two if it vanishes, and both cannot
+vanish with $Y_0=u^2$.
+If $\delta=1$ then $o=R$. When $Y_0=u^2$ we would have
+$f\ge k_1\ge2$, $fR\le2f+3$, impossible for $R\ge5$.
+Without that equality $fR\le3$. For $R=3$ necessarily
+$P=2$ and $\delta=2+g>1$, so this disposes of $\delta=1$.
+
+For $\min(\delta,R)>1$ the odd integer $\min(\delta,R)$
+cannot divide $k_1$. Therefore
+\begin{equation}\label{eq:k1}
+ f\min(\delta,R)=k_1+1,\qquad
+ fo=2k_1+\epsilon
+\end{equation}
+with $f$ odd. If $\delta<R$ then $o$ is odd and the two
+equalities give $f=1$, $o=2\delta+1$. For $\delta>P$
+this gives $R=2P+1$, inconsistent with $\delta<R$.
+For $\delta<P$ it gives $R=2\delta+1$, $k_1=\delta-1$
+dividing $\delta+1$. Thus $\delta=3$, $R=7$ and
+$P<R<\sqrt2 P$ forces the even integer $P=6$,
+contrary to $\delta=6-23g$.
+
+If $\delta>R$ and $R<2P$, then $o=3R-2P$ is odd
+and less than $2R$, impossible in~\eqref{eq:k1}.
+If $R>2P$, then $o=4P$ and
+$f(R-2P)$ is one or two. The left side is odd, so
+$f=1$, $R=2P+1$ and $k_1=2P$. Thus $P$ is a power of two.
+The multiplicity $k_1+1$ requires
+$(T^R)^{2P-1}=1$ at the point, and $Y_0=T^R$.
+For $g=1$ one has $\delta-R=P(2P+3)$, contrary to
+$k_1=2P$. For $g>1$ primitivity of $c$ and
+$\gcd(r,g)=1$ imply $g\mid2P-1$ since
+$c^{-r}=T^{R-\delta}$. On the other hand
+\[
+ \delta-R=(2P^2+4P+1)g-P-1
+\]
+forces $g\equiv P+1\bmod 2P$. Thus $g=P+1$ divides
+$2P-1$, giving $P=2,g=3$. Here $\delta-R=48$,
+whose two-part is $16$ instead of $4$.
+
+\subsection{Completing the field comparisons}
+
+For $\delta\ge0$ outside $Q=P=1,R=3$, we have ruled out
+finite nonzero preimages of the places of zero and infinity
+over $E_c$, using inversion for infinity. For $g>1$ the values
+of $L_c$ at zero and infinity differ since $C^R\ne1$.
+Hence $[k(w):E_c]\le2$ and an extension of degree two
+would have an involution fixing zero and infinity individually,
+impossible in characteristic two. Thus $E_c=k(w)$.
+For $g=1$ the two points are interchanged by inversion, so the
+degree is two or four. In degree four there would be a
+nontrivial involution of $k(S)$ over $E_c$, $S=w+1/w$,
+fixing infinity by the place comparison.
+It must also fix $S=0$. Indeed the zeros and poles of $L_1$
+on this line have orders $R-p$ at zero and either $2R$ or
+$-2p$ at all the other points of their support. If
+$R-p=2R$ this would fail to distinguish zero, but $0<p<R$.
+Such an involution again cannot exist. We get
+$F_1=E_1=k(S)$.
+
+For $g>1$ the same local comparisons show that each cyclic
+automorphism of $E_c/F_c$ preserves $\{0,\infty\}$.
+Indeed it scales $L_c$ by a root of unity, preserves
+$B_0,\mathcal K$, and scales $J_c$ by a root of unity.
+The multiplicities used above are unchanged.
+Odd order forces it to fix both points. Preserving the two
+groups of zeros and poles of $L_c$ then makes the scaling
+trivial. Hence $F_c=k(w)$. If another class gives the same
+triple image, it cannot be the identity class since the
+degree of $A_0$ drops there by cancellation. Every other
+class has the full degree of $A_0$ on the parameter line,
+so is identified by a M\"obius transformation.
+It too must preserve $\{0,\infty\}$. Indeed reversal of the
+identification carries zero and infinity on the competing line
+to points with the same multiplicities used above on the chosen
+line. In particular the two $L$-functions are identified up to
+a constant by $A_0$. The order formulas are independent of
+the label for nonconstant coordinates and $B_0'\ne0$,
+and~\eqref{eq:br} already ruled out the other derivative case.
+After inversion this is a scaling, and matching the poles and
+zeros forces the same class by $\gcd(p,R)=1$ and the definition
+of labels modulo $\mu_R$. This proves the required separation.
+
+\subsection{The case \texorpdfstring{$P=1,R=3$}{P one and R three}}
+
+Here $Q=1$, $g>1$, $a=1-2g$, $m=3g$ and $\delta=7g+1$.
+Take $c$ primitive of order $3g$. We have
+\[
+ W=\sqrt{L_c}=\frac{(1+\sqrt c\,w)^3}{1+w^3}.
+\]
+As $W$ has degree three, $E_c$ is either $k(w)$ or $k(W)$.
+We exclude the latter. At the three simple poles $w^3=1$ of
+$W$, put $v=cw^2$, $y=\sqrt v$, $h=v^{-2g}$.
+Thus $Y_0=hv$, and $v$ and $Y_0$ are different from one
+since $v^3$ has order $g$ and $\gcd(a,g)=1$.
+If $3\nmid g$ then $h=1$ at precisely one of the three
+points. The order of $\mathcal K$ there is $-3$ and at the
+others $-1$, impossible for a function of $W$.
+
+If $3\mid g$ then $h$ is a constant nonidentity cube root at
+all three points. At each the leading ratio from~\eqref{eq:character}
+is
+\[
+ \frac{\mathcal K}{W}=\frac{1+h y^2}{(1+h)y^2(1+y)}.
+\]
+Equality at all three would require $h (\sqrt c)^3=1$ by comparing
+the coefficients of $1,y^2$ using $y^3=(\sqrt c)^3$.
+Then $3g\mid4g-3$, forcing $g=3$. In this last case, from
+$B_0^p L_c^{-m}=(1+c^{-r}T^\delta)^p/(1+C T^p)^\delta$
+we obtain at these poles
+\[
+ B_0 L_c^{-m}=\frac{1+v^{22}}{(1+v)^{22}}
+ = (1+v)^{-18}=(v+1/v)^{-2}.
+\]
+Here $v^9=1$, $v^3=c^3\ne1$, and the three values are
+distinct since no two of these $v$ are inverses.
+Thus $E_c=k(w)$ in all cases.
+
+An automorphism over $F_c$ preserves the three poles of $W$.
+Every M\"obius transformation preserving $\mu_3$ is a scaling
+by an element of $\mu_3$ or such a scaling followed by
+inversion. These six transformations realize all permutations
+and three points determine a M\"obius transformation.
+An odd order subgroup uses only scalings, and the unique
+zero of $W$ forces the identity. Hence $F_c=k(w)$.
+As above an identification with any other nonidentity label
+is M\"obius and preserves $\mu_3$. The same six transformations
+give only the original or inverse class. The identity label has
+smaller degree for $A_0$, completing the separation.

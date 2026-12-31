@@ -1,0 +1,104 @@
+\section{One high step}
+
+We evaluate~\eqref{master} in the remaining case
+$q\ge8$, $\kappa=4$ with a unique high step.
+Put that step last by rotation. Thus
+$x=1/X_{j-1}$. For a term $X_i^rY_i^h$ use the
+degree $r+h$ on a low row and $r+4h$ on the
+high row.
+In the normalized increment equations all terms have
+nonnegative degrees row by row. Indeed on a low row
+this follows from~\eqref{diff} divided by $XY$.
+Its only degree-zero terms give $d+d'$.
+On the high row divide by $X^5$. Its only
+degree-zero terms give
+\[
+         d^4+d+\frac{Y}{X^4}(d+d').
+\]
+Thus every correction in lifting the increments has
+nonnegative row degrees as well, by successive
+substitution with invertible constant matrix.
+The high row uses only nonnegative powers of its $Y$,
+and this remains true in $v^{-3}$.
+The degree on the high row of a term of $D$ is at
+least three, with degree-three part
+$X^3(1+Y/X^4)$ by~\eqref{expand}.
+Every low factor has degree at least zero.
+
+If $h$ is the total exponent of $Y_{j-1}$,
+summing the actual exponents after substitution,
+a constant coefficient requires
+\[
+                    7\ge3+(q-4)h .
+\]
+A positive $h$ requires $q=8,h=1$ and equality.
+In degree zero in the other rows the low increments
+all coincide, with common residue
+$\omega\in\F_4\setminus\F_2$.
+Writing $W=Y_{j-1}/X_{j-1}^4$, the high increment
+satisfies in degree zero
+$d^4+d+W(d+d^q)=0$.
+Since $\omega+\omega^8=1$, one gets
+$d=\omega+W+O(W^2)$.
+Hence $v^{-3}=1+W+O(W^2)$ in degree zero,
+cancelling the linear term of the high factor.
+This rules out the positive exponent.
+
+At $h=0$ both $D$ on the high step and $v^{-3}$
+may be evaluated at $Y_{j-1}=0$. They then depend
+only on $X_{j-1}$. In fact the high equation alone
+determines the increment at $x$ when $Y_{j-1}=0$,
+with leading equation $d^4+d=0$.
+For $j\ge2$ integrating first in $X_0$ now
+gives zero, since
+\[
+                       \ct_X D(X,Y)=0 .
+\]
+Indeed the row is a monomial times a unit with
+leading term one, using the leading reciprocal
+bracket $X$. Over characteristic zero, the
+logarithmic derivative in $X$ of this unit is the
+logarithmic derivative operator applied to the
+power series logarithm, giving zero coefficient
+of $X^0$. This proves the identity on reducing
+modulo two since the derivative of the unit
+divided by the unit has $2$-integral expansion.
+The monomial contributes $1-A$, zero in characteristic
+two. Equivalently, lift the bracket as
+$1-(1+X)^a(1+Y)^b$ before factoring and use
+the logarithmic derivative of
+$X^{-a}Y^{-b}(1-(1+X)^a(1+Y)^b)$.
+Its leading coefficient $-a$ is odd.
+
+It remains to take $h=0$ and $j=1$.
+Write $X=X_0$, $a=1+4K$ with $K$ odd and
+$\zeta=\binom K2\bmod2$. The high equation for
+the increment at $Y=0$ is invariance of
+$g(x)=x^a+(x+1)^a$. It gives
+\[
+ \frac{g(x+d)+g(x)}{x^{4K-4}}
+       =d^4+d+\zeta X^4(d^8+d)+O(X^5).
+\]
+Indeed the exponents of $g$ start at $4K$ and
+then $4K-3,4K-4$, followed by $4K-7$ with
+coefficient $\zeta$, by the binomial expansion.
+The first three terms give the stated coefficients
+since $4K-3\equiv1\bmod8$.
+Consequently $d=\omega+\zeta X^4+O(X^5)$ and
+$v^{-3}=1+\zeta X^4+O(X^5)$.
+On the other hand expanding $D_0$ one step further
+gives
+\[
+             D_0=X^3+X^6+(1+\zeta)X^7+O(X^8).
+\]
+The coefficient of $X^7$ in $v^{-3}D_0$ is therefore
+one. This proves that among the remaining charts for
+$q\ge8$ exactly the single-increase charts contribute,
+each with $B_\mathcal C=1$.
+
+For odd $\ell$ there are $\ell$ choices of this step
+when $\kappa=4$ and $I_1=1$.
+For even $\ell$ only the choice at index zero enters
+Lemma~\ref{pairs}. Since $\chi(A)=\ind{\kappa=4}$
+in forward order, the net additional sign is
+$\chi(A)I_1$ forward and zero reverse.

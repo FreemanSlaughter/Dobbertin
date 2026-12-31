@@ -1,0 +1,204 @@
+\section{Ramification data on the path}
+
+Set $H_i=c_i$ for $0\le i<L$ with independent $c_i$
+over $k$. Take the smooth projective model $C$ over the
+algebraic closure of this coefficient field and write
+$\Phi=H_L$. We use~\cite[Lemmas~2--3]{mixed}.
+The curve is integral, the map $\Phi$ is separable with
+the full generic sheet set, and the path monodromy is a
+subgroup of the geometric group $G$. The open means
+all coordinates avoid $0,1,\infty$. The selected inertia
+groups of~\cite{mixed} have two nontrivial orbits of sheets,
+each of size $J$, interchanged by $\tau$. Each acts doubly
+transitively on its $J$ letters.
+No boundary point lies over a selected value, and the only
+unselected open ramification has index and different $J$
+over one, in the exceptional case $A=cB+1$. There is no
+selected value among $0,1,\infty$.
+
+For a place of $C$ write $e,\delta$ for the index and
+different exponent in $\Phi$, and put
+\[
+                  \xi=\delta+1-e,\qquad \lambda=\xi/e .
+\]
+The excess $\xi$ is nonnegative and is zero precisely in
+the tame case, including an unramified point. Use
+\[
+\begin{gathered}
+ P=U^L,\quad D=A^L,\quad G_0=B^L,\quad
+ S=\sum_{l=0}^{L-1}A^l U^{L-1-l}=(P-D)/(U-A),\\
+ g=\gcd(A,B),\qquad r=\gcd(A-1,B),\qquad
+ \ep=\one_{\{A=cB+1\}}.
+\end{gathered}
+\]
+
+We give the needed local data with their counts.
+We use the expansions of~\cite[Section~3]{mixed},
+spelling out the extra comparisons of indices.
+The boundary consists of initial segments of slots
+$0,\ldots,l$ at the same binary value or all at infinity.
+We call the segment partial for $l<L$ and full for $l=L$.
+Write $s_i$ for the order in the local coordinate of slot
+$i$ at its limit.
+
+\subsection{Binary segments}
+
+There are $g^l$ places per continuation, with
+$s_0=B^l/g^l$, $s_l=A^l/g^l$. A partial segment has
+$U^{L-l}$ continuations including the choice of binary
+value, and gives poles with
+\[
+                     e=qB s_0,\qquad \xi=s_l .
+\]
+On the $2g^L$ places of the full segments put
+$Y=AD-qBG_0\ne0$. If $Y<0$, they are tame poles of
+aggregate index $-2Y$. Otherwise their value is one, with
+\[
+         e g^L=\min(Y,D,qG_0),\qquad
+             (\delta+1)g^L=\min(Y,D).
+\]
+Indeed after translation to zero the product term has
+order $Y/g^L$, while the other term minus one has order
+$\min(D,qG_0)/g^L$ by oddness. A tie requires $Y=D$,
+and cancellation would contradict independence in the
+leading relations of~\cite[Section~3]{mixed}.
+The derivative formula there gives the displayed different.
+In particular the aggregate of $-\ord(d\Phi)$ on the
+full binary segments is at least $-2h$, where
+\[
+                        h=\min(Y,D).
+\]
+
+\subsection{Infinity segments}
+
+For each continuation, group places by their pattern of
+equal and unequal steps in the orders. Write $x,y$ for
+the sums of $s_0,s_l$ in one pattern and $n_0$ for the
+number of places. All orders in a pattern agree place by
+place. For the reciprocal $Z_l=1/z_l$ let $w$ be the sum
+of $1+\ord(dZ_l)-s_l$ over the pattern.
+The data are
+\[
+\begin{array}{c|ccccc}
+ &\text{patterns}&x&y&n_0&w\\\hline
+ A\le B&1&V^l&A^l&\gcd(A,V)^l&0\\
+ A>B&\binom lj&B^j&(A-1)^j&r^j&
+        (y-x)\dfrac{\min(cB,A-1)-B}{A-1-B}
+\end{array}
+\]
+where $0\le j\le l$ counts increases.
+Indeed the leading relation at an increase gives ratio
+$(A-1)/B$ of successive orders. Solving forward uses a
+tame extension of index at most $B/r$ by the simple lifts
+after this substitution. The overall denominator
+$(B/r)^j$ requires that full index, proving the count.
+For $A\le B$ solve backwards with ratio $V/A$ in the
+same way. The differential comparison of~\cite{mixed}
+adds $\min(c s_i,s_{i+1})-s_i$ at an increase and zero
+at an equal step, giving $w$ by telescoping.
+In particular $0\le w\le y$.
+
+Use
+\[
+ t=\min(y,qx),\qquad
+ b_*=\begin{cases}
+            q(A-B) & A>B,\ q=c,\ j=0,\\
+            \min(cy,qx)&\text{otherwise}.
+      \end{cases}
+\]
+The first line is an upper bound for the all-equal
+correction in~\cite[Section~3]{mixed}. For a partial
+segment there are $(B-1)U^{L-1-l}$ continuations.
+The value is zero, with the following data per
+continuation summed over a pattern.
+\[
+\begin{array}{c|cc}
+ &\sum e&\sum\xi\text{ at most}\\\hline
+ \text{ordinary}&qBx&y+w\\
+ \text{common value root}&qBx+t&y+w-t\\
+ \text{common derivative root}&qBx&y+w+b_*
+\end{array}
+\]
+The last two lines occur only at $l=L-1$, for $g-1$
+and $r-1$ continuations respectively. In fact at this
+transition $p(z_L)=z_L/(1+z_L)$ tends to a nonidentity
+$B$th root. The common value roots have order dividing
+$A$ and the common derivative roots order dividing $A-1$.
+They are disjoint. The value bracket at a common value
+root has order $t/n_0$ by its simple linear terms in
+the variation of $p(z_L)$ and in $Z_0^q$. At a tie there
+is an unequal step, and cancellation would impose a
+relation on the independent leading coefficients from
+the unequal steps, as in~\cite{mixed}. This proves the
+index formula, and subtracting the index from
+$1+\ord(d\Phi)$ gives the excess bound.
+
+On a full segment the signed value order summed over a
+pattern is
+\[
+                   v=qBx-Ay+t.
+\]
+This uses the same two linear terms and the same
+noncancellation at a tie. If $v\ne0$, the aggregate index
+is $|v|$ and $\sum\xi\le w+b_*-t$.
+If $v=0$, the value is finite and nonzero, and
+$\sum(\delta+1)\le w+b_*$. These formulas again follow
+by differentiation as in~\cite{mixed}. The pole count on
+all segments now gives the formula for $M$ in
+Theorem~\ref{main}, since $v>0$ for $A\le B$.
+
+\paragraph{The finite nonzero values from full infinities.}
+For $v=0$ one must have $A>B$, $y<qx$ and
+$q=((A-1)/B)^{j+1}$. Indeed $A-B\ge2$ rules out
+$y\ge qx$. Thus $A=cB+1$ and $q=c^{j+1}$.
+For $j>0$ the limit differs from one. If $\gamma_i$
+is the leading coefficient of $Z_i$, it is
+$\gamma_0^{qB}/\gamma_L^{A-1}$.
+The relations
+$\gamma_{i+1}^B=c_i\gamma_i^{A-1}$ at increases,
+and equal coefficients at other steps, express this
+as a nonconstant monomial in the independent $c_i$.
+
+For $j=0$ there is a single point and its value is one.
+Write $X=Z_L$, $T=Z_0$ and $\nu=\ord(X+T)$.
+Here $T$ is a parameter and
+$2\le\nu\le A-B$ by the last equal-step coefficient
+calculation of~\cite[Section~3]{mixed}. Put
+$R=((1+X)/(1+T))^{qB}$. Then
+\[
+    \Phi=(T/X)^{qB}\left(R+(1+R)/X\right).
+\]
+The change of the first factor from one has order
+$q(\nu-1)$, strictly less than $q\nu-1$ for the second.
+Also $\ord(d\Phi)=q\nu-2$ by differentiating the sole
+unsquared factor $1/X$. Thus
+\[
+           e=q(\nu-1),\qquad \xi=q-1,\qquad \lambda\le1 .
+\]
+
+\subsection{Bounds on the remaining terms}
+
+Write
+\begin{align}
+ K={}&\min(q V^L,cD)+(r-1)\min(q V^{L-1},c A^{L-1})
+             +\one_{\{q=c\}}qr(A-B)_+,\label{K}\\
+ E_0={}&\ep\big(qP+cD-2\min(cD,qG_0)\big).\label{E0}
+\end{align}
+Then $K$ bounds the sum of $b_*$ over full infinity
+patterns and partial common derivative roots.
+The correction term is at most $(A-1)(A-B)_+$ since
+$cr\mid A-1$.
+The total open different at one is at most $E_0$.
+Indeed if $\ep=1$ the points satisfy $z_L^c=z_0^q$
+and each contributes $J$ to the different and at least
+$J$ to the zero divisor of the difference.
+The two pole degrees are $cD,qP$ and both full
+binary limits give zeros. Accounting also for the
+overlap of pole divisors gives the sharper bound
+\begin{equation}\label{Esharp}
+ E_0' = E_0-\ep\sum_{\text{full infinity patterns}}
+                                   \min(cy,qx).
+\end{equation}
+The functions differ by their degrees when $\ep=1$.
+These estimates count the unselected open ramification
+even in the presence of boundary points over one.

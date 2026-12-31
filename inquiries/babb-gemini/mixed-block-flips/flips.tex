@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Flip parity for two blocks}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Flip parity for two blocks}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}\newtheorem{observation}[theorem]{Observation}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\ord}{\operatorname{ord}}
+\begin{document}
+{\huge\bfseries\color{ink} Flip parity for two blocks\par}
+\vspace{5pt}
+{\large\color{teal} Local traces and the arithmetic shift for opposite signs\par}
+\vspace{7pt}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gon}{\operatorname{gon}}
+
+\newcommand{\ct}{\operatorname{ct}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\ordc}{\operatorname{ord}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\wpas}{\wp}
+\newcommand{\ind}[1]{[\,#1\,]}
+
+Two blocks of opposite signs give large permutation
+groups in the derivative calculation. We determine the
+sign on the ordered sheets and its value on the shift
+when it descends to the arithmetic quotient.
+This determines the two terminal moments whenever the
+selected local inertia already contains a transposition
+of unordered pairs. The local calculation uses ordinary
+traces even at wild points. The shift calculation uses
+a field of weighted series in the target coordinates.
+
+\section{Statement}
+
+Fix odd $A,B\ge 3$, integers $\ell\ge3$ and $u\ge1$
+with $\gcd(\ell,u)=1$. Put
+\[
+ q=2^u,\qquad L=\ell-1,\qquad
+ (a,b)=(A,-B)\quad\text{or}\quad(-B,A).
+\]
+Call these the forward and reverse orders, respectively.
+For $n\ge\ell$ coprime to $\ell$ take $\ell t\equiv u\bmod n$.
+The exponents are $a+b\,2^t\bmod(2^n-1)$.
+Over $k=\overline{\F}_2$ the derivative system for
+the formula $a+bT^u$ is
+\[
+ x_{i+\ell}=x_i^q,\qquad
+ c_i=x_i^a x_{i+1}^b+(1+x_i)^a(1+x_{i+1})^b
+ \quad(0\le i\le L).
+\]
+The $c_i$ are independent target coordinates. There are
+$M=2N$ ordered geometric sheets over their generic point.
+Simultaneous translation by one pairs them into
+$N$ letters. Write $G$ for geometric monodromy and
+$\sigma$ for the action of one fractional shift, as in
+\cite{density}. We recall the precise shift action below.
+
+Use additive signs with values in $\F_2$.
+The sign $f$ on the $2N$ sheets is the parity of the
+number of letters flipped relative to a choice of one
+sheet per letter. It is independent of that choice.
+For the formulas below put
+\[
+\begin{gathered}
+ \lambda=\ind{A\equiv3\bmod4},\qquad
+ \beta=\ind{A\not\equiv B\bmod4},\qquad
+ \gamma=\ind{A\equiv3,5\bmod8},\\
+ b_q=\ind{q=2}\beta+\ind{q=4},\qquad
+ I_j=\ind{(A-1)^j>qB^j},\qquad
+ I^-=\ind{qA^\ell>(B+1)^\ell}.
+\end{gathered}
+\]
+Brackets denote indicators.
+
+\begin{theorem}\label{main}
+For $q\ge4$ the group $G$ contains an odd permutation
+of sheets exactly in the following forward cases
+\[
+            |A-1-qB|=2,\qquad\text{or}\qquad
+                    q=4,\quad A=2B+1.
+\]
+For $q=2$ the finite local test in Proposition~\ref{test}
+determines whether it contains one.
+Whenever $f(G)=0$, the shift has sign
+\begin{equation}\label{phase}
+ f(\sigma)=
+ \begin{cases}
+  \displaystyle \gamma I_1+(\ell-1)\lambda I_2+
+              b_q\sum_{j=1}^{\ell}\binom{\ell}{j}I_j
+                    &\text{forward},\\[3pt]
+  b_q I^-            &\text{reverse}.
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{law}
+Suppose $J=\min(q,2^{v_2(a-1)})=2$. The group $G$ is
+the full group of permutations commuting with translation
+if $f(G)\ne0$, and its subgroup of even permutations otherwise.
+For the normalized factorial moments of~\cite{density},
+\[
+ a_j(n)=1\quad(1\le j<N),\qquad
+ a_N(n)=
+ \begin{cases}
+  1& f(G)\ne0,\\
+  1+(-1)^{n f(\sigma)}& f(G)=0 .
+ \end{cases}
+\]
+In particular the derivative histogram has a main term
+of period dividing two. For each $0\le v\le N$, the
+proportion of outputs having exactly $v$ unordered
+derivative pairs is
+\[
+ \frac1{v!}\sum_{j=v}^N
+           \frac{(-1)^{j-v}a_j(n)}{2^j(j-v)!}
+          +O_{A,B,\ell,u}(2^{-n/2}),\qquad a_0(n)=1.
+\]
+\end{corollary}
+
+\begin{proof}
+By~\cite{mixed,forward,reverse}, $G$ contains the even
+flips, induces at least $A_N$ on letters and has selected
+inertia moving $J$ letters, with two translated orbits
+over those letters. For $J=2$ this gives a transposition
+of letters with even sheet sign. Hence $G$ induces $S_N$
+and its subgroup of even sheet sign still maps onto $S_N$.
+The claims on $G$ follow. Counting the lifts of the identity
+on letters in $G\sigma^n$ gives the last two moments by
+\cite[Section~3]{density}. The histogram follows by
+binomial inversion from the moment theorem there. Deleting
+or restoring its bounded set of exceptional pairs changes
+each proportion by $O_{A,B,\ell,u}(2^{-n})$.
+\end{proof}
+
+For $J\ge4$ the first conclusion of Theorem~\ref{main}
+always gives $f(G)=0$. Formula~\eqref{phase} then determines
+the sheet sign of every element of $G\sigma^n$. A separate
+letter sign may still enter the two terminal moments.
+
+\input{trace}
+\input{boundary}
+\input{local}
+\input{valuation}
+\input{phase}
+\input{transfer}
+\input{checks}
+\small
+\begin{thebibliography}{9}
+\bibitem{mixed} \emph{Inertia for two blocks of opposite signs},
+\path{inquiries/babb-gemini/mixed-block-density/}.
+\bibitem{forward} \emph{Monodromy with a negative moving block},
+\path{inquiries/babb-gemini/mixed-block-forward/}.
+\bibitem{reverse} \emph{Monodromy with a negative initial block},
+\path{inquiries/babb-gemini/mixed-block-reverse/}.
+\bibitem{density} F. Slaughter, \emph{Derivative densities from secants},
+\path{density/}.
+\end{thebibliography}
+\end{document}

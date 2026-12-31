@@ -1,0 +1,121 @@
+\section{The finite calculation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+For every $e$ from eight through twenty-four enumerate
+$1\le r<s\le S_e$. For each pair take $a$ from the union of
+the positive divisors of $e$ and $r$, adding all divisors of
+$s$ and the single value $s-r$ if $e\mid r$. Keep $e\mid a$
+only for $a=e$. Set $b=a+r,\ c=a+s$, and impose
+$\gcd(e,a,b,c)=1$ and exactly three residues of $0,a,b,c$.
+By Lemma~\ref{lem:options} and Proposition~\ref{prop:range}
+these candidates suffice.
+
+First eliminate candidates violating~\eqref{eq:size}, then
+apply Proposition~\ref{prop:prime}. The verifier computes $N$
+by Newton identities over the integers for $Z=T^r+T^s$.
+Indeed $T^i$ has trace zero unless $e\mid i$ and is scalar
+otherwise. Thus
+\[
+     u_j=\tr Z^j
+      =e\sum_{\substack{0\le i\le j\\e\mid ir+(j-i)s}}
+       \binom ji 2^{(ir+(j-i)s)/e}.
+\]
+If $D_j=[z^j]\det(I+zZ)$, logarithmic differentiation gives
+$D_0=1$ and $jD_j=\sum_{i=1}^j(-1)^{i-1}u_iD_{j-i}$.
+Then $N=|\sum_{j=0}^e D_j|$.
+
+We use four further tests of~\cite{infinity} on the remaining
+$1\,168$ cases. In order these are
+\begin{enumerate}
+\item $\mathrm C$, the third test of~\cite[Theorem 1]{infinity},
+requiring $a=1$ and a prime divisor of $N$ at least five,
+\item for each exposed gap $d$ in $a,b,c$ in increasing order,
+$\mathrm B$ then $\mathrm G$, respectively the second tests
+of~\cite[Theorem 1 and Proposition 10]{infinity},
+\item $\mathrm A$, the first test of~\cite[Theorem 1]{infinity}.
+\end{enumerate}
+To spell out the computations in the middle step,
+take $W$ with integral coefficients of degree below $e$ and
+\[
+   (1+X^r+X^s)W=\Delta\bmod (X^e-2),\qquad
+   \gcd(\Delta,\text{coefficients of }W)=1.
+\]
+This identity with $\Delta>0$ characterizes the least
+denominator and its corresponding inverse numerator.
+As shown in~\cite[Section~10]{infinity}, test $\mathrm B$
+uses a divisor $q>1$ of $\Delta$ such that
+$XW=\lambda W\bmod q$ in the same algebra, with
+$\lambda^a,\lambda^d\ne1\bmod q$.
+The largest permitted modulus for proportionality suffices.
+Obtain it by taking an integral linear functional $l$ with
+$l(W)=1\bmod\Delta$ and computing the gcd of $\Delta$ with
+all coefficients of $XW-l(XW)W$.
+Test $\mathrm G$ uses $V_j=(X^j-1)W$ for $j\in\{a,d\}$.
+Both must be nonzero modulo $\Delta$. Summing over this
+set of indices without repetition and over the coefficients
+$v$ nonzero modulo $\Delta$ in each $V_j$, the test is
+$2\sum\gcd(\Delta,v)<\Delta$.
+
+The table reports the number entering the calculation and
+the first two exclusions. The column headed \emph{other} counts
+the four further tests together. Its total consists of $363$
+cases of $\mathrm C$, $277$ of $\mathrm B$, $436$ of
+$\mathrm G$ and $17$ of $\mathrm A$.
+The last column gives the number of paths required after
+these exclusions.
+\begin{center}\small
+\begin{tabular}{rrrrrrr}
+\toprule
+ $e$ & $S_e$ & candidates & \eqref{eq:size} & prime & other & paths\\
+\midrule
+8 & 230 & 79\,373 & 68\,844 & 10\,484 & 40 & 5\\
+9 & 267 & 112\,906 & 96\,778 & 16\,090 & 33 & 5\\
+10 & 305 & 129\,380 & 112\,983 & 16\,337 & 55 & 5\\
+11 & 344 & 172\,464 & 147\,805 & 24\,627 & 31 & 1\\
+12 & 384 & 194\,929 & 170\,847 & 23\,973 & 100 & 9\\
+13 & 425 & 246\,708 & 210\,779 & 35\,891 & 37 & 1\\
+14 & 466 & 259\,836 & 227\,013 & 32\,735 & 80 & 8\\
+15 & 508 & 351\,410 & 306\,529 & 44\,794 & 82 & 5\\
+16 & 550 & 348\,408 & 303\,724 & 44\,630 & 48 & 6\\
+17 & 593 & 431\,976 & 372\,788 & 59\,160 & 27 & 1\\
+18 & 637 & 433\,161 & 379\,937 & 53\,116 & 101 & 7\\
+19 & 681 & 544\,957 & 467\,992 & 76\,930 & 34 & 1\\
+20 & 725 & 573\,787 & 505\,139 & 68\,531 & 113 & 4\\
+21 & 770 & 699\,766 & 613\,656 & 86\,022 & 82 & 6\\
+22 & 815 & 642\,245 & 561\,397 & 80\,748 & 95 & 5\\
+23 & 861 & 808\,848 & 700\,379 & 108\,446 & 23 & 0\\
+24 & 907 & 807\,167 & 713\,741 & 93\,308 & 112 & 6\\
+\midrule
+ & & 6\,837\,321 & 5\,960\,331 & 875\,822 & 1\,093 & 75\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The files \path{sieve.csv} and \path{paths.csv} record the
+complete calculation. The independent \path{verify.py} checks
+each row of the table, forms the set of surviving $(e,a,b,c)$
+and removes each of the $75$ path records exactly once, leaving
+the empty set.
+
+Every path record supplies $m,w,h$ for~\eqref{eq:column}
+and~\eqref{eq:eigen}. In this list $w_0$ is a unit modulo $h$,
+so $\lambda=w_1/w_0\bmod h$ is checked directly.
+The integer $y$ encodes the binary list with bit $i$ at the
+coefficient of $2^i$. It is proper and the change at
+\texttt{bit} gives $y^*$ as required in Section~4.
+\begin{itemize}
+\item For the $53$ records marked \texttt{flip}, the column
+\texttt{steps} lists the sites to change successively, starting
+at $y$ and ending at $Dy$ through proper words.
+\item For the $22$ records marked \texttt{meet},
+\texttt{steps} gives the one change from $Dy$ to $y^*$.
+In these cases the hypotheses of Lemma~\ref{lem:width} hold.
+The \texttt{multipliers} correspond to the distinct elements
+of $\mathcal N$ in increasing order. The columns \texttt{span}
+and \texttt{total\_width} are $\max A-\min A$ and the sum
+on the left of~\eqref{eq:width} before multiplication by three.
+Both are recomputed from the sparse supports. Thus the curves
+meet at smooth points even in these cases.
+\end{itemize}
+This exhausts the candidates and gives the claimed exclusion.
+\end{proof}

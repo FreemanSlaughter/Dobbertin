@@ -1,0 +1,171 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Weight four at infinity}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Weight four at infinity}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\dd}{\mathfrak d}
+\newcommand{\cc}{\mathcal C}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\kk}{\overline{\F}_2}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+{\huge\bfseries\color{ink} Weight four at infinity\par}
+\vspace{5pt}
+{\large\color{teal} Additive and multiplicative coordinates for fixed rational positions\par}
+
+\section{Exclusions and a bound on the largest numerator}
+
+Let $e\ge2$, $0<a<b<c$ and $\gcd(e,a,b,c)=1$.
+In any dimension $n$ coprime to $e$ consider the positions
+\[
+ S=\{0,a/e,b/e,c/e\}\subset\Z/n
+\]
+using division in this group. They specify the power with exponent
+$\sum_{i\in S}2^i$ using positions from $0$ to $n-1$.
+Such a power is almost perfect nonlinear (APN) on $\F_{2^n}$
+if the derivative at step one is injective on unordered pairs
+$\{x,1+x\}$. This criterion suffices by scaling.
+
+For a list of positive gaps, call a particular occurrence $d$
+\emph{exposed} if $e\nmid d$ and the only sum of list entries
+with repetitions allowed, congruent to $d$ modulo $e$ and at
+most $d$, consists of that one occurrence. Thus a repeated entry
+is never exposed. The least entry is exposed if it occurs once
+and is nonzero modulo $e$.
+
+Define the integral matrix $T$ by
+$(Tx)_i=x_{i+1}$ for $0\le i<e-1$ and $(Tx)_{e-1}=2x_0$.
+Use
+\[
+ M=T^a+T^b+T^c,\qquad G=I+T^{b-a}+T^{c-a},\qquad
+ N=\abs{\det G}.
+\]
+Here $N$ is odd since $T$ is nilpotent modulo two.
+It is nonzero also over $\Q$, and $\abs{\det M}=2^aN$.
+Let $\Delta$ be the least positive integer making
+$\Delta G^{-1}$ integral. Thus $\Delta\mid N$ and they
+have the same prime factors, since $G$ would be invertible
+modulo any prime outside $\Delta$. For $m>1$ dividing $\Delta$
+put
+\[
+                   H_m=\Delta M^{-1}\pmod m,
+\]
+using only powers of two as denominators, since $M=T^aG$.
+For each prime $p\mid m$, $H_m\bmod p$ is nonzero by
+minimality of $\Delta$ and invertibility of $T$ modulo $p$.
+\begin{theorem}\label{thm:main}
+Suppose $\gcd(n,e)=1$ and $n>14e+6c$.
+Then $S$ fails APN if any of the following tests succeeds.
+\begin{enumerate}
+\item Put $g=\gcd(a,e)$. We have $a/g\ge2$, and one of the
+entries in the following array is exposed in the list of all four
+entries and belongs to a column with heading not divisible by $a$.
+\[
+ \begin{array}{c|cc}
+    & b & c\\ \hline
+ 0 & b & c\\
+ a & b-a & c-a
+ \end{array}
+\]
+\item For some $m>1$ dividing $\Delta$, the first column of
+$H_m$ is an eigenvector of $T$ with unit multiplier
+$\lambda\bmod m$, with $\lambda^a\ne1$ and $\lambda^d\ne1$
+modulo $m$ for some exposed entry $d$ in $a,b,c$.
+\item $a=1$ and $N$ has a prime divisor at least five.
+\end{enumerate}
+\end{theorem}
+
+For instance the first test applies as soon as $a/\gcd(a,e)\ge2$,
+$a\nmid b$ and $e\nmid b-a$, since the entry $b-a$ is then
+exposed. The third test only involves the determinant, so it
+allows several independent solutions modulo the chosen prime.
+We give further sufficient tests by changing several entries
+successively. They imply the following bound, with no restriction
+on the prime factors of the denominator.
+
+\begin{theorem}\label{thm:size}
+Suppose $\gcd(n,e)=1$ and $n>14e+6c$.
+If $S$ is APN then
+\[
+                   c\le e+6e(7+3\log_2 e).
+\]
+\end{theorem}
+
+The numerator bound gives an effective finite search at each
+fixed denominator. We carry it through for the first six
+nontrivial denominators.
+
+\begin{theorem}\label{thm:small}
+For $2\le e\le7$, if $\gcd(n,e)=1$ and $n>14e+6c$ then
+$S$ fails APN.
+\end{theorem}
+
+\begin{corollary}\label{cor:two}
+For any $e\ge2$ and $\gcd(n,e)=1$ with $n>14e+6c$,
+if the four numerators represent exactly two residues
+modulo $e$, then $S$ fails APN.
+\end{corollary}
+\begin{proof}
+Theorem~1 of~\cite{repeated} forces $e\le6$ if APN holds
+under these hypotheses. Apply Theorem~\ref{thm:small}.
+\end{proof}
+
+\input{charts}
+\input{additive}
+\input{binary}
+\input{multiplicative}
+\input{walks}
+\input{height}
+\input{zero}
+\input{curves}
+\input{checks}
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{three}
+\emph{Three slopes and a fixed rational gap},
+companion draft in \path{inquiries/babb-gemini/quartic-three-slopes/},
+Section 2.
+\bibitem{prime}
+\emph{Short relations for weight-four APN powers},
+companion draft in \path{inquiries/babb-gemini/quartic-prime/}.
+\bibitem{valuations}
+\emph{Binomials with unequal two-adic valuations},
+companion draft in \path{inquiries/babb-gemini/binomial-valuations/}.
+\bibitem{positive}
+\emph{Positive binomials in the square root of Frobenius},
+companion draft in \path{inquiries/babb-gemini/binomial-families/}.
+\bibitem{repeated}
+\emph{Repeated residues in weight four},
+companion draft in \path{inquiries/babb-gemini/quartic-repeated/}.
+\end{thebibliography}
+\end{document}

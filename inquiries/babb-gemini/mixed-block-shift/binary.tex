@@ -1,0 +1,174 @@
+\section{Binary limits}
+
+\begin{lemma}\label{binary}
+For the chosen permutation the contribution to
+$p(\sigma)$ from the binary limits alone is
+\[
+       \epsilon+(\chi(A)+\epsilon)T
+                \quad\text{forward},\qquad
+       \epsilon+(\chi(B)+\epsilon+\ell-1)R
+                \quad\text{reverse}.
+\]
+Every automorphism over $E$ acts evenly on these
+letters.
+\end{lemma}
+\begin{proof}
+Take masks $d\in\F_2^\ell$ modulo simultaneous
+complementation. Choose a representative and put
+$X_i=x_i+d_i$, $X_\ell=X_0^q$.
+Use $e_i=\ind{d_i=d_{i+1}}$, reading the bits
+cyclically. Each translation pair of sheets near this
+mask has one representative in this chart.
+By~\cite[Section~5]{flips}, writing
+$s_i=\nu(X_i)>0$ and $\xi_i$ for the leading
+coefficient, the equations are
+\[
+\begin{array}{c|cc}
+ &\text{orders}&\text{leading coefficients}\\\hline
+ \text{forward}&Bs_{i+1}=w_i+Ae_i s_i&
+           \xi_{i+1}^B=\xi_i^{Ae_i}\\
+ \text{reverse}&Bs_i=w_i+Ae_i s_{i+1}&
+           \xi_i^B=\xi_{i+1}^{Ae_i}
+\end{array}
+\quad
+    s_\ell=q s_0,\quad \xi_\ell=\xi_0^q .
+\]
+Each nonconstant mask occurs, with degree $qB^\ell$
+forward and $B^\ell$ reverse. The constant mask
+occurs if its signed degree $qB^\ell-A^\ell$
+forward or $B^\ell-qA^\ell$ reverse is positive.
+For odd degrees the monomial equations for the $\xi_i$
+give that many simple solutions by the determinant,
+each lifting uniquely by Hensel's lemma.
+
+We recall the signs used in the odd degree calculations.
+Multiplication by a unit $z$ modulo an odd integer $m$
+has sign the Jacobi symbol $(z/m)$ in multiplicative
+notation. For an odd prime this follows by comparing
+the Vandermonde product before and after the permutation
+of all residues, using Euler's criterion. The general
+case follows by taking successive prime quotients.
+Indeed in an exact sequence of finite groups of odd
+order, the sign of a compatible automorphism is the
+product of its signs on the kernel and quotient.
+After labeling each fiber by the kernel, only
+translations intervene, all even. This proves also
+that squaring on an abelian group of odd order $m$
+has additive sign $\chi(m)$, by cyclic decomposition
+and the supplementary law for two.
+
+\paragraph{The constant mask.}
+For odd $\ell$ the leading group is acted on by
+squaring. Its odd order is congruent modulo eight
+to $-A^\ell+qB^\ell$ forward or $B^\ell-qA^\ell$
+reverse. Thus the signs are $\chi(A)+\epsilon$
+and $\chi(B)+\epsilon$, respectively, when present.
+
+For even $\ell$ the action on these leading coefficients
+is rotation with a $q$th power on wrap. First assume
+$\gcd(A,B)=1$. With $m$ the positive degree, the group
+is cyclic and the first coordinate identifies it with
+$\mu_m$. Indeed all coordinates are in $\mu_m$ by
+the group order, and each successive coordinate is
+determined since the two exponents are units modulo $m$.
+Rotation acts by $A/B$ forward or $B/A$ reverse.
+Its multiplicative sign is $(AB/m)$. Since $u$ is odd
+and $q\ge8$, quadratic reciprocity gives the additive
+signs
+\[
+              \chi(A)+\lambda(A)\quad\text{forward},
+      \qquad  \chi(B)+\lambda(B)\quad\text{reverse}.
+\]
+In fact $m\equiv-1\bmod8$ forward and
+$(m/A)(m/B)=(2/A)(-1/B)$, whereas
+$m\equiv1\bmod8$ reverse and
+$(m/A)(m/B)=(-2/B)$. These calculations allow the
+reduced coefficients to be one.
+
+For $g=\gcd(A,B)>1$, componentwise $g$th powers map
+the group to that for $(A/g,B/g)$ with kernel
+$\mu_g^\ell$, surjectively by the orders.
+Rotation on the kernel has sign
+$(\ell-1)\lambda(g)+\chi(g)$, since swapping two
+coordinates has $g(g-1)/2$ transpositions per choice
+of the others, and the power $q$ has sign $\chi(g)$.
+Both $\chi$ and $\lambda$ are additive on products,
+so the same formulas hold without coprimality.
+
+\paragraph{Nonconstant masks in reverse order.}
+For odd $\ell$ each has sign $\chi(B)$ by squaring.
+For even $\ell$ the masks modulo complementation
+form a binary vector space of dimension $\ell-1\ge3$.
+Rotation permutes them evenly and fixes zero.
+The labels inside one nonconstant mask can be taken
+to be
+\[
+             \zeta_i=\xi_i/r(\xi_{i+1}^{A e_i})\in\mu_B
+\]
+for a fixed choice $r$ of $B$th roots in $k^\times$,
+$r(1)=1$. This gives independent coordinates because
+some $e_i=0$ breaks the recursion. Applying $\rho$
+rotates the labels and raises the wrap label to $q$
+up to a multiplier in $\mu_B$ depending only on the
+other labels. Indeed the multiplier is
+\[
+     r(\xi_1^{A e_0})^q/r(\xi_1^{q A e_0}).
+\]
+For $e_0=1$ one recovers $\xi_1$ without $\zeta_0$
+by stopping at the next break. These multipliers
+act evenly by translations. Thus each internal map
+has sign $(\ell-1)\lambda(B)+\chi(B)$.
+
+\paragraph{Nonconstant masks in forward order.}
+Choose positive $\delta_i$ by
+\[
+   \delta_{i+1}=\delta_i+(1-e_i)s_i,\qquad
+   \delta_\ell=q\delta_0.
+\]
+These exist uniquely by a break in the mask.
+Around one solution allow replacements
+$X_i\mapsto X_i(1+t^{\delta_i}v_i)$ with integral $v_i$
+in the valued field, taking $v_\ell=v_0^q$.
+This proximity condition is an equivalence relation.
+The reduced difference equations are
+\[
+          \bar v_{i+1}=\xi_i^{1-e_i}\bar v_i,
+                    \qquad \bar v_\ell=\bar v_0^q .
+\]
+Indeed the dominant term in the row is
+$X_i^{A e_i}(1+X_i)^{A(1-e_i)}X_{i+1}^{-B}$.
+After dividing its change by this term and by
+$t^{\delta_{i+1}}$ one obtains precisely the stated
+residue equation by oddness of $A,B$.
+The other term is bounded with change of valuation
+at least $\delta_{i+1}$, hence drops out.
+
+The displayed system has $q$ simple solutions, by
+elimination around the cycle and the nonzero linear
+term. They lift uniquely by Hensel's lemma. Thus every
+class has $q$ elements with affine labels in a
+one-dimensional space over $\F_q$. Indeed after an
+origin is chosen the differences use $\bar v_0$,
+which runs through a scalar multiple of $\F_q$.
+For $\rho$ the change of cut rotates the weights
+and rescales them back, respecting the uniquely
+determined $\delta_i$. Thus the induced maps are
+affine over $\F_2$, by the residue equations.
+The same holds for $\varphi$, acting on residues by
+squaring. For $q\ge8$ the sign is even.
+
+For $q=4$ we use $\varphi$ since $\ell$ is odd.
+Using a scalar multiple of $\F_4$ for each labeling
+makes every internal sign odd. Indeed the linear
+part is squaring followed by a nonzero scalar in
+$\F_4$, whereas scalars and translations have even
+sign. The number of classes per mask is $B^\ell$,
+odd. Automorphisms over $E$ fix residues and the
+powers $t^{\delta_i}$. Their internal signs are even
+also for $q=4$.
+
+There are $2^{\ell-1}-1$ nonconstant masks, an odd
+number. Summing the contributions using
+$\lambda(A)=0$ forward and $\lambda(B)=1$ reverse
+proves the formulas and the assertion over $E$.
+\end{proof}

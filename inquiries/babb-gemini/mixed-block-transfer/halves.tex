@@ -1,0 +1,170 @@
+\section{Splitting the recurrence at the midpoint}
+
+Call the following the constant contribution
+\begin{equation}\label{standard}
+ (n_i,a_i,t_i)=(0,0,0)\ (i<j),\qquad
+ (n_j,a_j,t_j)=(-1,D+1,0).
+\end{equation}
+It requires $C=D+1$ and $E<0$ by \eqref{rec}.
+The closing binomial is $\binom{-2}{D+1}$ forward,
+which is odd, and $\binom0{D+1}=0$ in reverse.
+Thus this record is forward only.
+
+\begin{proposition}\label{split}
+For $q=4$, $j$ odd and $D\ge11$, the comparison
+allows only \eqref{standard}.
+\end{proposition}
+
+\begin{proof}
+Write $j+1=2h$, $d=C-D$ and $\rho=\alpha^h$.
+In particular
+\[
+       \alpha=1+d/D,\quad d\text{ odd},\qquad
+          4(1-1/D)\le\rho^2\le4(1+1/D).
+\]
+First we may assume either $E>0$ with $w_j>1$,
+or $E<0$ with $w_j<0$.
+Indeed the first implication follows from $n_j=k$.
+In the second case suppose $w_j\ge0$, so $a_j\ge kD$.
+Put $b=|E|/m=C\alpha^j-4D$.
+The budget \eqref{budget} gives
+\[
+         4\ge k(b+D(4-\alpha^j))=kd\alpha^j .
+\]
+Since $\alpha^j>2$, one has $k=d=1$.
+Now $4-b=(D+1)(4-\alpha^j)$, so $a_j\le D+1$.
+If equality holds, all other costs vanish, giving
+\eqref{standard} by \eqref{rec}. If $a_j=D$,
+the remaining budget divided by $m$ is
+$4-\alpha^j<4/D$ since $b>0$.
+Thus $t_j=0$ and $w_{j-1}=-1$.
+Either $a_{j-1}=-1$ with $t_{j-1}\ge3$, or
+$a_{j-1}\ge D-1$. Both exceed the remaining budget.
+
+\paragraph{Two short intervals.}
+For $0\le i<h$ put
+\[
+ V_i=\sum_{l=0}^i \alpha^l(d a_l/D+t_l),\qquad
+ U_i=\sum_{l=0}^i \alpha^l(d a_{l+h}/D+t_{l+h}).
+\]
+All summands are nonnegative, since $d<D$ and
+$a_l=-1$ would require $t_l\ge3$.
+Both sums use the same weights, including the last
+row of the second half. With $V=V_{h-1}$, $U=U_{h-1}$,
+put
+\[
+  W_i=w_i-2w_{i+h},\qquad r_i=n_i-2n_{i+h},
+                      \qquad c=W_{h-1}.
+\]
+The recurrence implies
+\[
+  V_i=\alpha^{i+1}w_i-4(w_j-1),\qquad
+  U_i=\alpha^{i+1}w_{i+h}-w_{h-1}.
+\]
+Consequently
+\[
+        U=(\rho-2)w_j-c,\qquad
+        V=4+\rho c+2(\rho-2)w_j .
+\]
+Both $(\rho-2)w_j$ and $(\rho-2)(w_j-1)$ are negative.
+The first formula forces $c\le-1$. If $c\le-2$,
+the second gives $V\le2(\rho-2)(w_j-1)<0$.
+Hence
+\[
+                 c=-1,\qquad U<1,\qquad
+                       V<\min(2,\rho).
+\]
+No $a_i$ is negative, every $t_{i+h}=0$, and
+$T=\sum_{i<h}t_i\le1$.
+
+Now $\alpha^{i+1}W_i=-2+V_i-2U_i$ lies strictly
+between $-4$ and $0$. In particular
+\begin{equation}\label{three}
+ W_i\in\{-3,-2,-1\},\qquad
+ W_i=D r_i+a_i-2a_{i+h}= W_{i-1}-d r_i+t_i
+\end{equation}
+with $W_{-1}=-2$ and $W_{h-1}=-1$.
+Thus $d\sum_{i<h}r_i=T-1$.
+At each $r_i>0$ the upper half has
+$a_{i+h}>D r_i/2$. Since $U<1$, a positive $r_i$
+requires $d=1$ and then the sum of the positive
+$r_i$ is at most one.
+
+If all $r_i=0$, then $T=1$, say $t_l=1$.
+Equation \eqref{three} gives $W_i=-1$ for
+$l\le i<h$, so $a_i\ge1$ at these indices.
+Then $V\ge\alpha^l+\rho-\alpha^l=\rho$, impossible.
+This rules out $d>1$ since that case forces $T=1$
+and all $r_i=0$.
+
+\paragraph{A positive difference.}
+Now $d=1$ and $\alpha=1+1/D$.
+Assume $r_p=1$.
+For each $r_i<0$ we have $a_i\ge D|r_i|+W_i$.
+If $T=1$, say $t_l=1$, there is exactly one
+$r_k=-1$ and
+\[
+              W_k=-1+\ind{l\le k}-\ind{p<k}.
+\]
+If $l\le k$, then $W_k=-1$ and $p<k$.
+In this case the cost in $V$ from $t_l$ and $a_0$
+is at least $\alpha$, since for $l=0$ the closing
+congruence gives $a_0\equiv t_0\bmod4$.
+As $k\ge1$ this gives
+$V\ge\alpha+\alpha(1-1/D)>2$.
+If $l>k=0$ we obtain $V\ge\alpha+1-1/D=2$.
+If $l>k\ge1$ then
+$V\ge\alpha^2+\alpha(1-2/D)>2$.
+This excludes $T=1$.
+
+If $T=0$, the total of the negative entries is $-2$.
+For $r_k=-2$ we must have $p<k$ and $W_k=-1$ by
+\eqref{three}, forcing $V\ge\alpha(2-1/D)>2$.
+Otherwise let $r_k=r_l=-1$ with $k<l$. Then $p<l$
+and $W_l=-1$.
+For $k<p$ we have $W_k=-1$. If $k\ge1$, then
+$V\ge(\alpha+\alpha^2)(1-1/D)>2$.
+If $k=0$, the lower bound $a_0\ge D-1$ improves to
+$a_0\ge D+1$ since $D\equiv3\bmod4$ and $4\mid a_0$.
+This also gives $V>2$.
+
+It remains that $p<k<l$, with $W_k=-2$.
+Thus
+\[
+       V\ge\alpha(1-2/D)+\alpha^2(1-1/D)
+                     =2-3/D^2-1/D^3 .
+\]
+If $l>2$, the extra $(\alpha^3-\alpha^2)(1-1/D)$
+makes the bound greater than two. If $l=2$ then
+$W_3=-1$ and $a_3\ge1$, again adding more than
+the shortfall. Indeed $h\ge4$ since
+$(12/11)^6<4(1-1/11)$.
+Thus no positive difference is possible.
+
+\paragraph{A single negative difference.}
+The only remaining case has $T=0$, one $r_k=-1$
+and every other $r_i=0$. Here $W_i=-2$ for $i<k$
+and $W_i=-1$ for $i\ge k$. In the second half write
+\[
+         a_{i+h}=\ind{i\ne k}+e_i,\qquad e_i\ge0
+\]
+as forced by \eqref{three}.
+Equating the two expressions for $U$ gives
+\begin{equation}\label{extra}
+  \sum_{i<h}\alpha^i e_i
+       =\alpha^k+D(\rho-2)(w_j-1)<\alpha^k<2 .
+\end{equation}
+Indeed $\alpha^{h-1}\le2\sqrt{1+1/D}/\alpha<2$.
+Thus at most one $e_l=1$ can occur, with $l<k$.
+If $l+1<k$, then $a_l=2$, $a_{l+1}=0$.
+Equation \eqref{rec} gives $n_l\equiv2\bmod4$,
+contradicting oddness of $\binom{\varepsilon n_l-1}{2}$.
+
+Multiplying \eqref{extra} by $D^{h-1}$ and rearranging,
+we find that $C^h-2D^h$ divides $C^kD^{h-1-k}$ if
+no $e_l$ occurs, or $C^{k-1}D^{h-1-k}$ if $l=k-1$,
+using $C-D=1$.
+Its odd part is coprime to $CD$, while its two-part
+is two. Hence $C^h-2D^h=\pm2$, impossible modulo $D$.
+This finishes the proof.
+\end{proof}

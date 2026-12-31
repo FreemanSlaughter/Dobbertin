@@ -1,0 +1,147 @@
+\section{Flips and the action of the shift}
+
+On the generic fiber choose one $(x_i,z_i)$ in each translation
+pair. Write
+\[
+             S_x=\sum_{i=1}^N x_i,\qquad
+             S_z=\sum_{i=1}^N z_i,\qquad
+             \delta=[m\equiv1\bmod4] .
+\]
+
+\begin{lemma}\label{lem:flip}
+Both sums belong to $\F_2$, and $S_x+S_z=\delta$.
+The group over $k(a,b)$ on the $2N$ sheets consists of all
+permutations of pairs allowed by Proposition~\ref{prop:sign},
+with arbitrary even sets of flips.
+\end{lemma}
+
+\begin{proof}
+Use $T=Z^2+Z$. The numerator $P(T)$ of $\Phi(Z)+b$ on
+clearing $h(Z)^{2m}$ is
+\[
+ (a+Z^m)^{2m}
+  +Z\big((a+Z^m)^{2m}+(a+(Z+1)^m)^{2m}\big)
+  +b h(Z)^{2m}.
+\]
+It is monic of degree $N$ in $T$. There is no term of degree
+$2N-2$ in $Z$, since the middle summand only has odd powers.
+As $\binom N2$ is even, the coefficient of $T^{N-1}$ is zero.
+This gives $S_z^2+S_z=0$.
+
+Moreover
+\[
+       R_a(Z)+Z=\frac{a+Z^{m+1}+(Z+1)^{m+1}}{h(Z)}
+\]
+is a rational function of $T$, finite at infinity with value
+$\delta$. Indeed the leading term of the denominator has
+degree $m-1$ in $Z$ and the coefficient of $Z^{m-1}$ in the
+numerator is $\binom{m+1}2$ in the field. All finite poles are
+simple, at $t=c^2+c$ for $h(c)=0$. We have $P(t)\ne0$ and
+$P'(t)=0$. The first follows from the numerator formula at
+$Z=c$, and the second from
+\[
+             P'(T)=h(Z)^{2m}h(R_a(Z))^2,
+\]
+which vanishes at $c$ since $R_a$ has only a simple pole there
+and $\deg h=m-1$. Each simple fraction $1/(T+t)$ therefore
+sums to $P'(t)/P(t)=0$ over the roots of $P$. The constant
+contribution is $N\delta=\delta$ in the field.
+This proves the identity for the two sums.
+
+Let $\widetilde G$ be the group on sheets over $k(a,b)$ and
+$G_0$ its projection on pairs. Label the chosen representatives
+zero and their translates one. Since $S_z\in\F_2$ is fixed,
+every element of $\widetilde G$ has even flip parity. Its
+kernel on pairs is an invariant subspace of the even-weight
+space of $\F_2^N$. If this subspace contains a nonzero vector,
+the vector is nonconstant since $N$ is odd. A three-cycle on
+coordinates of both kinds gives a weight-two vector upon adding
+the conjugate. All such vectors then belong to the subspace by
+double transitivity, and they span the even-weight space.
+
+Suppose the kernel were trivial. Then the action on a fixed
+pair by its stabilizer gives a surjection
+$(G_0)_i\to\F_2$, by transitivity on all sheets. This excludes
+$G_0=A_N$, since three-cycles generate $A_{N-1}$.
+For $G_0=S_N$ the surjection on every stabilizer is the sign,
+since transpositions are conjugate and generate. Lift a
+transposition of pairs. The lift has order two by triviality of
+the kernel and therefore an even number of flips on its two
+exchanged pairs. It flips each of the other $N-2$ pairs,
+an odd number. This contradicts even parity. The kernel is
+thus the entire even-weight space, proving the group assertion.
+\end{proof}
+
+For the actions on components we can work over
+\[
+              B=(\A^1\setminus\mathcal B)^2
+\]
+on the target. Over $B$ the morphism $\HH$ is finite \'etale of
+degree $2N$. Indeed the displayed monic polynomial $P(Z^2+Z)$
+parametrizes the fiber there since none of its roots has $h(Z)=0$,
+and $x=R_a(Z)$ is determined. Nor can $h(x)=0$, since then
+$b=g(x)^2\in\mathcal B$. The derivative just computed is
+therefore nonzero at every root. The shift preserves this base
+in both directions, and gives a bijection between the sheets
+over a point and the sheets over its image. For a choice of
+representatives its new $S_z$ is the old $S_x^2=S_z+\delta$.
+
+\begin{lemma}\label{lem:order}
+When $m+1$ is a power of two, the shift exchanges the two
+geometric components of the cover of $B$ by orderings of
+the $N$ translation pairs.
+\end{lemma}
+\begin{proof}
+By Proposition~\ref{prop:sign}, the ordering cover has two
+components, each finite \'etale over the connected normal base.
+An odd permutation exchanges them. To check the shift it
+suffices to work over its fixed base point $(0,0)\in B$.
+
+There is the pair $(0,1),(1,0)$ exchanged by $D$.
+On the other points use
+\[
+              u=x/(x+1),\qquad v=z/(z+1).
+\]
+The equations are $u v^m=v u^{2m}=1$, so $u=v^{-m}$ and
+$v$ runs over the nonidentity roots of unity of order
+dividing $L=2m^2-1$. These give valid coordinates since
+$\gcd(m,L)=1$. Translation inverts $v$ and $D$ takes
+$v$ to $v^{-2m}$. Put $r=(L-1)/2=N-1$, which is even.
+After choosing a generator of $\mu_L$, the action on the $r$
+remaining pairs is multiplication by $a=-2m$ on nonzero
+residue classes modulo $L$ taken up to sign. For representatives
+$1,\ldots,r$ write
+\[
+                  ai\equiv \varepsilon_i\pi(i)\pmod L,
+                   \qquad \varepsilon_i\in\{1,-1\}.
+\]
+By Lemma~\ref{lem:flip}, the total flip parity at this fiber
+is $\delta=0$. Indeed the regular sums on the representative
+cover satisfy the same identities by density of its generic
+fiber. The special pair contributes one flip. Thus
+$\prod_i\varepsilon_i=-1$.
+
+We show that $\sgn(\pi)=\prod_i\varepsilon_i$ even for
+composite $L$. Let $\xi$ be a primitive complex $L$th root.
+Consider the nonzero Vandermonde product
+\[
+       \prod_{1\le i<j\le r}
+       \big(\xi^j+\xi^{-j}-\xi^i-\xi^{-i}\big).
+\]
+Its factors split into $\xi^k-\xi^{-k}$ for the two indices
+$k=(j+i)/2,(j-i)/2$ modulo $L$. Each nonzero index up to sign
+appears exactly $r-1$ times. In fact, for fixed $k\ne0$ there
+are $L-3$ ordered choices $u+v=2k$ with both entries nonzero
+and $u\ne\pm v$, excluding $u=0,k,2k$. After removing order,
+each solution corresponds to one occurrence, since the two
+indices of a fixed pair are distinct up to sign and reversing
+both signs replaces $k$ by $-k$. Thus the Vandermonde product
+equals
+\[
+              \pm\prod_{k=1}^r(\xi^k-\xi^{-k})^{r-1}.
+\]
+Replacing $\xi$ by $\xi^a$ multiplies the original expression
+by $\sgn(\pi)$ and the last expression by
+$(\prod_i\varepsilon_i)^{r-1}=-1$. This proves the lemma,
+since the exceptional pair is fixed as a pair.
+\end{proof}

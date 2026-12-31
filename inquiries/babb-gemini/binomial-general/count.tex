@@ -1,0 +1,119 @@
+\section{Stable components and the finite-field estimate}
+
+\subsection{The incidence and the normalized open}
+
+In four coordinates $(x,z,y,w)$ take
+\[
+ V:\quad \HH(x,z)=\HH(y,w),\qquad
+ x,z,y,w,x+y,z+w\notin\{0,1\}.
+\]
+This means that each of the six listed quantities lies outside
+$\{0,1\}$. Use $D$ on each of the two lists, so that $D^2=\Fr_1$.
+First consider the cases settled by monodromy. The stable orbit
+from distinct translation pairs gives a dominant irreducible
+component in the incidence before removing the two sum conditions.
+If $x+y$ were identically zero or one on this component, stability
+would give the same value for $z+w$, which is impossible for
+these pairs. Conversely a constant binary value of $z+w$ would
+give the same for $(x+y)^2$. Thus the component meets $V$.
+It also meets $A_x B_z\ne0$ on the first list since every sheet
+is generic.
+
+On $V$, the open $A_x B_z\ne0$ on the first list is isomorphic
+to $U_3$ in~\cite{templates}. To see this, take the columns
+$(x,z),\tau(x,z),(y,w),\tau(y,w)$ and divide each row by its
+fourth entry. Each row has four distinct nonzero entries summing
+to zero. The two sums after applying
+$(x,z)\mapsto(x^a z^b,x^{2b}z^a)$ also vanish, by the two
+common-value equations. In each row the difference of slopes of
+the first two columns before scaling is $A_x$ or $B_z$, giving
+the determinant conditions. Dividing the normalized rows by
+the sums of their first two entries inverts the construction.
+All row operations commute with $D$. Thus we have the required
+stable component on $U_3$. In the Gold-ratio case this component
+was obtained directly and gives a stable component of $V$
+by closure. In every case there is a stable component of $V$.
+
+The full $V$ has pure dimension two. To check the upper bound,
+the irreducible two-dimensional source of $\HH$ is generically
+finite over its two-dimensional target. Its positive-dimensional
+fibers have dimension one and occur over at most finitely many
+points. Indeed the locus where the local fiber dimension is
+positive is a proper closed subset of the source, a finite union
+of curves and points. Each curve contained in a fiber is one
+of these components. Over any such exceptional target point
+the product of the two fibers has dimension at most two,
+and the finite fibers elsewhere also give the upper bound.
+The lower bound for every component follows from the two
+equations.
+
+After clearing denominators, the degrees are $D_1,D_2$.
+For example the denominator of $A$ on one list is
+$(x(x+1))^{a_-}(z(z+1))^{b_-}$ and its numerator has degree
+$|a|+|b|-1$ by cancellation of the leading term and oddness
+of both exponents. For $B$ use the corresponding degrees
+$4b_-+2a_-$ and $2|b|+|a|-1$. The two lists have separate
+variables, so these estimates always give upper bounds after
+cross multiplication. For $A$ the numerator and denominator
+degrees differ since $a+b\ne1$. For $B$ their leading forms
+are monomials of respective bidegrees $(2|b|,|a|-1)$
+and $(4b_-,2a_-)$. Their first entries differ since $b\ne0$,
+so again no leading cancellation occurs.
+Adjoin one variable inverting the product of the twelve linear
+factors of the open. This gives the third degree $13$ and,
+by dimension, an affine complete intersection. This argument
+allows singular and non-dominant components.
+
+\subsection{Counting}
+
+For compactly supported geometric cohomology over $\mathbb Q_\ell$,
+$\ell$ odd, Wan--Zhang~\cite[Theorem 4.2.1(ii)]{wan} bounds the
+total Betti number by $\mathcal B$. Indeed for
+$P_0=\prod_iD_i$ and $H_j=[z^j]\prod_i(1-(D_i-1)z)^{-1}$ the
+three terms are $P_0$, $P_0(H_1-1)+1$ and
+$P_0(H_2-H_1+1)-1$. These follow by expanding
+$[z^j](1-z)^{3+j}\prod_i(1-D_i z)^{-1}$ in $z/(1-z)$.
+
+Write $\Psi=D^n=D\Fr_{(n-1)/2}$. We give the trace argument
+of~\cite[Section 3]{moore} and~\cite{templates} for the full
+incidence. Take an $\F_2$-compactification and in its square
+close the graph of $(1,D)$. The map $(s,t)\mapsto(t,\Fr_1 s)$
+extends $D$ to this closure, is finite by properness and finite
+fibers, and preserves the boundary in both directions since
+its square is Frobenius. Every positive power of $\Psi$ has
+finitely many fixed points by squaring that power. The positive
+Frobenius factor makes the map contracting at those points,
+including any on the boundary. Thus Lefschetz--Verdier and the
+contracting local term theorem~\cite{varsh} applied to the
+constant sheaf extended by zero give the fixed point counts
+as alternating compactly supported traces, for all these powers.
+
+In top degree four the trace of $\Psi$ is $c_n q$, where
+$c_n\ge1$ counts geometric components preserved by $\Psi$.
+Indeed the component lines are permuted with factors the
+generic degrees. This computation may be made on the reductions
+and off the intersections of components, of dimension at most
+one. On a fixed component the degree is $q$ since
+$\Psi^2=\Fr_n$ has degree $q^2$. Each eigenvalue in a lower
+degree squares to a Frobenius eigenvalue, so all its conjugates
+have modulus $r_0=2^{nw/4}$ for an integer weight $w\le3$
+by~\cite{deligne}. Signed multiplicities are Galois invariant
+by the Vandermonde identity for the integer power sums.
+For $w=3$ the monic minimal polynomial
+$f(X)=\sum_{i=0}^d f_i X^i$ satisfies
+$X^df(r_0^2/X)=f_0 f(X)$ by complex conjugation.
+Since $r_0^2$ is irrational with rational square,
+only even indices occur, so the conjugate sum vanishes.
+Every other lower contribution has size at most $\sqrt q$
+per eigenvalue. As at least one Betti dimension is used in
+top degree, this proves
+\[
+ \left|\#\Fix(D^n\mid V)-c_n q\right|
+ \le(\mathcal B-1)\sqrt q.
+\]
+A fixed point of $D^n$ has all coordinates in $\F_q$ by
+squaring that iterate, and satisfies $z=x^\sigma,w=y^\sigma$
+since $D^{n+1}=\Fr_{(n+1)/2}$. The first equality defining
+$V$ gives a derivative collision with $x+y\notin\F_2$.
+Existence for $q>(\mathcal B-1)^2$ proves
+Theorem~\ref{thm:main}.\hfill$\square$

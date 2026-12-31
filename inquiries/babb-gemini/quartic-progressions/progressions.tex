@@ -1,0 +1,548 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Four-term progressions in binary APN powers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Four-term progressions in binary APN powers}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PP}{\mathbb P}
+\begin{document}
+{\huge\bfseries\color{ink} Four-term progressions in binary APN powers\par}
+\vspace{5pt}
+{\large\color{teal} Twisted cycles, a coloring and four low-dimensional specializations\par}
+\vspace{8pt}
+
+For $n\ge4$ write $\sigma(X)=X^{2^t}$ on $\F_{2^n}$ and consider
+the function
+\[
+ f_t(X)=X\,\sigma(X)\,\sigma^2(X)\,\sigma^3(X).
+\]
+This covers the binary supports of the form $\{0,t,2t,3t\}$ modulo
+$n$, with their translates, since translating the support composes
+the output with a Frobenius. The function is almost perfect nonlinear
+(APN) precisely when
+\[
+ f_t(x)+f_t(x+1)=f_t(y)+f_t(y+1)
+ \quad\Longrightarrow\quad y\in\{x,x+1\}.
+\]
+Indeed scaling reduces every nonzero difference to one. Replacing
+$t$ by $-t$ preserves this condition since the supports differ by
+a translation.
+
+\begin{theorem}\label{thm:main}
+For every $n>300$ and every $t$, the function $f_t$ is not APN.
+\end{theorem}
+
+Proposition~\ref{prop:even} excludes every even dimension by
+a power sum. The sharper estimates and finite certificates in
+Theorem~\ref{thm:finite} leave only 229 pairs in odd prime
+dimensions between 67 and 173 unresolved. In all other dimensions
+$n\ge4$ the APN cases are precisely $n=5,7$ with $\gcd(t,n)=1$.
+
+We prove an explicit exclusion using any primitive short relation
+between $t$ and $n$. The new geometric issue concerns cycle lengths
+two through five. We resolve it by restricting a projective
+incidence scheme to a coordinate line at one or two consecutive
+vertices. A smooth point shared with the rotated restriction gives
+a component preserved by rotation. For longer cycles a coloring
+with three elements of $\F_8$ suffices.
+
+\section{The incidence scheme}
+
+Work over $k=\overline{\F}_2$. Take positive coprime integers
+$\ell,s$ with $\ell\ge2$. For lists of length $\ell$ use the
+convention $z_{i+\ell}=z_i^2$ at all nonnegative indices.
+Let $D$ shift lists one step to the left, appending the square of
+the first coordinate. Thus $D^\ell=\Fr_1$, the coordinatewise
+square. Put
+\[
+ \begin{aligned}
+ L_i(z)&=\prod_{j=0}^3 z_{i+js}+\prod_{j=0}^3(1+z_{i+js}),\\
+ H_i(z)&=\prod_{j=1}^3 z_{i+js}+\prod_{j=1}^3(1+z_{i+js}).
+ \end{aligned}
+\]
+Let $Y$ consist of two lists $x,y$ satisfying
+$L_i(x)=L_i(y)$ and $H_i(x)\ne0$ for $0\le i<\ell$.
+The Jacobian with respect to $x$ is upper triangular with
+diagonal $H_i(x)$ since wrapped entries have zero differential.
+Thus $Y$ is smooth of pure dimension $\ell$ and projection to $y$
+is \'etale. The two disjoint sections $x=y$ and $x=y+\one$
+are open and closed in $Y$. Indeed they are closed, and they are
+sections of an \'etale morphism over the open set where
+$\prod_i H_i(y)\ne0$. Write $Y'$ for their complement. The
+simultaneous shift $D$ preserves both $Y$ and $Y'$.
+
+\begin{proposition}\label{prop:component}
+For all the indicated $\ell,s$, the scheme $Y'$ has a
+$D$-stable geometric irreducible component.
+\end{proposition}
+
+\subsection{The coloring for lengths at least six}
+
+For $\ell\ge6$ choose an integer $b\equiv1\bmod3$ such that
+\[
+ b s\equiv \pm r\bmod 3\ell,\qquad 2\ell/3<r<\ell.
+\]
+This is possible since $(1+3j)s$ traverses the class of $s$
+modulo three on the circle of circumference $3\ell$.
+For $\ell\ge10$ the interval has length greater than three.
+For $\ell=7,8$ it contains both a multiple of three and a nonmultiple.
+For $\ell=6,9$ the residue $s$ is a nonmultiple of three, and
+$r=5,7$ respectively works with one of the signs.
+
+Use the three roots $a_0,a_1,a_2$ of $X^3+X+1$ ordered so
+$a_j^2=a_{j+1}$ with subscripts modulo three.
+Their product and the product of their translates by one both
+equal one. For real $\theta$ put
+\[
+ x_i=0,\qquad y_i=a_{\lfloor b i/\ell+\theta\rfloor\bmod3}.
+\]
+The wrap convention holds since $b\equiv1\bmod3$. In each row,
+on the circle of circumference three, consecutive arguments of
+the floor function in circular order have gaps $r/\ell$ three
+times and $3-3r/\ell$ once. All are strictly below one.
+Thus all three colors occur, giving $L_i(y)=1=L_i(x)$
+regardless of the remaining entry. Also $H_i(x)=1$, so these
+points lie on $Y'$.
+
+We recall the connectivity argument of~\cite{prime}.
+At a jump of the floor function each row contains at most one
+changing entry. Otherwise two arguments would coincide modulo
+one. This would give coincident points on the circle of length
+three, or arcs of lengths one and two between them. Strict gaps
+below one would require at least three other points in these arcs.
+When one entry changes, the three unchanged entries already
+contain all three colors because both the old and new configurations
+do and the changing color differs. Varying the jumping entries
+freely gives an affine space in $Y'$ containing both configurations,
+also for simultaneous jumps in different rows. The components of
+a smooth scheme are disjoint, so all points in this family lie on
+one component. The shift takes $\theta$ to $\theta+b/\ell$,
+proving the assertion.
+
+\subsection{A projective scheme for shorter lengths}
+
+Write $R=2^s$. In the plane
+\[
+ \mathcal H=\{P\in\PP^3:\textstyle\sum_{j=0}^3 P_j=0\}
+\]
+use vertices $P_0,\ldots,P_{\ell-1}$ with
+$P_{i+\ell}=P_i^R$, where powers of vectors are coordinatewise.
+Denote coordinates of $P_i$ by $P_{ij}$. The projective incidence
+scheme $W\subset\mathcal H^\ell$ has equations
+\begin{equation}\label{eq:rows}
+ \sum_{j=0}^3 P_{ij}P_{i+1,j}P_{i+2,j}P_{i+3,j}=0
+ \qquad (0\le i<\ell).
+\end{equation}
+Let $A$ shift the vertices one step to the left, appending $P_0^R$.
+This operation and the coordinatewise square $F$ are universal
+homeomorphisms on $W$, with $A^\ell=F^s$.
+
+In the chart $P_{i0}\ne P_{i1}$ normalize the vertices as
+$P_i=(X_i,1+X_i,Y_i,1+Y_i)$. Restrict further by
+\begin{equation}\label{eq:open}
+ \prod_{h=1}^3 P_{i+h,0}\ne\prod_{h=1}^3 P_{i+h,1}
+ \quad\text{for all } i,
+\end{equation}
+and remove the two graphs $Y=X$ and $Y=X+\one$. Here and below
+a chart condition on all vertices is imposed simultaneously.
+The resulting open in $W$ corresponds to $Y'$ by
+\[
+ X_j=x_{js},\qquad Y_j=y_{js}
+\]
+with the squared wrap convention on the right. Indeed multiplication
+by $s$ permutes indices modulo $\ell$. Each new coordinate is a
+power of two of one old coordinate, so the map is a universal
+homeomorphism on the reduced schemes. Each equation and each
+inequality maps back to a power of two of the corresponding
+condition. It intertwines $D^s$ with $A$ and $D^\ell$ with $F$.
+Since $\gcd(\ell,s)=1$, it suffices to find an irreducible
+component of $W$ preserved by both $A,F$ and meeting this open.
+
+We use the chart
+\[
+ P_i=(1,u_i,v_i,1+u_i+v_i)
+\]
+on individual vertices, keeping the first three coordinates
+nonzero. If $P_{03}=0$ write $P_0=(1,t,1+t,0)$ with $t$
+transcendental. This $t$ is a local parameter name independent
+of the original shift. In lengths three, four and five we find
+a unique component $C$ of $W$ containing the geometric generic
+points of a family with $P_{03}=0$ (also $P_{13}=0$ for length
+five). The family is irreducible over $k$ since it has irreducible
+geometric generic fiber over its indicated independent parameters.
+It is preserved by $F$ since its defining equations, open conditions
+and projections are over $\F_2$. Smoothness in $W$ at a point in
+the family will ensure uniqueness of $C$, hence $F(C)=C$.
+If a smooth point $p$ belongs to $C$ and $A(p)$ also belongs to
+$C$, then $p$ lies on $A^{-1}(C)$ and uniqueness gives $A(C)=C$.
+This works with geometric points over larger algebraically closed
+fields, since irreducibility over $k$ persists.
+
+After this stability is proved, the open condition only needs
+to be checked once at a generic point of $C$, for a single index
+in \eqref{eq:open}. Rotation gives the remaining indices and
+irreducibility gives simultaneous nonvanishing. A generic $P_0$
+on the specified line has all four coordinates distinct, verifying
+the chart condition at this index and excluding both graphs.
+We address length two separately.
+
+\section{Two vertices}
+
+For $\ell=2$ let $m=R+1$. With $P=P_0$ and $Q=P_1$ the equations
+are
+\[
+ \sum_j P_j^m Q_j^m=0,\qquad
+ \sum_j P_j^{Rm} Q_j^m=0.
+\]
+We extend the two-edge argument of~\cite{product}.
+Over the generic point $P=(1,t,1+t,0)$ of the line $P_3=0$
+the two independent linear conditions on $(Q_0^m,Q_1^m,Q_2^m)$
+force $Q_0\ne0$. After normalization they give
+\[
+ u_1^m=t^{-R},\qquad v_1^m=(1+t)^{-R}.
+\]
+Indeed these ratios solve both equations, and the two rows are
+independent by transcendence of $t$. Kummer theory gives a
+separable field of degree $m^2$ over $k(t)$, since $m$ is odd,
+all $m$th roots of unity are in $k$, and the valuations at
+$t=0,1$ give two independent classes modulo $m$th powers using
+$\gcd(R,m)=1$.
+
+The generic fiber over the whole plane $\mathcal H$ is also a
+field of this degree. To see this, use the discrete valuation ring
+at the generic point of the line. The incidence scheme is projective
+over the ring with zero-dimensional special fiber. Upper
+semicontinuity of fiber dimension gives quasi-finiteness, hence
+finiteness by properness. Both fibers have length $m^2$ by
+B\'ezout on the plane, so the finite module is free by the
+structure theorem over the discrete valuation ring. Its special
+fiber is separable, hence the finite flat algebra is \'etale by
+Nakayama's lemma applied to relative differentials.
+It is therefore normal and a product of domains. Every nonzero
+factor has nonempty special fiber, so there is only one.
+This proves uniqueness of the component $C$ dominating $P$ and
+shows that it contains the specified points over the line.
+It follows that $F(C)=C$.
+
+We verify that $C$ dominates $Q$ as well. For a vertex $Q$ with
+all entries nonzero, the curve on $\mathcal H$ cut out by
+$\sum Q_j^m Z_j^m=0$ is smooth if
+$\sum Q_j^{-m}\ne0$. Indeed the gradient test would require
+$Q_j^m Z_j^R$ all equal, incompatible with $\sum Z_j=0$
+after taking $R$th powers. Smooth plane curves of this degree
+are geometrically integral by B\'ezout.
+At the points just found, $Q_3=1+u_1+v_1\ne0$ and
+$Q_3^m\notin k(t)$. In the Kummer basis
+$u_1^i v_1^j$ for $0\le i,j<m$ the expansion of $Q_3^{R+1}$
+has a nonzero term in $u_1$. Thus $\sum Q_j^{-m}\ne0$.
+The corresponding two curves for $Q,Q^R$ are distinct since
+$u_1^m=t^{-R}$ is nonconstant. Here independence of the
+four forms $Z_j^m$ on $\mathcal H$ follows from the mixed terms
+in $(Z_0+Z_1+Z_2)^m$. The two curves meet in finitely many
+points. These open conditions hold generically on $C$, so the
+possible $P^R$ for given $Q$ are finite by the rotated equations.
+As $\dim C=2$, the projection to $Q$ is dominant. Hence
+$A(C)=C$ by uniqueness.
+
+The specified line gives all four entries of $P$ distinct.
+Condition \eqref{eq:open} at index one amounts there to
+$1+t^{R(R+1)}u_1^R\ne0$, which follows by raising to $m$th
+powers and using $u_1^m=t^{-R}$. Stability gives the other open
+conditions, proving Proposition~\ref{prop:component} in length two.
+
+\section{Three vertices}
+
+Write $P_0=(1,t,1+t,0)$, $P_1=(1,u,v,1+u+v)$ and
+$P_2=(1,z,z',1+z+z')$, with $u,v,z,z'$ nonzero.
+The generic fiber on this line is given by
+\[
+ \begin{aligned}
+ t^{R+1}uz+(1+t)^{R+1}vz'&=1,\\
+ t^R u^{R+1}z+(1+t)^R v^{R+1}z'&=1,\\
+ t^R u^R z^{R+1}+(1+t)^R v^R (z')^{R+1}&=1 .
+ \end{aligned}
+\]
+Work over an algebraic closure $K$ of $k(t)$ and set $c^R=t$.
+The first equation gives two nonzero quantities
+\[
+ V=t^{R+1}uz,\qquad 1+V=(1+t)^{R+1}vz'.
+\]
+The second now reads $(u/c)^R V+(v/(1+c))^R(1+V)=1$.
+On the open $u/c\ne v/(1+c)$ it gives
+\[
+ V=a^R,\qquad a=\frac{1+v/(1+c)}{u/c+v/(1+c)}.
+\]
+Introduce $U=a u/c$, so that $1+U=(1+a)v/(1+c)$.
+This change of coordinates is reversible on the indicated open,
+where $a,U\notin\{0,1\}$ and $U\ne a$. The third equation becomes
+\[
+ \frac{B a^Q}{U}+\frac{E(1+a)^Q}{1+U}=1,\qquad
+ Q=R^2+R+1,\quad B=c^{-RQ-1},\quad E=(1+c)^{-RQ-1}.
+\]
+Equivalently
+\begin{equation}\label{eq:three}
+ U^2+\big(1+B a^Q+E(1+a)^Q\big)U+B a^Q=0 .
+\end{equation}
+It is irreducible over $K(a)$. A rational root would be a
+polynomial by monicity and integral closedness of $K[a]$, as
+would the other root. Since their product is $B a^Q$, their sum
+could contain at most two monomials. The middle coefficient has
+at least six since $(1+a)^Q=(1+a)(1+a^R)(1+a^{R^2})$.
+
+The excluded equality $u/c=v/(1+c)$ forces $u=c$, $v=1+c$ by
+the second equation. In this case the third equation gives a
+nonzero polynomial in $V$ with terms in $V^{R+1},(1+V)^{R+1}$
+and a constant. In particular the coefficient of $V$ is nonzero.
+This gives only finitely many points. Every component in the
+nonzero chart over $K$ has dimension at least one by the three
+equations in four variables. Thus the whole geometric generic
+fiber in that chart is irreducible.
+
+To meet the rotation, take
+\[
+ a=c,\qquad U=(1+c^{R^3})^{-1}.
+\]
+For $a=c$ the two numerators of the rational equation before
+\eqref{eq:three} become $c^{-R^3}$ and $(1+c)^{-R^3}$
+respectively. Substitution verifies the equation, and the
+coefficient of $U$ in \eqref{eq:three} is nonzero by
+transcendence. This is a smooth point of the fiber, using the
+reversible change of coordinates above. It is also smooth on
+$W$ since the three row differentials already have full rank
+in the four coordinates with $P_0$ fixed. The closure of the
+family over the line lies in a unique component $C$ of $W$.
+The chosen point has $u=U$, $v=1+U$ with $U$ transcendental
+over $k$. Thus its rotation belongs to the same family over
+a generic point of the line. The uniqueness argument of Section~1
+gives $A(C)=F(C)=C$.
+
+Finally \eqref{eq:open} at index zero requires
+$1+uzt^R=1+V/t\ne0$. This holds at the generic point of the
+family since $a$ is variable in \eqref{eq:three}. This proves
+Proposition~\ref{prop:component} for length three.
+
+\section{Four vertices}
+
+Again put $P_0=(1,t,1+t,0)$ over the generic point of the line.
+For $i=0,1,2,3$ let $a_i=\prod_{j=0}^3 u_{i+j}$.
+Since every window now contains a vertex with fourth coordinate
+zero, $\prod_{j=0}^3 v_{i+j}=1+a_i$. Put $\lambda=R-1$.
+For $0\le i<3$ we have
+\[
+ a_{i+1}=a_i u_i^\lambda,\qquad
+ 1+a_{i+1}=(1+a_i)v_i^\lambda.
+\]
+In particular the first two rows force
+\[
+ a_0=B(t)=\frac{1+(1+t)^\lambda}{t^\lambda+(1+t)^\lambda},
+ \qquad a_1=B(t)t^\lambda.
+\]
+Both functions are nonconstant, since $B$ has a pole of order
+one at infinity. Indeed $\lambda$ is odd, so the denominator
+has degree $\lambda-1$. The remaining parameters $a_2,a_3$ are
+free away from zero and one. One can recover the vertices by
+adjoining
+\[
+ u_1^\lambda=a_2/a_1,\quad (u_1u_2)^\lambda=a_3/a_1,\qquad
+ v_1^\lambda=(1+a_2)/(1+a_1),\quad
+ (v_1v_2)^\lambda=(1+a_3)/(1+a_1),
+\]
+and setting $u_3=a_0/(t u_1u_2)$,
+$v_3=(1+a_0)/((1+t)v_1v_2)$. These formulas give inverse maps
+on the nonzero chart. This is a finite \'etale cover of the
+indicated open of the $(a_2,a_3)$-plane. Its generic fiber over
+the rational function field with algebraically closed constants
+$\overline{k(t)}$ is a field of degree $\lambda^4$ by Kummer
+theory. The valuations at $a_2=0,1$ and $a_3=0,1$ prove
+independence of the four classes. For $\lambda=1$ the cover
+is trivial. Thus the family is irreducible, and smoothness
+of this geometric generic fiber implies smoothness in $W$
+as before by the row differentials.
+
+Choose $u_1$ with $B(u_1)=a_1$, and set $v_1=1+u_1$.
+This is possible since $B$ is nonconstant, and $u_1$ is
+transcendental over $k$. The choice
+$a_2=a_1u_1^\lambda=B(u_1)u_1^\lambda$ then satisfies both
+equations and avoids zero and one. Keep $a_3$ generic.
+This gives a smooth point whose rotation also belongs to the
+family over the generic line. Thus the component $C$ containing
+the family is preserved by $A$ and $F$.
+At the generic point of the family $u_1$ varies with $a_2$,
+so \eqref{eq:open} at index one holds by $1+a_1/u_1\ne0$.
+This proves the length-four assertion.
+
+\section{Five vertices}
+
+Now impose both
+\[
+ P_0=(1,t,1+t,0),\qquad P_1=(1,u,1+u,0)
+\]
+with $t,u$ independent over $k$. These vertices meet every window
+of four, so the fourth-coordinate products all vanish. In rows one
+and two the coefficients of $u_2u_3u_4$ are $u,t^R$, while those
+of $v_2v_3v_4$ are $1+u,1+t^R$. Since $u\ne t^R$ these rows force
+\[
+ u_2u_3u_4=v_2v_3v_4=1 .
+\]
+Write $M=tu$, $N=(1+t)(1+u)$.
+Rows zero and three now give
+\[
+ u_4=M/a,\qquad v_4=N/(1+a),\qquad
+ u_2=M^R/b,\qquad v_2=N^R/(1+b)
+\]
+for $a,b\notin\{0,1\}$. The remaining $u_3,v_3$ are determined
+by the product identities, and row four is
+\begin{equation}\label{eq:five}
+ \frac{M^Q}{a b^R}+\frac{N^Q}{(1+a)(1+b)^R}=1,\qquad Q=R^2+R+1 .
+\end{equation}
+All these eliminations are reversible.
+
+We prove irreducibility of \eqref{eq:five} as a quadratic in $a$
+over $K(b)$ for $K=\overline{k(t,u)}$. Put $y=b^R$,
+$B=M^Q$, $E=N^Q$. The quadratic
+\[
+ a^2+\left(1+\frac{B}{y}+\frac{E}{1+y}\right)a+\frac{B}{y}=0
+\]
+is separable over $K(y)$. Since $K(b)/K(y)$ is purely inseparable,
+a root in $K(b)$ would belong to $K(y)$. Suppose there were two
+rational roots $f,g$. At infinity one tends to one and the other
+has a simple zero by their sum and product. Say $f$ vanishes
+there. At $y=0$ one root has a simple pole and the other tends
+to one. At $y=1$ one has a simple pole and the other a simple
+zero. At all other points both roots are units by integrality
+and their product. Since the divisor of $f$ has degree zero, it
+must be regular at zero and have a simple pole at one. It follows
+that $f=1/(1+y)$ and $g=B(1+y)/y$. But
+$(1+f)(1+g)=E/(1+y)$ then forces $B=E=1$, impossible.
+This proves geometric irreducibility of the family over the
+generic pair of line parameters $t,u$. Indeed the monic equation
+on the open $b\ne0,1$ gives a finite free algebra over the
+coordinate ring of this open, hence embeds in its generic fiber.
+
+For the overlap with the rotated family take
+\[
+ u_2=t^R,\qquad v_2=(1+t)^R,\qquad b=u^R .
+\]
+Equation \eqref{eq:five} as a quadratic in $a$ now has nonzero
+linear coefficient
+\[
+ 1+t^Q u^{R+1}+(1+t)^Q(1+u)^{R+1}
+\]
+by independence of $t,u$. Its roots avoid zero and one.
+Either root gives a smooth point of the geometric generic fiber
+over $t,u$, hence also of $W$ by the same differential test.
+After rotation the two initial line parameters are $u,t^R$,
+again independent. Thus the component containing the family
+is preserved by rotation and Frobenius. Condition \eqref{eq:open}
+at zero requires $1+a/t\ne0$ at the generic point, which follows
+from the quadratic irreducibility. This completes the proof of
+Proposition~\ref{prop:component}.
+
+\input{purity}
+\input{bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+If $\gcd(t,n)>1$, restriction to that subfield degree gives
+the additive function $X^4$, which fails APN. Assume now
+$\gcd(t,n)=1$. The lattice of pairs $(l,r)$ such that
+$lt\equiv r\bmod n$ has determinant $n$. The open diamond
+\[
+ 10|l|+15|r|<n
+\]
+has area $2n^2/(10\cdot15)>4n$ for $n>300$. Minkowski's theorem
+gives a nonzero lattice point. Neither coordinate vanishes since
+$t$ is a unit. By negating the point and using $t$ or $-t$
+as needed we may suppose $l,r>0$. Write $lt-r=kn$.
+Divide $l,r,k$ by their common divisor. Now $g=\gcd(l,r)$
+is coprime to $k$, hence divides $n$. In the subfield of degree
+$h=n/g$ take $\ell=l/g$ and $s=r/g$. Thus
+$\ell t\equiv s\bmod h$, $\gcd(\ell,s)=1$ and $10\ell+15s<h$.
+For $\ell\ge2$ Proposition~\ref{prop:effective} proves failure
+on this subfield, hence on the original field.
+
+For $\ell=1$ the power on the subfield is represented by the odd
+integer $a=1+2^s+2^{2s}+2^{3s}$. It has weight four and is not
+the only Kasami integer of that weight, $57$. The theorem of
+Hernando and McGuire~\cite{hm} gives an absolutely irreducible
+factor over $\F_2$ of
+\[
+ \frac{X^a+(X+1)^a+Y^a+(Y+1)^a}{(X+Y)(X+Y+1)}.
+\]
+The polynomial has degree at most $b=a-3$, and neither removed
+line is a factor since the derivative of $X^a+(X+1)^a$ is
+nonzero. The normalization of the projective closure of the
+factor has genus at most $(b-1)(b-2)/2$ and at most $3b$ geometric
+points over infinity and the two lines by B\'ezout. Thus failure
+follows from Hasse--Weil whenever
+\begin{equation}\label{eq:short}
+ 2^h+1-(b-1)(b-2)2^{h/2}-3b>0 .
+\end{equation}
+Here $h>10+15s$ and $a<2^{3s+1}$ give $2^{h/2}>4a^2$,
+so \eqref{eq:short} holds. This completes the proof.
+\end{proof}
+
+\input{even}
+\input{finite}
+
+\small
+\begin{thebibliography}{9}
+\bibitem{prime}
+\emph{Short relations for weight-four APN powers}, companion draft.
+See the coloring construction in \texttt{quartic-prime/prime.tex}.
+\bibitem{product}
+\emph{A weight-four product of two Gold exponents}, companion draft.
+See the two-edge specialization in \texttt{weight-four-structured/product.tex}.
+\bibitem{hm}
+F. Hernando and G. McGuire,
+\href{https://arxiv.org/abs/0903.2016}{Proof of a conjecture on the
+sequence of exceptional numbers, classifying cyclic codes and APN
+functions}, \emph{Journal of Algebra} 343 (2011).
+\bibitem{templates}
+F. Slaughter,
+\href{https://github.com/FreemanSlaughter/Dobbertin/tree/main/templates}
+{Fractional Frobenius exponents}, smooth twisted fixed point count.
+\bibitem{cheng}
+K. Cheng and J. Hu,
+\href{https://arxiv.org/abs/2612.01066v1}
+{On the APN property of $x^{2^t-1}$ over $\F_{2^n}$},
+arXiv:2612.01066v1 (2026).
+\bibitem{wan}
+D. Wan and D. Zhang,
+\href{https://arxiv.org/abs/2501.12623v1}
+{Betti number bounds for varieties and exponential sums},
+arXiv:2501.12623v1 (2025).
+\bibitem{varsh}
+Y. Varshavsky,
+\href{https://arxiv.org/abs/math/0505564}
+{Lefschetz--Verdier trace formula and a generalization of a theorem of
+Fujiwara}, \emph{Geometric and Functional Analysis} 17 (2007).
+\bibitem{deligne}
+P. Deligne, La conjecture de Weil II,
+\emph{Publications Math\'ematiques de l'IH\'ES} 52 (1980).
+\end{thebibliography}
+\end{document}

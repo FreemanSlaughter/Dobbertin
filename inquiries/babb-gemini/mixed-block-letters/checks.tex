@@ -1,0 +1,121 @@
+\section{A certificate for an increasing branch}
+
+\begin{corollary}\label{five}
+In forward order at $(A,B,\ell,u)=(5,3,5,2)$ one has
+\[
+    N=14\,606,\qquad p(G)=\F_2,\qquad
+    a_{N-1}(n)=1,\qquad a_N(n)=1+(-1)^n.
+\]
+\end{corollary}
+\begin{proof}
+Here $C=4,D=3$. The list of Theorem~\ref{main} gives
+$(j,v)=(3,68),(4,-52)$. Thus only the all-increasing
+pattern can affect the sign at infinity. It gives a
+single place since $\gcd(C,D)=1$.
+All $3^4=81$ lifts in Proposition~\ref{test} represent
+this place, so one lift suffices.
+
+We justify testing nonvanishing by specialization.
+Put $Z_i=z^{s_i}X_i$, where
+\[
+          (s_0,\ldots,s_5)=(81,108,144,192,256,324),
+                  \qquad X_0=X_5=1 .
+\]
+Let $h_i$ for $1\le i\le4$ be algebraically independent
+and set $h_0=1$. Use the lift with leading
+$X_i(0)=h_i$, so $c_i=h_{i+1}^3/h_i^4$ for $0\le i<4$.
+These are independent since extracting successive cube
+roots recovers the $h_i$ algebraically.
+For one edge write
+\[
+ B_i=\frac{(1+Z_i)^5+(1+Z_{i+1})^3}{z^{s_i}},
+       \qquad G_i=(1+Z_{i+1})^3 .
+\]
+The edge identities are
+\[
+  c_i X_i^5 G_i=X_{i+1}^3 B_i \quad(0\le i<4),
+  \qquad (t/z^{52})B_4=X_4^5G_4 ,
+  \qquad t=1/\Phi .
+\]
+Each edge lifts simply because $B_i(0)=h_i$ and the
+outgoing cube has nonzero derivative.
+Thus the coefficients are regular at $h_i=1$.
+Writing $h_i=g_i^{13}$ allows the leading coefficient
+$g_4^4$ for $R$ and gives regularity at $g_i=1$
+also after the odd root, since the unit of $t$
+starts at $h_4^4$. Coefficients in $w$ are recovered
+by triangular subtraction with leading coefficient one.
+
+Specialize all $g_i=1$. The ten records in
+\path{branch.csv} are polynomials over $\F_2$ encoded by
+hexadecimal integers, bit $i$ giving coefficient $i$.
+There are $493$ bits for the units $X_1,\ldots,X_4$,
+$t/z^{52}$ and $w/z^2$. For $\rho=R/w^2$ there are $247$
+bits in $w$. For each $L_i$ there are $124$ bits in $R$.
+The last record gives the six possible pole orders
+as bit positions, with bit zero reserved.
+In the notation of Proposition~\ref{test},
+$d_0=41$ and $m=13$.
+
+The generator solves for $X_{i+1}$ by iterating
+the cube root of $c_iX_i^5G_i/B_i$ starting at one.
+Each iteration improves the precision on this
+specialization because dependence on the outgoing
+unit in $G_i$ and $B_i$ has positive order.
+It then uses~\eqref{res}. For the check, the verifier
+substitutes directly in the edge identities and
+\[
+ (w/z^2)^{81}(1+z^{81})=1,\qquad
+ (w/z^2)^{26}\rho(w)^{13}=t/z^{52}
+                     \pmod{z^{493}} .
+\]
+It computes traces by a different procedure. Write
+$w^2=K_0(R)+w L(R)$, expanding in the basis $1,w$
+over $\F_2[[R]]$. Subtract the leading terms
+$R^i,wR^i$ in alternating order through degree $247$
+in $w$, giving degree through $123$ for each series.
+Indeed these powers have successive leading degrees,
+so the expansions exist uniquely and the $247$ bits
+of $\rho$ suffice. The quadratic equation gives
+$L_1=L$, $L_3=L^3+K_0 L$ and $H=K_0/L^2$.
+
+The certified results are
+\[
+ \ord_R L=41,\qquad
+ ([R^{-13i}]H)_{i=1}^6=(1,0,0,0,0,0).
+\]
+In particular the leading denominator after extracting
+$R^{82}$ is nonzero at the specialization. Thus every
+coefficient of the generic traced principal part
+specializes there. Reduction of the even orders only
+requires square roots, which also commute with evaluation
+after adjoining the corresponding purely inseparable
+roots of the parameters. The specialized reduction is
+$t^{-1}$, so the generic reduction is nonzero. This
+argument uses only the one local lift and does not
+require a smooth global fiber at the chosen specialization.
+
+The degree formula in~\cite[Theorem~1]{forward} gives
+$M=4(6^5-2\cdot3^5)+52=29\,212$.
+For the sheet sign in~\cite[Theorem~1]{flips} only
+$I_5$ is one among $I_1,\ldots,I_5$, giving $f(\sigma)=1$.
+Now use Corollary~\ref{law}.
+\end{proof}
+
+The verifier also performs three consistency checks,
+separate from the proof.
+\begin{itemize}
+\item It tests $1\,632$ quadratic transfers from
+$R^{-s}=w^{-2s}+w^{-s}$ for odd $1\le s\le31$ after
+six parameter changes with linear term one.
+For odd $1\le m\le2s+1$, the known class $R^{-s}$
+transfers to $t^{-s/m}$ if $m\mid s$ and to zero otherwise.
+\item It checks the inequalities of Lemma~\ref{possible}
+by integer pole-order recurrences on $110\,592$ cases
+with $4\mid C\le128$, odd $3\le D<C$, $1\le j\le12$
+and $2\le u\le10$. There are $48$ hits in the indicated
+numerical range before the restrictions involving $\ell$.
+\item It checks $939$ ordering signs against actual inversion
+counts for Frobenius powers on unions of one or two
+orbits in $\F_{2^d}$ for $1\le d\le6$.
+\end{itemize}

@@ -1,0 +1,27 @@
+\section{Example thresholds and checks}
+
+The file \path{bounds.csv} gives twelve sample computations.
+It records the letter count $N$ and the least integer
+thresholds for the three displayed sufficient inequalities
+in~\eqref{explicit}. The hypotheses on $n$, in particular
+coprimality with $\ell$, still apply. The thresholds do
+not specify the smallest dimension in which a rank
+bound holds.
+
+For example, $\ell=3,u=1,A=B=3$ gives $N=81$
+and respective thresholds $285,506,936$. With
+$\ell=3,u=2,A=3,B=5$ one has $V=dA$ and the
+thresholds are $336,596,1107$ for $N=392$.
+The verifier computes $N$ by adding local pole degrees
+for the boundary patterns, compares it with the closed
+formula, and checks the thresholds by exact integer
+inequalities on both sides of each cutoff.
+
+Independently of the certificate examples, \path{verify.py}
+checks the two strict estimates by accumulating the local
+orders, including the possible increases in the tied
+derivative brackets. It tests all odd $3\le A,B\le31$,
+$3\le\ell\le10$ and $1\le u\le5$ with
+$\gcd(u,\ell)=1$, a total of $6\,075$ settings.
+The proof of Proposition~\ref{strict} is uniform in these
+parameters and uses no finite cutoff.

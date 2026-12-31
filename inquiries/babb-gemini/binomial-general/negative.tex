@@ -1,0 +1,165 @@
+\section{Two negative coefficients}
+
+Here $\eta=-1$, $a=-r,\ b=-m$ and $\delta=rP-mR$.
+Choose $c$ primitive of order $m$ when $g>1$ and choose $c=1$
+when $g=1$. Thus $c\notin\mu_R$ in the former case.
+The function $L_c$ is Laurent with poles at $0,\infty$ of
+order $pR$, and its zero groups on the $T$-line are
+\[
+ T^R=1\ \text{of multiplicity }p,\qquad
+ T^p=C\ \text{of multiplicity }R.
+\]
+They are disjoint for the nonidentity choice, and meet only at
+one for the identity choice, with multiplicities added.
+
+\begin{lemma}\label{lem:laurent}
+If $B_0\notin k(L_c)$, then $E_c=k(w)$ for the nonidentity
+choice and $E_1=k(w+1/w)$ for the identity choice.
+\end{lemma}
+\begin{proof}
+Consider $k(L_c,B_0)=k(j_0)$ on the $T$-line by L\"uroth's
+theorem. If the poles of $L_c$ lie over distinct places, both
+are totally ramified with index $D=[k(T):k(j_0)]\mid pR$.
+Normalizing those places gives the field $k(T^D)$. Scalings by
+$\mu_D$ preserve the two zero groups, distinguished by multiplicity
+unless $p=R=1$, when $D=1$ already. Thus $D$ divides $p$ and
+$R$ and equals one. This case cannot occur for $c=1$ by inversion.
+
+Otherwise send the common place to infinity on the $j_0$-line.
+The two indices are equal, so $D=2e$ with $e\mid pR$, and
+$L_c$ is polynomial in $j_0$. For disjoint groups some fiber
+of $j_0$ over a zero of this polynomial meets both groups.
+Otherwise the first group would have even size, since each
+fiber in it has odd indices and even total degree.
+For $c=1$ and $e>1$ the fiber of $1$ must contain another
+point, since $2e\nmid p+R$ by coprimality with $e$.
+In either situation the polynomial zero is simple by the two
+coprime multiplicities in the fiber. Therefore
+\[
+ 2e=i p+j R,\qquad i,j\ge1,
+\]
+counting the shared point in both groups if present.
+Write $e=e_p e_R$ with $e_p\mid p,\ e_R\mid R$.
+Then $e_R\mid i$ and $e_p\mid j$. After division by $e$
+both positive summands must be one, forcing $e=pR$ and hence
+$B_0\in k(L_c)$. The only remaining case is $c=1,e=1$ giving
+the field $k(T+1/T)$. Taking purely inseparable roots in $E_c$
+now proves the lemma.
+\end{proof}
+
+For the chosen label $A_0$ is always nonconstant. We describe
+when $B_0\in k(L_c)$ could occur and verify the separating
+condition on $B_0$. First suppose $\delta\ne0$.
+Then $B_0$ has poles just at $0,\infty$ of order
+$\max(rP,mR)$ on the $T$-line. Membership forces a polynomial
+in $L_c$ of degree $j=\max(rP,mR)/(pR)$, an integer. We have
+\[
+ \frac{B_0}{L_c^j}=
+ \begin{cases}
+ (1+c^{-r}T^\delta)/(1+T^R)^{\delta/R} &\delta>0,\\[2pt]
+ (1+c^{-r}T^\delta)/(1+C/T^p)^{-\delta/p} &\delta<0 .
+ \end{cases}
+\]
+A nonconstant polynomial in $1/L_c$ here would have poles at
+all the zeros of $L_c$, in proportion to their multiplicities.
+One group would be omitted if the groups are disjoint.
+If $c=1$, then $R=m\ge3$, and any complete set of poles
+in the relevant denominator group has equal orders by the
+display, whereas the shared point has larger multiplicity in
+$L_c$. Thus the ratio must be constant.
+A binomial expanded to a positive integral power has just two
+terms in characteristic two precisely for powers of two.
+
+For $\delta>0$ this forces $\delta=Rs$ for a power of two $s$
+and $c^r=1$, hence $g=1$ by $\gcd(r,g)=1$.
+Write $r=RV$. Since $P=(RV+1)/2$ and $s=VP-R>0$,
+we have $V\ge3$, so $P>R$, $s>1$ and $Q=1$.
+In particular the case $\delta=R,c^r=1$ of vanishing derivative
+is impossible for the chosen class. For $\delta<0$ we would
+need $\delta=-ps$ with $s$ a power of two, so $p\mid g$,
+and $c^{-r}=C^s$. Since $rQ+s=mR/p$, this equality implies
+$C^{mR/p}=1$ and hence $p=1$ for our choice. In both cases
+$B_0'\ne0$ by Section~\ref{sec:characters}.
+
+If $\delta=0$, the relation $(2gP-1)P=gR^2$ forces $g=P$
+by divisibility in both directions. Thus $R^2=2P^2-1$,
+$Q=1$, $g>1$ since $m>1$, and $P<R<2P$.
+The chosen $c$ gives $1+c^{-r}\ne0$, so $B_0$ is nonconstant
+and separable by its logarithmic derivative.
+
+\begin{lemma}\label{lem:negative}
+The chosen class gives a single translation pair over the
+generic triple of Section~\ref{sec:characters}.
+\end{lemma}
+\begin{proof}
+We finish the field calculation in the three cases just isolated.
+Use the order at $w=0$ and denote the ramification index of
+$k(w)/E_c$ there by $e$. Since $\sqrt{L_c}$ has pole order
+$pR$, we have $e\mid pR$. The full degree is $e$ or $2e$
+because the other pole at infinity has the same order.
+When $e=1$ the second possibility would give a degree-two
+extension with an involution interchanging the poles, of the form
+$w\mapsto\lambda/w$. For the nonidentity choice with $p\ne R$
+this cannot preserve the two zero groups. In fact it would give
+$\lambda^R=1$ and $\lambda^p=C$, contradicting $C\notin\mu_R$.
+For the identity choice the degree is two by inversion.
+
+If $\delta=Rs>0$ in the exceptional case above, then $c=1$,
+$Q=1$ and $\delta=R(VP-R)>P+R$. Formula~\eqref{eq:character}
+gives
+\[
+ \ord_0\mathcal K=R,\qquad
+ \mathcal K^P\sqrt{L_1}=1+w^P+O(w^{P+1}).
+\]
+Indeed the factor $(1+w^R)^{-1}$ in $\mathcal K$ cancels
+after raising to $P$, leaving $(1+w^P)^R$ up to higher order.
+Thus $e\mid\gcd(R,P)=1$.
+If $\delta=-s<0$ in the exceptional case, $p=1$ and $R>1$
+since $rP<mR$. The order of $\mathcal K$ at zero is
+$-2(R+1)$ in both cases. Indeed $Q=1$ implies $s\ge2$,
+and the order is $R+3(-2s-R)-(-2s+2)+4s$.
+When $Q>1$ one has $s=1$, so only $1+Y_0/u^2$
+contributes. The order is coprime to the odd number $R$.
+
+Finally for $\delta=0$ write $y=c^{-r}\ne1$. The character is
+\[
+ \mathcal K=\frac{y^3}{(1+y)^2}w^{-2R}
+ \frac{(1+c^{-1}w^{2P+2R})(1+y^{-1}w^R)^3}
+ {(1+w^R)(1+(y/c)w^{2P})}.
+\]
+Thus $e\mid R$. Normalize $\mathcal K^P/L_c$ to constant
+term one at zero. Its next two terms are
+$(1+y^{-1})w^R$ and $(1+y)c^{-1}w^{2P}$ since $2P<2R$.
+The function $\sqrt{L_c}/\mathcal K^{(P+1)/2}$ has order $R$
+and its next term can occur no earlier than $R+P>2P$.
+Subtracting a multiple and the constant therefore gives order
+$2P$, proving $e=1$.
+
+Together with Lemma~\ref{lem:laurent} this gives the asserted
+fields $E_c$. In the identity choice $F_c=E_c$ since $g=1$.
+For the nonidentity choice any automorphism of the cyclic
+extension $E_c/F_c$ fixes both poles of $A_0$ individually by
+odd order, hence acts by scaling on $w$. Preserving the zero
+groups forces this scaling to be trivial by coprimality.
+If $p=R=1$ the two distinct zeros are individually fixed by
+odd order, with the same conclusion.
+
+For the nonidentity choice, the degree of $A_0$ on the $w$-line
+is the same for all labels. A matching triple image thus forces
+the other parameter line to have field $k(w)$ as well, so the
+identification is M\"obius. Since $A_0$ has poles at $0,\infty$,
+we may compose with translation to reduce to scaling. The
+two zero groups then give the same class if $p\ne R$.
+Explicitly a scaling $w\mapsto\lambda w$ requires
+$\lambda^R=1$ and $C'=\lambda^{2p}C$.
+For $p=R=1$ the unordered pair of zeros $\{1,C\}$ on the
+$T$-line instead gives $C'=C$ or $C^{-1}$.
+There is no competing class if $g=1$.
+
+If any other class has $B_0'=0$ with both coordinates
+nonconstant, then $\delta=R,c^r=1$ on that class. Its relation
+$B_0^{gR}=A_0^r$ is impossible on the chosen line, by the
+displayed ratio for $\delta>0$ with $c^r\ne1$.
+Thus every ramified point at the selected value has been
+accounted for, and the field degrees prove the assertion.
+\end{proof}

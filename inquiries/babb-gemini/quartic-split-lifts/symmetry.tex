@@ -1,0 +1,163 @@
+\subsection{Excluding a product on shifted pairs}
+
+\begin{lemma}\label{lem:pairs}
+For no $h\in J$ is $P$ proportional to
+$\prod_i(U_i+U_{i+h}^4)$.
+\end{lemma}
+\begin{proof}
+The proposed product has order $p$ at zero.
+By Lemma~\ref{lem:minors} this requires $r=0$.
+Since $M$ is binary and invertible its determinant is one,
+and the term $\prod U_i$ fixes the scalar as one.
+Use two independent lists $X,Y$ and put
+$B(Y)=M\operatorname{diag}(Y)M^{-1}$.
+The asserted equality would imply
+\begin{equation}\label{eq:independent}
+ \det(\operatorname{diag}(X)+B(Y))=\prod_i(X_i+Y_{i+h}).
+\end{equation}
+Indeed both sides have degree at most one separately in
+each $X_i,Y_i$. For the left side multiply the matrix on
+the right by $M$ and expand by rows and columns.
+Substitution $X=U,Y=U^4$ is injective on this space of
+polynomials by uniqueness of the exponents in~\eqref{eq:minors}.
+
+Equation~\eqref{eq:independent} forces every principal
+minor of $B(Y)$ to be the product of the corresponding
+diagonal entries, by comparing coefficients of the
+$X$-monomials. Yet some off-diagonal entry is nonzero.
+Otherwise each column of $M$ would be an eigenvector
+of a diagonal matrix with distinct eigenvalues $Y_i$
+over $K(Y)$, impossible for a column of weight three.
+The zero pattern is cyclically invariant since shifting
+the indices simply permutes the $Y_i$. Hence the directed
+graph of nonzero off-diagonal entries has a directed cycle.
+A shortest one has no further directed edges on its vertices.
+Any additional edge would form a shorter cycle with part
+of the chosen one. Its principal minor therefore has
+exactly two nonzero permutation terms, the diagonal
+product and the nonzero cycle product. This is a contradiction.
+\end{proof}
+
+\subsection{A simple invariant factor}
+
+\begin{proof}[Completion of Theorem~\ref{thm:last}]
+Introduce pairs of variables $(X_i,Y_i)$, now used as
+homogeneous coordinates, and homogenize to degree five
+in each pair by
+\[
+             \widetilde P=\det\bigl(M_{ij}
+                  (X_iY_j^4+Y_iX_j^4)\bigr).
+\]
+It specializes to $P$ on $Y_i=1$ for every $i$.
+It is invariant under cyclic shift and the simultaneous
+action on all pairs of $G=\operatorname{SL}_2(\F_4)$.
+Indeed fourth powers fix each entry of the acting matrix.
+Every irreducible factor over $K$ is multihomogeneous,
+by comparing the least and greatest degrees in each pair.
+We count factors up to a nonzero scalar.
+
+We use that $G$ has no nontrivial action on fewer than five
+points and no nontrivial abelian quotient. For completeness,
+its action on the five points of $\PP^1(\F_4)$ is faithful,
+since the only scalar with square one is one.
+Its order is $15\cdot4=60$, so its image has index two
+in the symmetric group on these points. This identifies
+it with the simple nonabelian group $A_5$.
+
+No irreducible factor of total homogeneous degree one
+is possible. Such a factor is a linear form at one site.
+The orbit of its zero under $G$ has size at least five,
+since $G$ fixes no point on $\PP^1(K)$, as seen using
+translations and inversion. The degree at that site
+is only five. Thus all five forms occur, with no room
+for additional factors involving that site. The five
+zeros form the rational orbit $\PP^1(\F_4)$.
+Indeed a point outside this orbit is finite and its
+four translates by $\F_4$ are distinct. Its orbit would
+be a union of sets of four, ruling out size five.
+By cyclic shift this would force $P$ proportional to
+$\prod_i(U_i+U_i^4)$, excluded by Lemma~\ref{lem:pairs}.
+In particular homogenization has introduced no coordinate
+factor at infinity.
+
+Order the monomials of $P$ by increasing degree and then
+lexicographically. Its first monomial has some exponent one
+by Lemma~\ref{lem:minors}. Since the first monomial of a
+product is the product of the first monomials, exactly
+one irreducible factor supplies that exponent, and does so
+with multiplicity one. Call its homogenization $f$.
+Dehomogenizing and homogenizing give the same factorization
+up to units since there are no coordinate factors at
+infinity. Squaring the coefficients permutes the factors
+and preserves their monomial supports. Thus $f$ is stable
+under this map. If $T$ preserves $f$ as well, we are done
+by Lemma~\ref{lem:simple}.
+
+Otherwise $f$ has $p$ distinct translates, each of total
+homogeneous degree $d$ with $2\le d\le5$. As $G$ commutes
+with $T$, it acts on the set of such orbits of size $p$
+and degree $d$. There are at most $\lfloor 5/d\rfloor$
+of them, so each orbit is preserved. The action on each
+orbit commutes with a $p$-cycle and thus factors through
+a cyclic group. Hence $G$ fixes $f$ up to scalar, in
+fact exactly because any scalar action is a character.
+
+Let $f_0$ denote the affine polynomial obtained at $Y_i=1$.
+For $\lambda\in\F_4^*$ the diagonal action of
+$\lambda,\lambda^{-1}$ shows that each degree $j$
+occurring in $f_0$ satisfies $2j-d\equiv0\pmod3$.
+Inversion interchanges degrees $j$ and $d-j$.
+We consider the four possible values of $d$.
+
+\smallskip\noindent
+\textbf{Degree two.}
+Only affine degree one occurs. If the form uses just
+one site it factors over $K$. Otherwise the affine form
+is $aU_i+bU_j$ at two different sites. Simultaneous
+translation by one gives $a=b$, contradicting
+Lemma~\ref{lem:minors}.
+
+\smallskip\noindent
+\textbf{Degree three.}
+Only affine degrees zero and three occur, and inversion
+forces both. The degree-three term is a single monomial,
+using all the degree in each pair. Translating all
+variables by one changes the constant term, a contradiction.
+
+\smallskip\noindent
+\textbf{Degree four.}
+The product of all $p$ translates consumes exactly four
+degrees at each site, leaving a nonconstant quotient of
+multidegree one at every site. This quotient is preserved
+up to scalar under $T$ and coefficient squaring. Its
+irreducible factors cannot have $p$ distinct translates,
+since that would force degree one. A $T$-stable factor
+has the same positive degree at each site, so the quotient
+is irreducible and simple. It supplies the required factor
+in Lemma~\ref{lem:simple}.
+
+\smallskip\noindent
+\textbf{Degree five.}
+The $p$ translates exhaust the factorization.
+Only degrees one and four occur in $f_0$, both present by
+inversion. Hence $P$ has order $p$ at zero and $r=0$.
+Its lowest-degree part is $\prod_i U_i$. Unique
+factorization therefore forces the linear part of each
+translate to be a single variable, after scaling.
+Index the translates by this variable. Inversion gives
+the corresponding degree-four part as a single monomial
+$c_i U^{\beta_i}$ of total degree four, with $c_i\ne0$.
+It cannot involve $U_i$, since that would make
+$U_i+c_i U^{\beta_i}$ reducible.
+
+The degree-$(p+3)$ terms of $P$ are therefore obtained by
+choosing this degree-four monomial at one site and
+the linear term at every other site. Each misses exactly
+the chosen variable, so there is no cancellation.
+In~\eqref{eq:minors} a term of this degree missing $U_i$
+must come from $I=J\setminus\{i\}$ and a complement
+$(J')^c$ of size one different from $\{i\}$. The coefficient
+is one. Consequently $c_i U^{\beta_i}=U_{i+h}^4$ with a
+common shift $h$ by cyclic symmetry. This contradicts
+Lemma~\ref{lem:pairs} and finishes the proof.
+\end{proof}

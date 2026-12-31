@@ -1,0 +1,95 @@
+\section{A first coefficient of one}
+
+Let $a=1$ and $m=|b|$. If $b=-1$ the level is
+$x=\alpha z(z+1)+z$ and $B=(x^h+z)/(x(x+1))^h$.
+There is an index-$h$ pole at $x=0,\ z=1+1/\alpha$ and
+its translate. In the coordinate $x$ the reciprocal has
+nonzero coefficients in degrees $h,h+1$ since $dz/dx\ne0$.
+The other poles through $(0,0)$ and its translate have
+odd index $h-1$. They split after the tame change of
+Lemma~\ref{lem:inertia}, so Lemma~\ref{lem:criterion} applies.
+
+Suppose $m\ge3$. Put $H_b(z)=(z+1)^b+z^b$ and choose
+$x_0$ with $u_0=x_0/(x_0+1)$ a primitive $m$th root of unity.
+At any zero $x_0$ of $H_b$ the zero is simple. Put
+$\gamma=x_0^b=(x_0+1)^b$, $\beta_0=\gamma^h$ and
+\[
+ F(z)=(x_0+1)(z+1)^b+x_0z^b .
+\]
+The interior critical points over a generic level occur at
+such zeros of $H_b(x)$, since $H_b(z)=0$ would make $\alpha$
+constant. They have $B=\beta_0$ and $F(z)=\alpha$. Here $z$
+is a local coordinate and $dx/dz=F'(z)/H_b(z)$.
+The function $F$ is separable and has degree $m$ for $b>0$,
+$2m$ for $b<0$.
+Using $B=(x+1)^{hb}+zH_b(x)^h$ and
+$(x_0+1)^{b-1}/H_b'(x_0)=x_0$, the expansion
+of $B-\beta_0$ starts at degree $h$ with coefficient
+\[
+ (z+x_0^h)\left(H_b'(x_0)\frac{F'(z)}{H_b(z)}\right)^h.
+\]
+The next coefficient is the same power without the first
+factor. Thus~\eqref{eq:local} holds with $J=h$ and
+\begin{equation}\label{eq:unit}
+ \mathcal E(z)=
+ (z+x_0^h)^{h+1}
+ \left(H_b'(x_0)\frac{F'(z)}{H_b(z)}\right)^h.
+\end{equation}
+There is no competing boundary ramification at these
+nonzero constant values. For $b>0$ the points on the lines $x=0$ or $z=0$
+are given by $A=(z+1)^b$ or $A=x+1$ respectively,
+and $B$ is transcendental there and at the translates.
+At $x=\infty$, $z$ finite, $B$ has a pole of order $hb$,
+and when $z$ tends to infinity the linear equation in $x$
+gives $x\sim z$ and a pole of order $hb$ again.
+For $b<0$ the equation in $x$ gives poles of $B$ through
+$x=0$ and its translate, of orders $hm$ at the nonbinary
+$z$ and $hm^2-1$ at $(0,0)$. When $x$ tends to infinity
+with $z$ finite, $B$ vanishes, and at infinity in $z$ one
+has $x$ of pole order $m+1$ and again $B$ vanishes.
+
+We show $K_0(F,\mathcal E)=K_0(z)$ for the primitive choice.
+Consider $z_*=x_0^h$, for which $F(z_*)=\beta_0$.
+The critical points of $F$ in the nonbinary finite open have
+derivative vanishing to order $k_0=2^{v_2(b-1)}$ because
+$(z/(z+1))^{b-1}=1/u_0$. Thus their index is at most
+$k_0+1$. Among the roots of $H_b$ the only such point
+is $x_0$. All zeros of $\mathcal E$ lie among these critical
+points and $z_*$, as is seen directly from~\eqref{eq:unit}
+including at $0,1,\infty$.
+
+If $z_*\ne x_0$, the two orders of $F-\beta_0,\mathcal E$
+at $z_*$ are one and one. At any other preimage of the
+two values the second order is at least $h(k_0-1)>k_0+1$,
+so $z_*$ is alone over its place and the degree is one.
+If $z_*=x_0$, the order of $\mathcal E$ there is $h k_0+1$.
+The order of $F-\beta_0$ is $k_0$ or $k_0+1$, from expansion
+at $x_0$ using $\binom b j=0\bmod2$ for $2\le j<k_0$.
+The two orders are coprime, since
+$\gcd(k_0+1,h-1)=1$ for $h=2^s$ with $s$ odd. Indeed
+the order of two modulo an odd common prime would be both
+even and a divisor of $s$. At another preimage the second
+order would be $hk_0<hk_0+1$, impossible for the same
+place because the coprime orders give index one there at
+$z_*$. This proves the field assertion.
+
+Any matching triple of $F,\beta_0,\mathcal E$ from a second
+label $x_1$ thus identifies parameter lines by a M\"obius
+transformation, since $F$ has the same degree for all labels.
+For $b<0$ the poles of $F$ are $0,1$, and infinity is the
+only pole of $\mathcal E$ above $F=0$. Hence the transformation
+is identity or translation. For $b>0$ the unique pole of $F$
+forces $z\mapsto\lambda z+\mu$, with $\lambda^b=1$.
+The logarithmic derivative of~\eqref{eq:unit} identifies
+$z_*$ with $x_1^h$, so equality in~\eqref{eq:unit} together
+with the chain rule for $F$ shows that $H_b(\lambda z+\mu)$
+is a constant multiple of $H_b(z)$. Hence each of
+$(z+\mu/\lambda)^b$ and $(z+(\mu+1)/\lambda)^b$ is of
+the form $z^b+cH_b(z)$, using equality of $F$.
+For $(z+d)^b$ of this form, comparison at degrees
+$b-1,b-k_0,b-k_0-1$ gives $d=d^{k_0}=d^{k_0+1}=c$,
+since all three binomial coefficients are odd.
+Thus the two shifts are $0,1$ in some order and again the
+transformation is identity or translation.
+Equality of $F$ gives respectively $x_1=x_0$ or $x_0+1$.
+This proves the isolation in Lemma~\ref{lem:criterion}.
