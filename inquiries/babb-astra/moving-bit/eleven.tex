@@ -1,0 +1,490 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24.5mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Eleven plus one moving bit}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Draft for review}
+\fancyfoot[L]{\small\color{ink}Eleven plus one moving bit}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\begin{document}
+{\huge\bfseries\color{ink} Eleven plus one moving bit\par}
+\vspace{5pt}
+{\large\color{teal} APN powers with exponent $11+2^t$ in every dimension\par}
+\vspace{5pt}
+{\small Research note for Joshua Babb and Freeman Slaughter
+\quad $\cdot$ \quad Based on revision \texttt{7e480dd}\par}
+
+\section{Result and scope}
+
+A power $X^d$ on $\F_{2^n}$ is almost perfect nonlinear (APN) when every
+derivative in a nonzero direction takes every value at most twice.
+Scaling the input reduces the test to direction one. Thus
+$\Delta_d(X)=X^d+(X+1)^d$ must distinguish the pairs $\{X,X+1\}$.
+
+\begin{theorem}\label{main}
+Let $0\le t<n$. For $n\ge12$, the map $X\mapsto X^{11+2^t}$
+on $\F_{2^n}$ is APN precisely when
+\[
+ \boxed{\quad t=0 \qquad\text{or}\qquad t=1\text{ and }n\text{ is odd}.\quad}
+\]
+The same rule holds for $1\le n<12$ with the following additional positions.
+\[
+\begin{array}{c|cccc}
+ n&5&7&9&11\\ \hline
+ t&2,3,4&2,4,5,6&3,4&5
+\end{array}
+\]
+\end{theorem}
+
+The positive cases in the displayed rule are $12=4\cdot3$ and $13$,
+from Gold and Kasami respectively. In particular, for $n\ge12$ this
+rules out \emph{every} weight-four power whose cyclic support contains
+a translate of $\{0,1,3\}$. Multiplying an exponent by a power of two
+rotates the support and preserves APN.
+
+This proposed proof uses the integer estimate of Report III and
+the fixed-point argument for closed schemes in \cite{closed}.
+Appendix~\ref{certificate} replaces the general monodromy input with
+42 small polynomial calculations over $\F_{128}$. The finite verification
+also includes 349 direct collisions. The scripts check the arithmetic.
+The geometric and counting arguments require mathematical review.
+
+\subsection*{Two elementary tests}
+We use induction on $n$. The APN property restricts to every subfield.
+For $h\mid n$ the position there is $t\bmod h$. Also APN forces
+\[
+ \gcd(d,2^n-1)=\begin{cases}1&n\text{ odd},\\3&n\text{ even}.\end{cases}
+\]
+Indeed the zero fiber of $\Delta_d$ has $\gcd(d,2^n-1)-1$ elements
+by the substitution $X/(X+1)$. For even $n$ the restriction to
+$\F_4$ is linear unless $3\mid d$. These observations already
+eliminate $t=1$ in every even dimension.
+
+\newpage
+\section{Two exclusions by size}\label{size}
+Throughout the exclusions suppose $n\ge17$ and $2\le t<n$.
+Put $Q_n=2^n$. Either of the odd integers
+\[
+ d=11+2^t,\qquad d'=1+11\cdot 2^{n-t}
+\]
+can be used, since $d'\equiv 2^{n-t}d\bmod(Q_n-1)$. Neither is Gold
+or Kasami as an integer. Both have weight four except for $d=19$ at
+$t=3$. The only Kasami integer of weight four is $57$ and the one
+of weight three is $13$. Neither expression of weight four equals $57$.
+For either choice $a$ set
+\[
+ D_a=a-3,\qquad G_a=2+D_a^2-3D_a.
+\]
+By \cite[Theorem 3]{integer} APN fails whenever the following inequality holds.
+\begin{equation}\label{short}
+ Q_n+1-10D_a>G_a\sqrt{Q_n}.
+\end{equation}
+
+\subsection*{A closed collision space}
+Suppose now that $2\le\ell\le n$, $\gcd(\ell,n)=1$,
+$\ell t\equiv r\bmod n$, $0<|r|=u$ and $\gcd(\ell,u)=1$.
+Use lists $z=(z_0,\ldots,z_{\ell-1})$ extended by
+$z_{i+\ell}=z_i^2$. Let $S$ advance all indices by one. Put
+\[
+ h_m(X)=X^m+(X+1)^m,\qquad F_c(X)=(X+1)^{11}+c h_{11}(X),
+ \qquad H_i(z)=
+ \begin{cases}
+ F_{z_{i+u}}(z_i)& r>0,\\
+ F_{z_i}(z_{i+u})&r<0.
+ \end{cases}
+\]
+Take the whole affine scheme $V$ defined by $H(z)=H(w)$.
+It has pure dimension $\ell$. Indeed each row is monic in the
+argument of $F$ when the subscript is given. The dependencies form
+one cycle, and taking a power of two of a variable preserves finiteness
+of the choices. For fixed $w$, omit one row to see that the fiber has
+dimension at most one. The generic fiber has dimension zero since
+$H$ is dominant and generically finite. Its Jacobian is upper
+triangular with generically nonzero diagonal, using $i+u>i$ and
+zero derivative of squaring upon wraparound. Thus positive-dimensional
+fibers occur over a set of dimension at most $\ell-1$. The number
+of equations now gives the claim.
+
+There are at least three geometric components fixed by $S$.
+Two are $w=z$ and $w=z+\mathbf1$. For the third, reorder source and
+target by the indices $0,u,\ldots,(\ell-1)u$ with the same squaring
+convention. This is a permutation followed by individual Frobenius
+powers, hence a finite universal homeomorphism. Appendix~\ref{certificate}
+with $j=r$ gives a unique nontrivial component dominating the target.
+It is preserved by $S$, since the shift preserves dominance and each
+trivial component.
+
+For any affine complete intersection of dimension $a$ with defining
+degree bounds $\mathbf d=(d_j)$, $d_j\ge2$, use
+\begin{equation}\label{betti}
+ B(a,\mathbf d)=a+1+\left(\prod_jd_j\right)[X^a]\,
+  \frac1{1-X}\prod_j\frac1{1-(d_j-1)X}.
+\end{equation}
+This bounds the total compactly supported geometric Betti number by
+\cite[Theorem 4.2.1(ii)]{wan}, as in \cite{closed}. In that estimate the
+alternating partial sums of complete homogeneous functions in $d_j-1$
+are bounded by their last terms, since their magnitudes are nondecreasing.
+
+\newpage
+\subsection*{Choosing how many squarings to store}
+For $0\le k\le u$, store indices through $\ell+u-k-1$ on both lists,
+including the original variables. This adds $2(u-k)$ graph equations
+of degree two and gives an isomorphic presentation. Write
+\[
+ e_i=\lfloor(i+k)/\ell\rfloor,\qquad
+ i+u-\ell e_i=u-k+((i+k)\bmod\ell).
+\]
+The index on the right is stored. Raising that entry to $2^{e_i}$
+recovers the entry at $i+u$. Besides the quadratics the row degree
+bounds for $0\le i<\ell$ are therefore
+\[
+ d_i=\begin{cases}
+ 10+2^{e_i}&r>0,\\
+ 11\cdot2^{e_i}&r<0.
+ \end{cases}
+\]
+For the second line use $1+10\cdot2^{e_i}\le11\cdot2^{e_i}$.
+Let $B_{\ell,r}$ be the minimum of \eqref{betti} over these presentations,
+including all the quadratics. This partial storage can reduce the bound
+compared with either extreme.
+
+The argument of \cite{closed}, applying \cite[Proposition 4]{templates}
+to the entire reduced space, gives
+\[
+ \#\Fix(S^n\mid V)\ \ge\ 3Q_n-B_{\ell,r}\sqrt{Q_n}.
+\]
+In detail, $S^\ell$ is squaring, and $n\ge\ell$ gives the Frobenius
+factor for the contracting trace formula. Removing intersections in
+lower dimension identifies top compactly supported cohomology with the
+sum of the component lines. A component preserved by $S^n$ contributes
+$Q_n$ by taking the $\ell$th iterate. The lower-weight cancellation
+in \cite{templates} uses $\gcd(\ell,n)=1$ and the weight upper bounds,
+which still hold for this closed space. The additional graph coordinates
+are used only for \eqref{betti}.
+
+A fixed list has $z_i=z_0^{2^{i e}}$ with $z_0\in\F_{Q_n}$ and
+$\ell e\equiv1\bmod n$, and every such list is fixed. Thus the first
+row gives the derivative equality for $d$ if $r>0$ or $d'$ if $r<0$.
+The two trivial families account for exactly $2Q_n$ points. A
+sufficient test for failure of APN is consequently
+\begin{equation}\label{shift}
+ B_{\ell,r}^2<Q_n.
+\end{equation}
+
+\subsection*{All $n>500$ coprime to six}
+Among the five residues $0,t,\ldots,4t$ on the circle modulo $n$,
+two are within $n/5$. Hence $|\ell t-bn|\le n/5$ for some
+$1\le\ell\le4$. Reduce $b/\ell$ first. As $\gcd(n,6)=1$, the reduced
+$\ell$ is coprime to $n$, the residue $r=\ell t-bn$ is nonzero and
+$\gcd(\ell,r)=1$. For $\ell=1$ one of the two integers satisfies
+$a\le12\cdot 2^{n/5}<2^{0.21n}$, more than sufficient for \eqref{short}.
+Otherwise take $k=0$. For nonnegative coefficients the sum through degree
+$\ell$ is bounded by $x^{-\ell}$ times the series at $x=1/32$. Applying
+this to the product without $(1-X)^{-1}$ in \eqref{betti} gives
+\[
+ B_{\ell,r}\le \ell+1+512^\ell(64/31)^{2u}<2^{37}(64/31)^{2u}.
+\]
+Since $(64/31)^{20}<2^{21}$ we have $2\log_2 B_{\ell,r}<74+4.2u
+\le74+0.84n<n$. This proves \eqref{shift}.
+
+\newpage
+\section{Lifts from index two or three}\label{lift}
+Write $n=ph$ with $p=2$ or $3$, $h>50$ and $Q=2^h$. Assume the
+classification in degree $h$. Restriction forces $t\bmod h=0$ or
+$1$, so the positions still to treat are
+\[
+ t=bh+v,\qquad 1\le b<p,\qquad v\in\{0,1\}.
+\]
+This also handles all $n>500$ divisible by two or three, once we prove
+the following exclusions.
+
+\subsection*{An elementary obstruction at the exact half}
+If $p=2,v=0$ then $d=11+Q$. For odd $h$ this is nonzero modulo
+three and fails the $\F_4$ test. Suppose $h$ is even and write $\Tr$
+for the absolute trace on $\F_Q$. For $x\in\F_Q$ the derivative
+is $(x^2+x+1)^4$ and its image is the entire trace-zero hyperplane.
+For $x^Q=x+1$ the quantity $T=x^2+x$ runs through the trace-one
+coset of $\F_Q$, by the criterion for $X^2+X=T$ to be irreducible.
+Here
+\[
+ \Delta_d(x)=x(x+1)\big(x^{10}+(x+1)^{10}\big)=T+T^3+T^5.
+\]
+APN requires the two images to be disjoint, hence $\Tr(T^3+T^5)=0$
+on that coset. Taking two differences in trace-zero directions $U,V$
+gives $\Tr(VL(U))=0$, where
+\[
+ L(U)=U^2+U^4+U^{2^{h-1}}+U^{2^{h-2}} .
+\]
+By the nondegenerate trace pairing, $L(U)\in\{0,1\}$ for every
+trace-zero $U$. But $L(U)^4=U^8+U^{16}+U^2+U$ can take either of
+these two values on at most 32 inputs altogether. This contradicts
+$2^{h-1}>32$.
+
+\subsection*{The other lifts}
+For $v=1$ or $p=3$, take $p$ cyclic rows, indexed modulo $p$,
+\[
+ H_i(x)=F_{x_{i+1}^{2^v}}(x_i),\qquad V=\{H(x)=H(y)\}.
+\]
+The monic path argument of Section~\ref{size} applies here too.
+For $v=1$ the Jacobian is generically invertible and diagonal.
+For $p=3,v=0$ its determinant is one at $(0,1,0)$. Thus $V$ has
+pure dimension $p$. We need a third component invariant both under
+cyclic row permutation and under coefficient Frobenius.
+
+For $v=1$ raise source and target coordinates in row $i$ to $2^i$.
+This is a finite universal homeomorphism and the transformed rows are
+$F_{X_{i+1}}(X_i)$ with $X_p=X_0^{2^p}$. Now use
+Appendix~\ref{certificate} with $\ell=p,j=p$. For $v=0,p=3$ use
+the same appendix with $\ell=3,j=0$ directly. In both cases there
+is exactly one nontrivial component dominating the common target.
+The two symmetries on the original rows preserve dominance and
+each trivial component, so they preserve this third component.
+
+\newpage
+\subsection*{Counting over the subfield}
+Choose $\alpha$ of degree $p$ over $\F_Q$, and let
+$M_{ij}=(\alpha^{Q^{ib}})^j$ for $0\le i,j<p$. This Vandermonde
+matrix is invertible since $\gcd(b,p)=1$. Substitute $x=Mx'$,
+$y=My'$. Applying $Q$-Frobenius to the coefficients permutes
+the rows by a cyclic shift, so the transformed variety and the
+three components descend to $\F_Q$. The rational points in the
+new coordinates correspond exactly to $x_i=X^{Q^{ib}}$ and
+$y_i=Y^{Q^{ib}}$ with $X,Y\in\F_{Q^p}$. The first row gives
+$\Delta_d(X)=\Delta_d(Y)$ for $d=11+2^{bh+v}$.
+
+The row degrees are at most 12. Ordinary Frobenius trace and weight
+bounds now give at least
+\[
+ 3Q^p-B_p Q^{p-1/2}\qquad\text{points},\qquad
+ B_p=p+1+12^p\sum_{i=0}^p\binom{p+i-1}{i}11^i
+\]
+by \eqref{betti}. The two bounds $B_2=55\,587$ and
+$B_3=24\,312\,964$ are below $2^{25}$. Thus $Q>B_p^2$ and there
+are more than $2Q^p$ points. Removing the two trivial families gives
+the required collision.
+
+\section{Finite verification and conclusion}
+In degree one the only position is APN. Through degree 16 the script
+\texttt{verify.py} computes every derivative on every unordered
+input pair. For degrees 17 through 500 it works in increasing degree.
+The counts below partition all $(n,t)$ with $2\le n\le500$ and
+$0\le t<n$, assigning each to its first applicable step.
+
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Step & Positions\\
+\midrule
+Direct image sizes for $2\le n\le16$ & 135\\
+Gold and Kasami for $n\ge17$ & 726\\
+Restriction to a proper subfield & 102,261\\
+Gcd of exponent and group order & 8\\
+Integer test \eqref{short} in either orientation & 10,513\\
+Shift test \eqref{shift} & 11,147\\
+Lifts in Section~\ref{lift} & 110\\
+Individual derivative collisions & 349\\
+\midrule
+Total & 125,249\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script uses exact integers. It tries $2\le\ell\le8$ coprime to
+$n$ and signed residues $|r|<\lfloor n/3\rfloor$ coprime to $\ell$.
+These are choices of sufficient tests. Completeness comes from
+checking every remaining case by an explicit witness. The proof
+for $n>500$ follows by strong induction using Sections~\ref{size}
+and~\ref{lift}, completing the proof of Theorem~\ref{main}.
+
+\newpage
+\section{Checking and finding a collision}
+Each line of \texttt{witnesses.csv} specifies $m,n,t,c,x,y$.
+The first four fields are decimal, the last two hexadecimal.
+Integers encode polynomials in $Z$ by binary coefficients, starting
+with the constant bit. The field modulus is $Z^n+c(Z)$.
+For instance the entry at $(n,t)=(79,50)$ has
+\[
+ c=29,\qquad x=\mathtt{8},\qquad y=\mathtt{7aa98f654a0c3bef7850}.
+\]
+Thus $c(Z)=Z^4+Z^3+Z^2+1$. To verify a row, the script tests
+irreducibility of the modulus by taking gcds with $Z^{2^i}+Z$ through
+$i=\lfloor n/2\rfloor$. It then checks $x+y\notin\{0,1\}$ and
+$\Delta_d(x)=\Delta_d(y)$ by direct binary polynomial arithmetic.
+The ordered list of $(n,t)$ must equal the full list left by the
+earlier tests. Run \texttt{python3 -B check\_chain.py} and \texttt{python3 -B verify.py} with Python 3.10
+or newer and assertions enabled.
+
+\subsection*{Optional search}
+The search adapts the moving-offset code in the parallel
+\texttt{babb-gemini} worktree. Write $T=Y^2+Y$ and $H_i(T)=h_i(Y)$.
+For $m=11$ the needed identities are
+\[
+ H_{11}(T)=1+T+T^3+T^4+T^5,\qquad H_{12}(T)=1+T^4 .
+\]
+Fix a trial $x$ and put $a=\Delta_d(x)$. To find a partner $Y$, start
+at $Y_0=Y$ and impose
+\[
+ Y_{i+1}=Y_i+
+ \frac{a^{2^{it}}+h_{12}(Y_i)}{h_{11}(Y_i)} .
+\]
+Whenever defined, these rows force $Y_i=Y^{2^{it}}$ for a true partner.
+The correction $Y_i+Y$ is a rational function of $T$, since
+$Y_i^2+Y_i=T+(Y_i+Y)^2+(Y_i+Y)$. A short congruence
+$\ell t\equiv s\bmod n$ yields a polynomial condition after clearing
+denominators. For $s\ge0$ set $Y_\ell+Y=\sum_{i<s} T^{2^i}$,
+including zero for $s=0$. For $s<0$ raise the left side to $2^{-s}$
+and sum up to $-s$ instead. The search uses a second relation and
+a polynomial gcd to reduce the candidate set. Only the independently
+verified witnesses are needed in the proof.
+
+\newpage
+\appendix
+\section{A finite certificate for the third component}\label{certificate}
+
+We give a direct proof for coefficient eleven. The idea of cutting
+one link comes from the unfinished Mythos calculation. We use the row
+ordering of \cite{moving,reverse}. The general
+method of extending a certificate to arbitrary length is developed
+in \cite{survey}. Let $k=\overline{\F}_2$, $\ell\ge2$, $L=\ell-1$,
+$j\in\mathbb Z$, and $q_\pm=2^{\max(\pm j,0)}$. Include the zero twist.
+Consider the ordered row maps on $\ell$ coordinates
+with $z_\ell=z_0^{2^{|j|}}$,
+\[
+ H_i(z)=\begin{cases}
+ F_{z_{i+1}}(z_i)& j\ge0,\\
+ F_{z_i}(z_{i+1})& j<0.
+ \end{cases}
+\]
+We prove that $H(z)=H(w)$ has exactly one nontrivial geometric
+component dominating the common target. The Jacobian is generically
+invertible, by triangularity for $j\ne0$. For $j=0$ evaluate at any
+nonconstant binary list. The diagonal product vanishes at a change
+of bit while the cyclic product is one.
+
+\subsection*{Cutting the cycle}
+Take independent parameters $s,t,x_1,\ldots,x_{L-1}$ over $k$ and
+write $K$ for their rational function field. Put
+\[
+ x_0=s^{q_-},\quad y_0=t^{q_-},\quad x_L=X,\quad
+ x_\ell=s^{q_+},\quad y_\ell=t^{q_+}.
+\]
+For $j\ge0$ the first list is $(s,x_1,\ldots,x_L)$, and for $j<0$
+it is $(s,x_L,\ldots,x_1)$. Use the same order on the second list.
+Thus for either sign the equations, possibly reordered, are
+$F_{x_{i+1}}(x_i)=F_{y_{i+1}}(y_i)$. Set $h=h_{11}$, $g(Z)=(Z+1)^{11}$.
+Solve the first $L$ rows and close with
+\begin{equation}\label{cut}
+ y_{i+1}=\frac{g(x_i)+g(y_i)+h(x_i)x_{i+1}}{h(y_i)}
+ \quad(0\le i<L),\qquad
+ C(X)=F_{x_\ell}(X)+F_{y_\ell}(y_L).
+\end{equation}
+The last $y_L$ is affine in $X$. The following table proves
+$C$ irreducible of degree 11 over $K$.
+
+Work in $\F_{128}$ modulo $Z^7+Z+1$ with binary polynomial encoding.
+Write $r=j\bmod7$ in $[0,6]$. Take the first pair $(x_0,y_0)$ and
+the intermediate first-list entries from the table. The terminal
+pair is obtained from the first pair by the $2^r$ power. This
+specializes \eqref{cut} even for $j<0$, in which case $s,t$ are
+the terminal pair. In each entry $(I,R)$ substitute $b=I$ for a
+degree-11 irreducible polynomial and $b=R$ for a degree-11
+polynomial with a simple rational root.
+\[
+\begin{array}{ccclllllll}
+ \toprule
+ \ell &(x_0,y_0)&(x_1,\ldots,x_{L-1})&
+ r=0&1&2&3&4&5&6\\
+ \midrule
+ 2&(2,b)&()&(30,4)&(30,4)&(12,8)&(28,4)&(24,4)&(26,4)&(4,6)\\
+ 3&(2,4)&(b)&(41,2)&(22,6)&(39,2)&(14,2)&(4,2)&(30,3)&(6,2)\\
+ 4&(2,4)&(2,b)&(4,2)&(6,2)&(3,2)&(3,2)&(24,4)&(6,2)&(20,3)\\
+ \bottomrule
+\end{array}
+\]
+For greater lengths prepend any number of copies of the two-link
+return $(2,4)\to(16,48)\to(2,4)$ to the construction for length 3 or 4.
+Both links satisfy the recurrence, leaving the final polynomial
+unchanged.
+
+\newpage
+The program \texttt{check\_chain.py} verifies the return, all
+denominators and all 42 polynomials. For $I$ it checks
+$X^{128^{11}}\equiv X\bmod C$ and absence of a rational root.
+Since 11 is prime, every factor then has degree 11. For $R$
+it finds a root with nonzero derivative.
+
+First take constants $\F_{128}$. A monic factor after dividing by
+the leading coefficient would specialize at $I$ with full degree.
+Indeed its coefficients are integral over the parameter local ring
+as symmetric expressions in integral roots. This local ring is
+integrally closed and the leading coefficient and denominators are
+units. Thus the first specialization proves arithmetic irreducibility.
+Coefficient Frobenius over $\F_{128}$ acts transitively on the
+geometric monic factors, since a proper orbit product would descend.
+They all specialize at $R$ with full degree by the same local argument
+over $k$. The simple rational root belongs to exactly one of these
+specializations, so that factor is fixed. Transitivity gives geometric
+irreducibility.
+
+\subsection*{Why no dominating component is lost}
+The localization in \eqref{cut} has coordinate ring $K[X]/(C)$.
+To show that its unique point gives a dominating component, suppose
+$X$ were algebraic over $k(s,x_1,\ldots,x_{L-1})$. Freeze that
+field and $X$, leaving $t$ transcendental. With fixed
+$a_i=F_{x_{i+1}}(x_i)$, the recurrence, including the last row, is
+\[
+ y_{i+1}=R_{a_i}(y_i),\qquad
+ R_a(Z)=\frac{a+g(Z)}{h(Z)}
+       =Z+\frac{a+h_{12}(Z)}{h(Z)} .
+\]
+Every $R_a$ fixes infinity and also has a finite pole, since
+$a+h_{12}$ has degree eight and $h$ has degree ten. Starting with
+$y_0=t^{q_-}$, all $y_i$ remain nonconstant. The first step acquires
+a finite pole over the algebraic closure of the frozen field, and
+every subsequent step preserves it. This contradicts
+$y_\ell=t^{q_+}$. Thus the first list is generic, so the target is generic as well. The
+independence of $s,t$ excludes the two trivial components.
+
+Conversely on any component dominating the target both lists are
+generic, so the denominators are nonzero. If the $\ell$ parameters
+in \eqref{cut} were dependent, $X$ would have to be transcendental
+over them by dimension. This forces an identity
+$F_c(X)=F_d(aX+b)$ with $c=x_\ell,d=y_\ell$ and $a\ne0$.
+The leading term gives $a^{11}=1$. Translating $X$ by $1+c$ kills
+the degree-ten term uniquely, so the centers on both sides must
+correspond. In the centered $F_c$ the coefficients at degrees nine
+and eight are both $c+c^2$. Hence
+\[
+ c+c^2=a^9(d+d^2)=a^8(d+d^2).
+\]
+Since $d$ is generic this forces $a=1$ and $c+d\in\F_2$. The first
+pair then agrees up to a translation, which propagates through
+\eqref{cut}. Only the two trivial components have this property.
+Every other dominating component thus survives localization.
+This proves the required uniqueness.
+
+\begin{thebibliography}{9}\small
+\bibitem{integer} F. Slaughter, Report III, \texttt{report-III/source/geometry.tex}.
+\bibitem{moving} F. Slaughter, \emph{A moving binary position}, \texttt{moving/moving.tex}.
+\bibitem{reverse} F. Slaughter, reverse shift proof, \texttt{positions/reverse.tex}.
+\bibitem{closed} F. Slaughter, uniform fixed-point estimate, \texttt{subtraction/closed.tex}.
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents}, \texttt{templates/templates.tex}.
+\bibitem{wan} D. Wan and D. Zhang, \emph{Betti number bounds for varieties and exponential sums},
+\href{https://arxiv.org/pdf/2501.12623v1}{arXiv:2501.12623v1}, Theorem 4.2.1(ii).
+\bibitem{survey} \emph{What the closing-polynomial survey proves}, \texttt{../closing/survey.md}.
+\end{thebibliography}
+\end{document}
