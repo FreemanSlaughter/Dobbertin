@@ -1,0 +1,272 @@
+\section{Subexponentially many candidates for the leading trace}
+\label{sec:sparse}
+
+We give a restriction on the exponent $d$ itself, before specifying the
+number of minimum orbits or any signed counts. The small exceptional set
+in this result comes from a relation between a few binary shifts of $d$.
+All constants in the estimates are absolute. In this section $\log$
+denotes the natural logarithm.
+
+\begin{theorem}\label{thm:sparse}
+Let $n=2k+1$ be prime, $M=2^n-1$, and $d$ a unit modulo $M$ such that
+\begin{equation}\label{eq:sparsehyp}
+ w(dx)\le w(x)+k+1\qquad(x\bmod M).
+\end{equation}
+There exists a nonzero residue
+\[
+ h=u_0+u_1 2^i+u_2 2^j\pmod M,\qquad
+ |u_r|\le n^8,\qquad 0\le i,j<n,
+\]
+such that $dh$ is a sum of at most $(3+o(1))\sqrt n\log n$
+signed powers of two. There are at most
+\[
+                 2^{O(\sqrt n(\log n)^2)}
+\]
+possible $d$ and at most this many prescribed unit trace labels for
+which any assignment of the formal counts can be realized.
+\end{theorem}
+
+The hypothesis is equivalent to $w(x)+w(-dx)\ge k$ for every nonzero
+$x$ and thus follows from divisibility of the row by $2^k$.
+The bound on the signed weight uses only odd $n$. Primality will control
+the number of solutions to the resulting congruence when $h$ is a nonunit.
+
+\begin{proof}
+Put $G=\mathbb Z/M\mathbb Z$. Denote the uniform average on $G$ by
+$\mathbb E_0$ and let $Z(y)=w(y)-n/2$. Except for the omitted all-ones
+word, $G$ consists of all binary words of length $n$. The first three
+centered moments of a binomial variable with parameters $(n,1/2)$ are
+$0,n/4,0$. Consequently
+\[
+ \mathbb E_0 Z=O(n/M),\qquad \mathbb E_0 Z^2=n/4+O(n^2/M),
+ \qquad \mathbb E_0 Z^3=O(n^3/M).
+\]
+
+\paragraph{A trigonometric lower bound.}
+For $f(x)=\{x\}-1/2$ on $\mathbb R/\mathbb Z$ we have
+\[
+                 Z(y)=\sum_{r=0}^{n-1} f(2^r y/M)
+\]
+since the cyclic rotations have sum $M w(y)$ as integers.
+There exists a trigonometric polynomial $g$ of degree at most $n^8$
+with
+\[
+ g\le f,\qquad |g|\le 1,\qquad
+ \mathbb E_0(f-g)(y/M)\le3n^{-2},\qquad
+ \sum_m |\widehat g(m)|=O(\log n).
+\]
+Indeed put $p=n^2$, $N=n^8$ and set $v(x)=f(x)-\{x\}^p$.
+This is continuous on the circle with Lipschitz constant at most $p$
+and total variation at most two. Convolve $v$ with the probability
+density $K(x)$ proportional to $\cos^{2N}(\pi x)$. This kernel has
+degree $N$ and
+$\int \sin^2(\pi x)K(x)\,dx=1/(2N+2)$ by the constant coefficients
+of the even cosine powers. The distance of $x$ to the nearest integer
+is at most $|\sin(\pi x)|/2$. Thus
+$\|v*K-v\|_\infty\le p/(2\sqrt{2N+2})\le1/p$
+by Cauchy--Schwarz. Take $g=v*K-1/p$. The grid average of
+$\{x\}^p$ is at most $1/(p+1)$ by the left Riemann sum.
+The variation bound gives $|\widehat v(m)|\le1/(\pi |m|)$
+for $m\ne0$ by integration by parts, proving the last estimate
+since $|\widehat K(m)|\le1$.
+
+Write $F(y)=\sum_{r=0}^{n-1}g(2^r y/M)$. Thus $F\le Z$,
+$|F|\le n$ and $\mathbb E_0|F-Z|\le3/n$.
+For the rest of the proof take $n$ sufficiently large. Set
+\[
+ a=\sqrt n/2,\qquad
+ t=\left\lfloor a-\sqrt n/\log n\right\rfloor,\qquad
+ b=t+1/2,\qquad Q(z)=(z-b)(z+a)^2 .
+\]
+The centered moments give
+\[
+ \mathbb E_0 Q(Z)=(2a-b)n/4-ba^2+O(n^3/M)
+              =(a-b)n/2+O(n^3/M).
+\]
+As $|Q'|=O(n^2)$ on $[-n,n]$, replacing $Z$ by $F$ costs $O(n)$.
+In particular
+\begin{equation}\label{eq:averagecubic}
+           \mathbb E_0 Q(F)\ge n^{3/2}/(3\log n).
+\end{equation}
+
+\paragraph{Sparse random multipliers.}
+Let $X$ be the sum of $t$ independent uniform members of
+$\{2^r:0\le r<n\}$.
+Then $w(X)\le t$ by cyclic carrying.
+Under~\eqref{eq:sparsehyp}, $F(dX)\le Z(dX)\le t+1/2=b$, so
+$Q(F(dX))\le0$ for every outcome.
+
+Let $\mathrm e(x)=\exp(2\pi\mathrm i x)$ and write
+$Q(F(y))=\sum_{h\in G}c_h\mathrm e(hy/M)$.
+The sum of the absolute coefficients of $F$ is $O(n\log n)$,
+even after reducing frequencies modulo $M$. The triangle inequality
+for products therefore gives $\sum_h|c_h|=O(n^3(\log n)^3)$.
+Each $h$ in the support is a sum of at most three terms $u 2^i$
+with $|u|\le n^8$. Put
+\[
+ \theta_z=\frac{1}{n}\sum_{r=0}^{n-1}\mathrm e(2^r z/M).
+\]
+Independence gives $\mathbb E\,\mathrm e(hdX/M)=\theta_{dh}^t$.
+The constant coefficient $c_0$ satisfies~\eqref{eq:averagecubic}.
+Since the average of $Q(F(dX))$ is nonpositive, some nonzero frequency
+in the support must satisfy
+\[
+ |\theta_{dh}|^t\ge \frac{c}{n^{3/2}(\log n)^4}
+\]
+for an absolute $c>0$. Rotating $h$ to put one of the three shifts
+at zero does not change $\theta_{dh}$. Thus $h$ has the asserted form.
+
+For $z=dh$ and $\mu=\theta_z$ the last inequality implies
+$1-|\mu|\le (3+o(1))\log n/\sqrt n$.
+The random unit complex number $U=\mathrm e(2^r z/M)$ for uniform $r$
+satisfies $\mathbb E U=\mathbb E U^2=\mu$ by rotation. Hence
+\[
+ |\mu|\,|1-\mu|=|\mathbb E(U-\mu)^2|\le1-|\mu|^2,\qquad
+ 1-\Re\mu\le 1-|\mu|+O((1-|\mu|)^2).
+\]
+Every change of adjacent cyclic digits of $z$ gives a rotation whose
+first two fractional bits in $2^r z/M$ are $01$ or $10$.
+Each contributes at least one to $n(1-\Re\mu)$.
+Each run of ones can be written as the difference of two powers of two,
+also across the wrap. Thus the number of signed powers needed is at most
+the number of digit changes, proving the claim.
+
+\paragraph{Choosing a denominator that reduces a divisor.}
+We still have to count $d$. One relation $dh=z$ can have many
+solutions when $h$ is a nonunit. We repeat the averaging argument
+with an additional restriction on the frequency.
+
+Let $g_0$ be a divisor of $M$ and put $L=\log g_0$.
+There are absolute positive constants $c_1,C_1,C_2$ with the
+following property for $L\ge C_1\sqrt n(\log n)^2$. Put
+\[
+ T_0=\left\lfloor c_1\min\left(\sqrt n,
+                    \frac{L^2}{n(\log n)^3}\right)\right\rfloor .
+\]
+Then there exists a frequency $h$ of the above form with
+\begin{equation}\label{eq:reduceg}
+   \gcd(h,g_0)\le g_0^{9/10},\qquad
+   w_{\pm}(dh)\le C_2\frac{n\log n}{T_0},
+\end{equation}
+where $w_{\pm}$ counts the fewest signed powers of two.
+
+First, a nonzero residue $h=u+v2^i$ with $|u|,|v|\le n^8$ satisfies
+$\log\gcd(h,M)=O(\sqrt{n\log n})$. We may assume both coefficients
+nonzero. Put $m=\lfloor\sqrt{n/\log n}\rfloor$.
+Among the $m+1$ residues of $ri$ for $0\le r\le m$ modulo $n$,
+two belong to the same one of $m$ equal subintervals of $[0,n)$.
+Thus $Di\equiv I\bmod n$ for some $1\le D\le m$ and $|I|\le n/m$.
+Now $\gcd(h,M)$ divides the integer
+\[
+ (-u)^D 2^{\max(-I,0)}-v^D 2^{\max(I,0)} .
+\]
+If it is nonzero the estimate follows by its size. Otherwise
+$(-u/v)^D=2^I$, so $I/D$ is an integer and $-u/v=\pm2^{I/D}$.
+Primality gives $i\equiv I/D\bmod n$ since $D<n$.
+The positive sign gives $h=0$ in $G$, and the negative gives
+$h=2u$ there. This proves the estimate.
+
+Next fix three nonzero coefficients $u,v,w$ of absolute value
+at most $n^8$. There are $O(n^2/L^2)$ pairs $(i,j)$ in
+$[0,n)^2\cap\mathbb Z^2$ with
+\[
+        \gcd(u+v2^i+w2^j,g_0)>g_0^{9/10}.
+\]
+Indeed divide the index square into boxes of side
+$\lfloor L/10\rfloor$ with integer endpoints, allowing shorter
+boundary boxes. If three such pairs lie in one box, the common
+gcd of the three expressions and $g_0$ exceeds $\exp(7L/10)$,
+since the index of the intersection of three subgroups is at most
+the product of their indices. Subtract the lower left corner $(a,b)$
+from each pair, and denote the resulting indices by $(i',j')$.
+The matrix of the three rows $(1,2^{i'},2^{j'})$ kills
+$(u,2^a v,2^b w)^{\mathsf T}$ modulo this common gcd.
+By the adjugate identity the gcd divides $u$ times the determinant.
+Its absolute value is at most $6n^8 2^{2L/10}<\exp(7L/10)$
+for $n$ sufficiently large, forcing determinant zero.
+
+Thus the three points $(2^{i'},2^{j'})$ are collinear.
+A repeated abscissa or ordinate is impossible by subtracting
+the two congruences and cancelling a power of two, since the
+remaining nonzero integer has size at most $n^8 2^{L/10}$.
+Order the points by increasing abscissa. If the ordinates
+decrease, the $2$-adic valuations of the two consecutive slopes
+strictly decrease. If they increase, equality of the valuations
+gives $j'_1-i'_1=j'_2-i'_2$, so the line passes through the origin.
+In that case subtracting $2^{i'_2-i'_1}$ times the first congruence
+from the second shows that the common gcd divides
+$u(1-2^{i'_2-i'_1})$, again impossible by size.
+There are therefore at most two pairs per box, proving the assertion.
+
+Repeat the cubic argument with $t=T_0$, $b=t+1/2$ and $a=n/(4b)$.
+Taking $c_1$ sufficiently small ensures $b\le\sqrt n/4$.
+The uniform average now satisfies
+\[
+ \mathbb E_0 Q(F)=\frac{n^2}{16b}-\frac{bn}{4}+O(n)
+                    \ge c_3 n^2/t
+\]
+for an absolute $c_3>0$. The bound $O(n)$ for the substitution error
+is unchanged since $a\le n$. The absolute coefficient sum is still
+$O(n^3(\log n)^3)$.
+Among nonzero frequencies with $\gcd(h,g_0)>g_0^{9/10}$ the one-
+and two-term contributions vanish by the two-term estimate.
+For the cubic part fix its three nonzero coefficients in the expansion
+of $F^3$ and rotate the first shift to zero. There are $n$ choices
+of that first shift and $O(n^2/L^2)$ choices of the other two
+by the box bound. Thus the entire absolute contribution from
+these nonzero frequencies is at most
+\[
+             C_3 n^3(\log n)^3/L^2
+\]
+by the coefficient bound for $g$. Choosing $c_1$ smaller if necessary
+makes this at most $c_3 n^2/(2t)$. The nonpositive expectation
+at $dX$ then forces some remaining frequency to satisfy
+$|\theta_{dh}|^t\ge c_4/(nt(\log n)^3)$ for an absolute $c_4>0$.
+This implies $1-|\theta_{dh}|=O(\log n/t)$.
+Taking $C_1$ large enough keeps $|\theta_{dh}|\ge1/2$.
+The same adjacent-digit estimate proves~\eqref{eq:reduceg}.
+
+\paragraph{Counting a refinement of a congruence.}
+Suppose $d$ has already been restricted to one class modulo $M/g_0$.
+For a choice of $h$ in~\eqref{eq:reduceg} put
+$g_1=\gcd(h,g_0)$ and $r=g_0/g_1$.
+The values $z=dh$ occupy one class modulo $M/r$, and each choice
+of $z$ determines a class for $d$ modulo $M/g_1$.
+Let $\rho=C_2\log n/T_0$, taken at most $1/2$ by choosing $C_1$
+sufficiently large. The number of possible $z$ of signed weight
+at most $\rho n$ in that class is at most
+\[
+      O(n)\exp\big(O((\log r)\rho\log(2/\rho))\big).
+\]
+To prove this, use at most one signed digit per position, by cancellation
+and cyclic carrying. Among the cyclic intervals of
+$\ell=\lceil\log_2 r\rceil$ consecutive positions some interval
+has at most $\rho\ell$ nonzero digits by averaging.
+Rotate it into the highest $\ell$ positions. There are at most $n$
+rotations, each giving a known class modulo $M/r$. The upper digits
+have at most $\sum_{i\le\rho\ell}\binom{\ell}{i}2^i$ possibilities,
+bounded by $(1+2\rho)^\ell\rho^{-\rho\ell}$ using the binomial theorem.
+The lower digits contribute an integer of absolute value less than
+$2^{n-\ell}$, allowing only a bounded number of possibilities in
+a fixed class since $M/r\ge2^{n-\ell-1}$.
+
+Start with $g_0=M$ and iterate until $L\le C_1\sqrt n(\log n)^2$.
+At every step $L$ drops by a factor of at least $10/9$, giving
+$O(\log n)$ steps. The polynomial choices of $h$ and rotations
+cost $O((\log n)^2)$ in the logarithm of the count. Put
+$L_*=\sqrt n(\log n)^2$. At steps where $T_0$ uses the first
+alternative, the other logarithmic costs are
+$O(L(\log n)^2/\sqrt n)$, totaling $O(L_*)$ by geometric decrease.
+At the remaining steps $\rho=O((L_*/L)^2)$, so the cost is
+\[
+       O\!\left(\frac{L_*^2}{L}(1+\log(L/L_*))\right).
+\]
+These too sum to $O(L_*)$, since only boundedly many steps can occur
+in any dyadic range of $L/L_*$. The final unresolved class has at most
+$\exp(C_1 L_*)$ members. The same estimates hold on every path of
+choices, so the total number of possibilities is $\exp(O(L_*))$.
+Indeed a finite tree has at most the maximum, over root-to-leaf paths,
+of the product of the numbers of children on the path, by induction.
+For each exponent giving a unit leading trace, Lemma~\ref{phase}
+leaves at most $n$ labels, completing the proof.
+\end{proof}

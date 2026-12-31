@@ -1,0 +1,469 @@
+\section{Excluding the conference action at the first fractional bit}
+\label{sec:tangent}
+For this section $P,Q$ denote the numerator and denominator, with odd
+constant terms. Set $\theta=2^{1/\ell}$, $O=\mathbb Z[\theta]$ and
+$\delta=P(\theta)/Q(\theta)$. We normalize the valuation above two by
+$v_\theta(\theta)=1$. In particular $v_\theta(2)=\ell$.
+In the power basis of an element of $O$ the valuation is the least
+$i+\ell v_2(c_i)$ over nonzero coefficients $c_i$.
+
+\begin{theorem}\label{T:tangent}
+Let $\ell\ge3$ and $v_\theta(\delta-1)=1$. If the geometric group
+on the $N\ge4$ unordered secants of the image torus is doubly
+transitive, then $U_3$ has a shift-stable component.
+\end{theorem}
+
+This excludes the Paley possibility of Section~1 under an arithmetic
+hypothesis on the ratio. No assumption about generic simple branching
+will be made. We use two consequences of thinness in the doubly
+transitive case, proved in \cite[conference matrix theorem and twisted
+collision test]{orbitals} for $N\ge4$.
+\begin{enumerate}
+\item No geometric group element can fix a sheet at one letter and
+interchange the two sheets at another. This follows by comparing the
+nonzero entry of the conference matrix at the two fixed letters.
+\item If a zero-sum quadruple of distinct points of $Y$ is regular
+in both designated pairs, the shift to an odd power cannot act on it
+by an even permutation. Regularity means that the two slopes within
+a pair differ in every row.
+\end{enumerate}
+We first use only the first consequence, through a degeneration of
+ordered secants to the diagonal.
+
+\subsection{The tangent map must be birational}
+
+Put $r=\ell-1$, $R=(P-Q)/\theta\in O$, $\rho=Q/R$,
+with evaluation at $\theta$ implicit. The norm of $R$ is odd. In
+units of $R$ the character lattice of $Y$ is
+\[
+ \Lambda=(OP+OQ)/R=O+O\rho .
+\]
+Indeed $2R\in OP+OQ$ and the latter lattice has odd index
+in $O$, so $R\in OP+OQ$. Write $z_i,U_i,V_i$ for the characters
+$\theta^i,\rho\theta^i,(\rho+\theta)\theta^i$. Then $U,V$ are the two
+original lists, $V_i=U_i z_{i+1}$, and all three lists use the rule
+$z_{i+\ell}=z_i^2$ and its analogues. Both $z$ and $U$ are
+\'etale coordinate systems, meaning that their projections to
+$\mathbb G_m^\ell$ are \'etale isogenies of odd degree.
+
+Reduce $\rho^{-1}$ modulo two, in
+$\F_2[\theta]/(\theta^\ell)$, writing the result as
+$\sum_{j=0}^r\mu_j\theta^j$ with $\mu_0=1$. This reduction is
+legitimate since both $\rho$ and its reciprocal have odd denominators.
+For a tangent vector with $U$-increments $A_i$ at $x\in Y$, put
+\[
+ \alpha_i=A_i/U_i(x),\qquad
+ a_i=\sum_{j=i}^r\mu_{j-i}\alpha_j.
+\]
+Here $a_i$ is the logarithmic increment of $z_i$. The $V$-increments
+are
+\[
+ B_i(x,A)=V_i(x)(\alpha_i+a_{i+1})\quad(i<r),\qquad
+ B_r(x,A)=A_r z_0(x)^2.
+\]
+Use the morphism
+\[
+ \Psi:(x,A)\longmapsto (A,B_0,\ldots,B_{r-1},z_0).
+\]
+It is generically \'etale. In fact, at fixed $A$ let $H_i=dU_i/U_i$.
+Then
+\begin{equation}\label{eq:tangentjac}
+ \frac{d B_i}{V_i}
+  =a_{i+1}H_i+\sum_{j>i}\mu_{j-i-1}
+       (\alpha_i+a_{i+1}+\alpha_j)H_j.
+\end{equation}
+The first $r$ rows kill $H=\alpha$ and have minor $a_1\cdots a_r$
+on deleting the last column. Adding the last row
+$d z_0/z_0=\sum_j\mu_j H_j$ gives determinant $a_0\cdots a_{r-1}$
+since $\alpha_r=a_r$. These are identities in characteristic two.
+
+\begin{lemma}\label{L:tangent}
+If no geometric group element interchanges partners at one letter
+while fixing a sheet at a different letter, then $\Psi$ is birational.
+\end{lemma}
+
+\begin{proof}
+Suppose a second center $y\ne x$ gives the same image under $\Psi$
+for $(x,A)$ generic over $k=\overline{\F}_2$. Both centers are generic
+and $w=y/x$ satisfies $z_0(w)=1$. We first prove
+\begin{equation}\label{eq:split}
+ U_r(x)a_0(x,A)^2\ne U_r(y)a_0(y,A)^2 .
+\end{equation}
+Let $I$ be the indices $j$ with $z_j(w)=1$, so $0\in I$.
+On the component of this subgroup containing $w$, the other $z_j$
+give \'etale coordinates. The relations on $\alpha$ are
+\[
+ (1+z_{i+1}(w))\alpha_i+
+  \sum_{j>i}\mu_{j-i-1}(1+V_i(w)/U_j(w))\alpha_j=0
+                  \quad(0\le i<r).
+\]
+The rows with $i+1\notin I$ give distinct pivots. The transcendence
+degree of $k(w,\alpha)$ is therefore at most
+$\ell-|I|+|I|=\ell$. The $\alpha_i$ are independent, so $w$ is
+generic on that component and all free $\alpha_i$ are algebraically
+independent over $k(w)$.
+
+In fact $I$ is an initial interval. Otherwise take $i\notin I$ with
+$i+1\in I$. The corresponding relation gives
+\[
+ U_i(w)=\frac{\sum_{j>i}\mu_{j-i-1}\alpha_j}
+              {\sum_{j>i}\mu_{j-i-1}\alpha_j/U_j(w)}.
+\]
+The numerator is $a_{i+1}(x,A)\ne0$. Differentiate with respect to
+$\log z_i(w)$, fixing all other $z$-coordinates and the free
+$\alpha$'s. The logarithmic derivative of $U_i(w)$ is one and
+those of all later $U$-coordinates are zero by triangularity modulo
+two. All later $\alpha_j$ therefore have derivative zero by the
+pivot equations, a contradiction.
+
+If $r\notin I$, differentiating in $\log z_r(w)$ shows $U_r(w)$
+is not a square in $k(w,\alpha)$, proving~\eqref{eq:split}.
+If all indices belong to $I$, then $w$ is constant. The coefficients
+of $\alpha_{i+1}$ in the relations force all $U_i(w)=V_i(w)$ to
+have one common value $c$, necessarily different from one. Now
+$a_0(y,A)=a_0(x,A)/c$, proving~\eqref{eq:split} in this case too.
+
+Take an algebraically closed field $L$ containing the data. Let $x_t$
+be the formal point centered at $x$ with $U(x_t)=U(x)+tA$. The
+ordered pair $(x,x_t)$ is generic over $k$ since $x,A$ were generic.
+For a varying center $u$ define $u_t$ similarly and put
+$C_i(u,t)=(V_i(u_t)+V_i(u))/t$. These are regular power series in
+formal coordinates near each center with constant terms $B_i(u,A)$.
+In the last row,
+\[
+ C_r(u,t)=A_r z_0(u)^2
+    +t U_r(u)z_0(u)^2a_0(u,A)^2+O(t^2)
+\]
+by $V_r=U_r z_0^2$.
+
+Near $y$ solve $C_i(u,t)=C_i(x,t)$ for $i<r$ together with
+$z_0(u)=z_0(y)+X$ by the formal implicit function theorem, since
+$\Psi$ is \'etale there. The remaining difference in row $r$ has form
+\[
+             A_r X^2+t c'+O(tX,t^2),\qquad c'\ne0
+\]
+by~\eqref{eq:split} and $z_0(y)=z_0(x)$. By Weierstrass preparation
+it gives an Eisenstein quadratic over $L[[t]]$. Its two solutions
+are distinct. Indeed exchanging $u,u_t$ preserves the equations
+and the center, and gives a different solution since $A\ne0$ and
+the implicit solution is unique for each $X$. Thus some automorphism
+over $L((t))$ swaps the two partners near $y$ while fixing $(x,x_t)$.
+It induces a geometric group element by restriction to the generic
+secant fiber, a contradiction. This proves the lemma.
+\end{proof}
+
+\subsection{A unimodularity test}
+
+We now classify the consequences of birationality needed here.
+For any total order on $0,\ldots,r$ and $0\le i<r$, let $j_i$ be
+the earliest index in
+\[
+          \{i\}\cup\{j>i:\mu_{j-i-1}=1\}.
+\]
+The corresponding characters in $\Lambda$ are
+\[
+       L_i=\theta^{i+1}+(\theta^i-\theta^{j_i})\rho.
+\]
+The absolute determinant of $1,L_0,\ldots,L_{r-1}$ in this lattice
+is zero or one. To see this give $A_j$ distinct nonnegative weights
+$w_j$ in the prescribed order and replace $A_j$ by $t^{w_j}A_j$.
+Divide the $i$th output $B_i$ by $t^{w_{j_i}}$, keeping $A,t,z_0$
+as other outputs. The resulting morphism is regular at $t=0$ and
+birational. On that fiber the $i$th output is $A_{j_i}$ times the
+character $L_i$. For nonzero determinant and all $A_j\ne0$ this
+specialization is finite of degree the absolute determinant, including
+inseparable multiplicity. All these points belong to the quasi-finite
+locus of the morphism. A separated birational morphism to a normal
+variety is an open immersion on that locus by
+\href{https://stacks.math.columbia.edu/tag/05K0}{Zariski's Main Theorem}
+(take the reduced closure in the finite factor). This proves the claim.
+
+The increasing order gives $\Lambda=O$, hence $\rho\in O$. Write
+\[
+                 f=(1-\theta)\rho=\sum_{j=0}^r f_j\theta^j.
+\]
+Taking $j_0=1$ and the remaining $j_i=i$ shows
+$1+f_1\in\{0,1,-1\}$. We may interchange $P,Q$, as the geometric
+condition of Lemma~\ref{L:tangent} is symmetric. Under this interchange
+$\rho$ becomes $-\rho-\theta$, so $f_1$ becomes $-f_1-1$.
+Here the determinant test applies afresh to the interchanged lists.
+Consequently $f_1$ and $-f_1-1$ both lie in $\{-2,-1,0\}$.
+We take the orientation
+\[
+                   f_1=-1,\qquad f_0=m\text{ odd}.
+\]
+In particular $\mu_1=0$ since $\rho^{-1}=(1-\theta)/f$ modulo two.
+
+When some $j_i=i+1$ and all other rows have $j_i=i$, the determinant
+is the principal minor on the changed rows of the matrix with entries
+$[\theta^{j+1}](\theta^{i+1}+\theta^i f)$, $0\le i,j<r$.
+Write this matrix as $\mathcal D$. Put $g_p=f_{\ell+1-p}$ for
+$2\le p\le r-1$. In terms of $j-i$ its diagonal is zero,
+its first subdiagonal is $m$, and
+\[
+       \mathcal D_{i,i+h}=f_{h+1}\ (h>0),\qquad
+       \mathcal D_{i,i-p}=2g_p\ (p\ge2).
+\]
+All indicated indices are understood to be in range. Suppose some
+$f_j\ne0$ for $j\ge2$, and let $t$ be the first such index.
+Then $\mu_1,\ldots,\mu_{t-1}$ vanish, by expanding $(1-\theta)/f$.
+Any selected rows whose consecutive runs have length at most $t$
+give admissible principal minors. For each run $a,\ldots,b$ reverse
+the order on $a,\ldots,b+1$, retaining the relative order of these
+disjoint intervals. In particular the first $t$ rows give a determinant
+of absolute value $|m^{t-1} f_t|$. Thus $m=\pm1$, $e=f_t=\pm1$,
+and $\mu_t=1$.
+
+\begin{lemma}\label{L:short}
+Under the hypothesis of Lemma~\ref{L:tangent} we must have
+\[
+ f=m-\theta,\quad f=m-\theta+e\theta^2,\quad\text{or}\quad
+ \ell=5,\quad f=1-\theta+\theta^3.
+\]
+In the second case $m,e\in\{1,-1\}$.
+\end{lemma}
+
+\begin{proof}
+We use a directed edge $i\to j$ for a nonzero matrix entry.
+In a principal determinant each nonzero permutation term covers
+the vertices by disjoint directed cycles.
+
+\paragraph{The case $t=2$.}
+If $f_{h+1}\ne0$ for some $2\le h\le\ell-2$, consider the graph on
+$\mathbb Z/\ell$ with steps $-1$ and all positive $j$ with
+$f_{j+1}\ne0$, including step one. A cycle using a long step (a step
+other than $\pm1$) exists with at most one pair of adjacent vertices
+on the circle. Indeed starting at zero, repeat $h$ until first reaching
+$0,1$ or $-1$, closing by a unit step if needed. By minimality the
+only possible adjacent vertices are the endpoints before closing.
+Take a shortest cycle with this property and a long step. A chord
+would produce a shorter one since a cycle of length at least three
+using only unit steps needs the whole circle. A reverse long edge on
+a cycle of length greater than two would itself give a shorter cycle.
+The reverse of the possible unit edge cannot give another cycle cover,
+as the remaining vertices would be uncovered. Thus on this set there
+is only one cycle cover.
+
+Rotate so the missing vertex $r$ lies strictly inside the forward arc
+of a long step. There is an unused position there by the adjacency
+condition. On the resulting set in $0,\ldots,r-1$, all runs have
+length at most two. The induced edges are exactly those of $\mathcal D$, and
+the chosen step has a factor two from wrapping. This gives a single
+nonzero even determinant term, a contradiction.
+
+\paragraph{The case $t\ge3$.}
+Write $s=t-1\ge2$. Choose the least $p\ge2$ with $g_p\ne0$, which
+exists since $g_{\ell-s}=e$. In a principal minor on a subset of
+$[0,p]$ containing both endpoints, the only decreasing edges are
+steps $-1$ and $p\to0$. Increasing edges have length at least $s$.
+
+If $p\le s$, choose rows $0,p,p+1,\ldots,s$. The only increasing
+edge is $0\to s$, and the only cycle cover descends through the run
+and returns by $p\to0$. This is impossible by evenness.
+
+First treat $p=s+1=t$. Besides the immediate steps use a choice
+$j_0=p+1$. This is possible by $\mu_t=1$. We use it with selected
+rows $\{0,p\}$, $\{0,1,p\}$ or $[0,p]$, the other selected rows
+taking their immediate successors. Put $p+1$ first, then order
+$1,\ldots,p$ to give those successors, then put $0$ and the remaining
+indices in increasing order. Since $\mu_1,\ldots,\mu_{p-1}=0$ these
+are the required choices.
+The new row zero on columns $0,\ldots,p$ has entries
+\[
+       m+2g_p,\quad \underbrace{m-1,\ldots,m-1}_{p-2},
+           \quad m-1+e,\quad e-1+f_{p+1}
+\]
+by summing $\theta^i f$ for $0\le i\le p$ and adding $\theta$.
+The first minor forces $e-1+f_{p+1}=0$, and the second forces
+$m=1$ by its absolute determinant $|2g_pe(m-1)|$. In the full
+minor the rows $2,\ldots,p-1$ have only the subdiagonal.
+Expansion gives absolute determinant $|1-2g_p(e-1)|$. Hence $e=1$
+and $f_{p+1}=0$. If $p+1<r$, return to immediate steps on
+$\{0\}\cup[2,p+1]$. Row $2$ must go to $p+1$ and the only other
+increasing edge available after using that column is $0\to p-1$.
+The remaining rows must descend by one except $p\to0$. This gives
+a single nonzero even term. Thus $p+1\ge r$, which together with
+$p=s+1\le\ell-s$ and $s\ge2$ leaves precisely $\ell=5,t=3$.
+
+\paragraph{Larger $p$.}
+Now $p\ge s+2$. For $s\ge3$ we give principal minors with a
+single nonzero term containing $p\to0$. The notation $[u,v]$
+denotes the full integer interval. When consecutive blocks of
+selected vertices have gaps of at least two, only $p\to0$ can
+cross a gap backwards. Thus all blocks of size at most $s$ have
+to be visited in order and traversed in decreasing order, since
+there is no increasing step inside them.
+\begin{itemize}
+\item For $p$ divisible by $s$, take $0,s,\ldots,p$.
+For $p\equiv d\bmod s$, $2\le d<s$, take
+$0,[d,s],s+d,2s+d,\ldots,p$. Each forward transition between
+blocks is a step $s$.
+\item For $p\equiv1\bmod s$ and $p\ge3s+1$, use the blocks
+\[
+ 0,\quad[s-1,s],\quad 2s-1,\quad[2s+1,3s-1],
+          \quad 3s+1,4s+1,\ldots,p .
+\]
+Again every forward transition has length $s$.
+\item For $p=2s+1$, the pair $\{0,p\}$ forces $f_{2s+2}=0$.
+The choice $0,[s+1,2s-1],p$ similarly forces $f_{2s}=0$, since
+the first forward transition would have length $2s-1$ and the
+last length $s$. Now take $0,[s-1,2s-1],p$. A cycle internal to
+the block would need the whole block and the unavailable edge
+$0\to p$. A single descending traversal cannot occur since
+$0\to 2s-1$ is absent. The only increasing edge inside the block
+is $s-1\to2s-1$. To use it, the path must enter at some $u\ge s$,
+descend to $s-1$, jump, descend to $u+1$, and jump to $p$.
+The last jump forces $u\le s$, so $u=s$ gives the unique term.
+\end{itemize}
+Every run used here has length at most $s+1=t$.
+
+For $s=2$ and $p$ even, use the even vertices from $0$ to $p$.
+Suppose $s=2$ and $p$ odd, so $p\ge5$. All $f_j$ with even
+$4\le j\le p+1$ vanish. Otherwise use $0,j-1,j+1,\ldots,p$,
+forcing the first jump $j-1$ and then steps of two.
+Also $f_5=0$. Indeed take $0,[3,5],7,9,\ldots,p$ with the last
+progression empty for $p=5$. No internal cycle can skip the block
+since $0$ cannot jump to a later odd vertex. The only possible path
+through the block is $0\to4\to3\to5$, then steps of two to $p$.
+This would again give a unique even term if $f_5\ne0$.
+
+Thus $f_4=f_5=f_6=0$ and $\mu_3=\mu_4=\mu_5=1$.
+Reverse the order on $0,\ldots,6$. This gives
+$(j_0,\ldots,j_5)=(6,6,6,4,5,6)$, with later rows unchanged.
+Writing $b=m-1$, $c=b+e$ and $h=2g_5$, the first six rows on
+the first six columns are
+\[
+ \begin{pmatrix}
+ m+h&b&c&c&c&e-1\\
+ m+h&m&b&c&c&e-1\\
+ h&m&m&b&c&e-1\\
+ 0&0&m&0&0&e\\
+ 0&0&0&m&0&0\\
+ h&0&0&0&m&0
+ \end{pmatrix}.
+\]
+Their determinant $2+mh(e-1)$ is two modulo four. This last
+contradiction proves the lemma.
+\end{proof}
+
+As a finite cross-check, \texttt{tangent.py} builds the valuation
+orders from the proof. It recomputes $\rho$ and $\mu$ and forms the
+characters $L_i$ directly. It verifies $7749$ examples, including
+all $\ell=4,\ldots,9$, $f_0=\pm1$, $f_1=-1$, $f_j\in\{-1,0,1\}$
+with some nonzero term above degree two apart from the displayed
+exception, and a sample through order $21$. The determinant argument
+does not depend on this finite range.
+
+\subsection{The two remaining coefficient tests}
+
+\begin{lemma}\label{L:signs}
+If $\Psi$ is birational and $f=m-\theta+e\theta^2$ with
+$m,e\in\{1,-1\}$, then $m=e=1$.
+\end{lemma}
+\begin{proof}
+Here $\mu_1=0,\mu_2=1$. Put $k_0=r-2$ and consider a generic
+point of the divisor $a_{k_0}=0$. The other $a_j$ are independent
+nonzero parameters. The Jacobian of $\Psi$ has corank one there
+by its simple zero. The geometric fiber has positive dimension at
+the point by the open immersion assertion above. Since its tangent
+space is a line, it is a smooth curve there. On this curve $a_{k_0}$
+vanishes identically near the point, by the Jacobian determinant
+and nonvanishing of the other factors.
+
+Both $z_0$ and $z_{k_0}$ are constant along the curve. For $k_0>0$
+use $z_{k_0}=B_{k_0-1}/A_{k_0-1}$. Also $a_{k_0}=\alpha_{k_0}+\alpha_r$
+shows $U_{k_0}/U_r$ is constant. Its character in the $z$-coordinates
+is $\theta^{k_0}(1+\theta)f$, so it equals
+\[
+      z_{k_0}^m z_{r-1}^{m-1} z_r^{e-1} z_0^{2e}.
+\]
+It follows that $z_{r-1}^{(m-1)/2} z_r^{(e-1)/2}$ is constant
+on the reduced curve as well.
+
+For a nonzero tangent $H$ to this curve, $(H_{r-1},H_r)$ is a
+multiple of $(\alpha_{r-1},\alpha_r)$ by row $r-1$ of
+\eqref{eq:tangentjac}. We check the multiple is nonzero.
+Otherwise $H_{r-1}=H_r=0$. If $k_0>0$, row $k_0-1$ then gives
+$(\alpha_{k_0-1}+\alpha_{k_0})H_{k_0}=0$, so $H_{k_0}=0$.
+For the remaining $k_0$ unknowns, take rows $0,\ldots,k_0-2$
+and the row for $z_0$. The coefficient of
+$\alpha_0\cdots\alpha_{k_0-2}$ in their determinant is one,
+using the successive superdiagonal entries and column zero of
+the last row. Indeed each $\alpha_i$ must be taken from row $i$
+in succession and those coefficients are strictly upper triangular.
+The indicated variables are independent of the only relation
+$\alpha_{k_0}=\alpha_r$. This gives $H=0$.
+For $k_0=0$ the equation for $z_0$ directly gives $H_0=0$ in the
+same circumstance.
+
+Finally $H_{r-1},H_r$ are also the logarithmic increments of
+$z_{r-1},z_r$. Differentiating the last constant monomial therefore
+gives a fixed binary linear relation on $\alpha_{r-1},\alpha_r$.
+These are independent, forcing $(m-1)/2$ and $(e-1)/2$ even,
+as required.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{T:tangent}]
+Suppose the shift coset is thin. Lemmas~\ref{L:tangent}--\ref{L:signs}
+apply. Since $\delta=(f+\theta-\theta^2)/f$, the quadratic entry
+$1-\theta+\theta^2$ for $f$ gives reciprocal Kasami of index one,
+with $N\le3$ by Section~3. For $\ell=5$ and $f=1-\theta+\theta^3$
+take field degree seven. The shift exponent is $8$, giving numerator
+$68$, denominator $124$ and exponent $62$ modulo $127$. In the
+binary field with modulus $X^7+X+1$, writing low coefficients in
+the low bits of an integer, the derivatives at $28$ and $44$ both
+equal $111$. The modulus and these values are checked by
+\texttt{tangent.py}. The pairs are regular because $61$ is a unit
+modulo $127$. They give a quadruple fixed by $D^7$, impossible by
+the odd-power test above.
+
+It remains to consider
+\[
+                   \delta=\frac{m-\theta^2}{m-\theta}.
+\]
+At $m=1$ this is Gold of index one, with $N=1$.
+At $m=-1$ the ratio of Gold powers specializes in every sufficiently
+large prime degree $n$ to indices $2a,a$ with $a=\ell^{-1}\bmod n$.
+It fails APN by \cite[Corollary~2]{goldratio}, and the difference
+of its exponent from one is a unit since $a$ is coprime to $n$.
+This gives regular collisions by \cite{periods}, again impossible.
+
+Let $|m|\ge3$. Use a parameter torus with $x_{i+\ell}=x_i^2$,
+so the lists on $Y$ are
+\[
+                    x_i^m/x_{i+1},\qquad x_i^m/x_{i+2}.
+\]
+These are coordinates of a faithful parametrization since the
+difference of the two characters has norm of absolute value two
+and $m-\theta$ has odd norm. Put $h=\ell$ for $\ell$ even,
+$h=\ell-1$ for $\ell$ odd. Then $m^h-2>0$ is seven modulo eight
+and is prime to three. It has a prime divisor $p\equiv3\bmod4$,
+$p\ge7$. In particular $m$ is neither zero nor one modulo $p$.
+
+If $\ell$ is even, take $x_0$ of order $p$ and $x_{i+1}=x_i^m$.
+This gives $w\in Y$ with first list one and every second entry of
+order $p$. The shift acts on it as the $m$th power. Some odd
+power of the shift therefore fixes both $w,w^2$ or inverts both.
+For each of these two ratios take a pair $(u,uw)$ or $(v,vw^2)$
+with second list sum one, componentwise. There are an odd number
+of choices for each pair by the odd norm of $m-\theta^2$.
+Both pairs are regular with common sum, and disjoint as the ratios
+differ up to inversion. The indicated odd shift power, followed if
+necessary by reversing both pairs, permutes the odd set of choices.
+An odd cycle contradicts the odd-power test. This is the torsion
+argument of \cite{orbitals}, here also for primes smaller than $\ell$.
+
+If $\ell$ is odd, impose that the second entry of row zero and the
+first entries of rows $2,\ldots,\ell-1$ equal one. These equations
+run once round the indices by one step of length two followed by
+steps of length one. Their solutions have $x_0^{m^h-2}=1$, with
+$x_1$ free and all other entries determined. For each of the
+$p-1$ choices of $x_0$ of order $p$ the resulting component is
+regular. The slope equalities would require $x_{i+1}=x_{i+2}$,
+which is not an identity on the component, by the free coordinate
+or by $m\not\equiv1\bmod p$. Some odd power of squaring acts as
+the identity or inversion on all those components since
+$p\equiv3\bmod4$. This contradicts the coordinate-subspace test
+of \cite[\texttt{density-test.tex}]{orbitals}, which for odd
+$\ell$ permits at most two such components for each sign.
+\end{proof}

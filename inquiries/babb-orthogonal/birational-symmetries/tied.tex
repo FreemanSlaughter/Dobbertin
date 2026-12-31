@@ -1,0 +1,391 @@
+\section{Subtracting a power at a position tied to three}\label{tied}
+We need a reduction for $3-2^s$ in dimensions that share the factor
+three with the shift denominator. The coprime-position corollary
+of \cite{minus} does not apply here.
+
+\begin{lemma}\label{induct}
+Let $m$ be a positive power of three and $0\le s<m$. If
+$X^{3-2^s}$ on $\F_{2^m}$ is APN, then
+\[
+                  s\in\{2,m-1,(m+1)/2\}.
+\]
+\end{lemma}
+\begin{proof}
+For $m=3$ the positions zero and one are linear.
+At $m=9$ the six exclusions are in \texttt{collisions.csv}.
+For $m=3h$, $h\ge9$, restriction to $\F_{2^h}$ leaves three possible
+residues of $s$ modulo $h$ by induction. Removing the three desired
+positions gives exactly the following six. The last four columns
+will specify the shift.
+\[
+\begin{array}{c|c|rr|cc}
+  s&\text{direction}&\ell &u &b&a\\ \midrule
+ h+2          &+&3&6&2&h-4\\
+ 2h+2         &+&3&6&1&h-2\\
+ h-1          &-&3&3&1&h-1\\
+ 2h-1         &-&3&3&2&h-2\\
+ (h+1)/2      &+&6&3&5&(h-5)/2\\
+ (5h+1)/2     &+&6&3&1&(h-1)/2
+\end{array}
+\]
+The direct checks of Section~\ref{direct} cover $h=9,27$ and the
+last two rows for $h=81$. We prove the first four rows for $h\ge81$
+and the last two for $h\ge243$.
+
+\paragraph{The equations and the shift.}
+Put $p=2^u$, $L_0=\ell-1$,
+$H(v,w)=(v^3+(v^2+v+1)w)/(w^2+w)$.
+On the open of lists $z=(z_0,\ldots,z_{L_0})$ with no binary entries,
+the target map consists of $H(z_i,z_{i+1})$ for $i<L_0$ followed by
+\[
+       H(z_{L_0},z_0^p)\quad(+),\qquad
+       H(z_{L_0}^p,z_0)\quad(-).
+\]
+All indices here follow a single cycle by construction. Let $D$ be
+the left shift with last coordinate $z_0^p$ in direction $+$, and
+the right shift with first coordinate $z_{L_0}^p$ in direction $-$.
+The targets are permuted with the corresponding powers. In direction
+$-$ the new first row is the old last row and the new last row
+is the old penultimate one raised to $p$. Let $V$ be the closed
+subscheme of pairs $(z,w)$ given by equating the two lists of targets
+after cross multiplication, without removing zero denominators.
+The shift preserves $V$ and $D^\ell=\Fr_u$, where $\Fr_a$ now
+means $2^a$-power Frobenius.
+
+Set $\Psi=\Fr_a D^b$. In the table $a\ell+bu=m$ and
+$\gcd(b,\ell)=1$. Therefore $\Psi^\ell=\Fr_m$. A fixed list lies
+over $\F_{2^m}$ and is exactly
+\[
+                 z_i=z_0^{2^{is}},\qquad 0\le i<\ell .
+\]
+Indeed $D$ on fixed lists equals $\Fr_s$ in direction $+$ and
+$\Fr_{m-s}$ in direction $-$. To see this, set $v=s$ or $m-s$
+respectively. We have $\ell v\equiv u$ and $bv\equiv-a\bmod m$.
+Use a B\'ezout combination of $b,\ell$ on geometric points, where
+both shifts and Frobenius are invertible. Conversely the displayed
+lists have this action and hence are fixed.
+
+\paragraph{Components.}
+The target map is separable and dominant by its triangular Jacobian,
+ordering the last row first in direction $-$. The first partial
+of $H$ has numerator $v^2+w$ over $w^2+w$. Its second partial has
+numerator $v^3+(v^2+v+1)w^2$ over $(w^2+w)^2$.
+All components of $V$ have dimension $\ell$. For clarity, project
+to the second list and fix it with $d>0$ binary coordinates. There
+are exactly $d$ missing denominator tests there. In each remaining
+row of the first list, a prescribed second input of $H$ gives at
+most three first inputs, even after a Frobenius change. Deleting
+the $d$ rows breaks the cycle into paths with at most $d$ free
+variables, over a stratum of dimension $\ell-d$. When $d=0$
+dropping one row bounds the fiber dimension by one. A binary second
+input in the first list forces the same binary first input and this
+propagates around the cycle. The generic fiber is finite by dominance
+and separability, so the dimension-one fibers lie over a set of
+dimension at most $\ell-1$. This proves the upper bound. The lower
+bound on each component follows from the number of equations.
+
+There are six visible components, $z=w$, $z=w+\mathbf1$ and either
+list constant zero or constant one. Each is preserved by $\Psi$.
+We next show that at least one other component is preserved.
+
+\paragraph{The orbit needed from local monodromy.}
+Let $G$ be geometric monodromy of the target map on the ordered
+generic sheets, paired by simultaneous addition of one. It is
+transitive by irreducibility of the source. We can enlarge $G$ to
+the paired permutations preserving each of its orbits on ordered
+pairs. This changes none of these orbits and the enlarged group
+is normalized by any paired normalizer of $G$.
+
+Suppose its action on pairs of partner sheets has a transposition
+with a lift supported on the two partner pairs. Suppose also the
+graph of all transpositions of the projected group has component
+size at least three. The lifting argument of \cite{neighbors} gives
+an orbit on ordered sheets over distinct letters preserved by every
+paired normalizer. Indeed the transposition edges generate full
+symmetric groups within their components and all edges there have
+supported lifts by conjugation. Over two letters in one component
+the common stabilizer projects onto each of the two binary flips.
+To see this, flip above the first letter using transitivity and undo
+any motion of the second letter by supported lifts avoiding the
+first. Thus the ordered lifts form either one orbit or two orbits
+interchanged by changing either sheet. In the latter case label the
+orbits by the two bits. Summing the three labels around a directed
+triangle in one component is independent of sheet choices and constant
+by transitivity on such triples. Exchanging the two orbits changes
+this sum, so each is preserved.
+
+This gives a further geometric component of $V$ dominating the target.
+Indeed on a finite \'etale open the components of the fiber square
+are precisely the ordered-pair orbits. The endomorphism $\Psi$
+induces a paired normalizer after identifying the shifted generic
+target with the original one. The target substitution is a permutation
+with separate Frobenius powers. Extend it to an automorphism of an
+algebraic closure fixing the algebraically closed constants and
+undo it on the shifted solutions. The subfield obtained by substitution
+has purely inseparable index, so its fixing group on that closure is
+unchanged. This verifies normalization and component preservation.
+
+\paragraph{Forward local calculation.}
+The two forward systems have $(\ell,p)=(3,64),(6,8)$. We detail
+why the local argument of \cite[proof of Theorem 2]{minus} works
+with the tied indices. We start directly with independent targets
+$a_0,\ldots,a_{L_0-1},t$ over $k=\overline{\F}_2$, and extend the
+first parameters to their algebraic closure. Write $X=z_0,Z=z_{L_0}$,
+$f(v)=v^2+v+1$. Each step $v=z_i,w=z_{i+1}$ with $a=a_i$ satisfies
+\begin{equation}\label{quad}
+   aw^2+(a+f(v))w+v^3=0,\qquad
+   \frac{dw}{dv}=\frac{v^2+w}{a+f(v)} .
+\end{equation}
+Over $X=0$ a step at zero either stays there with order three or
+switches to $1+1/a$. After the switch each step has two simple
+nonbinary residues. They are transcendental over the preceding
+parameters because $a$ is independent and $a=H(v,w)$. All derivatives
+from the switch onward are nonzero. These are unramified branches
+over $X=0$ by successive simple-root lifting. Translation deals
+with $X=1$.
+
+Take an immediately switching branch. Write $Z=z+z'X+\cdots$,
+so $t=H(Z,X^p)=\alpha X^{-p}+\beta X^{1-p}+\cdots$ with
+$\alpha=z^3,\ \beta=z^2 z'$. The invariant
+\[
+                I=\alpha^{p-1}/\beta^p=z^{p-3}/(z')^p
+\]
+distinguishes the immediate branches over zero. Indeed $d\log I=dz/z$
+in the separable field of branch coefficients. For a second branch
+with equal invariant let $y,\tilde y$ be the penultimate residues
+and $z,\tilde z$ the final ones. Differentiating in the last
+parameter $a$ gives
+\[
+       \eta=\frac{\tilde z+1}{z+1}=\frac{a+f(\tilde y)}{a+f(y)} .
+\]
+Applying \eqref{quad} to the translated entries gives
+$(\tilde y+1)^3=\eta^2(y+1)^3$. Independence of $a$ gives $\eta=1$.
+Once the final residues agree, comparison of the two rows as rational
+functions of this common transcendental output gives equality both
+of the cubes of the preceding residues and of their translates'
+cubes. The preceding residues therefore agree, since they are
+transcendental and two different cube-root scalings would force a
+constant. Iterate back to the switch.
+
+After adjoining $\rho^{p-1}=1/t$ the chosen local field is
+generated by
+\[
+                   V^p+V=\lambda/\rho,\qquad \lambda^{p-1}=I.
+\]
+Indeed write $1/t=AX^p+BX^{p+1}+\cdots$ with $A=1/\alpha$,
+$B=\beta/\alpha^2$. For $W=X/\rho$, of valuation $-1/p$ with
+$v(\rho)=1$, one has $AW^p+(B/A)W=1/\rho$ up to terms of positive
+valuation by substitution. Correct by a positive-valuation term
+using Hensel and scale $W=\gamma V$ with $\gamma^{p-1}=B/A^2$.
+The valuation forces degree $p$, so this accounts for the entire
+extension. Inertia acts on the $p$ sheets by translations of $\F_p$
+and all scalars, since multiplying $\rho$ by a $(p-1)$st root of
+unity permits the inverse scaling on $V$.
+
+The translations remain transitive while fixing any one outside
+sheet, excluding the chosen pole and its partner. It suffices that
+$\mu/\rho$ is never of the form $w^2+w$ in the local field of that
+sheet with $\rho$ adjoined, for any $\mu^{p-1}=I$. A proper subgroup
+of translations would be killed by a nonzero binary trace functional
+and the associated trace polynomial in $V$ would give such a solution.
+For a uniformizer $w_0$ at the outside pole it suffices to check in
+the larger series field $w_0=v^{p-1}$, which contains $\rho$.
+At another switched pole, with coefficients $\alpha_1,\beta_1$,
+the polar part to test is
+\[
+   \mu\alpha_1^{1/(p-1)}
+       (v^{-p}+(\beta_1/\alpha_1)v^{-1}).
+\]
+Reduction of even exponents by $C v^{-2i}\mapsto\sqrt C v^{-i}$
+leaves a nonzero simple pole, by the distinction of $I$ or by
+$\beta_1=0$ for later switches. A surviving odd pole after reduction
+rules out an Artin--Schreier difference by its highest order.
+An unswitched pole, if present, has odd order $p-3^\ell$.
+No other finite $X$ can be a pole by integrality in \eqref{quad}.
+
+At infinity the two choices have leading terms $w\sim v$ or
+$w\sim v^2/a$, by simple lifting after division by $v^3$ and the
+sum of roots. Thus $Z\sim C X^D$, where $D$ is two to the number
+of second choices and $C$ is a Laurent monomial in the parameters.
+When $p=64$, $D\le4$ gives no pole. For $p=8$ only $D\ge8$
+can give a pole. Specialize the last parameter $a$ to $f(y)$, with
+$y$ the penultimate residue of the chosen immediate switch.
+The last derivative in \eqref{quad} has a pole there because the
+limiting $z$ satisfies $z^2=y^3/f(y)\ne y^4$, and $y$ is
+transcendental. Thus $I$ has positive valuation. At infinity the
+series coefficients of both choices, and hence all polar coefficients
+of $t$, are integral at this specialization. The first choice uses
+a simple root with unit derivative and the second divides only by
+the unit $a$. The leading coefficient of $t$ is a unit too.
+For $D>8$ this follows from the term $Z^3$ alone. For $D=8$ one
+must check $C\ne1$ after specialization. With a final first choice
+this is a nonconstant monomial in earlier parameters. With a final
+second choice $C=C_0^2/a$. At a root of $f(y)$ the previous
+parameter $H(y_0,y)$ is a unit, since $y_0$ is the earlier residue,
+independent of $y$ and transcendental over $k$. All preceding
+parameters remain units. Thus $C_0^2\ne f(y)$.
+
+Consequently all polar coefficients of $1/\rho$ are integral with
+unit leading coefficient by simple root extraction. If its pole
+order is $2^e j$ with $j$ odd, the leading term of $\mu/\rho$
+contributes to the reduced coefficient at $v^{-j}$ with valuation
+$\ord(\mu)/2^e>0$ in the coefficient field. Contributions from
+other powers of two times $j$ have strictly larger valuation. This
+finishes the outside-sheet test at every pole.
+
+On the two translated sets use any permutation of the $p$ matched
+pairs, preserving which set a sheet belongs to, and fix the outside.
+This permutation preserves all ordered-pair orbits. For two inside
+sheets use local double transitivity and commutation with the partner
+involution, for one outside use the preceding test, and for two
+outside use the identity. Local actions restrict to the generic group
+since they are obtained by extension of the target field. The
+enlargement thus contains supported lifts with component size at
+least $p$. This proves the orbit assertion in both forward systems.
+
+\paragraph{Reverse system.}
+Here $\ell=3$, $p=8$. We supply a separate critical-image argument,
+since a degree comparison for a shift whose cube is squaring would
+not work for a shift whose cube is eighth powering. Put
+$x_0=z_0,x_1=z_1,x_2=z_2$. In the coordinates
+$(v_0^4,v_1^2,v_2)=(x_0,x_1,x_2)$ the three targets are the cyclic
+rows $H(v_i^2,v_{i+1})$ raised respectively to powers $2,1,4$.
+Separate squarings are bijective on geometric points.
+
+Consider first the cyclic rows before these powers. Their Jacobian
+has only the entry for $v_{i+1}$ in row $i$. The reduced critical
+condition there is $v_{i+1}=C(v_i)$, $C(z)=z^3/f(z)$.
+Each is an irreducible divisor and on it the other two rows have
+independent differentials. Indeed their only two active coordinates
+are free there and the other critical conditions do not hold
+identically. Its image closure is a hypersurface whose tangent plane
+at a general point has the $i$th coordinate fixed, since the $i$th
+row differential vanishes. These three planes distinguish the three
+images, which therefore stay distinct under the separate squarings.
+The critical conditions are also the row conditions in the triangular
+coordinates after taking reduced loci, by direct differentiation.
+
+Use $X=x_0$, $Z=x_2$ and the first two parameters as in
+\eqref{quad}. The last critical divisor is $X=C(Z)^4$ and the
+last value there is $t=f(Z)^8$. The projection to the first two
+parameters is generically separable and dominant on the critical
+divisor, since the equation for $X$ has differential $dX$ and both
+remaining diagonal derivatives are nonzero. No additional points at
+the boundary ramify over this general value. At $X=0,1$ switched
+branches have simple poles, and the two unswitched branches give one
+as their value. Finite nonbinary $X$ gives finite entries by integrality
+and no later binary entry, by \eqref{quad}. A branch at infinity
+with $Z\sim C_1X^D$ has pole order $24D-2$, since the first numerator
+term $Z^{24}$ dominates.
+
+Any other critical list there has last coordinate $Z$ or $Z+1$ by
+the value $t$. Translate if necessary so it is $Z$. Then its first
+coordinate is also $X$. Over the algebraic closure of $k(Z)$ the
+middle coordinate is transcendental. Its two targets as rational
+functions of that coordinate have degrees two and three, hence
+generate its entire rational function field. The other middle
+coordinate must generate the same field for the same reason. The
+change of parameter is fractional linear. It fixes infinity by the
+polynomial target and permutes $0,1$ by the two simple poles of the
+first target. Translation by one changes the polynomial $H(x_1,Z)$
+by $f(x_1)/(Z^2+Z)\ne0$. Thus the critical lists are exactly one
+partner pair.
+
+Holding the first two parameters fixed, $X-X_0$ is a uniformizer at
+a critical list, with subscript zero indicating the center. The last
+map $t=H(Z^8,X)$ has zero linear coefficient and quadratic coefficient
+$t_0/(X_0^2+X_0)\ne0$, since all variation of $Z^8$ starts in order
+at least eight. It has index two and is generically separable. All
+other points except the translated list are unramified by the
+Jacobian and the boundary check. Local inertia thus interchanges the
+two sheets at each of the two centers and fixes every other sheet.
+On the unordered base this is a transposition with a supported lift.
+The ordered degree from the poles is
+\[
+       2(2^2-1)+\sum_{j=0}^2\binom2j(24\cdot 2^j-2)=214 .
+\]
+The branch counts here include every branch over $X$, by the two
+quadratic steps, with the same expansions at infinity as before.
+The unordered degree $107$ is odd. All components of the transposition
+graph have equal size by transitivity, so none has size two. This
+finishes the orbit assertion.
+
+\paragraph{Quantitative reduction.}
+We spell out the estimate used in this subfield step. Introduce $2u$
+squaring variables in $V$ for the two powered boundary entries. The
+new presentation is isomorphic to $V$, with $2u$ quadratic equations
+and $\ell$ equations of degree at most five. The preceding dimension
+proof verifies the complete intersection hypothesis. As in
+\cite[Corollary 4]{minus}, the total geometric compactly supported
+Betti number is at most
+\[
+    B=\ell+1+4^u 5^\ell [t^\ell]
+           (1-t)^{-2u-1}(1-4t)^{-\ell}.
+\]
+Indeed the degree-by-degree bound \cite[Theorem 4.2.1(ii)]{wan}
+uses the alternating sums of the complete homogeneous functions in
+the degree bounds minus one. Each such sum through order $j$ is at
+most its order-$j$ term by monotonicity. Summing for $0\le j\le\ell$
+gives the displayed extra factor $(1-t)^{-1}$.
+
+Let $c$ be the number of $\Psi$-stable geometric components.
+The error bound needed here is
+\[
+       |\#\operatorname{Fix}_V(\Psi)-c\,2^m|
+                    \le B\,2^{m-m/(2\ell)}.
+\]
+We give the argument since cancellation for coprime indices cannot
+be applied verbatim. Use the reduced space, as in the contracting
+trace argument of \cite[Section 3]{moore}. In a projective compactification
+over $\F_2$ take the closure of the graph of the first $\ell$
+iterates starting with the identity of $D^b$. Cyclic shift with
+$\Fr_{bu}$ on the wrap extends $D^b$ and preserves the boundary in
+both directions by its $\ell$th power. On this compactification
+fixed points are finite by $\Psi^\ell=\Fr_m$, and the
+positive Frobenius factor makes each fixed point contracting.
+The trace formula with extension by zero \cite{varsh} therefore
+counts the desired points by the alternating trace on compactly
+supported cohomology with coefficients of odd residue characteristic.
+Top cohomology has the component lines, by removing intersections of
+smaller dimension. On each fixed line the pullback degree is $2^m$
+by taking the $\ell$th power. This gives the main term.
+Below the top, the $\ell$th power of an eigenvalue in degree $i$
+is a Frobenius eigenvalue of modulus at most $2^{mi/2}$ by
+\cite{deligne}. Since $i\le2\ell-1$, the claimed error follows
+without any cancellation.
+
+For $(\ell,u)=(3,6),(3,3),(6,3)$ the respective bounds $B$ are
+$1\,758\,720\,004$, $13\,856\,004$ and $4\,985\,484\,000\,007$.
+For the first two $B^2<2^{81}$, and for the third $B^4<2^{243}$.
+Thus $B<2^{m/(2\ell)}$ in each indicated range. Since $c\ge7$, there are
+more than $6\cdot 2^m$ fixed points. Each of the six visible
+components contributes at most $2^m$ points by the list formula.
+A remaining fixed point has $z_0,w_0$ nonbinary and differing by
+neither zero nor one. The first equation compares
+$H(x,x^{2^s})$ at these two entries, exactly the derivative of
+$x^{3-2^s}$. This proves the lemma by induction.
+\end{proof}
+
+\subsection{Direct witnesses}\label{direct}
+The file \texttt{collisions.csv} lists $r,m,s$, a binary field
+polynomial, and $x,y$. For $r=0$ use the exponent $3-2^s$ in
+degree $m$. Otherwise use $R-2^s$ in degree $rm$. The verifier
+checks irreducibility, exact parameter coverage, distinctness of
+$x,x+1,y,y+1$, and equality of the two derivatives by polynomial
+arithmetic. There are six records at each of $m=9,27,81$, two at
+$m=243$, and six direct relative-norm examples at $m=2$.
+
+The optional generator \texttt{collisions.cpp} uses ordinary
+derivative tables for the smaller fields. At $m=81,243$ it prescribes
+a nonbinary value $c$ and iterates \eqref{quad} with targets
+$c^{2^{is}}$. Keep an independent variable for the final boundary.
+In direction $+$ substitute $X^{2^u}$ there at the end. In direction
+$-$ raise the last equation and its target to $2^u$ so the boundary
+is $X$. A row eliminated using $Y^2=AY+B$ replaces a reduced
+polynomial $R+SY$ by $R^2+ARS+BS^2$. This is the norm in a free
+quadratic algebra, by the determinant of multiplication. The roots
+of the final univariate equation in the desired field are found by
+taking the gcd with $X^{2^m}+X$ and splitting the result. Direct
+substitution tests the required Frobenius relations and discards
+extraneous roots. Completeness of this search is immaterial to the
+witness proof.

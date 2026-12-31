@@ -1,0 +1,253 @@
+\section{Two maps with nine letters}\label{sec:nine}
+We give the details determining the remaining groups. All variables
+below are over $k=\overline{\F}_2$. Adding one to a target coordinate
+does not affect the generic field or its shift. Throughout, $h(x)=x^2+x$.
+
+\subsection{Welch in order two}
+Write the normalized inputs as $x,y$, $t=x+y$. For $1+3\sqrt2$ the
+two derivative coordinates plus one are
+\[
+ b=t(h(y)+1),\qquad c=(t+h(x))(h(x)+1)^2.
+\]
+Thus the unordered map and ordered extension are
+\[
+ c=(t^2+1+b/t)(t^2+t+b/t)^2
+   =t^6+t^2+b^2+b(t^3+t)+b^2/t^2+b^3/t^3,
+ \qquad h(x)=t^2+t+b/t+1 .
+\]
+The degree over $\overline{k(b)}$ is nine, separable, and the
+Artin--Schreier class is nontrivial by the simple pole at zero.
+At $c=0$ there are three double and three simple points, since the
+two cubic factors after clearing denominators have no common root
+and are separable for indeterminate $b$.
+
+The nine-letter group is primitive even over $\overline{k(b)}$.
+A block would give a decomposition of degrees three and three by
+L\"uroth. If the outer function has two poles they each have only
+one inner preimage, so the inner function is fractional linear in
+$t^3$, inconsistent with the expansion. Three poles are impossible.
+For one pole take the outer function monic polynomial after an
+affine scaling and absorb a constant in its argument. The inner
+function has poles of orders two and one at infinity and zero,
+so can be written $t^2+u t+v/t$ (rescale by a cube root of unity).
+The $t^5$ coefficient forces $u=0$, and now no linear term $bt$
+can occur. This proves primitivity for the larger geometric group too.
+
+\subsection{Niho in order four}
+For $1+\theta-\theta^2$ put $x_{i+4}=x_i^2$, $v_i=x_i+x_{i+1}$,
+$w_i=v_i+v_{i+1}$. The four derivative coordinates plus one are
+\[
+       a_i=\frac{w_i v_{i+1}}{w_{i+2}+w_i^2},
+       \qquad (a_0,a_1,a_2,a_3)=(a,b,c,d).
+\]
+Indeed the denominator equals $h(x_{i+2})$. Put $r=w_2/w_0$, $X=w_0$.
+Then
+\[
+ h(x_0)=(1+r)X,\; v_1=a(r+X),\;
+ v_0=X+v_1,\; v_2=XU/r,\; v_3=rX+v_2,\;
+ U=(1+c)r^2+c .
+\]
+These identities use rows zero and two. Row one gives
+$b(r+U/r+X(1+U^2/r^2))=(U/r)(a(r+X)+XU/r)$, so
+\[
+        X=N/L,\quad N=ar^2U+br(r^2+U),\qquad
+        L=b(r^2+U^2)+U(ar+U).
+\]
+Here $N$ denotes a polynomial only in this calculation. In fact
+$r,X,v_1,v_2$ are independent coordinates modulo reversal:
+they determine the $v_i$ and conversely, and the $v_i$ form a
+dominant linearized map with kernel the two simultaneous translations.
+The changes above are generically invertible since $a,c$ can first
+replace $v_1,v_2$, then $b$ is a nonconstant fractional linear function
+of $X$ (its cross determinant has nonzero constant term in $a$
+$(U/r)^2(r+U/r)$). Thus $(r,a,b,c)$ generate the unordered field.
+Write
+\[
+ V=arL+(a+1)N,\quad Z=V+N,\quad
+ D=r^2(r+1)^4U^2\big(a(c+1)r+c\big).
+\]
+Since $w_3=v_3+v_0^2$, the final coordinate is $d=A/B$ with
+\[
+ A=\big((r^2+U)(N/r)L+V^2\big)V^2/D,\qquad
+ B=\big((Z+rN)L+V^2\big)^2/D .
+\]
+The ordered quadratic equation is $h(x_0)=(1+r)N/L$.
+
+\paragraph{Finite polynomial certificate.}
+The following identities are in $\F_2[r,a,b,c]$. Put
+\begin{align*}
+ I&=a(b+1)^2(c+1)r^3+b(b+1)c(r^2+1)+a(b^2(c+1)+c)r,\\
+ H&=V/(r(r+1)),\quad E=a(c+1)r+c,\quad
+ K=(b+1)(c+1)r^2+bc+b+c,\\
+ J&=a(b+1)((c+1)r^2+c)+br.
+\end{align*}
+Direct multiplication gives $A=IH^2$, $B=E(KJ)^2$, and
+$T=(A+B)/L$ is polynomial. Degrees in $r$ of $A,B,A+B,L,N$ are
+$9,9,8,4,4$. Those of $I,H,E,K,J$ are $3,3,1,2,2$.
+The polynomials $A,B$ are coprime. The pairs
+$(I,H),(K,J),(KJ,E),(L,(1+r)N)$ are coprime, and
+$I,H,J,A+B$ are squarefree. Here and below coprimality is over
+$k(a,b,c)$. A short certificate for every nonvanishing used here is
+to set $(a,b,c)=(s,1+s,s^2)$ over $\F_{32}$ with $s^5=s^2+1$.
+All indicated degrees persist, and Euclidean gcds for the indicated
+pairs and for each squarefree polynomial with its derivative give
+one. Equivalently their resultants (or discriminants) are nonzero
+on specialization. The division checks and this certificate use
+\texttt{algebra.py}, including a full multiplicative cycle for $s$.
+
+Thus on the line over $\overline{k(a,b,c)}$ the map has degree nine,
+is separable by the simple pole, and has the following fibers with
+indices, including infinity of the source.
+\[
+ \begin{array}{c|c}
+ d&\text{indices}\\\hline
+ 0&2,2,2,1,1,1\\
+ \infty&4,2,2,1\\
+ 1&1,1,1,1,1,1,1,1,1
+ \end{array}
+\]
+In particular $K$ is a quadratic with zero derivative and a unique
+double root. The simple poles of $(1+r)N/L$ are exactly the four
+roots of $L$ and infinity. This also proves that the ordered quadratic
+extension is nontrivial.
+
+\paragraph{The kernel at $d=1$.}
+With local parameter $d+1$, the nine letters split over the complete
+field with algebraically closed residue field. The coefficients of
+$(d+1)^{-1}$ in the nine Artin--Schreier functions vanish except at
+those five poles, where they are the values of
+$Z_* = T(1+r)N/B$, including its value at infinity. Their sum
+\[
+       Z_*(\infty)+
+       \mathrm{Tr}_{k(a,b,c)[r]/(L)\,/\,k(a,b,c)}(Z_*)
+\]
+is nonzero. At the same specialization the matrix trace plus the
+ratio of leading coefficients gives $1+s$. To reproduce, for
+$i=0,1,2,3$ reduce $r^i T(1+r)N B^{-1}$ modulo $L$ and sum the
+coefficients in positions $i$, then add $Z_*(\infty)$.
+The inverse and the divisions specialize since the gcds and leading
+terms were checked. Hence the sum of the nine Artin--Schreier classes
+has a simple pole, so is nontrivial. Some local automorphism flips
+an odd number of pairs. It fixes every sheet at the four regular
+letters by Hensel lifting. In particular $W$ contains an odd
+nondiagonal vector.
+
+\paragraph{Primitivity for Niho.}
+Suppose there is a block system of triples for the geometric group.
+If unique, the projected shift preserves it. It also preserves the
+condition of equal coordinate characters of $W$. We first explain
+why a single preserved system is impossible even if the characters
+coincide within blocks. The action on three blocks is transitive and
+contains an element of even order in its image: a local inertia orbit
+of length four at infinity cannot fit in a block, and the inertia
+orbits there have sizes $4,2,2,1$. The block containing the singleton
+is stabilized, so the nontrivial image is of order two. The block
+action is therefore $S_3$. Adjust the shift to induce identity on
+blocks. Within every block the setwise stabilizer induces a transitive
+subgroup of $S_3$. The kernel on blocks contains an element acting as a
+transposition within some block: otherwise its action embeds in $C_3^3$
+and the inertia orbit of size four would be impossible by orbit-stabilizer.
+By transitivity the kernel then induces $S_3$ within each block, since
+it is normal in the induced transitive action. Adjusting by the kernel
+one can fix all three letters in a block. This contradicts the bound
+of two fixed letters for nonzero $W$ in the proof of Theorem~\ref{T:base},
+which did not need primitivity.
+
+Two distinct systems would give a $3$ by $3$ grid, as the intersections
+form a strictly finer partition and three is prime. The group acts
+inside $S_3\times S_3$. On the line over $\overline{k(a,b,c)}$ each
+system still gives a degree-three inner and outer decomposition by
+transitivity and L\"uroth. At $d=0$ each outer map must ramify.
+Otherwise the inner cubic would ramify at three double points, with
+different at least two each, exceeding $2\cdot3-2$. But inertia there
+has three fixed letters and three orbits of length two. In the grid
+its projections each fix a coordinate, and if both projections are
+nontrivial there is only one common fixed letter. This contradiction
+proves primitivity.
+
+\subsection{Determining both groups}
+For both maps the primitive projection has degree nine and cannot
+be doubly transitive by the conference matrix restriction and the
+standard coset law. There is a proper nonempty invariant simple
+graph. Indeed transitivity on unordered pairs without double
+transitivity would give an invariant tournament, whose group has
+odd order (an involution swaps the ends of an edge). This cannot be
+transitive on $36$ unordered pairs.
+
+Choose an edge orbit of smallest degree. Its valency is even by
+handshaking, at most four, and cannot be two. A disconnected graph
+gives blocks, and a nine-cycle has a preserved partition by residue
+modulo three. Thus there are two edge orbits of valency four each.
+Adjacent and nonadjacent vertices have constant common-neighbor
+counts $\lambda,\mu$ with $\lambda+\mu=3$ by counting paths of length
+two from one vertex. Connectedness of both graphs gives $\mu>0$
+and $\lambda\ge0$. On the space orthogonal to constants the adjacency
+operator satisfies $X^2-(\lambda-\mu)X-(4-\mu)=0$.
+For $\lambda=0,2$ its discriminant is $13$, forcing equal multiplicities
+and trace $4(\lambda-\mu)$ there, impossible as that trace is $-4$.
+Hence $\lambda=1$. Each neighborhood is a matching. Each vertex
+lies on two triangles and each edge on one, so the graph is the
+line graph of the graph on the six triangles, with vertices of the
+original graph as edges. The latter graph is cubic and triangle-free
+(three pairwise intersecting triangles at distinct vertices would
+give a second triangle on an edge). It is $K_{3,3}$, since the three
+neighbors of a vertex must also join both remaining vertices.
+We have obtained the rook graph.
+
+Its automorphism group is $(S_3\times S_3)\rtimes C_2$ by the rows
+and columns, equivalently the translations of $\F_3^2$ extended by the
+eight signed coordinate permutations $D_8$. Transitivity forces the
+full translation subgroup by the unique Sylow three-subgroup.
+Primitivity makes the linear subgroup irreducible, hence $C_4$ or
+$D_8$. Indeed without an element of order four it consists of commuting
+involutions and is simultaneously diagonalizable. The inertia at zero
+has a nonidentity element fixing at least three letters, excluding
+$C_4$ since its nonidentity elements have no eigenvalue one. Thus
+$P=3^2\rtimes D_8$ in both cases.
+
+For Welch we must still show $W\ne0$. At $c=\infty$ the base
+inertia orbits have sizes three and six. In $P$ the stabilizer
+of a three-set has order at most twelve: three collinear points
+allow at most three translations and four linear parts preserving
+the direction, and on a noncollinear triple the action is faithful.
+In fact the wild kernel here has order at most two. It is a normal
+two-subgroup of inertia with odd cyclic quotient, so fixes the
+three-orbit pointwise (its equal orbit sizes divide three). A
+nonidentity affine map fixing three points fixes a line, and the
+pointwise stabilizer of a line in this group has order two.
+Over $s=c^{-1/3}$ the three roots tending to zero satisfy
+$b/t=\zeta/s+O(1)$ for the three cube roots of unity $\zeta$ by
+simple lifting. The associated quadratic classes span a space of
+dimension two, since $1,\zeta$ for a primitive cube root are
+independent and a simple pole cannot be an Artin--Schreier difference.
+So even after this tame extension the ordered local group has order
+divisible by four, forcing nonzero kernel. On the other hand
+$\sum b/t=1$ over all nine roots, from the linear and constant
+coefficients after clearing denominators. Thus $\sum h(x)=0$
+since $\sum (t^2+t)=0$ by the missing degree-eight coefficient.
+The sum of the chosen $x$'s is in $\F_2$. Hence every kernel
+vector has even weight.
+
+Finally the two nondiagonal directed orbitals of $P$ are interchanged
+by the projected shift whenever $W$ contains a nondiagonal vector,
+by Theorem~\ref{T:base}. This applies to Welch as nine is odd.
+Thus the enlarged projected group is doubly transitive. It normalizes
+the translation subgroup and hence acts affinely. The augmentation
+subspace of the binary permutation module is irreducible for this
+group. Indeed over $\overline{\F}_2$ the translations split it into
+the eight distinct nontrivial character lines. The linear stabilizer
+is transitive on them, since the numbers of orbits on the space and
+the dual agree by averaging the equal dimensions of the fixed spaces
+of a matrix and its inverse transpose. As $W$ is invariant and
+nondiagonal, differences with translates span the augmentation
+subspace. This proves $w=8$ for Welch and $w=9$ for Niho.
+
+For order four Welch, the even and odd rows are independent copies
+of the order-two problem over disjoint variables. Their geometric
+groups multiply, since the product over $k$ of the two irreducible
+normal covers is irreducible and has the product degree. The same
+argument applies to any independent product used above. A kernel
+element on global pairs must act by constant reversal choice in
+both factors, since all combinations of sheets occur. Simultaneous
+reversal in one factor would have weight nine, excluded by the parity
+condition. This finishes the calculation.

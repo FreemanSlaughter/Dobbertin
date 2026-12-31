@@ -1,0 +1,523 @@
+\documentclass[11pt]{article}
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=-1
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\DisableLigatures{encoding=T1,family=lmtt}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Discrete tests for APN powers in Lean}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Formal proof companion}
+\fancyfoot[L]{\small\color{ink}Discrete tests for APN powers in Lean}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\N}{\operatorname{N}}
+\newcommand{\decl}[1]{{\small\texttt{\detokenize{#1}}}}
+\begin{document}
+{\huge\bfseries\color{ink} Discrete tests for APN powers in Lean\par}
+\vspace{5pt}
+{\large\color{teal} Signed permutations, binary layers, Walsh rows and relative norms\par}
+\vspace{5pt}
+{\small Orthogonal inquiries \quad / \quad Lean 4.34.1 \quad / \quad Mathlib v4.34.1\par}
+
+A power $x\mapsto x^d$ on a binary field is almost perfect nonlinear
+(APN) if every map $x\mapsto x^d+(x+a)^d$ with $a\ne0$ has at most two
+inputs per value.
+
+The library proves the numbered finite-action, integer and finite-field statements.
+Its 195 theorems and 53 definitions are in the namespace \decl{Orthogonal}.
+The proofs use only the standard axioms listed on page~\pageref{audit}.
+In particular, the permutation calculation takes its action as input. Identifying
+a geometric monodromy group and its shift requires a separate argument.
+
+\section{A twisted orbit count}
+Let a finite group $G$ act on a finite set $X$. Let $s$ send each orbit
+into an orbit and let $P$ be constant on orbits. Write $b$ for the number
+of orbits $O$ on which $P$ holds and $s(O)\subseteq O$.
+For a bijective normalizing shift these are precisely the preserved eligible orbits.
+
+\begin{theorem}\label{burn}
+One has
+\[
+  \sum_{g\in G}\#\{x\in X:P(x),\ g s(x)=x\}=b\,|G|.
+\]
+\end{theorem}
+\begin{proof}
+Fix an orbit $O$ counted by $b$. For every $x\in O$, choose $h$ with
+$h s(x)=x$. All witnesses are $a h$ with $a$ in the stabilizer of $x$.
+The sum over $x\in O$ is $|O|$ times the order of one stabilizer, hence
+$|G|$. All other orbits contribute zero. In \decl{twistedBurnside} the
+incidences are reindexed by their actual orbit quotient, using
+\decl{eligible_orbit} to check independence of the representative.
+\end{proof}
+
+\begin{corollary}\label{law}
+On a finite set of sheets let $\rho$ be a fixed-point-free involution
+commuting with $G$ and a normalizing permutation $\sigma$. Count the preserved
+$G$-orbits on pairs $(x,y)$ with $y\notin\{x,\rho x\}$. If $f_g$ counts
+the sheets fixed by $g\sigma$, this number is
+\[
+              b=\frac1{|G|}\sum_{g\in G} f_g(f_g-2).
+\]
+Thus $b>0$ exactly when some $f_g\ge4$. If $G$ is transitive on a
+nonempty set of sheets and $b=0$, exactly half the $g$ have $f_g=2$
+and half have $f_g=0$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{burn} diagonally. Each fixed $x$ has exactly two
+forbidden fixed partners. The fixed sheets split into reversal pairs, so
+$f_g$ is even. In the transitive case the first moment is $|G|$ by
+Theorem~\ref{burn} on single sheets. See \decl{coset_identity},
+\decl{stable_iff_four} and \decl{coset_halves}.
+\end{proof}
+
+\clearpage
+\section{Exactly which lifts have at most two fixed sheets?}
+Write a sheet as $(i,b)$ with $i$ in a finite set $I$ and $b\in\F_2$. A signed lift of
+$p$ sends $(i,b)$ to $(p i,b+s_i)$, so its fixed count is
+$2\#\{i:p i=i,\ s_i=0\}$. A fiber of lifts consists of the signs $s+w$
+as $w$ varies in a subspace $W\le\F_2^I$. In Lean signs are Booleans
+and addition is exclusive or. We call a coordinate active if some
+$w\in W$ has value one there. Write
+\[
+             i\sim j \quad\Longleftrightarrow\quad
+             w_i=w_j\quad\text{for every } w\in W.
+\]
+
+\begin{theorem}\label{sharp}
+Suppose every coordinate is active. All lifts in this fiber fix at most two
+sheets if and only if every two distinct fixed letters $i,j$ of $p$ satisfy
+\[
+                     i\sim j \qquad\text{and}\qquad s_i\ne s_j .
+\]
+In particular, at most two letters can be fixed by $p$.
+\end{theorem}
+\begin{proof}
+A lift fixes both sheets above each of $i,j$ exactly when
+$(w_i,w_j)=(s_i,s_j)$. Both projections of the binary image on these
+coordinates are onto. The image is therefore either the diagonal line
+or the entire plane. Indeed, a vector with unequal coordinates supplies
+one unit vector, and activity in the other coordinate gives the second,
+possibly after adding the first. In the diagonal case exactly the two
+unequal sign choices avoid the image. For three or more fixed letters,
+two signs coincide. This proves the claim, including the case of the
+nonzero diagonal kernel. See \decl{project_pair}, \decl{liftLaw_iff_same},
+\decl{diagonal_iff} and \decl{active_at_most_two}.
+\end{proof}
+
+For $W=0$ the exact condition is that at most one fixed letter has sign
+zero. Without any activity assumption, \decl{liftLaw_iff_forbidden} gives
+the general test by joint coordinate projections.
+
+\begin{corollary}
+Suppose a transitive base group $H$ preserves $W\ne0$. Then every
+coordinate is active. If $H$ is primitive and $W$ contains a nonconstant vector, the
+criterion reduces to $\#\Fix(p)\le1$. If $|I|\ge5$ and $H\ge A_I$, then
+in every base coset $H\sigma$ some lift fixes at least four sheets,
+regardless of the initial chosen sign vector above each permutation.
+\end{corollary}
+\begin{proof}
+Translates of a nonzero vector give activity. The relation $\sim$ is
+invariant under $H$, since precomposition permutes the vectors of $W$.
+Its classes are blocks. A nonconstant vector excludes the universal class,
+so primitivity makes the classes singletons. Finally $H\sigma$ contains
+the identity if $\sigma$ is even, and contains a transposition if
+$\sigma$ is odd. Either choice fixes at least three letters when $|I|\ge5$.
+Apply Theorem~\ref{sharp}. See \decl{same_isBlock}, \decl{primitive_iff}
+and \decl{alternating_obstruction}.
+\end{proof}
+
+Here the initial signs over different permutations were arbitrary. We next use
+their group law to handle the case of a trivial flip kernel as well.
+
+\clearpage
+\section{An obstruction from three letters}
+Let $G$ act on $I$, with $N=|I|$. Suppose its action on the sheets is
+transitive and has the form
+\[
+  g(i,b)=(g i,b+w_g(i)),\qquad
+  w_{gh}(i)=w_h(i)+w_g(h i).
+\]
+All signs lie in $\F_2$. Every action projecting onto the indicated
+base action has this form. Indeed, the images of the two sheets over $i$
+have distinct labels, and the displayed rule follows by composition.
+Write $t(i,b)=(\sigma i,b+s_i)$ for an arbitrary signed permutation.
+Call $Gt$ \emph{thin} if every element fixes at most two sheets.
+
+\begin{lemma}\label{cancel}
+Suppose $gt$ fixes the letters $i\ne j$, with local signs
+$\epsilon_i=s_i+w_g(\sigma i)$ and $\epsilon_j=s_j+w_g(\sigma j)$.
+Some element of $Gt$ fixes all four sheets over these letters if and
+only if
+\[
+ (\epsilon_i,\epsilon_j)\in
+ \{(w_u(i),w_u(j)):u\in G,\ ui=i,\ uj=j\}.
+\]
+\end{lemma}
+\begin{proof}
+All elements above these two fixed letters are $ugt$ for such $u$.
+Left multiplication adds exactly the two signs displayed. This gives
+\decl{pair_cancellation} and \decl{thin_shift_iff_stabilizer}.
+\end{proof}
+
+\begin{theorem}\label{triple}
+If $N\ge4$ and $G$ is triply transitive on letters, every signed shift
+$t$ gives some $gt$ fixing at least four sheets. This holds for any
+flip kernel, including zero, and for every projected group containing
+$A_N$ when $N\ge5$.
+\end{theorem}
+\begin{proof}
+Fix distinct letters $i,j$. Sheet transitivity supplies an $h$ fixing
+$i$ with $w_h(i)=1$. We show that such an element can also fix $j$.
+If $hj\ne j$, put $k=hj$ and choose a fourth letter $l$.
+Choose $u,v$ fixing $i$ and sending $(j,k)$ respectively to $(j,l)$
+and $(k,l)$. If $w_u(i)=1$ we are done. Otherwise, if $w_v(i)=0$,
+the elements $h,v$ agree on $i,j$ and have different signs at $i$.
+If $w_v(i)=1$, the same holds for $uh,vh$. In either comparison,
+the inverse of the first times the second gives the required flip.
+
+By symmetry the two-point stabilizer induces both signs at each
+endpoint. Thus its sign image contains $(1,1)$, either directly or by
+adding $(1,0)$ and $(0,1)$. Triple transitivity gives a $g$ for which
+$g\sigma$ fixes three letters. Two of their signs agree, so
+Lemma~\ref{cancel} gives four fixed sheets. For the final assertion
+$A_N$ is $(N-2)$-transitive. See \decl{triple_endpoint},
+\decl{triple_obstruction} and \decl{alternating_all_kernels}.
+\end{proof}
+
+The shift need not normalize the group for Theorem~\ref{triple}.
+When it does and $G$ is finite, \decl{cover_stable} and
+\decl{alternating_cover_stable} use Corollary~\ref{law} to give a
+preserved orbit on the eligible ordered pairs.
+
+\subsection{A six-letter example}
+On the projective line over $\F_5$, three distinct points can be sent
+to $\infty,0,1$ uniquely by a projectivity. Indeed the first two lines
+specify a basis up to rescaling, and the third fixes the ratio of the two
+scales. Hence $\mathrm{PGL}_2(5)$ is triply transitive and has order
+$6\cdot5\cdot4=120<|A_6|$. Use the square class of the determinant as
+a constant sign. Scaling a matrix multiplies its determinant by a square,
+so the sign is well defined and additive under composition.
+The diagonal matrix with entries $2,1$ fixes $\infty$ and flips its
+sheets. Conjugating gives sheet transitivity. Theorem~\ref{triple}
+applies even though the image does not contain $A_6$.
+The Python verifier checks all 384 signed cosets of this example.
+
+\clearpage
+\section{The alternating case in every degree}
+Suppose $G$ is a transitive group of signed permutations on $2N$ sheets,
+$N\ge1$. Write $P$ for its image on letters and $W$ for the kernel,
+viewed as a subspace of signs. Assume $A_N\le P$. Let $D$ be the two
+constant sign vectors. Condition $(*)$ means that in every element of
+$Gt$, any two distinct fixed letters have opposite signs.
+
+\begin{theorem}\label{alternating}
+For $W\ne0$ thinness is equivalent to the condition in the relevant row.
+\[
+\begin{array}{c@{\qquad}l}
+\toprule
+ N & \text{Necessary and sufficient condition}\\
+\midrule
+ 1 & \text{Always}\\
+ 2 & W=D\ \text{and }(*)\\
+ 3 & P=A_3\ \text{and }\sigma\text{ odd}\\
+ 4 & P=A_4,\ \sigma\text{ odd},\ W=D\ \text{and }(*)\\
+ \ge5 & \text{Impossible}\\
+\bottomrule
+\end{array}
+\]
+For $W=0$, thinness forces $N=3$ and $P=S_3$. For a normalizing shift,
+thinness in this case is equivalent to $N=3$ and $Gt=G\rho$, where
+$\rho$ reverses every pair.
+\end{theorem}
+\begin{proof}
+For $W\ne0$, conjugation makes $W$ invariant, so all its coordinates
+are active. Theorem~\ref{sharp} applied to every fiber gives $(*)$.
+For $N\ge3$ the projected coset cannot contain the identity, so $P=A_N$
+and $\sigma$ is odd. In degree three every projected element then fixes
+one letter. In degree four every chosen pair can be fixed by swapping
+the other two letters. In degree two transitivity gives a lift fixing
+both letters. Thus in degrees two and four the coordinate restrictions
+all agree by Theorem~\ref{sharp}, giving $W=D$. In those cases $(*)$
+now suffices. Degree one is immediate.
+
+For $W=0$, $G$ acts faithfully on letters. Thus $2N$ divides $|G|=|P|$
+by orbit-stabilizer. For $N\le4$ this leaves only $S_3$ and $S_4$,
+using $A_N\le P$. Theorem~\ref{triple} excludes $S_4$ and all $N\ge5$.
+At $N=3$ multiply the shift by a group element so it projects to the
+identity. If it normalizes $G$, its commutators with $G$ lie in the
+zero kernel. Its signs are then constant by transitivity. Only reversal
+works, since every nonidentity permutation moves at least two letters.
+The lift giving each permutation its parity at every letter realizes
+this case. A transposition fixing any prescribed letter flips its sheets.
+\end{proof}
+
+{\raggedright The table is \decl{active_alternating_classification}. The zero-kernel
+case is \decl{faithful_alternating_classification}, with an explicit
+realization in \decl{parity_three_example}. For a normalizing shift
+\decl{signed_alternating_test} combines both cases,
+\decl{signed_zero_iff} connects to the orbit count and
+\decl{signed_halves} recovers both bin sizes.\par}
+
+\subsection{Two lifts in degree four}
+Let $\mathrm{SL}_2(3)$ act on nonzero vectors of $\F_3^2$ paired by
+negation. There are eight choices of first column and three completions
+to determinant one. Thus the action is transitive and has order 24.
+The kernel on the four lines consists of $\pm I$, since preserving
+both axes and their diagonal forces a scalar. The image has index two
+in $S_4$, hence is $A_4$ since all transpositions are conjugate and
+generate $S_4$. A determinant $-1$ shift normalizes the group. Two fixed
+vectors from distinct lines would give a fixed basis, which is impossible
+for determinant $-1$. The coset is thin. In the split lift $A_4\times D$
+a plain transposition already fixes four sheets. The verifier checks both
+lifts, which have identical projections and kernels.
+
+\clearpage
+\section{Binary layers and the zero fiber}
+Put $M_n=2^n-1$ and write $[a]$ for the least nonnegative residue modulo
+$M_n$. Define $\wt$ by summing the ordinary base-two digits.
+For $n\ge2$ and $0<j<M_n$, put
+\[
+ L_j=\wt(j)+\wt([-dj]), \qquad \Delta_j=\wt([dj])-\wt(j).
+\]
+
+\begin{theorem}
+For $0\le u\le M_n$, $\wt(M_n-u)+\wt(u)=n$.
+If $\gcd(d,M_n)=1$, then $L_j+\Delta_j=n$ and
+\[
+ \min_j L_j+\max_j\Delta_j=n.
+\]
+Under the same coprimality assumption, for odd $n$ the inequality $L_j\ge(n+1)/2$ is equivalent to
+$\Delta_j\le(n-1)/2$ both pointwise and with all $j$ quantified.
+\end{theorem}
+\begin{proof}
+The low bits of $u$ and $M_n-u$ sum to one. Their quotients by two sum
+to $M_{n-1}$. Induct on $n$ using the digit recursion including the
+input zero. The unit hypothesis gives $[dj]\ne0$, so $[-dj]=M_n-[dj]$.
+This proves the pointwise identities. The set of masks is nonempty, and
+comparison at a minimizing mask and a maximizing mask gives the extremal
+identity. See \decl{wt_complement_add}, \decl{layer_bound_iff},
+\decl{minLayer_add_maxGain} and \decl{minLayer_iff}.
+\end{proof}
+
+With $[dj]=0$, the all-ones complement represents zero and has weight
+$n$, whereas the least residue has weight zero. This is why the stated
+hypothesis matters. The connection to the $2$-adic valuation of Walsh
+coefficients lies outside this library.
+
+\begin{theorem}
+Let $K$ have $2^n$ elements and characteristic two and let $d>0$.
+For $g=\gcd(d,M_n)$ there are exactly $(g-1)/2$ unordered pairs
+$\{x,x+1\}$ satisfying $x^d+(x+1)^d=0$. If $x^d$ is APN then
+$g=1$ for odd $n$ and $g=3$ for even $n$.
+\end{theorem}
+\begin{proof}
+Neither $0$ nor $1$ belongs to the zero fiber. For $x\ne1$ write
+$v=x/(x+1)$. Then $v+1=1/(x+1)$, hence $v/(v+1)=x$, and the derivative
+vanishes exactly when $v^d=1$. This gives a bijection from the zero fiber
+to the nonidentity $d$th roots of unity. Cyclicity of $K^*$ gives $g$ roots. Translation by
+one pairs the $g-1$ inputs freely. Thus APN leaves $g=1$ or $3$, and
+$3\nmid M_n$ for odd $n$.
+
+For even $n$ choose a nonidentity cube root $u$. Then $u^2=u+1$.
+If $u^d\ne1$, it too is a nonidentity cube root, so
+$u^d+(u+1)^d=u^d+(u^d)^2=1$. This equals the derivative at zero,
+contradicting APN. Hence $u^d=1$ and $g\ne1$.
+See \decl{zero_pairs}, \decl{apn_gcd_odd}, \decl{cube_root_killed}
+and \decl{apn_gcd_even}. The equivalence with the usual at-most-two
+definition is \decl{apn_iff_card}.
+\end{proof}
+
+\clearpage
+\section{Exact integer correlations of a power row}
+Put $q=|K|$ and $\chi(x)=(-1)^{\Tr_{K/\F_2}(x)}$. Assume that $d>0$
+and $x\mapsto x^d$ permutes $K$. This includes every APN power in odd
+degree by the preceding result and \decl{power_bijective}. Let
+\[
+ W(a)=\sum_{x\in K}\chi(ax+x^d),\qquad
+ H_{c,e}(x,y)=(cx+ey)^d+x^d+y^d .
+\]
+Define $D(c,e)$ as the number of zeros of $H_{c,e}$ on the projective
+line. It is the number of $t\in K$ with $H_{c,e}(1,t)=0$, plus the
+indicator of $H_{c,e}(0,1)=0$. The extra direction is present exactly
+when $e=1$.
+
+\begin{theorem}
+For all $c,e\in K$ the following identities hold over the integers.
+\begin{align*}
+ W(0)&=0,\\
+ \sum_{a\in K} W(a)W(ca)&=q^2\,\mathbf 1_{c=1},\\
+ \sum_{a\in K} W(a)W(ca)W(ea)&=q^2\bigl(D(c,e)-1\bigr).
+\end{align*}
+For $e=1$, the last sum is a nonnegative multiple of $q^2$. For an
+odd-degree APN power, $\sum_a W(a)^3=2q^2$.
+\end{theorem}
+\begin{proof}
+The trace is onto, so $\chi$ is nontrivial. For $b,t\in K$,
+$\sum_a\chi(at+b)$ is $q\chi(b)$ if $t=0$ and zero otherwise.
+The same statement holds with $a^d$ in place of $a$ by bijectivity.
+In particular $W(0)=0$. Expanding one factor gives
+\[
+       \sum_a W(a)\chi(ax+b)=q\chi(x^d+b).
+\]
+Apply this formula after expanding $W(ca)$. The result is
+$q\sum_x\chi((c^d+1)x^d)$, giving the second identity. Expanding both
+shifted factors gives the three-point sum as
+$q\sum_{x,y}\chi(H_{c,e}(x,y))$.
+
+On each projective direction, sum over every scalar multiple, including
+the origin. Homogeneity and bijectivity give $q$ on a zero direction and
+zero on every other one. The origin has now been included $q+1$ times.
+Subtract its $q$ excess copies to obtain the third identity. If $e=1$,
+the vertical direction cancels the subtracted one. If also $c=1$ and the
+power is APN, the affine zeros are exactly $0,1$, since they solve
+$t^d+(t+1)^d=1$. This gives the cubic moment.
+\end{proof}
+
+The lemmas \decl{traceSign_ne_zero} and \decl{row_inverse} yield
+\decl{row_autocorrelation}. The chart calculation
+in \decl{slopes} and \decl{projective_sum} yields \decl{row_three}.
+The last two assertions are \decl{trace_repeated} and \decl{trace_cubic}.
+General shifted products depend on the labels, while the ordinary moments depend only on the histogram. These proofs leave
+the realizability of any particular unordered histogram undecided.
+
+\clearpage
+\section{Relative norms and restrictions}
+Let $K\subseteq L$ be finite fields of order $2^m$ and $2^{rm}$,
+respectively, with $r,m\ge1$. Put
+\[
+          E=\frac{2^{rm}-1}{2^m-1}=\sum_{i=0}^{r-1}2^{mi}.
+\]
+
+\begin{theorem}
+On $L^*$ the exponents $E\pm2^s$ give $\N_{L/K}(x)x^{\pm2^s}$.
+Use a positive representative of the exponent modulo $M_{rm}$ and set
+the value at zero to zero. For an integer offset $z$ the following hold.
+\begin{enumerate}
+\item The power $E+z$ restricts to the power $r+z$ on $K$, read with
+a positive representative modulo $M_m$. If the original power is APN,
+its restriction is APN.
+\item $E+z$ and $E+2^m z$ are APN simultaneously on $L$.
+\item If $r$ is even, $m$ is odd and $3\nmid z$, then $E+z$ cannot
+give an APN power on $L$. This includes both signs of $2^s$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The norm is $x^E$ by the product of Frobenius conjugates, as implemented
+in Mathlib. Reduction of the geometric sum gives $E\equiv r\bmod M_m$.
+Every derivative equality in a subfield is preserved by its embedding,
+so APN descends. For the second assertion, $(2^m-1)E=M_{rm}$ gives
+$2^m(E+z)\equiv E+2^m z\bmod M_{rm}$. Raising the output to $2^m$
+preserves and reflects derivative equalities. Finally $3$ divides
+$M_{rm}$ and is coprime to $M_m$ in the last case. Thus $3\mid E$,
+so $3\nmid E+z$, contradicting the even-degree gcd condition.
+\end{proof}
+
+See \decl{norm_minus_value}, \decl{norm_plus_value}, \decl{apn_norm_restrict},
+\decl{dobbertin_restrict}, \decl{norm_periodic} and \decl{even_over_odd_twists}.
+For the negative sign these arguments leave other relative degrees
+open here. For the positive sign a different argument applies in every
+relative degree at least three.
+
+\subsection{A common norm class}
+Write $q=2^m$, $E_j=(q^j-1)/(q-1)$ and $E=E_r$.
+For $b\in K^*$ put
+\[
+ S_b=\{x\in L:\N_{L/K}(x)=\N_{L/K}(x+1)=b\}.
+\]
+
+\begin{lemma}\label{slice}
+For $r\ge3$ some $b\in K^*$ satisfies
+\[
+       (q-1)|S_b|\ge E_r-1,\qquad |S_b|\ge B:=E_{r-1}+E_{r-2}+2 .
+\]
+\end{lemma}
+\begin{proof}
+The equal-norm inputs are precisely the zero fiber for exponent $E_r$.
+Since $E_r\mid q^r-1$, its size is $E_r-1$. Neither $0$ nor $1$ belongs,
+so the $q-1$ sets $S_b$ partition this fiber. A largest one satisfies
+the first inequality. The recursion $E_{j+1}=qE_j+1$ gives
+\[
+ E_r-1-(q-1)(E_{r-1}+E_{r-2})=E_{r-2}+1>0.
+\]
+Each $S_b$ is paired freely by translation by one. Both $E_{r-1}$ and
+$E_{r-2}$ are odd, so strict inequality rounds up by two. In Lean
+\decl{slice_density} counts with roots of unity, \decl{large_normSlice}
+uses parity, and \decl{common_norm} passes to the actual field norm.
+\end{proof}
+
+\clearpage
+\section{Positive twists and maps affine on norm classes}
+\begin{theorem}\label{positive}
+Let $m\ge1$ and $r\ge3$. For integers $c,s\ge0$, the exponent
+$d=cE_r+2^s$ is never APN over $L$. In fact the same $b$ from
+Lemma~\ref{slice} gives
+\[
+      \#\{x\in L:x^d+(x+1)^d=b^c\}\ge B
+      \qquad\text{for all }c,s\ge0 .
+\]
+The conclusion holds for every positive representative modulo $q^r-1$.
+\end{theorem}
+\begin{proof}
+For every $x\in S_b$, the derivative is
+\[
+       b^c\bigl(x^{2^s}+(x+1)^{2^s}\bigr)=b^c
+\]
+by additivity of Frobenius. Since $B\ge q+4\ge6$, this contradicts
+the APN bound. Positive representatives agree at zero and on $L^*$.
+See \decl{positive_mod_large_fiber}, \decl{positive_mod_not_apn} and
+\decl{norm_plus_not_apn}. Taking $c=1$ gives the positive norm twist.
+\end{proof}
+
+\begin{corollary}
+Under the same degree hypotheses, for each $z\in K$ choose an additive map $A_z\colon L\to L$ and
+$v_z\in L$. Put $F(x)=A_{\N(x)}(x)+v_{\N(x)}$. For every $a\ne0$
+the derivative in direction $a$ has a fiber of size at least $B$.
+\end{corollary}
+\begin{proof}
+For $x\in S_b$ the inputs $ax$ and $ax+a$ both have norm
+$z=\N(a)b$. Their output sum is $A_z(a)$ since the translations
+cancel in characteristic two. Scaling preserves the size of $S_b$.
+Thus the inputs can be chosen before the additive maps and translations.
+The formal statements are \decl{affineByNorm_collision} and
+\decl{affineByNorm_all_directions}.
+\end{proof}
+
+
+\subsection{Scope of verification}\label{audit}
+The project pins the dependency revisions in \decl{lake-manifest.json}.
+From this directory run \mbox{\decl{lake build}} and
+\mbox{\decl{python3 -B verify.py --live}}. The live check compares the dependency reports for every
+listed declaration with \decl{axioms.txt}. Only \decl{propext},
+\decl{Classical.choice} and \decl{Quot.sound} occur.
+
+The independent Python checks include 406 normalizer cosets on one to
+three pairs and a separate test of 594 cosets of 28 transitive signed
+groups on up to six pairs. The latter includes 15 thin normalizing cosets.
+The verifier also checks 168,868 choices of active kernel, sign and fixed
+set and 885,192 unit multiplier and mask pairs.
+
+Finite-field checks cover 502 powers, 33,188 indexed three-point products
+and 654 positive norm twists. The 17 norm examples supply simultaneous
+collision witnesses tested in all 22,311 nonzero directions for a chosen
+family of affine pieces. The ranges and records appear in
+\decl{README.md} and \decl{checks.csv}. These tests are separate from
+the Lean proofs. The general classification of APN powers remains open.
+\end{document}

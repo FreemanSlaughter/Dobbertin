@@ -1,0 +1,187 @@
+\section{A covering condition from the single exceptional entry}
+\label{sec:cover}
+
+An outlier imposes a condition on the abundance of low weight pairs.
+The two signed counts in each small bin play no role here.
+Keep the hypotheses and notation of Lemma~\ref{phase}. Write $G=\mathbb Z/M\mathbb Z$,
+$P(h)=w(eh)+w(jh)$ and
+\[
+ B_u=\{h\in G:w(h)\le u\},\qquad
+ E_i=\{h\in G\setminus\{0\}:P(h)=k+i\}\quad(i\ge1).
+\]
+Sums of sets are taken in $G$. In particular $B_u+B_v\subseteq B_{u+v}$
+by cyclic carrying. Put
+\[
+ L=\operatorname{ord}_2((T^2-1)(T^2-9)),\qquad R=L-3.
+\]
+The four factors are $n-5,n-3,n-1,n+1$, in some order up to sign.
+Two have valuation one and a third has valuation two. Thus
+$L=4+\max_{a\in\{-5,-3,-1,1\}}\operatorname{ord}_2(n+a)$ and
+$7\le L\le k$. For the last inequality check $n=17$ directly and use
+$4+\log_2(n+1)\le(n-1)/2$ for $n\ge19$.
+
+\begin{theorem}\label{thm:cover}
+For a realization the following sets must together cover $G$.
+Except for the isolated set $E_{R-1}$, each layer index is in $[1,R-2]$.
+\begin{align*}
+ &E_{R-1},\quad B_{L+2},\\
+ &E_i+B_{L+1-i} &&(i\le R-2),\\
+ &E_i+E_m+B_{L-1-i-m} &&(i+m\le R),\\
+ &E_i+E_m+E_p+B_{L-2-i-m-p} &&(i+m+p\le R),\\
+ &E_i+E_m+E_p+E_v &&(i+m+p+v\le R).
+\end{align*}
+Consequently for $N=\sum_{1\le i\le R-2}|E_i|$ one has
+\[
+ N\ge (24^{1/4}-o(1))\,2^{n/4},\qquad
+ \max_{1\le i\le R-2}\frac{\log_2(1+|E_i|)}{i}
+ \ \ge\ \frac{n-O((\log n)^2)}{R}.
+\]
+In particular for $n\equiv 7,9,11,13\pmod {16}$ the only layers needed
+are $E_1,E_2,E_3$. If $|E_2|\le 2^{(1/2-\epsilon)n}$
+for a fixed $\epsilon>0$, the first
+lower bound holds with $|E_1|$ in place of $N$ along these degrees.
+\end{theorem}
+
+\begin{proof}
+Relabel the entries by $x=a^e$ and denote the relabeled row by $t(x)$.
+Use the integer lift $b(x)\in\{0,1\}$ of $\Tr(x)$. For $x\ne0$ the two polynomials for the two parity classes give
+\[
+ f_b(t):=t^4-(4+6b)t^2+9b-4(1-b)t(t^2-4)
+       =(T^2-1)(T^2-9)\,\mathbf1_{x=1}.
+\]
+The two polynomials are $t(t^2-4)(t-4)$ for even entries and
+$(t^2-1)(t^2-9)$ for odd entries.
+For functions of $x$ use the coefficients of $[x]^h$, with products
+computed by cyclic convolution. Modulo $2^{L+1}$ the right side has
+a nonzero coefficient in every frequency, since each coefficient is
+$(T^2-1)(T^2-9)/M$.
+
+By the Gauss sum calculation, the coefficient of $t$ at $h\ne0$
+has valuation $P(h)-k$, and the constant coefficient has valuation
+$k+1>L$. The coefficient of $b=(1-\chi)/2$ at $h\ne0$ has valuation
+$w(h)-1$, and its constant coefficient is $2^{n-1}/M$.
+The extra root $4$ on the even branch gives the congruences
+\[
+ f'_b(z)\equiv16\pmod{32},\quad
+ f''_b(z)/2\equiv4\pmod8,\quad
+ f'''_b(z)/6\equiv0\pmod4\qquad(z\equiv b\bmod2).
+\]
+Indeed the first derivative on the odd branch is $4z(z^2-5)$.
+At $z=2u$ on the even branch it is
+$16(2u^3-3u^2-u+1)$. The two other congruences follow by expansion.
+Put $a=L-4=R-1\ge3$ and let $t_*$ contain only the terms of $t$
+of valuation less than $a$.
+It takes values in $\mathbb Z_2$ since doubling permutes each
+frequency band and fixes its Gauss coefficients by reindexing.
+Thus Frobenius fixes each band sum. Then
+\[
+ f_b(t)\equiv f_b(t_*)+16(t-t_*)\pmod{2^{L+1}}
+\]
+since $2a+2\ge L+1$. Thus the omitted terms can contribute only at $E_a$.
+
+Separate $t_*=Z+U$, where
+$Z=c\sum_{a=0}^{n-1}[x]^{2^a}$ for an odd $2$-adic integer $c$.
+This is the complete valuation-zero part by~\eqref{cost}.
+Every frequency of $U$ belongs to $E_i$ for $1\le i\le R-2$ and has valuation $i$.
+The values of $Z$ are in $\mathbb Z_2$ and $Z\equiv b\pmod2$.
+Expand
+\[
+ f_b(t_*)=f_b(Z)+f_b^{\prime}(Z)U
+             +(6Z^2-4-6b-12(1-b)Z)U^2+4(Z-1+b)U^3+U^4 .
+\]
+The congruences for the derivatives hold pointwise and hence in
+every frequency by inversion.
+
+We track the frequencies that can contribute modulo $2^{L+1}$.
+The first term only uses $B_{L+2}$ by the valuations for $b$ and the
+support of $Z$. In the linear term the parts involving $b$ have
+a factor four and at most two copies of $Z$, allowing a shift
+of weight at most $L-i-1+2=L+1-i$. The other shifts have weight at
+most three.
+
+In the quadratic term, distinct frequencies from $E_i,E_m$ give
+a factor two in $U^2$. Thus $i+m\le L-3$, and the shift from
+$b$ has weight at most $L-1-i-m$. The product $bZ$ has a factor $12$ in place of $6$, allowing the
+extra shift of weight one. The shifts from $Z^2$ and the constant
+are allowed since the bound is at least two.
+A repeated frequency gives $2h\in E_i$, with $2i\le L-2$ and
+a shift of weight at most $L-2i$. This belongs to the one-layer case.
+
+In the cubic term three distinct frequencies give a multinomial
+factor six and hence $i+m+p\le L-3$. A repetition can be combined
+by $h+h=2h\in E_i$. In that case $2i+m\le L-2$, also when all
+three coincide, so $i+m\le L-3$. The shift
+from $Z$ has weight one. For distinct frequencies, the shift from
+$b$ has weight at most $L-2-i-m-p$. In the repeated case the
+bound is $L-1-2i-m\le L-1-i-m$.
+Finally four distinct frequencies in $U^4$ have factor $24$.
+The patterns $(2,1,1)$ and $(3,1)$ have factors $12$ and $4$.
+Combining two copies of a repeated frequency reduces the sum of
+the layer indices by at least one. This leaves at most three
+indices with sum at most $L-3$. For $(2,2)$ the factor is six
+and the combined indices satisfy $i+m\le (L-1)/2\le L-3$.
+Four equal frequencies give just one index $i\le L/4\le L-4$.
+These cases prove the covering condition.
+
+At least one of $w(eh),w(jh)$ is at most $(k+R-1)/2$ when $h\in E_{R-1}$.
+Both multipliers permute $G$, so
+$|E_{R-1}|\le 2|B_{\lfloor(k+R-1)/2\rfloor}|=o(2^n)$,
+for instance by Chebyshev's inequality for a uniform binary word.
+Put $D=|B_{L+2}|=2^{O((\log n)^2)}$. Counting multisets gives
+\[
+ M-|E_{R-1}|\le \binom{N+3}{4}
+            +D\left(\binom{N+2}{3}+\binom{N+1}{2}+N+1\right).
+\]
+For $N=O(2^{n/4})$ the terms after the quartic are $o(2^n)$,
+proving the first bound. For the second, put
+$A=\max_{1\le i\le R-2}(1+|E_i|)^{1/i}$. Each remaining sumset in the
+theorem has size at most $DA^R$ and there are at most $5R^4$ of
+them. Take logarithms. In the indicated residue classes $L=7$ and
+$R=4$. The only four-layer term uses $E_1$ four times. When
+$|E_1|=O(2^{n/4})$ and the stated bound on $E_2$ holds, each
+other term is $o(2^n)$ by its sum of indices.
+\end{proof}
+
+\paragraph{A second cover from one binary digit.}
+Put $a=L-4$. Independently of the quartic cover, a realization forces
+\[
+ G=\bigcup_{\substack{m_1,\ldots,m_a\ge0\\
+                 \sum_{i=1}^a 2^i m_i\le 2^a}}
+ \left(B_{2^a-\sum_i 2^i m_i}+\sum_{i=1}^a m_i E_i\right).
+\]
+Here $m_i E_i$ denotes a sum of $m_i$ copies of $E_i$, with the empty
+sum equal to $\{0\}$. Indeed there is an odd $r\in\{-3,-1,1,3\}$
+with $T-r$ divisible by exactly $2^a$. For integers in $[-3,3]$
+the binary digits in positions $a$ and $2$, counting from zero,
+are identical, using residues modulo $2^{a+1}$ for negative integers.
+At $T$ they differ. Their sum in $\mathbb F_2$ therefore isolates $x=1$.
+
+Write $t=Z+\sum_{i=1}^a 2^i U_i\pmod{2^{a+1}}$ with $U_i$ supported
+in frequency on $E_i$. Each function has values in $\mathbb Z_2$
+since the coefficients are unchanged by doubling and are $2$-adic
+integers. Modulo two the coefficients of $Y^{2^a}$ and $Y^4$ in
+\[
+ (1+Y)^Z\prod_{i=1}^a (1+Y^{2^i})^{U_i}
+\]
+are the two required digits. This follows by factoring $(1+Y)^u$
+according to the binary digits of $u$, first for nonnegative integers
+and then by continuity of each binomial polynomial on $\mathbb Z_2$.
+For any $m$, $\binom{U_i}{m}$ has frequencies among sums of at most
+$m$ members of $E_i$. Indeed this is a polynomial over $\mathbb Q_2$,
+and all its coefficients in the frequency expansion are integral
+by inversion from its integral values. The same argument for $Z$
+gives shifts of weight at most the binomial index.
+The two coefficients therefore use only the stated union, which
+must contain all frequencies of the singleton.
+
+For $L=7$ set $u=|E_1|/2^{n/4}$ and $v=|E_2|/2^{n/2}$. Then
+\[
+             \frac{u^4}{24}+\frac{u^2v}{2}+\frac{v^2}{2}
+               \ \ge\ 1-o(1).
+\]
+To see this, one may assume $u,v$ bounded since otherwise the bound
+is immediate. The term $E_3$ alone contributes $o(2^n)$ as before,
+as do all terms with $m_1+2m_2<4$ and $m_3=0$.
+The three remaining sumsets have total size at most
+$\binom{|E_1|+3}{4}+\binom{|E_1|+1}{2}|E_2|+\binom{|E_2|+1}{2}$.
+Divide by $2^n$.

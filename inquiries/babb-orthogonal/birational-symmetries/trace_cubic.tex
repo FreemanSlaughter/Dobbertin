@@ -1,0 +1,156 @@
+\section{Binary matrix traces for the cubic extension}\label{sec:trace}
+
+\begin{proposition}\label{automata}
+In relative degree three the negative twist fails APN for $s=2$
+when $m\ge12$ is odd, and for $s=(m+1)/2$ when $m\ge33$ is odd.
+\end{proposition}
+
+\begin{proof}
+Work over $\F_2[X,Y]$ and put $t=X^2+X$. Take the cubic
+$P(Z)=\sum_{i=0}^3 p_iZ^i$ with
+\begin{align*}
+p_0&=t(Y^2+Y+1)^2,\qquad p_3=t(t+1)^3,\\
+p_1&=X^7+X^6+X+(X^6+X^5+X^3+X)Y^2+Y^4,\\
+p_2&=X^8+X^7+X^3+X^2+X+(X^6+X^5+X^4+X^3)Y^2+Y^4.
+\end{align*}
+At $X=x\in K\setminus\{0,1\}$, $Y=x^{2^s}$, these coefficients
+satisfy \eqref{lin} for $S=x$, $T=x+1$. Indeed
+$p_0(t+1)^3=p_3(Y^2+Y+1)^2$, and for $\epsilon=0,1$ expansion gives
+\[
+ \sum_{i=0}^3 p_i
+ \big((Y+1+\epsilon)^2(X+\epsilon)^i+
+ (X+1+\epsilon)^3(X+\epsilon)^{3-i}\big)=0 .
+\]
+The factors $x^2+x+1$ are nonzero by oddness of $m$. These three
+formal identities are also checked in \texttt{transfer.py}.
+
+Let $\Delta=p_1p_2+p_0p_3$, $H=p_3\Delta$ and
+\[
+ M(X,Y)=
+ \begin{pmatrix}0&\Delta\\p_3^2&p_2^2+p_1p_3\end{pmatrix},
+ \qquad
+ J_m(x)=\operatorname{tr}\left(\prod_{i=0}^{m-1}
+                  M(x,x^{2^s})^{[2^i]}\right).
+\]
+The bracket is an entrywise power and the factors are ordered by
+increasing $i$. At $H\ne0$ the cubic is separable, since its discriminant
+is $\Delta^2$. Squaring on $K[Z]/P$ modulo constants acts in the
+basis $Z,Z^2$ by squaring the coefficient column and applying
+$M/p_3^2$, by reduction of $Z^4$. The scalar denominators in the
+$m$ iterates multiply to one. Over the algebraic closure the linear
+$q$-power operator extended from $K$ permutes the three factors
+according to the roots. On the quotient its trace is the number of
+fixed roots minus one in characteristic two. This is one exactly
+for an irreducible cubic.
+
+\paragraph{The two test polynomials.}
+In the fixed case set $k=m$, $Q=2^k$, and use
+$A(X,Z)=X+X^5+X^7+X^9+X^{11}+X^{17}+X^{19}+X^{21}$.
+In the half case set $k=(m-1)/2$, $Q=2^k$ and define
+$A(X,Z)=\sum_{j=0}^8 X^{2j+1}D_{a_j}(Z)$, where $D_a$ has the
+binary digits of $a$ as coefficients, low bit first, and
+\[
+  (a_0,\ldots,a_8)=(81225,21597,11775,3572,566,74,58,6,1).
+\]
+We prove the exact characteristic-two identity
+\begin{equation}\label{weightsum}
+     \sum_{x\in K^*} A(x,x^Q) H(x,x^{2^s}) J_m(x)=1 .
+\end{equation}
+This forces a term with $H\ne0$, which also excludes $x=1$.
+The preceding trace test and Lemma~\ref{split} then suffice.
+
+\paragraph{Reduction to a transfer matrix.}
+In the fixed case put $T(X,Z)=M(X,X^4)$ and
+$E(X,Z)=H(X,X^4)A(X,Z)$, a scalar. Only $X$ occurs.
+In the half case write $z=x^Q$. Then $z^{2Q}=x$,
+$x^{2^s}=z^2$. The first $k$ factors in $J_m$ are the successive
+squares starting at $M(x,z^2)$ and the next $k$ start at $M(z,x)$.
+The last factor squares to $M(x,z^2)$. Set
+\[
+ T(X,Z)=M(X,Z^2)\otimes M(Z,X),\qquad
+ E(X,Z)=M(X,Z^2)\big(H(X,Z^2)A(X,Z)\big)^2 .
+\]
+Write $T_k=\prod_{i=0}^{k-1}T^{[2^i]}$. Its two tensor indices
+are in $\{0,1\}$. The summand in \eqref{weightsum} is now
+$\sum_{i,j,l}(T_k)_{ij,jl}\sqrt{E_{li}}$ at $(x,z)$.
+In the fixed case it is $\sum_i(T_k)_{ii}E$.
+We have the following degree bounds in the two variables, by expansion.
+\[
+\begin{array}{c|cc|cc}
+ &\deg_X T&\deg_Z T&\deg_X E&\deg_Z E\\
+\midrule
+ \text{fixed}&32&0&64&0\\
+ \text{half}&24&32&96&128
+\end{array}
+\]
+
+For an entry $T_{\alpha,\beta}$ and a monomial $X^u Z^v$ in it,
+draw the edge
+\[
+ (\alpha,a,b)\longrightarrow
+       (\beta,(a+u)/2,(b+v)/2)
+\]
+whenever both new carries are integers. The carries are nonnegative.
+Writing $d,e$ for the two degree bounds of $T$, the states
+$0\le a\le d,\ 0\le b\le e$ are closed under transitions.
+Let $N$ be their adjacency matrix modulo two, with initial states
+indexing rows. A path of length $k$ ending in carries $a',b'$ reads
+one product term with exponents
+$I=Qa'-a,\ J=Qb'-b$. Conversely those total exponents force
+integrality at every step by reduction modulo $2,4,\ldots,Q$.
+
+In the fixed case each term $X^r$ of $E$ uses starts and ends of
+the same matrix index, with $a=a'+r$ and $b=b'=0$. Indeed summation
+over $K^*$ in characteristic two selects precisely exponents
+$I+r$ divisible by $Q-1$. Then $a'=(I+r)/(Q-1)$ lies between
+zero and $32$ since $I\le32(Q-1)$ and $r<Q-1$.
+
+In the half case for $X^rZ^s$ in $E_{li}$ use starts $ij$ and ends
+$jl$, with
+\begin{equation}\label{boundary}
+      a=(b'+r)/2,\qquad b=a'+s/2 .
+\end{equation}
+Here $s$ is a local exponent, always even. To verify the rule, square
+the summand before summing, which preserves the binary test for
+exponents. The required divisibility is
+\[
+         2(I+QJ)+r+Qs=b'(2Q^2-1).
+\]
+Since $I\le24(Q-1)$ and $J\le32(Q-1)$, and $Q\ge2^{16}$, any such
+$b'$ is between zero and $32$. The equation forces $r+b'$ even and
+$a'=(I+(r+b')/2)/Q$ integral with $0\le a'\le24$. It then gives
+$Qb'=J+a'+s/2$. This proves uniqueness and sufficiency of the
+boundary carries in \eqref{boundary}.
+
+\paragraph{Finite linear algebra certificate.}
+The starts above have both carries at most $96$. After seven steps
+every path is in the closed state set, by iterating the inequality
+$a_{\rm new}\le(a+d)/2$ and its companion for $b$. Let $L$ be the
+seven-step matrix from these possible starting states into the closed
+set. Let $D$ have rows indexed by final states and columns by starts,
+adding one for each allowed boundary monomial. By the preceding
+rules the left hand side of \eqref{weightsum} is
+$\operatorname{tr}(DLN^{k-7})$. All matrices have entries in $\F_2$.
+
+The following are finite statements checked by
+\texttt{identity} in \texttt{transfer.py}. Use the first independent
+rows $V$ of $N^u$ in lexicographic state order, and let $U$ express
+all its rows in that basis. The script verifies $UV=N^u$ and
+$VN=CV$, with $C$ given by the corresponding rows of $NU$.
+\[
+\begin{array}{c|rrrr}
+ &\dim N &u& d_0=\text{number of rows of }V&
+  \#\{0\le i\le d_0:\operatorname{tr}(VDLUC^i)=1\}\\
+\midrule
+\text{fixed}&66&5&14&15\\
+\text{half}&3300&9&326&327
+\end{array}
+\]
+To avoid dense rectangular matrices the code adds the columns of $V$
+according to $D$ and forms the required rows of $LU$ by recursion.
+The trace of $VDLUC^i$ equals the required trace at $k=7+u+i$ by
+cyclic interchange. Its first differences obey the homogeneous
+recurrence of degree $d_0$ given by the characteristic polynomial
+of $C$, by Cayley--Hamilton. The first $d_0$ differences vanish,
+so \eqref{weightsum} holds at every stated degree.
+\end{proof}

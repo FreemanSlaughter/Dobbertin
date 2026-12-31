@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,titlesec}
+\definecolor{ink}{HTML}{163353}
+\definecolor{teal}{HTML}{006961}
+\usepackage[colorlinks,allcolors=teal,pdftitle={Signed secants in higher fractional orders}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{ink}FINITE FIELDS \quad / \quad APN POWER FUNCTIONS}
+\fancyhead[R]{\small\color{teal}Research draft}
+\fancyfoot[L]{\small\color{ink}Signed secants in higher fractional orders}
+\fancyfoot[R]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\titleformat{\section}{\color{ink}\Large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\color{teal}\large\bfseries}{\thesubsection}{0.6em}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fr}{\operatorname{Fr}}
+\newcommand{\Pic}{\operatorname{Pic}}
+
+\newcommand{\GL}{\mathrm{GL}}\newcommand{\PGL}{\mathrm{PGL}}\newcommand{\Fix}{\operatorname{Fix}}\newcommand{\one}{\mathbf{1}}
+\begin{document}
+{\huge\bfseries\color{ink}Signed secants in higher fractional orders\par}
+\vspace{5pt}
+{\large\color{teal}Cubic differences, primitive actions and the standard templates\par}
+\vspace{6pt}
+{\small Orthogonal inquiries \quad / \quad based on revision \texttt{32ce757}\par}
+
+We give a test on a permutation group for the existence of a signed lift
+with the two allowed fixed point counts. We apply local double transitivity to
+a family of cubic differences with both coefficients odd and greater than
+one. For the standard templates the base degrees alone hide distinctions.
+The two-row Welch map and four-row Niho map both have nine
+unordered sheets, but their geometric flip kernels have different ranks.
+A degeneration to the diagonal rules out doubly transitive thin
+actions on at least four letters whenever the first fractional digit
+of the ratio after its constant term is nonzero. A general
+classification of higher orders remains open.
+
+\section{An exact test on the projected group}
+A letter $i$ in a set $I$ of size $N$ carries two sheets $(i,s)$,
+$s\in\F_2$. Write a signed permutation as $(p,v)$ sending $(i,s)$ to
+$(pi,s+v_i)$. Suppose $G$ is transitive on the sheets, with projection
+$P\le S_I$ and kernel $W\le\F_2^I$. Let $\sigma$ be a signed permutation
+normalizing $G$, of projection $h$. Call the coset thin when each member
+fixes zero or two sheets. As the mean fixed count is one by transitivity,
+the frequencies must be equal.
+
+For clarity, the identity in \cite{periods} follows by counting
+eligible ordered pairs of sheets (different letters). A permutation fixing
+$f$ sheets fixes $f(f-2)$ such pairs, since it commutes with reversal.
+On a $G$-orbit of pairs fixed setwise by $\sigma$, for each pair $x$ exactly
+its stabilizer size many $g$ satisfy $g\sigma x=x$. On other orbits the
+count is zero. Hence $|G|^{-1}\sum_{g\in G}f(g\sigma)(f(g\sigma)-2)$
+counts invariant orbits.
+
+\begin{theorem}[Classification by data on letters]\label{T:base}
+Let $P$ be primitive on $N>1$ letters and let $h$ normalize $P$.
+Replace $h$ in its left coset to fix a chosen letter $o$. A thin transitive lift
+exists if and only if at least one of the following three tests
+succeeds. Each test that succeeds gives a lift. To classify
+a given $P$ alone one runs them on the cosets of its permutation normalizer.
+\begin{enumerate}
+\item Every $t\in Ph$ has one fixed letter. This works for every
+transitive lift which $h$ lifts to normalize, and in particular for the
+full flip kernel. It is the only possibility for nondiagonal $W$.
+\item There is exactly one $h$-invariant nondiagonal orbital $R$ of
+$P$ on ordered letter pairs, and the following binary system is consistent.
+Find $s_{ij}$ on $R$ and vectors $v(p)$ for generators of $P$, and $v(h)$, with
+\[
+ s_{pi,pj}+s_{ij}=v(p)_i+v(p)_j,\qquad
+ s_{hi,hj}+s_{ij}=1+v(h)_i+v(h)_j.
+\]
+This is the remaining test for $W=\langle\one\rangle$.
+\item For $W=0$ use $H=P_o$, choose $r_i\in P$ with $r_io=i$,
+$r_o=1$, and take any nonzero homomorphism $\chi:H\to\F_2$ fixed
+by conjugation by $h$. For some constant $c\in\F_2$, for every $p\in P$
+the list
+\[
+       c+\chi(r_i^{-1}ph r_i h^{-1})\qquad (i\in\Fix(ph))
+\]
+must have at most one zero. Existence of such $(\chi,c)$ is the test.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $W\ne0$, all its coordinate maps are onto by transitivity.
+For a projected coset element fixing $m$ letters, averaging the number
+of fixed sheets over its lifts gives $m$. Thus $m\le2$. The averages
+of $m$ and $m(m-1)$ are one and the number of preserved nondiagonal
+orbitals, respectively. As $m(m-1)\le m$, either $m=1$ always or
+$m\in\{0,2\}$ always and exactly one such orbital is preserved.
+These are the kernel alternatives of \cite{orbitals}. If two letters
+are fixed and their coordinate characters on $W$ differ, the two
+nonzero characters are independent. One can cancel both local flips.
+Equality of characters is an invariant equivalence relation, hence for
+primitive $P$ a coincident pair forces $W=\langle\one\rangle$.
+This proves the first assertion, including sufficiency by taking the full
+wreath lift.
+
+In the second case, the pointwise letter stabilizer in $G$ of
+$(i,j)\in R$ induces only simultaneous flips. Otherwise, after adjusting
+$\sigma$ by $G$ to fix these two letters, both local flips could be
+cancelled. Transport the label sum zero at a chosen edge along $G$.
+Its transported values $s_{ij}$ are well defined, and $\sigma$ must
+send the transported relation to its opposite or there would be a
+preserved orbit. This gives the displayed system. Conversely the graph
+of $R$ is connected by primitivity. Take all signed lifts of $P$
+preserving the edge colors after adding the two endpoint labels.
+This is a group projecting onto $P$ with kernel exactly the constant
+vectors by connectivity. A color-reversing lift of $h$ normalizes this
+group. Any two fixed letters of an element of $Ph$ form a pair in $R$
+since its orbital is preserved. Color reversal prevents fixing a sheet
+at both. This proves sufficiency.
+
+For zero kernel the action is identified with the $P$-action on
+$P/\ker\chi$ by using a sheet over $o$ and its stabilizer. The character is
+nonzero by sheet transitivity. A normalizing lift of $h$ must preserve its
+kernel and can send the chosen sheet to either sheet above $o$. Conversely
+conjugation by $h$ on representatives of the cosets defines such a lift,
+optionally followed by global reversal. Transporting the reference sheet
+by $r_i$ now gives exactly the stated local signs. This proves the test.
+\end{proof}
+
+For arbitrary transitive $P$ one can test a specified $G,\sigma$ with
+no primitivity assumption. For each invariant nondiagonal base orbital fix a pair
+$i,j$ on it, adjust $\sigma$ on the left to fix the letters, and test
+whether its two signs lie in the flip image of $G_{i,j}$. Thinness
+means every such membership test fails. Indeed membership is precisely
+the ability to cancel both signs, and one representative suffices by
+conjugation. Even with $W$ specified the signs can matter.
+
+\begin{corollary}[Alternating obstruction and small degrees]\label{C:alt}
+For $P\ge A_N$ and $N\ge5$ no thin lift exists, even with zero kernel.
+In the smaller degrees the following list is exhaustive under transitivity
+and $P\ge A_N$.
+\begin{itemize}
+\item $N=4$. Only $P=A_4$, $W=\langle\one\rangle$ and $h$ odd
+can work. Thinness then means that above each transposition the two
+fixed letters have opposite signs.
+\item $N=3$. For $P=A_3$ one needs $W\ne0$ and $h$ odd, which
+suffice for a normalizing lift. For $P=S_3$ only zero kernel works,
+with the coset given by global reversal times $G$.
+\item $N=2$. Only the diagonal kernel can work. Adjust the lift to
+fix the two letters. Its signs must differ, and this condition suffices.
+For $N=1$ transitivity forces the full flip and the law holds.
+\end{itemize}
+\end{corollary}
+\begin{proof}
+For nonzero kernel, $Ph$ cannot contain an element fixing at least three
+letters. This excludes the identity and, from degree five, transpositions.
+For $N=4$ two fixed letters force the diagonal kernel as above.
+For $N=2$ the full kernel allows both signs to be cancelled. The
+diagonal example is the group generated by the plain interchange of
+letters and global reversal, with shift a flip of just one letter.
+For $N=3$ the odd coset of $A_3$ fixes one letter throughout.
+
+For zero kernel the letter stabilizer must have an index-two subgroup.
+For $A_N$ with $N\ge3$ this is impossible since the stabilizer is generated
+by three-cycles or trivial. Likewise it is impossible for $S_2$.
+For $S_N$, $N\ge3$, the only character is parity. With suitable labels
+the lift is thus the permutation with uniform sign equal to parity
+(use the even permutations as transports). After removing a lift in $G$
+the shift has trivial projection. Its commutators with $G$ lie in the
+zero kernel, so it is a constant flip. Only global reversal can work.
+Odd permutations then fix both sheets of each fixed letter, so the
+transposition excludes every $N\ge4$ and the test passes at three.
+
+To realize the remaining four-letter case use the eight nonzero vectors
+of $\F_3^2$, paired by negation. Take $\mathrm{SL}_2(3)$ and a determinant
+$-1$ shift. The projective image has order twelve on four lines, hence
+is $A_4$. Two independent fixed vectors would force determinant one.
+The split lift $A_4\times\langle\one\rangle$ with plain odd shift fails,
+illustrating why the two groups $P,W$ alone do not determine the answer.
+\end{proof}
+
+\subsection{How far the group classification goes}
+Jones's cycle theorem \cite{jones} now excludes a primitive projected
+group containing a single nontrivial cycle with at least three fixed
+letters. For the first test of Theorem~\ref{T:base}, $A=\langle P,h\rangle$
+is primitive with normal transitive $P$, cyclic quotient, and the diagonal
+as its only common orbital with $P$. Thus when $A$ is almost simple,
+Guralnick--M\"uller--Saxl \cite[Theorem 1.5]{gms} applies with their
+$B=A$, $G=P$. In particular the socle is of Lie type. For socle
+$\mathrm{PSL}_2(2^a)$ the alternatives there are specified subfield
+stabilizers or, for odd $a>1$, a dihedral stabilizer of order $2(2^a+1)$
+in the socle. The latter is the nonsplit pair action occurring below.
+No genus-zero hypothesis on the high-dimensional secant cover follows
+from this reduction.
+
+For affine $P=V\rtimes L$ with $V$ elementary abelian and $L$ irreducible,
+the translations are the unique minimal normal subgroup. Indeed a normal
+subgroup disjoint from them centralizes them and so consists of
+translations itself. Hence $h$ fixing zero is linear, and the first
+test is precisely $\det(1-lh)\ne0$ for every $l\in L$. This gives, for
+example, the dihedral group of degree an odd prime $p\ge5$ with
+$L=\{\pm1\}$ and $h$ multiplication by any other nonzero scalar.
+There is no restriction here to characteristic two. Conversely
+$\mathrm{AGL}_d(2)$ in its natural action for $d\ge2$ is triply
+transitive, as is $\mathrm{P\Gamma L}_2(2^r)$ on the projective line.
+In degree at least four any triply transitive action fails all three
+tests. For the second, sum the signs around an ordered triple to get
+a constant which the shift would change. For the third, the kernel of
+the nonzero point character is transitive on the other letters by
+primitivity of the point stabilizer there (its image is nontrivial by
+double transitivity there). Thus every two-letter stabilizer induces
+both signs at either endpoint. Independence would rule out thinness.
+Otherwise one obtains exactly the same transported edge colors as
+in the second test, an impossibility.
+
+There is a sharper conclusion for doubly transitive \emph{secant}
+actions on $N\ge4$ letters. By the conference matrix theorem of
+\cite{orbitals} (whose proof for $N\ge4$ uses no nonstandard
+hypothesis), thinness implies a symmetric sign matrix $S$ with
+$S_{ii}=0$, $S^2=(N-1)I$ and $N\equiv2\bmod4$, preserved up to
+switching by $P$ and negated up to switching by $h$. The triple
+products $S_{ij}S_{jk}S_{ki}$ define a two-graph since their product
+on four triples of a four-set is one. Each pair belongs to exactly
+$(N-2)/2$ negative triples by orthogonality. Taylor's classification
+\cite{taylor,kuijken} forces the Paley two-graph. Indeed in the
+Hermitian and Ree cases $(N,a)=(q^3+1,(q-1)(q^2+1)/2)$, where $a$
+is the negative triple count per pair up to complementation, and
+$2a\ne N-2$. The symplectic and sporadic sizes are divisible by
+four, as are the orthogonal sizes $2^{2m-1}\pm2^{m-1}$ for $m\ge3$.
+At $m=2$ the nontrivial orthogonal example is Paley of size ten.
+Thus $N=q+1$, $q\equiv1\bmod4$ an odd prime power, and $P$ preserves
+the determinant two-graph on $\mathbb P^1(\F_q)$. Conversely at the
+abstract signed level any such doubly transitive $P$ normalized by a
+complementing $h$ admits the diagonal lift. Two matrices giving the
+same triple products differ by switching, as is seen by making one
+row positive. Apply the second test. This does not realize the lift
+as a secant cover.
+
+For an imprimitive projected action let $K$ be the field of the
+generic target over $\overline{\F}_2$, $E$ the field of one unordered
+secant and $L$ its normal closure. Then $P=\operatorname{Gal}(L/K)$,
+$E=L^{P_i}$ and blocks through $i$ correspond exactly to
+$P_i\le B\le P$ via $B i$. Indeed a block stabilizer is transitive on
+the block, and translates of $Bi$ are equal or disjoint. Proper
+nontrivial blocks give precisely $K\subsetneq L^B\subsetneq E$.
+Taking models gives a factorization by dominant rational maps. Only
+in a rational one-variable presentation does L\"uroth automatically
+give a composition of rational functions.
+\input{cubic}
+\input{standard}
+\input{nine}
+\input{samples}
+\input{tangent}
+\begin{thebibliography}{12}
+\bibitem{periods} F. Slaughter, \emph{Periods of secant components},
+\texttt{periods/}, especially \texttt{cyclic.tex}, \texttt{torus.tex} and \texttt{cosets.tex}.
+\bibitem{orbitals} F. Slaughter, \emph{Symmetry of the secant test},
+\texttt{orbitals/coset.tex} and \texttt{orbitals/density-test.tex}.
+\bibitem{goldratio} F. Slaughter, \emph{Scaling Gold ratios by spectral duality},
+\texttt{gold-duality/selfdual.tex}.
+\bibitem{templates} F. Slaughter, \emph{Fractional Frobenius exponents},
+\texttt{templates/}, including the fixed point estimate and standard table.
+\bibitem{neighbors} F. Slaughter, \emph{A shared fractional shift},
+\texttt{neighbors/powers.tex}.
+\bibitem{blocks} F. Slaughter, \emph{Two moving blocks}, \texttt{blocks/}.
+\bibitem{jones} G. A. Jones, \href{https://arxiv.org/abs/1209.5169}{Primitive
+permutation groups containing a cycle}, Corollary 1.3.
+\bibitem{gms} R. Guralnick, P. M\"uller and J. Saxl,
+\href{https://arxiv.org/abs/math/0201069}{The rational function analogue of a
+question of Schur and exceptionality of permutation representations}.
+\bibitem{taylor} D. E. Taylor,
+\href{https://www.sciencedirect.com/science/article/pii/009731659290056Z}{Two-graphs
+and doubly transitive groups}, J. Combin. Theory A (1992).
+\bibitem{kuijken} E. Kuijken,
+\href{https://backoffice.biblio.ugent.be/download/521831/1874873}{A Study
+of Incidence Structures and Codes related to Regular Two-Graphs},
+\S1.9.3 (parameter list).
+\end{thebibliography}
+\end{document}

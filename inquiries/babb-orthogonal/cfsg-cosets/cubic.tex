@@ -1,0 +1,192 @@
+\section{Cubic differences with two odd coefficients}
+Let $k=\overline{\F}_2$, $\theta=2^{1/\ell}$ and $D$ denote the shift
+of lists $z_{i+\ell}=z_i^2$. Use the conventions of \cite{templates}.
+For denominator one the image torus is a graph. On a generic secant
+divide each input coordinate by the sum of the two inputs in that row,
+and divide the output sums by the corresponding monomials in these sums.
+The two lists then differ by $\one$ and the remaining parameters are the
+derivative values in direction $\one$. This invertible change adds only
+independent transcendental parameters to the normalized target field.
+It commutes with $D$. Thus we can calculate geometric monodromy on the
+normalized derivative, with reversal given by adding $\one$. By
+\cite{periods}, a shift-stable component of $U_3$ exists precisely when
+the resulting shift coset is not thin.
+
+\begin{theorem}\label{T:cubic}
+Let $\ell=3$, $u\ge2$ with $3\nmid u$, $a\ge5$ with $a\equiv1\bmod4$,
+and $b\ge3$ odd with $\gcd(a-1,b)=1$. The formula
+\[
+                 P(T)=a-bT^u,\qquad Q(T)=1
+\]
+has a shift-stable component of $U_3$. In particular this holds for
+$5-3T^u$ throughout the indicated range. The proof allows $a,b$ to
+have common factors.
+\end{theorem}
+The sign changes the pole analysis compared with the positive
+two-block theorem of \cite{blocks}. We use the following local version
+of the signed obstruction, recording the imprimitive case as well.
+It is the mechanism in \cite{neighbors}.
+
+\begin{lemma}\label{L:local}
+Suppose a subgroup of $G$ acts doubly transitively on a support of
+$m\ge3$ letters, preserves a choice of labels there, and fixes every
+sheet off the support. No normalizing shift gives a thin coset.
+\end{lemma}
+\begin{proof}
+Take all conjugates by $\langle G,\sigma\rangle$. The connected components
+of the union of the cliques on their supports give a partition.
+Each component carries a doubly transitive action by the generated
+subgroup. Indeed when two supports overlap, if neither contains the
+other, the stabilizer of a letter in the first difference is transitive
+on the remaining union using the intersection. Transitivity on the
+union is immediate. This argument also joins a new support to a
+previous union. The relation of distinct letters in one component is
+therefore a single invariant orbital (use transitivity of $G$).
+
+If its lifts form one orbit we are done. Otherwise a two-letter
+stabilizer induces a proper binary subspace invariant by swapping the
+letters, hence contained in the diagonal. Transport label sums $s_{ij}$
+as in Theorem~\ref{T:base}. On one support with the prescribed labels
+all the sums are identical, hence symmetric, and symmetry propagates.
+The triple sums $s_{ij}+s_{jt}+s_{ti}$ are independent of labels.
+For $i,j$ in this support they are constant for all other $t$ in the
+component, since for $t$ outside the support $s_{it}=s_{jt}$.
+This constancy propagates to all triples within components by the
+single orbital property. Relabeling from one reference letter in
+each component makes all $s_{ij}$ the same constant (first make the
+reference row constant, then use the triple sums). Each element of
+$G$ now flips labels uniformly on each component. The label-preserving
+subgroup of a component stabilizer is doubly transitive there. For a
+component larger than a support its generating local groups fix outside
+letters in the component pointwise on sheets. For equality of sizes the
+old and new labels on the support differ by a constant, since all pair
+sums were constant in each labeling and there are at least three
+letters. Finally transitivity on sheets supplies a uniform flip on that
+component. Thus there are two lifted orbits. Exchanging them would
+change the invariant triple sum, impossible.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{T:cubic}]
+Reorder rows by $0,u,2u$, writing $q=2^u$. The change is by a permutation
+and individual squarings, which neither change the geometric points
+nor the separable Galois action. Write
+\[
+ F(x,y)=\frac{x^a}{y^b}+\frac{(x+1)^a}{(y+1)^b},\qquad
+ (A,B,C)=(F(x,y),F(y,z),F(z,x^q)).
+\]
+The generic inputs and their translates are nonzero. The determinant
+is the product of the three first partials, generically nonzero.
+Write $p(x)=x/(x+1)$. The first critical divisor has equation
+$p(x)^{a-1}=p(y)^b$, hence is irreducible on this open and admits
+$p(x)=t^b$, $p(y)=t^{a-1}$ by coprimality. Its first value is
+\[
+                A=(1+t^{a-1})^b/(1+t^b)^{a-1}.
+\]
+This is nonconstant since a nonidentity $b$th root of unity provides
+a pole. Its image in target space is an irreducible surface, by
+which we mean the closure of the image of the whole critical divisor.
+Any two target coordinates are algebraically independent there.
+For $(A,B)$ and $(A,C)$ this follows by varying $z$. For $(B,C)$,
+a relation would confine all the curves below to a fixed curve.
+
+\paragraph{Separating the critical images.}
+With $t$ generic the parametrized curve $z\mapsto(B,C)$ is birational
+onto its image. The first function has degree $2b$, with poles $0,1$
+of order $b$ each. The second is a polynomial of degree $a$.
+A common right factor of degree $l>1$ can be taken polynomial by
+L\"uroth and the unique pole of $C$. It is separable, and $l$ divides
+the odd number $a$. If the two poles lie over the same value of that
+factor their equal multiplicities force $l$ even. If over distinct
+values, $0,1,\infty$ are all totally ramified, contradicting
+Riemann--Hurwitz. Two such curves can coincide only by a fractional
+linear change fixing infinity and permuting $0,1$. This is the identity
+or translation by one. In the identity case the pole coefficients
+of $B$ recover $y^a,(y+1)^a$. For a transcendental $y$ these determine
+$y$, since the two root-of-unity multipliers would have to be one.
+The independent polynomials $z^a,(z+1)^a$ in $C$ likewise recover
+$x^{qb},(x+1)^{qb}$ and hence $x$. The other case follows by simultaneous
+translation. In particular the curves vary, justifying the independence
+above. Over generic $A$ there are only finitely many possible $t$, so
+distinct image curves cannot contribute a common generic point.
+There are exactly two geometric critical preimages on this divisor,
+interchanged by translation.
+
+If there are $r$ distinct $t$ above generic $A$, the surface projects
+with geometric counts $2b\,r/2$ over $(A,B)$ and $a r/2$ over $(A,C)$.
+Here both functions of $z$ are separable, and we divided by the two
+translated preimages. The counts differ. The shift
+$(A,B,C)\mapsto(B,C,A^q)$ cycles the three critical images and has
+cube a Frobenius power. The other critical divisors are the shifted
+ones on geometric points. If two images agreed all would agree, forcing
+equal counts since Frobenius is bijective on geometric points.
+Thus a general point of the first image has no other critical preimages.
+
+\paragraph{No boundary branches.}
+Consider a valuation of a sheet specializing to this generic surface
+point. The three targets have finite nonzero residues different from
+one. If any input specializes to zero its predecessor must too, since
+the first summand in that row would otherwise dominate with a pole
+(including for an infinite predecessor). This propagates around the
+cycle. Then the first summand must be a unit in every row, forcing
+$a^3=b^3q$ by the positive valuations. Parity excludes it. Translation
+handles one. If an input tends to infinity the predecessor must be
+infinite too, since otherwise the row tends to zero. For all infinite
+inputs let $m_i>0$ be their pole orders, $m_3=q m_0$. In each row
+\[
+ a m_i-bm_{i+1}\ \ge\ \min(m_i,m_{i+1})
+\]
+with equality for unequal orders. Indeed after extracting the first
+summand the residual factor has linear part $1/x_i+1/x_{i+1}$ in
+reciprocals since both coefficients are odd. If $a\le b+1$ every
+ratio $m_{i+1}/m_i$ is at most one, impossible. Otherwise no ratio
+can be less than one, and each larger ratio equals $(a-1)/b$.
+Their product cannot equal the integer $q>1$ by coprimality and
+$b>1$. These arguments also exclude positive-dimensional special
+fibers meeting the open: the closure of such a fiber in the product
+of projective lines would have a boundary point by affineness, reached
+by a curve in the fiber.
+
+\paragraph{The local index.}
+Keep $B,C$ fixed at their independent generic values, over the algebraic
+closure of $k(B,C)$. At one of the two critical preimages the first
+partials of the last two rows are nonzero. With $X$ the increment
+of $x$, implicit solution for $y,z$ gives series in $X^q$ and
+\[
+ y(X)=y+\lambda X^q+O(X^{2q}),\qquad
+ \lambda=\frac{F_2(y,z)}{F_1(y,z)}
+          \frac{F_2(z,x^q)}{F_1(z,x^q)},
+\]
+where subscripts denote partials. This is nonconstant in the free
+coordinate $z$: the first ratio has a simple pole at $z=0$ and the
+second is a nonzero unit there. We evaluate these rational functions
+on the generic critical divisor before extending coefficients.
+
+Put $E=2^{v_2(a-1)}$ and $m=\min(q,E)\ge4$. With $y$ fixed the
+coefficients of $X^E,X^{E+1}$ are both nonzero and there are no
+lower positive terms. Indeed $(1+X)^a=(1+X)(1+X^E)^{(a-1)/E}$
+and the two possible cancellations would give $p(x)^{1-E}=1$ or
+$p(x)^{-E}=1$. The contributions from varying $y$ at orders $q,q+1$
+are $\lambda F_2(x,y)$ and $\lambda F_{12}(x,y)$, both nonzero
+by the critical equation (cancellation would give respectively
+$p(x)=p(y)$ or $p(y)=1$). When $E=q$ nonconstancy of $\lambda$
+prevents cancellation with the fixed-$y$ terms. Thus the first two
+positive orders are precisely $m,m+1$.
+
+For completeness let $f(X)$ be this local map. In
+$(f(X+Z)-f(X))/Z$ the constant coefficient has valuation $m$,
+that of $Z^{m-1}$ is a unit, and at degrees $0<j<m-1$ the
+valuation is at least $m-j$ since $m$ is a power of two.
+The lower edge gives valuation $m/(m-1)$ for each of the other
+$m-1$ local differences. Its denominator forces transitivity of the
+stabilizer of one local sheet on the other $m-1$. The local map itself
+has degree $m$ and is separable, so inertia acts doubly transitively.
+All other points apart from the translated center are unramified and
+give individually fixed sheets over this complete field with algebraically
+closed residue field. Indeed every generic sheet specializes in the
+product of projective lines and the boundary calculation excluded all
+missing centers. The translated cluster carries the same action.
+Consequently inertia preserves the label given by the choice of
+center on a support of $m$ letters and fixes the remaining sheets.
+Restriction gives a subgroup of the original geometric group, since
+we only extended the target field. Lemma~\ref{L:local} gives the claim.
+\end{proof}

@@ -1,0 +1,126 @@
+\section{Exact groups for the standard entries}
+Write $d=2N$ for the ordered degree on the image torus,
+$w=\dim W$. Here the group $P$ denotes the projection.
+Interchanging the two output lists gives the same answer for
+reciprocal templates on the image. The Gold and Kasami formulas and
+proofs hold for all $\ell\ge3$ and all positive indices $j$.
+We include order two for Welch as a factor of the order-four
+calculation.
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{Template}&\ell&d&|P|&w\\\midrule
+1+\theta^j&\ge3&2^j&2^{j-1}&1\\
+-1&\ge3&2^\ell&2^{\ell-1}&1\\
+1+3\sqrt2&2&18&72&8\\
+1+3\sqrt2&4&324&(72\cdot 2^8)^2&0\\
+1+\theta-\theta^2&4&18&72&9\\
+\bottomrule
+\end{array}
+\]
+For Kasami $1-\theta^j+\theta^{2j}$ put
+$g=\gcd(j,\ell)$, $t=\ell/g$, $Q=2^{j/g}$ and
+$\epsilon=(-1)^t$. Then
+\[
+ d=(Q(Q+\epsilon))^g,\quad
+ (|P|,w)=
+ \begin{cases}
+ (2^{g-1},1)& Q=2,\ t\ \text{odd},\\
+ ((Q(Q^2-1))^g,0)&\text{otherwise}.
+ \end{cases}
+\]
+In every case $|G|=2^w|P|$, and the exact numbers of coset members
+fixing $0,2$ sheets are $|G|/2,|G|/2$. The results are about the
+geometric group over algebraically closed constants. For the distribution
+one can already use \cite{templates,periods}: the specializations are
+APN for all sufficiently large prime dimensions. A stable component
+would supply regular collisions there by the fixed point estimate.
+For the first entries we can also see the distribution directly.
+
+\subsection{Translations}
+Gold gives the derivative $z_i+z_{i+j}+1$. The additive kernel of
+$1+D^j$ consists of $g$ independent cycles, each determined by one
+element of $\F_Q$, by following the $j$-step indices until they return.
+It has $2^j$ elements. Translation acts regularly on the generic fiber,
+so is the full geometric group (the source is irreducible and the map
+separable by its triangular Jacobian). Reversal is translation by
+$\one$. The shift acts on translations by $D$, whose fixed subgroup
+has size two. Thus each affine coset element has zero or two fixed
+sheets. Inversion gives the independent derivatives $1/(z_i^2+z_i)$,
+so the translations are $\F_2^\ell$ and $D$ is cyclic permutation.
+
+\subsection{Kasami via alternating dual bases}
+Reparametrize the two lists of each graph point by $1+T^j$ and
+$1+T^{3j}$, using $(1+T^j)(1-T^j+T^{2j})=1+T^{3j}$.
+This surjects on the image by the nonzero odd norm of $1+\theta^j$.
+Collect the two ordered raw parameters as a column $v_i$ of length two.
+For one of the $g$ cycles index by successive $j$-steps, so that
+$v_{i+t}=v_i^{(Q)}$ (entrywise power). Reindexing and individual
+Frobenius powers preserve geometric Galois actions. We are given
+\[
+       A_i=v_i^{\mathsf T}v_{i+1},\qquad B_i=v_i^{\mathsf T}v_{i+3}.
+\]
+The group of changes of bases has $v_i\mapsto M_i v_i$ with
+$M_{i+1}=M_i^{-\mathsf T}$ and $M_{i+t}=M_i^{(Q)}$.
+
+These changes account for the entire generic fiber. Write
+$R_i=\det(v_i,v_{i+2})$, which is nonzero for generic parameters,
+also for $t=1,2$ where the two vectors are Frobenius-related. Then
+\[
+ R_iR_{i+1}=A_i A_{i+2}+B_i A_{i+1}.
+\]
+Thus $R_{i+2}/R_i$ is determined. In the basis $v_i,v_{i+2}$
+the first coefficient of $v_{i+4}$ is this quotient, and the second
+is determined by pairing with $v_{i+1}$, using $B_{i+1}$ and $A_{i+1}$.
+For two solutions the change of basis on each pair $v_i,v_{i+2}$
+therefore agrees with the one two steps later. The pairings between
+successive bases form an invertible matrix of known entries, giving
+the inverse transpose rule. Frobenius compatibility is automatic.
+The action is free by the basis condition. All points in this finite
+orbit have nonzero entries generically since each row of each
+constant matrix is nonzero. The raw cover is generically separable
+by the odd constant terms, so these changes make its function field
+Galois. The cycles have independent choices, giving a direct product.
+
+On one cycle the matrix group $L$ is $\GL_2(Q)$ for even $t$ and
+$\{M:M^{(Q)}=M^{-\mathsf T}\}$ for odd $t$. In the latter case
+it is the product of its scalar subgroup of order $Q+1$ and a conjugate
+of $\mathrm{SL}_2(Q)$. Indeed the determinant has order dividing
+$Q+1$, so can be removed by a unique scalar of norm one. For
+determinant one the condition is $M^{(Q)}=J M J$ where $J$ swaps
+the two coordinates. Choose an invertible $C$ with $C^{(Q)}=JC$
+by taking columns $(x,x^Q)^{\mathsf T}$ from a basis of
+$\F_{Q^2}/\F_Q$. Then $C^{-1}MC$ is defined over $\F_Q$.
+In the even case the analogous scalar subgroup has order $Q-1$.
+The raw-to-image quotient forgets exactly the diagonal subgroup $H$
+of order $(Q-\epsilon)^2$, by the equations on each coordinate
+multiplier. Thus one cycle has ordered labels $H\backslash L$,
+cardinality $Q(Q+\epsilon)$, with reversal induced by $J$ on the left.
+
+Modulo scalars the group is $\PGL_2(Q)$ of order $Q(Q^2-1)$.
+For $Q\ge4$ this group is simple by simplicity of $\mathrm{PSL}_2$
+and bijective squaring. Both the action on ordered labels and the action
+on pairs modulo reversal are nontrivial, hence faithful after removing
+scalars. The same holds in the split case $Q=2$ by the regular action
+of $S_3$ and its action on three pairs. For the product the kernel on
+global pairs must act trivially on the unordered labels of each factor,
+so is trivial in all these cases. For $Q=2$ nonsplit the factor has just
+two labels and image $C_2$. Thus the product acts regularly by binary
+translations, giving the exceptional line of the formula.
+
+To see the shift directly return to the original indexing, so
+$M_{i+j}=M_i^{-\mathsf T}$, $M_{i+\ell}=M_i^{(2)}$.
+After choosing a raw reference sheet, the coset acts on diagonal
+classes of matrix lists by $M\mapsto D(M)B$ with $B$ any allowed
+matrix list. This follows by applying the shift to the constants in
+the fiber description and replacing the shifted reference by a raw
+sheet over the original target, as in \cite{periods}. If there is a
+fixed ordered label, use a representative of it as reference. Now
+$B$ is diagonal. Any other fixed class satisfies
+$M_{i+1}B_i=H_i M_i$ for diagonal $H_i$. Its pattern of zero entries
+is constant in $i$ and unchanged by inverse transpose. Thus it is
+monomial or has four nonzero entries. In the latter case the ratio
+of the product of diagonal entries to that of off-diagonal entries
+is constant along the list and fixed by squaring. It must be one,
+contradicting invertibility. The monomial classes are just identity
+and simultaneous reversal. This gives the claimed law.

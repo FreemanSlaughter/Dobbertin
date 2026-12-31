@@ -1,0 +1,247 @@
+\section{An obstruction using only triples of minimum masks}\label{minimum}
+
+Here $n=2k+1$ and $h=k+1$. When $\lambda=h$, write
+$E=\{j:\ell_j=h\}$. The multiplicative Fourier expansion gives
+a test of the first layer alone, including information about the
+positions of the masks.
+
+\begin{proposition}[Triple parity]\label{parity}
+Suppose $n\ge5$ and $\lambda=h$. If the power is APN, then for
+every $0<r<M$ with $\ell_{-r}>2h+1$, the number of unordered
+three-element subsets of $E$ summing to $-r$ modulo $M$ is even.
+\end{proposition}
+\begin{proof}
+Set $V=MW/2^h$. By Proposition~\ref{ab}, APN implies $V^3=M^2V$.
+Index its multiplicative Fourier polynomial by $j$, so that $j$
+means the monomial $[a]^{-dj}$ in \eqref{fourier}. The indices add
+under multiplication and are distinct modulo $M$. The coefficient
+of index zero is $2^{n-h}$ and every other coefficient is a unit
+times $2^{\ell_j-h}$ by Theorem~\ref{jacobi}. Compare coefficients
+at index $-r$ modulo four. The right hand side vanishes. On the
+left a triple involving index zero vanishes as well. For nonzero
+indices, a repetition $i,i,j$ contributing modulo four would give
+\[
+             \ell_{-r}=\ell_{2i+j}\le\ell_i+\ell_j\le 2h+1
+\]
+by rotation and carrying in both coordinates. The same bound covers
+three equal indices. All other contributions occur six times each.
+They vanish modulo four unless all indices are in $E$, in which
+case their sum for this unordered triple is two modulo four.
+This proves the assertion.
+\end{proof}
+
+\begin{theorem}[Three families]\label{threeextra}
+For odd $n\ge5$, write $u=\lfloor n/4\rfloor$. Each of the units
+\[
+      d_1=13/3,\qquad d_2=3\cdot 2^{k-1}-1,\qquad
+      d_4=2^{2u+1}-2^{u+1}+1
+\]
+has $\lambda=h$. Each is APN precisely in degrees five and seven.
+For every odd $n\ge9$ each violates Proposition~\ref{parity}.
+\end{theorem}
+
+Leander and Langevin computed the valuation for $13/3$ and studied
+additional classes in their sieve \cite{ll}. We specify carefully
+which exponents we use. Inversion and rotation take $d_2$
+to $3\cdot2^{k-1}+1$. Put $v=2^{[4^{-1}]_n}$ modulo $M$, so $v^4=2$.
+For $n\equiv1,3\bmod4$ respectively, $d_4$ and $v^2d_4$ are
+$1+v^2-v^3$. Its inverse is $(1+v^2+v^3)/3$. Put $B=2^u$. Then
+\[
+ (1+2B+2B^2)d_4=1+4B^4\equiv
+ \begin{cases}3& n=4u+1,\\3/2&n=4u+3.\end{cases}
+\]
+Thus $(1+2B+2B^2)/3$ is equivalent to $d_4$ in both classes.
+The expression $(1+B+2B^2)/3$ on slide 26 of \cite{llslides} for
+$n=4u+1$ satisfies
+\[
+             (1+B+2B^2)(B^2+B-1)\equiv 3B^3\pmod M ,
+\]
+so it is equivalent to the standard Niho power. We make no claim here
+about the full list of values of any of the three Walsh spectra.
+
+\begin{proof}[Proof of Theorem~\ref{threeextra}]
+Three and thirteen are units since the orders of two modulo them
+are two and twelve. For $d_2$ one has $8d_2(d_2+2)\equiv1$, and
+$(1+v^2-v^3)(1+v^2+v^3)\equiv3$. This proves the unit assertions.
+
+\paragraph{Sharpness masks.}
+For $d_1$ use $j=1$, since the least residue is
+$(4^{k+1}-1)/3+4$ of weight $k+1$.
+For $d_2$ set $C=2^{k-1}$ and take $j=C+1$.
+The product $3C^2+2C-1$ has weight $k+2$.
+For $d_4$ again put $B=2^u$. At $n=4u+1$ take $j=B+1$, with
+product $(2B^2-1)B+1$ of weight $2u+2$. At $n=4u+3$ take
+$j=4B^2+B+1$, with product
+$(4B-3)2B^3+(4B-1)B+1$ of weight $2u+4$.
+All products here lie strictly between zero and $M$. Thus each
+example attains cost $h$.
+
+\paragraph{Three carry graphs.}
+For the quartic case use the rotated exponent $1+v^2-v^3$.
+As in the proof of Theorem~\ref{graphs}, read input bits $x_i$
+of $j$ and output bits $y_i$ of $[dj]_M$ in cyclic order.
+For the three rows below the ordinary bit position is respectively
+$i,ik,i[4^{-1}]_n$ modulo $n$. The exact equations are
+\begin{align*}
+ 13x_i+c_{i-1} &=3y_i+2c_i,\\
+ x_{i-3}+x_{i-1}-x_i+c_{i+2} &= y_i+2c_i,\\
+ x_i+x_{i-2}-x_{i-3}+c_{i-4} &= y_i+2c_i .
+\end{align*}
+The second uses $3k\equiv k-1\bmod n$.
+In the first graph store the incoming carry in $[-3,13]$.
+In each remaining graph use the three previous input bits and the
+queue of carries $c_i,c_{i+1}$ or $c_{i-4},\ldots,c_{i-1}$
+respectively. Append $x_i$ and the new carry and keep each transition
+with $y_i=0$ or $1$. Carries in these two graphs may be restricted to
+$[-1,2]$. Indeed the raw difference lies between $-2$ and $2$,
+and the lower endpoint cannot occur at every position. The convex
+combination and uniqueness proof from Theorem~\ref{graphs} applies.
+
+Give an edge cost $1+2(x_i-y_i)$. Discard edges between strongly
+connected components and discard components without an odd closed
+walk or missing a bit value on either track. No valid odd-length
+walk is lost. Starting with zero labels, relax every edge once
+per vertex in its component as in Theorem~\ref{graphs}.
+The finite check in \texttt{minimum.py} verifies nonnegativity
+of every reduced cost. A walk representing a mask has cost
+$2\ell_j-n$, which is odd, proving the lower bound.
+
+Retain the cost-one edges with a zero-cost return path, together
+with all zero-cost edges on such returns. Call this the small graph.
+For example, for a unit edge from $i$ to $j$ with a return, a zero
+edge $a\to b$ qualifies if $j$ reaches $a$ and $b$ reaches $i$ on
+zero edges. The graph includes every minimum walk.
+\[
+\begin{array}{crrrrrr}
+\toprule
+ &\multicolumn{2}{c}{\text{initial}}&
+ \multicolumn{2}{c}{\text{after component test}}&
+ \multicolumn{2}{c}{\text{small graph edges}}\\
+ d&\text{vertices}&\text{edges}&\text{vertices}&\text{edges}
+   &\text{cost zero}&\text{cost one}\\
+\midrule
+ d_1&17&34&15&30&15&3\\
+ d_2&128&256&36&72&11&3\\
+ d_4&2048&4096&242&484&24&5\\
+\bottomrule
+\end{array}
+\]
+We now reverse the edges, keeping their labels, in the second graph
+only. Thus the three readings of the digits use step
+$1,[2^{-1}]_n,[4^{-1}]_n$ respectively. In graph $D=1,2,4$ the
+preceding ordinary binary position is $D$ steps back. In every case
+change the output label to $z_i=1-y_i$, the bit of $e_j$.
+
+\paragraph{A graph for three masks.}
+Fix a target fourth pair $(r,e_r)$ with $\ell_r=h+\delta$,
+$\delta\in\{0,1\}$. Read it in the same order, encoding its two bits
+$(X,Z)$ by the letter $X+2Z$. We count ordered triples in $E$
+summing to $-r$. Their second coordinates sum to $-e_r$ automatically.
+Since $n\ge9$ gives $\ell_{-r}=2n-\ell_r>2h+1$, there are no
+repetitions, by the same carrying argument as in Proposition~\ref{parity}.
+
+Take three copies of the small graph. For any choice of three
+edges, use $x,z$ for the sums of the respective labels on those
+edges. The two digit sums on all four masks must carry to all ones.
+The two ordinary outgoing carries $a_i,b_i$ therefore satisfy
+\[
+ x+X+a_{i-D}=1+2a_i,\qquad z+Z+b_{i-D}=1+2b_i.
+\]
+These carries exist uniquely when the required congruences hold.
+They are nonnegative since the four nonempty masks on either track
+can be combined by cyclic carrying to the only nonempty binary
+representative of zero. Their combined sum must be
+\[
+     \sum_i(a_i+b_i)=4h+\delta-2n=2+\delta=:c .
+\]
+Keep two queues of the preceding $D$ carries, with entries nonnegative
+and combined sum at most $c$. Append the new carries and drop the
+oldest, requiring that the total including the old queues and the
+new carries be at most $c$. This is necessary since $D+1\le n$.
+Give this transition degree $a_i+b_i$.
+
+Conversely count closed walks of total degree $c$ on the prescribed
+word. The two carry equations force the congruences and the total
+number of set bits on the three chosen pairs is $3h$. Their three
+costs therefore sum to three. Each cost is odd and nonnegative by
+the potential test. Each is one, so these are all genuine minimum
+masks. Indeed constant inputs would have constant outputs by the
+modular relation and the unit property, giving cost of absolute
+value at least $n$. With the initial digit marked, the masks determine
+all the carries and histories uniquely. Thus there is no cyclic
+multiplicity factor.
+
+\paragraph{Finite certificate.}
+Delete vertices without a predecessor or a successor until none
+remain to delete. This preserves every closed walk.
+For each letter take the adjacency matrix weighted by $t^{a_i+b_i}$
+over $(\Z/4)[t]/(t^{c+1})$, and for a word $P$ denote its product
+in reading order by $A(P)$. The coefficient
+$[t^c]\operatorname{tr}(A(P))$ counts ordered triples modulo four.
+A value two proves the required odd count after division by six
+in the integers. The following are the sizes computed by
+\texttt{triple\_graph}.
+\[
+\begin{array}{crrrr}
+\toprule
+ D&c&\text{initial edges}&\text{remaining vertices}&\text{remaining edges}\\
+\midrule
+ 1&2&15984&2634&6926\\
+ 2&2&17897&1798&3481\\
+ 2&3&41747&3619&7450\\
+ 4&2&580492&15085&26253\\
+\bottomrule
+\end{array}
+\]
+Use targets of the form $P R^m$ for $m\ge0$. For each row below,
+the verifier checks the matrix equality
+\[
+ A(P)A(R)^{b+p}=A(P)A(R)^b.
+\]
+For the first row there are four prefixes, and the equality holds for
+each. For every $0\le m<b+p$ at least one prefix in the row gives
+trace coefficient two. Hence the same holds at every $m$.
+\[
+\begin{array}{crlcrr}
+\toprule
+ D&c&P&R&b&p\\
+\midrule
+ 1&2&\text{four words of length 15}&20&4&168\\
+ 2&2&\mathtt{00012210003}&0003&1&4\\
+ 2&3&\mathtt{0001003310003}&0003&2&4\\
+ 4&2&\mathtt{1210201002100}&2100&0&1\\
+ 4&2&\mathtt{121020202020100}&2100&0&1\\
+\bottomrule
+\end{array}
+\]
+In the quartic rows even the integer matrices with truncated powers
+stabilize, and the trace coefficient is six in the integers.
+For $D=1$, take $r\in\{385,1027,1537,2401\}$ and use the bits of
+$(r,(2^{15}-1-13r)/3)$ starting at the low end. Each pair has
+weight eight, and appending $20$ adds $2^n$ to the second coordinate,
+as required on replacing $n$ by $n+2$.
+
+For the other rows the verifier checks the targets on the original
+single-mask graph, reversing the edges for $D=2$ as before.
+Write $B(P)$ for the unweighted matrix product on that graph with
+letter $x_i+2z_i$. In each case $\operatorname{tr}(B(P))=1$
+and $B(P)B(R)=B(P)$ over the integers. Each prefix uses both digits
+on both tracks, has the claimed cost, and each four-letter block
+adds two to the weight. This proves validity of every target.
+
+For the remaining lengths the following triples $(n,r,\text{count})$
+give the unordered counts by direct enumeration in the original
+orientation $d_D$. The verifier checks $\ell_{-r}>2h+1$ and counts
+$x<y<z$ in $E$ with $z=[-r-x-y]_M$.
+\[
+\begin{array}{ll}
+  d_1 &(9,37,3),\ (11,37,13),\ (13,37,13)\\
+  d_2 &(9,1,1)\\
+  d_4 &(9,7,3),\ (11,39,1)
+\end{array}
+\]
+Finally in degrees five and seven the verifier enumerates
+$x^d+(x+1)^d$ at one input from each pair. All values are distinct
+in each of the six tests. It certifies the two fields by a full
+multiplicative cycle modulo $X^5+X^2+1$ and $X^7+X+1$ respectively.
+\end{proof}
