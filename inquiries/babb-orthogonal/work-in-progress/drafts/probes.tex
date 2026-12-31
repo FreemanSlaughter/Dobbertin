@@ -1,0 +1,287 @@
+\section{A bounded number of three-point identities}
+\label{sec:probes}
+
+Call a ratio $\lambda\in K\setminus\{0,1\}$ a test when we impose its
+one equality in~\Reqref{4}. The equality sums over all $a,b$.
+The number of tests can be bounded independently of the degree and
+the power. We continue to impose~\Reqref{3}, Frobenius invariance
+and $W(0)=0$.
+
+\begin{theorem}\label{thm:probes}
+In every prime degree $n\ge17$ there is a set of at most $366$
+ratios such that for every unit $d$, the corresponding tests imply
+$W=W_d$. With $549$ independent uniform ratios this implication
+holds simultaneously for all $d$ with probability at least $1-1/n$.
+A sufficient certificate for any proposed set $\Lambda$ is
+\[
+ \bigcap_{\lambda\in\Lambda} I_\lambda=\{2^a:0\le a<n\},\qquad
+ I_\lambda=\{i\bmod M:\lambda^i+(1+\lambda)^i=1\}.
+\]
+In each prime degree from $17$ through $47$ a \emph{single} ratio
+suffices.
+\end{theorem}
+
+Indeed in the proof of Theorem~\Rref{1} write $H(u)=(-1)^{f(u)}$.
+Every imposed test gives $f(0)=0$ and
+\[
+                    f(u)+f(\lambda u)+f((1+\lambda)u)=0 .
+\]
+Expanding $f$ on $K^*$ in the basis $u^i$ over $K$ shows that its
+support lies in the displayed intersection. Frobenius invariance
+makes the coefficients constant on doubling orbits. Since $f^2=f$,
+they belong to $\F_2$. The certificate leaves only $f(u)=\Tr(u)$
+or zero, and $W(0)=0$ excludes zero. The argument uses the same set
+of ratios for all $d$, even though the coefficients $\alpha,\beta$
+in~\Reqref{4} depend on $d$.
+
+\paragraph{Single ratios in nine degrees.}
+In the indicated degree put $g=X^a+X^b+1$ and
+$P=\gcd(g,X^q+X)$. The table gives $P$ in binary coefficient encoding,
+with constant term at the low bit.
+\begin{center}
+\small
+\begin{tabular}{rrr r@{\qquad}rrr r}
+\toprule
+$n$&$a$&$b$&$P$&$n$&$a$&$b$&$P$\\
+\midrule
+17&17&3&131081&37&43&4&272033043057\\
+19&22&3&759599&41&41&3&2199023255561\\
+23&23&5&8388641&43&53&2&16385473934771\\
+29&29&2&536870917&47&47&5&140737488355361\\
+31&31&3&2147483657&&&&\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each gcd has degree $n$ and no linear factor. It is irreducible
+since its factors have degrees dividing the prime $n$.
+For $\xi=X\bmod P$ the verifier checks $\xi^M=1$ and
+$\xi^{M/p}\ne1$ for every prime divisor $p$ of $M$. Take
+$\lambda=\xi^b$, so $1+\lambda=\xi^a$.
+Then $i\in I_\lambda$ precisely when $g(\xi^i)=0$, which forces
+$\xi^i$ to be a conjugate of $\xi$ and proves the certificate.
+All checks are in \texttt{probes/probes.py}.
+
+\subsection{The proportion of tests passed by a monomial}
+The next argument is a sumset estimate in the ring $K\times K$.
+Both projections matter since the monomial under test may have
+a nontrivial kernel.
+
+\begin{lemma}\label{lem:probes}
+Suppose $0<i<M$ is not a power of two. Put
+\[
+ p_i=\Pr_{\lambda}(i\in I_\lambda),\qquad
+ m_i=\min\left\{\frac M{\gcd(i,M)},
+        \ \min_{0\le a<n}\frac M{\gcd(i-2^a,M)}\right\}.
+\]
+Then $p_i\le m_i^{-1/183}$.
+\end{lemma}
+
+\begin{proof}
+Multiplication of the exponent by two leaves $p_i$ unchanged.
+Rotate a zero bit to the top position. The polynomial
+$X^i+(1+X)^i+1$ for this rotation is nonzero by expansion over
+the set bits. It has degree below $q/2$, and vanishes at $0,1$,
+so $p_i<1/2$.
+
+We record two elementary estimates for finite nonempty sets in
+an additive group of characteristic two. The triangle inequality
+$|B+C||Y|\le|B+Y||C+Y|$ follows by fixing one representation of
+each $b+c$ and mapping $(b+c,y)$ to $(b+y,c+y)$.
+If $|A+B|\le L|A|$, then $|jB|\le L^j |A|$ for positive integers
+$j$, where $jB$ is the $j$-fold sumset. To see this, take nonempty
+$X\subseteq A$ minimizing $l=|X+B|/|X|$. For any finite $C$ one
+has $|X+B+C|\le l|X+C|$. Adjoin the translates $X+c$ one at a
+time. If the points of $X+c$ already covered are $Y+c$, at most
+$|X+B|-|Y+B|\le l(|X|-|Y|)$ new points enter $X+B+C$. Summing
+and then iterating with $C$ a repeated sum of $B$ proves the estimate.
+
+In $K\times K$ put
+\[
+       A=\{(x,x^i):x\in K^*\},\qquad
+       h=\gcd(i,M),\qquad \delta=p_i(M-1)/M .
+\]
+The set $A$ is a group under coordinatewise multiplication.
+Each first coordinate occurs once and each second coordinate
+at most $h$ times. Join $x,y\in A$ when $x+y\in A$.
+Every vertex has degree $\delta M$ by scaling to $(1,1)$.
+Assume $\delta>0$.
+
+\paragraph{A subset with small sumset.}
+Call an ordered pair bad if it has fewer than $\delta^2 M/8$
+common neighbors. A uniformly chosen vertex has in its neighborhood
+an expected number of bad pairs at most $\delta^2 M^2/8$, by
+summing the common neighbor counts. Take a neighborhood $U$
+with at most this many. Keep in $B$ the vertices of $U$ having
+at most $|U|/4$ bad partners in $U$. Then $N=|B|\ge\delta M/2$.
+For each $x,y\in B$ there are at least
+\[
+                (|U|/2)(\delta^2 M/8)^2=\delta^5 M^3/128
+\]
+walks $x,z,w,v,y$. Indeed choose $w\in U$ good for both endpoints
+and then the two common neighbors. For fixed endpoints the four
+successive edge sums determine the walk, and their sum is $x+y$.
+Choosing one pair per value of $x+y$ and counting in $A^4$ proves
+\[
+       |B+B|\le 128\delta^{-5}M\le D_0 N,\qquad
+       D_0=2^8\delta^{-6}.
+\]
+
+\paragraph{Multipliers with small sumsets.}
+For $r\in K\times K$ put $\rho(r)=|B+rB|/N$, with $rB$ now denoting
+scalar multiplication. The $N$ translates $xB$, $x\in B$, all
+lie in $A$. By Cauchy--Schwarz some $y\in B$ satisfies
+$\sum_{x\in B}|xB\cap yB|\ge N^3/M$. Thus at least $N^2/(2M)$
+choices of $x$ have intersection size at least $N^2/(2M)$.
+Let $C\subseteq B/y$ consist of these $x/y$. Applying the triangle
+inequality with the intersection as middle set gives
+\[
+  |C|\ge N^2/(2M),\qquad
+  \rho(c)\le 2D_0^2 M/N\le H_0:=2^{18}\delta^{-13}\quad(c\in C).
+\]
+If $|C|\le2h$ then $m_i\le M/h\le16\delta^{-2}$, sufficient below.
+Otherwise form
+\[
+ \mathcal R=\{(a+b)/(c+d):a,b,c,d\in C,\quad c+d
+                         \text{ invertible in }K\times K\}.
+\]
+It contains $0,1$. Each $r\in\mathcal R$ satisfies
+$\rho(r)\le(4H_0)^4$, since after multiplication by its denominator
+$B+rB$ lies in the fourfold sum of the union of $aB,bB,cB,dB$.
+The sum of $B$ with this union has size at most $4H_0 N$.
+
+For $c\in C$, the triangle inequality with $cB$ as middle set gives
+$\rho(cr)\le\rho(c)\rho(r)$. Also
+$\rho(1+r)\le D_0^3\rho(r)$. Indeed take nonempty $X\subseteq B$
+minimizing $|X+rB|/|X|$. The translate argument above gives
+\[
+ |B+(1+r)B|\le |B+B+rB|\le |X+B+B+rB|
+                \le\rho(r)|X+B+B|\le\rho(r)D_0^3 N.
+\]
+
+\paragraph{A large sumset or a field automorphism.}
+If $z\notin\mathcal R$ then $|C+zC|\ge|C|^2/h$.
+Indeed any two representations $a+zb=a'+zb'$ must have
+$b+b'$ noninvertible. Thus $b,b'$ have the same second coordinate
+since first coordinates are distinct. This gives at most $h$
+representations per value.
+The same lower bound holds for $z=(1,0)$, by varying the first
+coordinate within each represented second coordinate.
+
+If $\mathcal R$ is not closed under addition by $1$ or multiplication
+by each $c\in C$, take an escaping $z$. Otherwise all those maps
+permute $\mathcal R$ since $C$ consists of units. Conjugating the
+translation by products of these multiplications shows that $\mathcal R$
+contains the binary subalgebra generated by $C$. Each projection of
+this subalgebra is a subfield of $K$ with more than two elements,
+hence $K$ by primality of $n$. If the kernel of the first projection
+is nonzero, its second projection is a nonzero ideal of $K$ and
+$z=(1,0)$ belongs to the subalgebra. In the remaining case the
+subalgebra is the graph of a field automorphism. Thus $x^i=x^{2^a}$
+on the first coordinates of $C$ for some $a$, and
+$m_i\le M/|C|\le 8\delta^{-2}$.
+
+In either case giving a $z$, multiplication by $y$ gives
+\[
+ \frac{|C|^2}{h}\le |C+zC|\le \rho(z)N
+       \le (4H_0)^4D_0^3 N=2^{104}\delta^{-70} N .
+\]
+As $|C|\ge N^2/(2M)$ and $N\ge\delta M/2$, all cases give
+$m_i\le 2^{109}\delta^{-73}$. Since
+$(1-1/M)^{73}\ge1-73/M>1/2$ and $p_i<1/2$, this implies
+$m_i\le 2^{110}p_i^{-73}\le p_i^{-183}$.
+\end{proof}
+
+\begin{proof}[Completion of Theorem~\ref{thm:probes}]
+Failure of the certificate is a union over doubling orbits, as
+$0\notin I_\lambda$. There are at most $2m$ such orbits with
+$m_i=m$. Indeed an orbit has a representative with either $i$
+or $i-1$ a multiple of $M/m$ by rotating $2^a$ to $1$.
+Each $m_i>1$ divides $M$, whose prime factors are $1\bmod 2n$.
+For $549$ independent tests the union bound is at most
+\[
+                    \sum_{m\ge2n+1} 2m^{-2}\le 1/n.
+\]
+For $366$ tests it is at most $2\sum_{m\mid M,\,m>1}1/m$.
+There are at most $n/\log_2(2n+1)$ distinct prime factors, so the
+sum of their reciprocals is below $1/10$. Expanding the geometric
+series in this sum bounds $\sum_{m\mid M,\,m>1}1/m$ by $1/9$.
+In particular there is a successful choice. All bounds concern
+the set of tests, independently of the proposed row and of $d$.
+\end{proof}
+
+\subsection{One test and the number of assignments}
+
+\begin{corollary}\label{cor:oneprobe}
+Fix any primitive $\lambda\in K$ and any prescribed unit label in
+\Reqref{1}. Among all Frobenius-invariant formal assignments,
+at most $M 2^{(1+\sqrt M)/n}$ pass~\Reqref{3} and this one
+test for even one unit $d$. Put $N=(q-2)/n$.
+The fraction of assignments that can be made to pass by changing
+at most half of the $N$ length-$n$ orbits, preserving the formal
+counts and the prescribed bit, is at most $2^{-N/512}$.
+As $n$ grows this fraction decays exponentially in $N$ even with
+any fixed fraction of changes below $313/512$.
+\end{corollary}
+
+\begin{proof}
+Distinct ordered pairs of distinct elements of $I_\lambda$ have
+distinct differences. In fact if $i-j=r\ne0$, put
+$u=\lambda^r$, $v=(1+\lambda)^r$. Then
+$(u+v)\lambda^j=1+v$. If $u=v$ this would force $u=1$,
+impossible. Otherwise $j$ is determined since $\lambda$ is primitive.
+Thus $|I_\lambda|(|I_\lambda|-1)\le M-1$. The coefficient argument
+following Theorem~\ref{thm:probes} leaves at most
+$(1+\sqrt M)/n$ free coefficients, since every nonzero orbit has
+length $n$. For fixed $d$ they determine the row by additive inversion.
+There are at most $M$ choices of $d$.
+
+Fix a passing assignment and draw a uniform formal assignment.
+There are $N/2$ orbits of each parity. In each class we independently
+permute a fixed multiset of labels on those orbits. Let $J$
+count the orbits on which the two assignments differ, and put
+$H_0=h-1$, $u=N_3/H_0$, $z=(H_0-N_2)/H_0$, $v_i=D_i/H_0$.
+The fraction of agreements expected in each class is the sum of
+the squares of its label proportions. Hence
+\[
+  \eta_n:=\mathbb E J/N
+   =1-\frac12\left(
+      z^2+\frac{(1-z)^2}{2}+\frac{(1-u)^2+u^2}{2}
+            +\frac12\sum_{i=1}^3 v_i^2\right).
+\]
+In particular $\eta_n\to313/512$ since
+$(u,z)\to(1/16,3/8)$ and each $v_i\to0$.
+
+For the uniform estimate we have $9/200\le u\le1/15$,
+$1/3\le z\le2/5$ and $|v_i|\le1/32$.
+Indeed $A_0\le7h/25$ follows by substitution at $17$ and from
+$n^4/3\le7h/25$ at $19$ and above.
+Use $z=1/4+2u+(T^2-4)/(4H_0)$ with
+$n^2/(4H_0)\le1/60$, and $s+n^3/3+5n\le H_0/32$.
+These elementary inequalities persist in steps of two since
+the polynomial terms grow by factors below four.
+The displayed formula gives $\eta_n\ge3/5$ by taking the adverse
+endpoints $z=2/5$, $u=9/200$ and $|v_i|=1/32$.
+
+Exposing labels successively gives a martingale of conditional
+expectations of $J$. Given the past, each next value ranges over an
+interval of length at most two. Indeed two possible labels at that
+position give completions coupled by one transposition, using a
+uniformly chosen occurrence of the other label.
+A centered variable in an interval of length two has moment generating
+function at most $\exp(t^2/2)$. The second derivative of its log
+moment generating function is a variance on the same interval, at
+most one by comparison with the midpoint. Iterating the bound
+conditionally and applying Markov's inequality gives
+\[
+            \Pr(J\le(\eta_n-\epsilon)N)\le e^{-\epsilon^2 N/2}
+                  \qquad(\epsilon>0).
+\]
+Use a union bound over the possible passing assignments.
+Their base-two logarithmic count is at most
+$n+(1+\sqrt M)/n<N/200$, and is $o(N)$.
+The strict inequality follows from
+$200(n^2+1+2^{n/2})<2^n-2$, starting at $17$.
+For $\epsilon=1/10$ the net exponent in base two is at least
+$N(1/140-1/200)>N/512$ since $\log 2<7/10$ for the natural logarithm.
+The limit of $\eta_n$ gives the final assertion.
+\end{proof}

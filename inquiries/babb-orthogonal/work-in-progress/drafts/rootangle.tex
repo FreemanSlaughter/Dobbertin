@@ -1,0 +1,176 @@
+\section{An alternative argument by projection}
+We return to the reduced pair $P,Q$ of the sign test. These
+polynomials are coprime over $K_0$ in the Laurent variables.
+They are also relatively prime over $\mathbb C$.
+For instance any common factor of positive degree in a chosen
+variable would remain a common factor over the rational function
+field of the other variables after removing monomial factors,
+contradicting the univariate Bezout identity before extension of
+scalars. Only the Laurent ring over the field is used for this
+factorization.
+
+\paragraph{Testing signs.}
+For a Laurent polynomial $V=\sum_a v_a X^a$ over $K_0$, acting on
+a real array $u$ on $\mathbb Z^s$, write
+$(Vu)_z=\sum_a v_a u_{z+a}$, using the specified real embedding.
+On a finite rectangular torus of periods in the $s$ directions
+let $u$ be any real periodic array, and let $G$ consist of the
+sites of a period where both $Pu,Qu$ are nonzero. Write $N_0$ for
+the size of a period. Then
+\begin{equation}\label{eq:projectsign}
+ \left|\sum_{z\in G}\big(\operatorname{sgn}(Pu)_z
+                         -\operatorname{sgn}(Qu)_z\big)\right|
+       \le N_0+2(N_0-|G|).
+\end{equation}
+
+To see this, multiply $P,Q$ by the same power of two so that all
+coefficients have integer coordinates in the basis
+$1,\theta,\ldots,\theta^{\ell-1}$.
+Choose integers $b_{z,r}$, $0\le r<\ell$, approximating
+$H\theta^r u_z$ by rounding for a sufficiently large positive $H$.
+For an integer $L$ define $C\in\Omega$ by
+\[
+          C_{(z,\ell j+r)}
+               =2^j b_{z,r}/(2^L-1)\pmod1 ,
+\]
+with $j$ read modulo $L$. Use its uniform translates in
+\Reqref{31} with $A=Q,B=P,Z=0$.
+For a term $v_{a,t}X^a\theta^t$ of either polynomial, the contribution
+to the new integer numerator at $(z,r)$ before multiplying by $2^j$ is
+\[
+       v_{a,t}\,2^{\lfloor(r+t)/\ell\rfloor}
+                 b_{z+a,[r+t]_\ell} .
+\]
+Thus the full numerators at $z\in G$ have exactly the signs of
+$(Pu)_z,(Qu)_z$ for every $r$ by the choice of $H$.
+For a fixed nonzero integer numerator $b$, the average of
+$\{2^j b/(2^L-1)\}$ over $j$ tends to $\mathbf1_{b<0}$ as $L$ grows,
+by binary weight, and the value at zero is irrelevant on $G$.
+Bounding the difference at the other sites by one and also applying
+the result to $-u$ gives~\eqref{eq:projectsign}.
+
+Choose any primitive integral linear form
+$\varphi:\mathbb Z^s\to\mathbb Z$ and positive real parameters
+$t=(t_1,\ldots,t_s)$. For $V=P,Q$ put
+\[
+            V_t(T)=\sum_a v_a t^a T^{\varphi(a)} .
+\]
+They act on a sequence by $T u_j=u_{j+1}$.
+Let $b$ bound $|\varphi(a)|$ for every exponent $a$ of $P,Q$
+before specialization. On every interval $1\le i\le m$ where both outputs
+are nonzero,
+\begin{equation}\label{eq:linesign}
+ \left|\sum_{i=1}^m
+     \big(\operatorname{sgn}(P_t u)_i-\operatorname{sgn}(Q_t u)_i\big)
+       \right|\le m+6b .
+\end{equation}
+Indeed use a lattice basis in which $\varphi(z)=z_1$ and prescribe
+the real array $t^z u_{z_1}$ on a box with $m+2b$ positions in the
+first direction and large equal side lengths in the other directions.
+Extend periodically, padding the interval by $b$ positions at each end.
+The sign test works in any lattice basis, since the array remains
+periodic in the original coordinates as well and averages over
+a common period agree. Only $2b$ layers and a proportion tending to
+zero on the other faces can be affected. In applying the test one
+can discard these sites altogether, paying at most two per discarded
+site in addition to the full period size. This follows directly
+from the proof of~\eqref{eq:projectsign}, which works for any subset
+of the good sites. Divide by the transverse size and let it grow.
+
+\paragraph{Arguments of roots.}
+Whenever $P_t,Q_t$ are nonzero, every nonzero root or pole of
+$P_t/Q_t$ has argument $2\pi a/c$ with $c$ even in lowest terms.
+Suppose $\alpha$ has higher multiplicity in $P_t$ than in $Q_t$,
+with multiplicity $r$ in $Q_t$. The complex sequence
+$i^r\alpha^i$ is killed by $P_t$, while $Q_t$ sends it to a nonzero
+constant times $\alpha^i$, by factoring the shift polynomials.
+Taking real parts after scaling, the latter has signs
+\[
+        f(x+i\beta),\qquad f(z)=\operatorname{sgn}\cos(2\pi z),
+                 \qquad \beta=\arg(\alpha)/(2\pi),
+\]
+with arbitrary phase $x$. On any interval without zeros, perturb
+the input by an arbitrarily small multiple of a sequence sent to
+the constant one by $P_t$ there. Such a sequence exists by solving
+the recurrence from one end. Either constant sign can thus be
+prescribed for $P_t$ while retaining the signs of $Q_t$.
+Equation~\eqref{eq:linesign} gives
+\[
+                   \left|\sum_{i=1}^m f(x+i\beta)\right|\le6b .
+\]
+The argument for a pole interchanges the polynomials.
+An odd period is impossible by repeating the period.
+For irrational $\beta$, Parseval and the nonzero Fourier coefficients
+of $f$, of absolute value $2/(\pi |j|)$ for odd $j$, give
+\[
+    \sum_{j>0,\ j\ \mathrm{odd}}
+      \frac{1}{j^2}\left|\sum_{i=1}^m
+                        \mathrm e(ij\beta)\right|^2\ll b^2
+\]
+for every $m$. Average over $m=1,\ldots,L$ and let $L$ tend to
+infinity, first keeping any finite set of $j$. The geometric sum
+then gives
+\[
+      \sum_{j>0,\ j\ \mathrm{odd}}
+            \frac{1}{j^2\|j\beta\|_{\mathbb T}^2}<\infty ,
+\]
+where $\|\cdot\|_{\mathbb T}$ is distance to the nearest integer.
+This contradicts the infinitely many odd continued fraction
+denominators $j$ with $\|j\beta\|_{\mathbb T}<1/j$, since consecutive
+denominators are coprime. This proves the assertion.
+
+\paragraph{Irreducible factors.}
+We show that every irreducible nonunit Laurent factor of $P$ or
+$Q$ over $\mathbb C$ is a binomial
+$X^a-\alpha$ up to a unit, with $a$ primitive and $\alpha$ of the
+type just found.
+
+Let $V$ be such a factor with exponent set $S$. Suppose the
+differences of $S$ span rank at least two.
+For a linear form $\varphi$ separating $S$ put
+\[
+      g=\gcd\{|\varphi(a)-\varphi(b)|:a,b\in S\}.
+\]
+We can take $\varphi$ primitive so the projected exponents divided
+by $g$ have all pairwise gaps greater than two. Indeed choose
+an integral form $\xi$ separating the points and a second form
+$\eta$ independent of $\xi$ on two independent differences.
+For $\eta+L\xi$ the gcd divides the fixed nonzero determinant
+of the values of $\eta,\xi$ on those differences, whereas all
+gaps grow. Dividing the form by its content does not change
+the normalized gaps.
+
+Choose coordinates with first exponent $\varphi$. Treat the first
+variable as $T$ and the others as parameters $t'$.
+After removing a power of $T$, $V(T,t')$ is irreducible over
+$\mathbb C(t')$ by the polynomial Gauss lemma. It is separable
+and relatively prime to all other distinct factors of positive
+$T$-degree. Thus on an open ball of positive real $t'$ the roots
+are simple and nonzero and no distinct factor cancels them.
+This follows by avoiding the finitely many zero leading and constant
+coefficients, discriminants and resultants. On shrinking the ball,
+each root varies continuously there. These specializations have
+exactly the form tested above, using $t$ with the first parameter
+one in the chosen coordinates.
+
+For a root branch $\alpha(t')$, the quantity
+$c=\overline{\alpha(t')}/\alpha(t')$ is constant on the ball,
+since it is continuous with only countably many possible values.
+Consequently $V(T,t')$ and $\overline V(cT,t')$ share a root
+throughout the ball, with the bar on the coefficients.
+Their resultant vanishes identically, so by irreducibility they
+are proportional over $\mathbb C(t')$. For any two branches
+with constants $c_1,c_2$, comparing powers of $T$ gives
+$(c_1/c_2)^g=1$. After removing a monomial, $V$ is a polynomial
+in $T^g$, all of whose roots at a point in the ball therefore
+lie on a single line through zero. Its constant coefficient is
+nonzero and the coefficients of degrees one and two vanish
+by the normalized gaps. This is impossible. After rotating the
+line to the real axis, the sum of the reciprocals of the roots
+and the second elementary symmetric function of the reciprocals
+would both vanish, forcing the sum of their squares to be zero.
+
+The differences thus have rank one. Factoring in the primitive
+monomial along that line proves the binomial assertion.
+Taking $\varphi(a)=1$ for that monomial and avoiding cancellation
+as above gives the asserted restriction on $\alpha$.

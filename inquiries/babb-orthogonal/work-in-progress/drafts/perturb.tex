@@ -1,0 +1,316 @@
+\section{A relation with polylogarithmic signed weight}
+\label{sec:perturb}
+
+Theorem~\Rref{9} found $h$ with $w_{\pm}(dh)$ of order at most
+$\sqrt n\log n$. The next result reduces this to a power of the
+logarithm by allowing one more summand in $h$. The idea is to start
+with random powers of two and then to choose some additional terms
+according to their effect on the output weight.
+
+\begin{theorem}\label{thm:perturb}
+Under~\Reqref{13} there is a nonzero
+$h=\sum_{j=1}^{4} u_j 2^{i_j}\bmod M$ with $|u_j|\le n^8$ and
+\[
+  w_{\pm}(dh)=O\big((\log n)^2\big).
+\]
+In particular $w_{\pm}(h)=O(\log n)$. The result uses no primality
+assumption on the odd degree $n$.
+\end{theorem}
+
+We prove a strengthened form. Let $R$ be the least positive integer
+such that some nonzero $h=\sum_{j=1}^4u_j2^{i_j}$ with
+$|u_j|\le \min(n^8,R^{24})$ satisfies $w_{\pm}(dh)\le R$.
+The first part of Theorem~\Rref{9} gives
+$R\le4\sqrt n\log n$ for large $n$.
+We claim that for every $h$ with $r=w_{\pm}(dh)\le R$,
+\begin{equation}\label{eq:local}
+ r\ll (1+w_{\pm}(h))^2
+             \big(1+\log(3+w_{\pm}(h))\big)^{14}.
+\end{equation}
+Here $h$ need not have any special form. For smaller outputs we prove
+the sharper bound
+\begin{equation}\label{eq:localsharp}
+ r\ll (1+w_{\pm}(h))^2
+ \qquad\text{if }r\le R/(1+\log R)^6 .
+\end{equation}
+
+\begin{proof}
+Suppose~\eqref{eq:local} fails along a sequence for which the ratio
+of the left side to the right side tends to infinity. Then $r$ tends
+to infinity and
+\begin{equation}\label{eq:cheapstep}
+      w_{\pm}(h)=o\big(\sqrt r/(\log r)^7\big)
+\end{equation}
+by monotonicity of the function on the right for large $r$.
+Put $v=dh$, $l=\log r$, $D=\sqrt r\,l^7$ and
+\[
+        t=\lceil 200 n l/r\rceil,\qquad
+        m=\lfloor A tD/r\rfloor
+\]
+with a fixed constant $A>0$ to be chosen later.
+We have $m\sim A tD/r$ since $r\le4\sqrt n\log n$.
+
+\paragraph{Uniform estimates for one change.}
+Use $g$ from the proof of Theorem~\Rref{9} with $p=r^2$, $N=r^8$, and again put
+$F(y)=\sum_{i=0}^{n-1}g(2^i y/M)$. Thus
+$F(y)\le w(y)-n/2$, $\mathbb E_0F\ge-3n/r^2$ and
+$\sum_u|\widehat g(u)|=O(l)$.
+For $s$ any cyclic rotation of $v$ put $G_s(y)=F(y+s)-F(y)$.
+Uniformly in the rotations we have
+\begin{align}
+ \mathbb E_0 G_s&=0,&
+ \mathbb E_0 G_s^2&\ge c r,&
+ \mathbb E_0 G_s^4&=O(r^2),\label{eq:gradient}\\
+ \left|\mathbb E_0\mathrm e(ky/M)G_s(y)\right|&=O(l^2),&
+ \left|\mathbb E_0\mathrm e(ky/M)G_s(y)G_{s'}(y)\right|&=O(l^4)
+ &&\label{eq:gradientmixed}
+\end{align}
+where $c>0$ is absolute and~\eqref{eq:gradientmixed} uses any
+nonzero frequency $k=u2^i$ of $F$.
+
+For the lower bound in~\eqref{eq:gradient} note that the coefficient
+of $F$ at any frequency $2^i$ is
+$\sum_{2^a\le N}\widehat g(2^a)$ with $a\ge0$.
+Indeed those are the only possible representatives of the required
+rotations with absolute value at most $N$, since $N<M/4$.
+The integral of $f-g$ on the circle is $O(r^{-2})$, so
+$\widehat g(2^a)=\mathrm i/(2\pi 2^a)+O(r^{-2})$.
+The coefficient therefore has absolute value bounded below by an
+absolute positive constant. By Parseval and the digit-change estimate,
+\[
+ \mathbb E_0G_s^2\gg\sum_{i=0}^{n-1}|\mathrm e(2^i s/M)-1|^2
+       =2n(1-\Re\theta_s)\ge 2r .
+\]
+
+In the expansion of $G_s$ keep terms indexed by $(i,u)$ separate,
+with $u\ne0$, $|u|\le N$. The sum of absolute coefficients at each
+$i$ is $O(l)$. Overall it is $O(r l^2)$, since
+\begin{equation}\label{eq:rotationsmall}
+ \sum_i|\mathrm e(u2^i s/M)-1|\le 2\pi w_{\pm}(us)\ll r l.
+\end{equation}
+Here a single signed power of two contributes at most
+$2\pi\sum_i 2^i/M=2\pi$, and the triangle inequality applies to
+products of unit complex numbers.
+
+Any vanishing sum of at most four such nonzero frequencies modulo
+$M$ splits into vanishing groups of cyclic diameter $O(l)$.
+In fact cut the cyclic list of positions $i$ after each gap exceeding
+$H=\lceil\log_2(8N)\rceil$. There is at least one such gap.
+Rotating across one gap to start at zero makes the sum an integer
+of absolute value less than $M$, hence zero. At each remaining cut
+the partial sum on the lower side has absolute value less than the
+least power of two on the upper side, which divides it. So each group
+sums to zero, and no singleton is possible.
+In a vanishing sum with one prescribed term and at most two others,
+all positions are therefore within $3H$ of that prescribed term.
+The coefficient bound $O(l)$ per position proves~\eqref{eq:gradientmixed}.
+
+For the fourth moment split the rotations in $G_s$ into two consecutive
+intervals, each of length at most $(n+1)/2$. A rotation of both $y$
+and $s$ permits us to start either interval at zero. The fourth moment
+of its sum on the grid equals the continuous fourth moment, since
+the trigonometric degree of the fourth power is at most
+$4N2^{(n-1)/2}<M$. It suffices to bound both moments separately,
+by $(a+b)^4\le 8(a^4+b^4)$.
+
+On one interval starting at zero the continuous sum has the form
+$\sum_i \psi_i(T^i x)$ where $T(x)=2x\bmod 1$,
+$\alpha_i=2^i s/M$ and $\psi_i(x)=g(x+\alpha_i)-g(x)$.
+These functions have mean zero, uniformly bounded variation and
+$\|\psi_i\|_1\ll p_i$ with $p_i$ the distance of $\alpha_i$ to the
+nearest integer, by integrating $|g'|$ along the shorter arc.
+We have $\sum_i p_i\le r$, as in~\eqref{eq:rotationsmall}.
+The averaging operator $U\phi(x)=(\phi(x/2)+\phi((x+1)/2))/2$
+satisfies
+\[
+ \int \phi(x)\eta(Tx)\,dx=\int (U\phi)\eta,\qquad
+ \operatorname{Var}(U\phi)\le\tfrac12\operatorname{Var}(\phi)
+\]
+where $\operatorname{Var}$ denotes total variation.
+In particular for mean-zero $\phi$ the supremum norm of $U^a\phi$
+is at most $2^{-a}\operatorname{Var}(\phi)$.
+
+For $i\le j\le k\le v$ write $a=j-i$, $b=k-j$, $c=v-k$.
+The integral of the four summands multiplied together equals
+\[
+        \int U^c\big( U^b((U^a\psi_i)\psi_j)\,\psi_k\big)\,\psi_v .
+\]
+The function $(U^a\psi_i)\psi_j$ has variation $O(2^{-a})$
+and mean $O(2^{-a}p_j)$. After $U^b$ its variation is
+$O(2^{-a-b})$ and the mean is unchanged. Multiplication by
+$\psi_k$ thus gives variation $O(2^{-a}(p_j+2^{-b}))$.
+The final integral is $O(2^{-a-c}(p_j+2^{-b})p_v)$, since
+$\psi_v$ has mean zero. Summing uses the geometric series in
+$a,c$ for the first part and in all three gaps for the second,
+giving $O((\sum p_i)^2+\sum p_i)=O(r^2)$ as required.
+
+\paragraph{Approximating the uniform moments.}
+Let $X$ be a sum of $t$ independent uniform powers of two as before.
+For $Y=dX+y_0$ and any fixed translate $y_0$, the estimates in
+\eqref{eq:gradient}--\eqref{eq:gradientmixed} hold under expectation
+over $X$, with $\mathbb E G_s(Y)=O(r^{-40})$ in place of zero.
+Indeed every nonzero frequency $z$ of any of the integrands has
+$w_{\pm}(dz)\ge R\ge r$ by minimality of $R$, since it uses at most
+four shifted coefficients of size at most $r^8\le \min(n^8,(R-1)^{24})$.
+The estimates for $\theta$ in the proof of Theorem~\Rref{9} give
+$1-|\theta_{dz}|\ge r/(4n)$, using $|1-\mu|\le4(1-|\mu|)$
+for $|\mu|\ge1/2$. Thus
+$|\mathbb E\,\mathrm e(zY/M)|\le r^{-50}$.
+The sum of the absolute coefficients for the products of up to
+four differences is $O((rl^2)^4)$, proving the assertion.
+Similarly $\mathbb E F(Y)\ge-3n/r^2-O(n l r^{-50})=-o(t)$.
+
+Define a probability
+\[
+ p_s(y)=\max\{0,\min\{1,(1+G_s(y)/D)/2\}\}.
+\]
+The moment estimates imply, uniformly in the translate,
+\begin{align}
+ \mathbb E\,p_s(Y)G_s(Y)&\ge c_0 r/D,\label{eq:oldgain}\\
+ |\mathbb E\,\mathrm e(kY/M)p_s(Y)p_{s'}(Y)|
+          &\ll l^4/D+r^2/D^4\label{eq:oldpairerr}
+\end{align}
+for an absolute $c_0>0$ and $k$ as in~\eqref{eq:gradientmixed}.
+Without clipping to $[0,1]$ the first expression is
+$\mathbb E G_s^2/(2D)+O(r^{-40})$, and the second is $O(l^4/D)$.
+For the first, clipping changes the expectation by at most
+$O(\mathbb E G_s^4/D^3)=o(r/D)$. For the second, if clipping
+changes either factor, the change in the product is bounded pointwise
+by a constant times $(G_s^4+G_{s'}^4)/D^4$, proving the claims.
+
+\paragraph{Choosing additional terms.}
+Write $h=h^+-h^-$ using $w_{\pm}(h)$ signed powers of two, split by
+their signs. Independently of $X$ take $m$ independent uniform shifts
+$i_1,\ldots,i_m$ modulo $n$. Put
+\[
+ s_j=2^{i_j}v,\qquad
+ Y=d\left(X+\sum_{j=1}^m 2^{i_j}h^-\right).
+\]
+Given the shifts and $X$, take independent Bernoulli variables $B_j$
+with probabilities $p_{s_j}(Y)$. Then
+\[
+ Y'=Y+\sum_j B_j s_j
+   =d\left(X+\sum_j 2^{i_j}\big((1-B_j)h^-+B_j h^+\big)\right).
+\]
+This input is a sum of at most $t+m w_{\pm}(h)=(1+o(1))t$ powers
+of two by~\eqref{eq:cheapstep}. Hypothesis~\Reqref{13}
+gives $F(Y')\le (1+o(1))t$ in every outcome.
+
+To bound the expectation from below, for each nonzero frequency $k$
+of $F$ set $d_j(k)=\mathrm e(ks_j/M)-1$. The conditional expectation
+of $\mathrm e(kY'/M)$ is
+\[
+           \mathrm e(kY/M)\prod_{j=1}^m (1+p_{s_j}(Y)d_j(k)).
+\]
+Each factor has absolute value at most one. Expanding through the terms
+of order two, the absolute remainder is at most
+$\sum_{i<j<a}|d_i(k)d_j(k)d_a(k)|$, by grouping terms with the same
+first three indices and leaving the later factors unexpanded.
+After summing the frequencies, the constant and linear terms in this
+expansion give $F(Y)+\sum_j p_{s_j}(Y)G_{s_j}(Y)$.
+Their expectation is at least $-o(t)+c_0 mr/D$ by~\eqref{eq:oldgain},
+conditioning on the shifts first.
+
+For the quadratic terms use~\eqref{eq:oldpairerr} with the shifts fixed.
+Then average the absolute products of the $d_j(k)$ over the independent
+shifts. By~\eqref{eq:rotationsmall} their individual mean absolute
+values are $O(r l/n)$. Summing with the absolute coefficients of $F$
+shows that the total quadratic contribution and the remainder are
+bounded in absolute value by
+\[
+ O\!\left(n l\left[
+   \left(\frac{mr l}{n}\right)^2\!
+       \left(\frac{l^4}{D}+\frac{r^2}{D^4}\right)
+        +\left(\frac{mr l}{n}\right)^3\right]\right)=o(t).
+\]
+Indeed $mr l/n=O(l^9/\sqrt r)$, $r^2/D^4=l^{-28}$ and
+$t\asymp nl/r$. Altogether $\mathbb E F(Y')\ge (c_0 A-o(1))t$.
+Taking $A>2/c_0$ contradicts the upper bound, proving~\eqref{eq:local}.
+
+\paragraph{A sharper choice for smaller outputs.}
+If~\eqref{eq:localsharp} fails along a sequence, then $r\to\infty$
+and $w_{\pm}(h)=o(\sqrt r)$. Repeat the argument with
+\[
+ l=\log R,\quad p=R^2,\quad N=R^8,\quad
+ t=\lceil 200nl/R\rceil,\quad D=B\sqrt r,\quad
+ m=\lfloor AtD/r\rfloor .
+\]
+Here $B$ is an absolute constant chosen large enough,
+and $m\sim AtD/r$ since $R\le4\sqrt n\log n$.
+The uniform variance and fourth moment bounds are unchanged.
+The transfer of moments now uses
+$|\mathbb E\,\mathrm e(zY/M)|\le R^{-50}$ and
+$\mathbb E F(Y)\ge -3n/R^2-O(nlR^{-50})=-o(t)$.
+Clipping costs $O(r^2/D^3)$ in~\eqref{eq:oldgain}, so that bound
+still holds by the choice of $B$. Expand the product only through
+the linear term. The entire remaining contribution has absolute
+expectation
+\[
+        O\big(n l(mr l/n)^2\big)
+                  =O\big(t\, r l^4/R\big)=o(t).
+\]
+The same contradiction follows, proving~\eqref{eq:localsharp}.
+
+Finally take a witness $h$ for $R$. Its signed weight is
+$O(1+\log R)$. For large $R$,~\eqref{eq:local} first gives
+$r=O((\log R)^2(\log\log R)^{14})\le R/(1+\log R)^6$.
+Then~\eqref{eq:localsharp} gives $r=O((\log R)^2)$ as required.
+\end{proof}
+
+\paragraph{A scalar denominator.}
+If one witness for $R$ has only one nonzero term $u2^i$, the number
+of possible $d$ in prime degree is polynomial in $n$.
+More precisely, for $R$ tending to infinity one necessarily has
+\[
+           d\equiv z\pmod{M/\gcd(M,u)},\qquad
+           w_{\pm}(z)=O(1).
+\]
+In particular $w_{\pm}(d)=O(1)$ if $u$ is a unit and $R$ is sufficiently large.
+The polynomial count without a unit assumption will follow by
+removing the possible nonunit factor.
+
+After rotation and sign change take $h=u>0$. Write $p=du$.
+By~\eqref{eq:local}, $w_{\pm}(p)\le K$ with $K=(\log R)^4$
+for sufficiently large $R$. Choose $p=\sum_{i\in I}\epsilon_i2^i$
+with $|I|\le K$ and signs $\epsilon_i$.
+Let $H=\lceil 40\log_2 R\rceil$. There exists $1\le L\le K^5$
+such that every position of $I+L$ is at cyclic distance greater
+than $3KH$ from every position of $I$, since the excluded shifts
+number at most $K^2(6KH+1)< K^5$.
+Put $y=\lfloor 2^L/u\rfloor$ and $b=2^L-uy$.
+Then $w_{\pm}(uy)\le1+\lceil\log_2(u+1)\rceil=O(\log R)$ and
+$w_{\pm}(py)\le K(L+1)<R$. By~\eqref{eq:local} again,
+$w_{\pm}(py)=O((\log R)^2(\log\log R)^{14})\le K$.
+
+Consider $u(py)=2^L p-bp$ modulo $M$, with the signed digits for
+$py,p$ on the circle. Split the at most $3K$ marked positions at all
+gaps longer than $H$. Each group gives a separate zero sum modulo $M$,
+by the same gap argument as for~\eqref{eq:gradient} since the
+coefficients have absolute value at most $R^{24}$.
+No group meets both $I+L$ and $I$. Keeping just the groups meeting
+$I+L$ shows that $u z=p$ for a residue $z$ obtained by rotating
+a subset of the signed digits of $py$ back by $L$.
+This proves the congruence. If $u$ is a unit then $d=z$ and
+\eqref{eq:local} applied to $1$ proves the constant bound.
+
+Write $g_0=\gcd(M,u)\le n^8$. We now show $w_{\pm}(z)=O(1)$
+without assuming invertibility. Fix a signed support $J$ for $z$
+of size at most $K$. Greedily choose shifts $a$ so that different
+translates $J+a$ are at cyclic distance greater than $K^2$ from
+one another. Each shift excludes at most $K^2(2K^2+1)$ others.
+Since $K=O((\log n)^4)$, the number of ten-element subsets of the
+chosen shifts exceeds $n^8$ for large $n$. Two give the same sum
+of powers of two modulo $g_0$. Their difference is a nonzero residue
+$h'$ modulo $M$ with at most twenty signed digits. Then $dh'=zh'$
+and $w_{\pm}(zh')\le20K<R$, hence $w_{\pm}(zh')=O(1)$ by
+\eqref{eq:local}. Compare the expansion of $zh'$ by the at most
+twenty translates of $J$ with this bounded signed expansion.
+Splitting the equality at gaps longer than five as before, each
+group has diameter $O(K)<K^2$ and meets at most one translate.
+Keeping the groups that meet one fixed translate and rotating back
+gives a bounded signed expansion for $z$.
+
+There are polynomially many such $z$, at most $n^8$ choices for
+$u$, and at most $n^8$ possible lifts for each congruence.
+If $R$ is bounded, $p$ already has bounded signed weight and the
+same polynomial count follows directly from $ud=p$.

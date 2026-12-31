@@ -1,0 +1,380 @@
+\section{A relation with bounded signed weights}
+\label{sec:bounded}
+
+We allow an arbitrary constant times the square root of the degree
+in the error of~\Reqref{13}.
+The argument applies also in composite odd degree. Write $w_{\pm}(z)$ for the
+fewest signed powers of two summing to $z$ modulo $M$.
+This weight is subadditive and submultiplicative by expanding sums
+and products. It is at most $n/2$ since we may use either the
+binary digits of $z$ or the negatives of the digits of $-z$.
+
+\begin{theorem}\label{thm:bounded}
+Fix $\delta>0$. There is a constant $C'$ depending only on $\delta$ such that
+every unit $d$ satisfying
+\begin{equation}\label{eq:gapbound}
+       w(dx)-w(x)\le n/2+\delta\sqrt n\qquad(x\bmod M)
+\end{equation}
+admits a nonzero residue $h$ with
+$w_{\pm}(h),w_{\pm}(dh)\le C'$.
+Consequently in prime degrees for which $M$ is prime, the number
+of candidate exponents and trace labels is polynomial in $n$.
+\end{theorem}
+
+We will adaptively change a sum of random powers of two to increase
+the weight of its image under $d$. The decision to make a change
+uses only first harmonics. In estimating how these correlate with
+the weight, exceptional higher harmonics will form a Sidon set.
+
+\begin{proof}
+Put
+\[
+   L=\max(20,2+\lceil 4\delta^2\rceil),\qquad Q=4L.
+\]
+Constants in this proof may depend on $\delta$.
+Let $R$ be the least positive integer such that some nonzero $h$ with
+$w_{\pm}(dh)\le R$ satisfies either of the following conditions.
+\begin{itemize}
+ \item $w_{\pm}(h)\le Q$.
+ \item $h$ has an integer representative $u$ with
+       $|u|\le \min(n^8,R^{24})$.
+\end{itemize}
+Taking $h=1$ shows $R\le n/2$. We prove that $R$ is bounded.
+
+\paragraph{An estimate when the image has weight at most $R$.}
+We claim that for every $h$, of either of the listed types or neither,
+\begin{equation}\label{eq:localcost}
+ r=w_{\pm}(dh)\le R
+   \quad\Longrightarrow\quad
+ r\ll (1+w_{\pm}(h))^{5/2}.
+\end{equation}
+Otherwise we may take a sequence on which $r$ tends to infinity and
+$w_{\pm}(h)=o(r^{2/5})$. Write $v=dh$, $l=\log r$, $D=r^{3/5}$ and
+\[
+ t=\lceil 100(L+4)nl/r\rceil,\qquad m=\lceil n/r^{4/3}\rceil .
+\]
+
+Use the trigonometric polynomial $g$ from the proof of
+Theorem~\Rref{9} with $p=r^2$, $N=r^8$.
+Write $e_z(y)=\mathrm e(zy/M)$, $\Delta_z(s)=e_z(s)-1$ and put
+\[
+ F(y)=\sum_{i=0}^{n-1}g(2^i y/M),\qquad G_s(y)=F(y+s)-F(y).
+\]
+We have $F\le w-n/2$, $\mathbb E_0 F\ge-3n/r^2$ and
+$\sum_u |\widehat g(u)|=O(l)$, with $|\widehat g(u)|\le1/(\pi|u|)$
+for $u\ne0$. For $s$ a rotation of $v$ define a real function
+\[
+ H_s(y)=\sum_{\substack{0\le i<n\\ \sigma=\pm1}}
+       \mathrm i\sigma\,\Delta_{\sigma2^i}(s) e_{\sigma2^i}(y).
+\]
+The sum of the absolute coefficients of $H_s$ is $O(r)$,
+and for $G_s$ the corresponding bound is $O(rl^2)$. Indeed
+\begin{equation}\label{eq:rotationcost}
+    \sum_{i=0}^{n-1}|\Delta_{u2^i}(s)|\le2\pi w_{\pm}(us)
+           \ll r l\qquad(0<|u|\le N).
+\end{equation}
+A single signed power of two contributes at most
+$2\pi\sum_i2^i/M=2\pi$, and $|z_1 z_2-1|\le|z_1-1|+|z_2-1|$
+for complex units.
+
+Let $X$ be a sum of $t$ independent uniform powers of two as before
+and put $Y=dX+y_0$ for any fixed translate $y_0$.
+Call a frequency $z$ exceptional if $w_{\pm}(dz)<R/5$, including $z=0$.
+From minimality of $R$, no nonzero exceptional frequency is a sum
+of at most $Q$ signed powers of two or a rotation of an integer
+of absolute value at most $2N$. For the latter assertion use
+$2N\le\min(n^8,(R-1)^{24})$ and rotation invariance of signed weight.
+As in the proof of Theorem~\Rref{9} $1-|\theta_{dz}|\ge w_{\pm}(dz)/(4n)$,
+by $|1-\mu|\le4(1-|\mu|)$ for $|\mu|\ge1/2$. Thus
+\begin{equation}\label{eq:goodfreq}
+       |\mathbb E\, e_z(Y)|=|\theta_{dz}|^t\le r^{-5(L+4)}
+          \quad\text{for nonexceptional }z .
+\end{equation}
+In particular $\mathbb E F(Y)\ge-3n/r^2-O(nl r^{-5(L+4)})=-o(t)$
+and $\mathbb E G_s(Y)=O(rl^2 r^{-5(L+4)})$.
+
+\paragraph{First harmonics.}
+Uniformly in rotations $s,s_1,\ldots,s_q$ of $v$, and nonzero
+frequencies $k=u2^i$ of $F$, we have
+\begin{align}
+ \mathbb E H_s(Y)^{2L}&=O(r^L),\label{eq:highmoment}\\
+ \left|\mathbb E\,e_k(Y)\prod_{j=1}^q H_{s_j}(Y)\right|
+                       &=O(r^{(q-1)/2})\qquad(1\le q\le 2).
+                       \label{eq:mixedbound}
+\end{align}
+For~\eqref{eq:highmoment} the contribution of nonzero frequencies
+is $O(r^{2L}r^{-5(L+4)})$ by~\eqref{eq:goodfreq}.
+A sum of at most $Q$ signed powers of two vanishing modulo $M$
+splits into vanishing groups of bounded cyclic diameter.
+To see this, cut the cyclic list of positions at each gap longer
+than $\lceil\log_2(4Q)\rceil$. There is at least one cut since
+$n$ tends to infinity. Rotate immediately after a cut to start
+at zero, making the sum an integer of absolute value less than
+$M$, hence zero. At each remaining cut the partial sum below has
+absolute value less than the least power of two above, which divides it.
+Thus each group vanishes, and at most $L$ groups occur for $2L$ terms.
+For each group the first term has total absolute coefficient $O(r)$
+and all remaining terms cost $O(1)$ since they have only boundedly
+many possible positions. This proves~\eqref{eq:highmoment}.
+
+For~\eqref{eq:mixedbound} the nonexceptional contribution is
+$O(r^q r^{-5(L+4)})$. If $k+z$ is exceptional with $z$ a sum of
+$q$ signed powers, all such $z$ represent the same residue.
+Indeed their difference uses at most $4$ signed powers, and its
+image has signed weight below $2R/5$, so the difference vanishes.
+This common residue is nonzero since $k$ is nonexceptional.
+Fix one representation and compare every other one with it by
+the gap argument. Positions in groups meeting the fixed representation
+have boundedly many choices. At least one of the $q$ new terms must
+belong to such a group since their sum is nonzero.
+The remaining terms form at most $(q-1)/2$ vanishing groups,
+each costing $O(r)$ as above. This proves~\eqref{eq:mixedbound}.
+
+\paragraph{Correlation with the weight.}
+The key estimate is, uniformly in $s,y_0$,
+\begin{equation}\label{eq:keygain}
+                \mathbb E\,H_s(Y)G_s(Y)\ge c r
+\end{equation}
+for an absolute $c>0$. In the product the frequencies have the form
+$\sigma 2^i+u2^j$, $0<|u|\le N$. The nonexceptional contribution is
+$O(r^2l^2r^{-5(L+4)})$. For the zero frequency use
+\[
+       \sum_{2^a\le N,\ a\ge0}\widehat g(-\sigma2^a)
+                     =-\mathrm i\sigma/\pi+o(1).
+\]
+Indeed the integral of $f-g$ on the circle is $O(r^{-2})$, so
+$\widehat g(u)=\mathrm i/(2\pi u)+O(r^{-2})$ for $u\ne0$.
+These are exactly the representatives $u$ of rotations of
+$-\sigma 2^i$ with $|u|\le N$, since $N<M/4$.
+The zero-frequency contribution is therefore
+\[
+ (1/\pi+o(1))\sum_{i,\sigma}|\Delta_{\sigma2^i}(s)|^2
+     =(1/\pi+o(1))\,4n(1-\Re\theta_s)\ge (4/\pi-o(1))r
+\]
+by the digit-change estimate.
+
+Fix $\sigma$. Let $\mathcal U$ be the integers $0<|u|\le N$
+for which $u+\sigma 2^a$ is nonzero and exceptional for some
+$a\bmod n$. For each $u$ this $a$ is unique. Two such choices
+would give a difference of two powers whose image has signed
+weight below $2R/5$. Likewise distinct $u$ give distinct $a$,
+by applying the same argument to the difference of the integers
+of absolute value at most $2N$.
+If $u_1+u_2=u_3+u_4$ in this set, then
+\[
+         2^{a_1}+2^{a_2}-2^{a_3}-2^{a_4}
+\]
+has image weight below $4R/5$ and hence vanishes modulo $M$.
+A sum of two positive powers uniquely determines their unordered
+positions, even if equal, by cyclic carrying. Thus $\mathcal U$
+is a Sidon set, with distinct sums for distinct unordered pairs.
+In the range $2^b\le |u|<2^{b+1}$ there are at most
+$5\cdot 2^{b/2}$ such integers by counting pair sums.
+Also $b\ge63$ since otherwise $u+\sigma2^a$ uses at most $64$
+signed powers. Consequently
+\[
+                  \sum_{u\in\mathcal U}1/|u|\le20\cdot 2^{-63/2}.
+\]
+For each $u$ in this set the relative shift $i-j$ in the product
+is prescribed. Use $|\Delta_{u2^j}(s)|\le2$ and
+$\sum_i|\Delta_{\sigma2^i}(s)|\le 2\pi r$.
+After the bound on $|\widehat g(u)|$ and summing both signs,
+all nonzero exceptional frequencies contribute in absolute value
+at most $8r\cdot 20\cdot 2^{-63/2}$. This proves~\eqref{eq:keygain}.
+
+\paragraph{An initial bound on $R$.}
+We claim $R=O_{\delta}(\sqrt n\log n)$.
+Otherwise take a subsequence with $R/(\sqrt n\log n)\to\infty$.
+Use the preceding estimates with $r=R$, $y_0=0$, so that
+$t=o(\sqrt n)$ and~\eqref{eq:goodfreq} is $o(n^{-2L-3})$.
+The estimates for $F$ and the exceptional frequencies use only $r\le R$,
+without requiring a residue $h$ of image weight exactly $r$.
+Take the unweighted first harmonics
+\[
+           H(y)=\sum_{i,\sigma}\mathrm i\sigma e_{\sigma 2^i}(y).
+\]
+In the following expectations evaluate $F,H$ at $Y$.
+The calculation of~\eqref{eq:keygain}, omitting the factors $\Delta$,
+gives
+\[
+        n/2\le \mathbb E F H=O(n).
+\]
+Indeed its zero-frequency contribution is $(2/\pi+o(1))n$, while
+the nonzero exceptional terms cost at most
+$(2n/\pi)\cdot20\cdot 2^{-63/2}$ by the same Sidon estimate.
+All nonexceptional terms together cost $o(1)$.
+
+For $1\le a\le L$ one has
+\begin{align*}
+ \mathbb E H^{2a}&=(2a-1)!!(2n)^a+O(n^{a-1}),\\
+ \mathbb E H^{2a-1}&=O(n^{a-1}),\\
+ \mathbb E F H^{2a}&=O(n^a\log n).
+\end{align*}
+Also,
+\[
+ \mathbb E F H^{2L-1}
+   =(2L-1)!!(2n)^{L-1}\mathbb E F H
+                                      +O(n^{L-1}\log n).
+\]
+Here $!!$ is the product of positive odd integers up to its argument.
+For the first two formulas the vanishing groups in the gap argument
+have at most $a$ and $a-1$ free positions respectively. In the first
+case $a$ free positions require all groups to be opposite pairs.
+There are $(2a-1)!!$ pairings, each pair has $2n$ choices and
+coefficient product one, and excluding choices within bounded
+distance of another pair costs $O(n^{a-1})$.
+
+For a nonzero frequency $k$ of $F$ and a sum of $b\le 2L$
+signed powers $z$, at most one residue $z$ can make $k+z$
+exceptional, as in~\eqref{eq:mixedbound}, since $4L\le Q$.
+This $z$ must be nonzero. Comparing to a fixed representation
+as there gives $O(n^{a-1})$ choices for $b=2a$.
+For $b=2L-1$ there are $O(n^{L-2})$ choices unless there are
+$L-1$ free groups. Equality requires $L-1$ opposite pairs and one
+single term equal to $z$. In that case the leading coefficient is
+$(2L-1)!!(2n)^{L-1}$ times the coefficient of $H$ at $z$.
+Indeed one chooses the single term and pairs the rest, omitting
+bounded-distance coincidences as before.
+These counts prove the remaining formulas after summation with
+the absolute coefficients of $F$, of total size $O(n\log n)$.
+Its constant coefficient is $O(n/r^2)=o(1)$.
+All discarded nonexceptional contributions are $o(1)$ by
+\eqref{eq:goodfreq} and the absolute coefficient bound $2n$ for $H$.
+
+Set $b=\sqrt{2n(2L-1)}$ and use the nonnegative weight
+$V=H^{2L-2}(1+H/b)^2$. The formulas yield
+\[
+   \frac{\mathbb E VF}{\mathbb E V}
+      =\frac{b}{2n}\mathbb E F H+o(\sqrt n)
+      \ge b/4-o(\sqrt n).
+\]
+The denominator is asymptotic to $2(2L-3)!!(2n)^{L-1}$.
+This contradicts $F(Y)\le t+\delta\sqrt n$ in every outcome, by the
+choice of $L$. It proves the claimed bound on $R$.
+
+\paragraph{Choosing additional terms.}
+Define the probability
+\[
+ p_s(y)=\max\{0,\min\{1,(1+H_s(y)/D)/2\}\}.
+\]
+The estimates imply
+\begin{align}
+ \mathbb E\,p_s(Y)G_s(Y)&\ge c_0 r/D,\label{eq:gain}\\
+ \left|\mathbb E\,e_k(Y)\prod_{j=1}^q p_{s_j}(Y)\right|
+       &=O(1/D)\qquad(1\le q\le 2)\label{eq:pairerr}
+\end{align}
+for some $c_0>0$ and nonzero frequencies $k$ of $F$.
+Without clipping to $[0,1]$ these follow from
+\eqref{eq:keygain},~\eqref{eq:mixedbound} and the mean estimates,
+since $r^{(a-1)/2}/D^a\le1/D$ for $a\ge1$.
+Clipping changes a product by at most a constant times
+$\sum_j H_{s_j}^{2L}/D^{2L}$, since a change requires at least one
+absolute value to exceed $D$ and $q\le2L$.
+Its expectation is $O(r^L/D^{2L})=O(r^{-L/5})=O(r^{-4})$
+by~\eqref{eq:highmoment}. For~\eqref{eq:gain} also use
+$\|G_s\|_\infty=O(rl^2)$.
+
+Write $h=h^+-h^-$ using $w_{\pm}(h)$ signed powers of two, split by
+their signs. Independently of $X$ take $m$ independent uniform shifts
+$i_1,\ldots,i_m$ modulo $n$. Put
+\[
+ s_j=2^{i_j}v,\qquad
+ Y=d\left(X+\sum_{j=1}^m 2^{i_j}h^-\right).
+\]
+Given the shifts and $X$, take independent Bernoulli variables $B_j$
+with probabilities $p_{s_j}(Y)$. Then
+\[
+ Y'=Y+\sum_j B_j s_j
+   =d\left(X+\sum_j 2^{i_j}\big((1-B_j)h^-+B_j h^+\big)\right).
+\]
+The input is a sum of at most $t+m w_{\pm}(h)$ powers of two.
+Since $r\le R=O_\delta(\sqrt n\log n)$, we have
+\[
+       m\sim n/r^{4/3},\qquad
+       mr/D\sim n/r^{14/15},\qquad
+       t+\sqrt n=o(mr/D).
+\]
+Thus~\eqref{eq:gapbound} and $w_{\pm}(h)=o(r/D)$ give
+$F(Y')\le o(mr/D)$ in every outcome.
+
+To bound the expectation from below, for each nonzero frequency $k$
+of $F$ the conditional expectation of $e_k(Y')$ is
+\[
+              e_k(Y)\prod_{j=1}^m (1+p_{s_j}(Y)\Delta_k(s_j)).
+\]
+Each factor has absolute value at most one. Expand through order
+two. The absolute remainder is at most
+\[
+          \sum_{\substack{S\subseteq\{1,\ldots,m\}\\ |S|=3}}
+                             \prod_{j\in S}|\Delta_k(s_j)| ,
+\]
+by grouping terms with the same first three indices and leaving
+the later factors unexpanded. After summing the frequencies,
+the constant and linear terms give
+$F(Y)+\sum_j p_{s_j}(Y)G_{s_j}(Y)$.
+Their expectation is at least $-o(t)+c_0 mr/D$ by~\eqref{eq:gain},
+conditioning on the shifts first.
+
+For the quadratic terms use~\eqref{eq:pairerr}
+with the shifts fixed. Then average the absolute products of the
+$\Delta_k(s_j)$ over the independent shifts.
+By~\eqref{eq:rotationcost} their individual mean absolute values
+are $O(rl/n)$. Summing with the absolute coefficients of $F$ shows
+that the higher orders and the remainder are bounded in absolute
+value by
+\[
+ O\!\left(nl\left[
+   \left(\frac{mr l}{n}\right)^2\frac{1}{D}
+        +\left(\frac{mr l}{n}\right)^3\right]\right)
+        =O(n l^4/r)=o(mr/D).
+\]
+Indeed $mr l/n=O(l/r^{1/3})$.
+Thus $\mathbb E F(Y')\ge (c_0-o(1)) mr/D$ contradicts the upper bound,
+proving~\eqref{eq:localcost}.
+
+\paragraph{Removing the scalar alternative.}
+Suppose $R$ tends to infinity along a sequence.
+By~\eqref{eq:localcost} a witness for $R$ of signed weight at most
+$Q$ has image weight bounded independently of $R$, which is impossible
+by minimality. The witness must therefore be an integer $u$,
+which we may take positive. Put $p=du$.
+By~\eqref{eq:localcost}, $w_{\pm}(p)\le K$ with
+$K=(\log R)^4$ for sufficiently large $R$, since $u\le R^{24}$.
+Choose a signed expansion $p=\sum_{i\in I}\epsilon_i2^i$
+with $|I|\le K$ and signs $\epsilon_i$.
+Let $H=\lceil40\log_2 R\rceil$. There exists $1\le L_0\le K^5$
+such that every position of $I+L_0$ is at cyclic distance greater
+than $3KH$ from every position of $I$, since the excluded shifts
+number at most $K^2(6KH+1)<K^5<n$ for large $R$.
+
+Put $y=\lfloor 2^{L_0}/u\rfloor$ and $b=2^{L_0}-uy$.
+Then $w_{\pm}(uy)\le1+\lceil\log_2(u+1)\rceil=O(\log R)$ and
+$w_{\pm}(py)\le K(L_0+1)<R$. By~\eqref{eq:localcost} again,
+$w_{\pm}(py)=O((\log R)^{5/2})\le K$.
+Consider
+\[
+                     u(py)=2^{L_0} p-bp\pmod M
+\]
+using the signed digits for $py,p$ on the circle.
+Split the at most $3K$ marked positions at all gaps longer than $H$.
+Each group gives a separate zero sum modulo $M$, by the same gap
+argument as for~\eqref{eq:highmoment} since every coefficient is
+at most $R^{24}$ in absolute value and $3KR^{24}<2^H$.
+No group meets both $I+L_0$ and $I$. Keeping just the groups meeting
+$I+L_0$ shows that $u z=p$ for a residue $z$ obtained by rotating a
+subset of the signed digits of $py$ back by $L_0$.
+In particular $w_{\pm}(z)\le K$ and
+$d\equiv z\bmod M/\gcd(M,u)$.
+
+There are more than $n^8$ subsets of ten of the $n$ positions
+for large $n$. Two have equal sums of powers of two modulo
+$\gcd(M,u)\le n^8$. Their difference is a nonzero residue $h'$
+of signed weight at most twenty. Then $dh'=zh'$ has signed weight
+at most $20K<R$, contradicting minimality of $R$.
+This proves $R=O(1)$.
+
+The witness for $R$ now has both signed weights bounded, since
+even the scalar alternative has $|u|\le R^{24}$. When $M$ is prime,
+each pair $(h,dh)$ determines $d$ and there are polynomially many
+pairs. Apply Lemma~\Rref{2} for the count of labels.
+\end{proof}

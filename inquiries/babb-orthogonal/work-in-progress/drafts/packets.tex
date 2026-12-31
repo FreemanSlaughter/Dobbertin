@@ -1,0 +1,191 @@
+\section{A binomial divisible by the full denominator}
+\label{sec:packets}
+
+Use the ring of shifts from Section~\Rref{11} and its
+rational extension
+\[
+      S=\mathbb Q\otimes R=K_0[X_1^{\pm1},\ldots,X_s^{\pm1}],
+          \qquad K_0=\mathbb Q(\theta).
+\]
+Write $p/h=P/Q$ in reduced form over $S$, taking $P,Q\in R$.
+The proof uses the upper weight bound with error $o(n)$
+once the bounded relation is given.
+
+\begin{theorem}\label{thm:packetbinomial}
+If $Q$ is a nonunit of $S$, there is a monomial $E_\gamma=\theta^j X^a$
+with $a\ne0$ such that $Q$ divides $1+E_\gamma$ in $S$.
+In particular $Q$ is squarefree and its support lies on a
+translate of one integral line. The same assertions hold for $P$.
+\end{theorem}
+
+\begin{proof}
+Use as rational basis the monomials $E_\xi$ with
+$\xi=(z,r)$, $0\le r<\ell$. Write $V\ge0$ if all these
+coefficients are nonnegative. For $V\ge0$ in $R$ let $W(V)$
+be the sum of their ordinary binary weights, clearing powers
+of two first. Multiplication by a monomial preserves this weight.
+
+Take any $A,B\in R$ with $P A=Q B$ and $A\ne0$, $A\ge0$.
+Such pairs exist by~\Reqref{34}.
+For any stationary pair $(Z,C)$ such that pointwise
+$Z=P C_0$ with some $C_0\in\Omega$, $Q C_0=0$, we have
+\begin{equation}\label{eq:homogeneous}
+                \mathbb E[D_0(Z+B C)-D_0(A C)]\le1/2 .
+\end{equation}
+Indeed $(A C,Z+B C)$ is pointwise of the form $(Q L,P L)$.
+Take $L=C_0+A L'$ with $Q L'=C$, using surjectivity.
+Every such pair is in turn of the form $(h L'',p L'')$
+by the same argument since $pQ=hP$. The maximum in the proof of
+\Reqref{31} with zero baseline therefore applies to this
+stationary pair, with no measurable choice needed.
+Replacing $C$ by $C+J$ for the sparse noise in the proof of
+\Reqref{32} removes the input discontinuity exactly
+as there, proving~\eqref{eq:homogeneous}.
+
+\paragraph{Digit packets.}
+Take $C_0$ obtained by restricting a Haar random additive character
+of $S/QS$ to $R$, and put $Z=P C_0$. Multiplication by $P$ is
+injective on $S/QS$ since $P,Q$ are coprime. Hence $Z$ is itself
+the restriction of a Haar character, by surjectivity of the dual map.
+Every circle coordinate is uniform by the extension argument
+of Section~\Rref{11}. In this case we claim the following.
+\begin{enumerate}
+\item If no two members of
+$\{E_{-\xi}\bmod QS:\xi\in\operatorname{supp}B\}$
+are negative rational multiples of one another, then $B\ge0$.
+The support here uses the rational basis.
+\item If these members, indexed with multiplicity, are linearly
+independent over $\mathbb Q$, then $W(B)\le W(A)$.
+\end{enumerate}
+
+Multiply both $A,B$ by a common power of two to obtain integer
+coefficients $a_\xi,b_\xi$. For a large integer $L$ take possible
+sites $g$ on a uniformly translated lattice $D\Gamma$, independent of
+$Z$. Take $D$ coprime to $\ell$, larger than twice the
+support diameters plus $2\ell L$, and greater than $L$ times
+the sum of the support sizes.
+At chosen sites place one digit, elsewhere zero, and let $C$ be
+the array of these binary expansions. The choice below is stationary.
+A digit at $g$ adds $b_\xi$ to the $L$-digit integer
+\[
+           N_\xi=\sum_{j=0}^{L-1}2^j D_{g-\xi-je}(Z)
+\]
+in the output, for each $\xi$ in the support of $B$.
+Use a site only when all resulting integers are still in $[0,2^L)$.
+There is then no change outside these packets. In the input the
+packets start at zero and receive $a_\xi$.
+Indeed the listed positions are in increasing order of binary
+significance, and the packets are disjoint within each array by
+the distinct representatives modulo $e$ and the choice of spacing.
+Replacing a packet by the indicated integer changes the circle
+values by precisely the corresponding multiple of a single digit,
+by summing the expansions. There are almost surely no all-ones
+tails, since infinitely many positions on every binary line are
+untouched and on each line the original digits of $Z$ are
+independent fair bits.
+
+Thus any site event of positive probability for which the total
+output weight gain is strictly greater than $W(A)$ contradicts
+\eqref{eq:homogeneous}, by using every site where it holds.
+Indeed the mean improvement over the baseline $\mathbb E D_0(Z)=1/2$
+is the site density times the expected excess per possible site,
+by stationarity and summing the finite digit changes.
+For the second assertion the $N_\xi$ are independent uniform
+integers on $[0,2^L)$, by linear independence and extension of
+characters, so one may use the event that they are all zero.
+
+For the first assertion suppose $b_{\xi_0}<0$.
+Group with $\xi_0$ all indices for which $E_{-\xi}$ modulo $QS$
+is rationally proportional to $E_{-\xi_0}$. By hypothesis they
+are positive integer multiples $m_\xi$ of a single nonzero vector
+in $S/QS$, after a common rescaling.
+Each $N_\xi$ is obtained by taking the first $L$ digits of
+$Z_{g-\xi-(L-1)e}$. Consequently in this group
+\[
+                  N_\xi=\lfloor2^L\{m_\xi T\}\rfloor
+\]
+for one uniform $T$ on the circle. Indeed the common factor $E_{g-(L-1)e}$ acts by an
+invertible linear map. Each packet outside the group is uniform
+independently of $T$, by independence of the two rational directions. Fix $b$ with $2^b>\max m_\xi$ and take $T$
+in a sufficiently small interval immediately to the right of
+$2^{-b}$. This positive probability event gives
+$N_\xi=m_\xi 2^{L-b}$ throughout the group. No packet overflows for
+large $L$. Every negative coefficient in this group gains $L-O(1)$ in weight
+by binary borrowing, and the others in the group lose nothing.
+For the remaining indices choose a fixed $t$ with
+$2^t>\sum_\xi |b_\xi|$. With positive conditional probability
+each of their low $t$-digit integers remains in $[0,2^t)$ after
+addition, by the union bound with costs $|b_\xi|/2^t$.
+These packets can lose only a bounded number of digits in total,
+giving the contradiction for large $L$.
+
+\paragraph{A finite cone.}
+Suppose no two monomials in $S/QS$ are negative rational multiples.
+Choose a fixed pair $A,B$ as above, so $B\ge0$.
+Applying the first assertion to $AU,BU$ gives
+\[
+                 AU\ge0\ \Longrightarrow\ BU\ge0
+                               \qquad(U\in S)
+\]
+by clearing positive integer denominators.
+It follows that $B$ is a finite nonnegative rational combination
+of monomial multiples of $A$, an impossibility since $B/A=P/Q$
+is not in $S$.
+
+To justify this implication write $[V]_\xi$ for coefficient
+extraction. Restrict to the finite set of coordinates of $U$
+used by the linear form $[BU]_0$. Impose the inequalities
+$[AU]_\xi\ge0$ whose forms use only this set. There are finitely
+many since $A$ has finite nonempty support.
+Any rational solution extends to a finitely supported $U$ with
+$AU\ge0$. Indeed for each remaining row meeting the set, take all
+its outside variables sufficiently large and positive, and put
+zero elsewhere. This works since the rows have nonnegative coefficients.
+Thus $[BU]_0$ is a nonnegative rational combination of the imposed
+rows. For completeness, their real cone is closed since the
+nonzero rows are nonnegative so coefficients in a converging
+combination are bounded. If the target were outside the cone,
+nearest-point separation would give a vector satisfying the rows
+but making the target strictly negative. Adding a small positive
+constant in all coordinates and approximating by rationals gives
+the same contradiction over $\mathbb Q$. A real representation
+in the cone can be made rational by solving on its positive support.
+Finally $[AU]_\xi=[E_{-\xi}AU]_0$, and the pairing $[VU]_0$ is
+nondegenerate by testing inverse monomials. This proves the implication.
+
+\paragraph{Removing a rational scalar.}
+We have shown that $Q$ divides $E_\gamma+c$ with a positive rational
+$c$ and nonzero transverse exponent. In a lattice basis with first
+direction primitive along this exponent, the binomial is
+$\theta^j Y^m+c$, $m>0$. It is squarefree in characteristic zero, and every factor is univariate in $Y$
+up to a monomial, since its univariate irreducible factors remain
+irreducible in the Laurent extension.
+
+If $c$ is not a power of two, a root $\alpha$ of $Q$ in this variable
+is multiplicatively independent of $\theta$, since
+$|\alpha|^m=c\theta^{-j}$ and a rational power of two is rational
+only for integral exponent. Fix the other variables at powers of
+two so that $P$ does not vanish there. This is possible by
+coprimality and the infinite grid of such values.
+Use Perucca's Proposition~4.2~\cite{perucca} in a number field
+containing the data, for the two multiplicative groups, the
+prime two and both prescribed orders odd. The independence required
+there follows since the simultaneous powers are Zariski dense by
+the Vandermonde determinant on distinct monomials.
+We may choose a prime of degree one outside any finite exceptional
+set since the sum of inverse norms of primes of higher degree
+converges. Evaluation and reduction therefore give a homomorphism
+$f:R\to\mathbb F_p$ at an odd prime, with $f(Q)=0$, $f(P)\ne0$,
+and every $f(E_\gamma)$ of odd multiplicative order.
+Here primes giving zero denominators or vanishing of a required
+nonzero quantity have been discarded.
+
+The additive character $C_0(b)=f(b)/p\bmod1$ has $QC_0=0$.
+The orbit of $Z=PC_0$ under translations has odd cardinality
+and all coordinates are nonzero of odd denominator.
+Its mean digit cannot be $1/2$, so one of $Z,-Z$ has mean
+strictly above $1/2$. Uniform translates with $C=0$ contradict
+\eqref{eq:homogeneous}. Hence $c$ is a power of two, absorbed
+by a power of $\theta$. This proves the theorem for $Q$.
+Inversion gives it for $P$.
+\end{proof}

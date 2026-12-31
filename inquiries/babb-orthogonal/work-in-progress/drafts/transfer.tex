@@ -1,0 +1,145 @@
+\section{Transferring a short pair to longer binary words}
+\label{sec:transfer}
+
+In this section $M_b=2^b-1$ and $w_b$ denotes the weight of the
+representative in $[0,M_b-1]$. Thus $w_b(0)=0$.
+A signed expansion modulo $M_b$ uses terms $\pm2^a$ with positions
+$a$ taken modulo $b$. Let
+\[
+ \lambda_b(d)=\min_{0<x<M_b}\big(w_b(x)+w_b(-dx)\big).
+\]
+For a unit $d$ and odd $b$, the condition
+$\lambda_b(d)\ge(b-1)/2$ is equivalent to
+\begin{equation}\label{eq:trdiff}
+            |w_b(dx)-w_b(x)|\le (b+1)/2
+                  \qquad(x\bmod M_b).
+\end{equation}
+Indeed the weight of the negative of a nonzero residue is the
+complementary weight. Apply this also to the input $-x$.
+
+\begin{theorem}\label{thm:transfer}
+Fix $C$. For all sufficiently large primes $n$, let $d$ be a unit
+satisfying~\eqref{eq:trdiff} in degree $n$.
+Suppose $h_1,\ldots,h_t$ and $v_i=dh_i$ have signed expansions
+using at most $C$ terms in total over all $2t$ words.
+Then
+\[
+       |w_n(dx)-w_n(x)|\le(n-1)/2
+              \quad\text{for every }x\in\sum_i h_i(\mathbb Z/M_n\mathbb Z).
+\]
+In particular if $\gcd(h_1,\dots,h_t,M_n)=1$, then
+$\lambda_n(d)\ge(n+1)/2$. The same conclusion holds if the ideal
+contains any minimizing input. No invertibility of an individual
+$h_i$ is required.
+\end{theorem}
+
+\begin{proof}
+Otherwise take a sequence of counterexamples in strictly increasing
+prime degrees. Discard zero pairs. Pass to a subsequence on which
+$t$, the assignment of terms to words, and their signs are fixed.
+Write $\mathbf a_n=(1,a_{1,n},\ldots,a_{r,n})$ for the unit step and
+the list of the $r\le C$ positions of the terms.
+By a diagonal subsequence, for each $\mathbf m\in\mathbb Z^{r+1}$
+the truth of
+\[
+                  \mathbf m\cdot\mathbf a_n\equiv0\bmod n
+\]
+is eventually constant. Let $L$ be the subgroup of vectors for which
+this is eventually true. It has finitely many generators, since every
+subgroup of a finite rank free abelian group is finitely generated.
+Hence for some fixed counterexample degree $N$ in this subsequence
+the congruence holds at $N$ for \emph{every} $\mathbf m\in L$.
+
+\paragraph{Approximating the old shifts.}
+For the later degrees we can choose $u_n\bmod n$ such that
+\begin{equation}\label{eq:trphase}
+ \frac{u_n\mathbf a_n}{n}\ \longrightarrow\
+                 \boldsymbol\alpha:=\frac{\mathbf a_N}{N}
+                 \qquad\text{in }(\mathbb R/\mathbb Z)^{r+1}.
+\end{equation}
+Here is an elementary argument. For a positive integer $B$ use
+$F_B(z)=\prod_{i=0}^r\cos^{2B}(\pi z_i)$. The Fourier coefficients
+are nonnegative, supported on $\|\mathbf m\|_\infty\le B$.
+Averaging $F_B(u\mathbf a_n/n-\boldsymbol\alpha)$ over $u\bmod n$
+keeps only the coefficients satisfying the congruence at $n$.
+For fixed $B$ and all sufficiently late $n$ they belong to $L$,
+so the translation contributes phase one. The mean is at least
+the constant coefficient
+\[
+ \left(4^{-B}\binom{2B}{B}\right)^{r+1}\ge(2B+1)^{-r-1}.
+\]
+Outside the box of radius $\epsilon\in(0,1/2)$ about the target,
+the value is at most $\cos^{2B}(\pi\epsilon)$, smaller than this mean
+for sufficiently large fixed $B$. Choosing a closest point for each
+$n$ proves~\eqref{eq:trphase}. The first coordinate gives $u_n\ne0$
+eventually.
+
+\paragraph{Copying the words.}
+Choose an input $x_N=\sum_i h_{i,N}c_i$ witnessing the counterexample
+and put $y_N=d_N x_N=\sum_i v_{i,N} c_i$.
+Both old output words contain a zero and a one since the residues
+are nonzero. Denote by $c_i(j)$ the digits of $c_i$ modulo $M_N$
+in increasing order of significance, extended periodically.
+For each new degree place at position $p$ in the word $c_{i,n}$
+the digit
+\[
+            c_i(j(p)),\qquad
+            j(p)=\left\lfloor N\{u_n p/n\}\right\rfloor .
+\]
+Set $x_n=\sum_i h_{i,n}c_{i,n}$ and $y_n=\sum_i v_{i,n}c_{i,n}=d_n x_n$.
+Before carrying, the coefficient of a product sum at position $p$
+is the signed sum of the indicated digits at the shifted positions
+$p-a_{\ell,n}$. For any fixed $D$, at all but $o(n)$ positions
+$p$ the coefficients in both words on $p-D,\ldots,p$ agree with
+the old coefficients on $j(p)-D,\ldots,j(p)$.
+Indeed by~\eqref{eq:trphase} the corresponding phase shifts
+for any $\ell$ and $0\le j\le D$ differ by $o(1)$ from
+$(a_{\ell,N}+j)/N$. The exceptional phases lie within $o(1)$
+of a multiple of $1/N$. Since $n$ is prime, $\{u_n p/n\}$ runs
+over the uniform grid.
+
+\paragraph{Local determination of the carries.}
+For a cyclic coefficient string $(A_i)$ with $|A_i|\le C$ and
+output digits $(b_i)$ of its residue, the integer carries satisfy
+\[
+             2c_i=A_i+c_{i-1}-b_i,\qquad |c_i|\le C+1.
+\]
+Indeed in degree $n$ start with
+$c_{-1}=\sum_{i=0}^{n-1}2^i(A_i-b_i)/M_n$.
+The equality defining this integer gives integrality at successive
+positions by reduction modulo increasing powers of two, and
+$c_{n-1}=c_{-1}$. Taking a maximum in the recurrence gives the bound.
+The same argument applies in degree $N$.
+
+When coefficients agree, a discrepancy $z$ of incoming carries
+(new minus old) becomes $\lfloor(z+b_i)/2\rfloor$ with $b_i$
+the old digit. After $\lceil\log_2(2C+2)\rceil$ agreements its
+absolute value is at most one. A further $N$ agreements make it
+zero, because the old string contains both digits. Therefore taking
+$D=N+\lceil\log_2(2C+2)\rceil$ ensures agreement of the output
+digits at every nonexceptional position $p$ with their old values
+at $j(p)$. The grid gives
+\[
+  \frac{w_n(x_n)}{n}\longrightarrow\frac{w_N(x_N)}N,\qquad
+  \frac{w_n(y_n)}{n}\longrightarrow\frac{w_N(y_N)}N .
+\]
+The absolute difference on the right is at least
+$(N+1)/(2N)>1/2$. This contradicts~\eqref{eq:trdiff} as $n$ grows.
+The final assertions follow from the complement identity.
+\end{proof}
+
+The argument also gives a finite comparison test. Fix a violating
+old input in degree $N$, $D$ as in the proof, and take
+$\epsilon=1/(100N^2(D+1))$.
+For a prime $n>100N^2$ it suffices that every relation at $n$
+in the box $\|\mathbf m\|_\infty\le B$ also holds at $N$, where
+$B$ is any positive integer with
+$(1-4\epsilon^2)^B(2B+1)^{r+1}<1$.
+Indeed $\sin(\pi\epsilon)\ge 2\epsilon$, so the phase argument
+gives errors below $\epsilon$. The exceptional fraction is at most
+$2N((D+1)\epsilon+1/n)$ by counting grid points near the boundaries.
+The frequency of each old digit position differs from $1/N$ by at
+most $1/n$. Thus each normalized weight differs from its old value
+by less than $1/(20N)$. The new difference still violates
+\eqref{eq:trdiff}. This comparison does not supply a uniform
+numerical threshold in Theorem~\ref{thm:transfer}.
