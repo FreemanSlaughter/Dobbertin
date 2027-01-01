@@ -2,7 +2,7 @@
 
 ## [Dobbertin’s Conjecture on APN Power Functions Holds Through Dimension 42 and all Even Dimensions up to 80](00-paper/main.pdf)
 
-Samuel Graf Noether <sup>1</sup> and Freeman Slaughter<sup>2</sup>
+Samuel Graf Noether<sup>1</sup> and Freeman Slaughter<sup>2</sup>
 
 <sup>1</sup> samuel.graf.noether@proton.me<br>
 <sup>2</sup> University of South Florida, fslaughter@usf.edu
